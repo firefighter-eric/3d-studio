@@ -326,16 +326,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/osmo-mobile-8p-default.glb",
-        "bytes": 140040,
-        "triangles": 23586,
-        "meshes": 18,
+        "bytes": 288716,
+        "triangles": 81846,
+        "meshes": 36,
         "textures": 3,
         "dimensions": [
-          0.1545006866455078,
-          0.284,
-          0.04389100279808045
+          0.15402251434326172,
+          0.2888000030517578,
+          0.045910202059924604
         ],
-        "sha256": "ac98a4ac0bd2cbce72a1aa5b32bed67ba8addba681ae34ff3b688898bbd51f1a"
+        "sha256": "982ac13c9aa2cac3544ed0470859c3b5d20b636ff625441cd4ac9264a1ebec29"
       }
     }
   },
@@ -346,16 +346,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/rs-5-default.glb",
-        "bytes": 119636,
-        "triangles": 38442,
-        "meshes": 9,
+        "bytes": 202972,
+        "triangles": 72850,
+        "meshes": 15,
         "textures": 3,
         "dimensions": [
-          0.18320074462890626,
-          0.3976173686097118,
-          0.14373945196099858
+          0.20122252433816387,
+          0.3981932526734265,
+          0.18400668272297369
         ],
-        "sha256": "d00fbcef98fe622866660281a492cca907cf37b80a3bdd21965f4b07f3def890"
+        "sha256": "22b95a37774cd5630773214fb3c3bc846885c9f18885889facc090934a948b5a"
       }
     }
   },
@@ -422,16 +422,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/ronin-4d-default.glb",
-        "bytes": 192312,
-        "triangles": 49064,
-        "meshes": 22,
+        "bytes": 388012,
+        "triangles": 118408,
+        "meshes": 38,
         "textures": 2,
         "dimensions": [
-          0.20700080871582033,
-          0.20117052521367682,
-          0.3234415512084961
+          0.22567302616619814,
+          0.23393798876474078,
+          0.3592997301076549
         ],
-        "sha256": "217d195ef7709bdedd7985673db7a63100ab5841d7b89d945f46eeb276263e90"
+        "sha256": "501fafd69c4f40c190b7c2b78709ad71adba5ee224507df05562667469fee75a"
       }
     }
   },
