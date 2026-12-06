@@ -808,94 +808,269 @@ function guarded(spec: StudySpec, m: Mats) {
 
 function mobile(spec: StudySpec, m: Mats) {
   const root = new T.Group(), pro = spec.slug.endsWith('8p')
-  box(root, [33, 129, 32], [0, 70, 0], m.shell, 11)
-  box(root, [24, 89, 1], [0, 61, -16.1], m.dark, .4)
-  label(root, 'DJI', [12, 9], [0, 30, 16.2], '#363a3b')
-  if (pro) screen(root, 25, 32, [0, 108, 17], m, 'TRACK')
-  else box(root, [27, 17, 1.3], [0, 118, 16.3], m.dark, .5)
-  cylinder(root, 5.3, 3.2, [-4, pro ? 79 : 99, 17], m.dark, [Math.PI / 2, 0, 0])
-  ring(root, 4, .4, [-4, pro ? 79 : 99, 19], m.silver)
-  for (const [x, y] of [[9, pro ? 80 : 100], [9, pro ? 66 : 85]]) cylinder(root, 2.5, 1.1, [x, y, 17], y < 90 ? m.red : m.silver, [Math.PI / 2, 0, 0])
-  cylinder(root, 7, 7, [-19, 105, 0], m.black, [0, 0, Math.PI / 2])
-  for (let i=0;i<9;i++) box(root,[.9,65,.75],[(i-4)*2.4,63,-16.6],m.shell,.3)
+  // Contoured ergonomic smartphone gimbal handle with subtle palm swell & angled neck.
+  const grip = group(root, 'contoured-handle', [0, 0, 0], [-Math.PI / 2, 0, 0])
+  sectionShell(grip, [
+    [6, 12.2, -11.5, 11.5], [14, 15.0, -14.2, 14.2], [44, 15.6, -15.4, 14.8],
+    [80, 16.0, -15.8, 15.6], [116, 16.4, -15.4, 16.2], [130, 15.6, -14.6, 15.4], [136, 13.8, -13.0, 13.6],
+  ], m.shell, .54)
+  // Recessed rear elastomer grip pad + sculpted forefinger trigger.
+  box(root, [18, 72, 1.0], [0, 62, -15.3], m.dark, .6)
+  for (let i = -7; i <= 7; i++) box(root, [14, .55, .35], [0, 62 + i * 3.8, -15.8], m.black, .2)
+  box(root, [10, 16, 4.5], [0, 108, -15.8], m.black, 2.2, [.22, 0, 0])
+  // Bottom 1/4"-20 tripod foot & brushed metallic collar.
+  cylinder(root, 12.0, 6, [0, 3, 0], m.dark)
+  ring(root, 12.0, .4, [0, 6.2, 0], m.silver, [Math.PI / 2, 0, 0])
+  // Front control deck: flush OLED status panel, concave 5D joystick, crimson shutter & mode buttons, transparent DJI silkscreen.
+  label(root, 'DJI', [14, 5.4], [0, 31, 15.2], 'transparent', [0, 0, 0], false, '#cfd6da')
+  if (pro) screen(root, 23, 29, [0, 110, 16.0], m, 'TRACK', [0, 0, 0], 1.6)
+  else box(root, [24, 16, 1.2], [0, 116, 15.8], m.dark, 1.2)
+  cylinder(root, 5.2, 2.0, [-5.2, pro ? 80 : 98, 15.6], m.dark, [Math.PI / 2, 0, 0])
+  cylinder(root, 4.4, 2.4, [-5.2, pro ? 80 : 98, 16.2], m.black, [Math.PI / 2, 0, 0])
+  ring(root, 4.1, .42, [-5.2, pro ? 80 : 98, 17.5], m.silver)
+  cylinder(root, 3.0, 1.4, [7.6, pro ? 81 : 99, 15.8], m.red, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.1, 1.6, [7.6, pro ? 81 : 99, 16.1], m.black, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.6, 1.2, [7.6, pro ? 68 : 86, 15.7], m.dark, [Math.PI / 2, 0, 0])
+  ring(root, 2.5, .25, [7.6, pro ? 68 : 86, 16.3], m.silver)
+  // Left side knurled zoom/focus wheel.
+  cylinder(root, 6.4, 5.4, [-17.4, 104, 0], m.black, [0, 0, Math.PI / 2])
+  ring(root, 6.2, .35, [-20.1, 104, 0], m.silver, [0, Math.PI / 2, 0])
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI * 2 / 12
+    box(root, [4.6, .65, .55], [-17.4, 104 + Math.cos(a) * 6.4, Math.sin(a) * 6.4], m.dark, .2, [a, 0, 0])
+  }
+  // Smooth curved 3-axis folding gimbal arm + stepped anodized motor drums.
   const arm = group(root, 'three-axis-arm')
-  cylinder(arm, 17, 24, [0, 145, 0], m.dark); ring(arm, 17, .6, [0, 146, 0], m.silver, [Math.PI / 2, 0, 0])
-  beam(arm, [0, 154, 0], [39, 163, 0], 17, 18, m.shell)
-  cylinder(arm, 11, 21, [39, 163, 0], m.silver, [Math.PI / 2, 0, 0])
-  beam(arm, [41, 165, 0], [70, 226, 0], 13, 18, m.shell)
-  cylinder(arm, 17, 26, [65, 231, 0], m.dark, [0, 0, Math.PI / 2])
-  beam(arm, [56, 234, 0], [8, 248, 0], 12, 16, m.shell)
-  box(arm, [38, 25, 10], [0, 247, 7], m.black, 5)
-  for (const y of [214, 281]) box(arm, [28, 7, 19], [0, y, 13], m.shell, 2)
-  box(arm, [153, 72, 8], [0, 249, 19], m.black, 9)
-  screen(arm, 145, 66, [0, 249, 23.4], m, 'OSMO  MOBILE')
-  box(arm, [17, 10, 13], [0, 207, 18], m.shell, 3); lens(arm, 3.3, [2, 207, 25.4], m)
-  cylinder(root, 11, 6, [0, 4, 0], m.dark)
+  cylinder(arm, 16.2, 22, [0, 146, 0], m.dark)
+  ring(arm, 16.2, .55, [0, 138, 0], m.silver, [Math.PI / 2, 0, 0])
+  ring(arm, 16.2, .55, [0, 155, 0], m.silver, [Math.PI / 2, 0, 0])
+  const lowerCurve = new T.CatmullRomCurve3([
+    new T.Vector3(0, 155, 0),
+    new T.Vector3(24, 158, 0),
+    new T.Vector3(41, 166, 0),
+  ])
+  part(arm, new T.TubeGeometry(lowerCurve, 24, 7.2, 20, false), m.shell)
+  cylinder(arm, 11.5, 20, [41, 166, 0], m.dark, [Math.PI / 2, 0, 0])
+  ring(arm, 11.2, .5, [41, 166, 10.1], m.silver)
+  const upperCurve = new T.CatmullRomCurve3([
+    new T.Vector3(41, 166, 0),
+    new T.Vector3(58, 192, 0),
+    new T.Vector3(67, 230, 0),
+  ])
+  part(arm, new T.TubeGeometry(upperCurve, 28, 6.8, 20, false), m.shell)
+  cylinder(arm, 16.0, 23, [65, 232, 0], m.dark, [0, 0, Math.PI / 2])
+  ring(arm, 15.8, .55, [76.5, 232, 0], m.silver, [0, Math.PI / 2, 0])
+  const topCurve = new T.CatmullRomCurve3([
+    new T.Vector3(60, 235, 0),
+    new T.Vector3(34, 246, 1),
+    new T.Vector3(0, 248, 5),
+  ])
+  part(arm, new T.TubeGeometry(topCurve, 24, 6.0, 20, false), m.shell)
+  // Sculpted magnetic smartphone clamp gripping top & bottom edges cleanly.
+  cylinder(arm, 13.5, 6.5, [0, 248, 8.5], m.silver, [Math.PI / 2, 0, 0])
+  box(arm, [34, 24, 8], [0, 248, 10], m.black, 4.5)
+  for (const y of [210, 286]) {
+    box(arm, [28, 5.6, 17], [0, y, 16], m.silver, 2.0)
+    box(arm, [24, 2.4, 15], [0, y + (y > 248 ? -2.2 : 2.2), 16.5], m.dark, .8)
+  }
+  // Realistic titanium-framed flagship smartphone with edge-to-edge HUD + rear triple-camera island!
+  const titanium = m.silver.clone(); titanium.name = 'phone-titanium-frame'; titanium.color.set('#aeb5ba'); titanium.roughness = .24; titanium.metalness = .88
+  box(arm, [154, 73, 7.6], [0, 248, 19.2], titanium, 9.5)
+  box(arm, [150, 69, 7.9], [0, 248, 19.2], m.black, 8.6)
+  screen(arm, 146, 65, [0, 248, 22.4], m, 'OSMO  MOBILE', [0, 0, 0], 1.6)
+  // Rear triple-camera bump on back of smartphone.
+  box(arm, [26, 26, 2.8], [-51, 262, 14.4], m.dark, 4.5)
+  for (const [cx, cy] of [[-57, 268], [-57, 256], [-45, 262]]) lens(arm, 4.4, [cx, cy, 13.2], m, [0, Math.PI, 0], m.chrome)
+  // Sleek magnetic AI Tracking Module clipped cleanly below the phone clamp with recessed optics & fill light.
+  box(arm, [22, 11.5, 13.5], [0, 201.5, 19], m.dark, 3.2)
+  lens(arm, 3.6, [-4.2, 201.5, 25.6], m, [0, 0, 0], m.silver)
+  box(arm, [7.5, 5.0, .8], [5.2, 201.5, 25.8], m.white, 1.2)
+  sphere(arm, [.8, .8, .4], [0, 205.2, 25.8], m.green)
   return root
 }
 
 function rs(m: Mats) {
   const root = new T.Group()
-  for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3; beam(root, [0, 27, 0], [Math.sin(a) * 89, 4, Math.cos(a) * 89], 11, 12, m.shell) }
-  cylinder(root, 14, 142, [0, 101, 0], m.dark)
-  for (let i=0;i<15;i++) ring(root,14,.48,[0,61+i*5.8,0],m.shell,[Math.PI/2,0,0])
-  for (const y of [36, 46, 165]) ring(root, 14, .7, [0, y, 0], m.silver, [Math.PI / 2, 0, 0])
-  box(root, [41, 67, 39], [0, 204, 0], m.shell, 9)
-  screen(root, 28, 35, [0, 213, 20.6], m, 'RONIN  RS5')
-  cylinder(root, 4.4, 2, [-8, 184, 21], m.black, [Math.PI / 2, 0, 0]); cylinder(root, 2.7, 1.5, [8, 184, 21], m.red, [Math.PI / 2, 0, 0])
-  cylinder(root, 10, 9, [-24, 211, 0], m.dark, [0, 0, Math.PI / 2])
-  cylinder(root, 22, 29, [0, 250, 0], m.dark)
-  beam(root, [0, 263, 0], [70, 273, 0], 16, 27, m.shell)
-  beam(root, [70, 273, 0], [80, 366, 0], 15, 26, m.shell)
-  cylinder(root, 24, 29, [80, 372, 0], m.dark, [Math.PI / 2, 0, 0])
-  beam(root, [80, 372, 8], [0, 372, 8], 16, 22, m.shell)
-  beam(root, [0, 369, 8], [0, 357, 65], 14, 20, m.shell)
-  cylinder(root, 20, 27, [0, 358, 70], m.dark, [0, 0, Math.PI / 2])
-  box(root, [90, 6, 49], [27, 355, 70], m.black, 2)
-  for (const x of [-14, 0, 14, 28, 42, 56]) box(root, [1, .4, 5], [x, 358.4, 88], m.silver, .15)
-  for (const [x, y, z] of [[0, 249, 23], [80, 372, 16], [58, 350, 83]]) box(root, [9, 5, 3], [x, y, z], m.red, 1)
-  label(root, 'RONIN', [34, 8], [42, 275, 14], '#363a3b')
-  label(root, 'DJI', [17, 9], [0, 99, 14.4], '#141919')
+  const carbon = m.shell.clone(); carbon.name = 'rs5-carbon-arm'; carbon.color.set('#2c3136'); carbon.roughness = .34; carbon.metalness = .28
+  // Contoured 3-leg folding metal tripod with tapered legs & rubber non-slip feet.
+  cylinder(root, 15.5, 14, [0, 32, 0], m.black)
+  ring(root, 15.5, .45, [0, 38.5, 0], m.silver, [Math.PI / 2, 0, 0])
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3 + Math.PI / 6
+    const tip: V = [Math.sin(a) * 94, 4, Math.cos(a) * 94]
+    const leg = group(root, `tripod-leg-${i}`, [Math.sin(a) * 10, 29, Math.cos(a) * 10])
+    const delta = new T.Vector3(...tip).sub(new T.Vector3(Math.sin(a) * 10, 29, Math.cos(a) * 10))
+    leg.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), delta.clone().normalize())
+    const len = delta.length()
+    sectionShell(leg, [[0, 6.2, -5.5, 5.5], [len * .5, 5.2, -4.6, 4.6], [len - 6, 4.2, -3.6, 3.6], [len, 3.8, -3.4, 3.4]], m.shell, .55)
+    sphere(root, [4.6, 3.8, 4.6], tip, m.dark)
+  }
+  // Ergonomic BG30 battery grip with elastomer ribs, silver collars & crimson release latch.
+  cylinder(root, 15.2, 134, [0, 105, 0], m.dark)
+  for (let i = 0; i < 16; i++) ring(root, 15.3, .45, [0, 56 + i * 6.0, 0], m.black, [Math.PI / 2, 0, 0])
+  for (const y of [40, 168]) ring(root, 15.4, .65, [0, y, 0], m.silver, [Math.PI / 2, 0, 0])
+  box(root, [8, 5, 4], [0, 166, -15.5], m.red, 1.2)
+  label(root, 'DJI', [15, 5.8], [0, 102, 15.7], 'transparent', [0, 0, 0], false, '#cfd6da')
+  // Sculpted control head with 1.8" OLED touchscreen, concave 5D joystick, crimson record button & RSA NATO rails.
+  box(root, [42, 68, 39], [0, 206, 0], m.shell, 8.5)
+  screen(root, 27, 34, [0, 215, 19.6], m, 'RONIN  RS5', [0, 0, 0], 1.6)
+  cylinder(root, 4.6, 2.2, [-8.5, 185, 19.8], m.black, [Math.PI / 2, 0, 0])
+  ring(root, 4.3, .38, [-8.5, 185, 21.0], m.silver)
+  cylinder(root, 3.2, 1.5, [8.5, 185, 19.8], m.red, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.2, 1.8, [8.5, 185, 20.1], m.black, [Math.PI / 2, 0, 0])
+  // Front knurled focus dial wheel & rear sculpted trigger.
+  cylinder(root, 9.2, 8.0, [-23, 212, 0], m.black, [0, 0, Math.PI / 2])
+  ring(root, 9.0, .4, [-27.1, 212, 0], m.silver, [0, Math.PI / 2, 0])
+  for (let i = 0; i < 14; i++) {
+    const a = i * Math.PI * 2 / 14
+    box(root, [6.5, .75, .65], [-23, 212 + Math.cos(a) * 9.2, Math.sin(a) * 9.2], m.dark, .2, [a, 0, 0])
+  }
+  box(root, [11, 22, 6], [0, 204, -20.5], m.black, 2.5, [.2, 0, 0])
+  // Side RSA NATO rail mount.
+  box(root, [4.5, 32, 14], [22.2, 208, 0], m.black, 1.4)
+  for (const y of [199, 217]) cylinder(root, 1.8, 1.2, [24.6, y, 0], m.gold, [0, 0, Math.PI / 2])
+  // Stepped pan motor drum with crimson auto-lock switch.
+  cylinder(root, 22.5, 28, [0, 253, 0], m.dark)
+  ring(root, 22.5, .6, [0, 241, 0], m.silver, [Math.PI / 2, 0, 0])
+  ring(root, 22.5, .6, [0, 265, 0], m.silver, [Math.PI / 2, 0, 0])
+  box(root, [10, 5.2, 3.2], [0, 253, 22.4], m.red, 1.2)
+  // Curved carbon-fiber Roll Arm sweeping cleanly from Pan motor to Roll motor.
+  const panToRoll = new T.CatmullRomCurve3([
+    new T.Vector3(0, 266, 0),
+    new T.Vector3(56, 272, 0),
+    new T.Vector3(76, 286, 0),
+    new T.Vector3(82, 372, 0),
+  ])
+  part(root, new T.TubeGeometry(panToRoll, 40, 10.5, 20, false), carbon)
+  label(root, 'RONIN', [34, 6.2], [40, 273, 10.8], 'transparent', [0, 0, 0], false, '#d2d8dc')
+  // Roll motor drum with brushed chamfer ring & red axis-lock lever.
+  cylinder(root, 23.5, 30, [82, 374, 0], m.dark, [Math.PI / 2, 0, 0])
+  ring(root, 23.5, .65, [82, 374, 15.1], m.silver)
+  ring(root, 23.5, .65, [82, 374, -15.1], m.silver)
+  box(root, [10, 5.2, 3.2], [82, 374, 15.6], m.red, 1.2)
+  // Sculpted carbon-fiber Tilt Arm sweeping cleanly from Roll motor to Tilt motor.
+  const rollToTilt = new T.CatmullRomCurve3([
+    new T.Vector3(82, 374, 9),
+    new T.Vector3(34, 374, 9),
+    new T.Vector3(2, 370, 18),
+    new T.Vector3(0, 358, 70),
+  ])
+  part(root, new T.TubeGeometry(rollToTilt, 36, 9.2, 20, false), carbon)
+  // Tilt motor drum with brushed ring & fine-tune tension knob.
+  cylinder(root, 20.5, 26, [0, 358, 70], m.dark, [0, 0, Math.PI / 2])
+  ring(root, 20.5, .6, [-13.1, 358, 70], m.silver, [0, Math.PI / 2, 0])
+  cylinder(root, 7.5, 4.5, [-15.2, 358, 70], m.black, [0, 0, Math.PI / 2])
+  // Dual-layer Arca-Swiss + Manfrotto machined quick-release camera plate with ruler ticks, knob & red lock!
+  box(root, [94, 7.5, 52], [32, 353, 70], m.black, 2.2)
+  box(root, [84, 5.0, 42], [32, 359, 70], m.dark, 1.6)
+  for (let i = 0; i < 9; i++) box(root, [1.0, .4, 5.5], [-4 + i * 9, 361.7, 86], m.silver, .15)
+  cylinder(root, 5.5, 6.0, [79, 353, 86], m.silver, [Math.PI / 2, 0, 0])
+  box(root, [11, 5.2, 3.2], [58, 351, 96.4], m.red, 1.2)
   return root
 }
 
 function cinema(m: Mats) {
   const root = new T.Group()
-  sectionShell(root,[[-88,44,21,117],[-82,53,16,126],[-44,55,16,130],
-    [8,55,16,126],[41,52,20,120],[57,42,27,111],[63,32,34,102]],m.shell,.44)
-  box(root, [93, 97, 36], [0, 72, -104], m.dark, 5)
-  slots(root, [57, 69, 0], 22, 70, m, [0, Math.PI / 2, 0], 3.6)
-  box(root, [2, 68, 85], [-57, 76, 0], m.black, .6)
-  for (let i = 0; i < 12; i++) cylinder(root, 3.2, 1.7, [-59, 56 + Math.floor(i / 4) * 14, -31 + i % 4 * 17], i === 1 ? m.red : m.silver, [0, 0, Math.PI / 2])
-  for (const side of [-1, 1]) {
-    beam(root, [side * 59, 72, 0], [side * 89, 100, 14], 11, 16, m.silver)
-    box(root, [27, 77, 32], [side * 90, 74, 13], m.dark, 10)
-    cylinder(root, 5, 2, [side * 90, 101, 30], m.red, [Math.PI / 2, 0, 0])
+  const carbon = m.shell.clone(); carbon.name = 'ronin4d-carbon-chassis'; carbon.color.set('#31363b'); carbon.roughness = .36; carbon.metalness = .28
+  // Architectural CNC-machined cinema camera body (clean chamfered block, zero floating artifacts!).
+  box(root, [104, 110, 146], [0, 74, -14], carbon, 10)
+  // Recessed dark carbon-fiber side panels + properly bounded side cooling louver bay (zero stray lines!).
+  box(root, [2.2, 74, 104], [52.2, 74, -14], m.dark, 2.5)
+  slots(root, [53.4, 74, -14], 14, 62, m, [0, Math.PI / 2, 0], 3.8)
+  // Operator-left cinema control deck with recessed backlit buttons, rotary ND/ISO wheel & SDI ports.
+  box(root, [2.4, 76, 106], [-52.2, 74, -14], m.black, 2.5)
+  for (let i = 0; i < 12; i++) {
+    cylinder(root, 2.8, 1.8, [-53.8, 55 + Math.floor(i / 4) * 14, -44 + (i % 4) * 16], i === 1 ? m.red : m.silver, [0, 0, Math.PI / 2])
   }
-  beam(root, [0, 119, 43], [0, 151, 37], 13, 16, m.black); beam(root, [0, 151, 37], [0, 151, -51], 15, 14, m.dark)
-  beam(root, [0, 145, -40], [0, 182, -51], 8, 8, m.silver)
-  screen(root, 91, 59, [0, 188, -53], m, 'RONIN  4D', [-.15, 0, 0])
-  const camera = group(root, 'four-axis-camera', [0, 100, 101])
-  for (const side of [-1,1]) {
-    const x = side*43
-    beam(root,[x,36,43],[x,79,98],10,12,m.shell)
-    beam(root,[x,48,40],[x,91,95],8,8,m.dark)
-    for (const [y,z] of [[42,42],[85,97]]) {
-      cylinder(root,10.4,7,[x,y,z],m.dark,[0,0,Math.PI/2])
-      cylinder(root,5.4,1,[x+side*3.7,y,z],m.silver,[0,0,Math.PI/2])
+  cylinder(root, 8.2, 3.5, [-54.2, 86, 18], m.dark, [0, 0, Math.PI / 2])
+  ring(root, 8.0, .4, [-56.0, 86, 18], m.silver, [0, Math.PI / 2, 0])
+  // Rear TB50 cinema battery pack + 4 glowing charge LEDs + transparent DJI RONIN 4D silkscreen.
+  box(root, [88, 96, 36], [0, 72, -102], m.dark, 6)
+  box(root, [74, 82, 4], [0, 72, -119], m.black, 3)
+  for (let i = 0; i < 4; i++) cylinder(root, 1.3, .8, [-9 + i * 6, 39, -121.2], m.green, [Math.PI / 2, 0, 0])
+  label(root, 'DJI  RONIN 4D', [64, 10], [0, 96, -121.3], 'transparent', [0, Math.PI, 0], false, '#d2d8dc')
+  // Rubberized bottom baseplate with 4 anti-slip cinema feet (cleanly grounded at Y=0).
+  box(root, [94, 8, 134], [0, 15, -14], m.black, 3)
+  for (const sx of [-38, 38]) for (const sz of [-66, 36]) cylinder(root, 8, 11, [sx, 5.5, sz], m.dark)
+  // Sculpted Dual Cinema Handgrips on angled rosette arms with wrist contour, thumbwheel & red REC button.
+  for (const side of [-1, 1]) {
+    cylinder(root, 12, 6, [side * 54, 72, -6], m.silver, [0, 0, Math.PI / 2])
+    beam(root, [side * 55, 72, -6], [side * 94, 88, 14], 12, 15, m.black)
+    cylinder(root, 8.5, 16, [side * 94, 88, 14], m.silver, [0, 0, Math.PI / 2])
+    // Contoured pistol-style cinema grip with ribbed elastomer wrap.
+    const grip = group(root, `cinema-handgrip-${side}`, [side * 98, 72, 14], [.14, 0, side * -.08])
+    box(grip, [26, 86, 32], [0, -10, 0], m.dark, 9.5)
+    for (let i = -5; i <= 5; i++) box(grip, [27.0, 1.2, 24], [0, -14 + i * 5.2, 0], m.black, .5)
+    // Upper thumb control deck: crimson record button + silver scroll wheel.
+    cylinder(grip, 4.6, 2.2, [0, 24, 16.2], m.red, [Math.PI / 2, 0, 0])
+    cylinder(grip, 4.2, 2.0, [side * -6, 10, 16.2], m.silver, [Math.PI / 2, 0, 0])
+  }
+  // Sleek CNC Top Carrying Handle on NATO rail (solid front & rear pillars — zero clipping!).
+  box(root, [30, 5, 110], [0, 131, -14], m.black, 1.5)
+  beam(root, [0, 132, 32], [0, 164, 24], 15, 18, m.black)
+  beam(root, [0, 132, -56], [0, 164, -52], 14, 16, m.black)
+  box(root, [18, 15, 92], [0, 166, -14], m.dark, 5)
+  box(root, [20, 10, 62], [0, 166, -14], m.black, 3)
+  // Articulated High-Bright Main Monitor mounted cleanly BEHIND its rear casing (mathematically ZERO screen clipping!).
+  const monY = 204, monZ = -34
+  beam(root, [0, 170, -48], [0, monY, -46], 9, 9, m.silver)
+  cylinder(root, 7.5, 14, [0, monY, -45.5], m.dark, [0, 0, Math.PI / 2])
+  box(root, [24, 20, 8], [0, monY, -41.5], m.black, 2.5)
+  // Screen center at z = -35.5 (back at -37.5, front glass at -33.5) — bracket stays strictly at z <= -37.5!
+  screen(root, 96, 60, [0, monY, monZ], m, 'RONIN  4D', [-.14, 0, 0], 4.0)
+  // Iconic 4-Axis Active Z-Axis Spring-Damped Gimbal Boom (twin CNC parallel linkages + central damper cylinder).
+  for (const side of [-1, 1]) {
+    const x = side * 44
+    beam(root, [x, 42, 46], [x, 86, 108], 10, 12, carbon)
+    beam(root, [x, 58, 42], [x, 102, 104], 8, 9, m.dark)
+    for (const [y, z] of [[42, 46], [58, 42], [86, 108], [102, 104]]) {
+      cylinder(root, 8.8, 7, [x, y, z], m.dark, [0, 0, Math.PI / 2])
+      ring(root, 8.4, .55, [x + side * 3.6, y, z], m.red, [0, Math.PI / 2, 0])
+      cylinder(root, 4.4, 7.6, [x, y, z], m.silver, [0, 0, Math.PI / 2])
     }
   }
-  box(camera, [87, 76, 70], [0, 0, 0], m.dark, 12)
-  cylinder(camera, 35, 71, [0, 0, 48], m.black, [Math.PI / 2, 0, 0])
-  for (const z of [24, 33, 53, 73]) ring(camera, 35, 1.5, [0, 0, z], m.silver)
-  lens(camera, 34, [0, 0, 85], m)
-  // Hollow four-sided matte box: the lens sits behind the lip.
-  for (const side of [-1,1]) {
-    box(camera,[3.2,78,21],[side*47,0,89],m.black,1.2,[0,side*.21,0])
-    box(camera,[94,3.2,21],[0,side*38,89],m.black,1.2,[-side*.15,0,0])
+  // Central Z-axis hydraulic/spring tension strut.
+  beam(root, [0, 50, 52], [0, 92, 104], 12, 12, m.black)
+  for (let i = 0; i < 6; i++) {
+    const t = .22 + i * .11
+    ring(root, 8.2, 1.1, [0, 50 + (92 - 50) * t, 52 + (104 - 52) * t], m.silver, [.68, 0, 0])
   }
-  box(camera, [47, 23, 34], [0, 55, 38], m.shell, 5); lens(camera, 6, [10, 55, 56], m)
-  label(root, 'DJI  RONIN 4D', [67, 13], [0, 108, -123], '#141919', [0, Math.PI, 0])
+  // Zenmuse X9 4-Axis Cinema Camera Head + Geared DL Prime Lens + One-Piece Flared Matte Box + LiDAR Module!
+  const camera = group(root, 'four-axis-camera', [0, 98, 114])
+  box(camera, [84, 76, 68], [0, 0, 0], m.dark, 11)
+  box(camera, [88, 14, 52], [0, 0, -2], m.black, 4)
+  // Geared cinema prime lens barrel with brushed focus/iris gear rings & crimson index line.
+  cylinder(camera, 34, 72, [0, 0, 48], m.black, [Math.PI / 2, 0, 0])
+  for (const z of [22, 34, 54, 72]) {
+    ring(camera, 34.4, 1.3, [0, 0, z], z === 34 ? m.red : m.silver)
+  }
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI * 2 / 24
+    box(camera, [1.5, 1.6, 8], [Math.cos(a) * 35.4, Math.sin(a) * 35.4, 54], m.dark, .3, [0, 0, a])
+  }
+  lens(camera, 33, [0, 0, 84], m, [0, 0, 0], m.chrome)
+  // Seamless one-piece hollow cinema Matte Box (ExtrudeGeometry — ZERO corner gaps!) + top French flag!
+  const mbOuter = new T.Shape()
+  const mw = 52, mh = 41, mr = 4
+  mbOuter.moveTo(-mw + mr, -mh); mbOuter.lineTo(mw - mr, -mh); mbOuter.quadraticCurveTo(mw, -mh, mw, -mh + mr)
+  mbOuter.lineTo(mw, mh - mr); mbOuter.quadraticCurveTo(mw, mh, mw - mr, mh); mbOuter.lineTo(-mw + mr, mh)
+  mbOuter.quadraticCurveTo(-mw, mh, -mw, mh - mr); mbOuter.lineTo(-mw, -mh + mr); mbOuter.quadraticCurveTo(-mw, -mh, -mw + mr, -mh)
+  const mbInner = new T.Path()
+  const iw = 47.5, ih = 36.5, ir = 3
+  mbInner.moveTo(-iw + ir, -ih); mbInner.lineTo(iw - ir, -ih); mbInner.quadraticCurveTo(iw, -ih, iw, -ih + ir)
+  mbInner.lineTo(iw, ih - ir); mbInner.quadraticCurveTo(iw, ih, iw - ir, ih); mbInner.lineTo(-iw + ir, ih)
+  mbInner.quadraticCurveTo(-iw, ih, -iw, ih - ir); mbInner.lineTo(-iw, -ih + ir); mbInner.quadraticCurveTo(-iw, -ih, -iw + ir, -ih)
+  mbOuter.holes.push(mbInner)
+  part(camera, new T.ExtrudeGeometry(mbOuter, { depth: 22, bevelEnabled: true, bevelSize: .8, bevelThickness: .8, bevelSegments: 2, curveSegments: 12 }), m.black, [0, 0, 80])
+  // Hinged top carbon French flag above matte box.
+  box(camera, [104, 2.2, 24], [0, 44, 112], carbon, .8, [-.26, 0, 0])
+  // LiDAR Rangefinder Module cleanly mounted atop X9 via CNC bridge bracket with dual optical windows.
+  box(camera, [16, 16, 20], [0, 44, 26], m.black, 2.5)
+  box(camera, [52, 22, 32], [0, 56, 36], carbon, 5)
+  box(camera, [44, 12, 2], [0, 56, 51.6], m.black, 2.4)
+  box(camera, [46, 1.4, 1.2], [0, 64.5, 51.8], m.red, .5)
+  lens(camera, 5.4, [-10, 56, 52.6], m, [0, 0, 0], m.silver)
+  lens(camera, 5.4, [10, 56, 52.6], m, [0, 0, 0], m.silver)
   return root
 }
 
