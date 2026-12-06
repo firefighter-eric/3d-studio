@@ -23,7 +23,7 @@ export interface RaceRecord {time:number;lap:number;position:number;date:string;
 const LAP_COUNT=3,CHECKS_PER_LAP=12,STEP=1/120
 export const RACE_LAPS=LAP_COUNT
 export class RaceSimulation {
-  status:RaceStatus='ready'; previousStatus:RaceStatus='racing'; time=0; countdown=3;accumulator=0; frame=0;sequence=0;events:RaceEvent[]=[]; racers:Racer[]=[];pickups:RacePickup[]=[];pulse=0;cameraMode=0;autoThrottle=true;seed=2431
+  status:RaceStatus='ready'; previousStatus:RaceStatus='racing'; time=0; countdown=3;accumulator=0; frame=0;sequence=0;events:RaceEvent[]=[]; racers:Racer[]=[];pickups:RacePickup[]=[];pulse=0;pulseX=0;pulseZ=0;cameraMode=0;autoThrottle=true;seed=2431
   constructor(public car:CarId='formula-r1',public difficulty:RaceDifficulty='casual'){this.prepare()}
   get player(){return this.racers[0]}
   get position(){return this.standings().findIndex(r=>r.id===0)+1}
@@ -31,7 +31,7 @@ export class RaceSimulation {
   get lastEvent(){return [...this.events].reverse().find(e=>e.racer===0)}
   random(){this.seed=(this.seed*1664525+1013904223)>>>0;return this.seed/4294967296}
   prepare(){
-    this.status='ready';this.time=0;this.countdown=3;this.accumulator=0;this.frame=0;this.events=[];this.sequence=0;this.seed=2431;this.pulse=0
+    this.status='ready';this.time=0;this.countdown=3;this.accumulator=0;this.frame=0;this.events=[];this.sequence=0;this.seed=2431;this.pulse=0;this.pulseX=0;this.pulseZ=0
     const grid=[[-16,-2.5],[-4,-2.5],[-4,2.5],[-10,-2.5],[-10,2.5],[-16,2.5]]
     this.racers=grid.map(([s,offset],i)=>{const p=trackAt(s,offset);return {id:i,name:['你','海盐','阿洛','逐风','柠檬','蓝调'][i],car:i===0?this.car:CAR_SPECS[(i+1)%3].id,x:p.x,z:p.z,yaw:Math.atan2(p.tx,p.tz),vx:0,vz:0,speed:0,steer:0,trackIndex:p.index,trackS:p.s,offset,progress:s,checks:0,lapTimes:[],lapStart:0,finishTime:null,nitro:1,boost:0,drifting:false,driftCharge:0,driftAwards:0,item:null,shield:0,slow:0,hit:0,recovery:0,wrongWay:0,offroad:false,padCooldown:0,itemCooldown:1+i,resets:0,boostsUsed:0,itemsUsed:0}})
     this.pickups=PICKUP_PROGRESS.flatMap((s,i)=>[-4.5,0,4.5].map((offset,j)=>({id:i*3+j,s,offset,cooldown:0})))
@@ -91,7 +91,7 @@ export class RaceSimulation {
     if(item==='pulse'){
       const target=this.racers.filter(other=>other.id!==r.id&&other.finishTime===null&&other.progress>r.progress&&other.progress-r.progress<45).sort((a,b)=>a.progress-b.progress)[0]
       if(target&&target.shield<=0){target.slow=2.4;target.speed*=.58;this.emit('hit','受到脉冲干扰',target.id)}
-      this.pulse=1;this.emit('item',target?target.shield>0?'对手护盾挡住了脉冲':`脉冲命中 ${target.name}`:'脉冲释放 · 前方没有目标',r.id)
+      this.pulse=1;this.pulseX=r.x;this.pulseZ=r.z;this.emit('item',target?target.shield>0?'对手护盾挡住了脉冲':`脉冲命中 ${target.name}`:'脉冲释放 · 前方没有目标',r.id)
     }
   }
   drive(r:Racer,input:RaceInput,dt:number){
@@ -158,5 +158,5 @@ export class RaceSimulation {
 }
 const RECORD_KEY='form-space.racing-records.v1'
 export function readRaceRecords():RaceRecord[]{try{const list:unknown=JSON.parse(localStorage.getItem(RECORD_KEY)||'[]');return Array.isArray(list)?list.filter((r):r is RaceRecord=>!!r&&CAR_SPECS.some(c=>c.id===r.car)&&['casual','sport'].includes(r.difficulty)&&Number.isFinite(r.time)&&r.time>0&&r.time<=240&&Number.isFinite(r.lap)&&r.lap>0&&r.lap<=r.time&&Number.isInteger(r.position)&&r.position>=1&&r.position<=6&&typeof r.date==='string').slice(0,18):[]}catch{return[]}}
-export function saveRaceRecord(record:RaceRecord){try{const list=readRaceRecords().filter(r=>r.car!==record.car||r.difficulty!==record.difficulty);const existing=readRaceRecords().find(r=>r.car===record.car&&r.difficulty===record.difficulty);list.push(existing&&existing.time<record.time?existing:record);localStorage.setItem(RECORD_KEY,JSON.stringify(list))}catch{/* Gameplay works without storage. */}}
+export function saveRaceRecord(record:RaceRecord){try{const records=readRaceRecords();const existing=records.find(r=>r.car===record.car&&r.difficulty===record.difficulty);const list=records.filter(r=>r.car!==record.car||r.difficulty!==record.difficulty);list.push(existing&&existing.time<record.time?existing:record);localStorage.setItem(RECORD_KEY,JSON.stringify(list))}catch{/* Gameplay works without storage. */}}
 export function raceTime(seconds:number){const minutes=Math.floor(seconds/60),s=(seconds%60).toFixed(2).padStart(5,'0');return `${String(minutes).padStart(2,'0')}:${s}`}

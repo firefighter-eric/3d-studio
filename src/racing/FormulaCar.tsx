@@ -1,9 +1,7 @@
-import { useMemo } from 'react'
-import { useGLTF } from '@react-three/drei'
+import { useManagedGLTF } from '../components/useManagedGLTF'
 import type { CarId } from './cars'
 
 export function FormulaCar({ id }: { id: CarId }) {
-  const { scene } = useGLTF(`/models/${id}.glb`)
-  const car = useMemo(() => scene.clone(true), [scene])
+  const { clone: car } = useManagedGLTF(`/models/${id}.glb`)
   return <primitive object={car} dispose={null} />
 }

@@ -3,17 +3,19 @@ import { Check, X } from 'lucide-react'
 import { assets, assetById, createInstances, MAX_ADDITIONS, readAdditions, saveAdditions } from './data/catalog'
 import type { AssetId, SceneInstance } from './data/catalog'
 import { OrbitLogo } from './components/Interface'
-import { GameLibrary, SceneLibrary } from './pages/Libraries'
 import { ModelLibrary } from './pages/ModelLibrary'
 import { modelLibraryHash, readModelFilters } from './data/model-library'
 import type { ModelLibraryState } from './data/model-library'
-import { ModelWorkspace, SceneWorkspace } from './pages/Workspaces'
-import { FlightGame } from './pages/FlightGame'
-import { RacingGame } from './pages/RacingGame'
 import { isCarId } from './racing/cars'
 import type { CarId } from './racing/cars'
 
 const Animations = lazy(() => import('./pages/Animations'))
+const ModelWorkspace = lazy(() => import('./pages/Workspaces').then(m => ({ default: m.ModelWorkspace })))
+const SceneWorkspace = lazy(() => import('./pages/Workspaces').then(m => ({ default: m.SceneWorkspace })))
+const SceneLibrary = lazy(() => import('./pages/Libraries').then(m => ({ default: m.SceneLibrary })))
+const GameLibrary = lazy(() => import('./pages/Libraries').then(m => ({ default: m.GameLibrary })))
+const FlightGame = lazy(() => import('./pages/FlightGame').then(m => ({ default: m.FlightGame })))
+const RacingGame = lazy(() => import('./pages/RacingGame').then(m => ({ default: m.RacingGame })))
 type Tab = 'models' | 'scenes' | 'animations' | 'games'
 type Route = { tab: Tab; detail?: string }
 const tabLabels: Record<Tab, string> = { models: '模型', scenes: '场景', animations: '动画', games: '游戏' }
@@ -79,13 +81,15 @@ export default function App() {
     <header className="site-header"><div className="header-inner"><button className="brand" aria-label="3D Studio 首页" onClick={() => navigate('models')}><OrbitLogo /><strong>3D Studio</strong></button><nav aria-label="主导航">{(['models', 'scenes', 'animations', 'games'] as Tab[]).map(tab => <button key={tab} aria-current={route.tab === tab ? 'page' : undefined} className={route.tab === tab ? 'active' : ''} onClick={() => navigate(tab)}>{tabLabels[tab]}</button>)}</nav><span className="header-tagline">你的三维游乐场<span className="header-orbit" /></span></div></header>
     <main id="main-content" tabIndex={-1} className={`main-content ${route.detail ? 'detail-main' : ''}`}>
       {route.tab === 'models' && !route.detail && <ModelLibrary selected={selected} toggleSelection={toggleSelection} viewModel={viewModel} addSelected={() => addAssets()} filters={modelFilters} updateFilters={updateModelFilters} restoreFocus={lastViewedModel.current} />}
-      {route.tab === 'models' && route.detail && <ModelWorkspace key={route.detail} id={route.detail as AssetId} selected={selected.includes(route.detail as AssetId)} toggleSelection={() => toggleSelection(route.detail as AssetId)} back={() => navigate('models')} play={()=>isCarId(route.detail!)?playRace(route.detail! as CarId):play()} add={() => addAssets([route.detail as AssetId])} />}
-      {route.tab === 'scenes' && !route.detail && <SceneLibrary additions={additions} enter={() => navigate('scenes', 'moonbase')} goModels={() => navigate('models')} />}
-      {route.tab === 'scenes' && route.detail && <SceneWorkspace additions={additions} selected={selected} toggleSelection={toggleSelection} addSelected={() => addAssets()} undo={() => { setAdditions(current => current.slice(0, -1)); notify('已撤销最后加入的模型。') }} clear={() => { setAdditions([]); notify('已清空新增模型，基地初始布局已保留。') }} back={() => navigate('scenes')} goModels={() => navigate('models')} />}
-      {route.tab === 'games' && !route.detail && <GameLibrary playGame={play} playRace={()=>playRace()} viewModel={viewModel} />}
-      {route.tab === 'animations' && <Suspense fallback={<p role="status">正在准备动画模块…</p>}><Animations detail={route.detail} enter={detail => navigate('animations', detail)} back={() => navigate('animations')} /></Suspense>}
-      {route.tab === 'games' && route.detail==='starflight' && <FlightGame back={() => navigate('games')} viewModel={() => viewModel('rocket')} />}
-      {route.tab === 'games' && route.detail==='azure-circuit' && <RacingGame back={()=>navigate('games')} viewModel={viewModel} initialCar={raceCar}/>}
+      <Suspense fallback={<p className="route-loading" role="status"><span />正在加载模块…</p>}>
+        {route.tab === 'models' && route.detail && <ModelWorkspace key={route.detail} id={route.detail as AssetId} selected={selected.includes(route.detail as AssetId)} toggleSelection={() => toggleSelection(route.detail as AssetId)} back={() => navigate('models')} play={()=>isCarId(route.detail!)?playRace(route.detail! as CarId):play()} add={() => addAssets([route.detail as AssetId])} />}
+        {route.tab === 'scenes' && !route.detail && <SceneLibrary additions={additions} enter={() => navigate('scenes', 'moonbase')} goModels={() => navigate('models')} />}
+        {route.tab === 'scenes' && route.detail && <SceneWorkspace additions={additions} selected={selected} toggleSelection={toggleSelection} addSelected={() => addAssets()} undo={() => { setAdditions(current => current.slice(0, -1)); notify('已撤销最后加入的模型。') }} clear={() => { setAdditions([]); notify('已清空新增模型，基地初始布局已保留。') }} back={() => navigate('scenes')} goModels={() => navigate('models')} />}
+        {route.tab === 'games' && !route.detail && <GameLibrary playGame={play} playRace={()=>playRace()} viewModel={viewModel} />}
+        {route.tab === 'animations' && <Animations detail={route.detail} enter={detail => navigate('animations', detail)} back={() => navigate('animations')} />}
+        {route.tab === 'games' && route.detail==='starflight' && <FlightGame back={() => navigate('games')} viewModel={() => viewModel('rocket')} />}
+        {route.tab === 'games' && route.detail==='azure-circuit' && <RacingGame back={()=>navigate('games')} viewModel={viewModel} initialCar={raceCar}/>}
+      </Suspense>
     </main>
     <footer className="site-footer"><span>3D Studio</span><span>让想象，成为可以触碰的世界。</span></footer>
     {toast && <div className="toast" role="status"><Check size={18} /><span>{toast}</span><button aria-label="关闭提示" onClick={() => setToast('')}><X size={15} /></button></div>}

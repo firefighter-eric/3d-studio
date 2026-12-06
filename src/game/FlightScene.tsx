@@ -1,9 +1,9 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Basalt } from '../components/Models'
-import { CanvasBoundary, StudioLights } from '../components/StudioCanvas'
+import { CanvasBoundary, ContextLossGuard, StudioLights } from '../components/StudioCanvas'
 import { EnemyShip, PlayerShip } from './Ships'
 import { PICKUP_COLORS } from './simulation'
 import type { Bullet, FlightInput, FlightSnapshot, FlightSimulation, PickupKind, CombatEvent } from './simulation'
@@ -20,7 +20,7 @@ function Starfield({ simulation }: { simulation?: FlightSimulation }) {
 }
 function CombatLights() { return <><ambientLight intensity={1.1} color="#b8d3e6" /><directionalLight position={[-3,5,9]} intensity={3.8} color="#e2f1ff" /><directionalLight position={[4,-5,6]} intensity={1.6} color="#ffc9a0" /></> }
 export function FlightPreview() {
-  return <CanvasBoundary><Canvas camera={{position:[0,0,10],fov:38}} dpr={[1,1.5]} frameloop="demand" gl={{antialias:true,alpha:true,preserveDrawingBuffer:true}} aria-label="星际穿行战斗机与敌舰三维预览"><Suspense fallback={null}>
+  return <CanvasBoundary><Canvas camera={{position:[0,0,10],fov:38}} dpr={[1,1.5]} frameloop="demand" gl={{antialias:true,alpha:true,preserveDrawingBuffer:import.meta.env.DEV}} aria-label="星际穿行战斗机与敌舰三维预览"><Suspense fallback={null}>
     <StudioLights /><Starfield /><group position={[.4,-.45,.4]} rotation={[.18,-.22,-.45]} scale={2.8}><PlayerShip /></group>
     <group position={[-1.7,1.65,-1.5]} rotation={[.12,.15,.25]} scale={1.2}><EnemyShip kind="interceptor" /></group>
     <group position={[2.4,1.3,-2.7]} rotation={[.05,-.1,-.2]} scale={.9}><EnemyShip kind="frigate" /></group>
@@ -33,19 +33,20 @@ function FlightCamera({ simulation, reducedMotion }: {simulation:FlightSimulatio
   useFrame(()=>{const s=reducedMotion||simulation.status!=='playing'?0:simulation.shake*.09;camera.position.x=Math.sin(simulation.elapsed*87)*s;camera.position.y=Math.cos(simulation.elapsed*69)*s})
   return null
 }
-const letterTextures=new Map<PickupKind,THREE.CanvasTexture>()
-function pickupTexture(kind:PickupKind) {
-  if(letterTextures.has(kind))return letterTextures.get(kind)!
-  const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d')!
-  const color=PICKUP_COLORS[kind];ctx.translate(64,64);ctx.beginPath()
-  for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/6;const x=Math.cos(a)*53,y=Math.sin(a)*53;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}
-  ctx.closePath();ctx.fillStyle='#081723';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=color;ctx.stroke()
-  ctx.shadowColor=color;ctx.shadowBlur=12;ctx.fillStyle=color;ctx.font='bold 61px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(({spread:'S',laser:'L',missile:'M',repair:'+',bomb:'B'})[kind],0,3)
-  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;letterTextures.set(kind,texture);return texture
+function createPickupTextures(): Record<PickupKind, THREE.CanvasTexture> {
+  const entries = (['spread', 'laser', 'missile', 'repair', 'bomb'] as const).map((kind) => {
+    const canvas = document.createElement('canvas'); canvas.width = 128; canvas.height = 128; const ctx = canvas.getContext('2d')!
+    const color = PICKUP_COLORS[kind]; ctx.translate(64, 64); ctx.beginPath()
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 6; const x = Math.cos(a) * 53, y = Math.sin(a) * 53; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y) }
+    ctx.closePath(); ctx.fillStyle = '#081723'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = color; ctx.stroke()
+    ctx.shadowColor = color; ctx.shadowBlur = 12; ctx.fillStyle = color; ctx.font = 'bold 61px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(({ spread: 'S', laser: 'L', missile: 'M', repair: '+', bomb: 'B' })[kind], 0, 3)
+    const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace
+    return [kind, texture] as const
+  })
+  return Object.fromEntries(entries) as Record<PickupKind, THREE.CanvasTexture>
 }
-function PickupMesh({kind}:{kind:PickupKind}) {
-  const map=useMemo(()=>pickupTexture(kind),[kind])
-  return <><mesh position={[0,0,.2]}><planeGeometry args={[.94,.94]} /><meshBasicMaterial map={map} transparent toneMapped={false} depthWrite={false} /></mesh><mesh><torusGeometry args={[.56,.02,6,36]} /><meshBasicMaterial color={PICKUP_COLORS[kind]} transparent opacity={.6} toneMapped={false} /></mesh></>
+function PickupMesh({ kind, textures }: { kind: PickupKind; textures: Record<PickupKind, THREE.CanvasTexture> }) {
+  return <><mesh position={[0,0,.2]}><planeGeometry args={[.94,.94]} /><meshBasicMaterial map={textures[kind]} transparent toneMapped={false} depthWrite={false} /></mesh><mesh><torusGeometry args={[.56,.02,6,36]} /><meshBasicMaterial color={PICKUP_COLORS[kind]} transparent opacity={.6} toneMapped={false} /></mesh></>
 }
 const bulletColors:Record<Bullet['kind'],string>={pulse:'#e2fac5',spread:'#ffc47b',laser:'#80eaff',missile:'#d7b1ff',hostile:'#ff6d52',plasma:'#ffb08a'}
 function BulletPool({pool,hostile=false}:{pool:Bullet[];hostile?:boolean}) {
@@ -91,14 +92,17 @@ function Scenery({simulation}:{simulation:FlightSimulation}) {
   useFrame(()=>{for(let i=0;i<8;i++){const r=rocks.current[i];if(!r)continue;r.position.y=12-((simulation.elapsed*.8+i*3.7)%26);r.rotation.z=i+simulation.elapsed*.04}})
   return <group>{Array.from({length:8},(_,i)=><group ref={g=>{rocks.current[i]=g}} key={i} position={[(i%2?1:-1)*(6.35+(i%3)*.35),i*3-10,-4]} rotation={[.4,i,.3]} scale={.7+i%3*.3}><Basalt dark /></group>)}</group>
 }
-interface WorldProps { simulation:FlightSimulation;input:MutableRefObject<FlightInput>;onSnapshot:(s:FlightSnapshot)=>void;onEvents:(events:CombatEvent[])=>void;reducedMotion:boolean;onPerformance?:(fps:number,draws:number)=>void }
-function FlightWorld({simulation,input,onSnapshot,onEvents,reducedMotion,onPerformance}:WorldProps) {
+interface WorldProps { simulation:FlightSimulation;input:MutableRefObject<FlightInput>;onSnapshot:(s:FlightSnapshot)=>void;onEvents:(events:CombatEvent[])=>void;reducedMotion:boolean;onPerformance?:(fps:number,draws:number)=>void;onFlash?:(opacity:number)=>void }
+function FlightWorld({simulation,input,onSnapshot,onEvents,reducedMotion,onPerformance,onFlash}:WorldProps) {
   const ship=useRef<THREE.Group>(null),shield=useRef<THREE.Mesh>(null),hitbox=useRef<THREE.Mesh>(null),enemies=useRef<(THREE.Group|null)[]>([]),pickups=useRef<(THREE.Group|null)[]>([]),flashes=useRef<(THREE.Mesh|null)[]>([]),laser=useRef<THREE.Group>(null),beams=useRef<(THREE.Group|null)[]>([])
   const accumulator=useRef(0),hudTime=useRef(0),lastStatus=useRef(simulation.status),performanceTime=useRef(0),frames=useRef(0)
+  const pickupTextures=useMemo(createPickupTextures,[])
+  useEffect(()=>()=>Object.values(pickupTextures).forEach(texture=>texture.dispose()),[pickupTextures])
   const {gl}=useThree()
   useFrame((_,delta)=>{
     if(simulation.status==='playing') {accumulator.current+=Math.min(delta,.1);while(accumulator.current>=1/120){simulation.step(1/120,input.current);accumulator.current-=1/120}} else accumulator.current=0
     onEvents(simulation.drainEvents())
+    onFlash?.(reducedMotion?0:Math.max(0,simulation.flash-.3)*.8)
     if(ship.current){ship.current.position.set(simulation.status==='ready'?2.1:simulation.x,simulation.status==='ready'?3.3:simulation.y,0);ship.current.scale.setScalar(simulation.status==='ready'?2.5:1);ship.current.rotation.set(0,simulation.status==='ready'?-.22:simulation.bank*.7,simulation.status==='ready'?-.4:simulation.bank*.42);ship.current.visible=simulation.status!=='lost'&&(simulation.invulnerable<=0||Math.floor(simulation.invulnerable*18)%4!==0)}
     if(shield.current){shield.current.visible=simulation.invulnerable>0&&simulation.status==='playing';shield.current.position.set(simulation.x,simulation.y,.2);shield.current.rotation.z=simulation.elapsed; (shield.current.material as THREE.MeshBasicMaterial).opacity=.18+Math.sin(simulation.elapsed*8)*.08}
     if(hitbox.current){hitbox.current.position.set(simulation.x,simulation.y,.85);hitbox.current.visible=simulation.status==='playing';hitbox.current.scale.setScalar(simulation.focus?1.2:.7)}
@@ -117,12 +121,13 @@ function FlightWorld({simulation,input,onSnapshot,onEvents,reducedMotion,onPerfo
     <mesh ref={shield} visible={false}><ringGeometry args={[.83,.86,6]}/><meshBasicMaterial color="#8aebff" transparent opacity={.3} depthWrite={false} side={THREE.DoubleSide}/></mesh>
     <mesh ref={hitbox} visible={false}><ringGeometry args={[.085,.13,20]}/><meshBasicMaterial color="#ffffff" transparent opacity={.85} toneMapped={false}/></mesh>
     {simulation.enemies.map(e=><group key={e.id}><group ref={g=>{enemies.current[e.id]=g}} visible={false}><EnemyShip kind={e.kind}/></group><mesh ref={m=>{flashes.current[e.id]=m}} visible={false}><circleGeometry args={[.5,12]}/><meshBasicMaterial color="#fff0d2" transparent opacity={.48} blending={THREE.AdditiveBlending} depthWrite={false}/></mesh></group>)}
-    {simulation.pickups.map(p=><group key={p.id} ref={g=>{pickups.current[p.id]=g}} visible={false}><PickupMesh kind={p.kind}/></group>)}
+    {simulation.pickups.map(p=><group key={p.id} ref={g=>{pickups.current[p.id]=g}} visible={false}><PickupMesh kind={p.kind} textures={pickupTextures}/></group>)}
     <BulletPool pool={simulation.bullets}/><BulletPool pool={simulation.hostile} hostile/><Effects simulation={simulation}/>
     <group ref={laser} visible={false}>{[{width:.52,opacity:.1,color:'#58cfff'},{width:.17,opacity:.64,color:'#79edff'},{width:.044,opacity:.98,color:'#efffff'}].map((v,i)=><mesh key={i} position={[0,.5,i*.005]}><planeGeometry args={[v.width,1]}/><meshBasicMaterial color={v.color} transparent opacity={v.opacity} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false}/></mesh>)}</group>
     {[0,1].map(i=><group ref={g=>{beams.current[i]=g}} key={i} visible={false}><mesh><planeGeometry args={[1,1]}/><meshBasicMaterial color="#ff694c" transparent opacity={.6} depthWrite={false} toneMapped={false}/></mesh><mesh position={[0,0,.01]}><planeGeometry args={[.13,1]}/><meshBasicMaterial color="#fff0bd" transparent opacity={.7} depthWrite={false} toneMapped={false}/></mesh></group>)}
   </>
 }
 export function FlightCanvas(props:WorldProps) {
-  return <CanvasBoundary><Canvas orthographic camera={{position:[0,0,25],zoom:40,near:.1,far:100}} dpr={[1,1.5]} gl={{antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'}} aria-label="星际穿行实时三维战斗画面"><Suspense fallback={null}><FlightWorld {...props}/></Suspense></Canvas></CanvasBoundary>
+  const [contextLost,setContextLost]=useState(false)
+  return <CanvasBoundary><div className="canvas-shell"><Canvas orthographic camera={{position:[0,0,25],zoom:40,near:.1,far:100}} dpr={[1,1.5]} gl={{antialias:true,alpha:true,preserveDrawingBuffer:import.meta.env.DEV,powerPreference:'high-performance'}} aria-label="星际穿行实时三维战斗画面"><ContextLossGuard onLost={()=>setContextLost(true)} onRestored={()=>setContextLost(false)}/><Suspense fallback={null}><FlightWorld {...props}/></Suspense></Canvas>{contextLost&&<div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，请刷新页面继续游戏。</p><button className="button secondary" onClick={()=>location.reload()}>重新加载</button></div>}</div></CanvasBoundary>
 }

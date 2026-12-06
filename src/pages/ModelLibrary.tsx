@@ -4,7 +4,6 @@ import { assetById } from '../data/catalog'
 import type { AssetId } from '../data/catalog'
 import { DEFAULT_MODEL_FILTERS, filterModels, libraryModels, MODEL_BRANDS, MODEL_SORTS, MODEL_SOURCES, MODEL_TYPES } from '../data/model-library'
 import type { ModelLibraryState } from '../data/model-library'
-import { ModelCanvas } from '../components/StudioCanvas'
 import { VisiblePreview } from '../components/VisiblePreview'
 import { PageHeading, SelectionButton } from '../components/Interface'
 
@@ -46,7 +45,7 @@ export function ModelLibrary({ selected, toggleSelection, viewModel, addSelected
     <div className="model-grid">{results.map(model => <article className={`model-card ${selected.includes(model.id) ? 'is-selected' : ''}`} data-model-id={model.id} key={model.id}>
       <div className="model-card-select"><SelectionButton compact selected={selected.includes(model.id)} onClick={() => toggleSelection(model.id)} label={model.name} /></div>
       <button id={`view-${model.id}`} className="model-card-preview" aria-label={`查看${model.name}`} onClick={() => viewModel(model.id)}>
-        {model.preview ? <img src={model.preview} alt={`${model.name}三维模型预览`} width="600" height="450" loading="lazy" decoding="async" /> : <VisiblePreview><ModelCanvas id={model.id} compact /></VisiblePreview>}
+        {model.preview ? <img src={model.preview} alt={`${model.name}三维模型预览`} width="600" height="450" loading="lazy" decoding="async" /> : <VisiblePreview id={model.id} alt={`${model.name}三维模型预览`} />}
       </button>
       <div className="model-card-copy"><div className="model-card-meta"><span>{MODEL_BRANDS[model.brand]}</span><span>{MODEL_TYPES[model.type]}</span></div><h2>{model.name}</h2><p>{model.description}</p><div className="model-card-footer"><span className={`model-source ${model.source}`}>{MODEL_SOURCES[model.source]}</span><button className="text-link" aria-label={`查看${model.name}详情`} onClick={() => viewModel(model.id)}>查看模型<ArrowUpRight size={16} /></button></div></div>
     </article>)}</div>

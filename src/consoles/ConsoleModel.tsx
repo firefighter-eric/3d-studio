@@ -1,11 +1,10 @@
-import { useMemo } from 'react'
-import { Environment, Lightformer, useGLTF } from '@react-three/drei'
+import { Environment, Lightformer } from '@react-three/drei'
+import { useManagedGLTF } from '../components/useManagedGLTF'
 import { consoleModelInfo, consoleModelUrl } from './specs'
 import type { ConsoleProductId } from './specs'
 
 export function ConsoleModel({ id }: { id: ConsoleProductId }) {
-  const { scene } = useGLTF(consoleModelUrl(id), '/vendor/draco/')
-  const model = useMemo(() => scene.clone(true), [scene])
+  const { clone: model } = useManagedGLTF(consoleModelUrl(id), '/vendor/draco/')
   return <group name={`asset-${id}`} scale={1 / Math.max(...consoleModelInfo(id).dimensions)}>
     <primitive object={model} dispose={null} />
   </group>

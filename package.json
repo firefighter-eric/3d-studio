@@ -10,7 +10,7 @@
     "dev": "node scripts/serve.mjs dev",
     "build": "tsc -b && vite build",
     "check": "tsc -b",
-    "test": "tsx --test src/game/simulation.test.ts src/racing/race.test.ts src/spacecraft/spacecraft.test.ts src/animation/mission.test.ts src/animation/falcon-heavy/mission.test.ts src/animation/falcon-heavy/film.test.ts src/apple/apple.test.ts src/dji/dji.test.ts src/nvidia/nvidia.test.ts src/data/model-library.test.ts src/consoles/consoles.test.ts",
+    "test": "tsx --test src/components/useManagedGLTF.test.ts src/game/simulation.test.ts src/racing/race.test.ts src/spacecraft/spacecraft.test.ts src/animation/mission.test.ts src/animation/falcon-heavy/mission.test.ts src/animation/falcon-heavy/film.test.ts src/apple/apple.test.ts src/dji/dji.test.ts src/nvidia/nvidia.test.ts src/data/model-library.test.ts src/consoles/consoles.test.ts",
     "models:export": "tsx scripts/export-racecars.ts",
     "models:spacecraft": "tsx scripts/export-spacecraft.ts",
     "film:falcon-heavy": "node scripts/render-falcon-heavy-film.mjs",

@@ -1,11 +1,10 @@
-import { useMemo } from 'react'
-import { Environment, Lightformer, useGLTF } from '@react-three/drei'
+import { Environment, Lightformer } from '@react-three/drei'
+import { useManagedGLTF } from '../components/useManagedGLTF'
 import { nvidiaModelInfo, nvidiaModelUrl } from './specs'
 import type { NvidiaProductId } from './specs'
 
 export function NvidiaModel({ id }: { id: NvidiaProductId }) {
-  const { scene } = useGLTF(nvidiaModelUrl(id), '/vendor/draco/')
-  const model = useMemo(() => scene.clone(true), [scene])
+  const { clone: model } = useManagedGLTF(nvidiaModelUrl(id), '/vendor/draco/')
   // Scene exhibits use a common one-unit size. The downloadable asset stays in metres.
   return <group name={`asset-${id}`} scale={1 / Math.max(...nvidiaModelInfo(id).dimensions)}>
     <primitive object={model} dispose={null} />

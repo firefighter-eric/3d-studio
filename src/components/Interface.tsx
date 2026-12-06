@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Box, Check, Mouse, MoveUpRight, RotateCcw, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, Mouse, MoveUpRight, RotateCcw, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
 import type { ReactNode, RefObject } from 'react'
 import type { ViewActions } from './StudioCanvas'
 
@@ -18,4 +18,3 @@ export function ViewToolbar({ actions, autoRotate, setAutoRotate }: { actions: R
   </div>
 }
 export function ModelLink({ onClick, children = '查看模型' }: { onClick: () => void; children?: ReactNode }) { return <button className="text-link" onClick={onClick}>{children}<ArrowUpRight size={17} /></button> }
-export function PrimaryViewButton({ onClick }: { onClick: () => void }) { return <button className="button primary" onClick={onClick}><Box size={20} />查看模型</button> }

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { Rocket } from '../components/Models'
@@ -79,6 +79,7 @@ export function PlayerShip({ engineOn = true }: { engineOn?: boolean }) {
     const shape = new THREE.Shape([new THREE.Vector2(.13,.07),new THREE.Vector2(.75,-.22),new THREE.Vector2(.78,-.48),new THREE.Vector2(.31,-.4),new THREE.Vector2(.14,-.26)])
     return new THREE.ExtrudeGeometry(shape,{depth:.085,bevelEnabled:true,bevelThickness:.018,bevelSize:.016,bevelSegments:2,steps:1})
   },[])
+  useEffect(() => () => wing.dispose(), [wing])
   return <group>
     <group scale={.255}><Rocket engineOn={engineOn} /></group>
     {[-1,1].map(s=><group key={s}>
