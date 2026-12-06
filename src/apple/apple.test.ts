@@ -27,6 +27,12 @@ for (const product of APPLE_PRODUCTS) test(`${product.name}: shipped GLB decodes
   assert.ok(json.images.length > 0)
   assert.ok(json.images.every((image: { uri?: string; bufferView?: number }) => !image.uri && image.bufferView !== undefined), 'Textures must be embedded')
   const document = await io.readBinary(data)
+  for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) {
+    if (!primitive.getMaterial()?.getNormalTexture()) continue
+    const tangent = primitive.getAttribute('TANGENT')
+    assert.equal(tangent?.getType(), 'VEC4', product.name + ' needs tangent space for its normal map')
+    assert.equal(tangent?.getCount(), primitive.getAttribute('POSITION')?.getCount())
+  }
   const bounds = getBounds(document.getRoot().getDefaultScene()!)
   assert.ok(Math.abs(bounds.min[1]) < 0.0001, 'The exhibit must rest on the floor')
   for (let axis = 0; axis < 3; axis++) {

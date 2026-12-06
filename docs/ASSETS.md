@@ -83,9 +83,9 @@ node_modules/.bin/tsx --test src/spacecraft/spacecraft.test.ts
 
 | 模型 | 参考组合 | 三角面 | 文件大小约值 |
 | --- | --- | ---: | ---: |
-| Falcon 9 Block 5 | 70 m；9 台 Merlin 1D + 1 台 MVac | 282,600 | 2.26 MiB |
-| Starship / Super Heavy | 52 m + 72 m；33 台助推器发动机 + 6 台上面级发动机 | 1,156,388 | 8.82 MiB |
-| Falcon Heavy | 70 m 三芯组合；27 台 Merlin 1D + 1 台 MVac | 732,868 | 2.88 MiB |
+| Falcon 9 Block 5 | 70 m；9 台 Merlin 1D + 1 台 MVac | 283,184 | 2.20 MiB |
+| Starship / Super Heavy | 52 m + 72 m；33 台助推器发动机 + 6 台上面级发动机 | 1,155,288 | 8.70 MiB |
+| Falcon Heavy | 70 m 三芯组合；27 台 Merlin 1D + 1 台 MVac | 733,214 | 2.80 MiB |
 
 猎鹰重型复用猎鹰 9 号细化箭体和发动机，新增侧芯鼻锥、连接支架、独立分离结构，共 12 片栅格翼和 12 条可展开着陆腿。星舰包含逐片隔热瓦、焊缝、襟翼和捕获支点。发动机泵体、管路、螺栓等是公开参考基础上的视觉近似，非特定飞行器的工程 CAD。
 

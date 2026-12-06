@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react'
+import { useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import type * as THREE from 'three'
 
@@ -73,6 +74,26 @@ const gltfCounter = createRefCounter(1500)
  */
 export function useManagedGLTF(url: string, dracoPath?: string | boolean, options?: { clone?: boolean }) {
   const { scene } = dracoPath === undefined ? useGLTF(url) : useGLTF(url, dracoPath)
+  const anisotropy = useThree(state => Math.min(8, state.gl.capabilities.getMaxAnisotropy()))
+  const invalidate = useThree(state => state.invalidate)
+  useEffect(() => {
+    let changed = false
+    // Keep lettering, woven straps and fine normal maps legible at glancing angles.
+    scene.traverse(object => {
+      const mesh = object as THREE.Mesh
+      if (!mesh.isMesh) return
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        for (const map of Object.values(material)) {
+          if (map?.isTexture && map.anisotropy < anisotropy) {
+            map.anisotropy = anisotropy
+            map.needsUpdate = true
+            changed = true
+          }
+        }
+      }
+    })
+    if (changed) invalidate()
+  }, [scene, anisotropy, invalidate])
   const shouldClone = options?.clone !== false
   const clone = useMemo(() => (shouldClone ? scene.clone(true) : scene), [scene, shouldClone])
 

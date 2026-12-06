@@ -68,13 +68,14 @@ function RenderReady({ onReady, onSnapshot }: { onReady: () => void; onSnapshot?
 
 export function StudioLights({ shadows = false, product = false }: { shadows?: boolean; product?: boolean }) {
   if (product) return <>
-    <ambientLight intensity={0.5} />
+    <ambientLight intensity={0.34} />
     <hemisphereLight args={['#e8eef8', '#39424a', 1.2]} />
     <directionalLight position={[5, 8, 6]} intensity={1.8} color="#ffffff" />
     <directionalLight position={[-6, 3, -4]} intensity={2} color="#cedeed" />
-    <Environment resolution={128} frames={1}>
+    <Environment resolution={256} frames={1}>
       <Lightformer form="rect" intensity={2.5} position={[-4, 4, 5]} scale={[5, 8, 1]} />
-      <Lightformer form="rect" intensity={2} position={[5, 2, -3]} rotation={[0, Math.PI, 0]} scale={[4, 6, 1]} />
+      <Lightformer form="rect" intensity={3.2} position={[4, 2, 3]} scale={[.9, 6, 1]} />
+      <Lightformer form="rect" intensity={2.4} position={[3, 3, -4]} scale={[3, 5, 1]} />
       <Lightformer form="rect" intensity={2} position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[6, 6, 1]} />
     </Environment>
   </>
@@ -163,12 +164,13 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
   const nvidia = isNvidiaProductId(id)
   const gameConsole = isConsoleProductId(id)
   const y = gameConsole ? -consoleDisplayHeight(id) * asset.viewScale / 2 : nvidia ? -nvidiaDisplayHeight(id) * asset.viewScale / 2 : apple ? -appleDisplayHeight(id) * asset.viewScale / 2 : spacecraft ? -2.9 : car ? -.68 : id === 'rocket' ? (hero ? 0.15 : 0.4) : id === 'basalt' ? -1.1 : id === 'launchpad' ? -0.4 : -1.65
+  const floorY = spacecraft ? -2.91 : car ? y-.01 : id === 'rocket' ? y-2.255*asset.viewScale*(hero?1:.87) : y-.01
   return <CanvasBoundary><div className="canvas-shell" data-rendered={ready} data-model={id} data-view={view} data-separated={separated}><Canvas camera={{ position: compact ? spacecraft ? id === 'starship' ? [6.8, 0.8, 8.6] : [4.5, 0.8, 10] : [6, 4, 9] : [4.8, 1.9, 10], fov: compact ? 36 : 35 }} dpr={compact ? [1, 1.4] : [1, 1.8]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: import.meta.env.DEV }} aria-label={`${asset.name}三维视图`}>
     <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
       {gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}><AssetModel id={id} separated={separated} /></group>
-      {!compact && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={spacecraft ? -3.04 : car ? -.7 : id === 'rocket' ? -2.75 : -1.95} />}
+      {!compact && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={floorY} />}
       <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady onReady={() => setReady(true)} onSnapshot={onSnapshot} />
     </Suspense>

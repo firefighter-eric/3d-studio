@@ -66,9 +66,10 @@ export const DjiCanvas = forwardRef<ViewActions, { id: DjiId; variant?: string; 
         <hemisphereLight args={['#e6eff5', '#45423b', 1]} />
         <directionalLight position={[4, 6, 5]} intensity={2.2} color="#fff4e6" />
         <directionalLight position={[-4, 2, -4]} intensity={2.4} color="#cddbe8" />
-        <Environment resolution={128} frames={1}>
+        <Environment resolution={256} frames={1}>
           <Lightformer form="rect" position={[-4, 3, 5]} intensity={3} scale={[3, 6, 1]} />
           <Lightformer form="rect" position={[4, 3, -5]} rotation={[0, Math.PI, 0]} intensity={3} scale={[2, 7, 1]} />
+          <Lightformer form="rect" position={[3, 1, 4]} intensity={2.6} scale={[.8, 5, 1]} />
           <Lightformer form="rect" position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} intensity={2} scale={[5, 5, 1]} />
         </Environment>
         <group position={[0, -h / 2, 0]}><DjiModel id={id} variant={variant} /></group>

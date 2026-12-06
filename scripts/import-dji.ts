@@ -1,3 +1,4 @@
+import { addNormalMapTangents } from './normal-map-tangents.ts'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -30,6 +31,16 @@ const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('h
 const manifest: Record<string, unknown> = {}
 const escapeXml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
+function statusDisplay(text: string) {
+  const sound = text === '-12 dB' || text === 'RX'
+  const meter = (row: number, level: number) => Array.from({length:20},(_,i) =>
+    `<rect x="${110+i*41}" y="${row}" width="28" height="56" rx="5" fill="${i>=level?'#253137':i>15?'#d9a05e':'#8ed29e'}"/>`).join('')
+  const graphic = sound
+    ? `<text x="105" y="174">TX 1</text>${meter(200,16)}<text x="105" y="389">TX 2</text>${meter(415,12)}`
+    : '<circle cx="512" cy="326" r="159" fill="none" stroke="#36464b" stroke-width="13"/><path d="M353 326a159 159 0 0 1 250-130" fill="none" stroke="#9ec7aa" stroke-width="13"/><path d="M434 328h156m-78-78v156" stroke="#a9bfba" stroke-width="7"/>'
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640"><rect width="1024" height="640" fill="#101a1d"/><g fill="#dae7df" font-family="sans-serif" font-size="40">${graphic}<text x="64" y="80">${escapeXml(text)}</text><rect x="860" y="48" width="85" height="31" fill="none" stroke="#afbbb0" stroke-width="5"/><rect x="868" y="55" width="59" height="17" fill="#aac5a6"/></g></svg>`
+}
+
 for (const product of products) {
   const variants: Record<string, unknown> = {}
   for (const variant of product.variants) {
@@ -48,6 +59,7 @@ for (const product of products) {
       sourceSha256 = hash(raw)
       if (sourceSha256 !== variant.sourceSha256) throw new Error(`${product.name}: cached source digest mismatch`)
       document = await io.readBinary(raw)
+      await addNormalMapTangents(document)
     } else {
       surfaceLabels.clear()
       const study = buildDjiStudy(product, variant.key)
@@ -58,7 +70,8 @@ for (const product of products) {
         if (!artwork) continue
         const { text, background, screen } = artwork
         // Original display artwork: no photographs baked into the reconstruction.
-        const image = screen
+        const status = screen && ['-12 dB','RX','RONIN  RS5','TRACK'].includes(text)
+        const image = status ? statusDisplay(text) : screen
           ? `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#315263"/><stop offset="1" stop-color="#d6b385"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1024v640H0z"/><path fill="#3c5559" d="M0 500L210 270 350 411 560 175 840 476 1024 300V640H0z"/><path fill="#182e36" d="M0 569L370 408 760 585 1024 501V640H0z"/><g fill="#edf3e7" font-family="Arial" font-size="37"><text x="32" y="61">${escapeXml(text)}</text><text x="32" y="602">00:12:48</text><text x="735" y="602">REC ●</text></g><rect x="933" y="24" width="50" height="25" rx="4" fill="none" stroke="#e7eedb" stroke-width="4"/><path d="M505 287v60m-30-30h60" stroke="#eef4e4" stroke-width="2" fill="none"/></svg>`
           : `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="256"><path fill="${background}" d="M0 0h1024v256H0z"/><text x="512" y="174" fill="#cdd2d0" font-family="Arial,sans-serif" font-size="${text.length > 12 ? 83 : 120}" font-weight="600" font-style="${text === 'DJI' ? 'italic' : 'normal'}" text-anchor="middle" letter-spacing="8">${escapeXml(text)}</text></svg>`
         const texture = document.createTexture(material.getName()).setImage(await sharp(Buffer.from(image)).flip().png().toBuffer()).setMimeType('image/png')

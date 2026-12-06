@@ -94,8 +94,20 @@ function blower(root: T.Object3D, x: number, z: number, m: Mats) {
   p.userData = { kind: 'radial-blower', blades: 48, face: 'front' }
 }
 function fins(p: T.Object3D, x: number, width: number, height: number, depth: number, z: number, m: Mats, pitch = 2.25) {
-  const n = Math.floor(width / pitch)
-  for (let i = 0; i < n; i++) box(p, [.48, height, depth], [x - width / 2 + (i + .5) * width / n, 0, z], m.fin)
+  // Bound each blade to the fin bank. The flow-through banks diverge
+  // from the central X frame, while older straight stacks stay parallel.
+  const slope = Math.abs(x) > 45 ? Math.sign(x) * .42 : 0
+  const reach = width/2 + Math.abs(slope)*height/2
+  for (let intercept = -reach + pitch/2; intercept < reach; intercept += pitch) {
+    const ends = slope ? [(-width/2-intercept)/slope,(width/2-intercept)/slope] : [-height/2,height/2]
+    const low = Math.max(-height/2,Math.min(...ends)), high = Math.min(height/2,Math.max(...ends))
+    if (high <= low) continue
+    const mid = (low+high)/2
+    const fin = box(p, [.54,(high-low)*Math.hypot(1,slope),depth], [x+intercept+slope*mid,mid,z], m.fin)
+    fin.rotation.z = -Math.atan(slope)
+    const lip = box(p,[.86,(high-low)*Math.hypot(1,slope),.48],[fin.position.x,mid,z+depth/2-.24],m.edge)
+    lip.rotation.z = fin.rotation.z
+  }
 }
 
 function connectors(root: T.Object3D, id: GeForceProductId, l: number, h: number, d: number, m: Mats) {

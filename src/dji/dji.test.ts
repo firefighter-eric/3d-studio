@@ -50,6 +50,12 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(document.getRoot().listTextures().length >= 1)
       assert.equal(document.getRoot().listNodes().find(node => node.getName() === product.id)!.getExtras().engineeringAccuracy, false)
       if (product.quality === 'official') {
+        for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) {
+          if (!primitive.getMaterial()?.getNormalTexture()) continue
+          const tangent = primitive.getAttribute('TANGENT')
+          assert.equal(tangent?.getType(), 'VEC4', product.name + ' needs tangent space for its normal map')
+          assert.equal(tangent?.getCount(), primitive.getAttribute('POSITION')?.getCount())
+        }
         assert.equal(info.sourceSha256, variant.sourceSha256)
         assert.equal(new URL(variant.source!).hostname, 'www-cdn.djiits.com')
       } else assert.equal(variant.source, undefined)

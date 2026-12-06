@@ -1,7 +1,19 @@
 {
+  "falcon-heavy": {
+    "bytes": 2933400,
+    "triangles": 733214,
+    "meshes": 373,
+    "hullTiles": 0,
+    "dimensions": [
+      12.396276950836182,
+      69.99498413085938,
+      5.230000019073486
+    ],
+    "units": "metres"
+  },
   "falcon-9": {
-    "bytes": 2366952,
-    "triangles": 282600,
+    "bytes": 2308572,
+    "triangles": 283184,
     "meshes": 123,
     "hullTiles": 0,
     "dimensions": [
@@ -12,26 +24,14 @@
     "units": "metres"
   },
   "starship": {
-    "bytes": 9243964,
-    "triangles": 1156388,
+    "bytes": 9127452,
+    "triangles": 1155288,
     "meshes": 345,
     "hullTiles": 9642,
     "dimensions": [
       15.752193816791166,
       123.98,
       14.521144935322791
-    ],
-    "units": "metres"
-  },
-  "falcon-heavy": {
-    "bytes": 3016096,
-    "triangles": 732868,
-    "meshes": 373,
-    "hullTiles": 0,
-    "dimensions": [
-      12.404421925544739,
-      69.99498413085938,
-      5.230000019073486
     ],
     "units": "metres"
   }

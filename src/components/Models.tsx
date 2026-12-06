@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { AssetId, Vec3 } from '../data/catalog'
 import { isCarId } from '../racing/cars'
 import { FormulaCar } from '../racing/FormulaCar'
@@ -72,8 +73,11 @@ const ROCKET_RIVETS: Vec3[] = [-1.12, 0.99].flatMap(y => Array.from({ length: 16
 
 export function Rocket({ engineOn = false }: { engineOn?: boolean }) {
   const flame = useRef<THREE.Group>(null)
-  const body = useMemo(() => [new THREE.Vector2(0.43, -1.65), new THREE.Vector2(0.61, -1.4), new THREE.Vector2(0.76, -0.9), new THREE.Vector2(0.82, -0.2), new THREE.Vector2(0.8, 0.45), new THREE.Vector2(0.72, 1.0), new THREE.Vector2(0.64, 1.28)], [])
-  const nose = useMemo(() => [new THREE.Vector2(0.643, 1.28), new THREE.Vector2(0.57, 1.62), new THREE.Vector2(0.43, 1.96), new THREE.Vector2(0.26, 2.28), new THREE.Vector2(0.09, 2.54), new THREE.Vector2(0, 2.63)], [])
+  const body = useMemo(() => new THREE.SplineCurve([new THREE.Vector2(0.43, -1.65), new THREE.Vector2(0.61, -1.4), new THREE.Vector2(0.76, -0.9), new THREE.Vector2(0.82, -0.2), new THREE.Vector2(0.8, 0.45), new THREE.Vector2(0.72, 1.0), new THREE.Vector2(0.64, 1.28)]).getPoints(36), [])
+  const nose = useMemo(() => new THREE.SplineCurve([new THREE.Vector2(0.643, 1.28), new THREE.Vector2(0.57, 1.62), new THREE.Vector2(0.43, 1.96), new THREE.Vector2(0.26, 2.28), new THREE.Vector2(0.09, 2.54), new THREE.Vector2(0, 2.63)]).getPoints(24), [])
+  const bell = useMemo(() => [[.43,-2.22],[.46,-2.23],[.45,-2.17],[.39,-2.03],
+    [.32,-1.81],[.29,-1.63],[.26,-1.63],[.28,-1.82],[.35,-2.03],[.43,-2.22]]
+    .map(([radius,y]) => new THREE.Vector2(radius,y)), [])
   const fin = useMemo(() => {
     const shape = new THREE.Shape()
     shape.moveTo(0.56, -0.66); shape.quadraticCurveTo(0.87, -0.77, 1.09, -1.05); shape.lineTo(1.43, -2.13); shape.quadraticCurveTo(1.48, -2.31, 1.3, -2.22); shape.lineTo(0.55, -1.68); shape.closePath()
@@ -93,9 +97,9 @@ export function Rocket({ engineOn = false }: { engineOn?: boolean }) {
     <RocketMark />
     {[0, Math.PI * 2 / 3, Math.PI * 4 / 3].map(angle => <group key={angle} rotation={[0, angle + Math.PI / 6, 0]}><mesh position={[0, 0, -0.055]} castShadow><extrudeGeometry args={[fin, { depth: 0.11, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.025, bevelSegments: 2, steps: 1, curveSegments: 10 }]} /><meshPhysicalMaterial color={orange} roughness={0.37} metalness={0.28} clearcoat={0.4} /></mesh></group>)}
     <mesh position={[0, -1.54, 0]} castShadow><cylinderGeometry args={[0.57, 0.5, 0.28, 40]} /><meshStandardMaterial color="#344148" metalness={0.8} roughness={0.28} /></mesh>
-    <mesh position={[0, -1.94, 0]} castShadow><cylinderGeometry args={[0.3, 0.46, 0.6, 40, 1, true]} /><meshStandardMaterial side={THREE.DoubleSide} color="#586064" metalness={0.9} roughness={0.3} /></mesh>
-    {[-1.68, -1.85, -2.04, -2.23].map((y, i) => <Band key={y} y={y} radius={0.31 + i * 0.055} thickness={0.04} color="#777d77" />)}
-    <mesh position={[0, -2.18, 0]} rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.37, 32]} /><meshStandardMaterial color="#091016" emissive={engineOn ? '#fb8635' : '#030507'} emissiveIntensity={engineOn ? 2 : 0.1} side={THREE.DoubleSide} /></mesh>
+    <mesh castShadow><latheGeometry args={[bell, 48]} /><meshStandardMaterial side={THREE.DoubleSide} color="#586064" metalness={0.9} roughness={0.3} /></mesh>
+    {[[-1.68,.3],[-1.85,.335],[-2.04,.395],[-2.21,.448]].map(([y,r]) => <Band key={y} y={y} radius={r} thickness={0.018} color="#777d77" />)}
+    <mesh position={[0, -1.7, 0]} rotation={[Math.PI / 2, 0, 0]}><circleGeometry args={[0.283, 32]} /><meshStandardMaterial color="#091016" emissive={engineOn ? '#fb8635' : '#030507'} emissiveIntensity={engineOn ? 2 : 0.1} side={THREE.DoubleSide} /></mesh>
     {engineOn && <group ref={flame} position={[0, -2.23, 0]}>
       <mesh position={[0, -0.62, 0]} rotation={[0, 0, Math.PI]}><coneGeometry args={[0.35, 1.4, 24]} /><meshBasicMaterial color="#ef7838" transparent opacity={0.6} depthWrite={false} /></mesh>
       <mesh position={[0, -0.4, 0]} rotation={[0, 0, Math.PI]}><coneGeometry args={[0.23, 0.95, 24]} /><meshBasicMaterial color="#fce7ae" /></mesh>
@@ -104,13 +108,19 @@ export function Rocket({ engineOn = false }: { engineOn?: boolean }) {
 }
 
 function createBasaltGeometry() {
-  const geo = new THREE.IcosahedronGeometry(1, 1)
+  const geo = new THREE.IcosahedronGeometry(1, 5)
   const points = geo.attributes.position
+  const colors: number[] = []
   for (let i = 0; i < points.count; i++) {
     const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
-    const f = 1 + Math.sin(x * 14 + z * 6) * 0.1 + Math.cos(y * 8) * 0.07
-    points.setXYZ(i, x * f * 1.18, Math.max(-0.6, y * f * 0.8), z * f)
+    const bedding = Math.sin(9*y + 2.8*x - 1.4*z + .6*Math.sin(3*z))
+    const grain = Math.sin(23*x + 19*z) * Math.cos(18*y - 7*x)
+    const f = 1 + .12*Math.sin(3*x + 5*z) + .075*Math.cos(6*y - 2*z) + .035*bedding + .019*grain
+    points.setXYZ(i, x*f*1.18 + .13*y, Math.max(-.6, y*f*.8), z*f*(1-.1*y))
+    const shade = .72 + .12*bedding + .09*grain + .07*y
+    colors.push(shade, shade*(.98+.015*bedding), shade*.95)
   }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors,3))
   geo.computeVertexNormals()
   return geo
 }
@@ -134,8 +144,8 @@ export function Basalt({ dark = false }: { dark?: boolean }) {
     }
   }, [geometry])
   return <group name="asset-basalt" position={[0, 0.6, 0]}>
-    <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial color={dark ? '#101e2a' : '#626c6d'} flatShading roughness={0.98} metalness={0.12} /></mesh>
-    <mesh position={[0.82, -0.35, 0.64]} scale={0.3} rotation={[0.3, 0.7, 0]} geometry={geometry} castShadow><meshStandardMaterial color={dark ? '#162432' : '#86908a'} flatShading roughness={1} /></mesh>
+    <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial color={dark ? '#101e2a' : '#626c6d'} vertexColors flatShading roughness={0.98} metalness={0.12} /></mesh>
+    <mesh position={[0.82, -0.35, 0.64]} scale={0.3} rotation={[0.3, 0.7, 0]} geometry={geometry} castShadow><meshStandardMaterial color={dark ? '#162432' : '#86908a'} vertexColors flatShading roughness={1} /></mesh>
   </group>
 }
 
@@ -154,6 +164,10 @@ export function Launchpad() {
         <mesh position={[0, 0.14, 0]}><boxGeometry args={[0.16, 0.05, 0.22]} /><meshStandardMaterial color="#e0eaa1" emissive="#c9e87d" emissiveIntensity={1.4} /></mesh>
       </group>
     })}
+    {Array.from({length:8}, (_,i) => <group key={i} rotation={[0,i*Math.PI/4,0]}>
+      <mesh position={[0,.316,2.08]}><boxGeometry args={[.016,.004,.71]} /><meshStandardMaterial color="#2a3538" /></mesh>
+      <mesh position={[0,.19,2.59]} rotation={[.12,0,0]}><boxGeometry args={[.86,.082,.05]} /><meshStandardMaterial color="#253035" metalness={.6} roughness={.48} /></mesh>
+    </group>)}
     <mesh position={[0, 0.1, 2.8]} rotation={[0.08, 0, 0]} receiveShadow><boxGeometry args={[1.3, 0.13, 1.1]} /><meshStandardMaterial color="#576164" roughness={0.8} /></mesh>
   </group>
 }
@@ -172,11 +186,24 @@ function Strut({ a, b, radius = 0.055 }: { a: Vec3; b: Vec3; radius?: number }) 
 
 export function Antenna() {
   const dish = useMemo(() => Array.from({ length: 18 }, (_, i) => { const r = i / 17 * 1.12; return new THREE.Vector2(r, r * r * 0.34) }), [])
+  const backing = useMemo(() => {
+    const segments = []
+    for (let i=0;i<8;i++) {
+      const a=i*Math.PI/4
+      const profile=[.15,.45,.78,1.1].map(r=>new THREE.Vector3(Math.sin(a)*r,r*r*.34-.038,Math.cos(a)*r))
+      segments.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(profile),10,.027,6,false))
+    }
+    const ribs=mergeGeometries(segments)!
+    segments.forEach(segment=>segment.dispose())
+    return ribs
+  }, [])
   return <group name="asset-antenna">
     <mesh position={[0, 0.07, 0]} receiveShadow><cylinderGeometry args={[0.8, 0.86, 0.15, 6]} /><meshStandardMaterial color="#454f52" roughness={0.8} metalness={0.4} /></mesh>
     {[0, Math.PI * 2 / 3, Math.PI * 4 / 3].map(a => <Strut key={a} a={[Math.sin(a) * 0.64, 0.15, Math.cos(a) * 0.64]} b={[0, 1.7, 0]} radius={0.09} />)}
     <mesh position={[0, 1.05, 0]}><cylinderGeometry args={[0.14, 0.2, 1.65, 16]} /><meshStandardMaterial color="#a2ada9" roughness={0.4} metalness={0.7} /></mesh>
     <group position={[0, 1.78, 0]} rotation={[0.48, 0, -0.15]}>
+      <mesh geometry={backing} castShadow><meshStandardMaterial color="#667678" metalness={.64} roughness={.42} /></mesh>
+      <mesh position={[0,-.06,0]}><cylinderGeometry args={[.21,.15,.16,32]} /><meshStandardMaterial color={metal} metalness={.68} roughness={.4} /></mesh>
       <mesh castShadow receiveShadow><latheGeometry args={[dish, 48]} /><meshStandardMaterial color={ivory} side={THREE.DoubleSide} roughness={0.45} metalness={0.5} /></mesh>
       <mesh position={[0, 0.428, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[1.12, 0.036, 8, 48]} /><meshStandardMaterial color="#798785" metalness={0.6} roughness={0.4} /></mesh>
       {[0, Math.PI * 2 / 3, Math.PI * 4 / 3].map(a => <Strut key={a} a={[Math.sin(a) * 0.95, 0.31, Math.cos(a) * 0.95]} b={[0, 1.15, 0]} radius={0.023} />)}
