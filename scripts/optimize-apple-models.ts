@@ -1,3 +1,4 @@
+import { addNormalMapTangents } from './normal-map-tangents.ts'
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { NodeIO } from '@gltf-transform/core'
@@ -24,6 +25,7 @@ for (const product of products) {
   // Static product exhibits do not need hundreds of tiny mesh nodes. Join by
   // material while preserving the original surfaces, UVs and embedded textures.
   await document.transform(weld(), dedup(), flatten(), join(), prune())
+  await addNormalMapTangents(document)
   await document.transform(
     textureCompress({ encoder: sharp, targetFormat: 'webp', slots: /^(baseColor|emissive)Texture$/, quality: 92, effort: 70 }),
     textureCompress({ encoder: sharp, targetFormat: 'webp', formats: /png|jpeg/, lossless: true, effort: 70 }),

@@ -63,12 +63,19 @@ function label(p: T.Object3D, text: string, size: [number, number], pos: V, back
 function porous(p: T.Object3D, size: [number, number], pos: V, m: Mats, rot: V = [0, 0, 0]) {
   const face = m.gold.clone(); face.name = 'porous-gold-metal'
   nvidiaLabels.set(face.name, { text: '', background: '#a5987a', color: '#2d2e27', porous: true })
-  part(p, new T.PlaneGeometry(...size), face, pos, rot)
+  const sheet = new T.PlaneGeometry(...size)
+  const uv = sheet.getAttribute('uv')
+  for (let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*size[0]/29,uv.getY(i)*size[1]/25.115)
+  part(p, sheet, face, pos, rot)
 }
 function vents(p: T.Object3D, width: number, height: number, pos: V, m: Mats, count = 16, rot: V = [0, 0, 0]) {
   const g = group(p, '', pos, rot)
   box(g, [width, height, 1], [0, 0, 0], m.black)
-  for (let i = 0; i < count; i++) box(g, [width - 3, height / count * .32, 1.3], [0, -height / 2 + (i + .5) * height / count, .6], m.shell)
+  const spacing = height / count
+  for (let i = 0; i < count; i++) {
+    const slat = box(g, [width-3, spacing*.27, Math.min(3.2,spacing*.56)], [0,-height/2+(i+.5)*spacing,.95], m.shell)
+    slat.rotation.x = -.35
+  }
 }
 function port(p: T.Object3D, width: number, height: number, pos: V, m: Mats, rot: V = [0, 0, 0], contact = false) {
   const g = group(p, '', pos, rot)
@@ -80,10 +87,18 @@ function fan(p: T.Object3D, radius: number, pos: V, m: Mats, rot: V = [0, 0, 0])
   const g = group(p, '', pos, rot)
   box(g, [radius * 2.14, radius * 2.14, 7], [0, 0, -4], m.dark, 3)
   cylinder(g, radius, 1, [0, 0, 0], m.black, [Math.PI / 2, 0, 0], 32)
+  const profile = new T.Shape()
+  profile.moveTo(radius*.15,-radius*.08)
+  profile.bezierCurveTo(radius*.48,-radius*.32,radius*.82,-radius*.19,radius*.93,radius*.12)
+  profile.quadraticCurveTo(radius*.9,radius*.32,radius*.75,radius*.31)
+  profile.quadraticCurveTo(radius*.45,radius*.08,radius*.13,radius*.14)
+  profile.closePath()
   for (let i = 0; i < 7; i++) {
-    const a = i * Math.PI * 2 / 7
-    const blade = box(g, [radius * .74, radius * .3, 2], [Math.sin(a) * radius * .48, Math.cos(a) * radius * .48, 1], m.shell, 2)
-    blade.rotation.z = -a + .6
+    const blade = new T.ExtrudeGeometry(profile,{depth:1,bevelEnabled:false,curveSegments:7})
+    const vertices = blade.getAttribute('position')
+    for (let j=0;j<vertices.count;j++) vertices.setZ(j,vertices.getZ(j)+vertices.getY(j)*.12)
+    blade.computeVertexNormals()
+    part(g,blade,m.shell,[0,0,1],[0,0,i*Math.PI*2/7])
   }
   cylinder(g, radius * .2, 3, [0, 0, 2], m.dark, [Math.PI / 2, 0, 0], 20)
   for (const ratio of [.4, .65, .88]) part(g, new T.TorusGeometry(radius * ratio, .7, 5, 32), m.silver, [0, 0, 4])
@@ -179,6 +194,11 @@ function gpu(m: Mats) {
   for (const x of [-48, 48]) box(root, [5, 5, 108], [x, 10, 0], m.silver, .8)
   for (const z of [-52, 52]) box(root, [100, 5, 5], [0, 10, z], m.silver, .8)
   for (const x of [-48, 48]) for (const z of [-52, 52]) screw(root, [x, 13, z], m, 3, [-Math.PI / 2, 0, 0])
+  // Exposed annular lands around the four board mounting points.
+  for (const x of [-64,64]) for (const z of [-68,68]) {
+    part(root,new T.TorusGeometry(2.3,.65,6,24),m.copper,[x,6.34,z],[Math.PI/2,0,0])
+    cylinder(root,1.65,.12,[x,6.32,z],m.black,[0,0,0],20)
+  }
   const components = group(root, 'power-delivery-and-passives')
   for (const side of [-1, 1]) for (let i = 0; i < 14; i++) {
     const z = -58 + i * 9

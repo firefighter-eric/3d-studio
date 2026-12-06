@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 export const CAR_SPECS = [
   { id: 'formula-r1', name: '赤焰 R1', english: 'IGNIS / R1', number: '07', color: '#ed593d', accent: '#f4ead0', dark: '#7c251f', role: '均衡', tagline: '把每一个弯，连成一条火线。', speed: 43, acceleration: 20, grip: 9, steering: 1.64, bars: [86, 88, 85] },
@@ -132,12 +132,23 @@ export function buildFormulaCar(id: CarId): THREE.Group {
     const pivot=new THREE.Group();pivot.name=`wheel-${front?'front':'rear'}-${side<0?'left':'right'}`;pivot.position.set(side*1.13,.43,front?1.37:-1.36)
     const wheel=new THREE.Group();wheel.name='tire';const width=front?.34:.41
     function wheelMesh(g: THREE.BufferGeometry,m:number,rx=0,x=0) { const mesh=new THREE.Mesh(g,materials[m]);mesh.rotation.z=Math.PI/2;mesh.rotation.x=rx;mesh.position.x=x;mesh.castShadow=true;wheel.add(mesh) }
-    wheelMesh(new THREE.CylinderGeometry(.43,.43,width,32,1),2)
+    // Revolve the slick's bead, convex sidewall and rounded tread shoulder.
+    const half = width / 2
+    const section = [[.214,-half+.017],[.238,-half],[.346,-half],[.403,-half+.012],
+      [.427,-half+.037],[.43,0],[.427,half-.037],[.403,half-.012],[.346,half],[.238,half],[.214,half-.017]]
+    wheelMesh(new THREE.LatheGeometry(section.map(([r,y]) => new THREE.Vector2(r,y)), 36),2)
     for(const sx of [-1,1]) {
       const ring=new THREE.Mesh(new THREE.TorusGeometry(.344,.012,6,32),materials[4]);ring.rotation.y=Math.PI/2;ring.position.x=sx*(width/2+.003);wheel.add(ring)
-      wheelMesh(new THREE.CylinderGeometry(.226,.226,.018,20),3,0,sx*(width/2+.008))
+      wheelMesh(new THREE.CylinderGeometry(.221,.221,.012,32),3,0,sx*(half-.026))
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(.22,.009,5,36),materials[3])
+      rim.rotation.y = Math.PI/2; rim.position.x = sx*(half-.002); wheel.add(rim)
       wheelMesh(new THREE.CylinderGeometry(.082,.082,.035,12),6,0,sx*(width/2+.018))
-      for(let i=0;i<8;i++) {const spoke=new THREE.Mesh(new THREE.BoxGeometry(.023,.034,.35),materials[2]);spoke.position.x=sx*(width/2+.021);spoke.rotation.x=i*Math.PI/4;wheel.add(spoke)}
+      for(let i=0;i<9;i++) {
+        const a = i * Math.PI * 2 / 9
+        const spoke = new THREE.Mesh(new THREE.BoxGeometry(.016,.024,.155),materials[2])
+        spoke.position.set(sx*(half-.004), -.145*Math.sin(a), .145*Math.cos(a))
+        spoke.rotation.x = a + .14; wheel.add(spoke)
+      }
     }
     const wheelParts=materials.map((): THREE.BufferGeometry[]=>[])
     for(const child of [...wheel.children]) {
@@ -145,7 +156,13 @@ export function buildFormulaCar(id: CarId): THREE.Group {
       mesh.updateMatrix();const g=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();g.applyMatrix4(mesh.matrix);g.deleteAttribute('uv')
       wheelParts[materials.indexOf(mesh.material)].push(g);mesh.geometry.dispose();wheel.remove(mesh)
     }
-    wheelParts.forEach((geometries,m)=>{if(geometries.length){const mesh=new THREE.Mesh(mergeGeometries(geometries)!,materials[m]);mesh.castShadow=true;wheel.add(mesh);geometries.forEach(g=>g.dispose())}})
+    wheelParts.forEach((geometries, m) => {
+      if (!geometries.length) return
+      const combined = mergeGeometries(geometries)!
+      const mesh = new THREE.Mesh(mergeVertices(combined), materials[m])
+      mesh.castShadow = true; wheel.add(mesh)
+      combined.dispose(); geometries.forEach(g => g.dispose())
+    })
     pivot.add(wheel);model.add(pivot)
   }
   model.userData={assetId:id,units:'metres',forward:'+Z',authoring:'procedural geometry',number:spec.number}

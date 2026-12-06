@@ -30,17 +30,24 @@ for (const file of ['draco_wasm_wrapper.js', 'draco_decoder.wasm']) await copyFi
 const xml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 // Original texture artwork only: no product photographs embedded in the GLBs.
-function porousArtwork() {
-  let seed = 72
-  const random = () => { seed = Math.imul(1664525, seed) + 1013904223 | 0; return (seed >>> 0) / 4294967296 }
-  let marks = ''
-  for (let i = 0; i < 19000; i++) {
-    const x = random() * 1024, y = random() * 1024, r = .5 + random() * 1.9
-    marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${i % 3 ? '#383930' : '#d7c7a0'}"/>`
+// Staggered perforations with a rolled rim; one tile is reused over the metal.
+const tileSize = 256
+const colorPixels = Buffer.alloc(tileSize*tileSize*3), normalPixels = Buffer.alloc(colorPixels.length)
+for (let y=0;y<tileSize;y++) for (let x=0;x<tileSize;x++) {
+  const row = Math.floor(y/32), dx = ((x + (row%2)*16)%32 - 16)/32
+  const dy = (y%32-16)/32 * .866, distance = Math.hypot(dx,dy)
+  const opening = Math.min(1, Math.max(0,(distance-.21)/.065))
+  const lip = Math.exp(-((distance-.27)**2)/.0007)
+  const i = (y*tileSize+x)*3
+  const slope = .72*lip/Math.max(distance,.001), nx = -dx*slope, ny = dy*slope
+  const len = Math.hypot(nx,ny,1)
+  for (let c=0;c<3;c++) {
+    colorPixels[i+c] = Math.round([42,43,36][c] + opening*[125,112,84][c] + lip*15)
+    normalPixels[i+c] = Math.round(127.5*(1+[nx,ny,1][c]/len))
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><path fill="#a5987a" d="M0 0h1024v1024H0z"/>${marks}</svg>`
 }
-const porousImage = await sharp(Buffer.from(porousArtwork())).png().toBuffer()
+const pngTile = (pixels: Buffer) => sharp(pixels,{raw:{width:tileSize,height:tileSize,channels:3}}).png().toBuffer()
+const [porousImage, porousNormal] = await Promise.all([pngTile(colorPixels),pngTile(normalPixels)])
 for (const product of products) {
   nvidiaLabels.clear()
   const model = buildNvidiaModel(product.id)
@@ -52,6 +59,7 @@ for (const product of products) {
     const png = artwork.porous ? porousImage : await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="192"><path fill="${artwork.background}" d="M0 0h1024v192H0z"/><text x="512" y="128" fill="${artwork.color}" font-family="Arial,sans-serif" font-size="${artwork.text.length > 11 ? 82 : 103}" font-weight="600" letter-spacing="5" text-anchor="middle">${xml(artwork.text)}</text></svg>`)).png().toBuffer()
     const texture = document.createTexture(material.getName()).setImage(png).setMimeType('image/png')
     material.setBaseColorTexture(texture).setBaseColorFactor([1, 1, 1, 1])
+    if (artwork.porous) material.setNormalTexture(document.createTexture('perforation-rims').setImage(porousNormal).setMimeType('image/png')).setNormalScale(.65)
   }
   // Textures are attached after Three exports the untextured geometry. Convert
   // its bottom-left UV origin to glTF's image convention so labels read upright.

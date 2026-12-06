@@ -61,8 +61,12 @@ function port(p: T.Object3D, type: 'usb-a' | 'usb-c' | 'hdmi' | 'ethernet' | 'po
   const sizes = { 'usb-a': [13, 5.5], 'usb-c': [8.4, 3], hdmi: [14, 5.8], ethernet: [14, 12], power: [17, 7.5], expansion: [27, 5] }
   const [w, h] = sizes[type]
   box(p, [w + 2, h + 2, 1.3], pos, m.black, type === 'usb-c' ? 2 : 1)
-  box(p, [w, h, .6], [pos[0], pos[1], pos[2] + .8], m.metal, type === 'usb-c' ? 1.4 : .5)
-  box(p, [w - 1.5, h - 1.2, .6], [pos[0], pos[1], pos[2] + 1.2], m.black, .4)
+  const frame = rounded(w,h,type === 'usb-c' ? h*.48 : .8)
+  frame.holes.push(rounded(w-1.2,h-1.05,type === 'usb-c' ? (h-1.05)*.48 : .4))
+  part(p,extrude(frame,1.1,.08),m.metal,[pos[0],pos[1],pos[2]+.66])
+  if (type === 'usb-c' || type === 'usb-a') {
+    box(p,[w*.68,h*.18,.65],[pos[0],pos[1]-(type==='usb-a'?h*.16:0),pos[2]+.94],m.grille,.2)
+  }
   if (type === 'power') {
     for (const dx of [-4, 4]) disc(p, 1, .5, [pos[0] + dx, pos[1], pos[2] + 1.7], m.metal, undefined, 12)
   } else for (let i = 0; i < (type === 'ethernet' ? 8 : 4); i++) box(p, [.6, .45, .25], [pos[0] - w / 3 + i * w / (type === 'ethernet' ? 11 : 5), pos[1] - h / 4, pos[2] + 1.65], m.contact)
@@ -106,12 +110,15 @@ function seriesX(m: Mats) {
     normals.setXYZ(i, normal.x, normal.y, normal.z)
   }
   part(top, geo, mat('xbox-matte-top-grille', '#141a1c', .02, .8), [0, h - 2.2, 0], [-Math.PI / 2, 0, 0])
-  box(top, [w - 7, 1, d - 7], [0, h - 10, 0], m.green, 1)
+  box(top, [w - 7, 1, d - 7], [0, h - 14, 0], m.black, 1)
+  disc(top, 55, 1.5, [0,h-12,0], m.grille, [0,0,0], 64)
+  const liner = m.green.clone()
+  liner.name = 'green-aperture-interior'; liner.side = T.DoubleSide
   // Green is the inner wall of each aperture, visible at the normal viewing
   // angle. A flat green floor alone is hidden behind the deep black grille.
   for (let row = -4; row <= 4; row++) for (let col = -4; col <= 4; col++) {
     const x = col * 14.5, z = row * 14.5, dip = 5.5 * Math.max(0, 1 - (x * x + z * z) / 72 ** 2)
-    part(top, new T.CylinderGeometry(5.65, 5.65, 5, 24, 1, true), m.green, [x, h - 4.3 - dip, z])
+    part(top, new T.CylinderGeometry(5.65, 5.65, 5, 24, 1, true), liner, [x, h - 4.3 - dip, z])
   }
   const front = group(root, 'front-disc-drive-and-controls')
   box(front, [2.4, 128, .6], [-44, 110, d / 2 + .2], m.black, .8)
@@ -127,9 +134,17 @@ function seriesX(m: Mats) {
 function seriesS(m: Mats) {
   const root = new T.Group(), [w, h, d] = consoleProduct('microsoft-xbox-series-s').dimensions
   const body = group(root, 'series-s-white-enclosure')
-  box(body, [w, h, d], [0, h / 2, 0], m.white, 2.5)
+  box(body, [w-5, h, d], [2.5, h/2, 0], m.white, 2.5)
+  const cover = rounded(d-.8,h-.8,2.4)
+  hole(cover,0,187-h/2,60.6)
+  part(body,extrude(cover,4.8,.15),m.white,[-w/2+4.9,h/2,0],[0,-Math.PI/2,0])
   const vent = group(root, 'circular-side-cooling-grille', [-w / 2 - .3, 187, 0], [0, -Math.PI / 2, 0])
-  disc(vent, 61, .7, [0, 0, .5], m.black, undefined, 96)
+  disc(vent, 60.5, .7, [0, 0, -3.8], m.black, undefined, 96)
+  for (let i=0;i<9;i++) {
+    const a=i*Math.PI*2/9
+    box(vent,[23,7,1.3],[Math.cos(a)*36,Math.sin(a)*36,-2.6],m.grille,1).rotation.z = a+.45
+  }
+  disc(vent,16,2,[0,0,-2.6],m.grille)
   const grille = new T.Shape(); grille.absarc(0, 0, 60.4, 0, Math.PI * 2, false)
   for (let row = -14; row <= 14; row++) for (let col = -14; col <= 14; col++) {
     const x = col * 4, y = row * 4
@@ -152,6 +167,9 @@ function seriesS(m: Mats) {
 // including the Slim drive bulge. They are not flattened side photographs.
 function coverPoint(side: number, v: number, u: number, h: number, d: number, pro: boolean): V {
   let x = (pro ? 36 : 30) + 4 * Math.cos(v * Math.PI * 2) + 4 * u ** 3 + 1.5 * Math.sin(Math.PI * u)
+  // The top cover rolls away from the center spine. The front corner
+  // flares outward while the lower cover tucks into the waist.
+  x += (pro ? 7.5 : 6) * v ** 3 * (.3 + .7 * u ** 2) - 2.8 * Math.sin(Math.PI*v)
   if (!pro && side === 1 && v < .58) x += 22 * Math.sin(v / .58 * Math.PI) ** 1.4 * (.25 + .75 * Math.sin(u * Math.PI / 2))
   const front = d / 2 - 7 + 6 * Math.cos((v - .1) * Math.PI)
   return [side * x, 9 + v * (h - 12) + u ** 2 * 12 * v ** 5, -d / 2 + 4 + u * (front + d / 2 - 4)]

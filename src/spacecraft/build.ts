@@ -143,14 +143,22 @@ function engineArray(name: string, layout: V3[], prototype: THREE.Group) {
 
 function radial(radius: number, y: number, angle: number): V3 { return [Math.sin(angle) * radius, y, Math.cos(angle) * radius] }
 
+// A panel cut from the hull cylinder keeps both ends seated on its surface.
+function shellPatch(a: Assembly, mat: THREE.Material, radius: number, y: number, phi: number, width: number, height: number) {
+  const arc = width / radius
+  a.add(new THREE.CylinderGeometry(radius, radius, height, Math.max(2, Math.ceil(arc * 64)), 1, true, phi - arc / 2, arc), mat, [0,y,0])
+}
+
 function accessHatch(a: Assembly, p: Palette, radius: number, y: number, phi: number, width = .7, height = .9, white = false) {
-  a.box(p.weld, [width, height, .06], radial(radius+.02, y, phi), [0, phi, 0])
-  a.box(white ? p.white : p.steel, [width-.08, height-.08, .085], radial(radius+.025, y, phi), [0, phi, 0])
-  for (const dx of [-1, 1]) for (const dy of [-1, 0, 1]) {
-    const angle = phi+dx*(width*.5-.07)/radius
-    a.add(new THREE.CylinderGeometry(.018, .018, .02, 6), p.inside, radial(radius+.08, y+dy*(height*.5-.07), angle), [Math.PI/2, angle, 0])
+  shellPatch(a, p.inside, radius + .009, y, phi, width, height)
+  shellPatch(a, white ? p.white : p.steel, radius + .015, y, phi, width - .026, height - .026)
+  for (const side of [-1,1]) for (const row of [-1,0,1]) {
+    const azimuth = phi + side * (width / 2 - .048) / radius
+    const center = y + row * (height / 2 - .052)
+    a.rod(p.titanium, radial(radius + .014,center,azimuth), radial(radius + .024,center,azimuth), .017, 8)
   }
-  a.box(p.titanium, [width*.18, .045, .12], radial(radius+.09, y, phi), [0, phi, 0])
+  shellPatch(a, p.inside, radius + .018, y, phi, width * .24, .052)
+  a.box(p.titanium, [width*.17,.022,.027], radial(radius+.03,y,phi), [0,phi,0])
 }
 
 // Vertical local XY lattice, hinged at its lower edge. Super Heavy uses a
@@ -189,18 +197,29 @@ function lettering(a: Assembly, text: string, cell: number, y: number, radius: n
     for (let k = 0; k < 5; k++) if (row[k] === '1') {
       const u = (c * 6 + k) * cell - total / 2, v = (3 - j) * cell
       const phi = angle + (vertical ? -v : u) / radius
-      a.box(mat, [cell * 1.01, cell * 1.01, 0.015], radial(radius + 0.017, y + (vertical ? u : v), phi), [0, phi, 0])
+      shellPatch(a, mat, radius + .003, y + (vertical ? u : v), phi, cell, cell)
     }
   })
 }
 function flag(a: Assembly, y: number, radius: number, width: number, p: Palette, angle = 0) {
-  const height = width / 1.9
+  const height = width / 1.9, stripe = height / 13
   for (let i = 0; i < 13; i++) {
-    const phi = angle
-    a.box(i % 2 ? p.white : p.red, [width, height / 13, 0.025], radial(radius + 0.025, y + height / 2 - height * i / 13, phi), [0, phi, 0])
+    shellPatch(a, i % 2 ? p.white : p.red, radius + .003, y + height / 2 - (i + .5) * stripe, angle, width, stripe)
   }
-  a.box(p.blue, [width * 0.42, height * 7 / 13, 0.027], [-width * 0.29, y + height * 3 / 13, radius + 0.045])
-  for (let j = 0; j < 9; j++) for (let k = 0; k < (j % 2 ? 5 : 6); k++) a.box(p.white, [width * 0.012, width * 0.012, 0.03], [-width * 0.46 + k * width * 0.064 + (j % 2) * width * 0.032, y + height * 0.43 - j * height * 0.05, radius + 0.055])
+  const cantonWidth = width * .4
+  const cantonAngle = angle - (width - cantonWidth) / (2 * radius)
+  shellPatch(a, p.blue, radius + .004, y + 3 * stripe, cantonAngle, cantonWidth, 7 * stripe)
+  for (let row = 0; row < 9; row++) for (let column = 0; column < (row % 2 ? 5 : 6); column++) {
+    const azimuth = angle + (-width / 2 + (column + .5 + (row % 2) / 2) * cantonWidth / 6) / radius
+    const star = new THREE.Shape()
+    for (let k = 0; k < 10; k++) {
+      const t = k * Math.PI / 5, r = stripe * (k % 2 ? .15 : .37)
+      if (k === 0) star.moveTo(0,r)
+      else star.lineTo(Math.sin(t)*r, Math.cos(t)*r)
+    }
+    star.closePath()
+    a.add(new THREE.ShapeGeometry(star), p.white, radial(radius + .005, y + height / 2 - (row + .5) * stripe * 7 / 9, azimuth), [0,azimuth,0])
+  }
 }
 
 function falcon9(p: Palette, core: 'standard' | 'heavy-center' | 'heavy-side' = 'standard') {
