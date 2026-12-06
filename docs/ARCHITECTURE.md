@@ -40,7 +40,7 @@ flowchart TD
 | [components/StudioCanvas.tsx](../src/components/StudioCanvas.tsx) | 模型和基地画布、镜头、灯光、就绪标记与错误边界 |
 | [components/Interface.tsx](../src/components/Interface.tsx) | 导航视觉、按钮、选择框和查看工具栏 |
 | [components/VisiblePreview.tsx](../src/components/VisiblePreview.tsx) | 接近视口才挂载实时预览，离开后卸载 |
-| `src/apple/`、`dji/`、`nvidia/`、`tesla/`、`consoles/` | 品牌规格、来源、模型加载、详情、建模源与资产检查 |
+| `src/apple/`、`dji/`、`nvidia/`、`consoles/` | 品牌规格、来源、模型加载、详情、建模源与资产检查 |
 | [spacecraft/build.ts](../src/spacecraft/build.ts)、[SpacecraftModel.tsx](../src/spacecraft/SpacecraftModel.tsx) | 航天几何生成及运行时级段、发动机、关节处理 |
 | [pages/Animations.tsx](../src/pages/Animations.tsx)、`src/animation/` | 两套回收的动画库、播放器、采样、镜头与场地 |
 | [game/simulation.ts](../src/game/simulation.ts)、[FlightGame.tsx](../src/pages/FlightGame.tsx) | 射击模拟、React 菜单 / HUD / 输入；三维场景和 Web Audio 分在同目录 |

@@ -40,24 +40,6 @@ test('model types are independent of brand and combine with search and provenanc
   assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, query: 'this-model-does-not-exist' }).length, 0)
 })
 
-test('Tesla products join shared search, cross-brand car filters and new robot/energy/charger types', () => {
-  const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
-  for (const query of ['Tesla', '特斯拉']) {
-    assert.equal(search(query).length, 12)
-    assert.ok(search(query).every(model => model.brand === 'tesla'))
-  }
-  for (const [query, id] of [['Model 3', 'tesla-model-3'], ['赛博皮卡', 'tesla-cybertruck'], ['擎天柱', 'tesla-optimus'], ['Robotaxi', 'tesla-cybercab'], ['超充', 'tesla-supercharger-v4']]) {
-    assert.deepEqual(search(query).map(model => model.id), [id])
-  }
-  assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'tesla', type: 'car' }).length, 8)
-  assert.ok(filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'car' }).some(model => model.id === 'formula-r1'))
-  assert.ok(search('F1').every(model => model.brand === 'original'))
-  for (const [type, count] of [['robot', 1], ['energy', 2], ['charger', 1]] as const) assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'tesla', type, source: 'reconstructed' }).length, count)
-  assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'tesla', source: 'official' }).length, 0)
-  const filters = { ...DEFAULT_MODEL_FILTERS, brand: 'tesla', type: 'energy', query: '储能', sort: 'name' } as const
-  assert.deepEqual(readModelFilters(modelLibraryHash(filters)), filters)
-})
-
 test('GeForce model aliases combine with NVIDIA, GPU and provenance filters', () => {
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
   for (const [query, id] of [['1080Ti', 'nvidia-gtx-1080-ti'], ['GTX 1080 Ti', 'nvidia-gtx-1080-ti'], ['２０８０Ｔｉ', 'nvidia-rtx-2080-ti'], ['3090', 'nvidia-rtx-3090'], ['RTX 4090', 'nvidia-rtx-4090'], ['英伟达 5090', 'nvidia-rtx-5090']]) {
@@ -81,9 +63,6 @@ test('Xbox and PS5 search by brand, console type and precise model variants', ()
   assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'console', source: 'official' }).length, 0)
   const filters = { ...DEFAULT_MODEL_FILTERS, brand: 'microsoft', type: 'console', query: 'Xbox Series X' } as const
   assert.deepEqual(readModelFilters(modelLibraryHash(filters)), filters)
-  // Preserve other single-letter product names when tightening Xbox variants.
-  assert.deepEqual(search('Model S').map(model => model.id), ['tesla-model-s'])
-  assert.deepEqual(search('Model X').map(model => model.id), ['tesla-model-x'])
 })
 
 test('sorting retains all matches and does not mutate the default library order', () => {

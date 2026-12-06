@@ -14,8 +14,6 @@ import { isAppleProductId, appleDisplayHeight } from '../apple/specs'
 import { isGeForceProductId, isNvidiaProductId, nvidiaDisplayHeight } from '../nvidia/specs'
 import type { NvidiaProductId } from '../nvidia/specs'
 import { NvidiaLighting } from '../nvidia/NvidiaModel'
-import { isTeslaProductId, teslaDisplayHeight, teslaProduct } from '../tesla/specs'
-import { TeslaLighting } from '../tesla/TeslaModel'
 import { isConsoleProductId, consoleDisplayHeight } from '../consoles/specs'
 import type { ConsoleProductId } from '../consoles/specs'
 import { ConsoleLighting } from '../consoles/ConsoleModel'
@@ -117,15 +115,14 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
   const spacecraft = isSpacecraftId(id)
   const apple = isAppleProductId(id)
   const nvidia = isNvidiaProductId(id)
-  const tesla = isTeslaProductId(id)
   const gameConsole = isConsoleProductId(id)
-  const y = gameConsole ? -consoleDisplayHeight(id) * asset.viewScale / 2 : tesla ? -teslaDisplayHeight(id) * asset.viewScale / 2 : nvidia ? -nvidiaDisplayHeight(id) * asset.viewScale / 2 : apple ? -appleDisplayHeight(id) * asset.viewScale / 2 : spacecraft ? -2.9 : car ? -.68 : id === 'rocket' ? (hero ? 0.15 : 0.4) : id === 'basalt' ? -1.1 : id === 'launchpad' ? -0.4 : -1.65
+  const y = gameConsole ? -consoleDisplayHeight(id) * asset.viewScale / 2 : nvidia ? -nvidiaDisplayHeight(id) * asset.viewScale / 2 : apple ? -appleDisplayHeight(id) * asset.viewScale / 2 : spacecraft ? -2.9 : car ? -.68 : id === 'rocket' ? (hero ? 0.15 : 0.4) : id === 'basalt' ? -1.1 : id === 'launchpad' ? -0.4 : -1.65
   return <CanvasBoundary><div className="canvas-shell" data-rendered={ready} data-model={id} data-view={view} data-separated={separated}><Canvas camera={{ position: compact ? spacecraft ? id === 'starship' ? [6.8, 0.8, 8.6] : [4.5, 0.8, 10] : [6, 4, 9] : [4.8, 1.9, 10], fov: compact ? 36 : 35 }} dpr={[1, 1.8]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} aria-label={`${asset.name}三维视图`}>
     <Suspense fallback={null}>
-      {gameConsole ? <ConsoleLighting /> : tesla ? <TeslaLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
+      {gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}><AssetModel id={id} separated={separated} /></group>
-      {!compact && !apple && !nvidia && !tesla && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={spacecraft ? -3.04 : car ? -.7 : id === 'rocket' ? -2.75 : -1.95} />}
-      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car || tesla && teslaProduct(id).family === '汽车'} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
+      {!compact && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={spacecraft ? -3.04 : car ? -.7 : id === 'rocket' ? -2.75 : -1.95} />}
+      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady onReady={() => setReady(true)} />
     </Suspense>
   </Canvas>{!ready && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}</div></CanvasBoundary>

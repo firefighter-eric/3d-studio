@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [设计理念](design/overview.md) · [使用指南](USER_GUIDE.md)
 
-整理日期：**2026-09-07**。本目录描述当前工作树，历史截图和测试结果保留原来的日期与验证范围。文档不承担线上版本指示器的作用；线上状态按 [发布指南](RELEASE.md) 核对。
+整理日期：**2026-09-08**。本目录描述当前工作树，历史截图和测试结果保留原来的日期与验证范围。文档不承担线上版本指示器的作用；线上状态按 [发布指南](RELEASE.md) 核对。
 
 ## 从哪里开始
 
@@ -34,9 +34,9 @@
 | --- | --- |
 | DJI：型号、构型、官网源文件与重建精度 | [DJI 模型说明](DJI_MODELS.md) |
 | NVIDIA：机柜、服务器、GPU 与桌面设备 | [NVIDIA 模块](../src/nvidia/README.md) |
-| Tesla：车辆、机器人、能源与充电 | [Tesla 模块](../src/tesla/README.md) |
 | Microsoft / Sony：Xbox 与 PS5 | [游戏主机模块](../src/consoles/README.md) |
 | Apple / SpaceX / 原创赛车制作 | [资产指南](ASSETS.md) |
+| Model 3 从零重建：参考来源、尺寸与质量步骤 | [重建记录](modeling/MODEL_3_REBUILD.md) |
 | 星际穿行的战斗与美术取舍 | [战斗设计](design/combat.md) |
 | 湛蓝大奖赛的车辆、赛道与玩法 | [赛车设计](design/racing.md) |
 

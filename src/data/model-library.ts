@@ -3,16 +3,15 @@ import type { AssetId, ModelAsset } from './catalog'
 import { appleProduct, applePreviewUrl, appleModelUrl, isAppleProductId } from '../apple/specs'
 import { djiProduct, djiFile, isDjiId } from '../dji/specs'
 import { nvidiaProduct, nvidiaPreviewUrl, nvidiaModelUrl, isGeForceProductId, isNvidiaProductId } from '../nvidia/specs'
-import { teslaProduct, teslaPreviewUrl, teslaModelUrl, isTeslaProductId } from '../tesla/specs'
 import { consoleProduct, consolePreviewUrl, consoleModelUrl, isConsoleProductId } from '../consoles/specs'
 import { isSpacecraftId } from '../spacecraft/specs'
 import { isCarId } from '../racing/cars'
 
-export const MODEL_BRANDS = { spacex: 'SpaceX', apple: 'Apple', dji: 'DJI', nvidia: 'NVIDIA', tesla: 'Tesla', microsoft: 'Microsoft', sony: 'Sony', original: '原创' } as const
+export const MODEL_BRANDS = { spacex: 'SpaceX', apple: 'Apple', dji: 'DJI', nvidia: 'NVIDIA', microsoft: 'Microsoft', sony: 'Sony', original: '原创' } as const
 export const MODEL_TYPES = {
   rocket: '火箭', computer: '电脑', phone: '手机', tablet: '平板', drone: '无人机', camera: '相机',
   stabilizer: '稳定器', microphone: '麦克风', headphones: '耳机', watch: '手表', headset: '头显',
-  rack: '机柜', server: '服务器', gpu: 'GPU', console: '游戏主机', car: '汽车', robot: '机器人', energy: '储能设备', charger: '充电桩', facility: '设施', nature: '自然',
+  rack: '机柜', server: '服务器', gpu: 'GPU', console: '游戏主机', car: '汽车', facility: '设施', nature: '自然',
 } as const
 export const MODEL_SOURCES = { official: '官网展示', reconstructed: '外观重建', original: '原创设计' } as const
 export const MODEL_SORTS = { recommended: '推荐顺序', name: '名称 A–Z', brand: '按品牌' } as const
@@ -37,7 +36,7 @@ export interface LibraryModel extends ModelAsset {
 }
 
 const brandAliases: Record<ModelBrand, string> = {
-  spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', tesla: 'Tesla 特斯拉', original: '原创 3D Studio',
+  spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
@@ -46,18 +45,13 @@ const typeAliases: Record<ModelType, string> = {
   stabilizer: 'gimbal 云台', microphone: 'microphone mic 收音', headphones: 'headphones earbuds', watch: 'watch 可穿戴',
   headset: 'headset VR AR 空间计算', rack: 'rack NV72 NVL72 液冷', server: 'server 算力', gpu: 'GPU 显卡 芯片',
   console: 'console gaming 游戏机 游戏主机 家用游戏机 电玩',
-  car: 'car vehicle 汽车 车辆', robot: 'robot robotics 机器人', energy: 'energy battery storage 电池 储能 能源', charger: 'charger charging 充电', facility: 'facility 建筑 基地', nature: 'nature rock 岩石',
+  car: 'car vehicle 汽车 车辆', facility: 'facility 建筑 基地', nature: 'nature rock 岩石',
 }
 
 function describeModel(asset: ModelAsset): LibraryModel {
   if (isConsoleProductId(asset.id)) {
     const product = consoleProduct(asset.id)
     return { ...asset, brand: product.brand, type: 'console', source: 'reconstructed', aliases: [product.family, product.edition, ...product.aliases, ...product.features], preview: consolePreviewUrl(asset.id), download: consoleModelUrl(asset.id) }
-  }
-  if (isTeslaProductId(asset.id)) {
-    const product = teslaProduct(asset.id)
-    const types: Record<typeof product.family, ModelType> = { '汽车': 'car', '机器人': 'robot', '储能设备': 'energy', '充电桩': 'charger' }
-    return { ...asset, brand: 'tesla', type: types[product.family], source: 'reconstructed', aliases: [...product.aliases, ...product.features], preview: teslaPreviewUrl(asset.id), download: teslaModelUrl(asset.id) }
   }
   if (isAppleProductId(asset.id)) {
     const product = appleProduct(asset.id)
@@ -85,7 +79,7 @@ function describeModel(asset: ModelAsset): LibraryModel {
   return { ...asset, brand: 'original', type: types[asset.id as keyof typeof types], source: 'original', aliases: [] }
 }
 
-const featured: AssetId[] = ['falcon-heavy', 'starship', 'apple-iphone-17-pro', 'dji-osmo-pocket-4p', 'nvidia-gb300-nvl72', 'tesla-cybertruck', 'tesla-optimus', 'nvidia-rtx-5090', 'microsoft-xbox-series-x', 'sony-ps5-pro', 'apple-macbook-pro', 'nvidia-dgx-spark', 'dji-mavic-4-pro', 'falcon-9']
+const featured: AssetId[] = ['falcon-heavy', 'starship', 'apple-iphone-17-pro', 'dji-osmo-pocket-4p', 'nvidia-gb300-nvl72', 'nvidia-rtx-5090', 'microsoft-xbox-series-x', 'sony-ps5-pro', 'apple-macbook-pro', 'nvidia-dgx-spark', 'dji-mavic-4-pro', 'falcon-9']
 export const libraryModels = assets.map(describeModel).sort((a, b) => {
   const rank = (id: AssetId) => featured.includes(id) ? featured.indexOf(id) : featured.length
   return rank(a.id) - rank(b.id)
@@ -106,7 +100,7 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
     && (state.type === 'all' || model.type === state.type)
     && (state.source === 'all' || model.source === state.source)
-    // Single-letter variants (Series X / S, Model X / S) must match a word,
+    // Single-letter variants (Series X / S) must match a word,
     // otherwise the X in "Xbox" makes both Series consoles match Series X.
     && terms.every(term => /^[a-z]$/.test(term) ? searchIndex.get(model.id)!.words.has(term) : searchIndex.get(model.id)!.compact.some(field => field.includes(term))))
   if (state.sort === 'name') result.sort((a, b) => collator.compare(a.name, b.name))
