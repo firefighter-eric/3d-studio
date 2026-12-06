@@ -33,8 +33,8 @@ export function buildFormulaCar(id: CarId): THREE.Group {
   function loft(sections: number[][], m: number, xOffset = 0) {
     const verts: number[] = [], indices: number[] = []
     for (const [z, w, base, height] of sections) for (const [x,y] of [[-w,0],[-w*.82,height*.73],[-w*.47,height],[w*.47,height],[w*.82,height*.73],[w,0]]) verts.push(x+xOffset,base+y,z)
-    for(let i=0;i<sections.length-1;i++) for(let j=0;j<6;j++) { const a=i*6+j,b=i*6+(j+1)%6,c=a+6,d=b+6; indices.push(a,b,c,b,d,c) }
-    for(let j=1;j<5;j++) { indices.push(0,j+1,j); const a=(sections.length-1)*6; indices.push(a,a+j,a+j+1) }
+    for(let i=0;i<sections.length-1;i++) for(let j=0;j<6;j++) { const a=i*6+j,b=i*6+(j+1)%6,c=a+6,d=b+6; indices.push(a,c,b,b,c,d) }
+    for(let j=1;j<5;j++) { indices.push(0,j,j+1); const a=(sections.length-1)*6; indices.push(a,a+j+1,a+j) }
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(indices);g.computeVertexNormals();add(g,m)
   }
   function rod(a: number[], b: number[], radius: number, m: number) {
@@ -44,14 +44,43 @@ export function buildFormulaCar(id: CarId): THREE.Group {
     const mid=start.add(end).multiplyScalar(.5);add(g,m,mid.x,mid.y,mid.z)
   }
   panel([[-.48,2.12],[.48,2.12],[.6,.82],[1.02,.34],[1.06,-1.45],[.58,-2.04],[-.58,-2.04],[-1.06,-1.45],[-1.02,.34],[-.6,.82]],.16,.08,2)
-  loft([[-1.92,.18,.28,.46],[-1.35,.36,.28,.87],[-.63,.4,.28,.77],[.25,.36,.28,.48],[1.03,.22,.24,.26],[2.25,.13,.22,.15]],0)
-  panel([[-.058,2.22],[.058,2.22],[.12,.68],[-.12,.68]],.532,.014,1,0)
+  const chassis = [
+    [-1.92,.18,.28,.46], [-1.35,.36,.28,.87], [-.72,.4,.28,.74],
+    [-.48,.4,.28,.47], [-.16,.39,.28,.44], [.25,.36,.28,.48],
+    [.68,.29,.26,.365], [1.03,.22,.24,.26], [1.65,.16,.225,.18], [2.25,.13,.22,.15],
+  ]
+  loft(chassis, 0)
+
+  // All paint stays inside the flat crown of the loft. Split at every body
+  // station so even long stripes follow each change in the nose's slope.
+  function paint(sections: number[][], from: number, to: number, x: number,
+    startWidth: number, endWidth: number, material: number, offset = .0008) {
+    const stops = [from, ...sections.map(([z]) => z).filter(z => z > from && z < to), to]
+    const vertices: number[] = [], indices: number[] = []
+    for (const z of stops) {
+      const i = sections.findIndex((section, index) => index > 0 && section[0] >= z)
+      const a = sections[i - 1], b = sections[i]
+      const y = THREE.MathUtils.lerp(a[2] + a[3], b[2] + b[3], (z - a[0]) / (b[0] - a[0])) + offset
+      const half = THREE.MathUtils.lerp(startWidth, endWidth, (z - from) / (to - from)) / 2
+      vertices.push(x - half, y, z, x + half, y, z)
+      const n = vertices.length / 3 - 2
+      if (n > 0) indices.push(n - 2, n, n - 1, n - 1, n, n + 1)
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3))
+    g.setIndex(indices); g.computeVertexNormals(); add(g, material)
+  }
+  paint(chassis, 1.01, 2.22, 0, .165, .075, 1)
   for (const side of [-1,1]) {
     const width=id==='formula-r2'?.33:.28
-    loft([[-1.58,width*.52,.3,.19],[-1.05,width,.3,.36],[-.1,width,.3,.35],[.46,width*.78,.33,.2]],0,side*.73)
-    box(side*.73,.5,.45,width*1.32,.18,.025,5)
-    box(side*.74,.675,-.28,width*1.8,.018,.62,1)
-    for(let i=0;i<5;i++) box(side*.74,.691,-.51+i*.1,width*1.4,.017,.031,6)
+    const pod = [[-1.58,width*.52,.3,.19],[-1.05,width,.3,.36],[-.1,width,.3,.35],[.46,width*.78,.33,.2]]
+    loft(pod, 0, side*.73)
+    box(side*.73,.45,.46,width*1.32,.12,.025,5)
+    paint(pod, -.6, -.06, side*.73, width*.86, width*.86, 1)
+    for (let i = 0; i < 5; i++) {
+      const z = -.55 + i * .1
+      paint(pod, z, z + .025, side*.73, width*.68, width*.68, 6, .0016)
+    }
     panel([[side*.43,.49],[side*.98,.59],[side*1.02,.82],[side*.49,.74]],.27,.035,2)
     for(const z of [-1.36,1.37]) {
       rod([side*.31,.49,z+.3],[side*1.12,.41,z],.025,2)
@@ -89,7 +118,15 @@ export function buildFormulaCar(id: CarId): THREE.Group {
   // Race numbers made of geometry, so exported GLBs have no font/texture dependency.
   const digits: Record<string,string>={ '0':'ab cdef'.replace(/ /g,''),'1':'bc','2':'abdeg','3':'abcdg','7':'abc' }
   const segments: Record<string,number[]>={a:[0,.14,0],b:[.08,.075,1],c:[.08,-.075,1],d:[0,-.14,0],e:[-.08,-.075,1],f:[-.08,.075,1],g:[0,0,0]}
-  ;[...spec.number].forEach((digit,index)=> { for(const s of digits[digit]||[]) { const [x,z,vertical]=segments[s];box((index-.5)*.23+x,.58,z+1.17,vertical?.025:.15,.012,vertical?.12:.025,1) } })
+  Array.from(spec.number).forEach((digit, index) => {
+    for (const segment of digits[digit]) {
+      const [x, z, vertical] = segments[segment]
+      const centerZ = .79 - z * .68
+      const halfLength = vertical ? .045 : .008
+      const width = vertical ? .012 : .068
+      paint(chassis, centerZ - halfLength, centerZ + halfLength, (index - .5) * .104 + x * .45, width, width, 1)
+    }
+  })
   for(let m=0;m<parts.length;m++) if(parts[m].length) { const mesh=new THREE.Mesh(mergeGeometries(parts[m])!,materials[m]);mesh.name=`body-${m}`;mesh.castShadow=true;mesh.receiveShadow=true;model.add(mesh);parts[m].forEach(g=>g.dispose()) }
   for(const side of [-1,1]) for(const front of [true,false]) {
     const pivot=new THREE.Group();pivot.name=`wheel-${front?'front':'rear'}-${side<0?'left':'right'}`;pivot.position.set(side*1.13,.43,front?1.37:-1.36)
