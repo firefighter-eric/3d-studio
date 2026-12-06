@@ -10,14 +10,23 @@ const TAU = Math.PI * 2
 const mat = (name: string, color: string, metalness = .7, roughness = .36) => Object.assign(new T.MeshStandardMaterial({ color, metalness, roughness }), { name })
 function materials(id: GeForceProductId) {
   return {
-    frame: mat('geforce-machined-frame', id.endsWith('3090') ? '#a29c8c' : id.endsWith('4090') ? '#848482' : id.endsWith('5090') ? '#626568' : '#b9bfc4', .8, .29),
-    edge: mat('geforce-cut-aluminum', '#bfc6cb', .86, .27),
-    dark: mat('geforce-anodized-backplate', '#262c31', .65, .4),
-    fin: mat('geforce-heatsink-fins', id.includes('1080') || id.includes('2080') ? '#6a757e' : '#454b50', .8, .39),
-    blade: mat('geforce-fan-polymer', '#20262b', .25, .43),
-    black: mat('geforce-connectors', '#0a0f14', .12, .57),
-    pcb: mat('geforce-pcb', '#19282b', .25, .57),
-    gold: mat('geforce-gold-contacts', '#bfa05b', .85, .3),
+    frame: Object.assign(
+      new T.MeshPhysicalMaterial({
+        color: id.endsWith('3090') ? '#ada493' : id.endsWith('4090') ? '#8c8e90' : id.endsWith('5090') ? '#6a6f74' : '#c4cbd0',
+        metalness: 0.88,
+        roughness: 0.24,
+        clearcoat: 0.25,
+        clearcoatRoughness: 0.22,
+      }),
+      { name: 'geforce-machined-frame' },
+    ),
+    edge: mat('geforce-cut-aluminum', '#cfd6dc', 0.92, 0.2),
+    dark: mat('geforce-anodized-backplate', '#252c32', 0.72, 0.34),
+    fin: mat('geforce-heatsink-fins', id.includes('1080') || id.includes('2080') ? '#74808a' : '#525b63', 0.85, 0.32),
+    blade: mat('geforce-fan-polymer', '#272f36', 0.24, 0.34),
+    black: mat('geforce-connectors', '#090d12', 0.12, 0.55),
+    pcb: mat('geforce-pcb', '#142426', 0.25, 0.52),
+    gold: mat('geforce-gold-contacts', '#cca958', 0.9, 0.25),
   }
 }
 type Mats = ReturnType<typeof materials>
@@ -43,8 +52,8 @@ function rounded(w: number, h: number, r: number) {
 }
 function circleHole(s: T.Shape, x: number, y: number, radius: number) { const h = new T.Path(); h.absarc(x, y, radius, 0, TAU, true); s.holes.push(h) }
 function rectHole(s: T.Shape, x: number, y: number, w: number, h: number) { s.holes.push(polygon([[x - w / 2, y - h / 2], [x - w / 2, y + h / 2], [x + w / 2, y + h / 2], [x + w / 2, y - h / 2]])) }
-function plate(p: T.Object3D, s: T.Shape, depth: number, pos: V, m: T.Material, bevel = .45) {
-  return mesh(p, new T.ExtrudeGeometry(s, { depth, steps: 1, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 20 }), m, pos)
+function plate(p: T.Object3D, s: T.Shape, depth: number, pos: V, m: T.Material, bevel = .55) {
+  return mesh(p, new T.ExtrudeGeometry(s, { depth, steps: 1, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 28 }), m, pos)
 }
 function ring(p: T.Object3D, r: number, width: number, depth: number, pos: V, m: T.Material) {
   const s = new T.Shape(); s.absarc(0, 0, r + width, 0, TAU, false); circleHole(s, 0, 0, r); plate(p, s, depth, pos, m, .25)
@@ -59,26 +68,33 @@ function label(p: T.Object3D, labels: Labels, text: string, size: [number, numbe
   labels.set(name, { text, background, color }); mesh(p, new T.PlaneGeometry(...size), m, pos, rot)
 }
 
-// An actual swept blade section, with depth and a rounded leading edge. These
-// are independent static rotors; airflow and internal electronics are illustrative.
-function axialFan(root: T.Object3D, name: string, x: number, z: number, r: number, blades: number, m: Mats, rear = false) {
+// An actual swept airfoil blade section with depth, rounded leading edge,
+// and an outer shroud ring on modern axial FE fans (RTX 30/40/50 series).
+function axialFan(root: T.Object3D, name: string, x: number, z: number, r: number, blades: number, m: Mats, rear = false, linkedRing = false) {
   const p = group(root, name, [x, 0, z], [0, rear ? Math.PI : 0, 0])
-  ring(p, r, 1.7, 2, [0, 0, -3], m.dark)
+  ring(p, r, 1.8, 2.2, [0, 0, -3], m.dark)
   const blade = new T.Shape()
-  blade.moveTo(r * .24, -r * .1)
-  blade.bezierCurveTo(r * .53, -r * .24, r * .86, -r * .01, r * .93, r * .27)
-  blade.quadraticCurveTo(r * .92, r * .37, r * .78, r * .4)
-  blade.bezierCurveTo(r * .66, r * .18, r * .42, r * .19, r * .24, r * .14)
+  blade.moveTo(r * 0.24, -r * 0.1)
+  blade.bezierCurveTo(r * 0.53, -r * 0.25, r * 0.87, -r * 0.01, r * 0.95, r * 0.26)
+  blade.quadraticCurveTo(r * 0.94, r * 0.37, r * 0.79, r * 0.4)
+  blade.bezierCurveTo(r * 0.66, r * 0.18, r * 0.42, r * 0.19, r * 0.24, r * 0.14)
   blade.closePath()
-  const geo = new T.ExtrudeGeometry(blade, { depth: 1.8, bevelEnabled: true, bevelSize: .45, bevelThickness: .45, bevelSegments: 2, steps: 1, curveSegments: 10 })
+  const geo = new T.ExtrudeGeometry(blade, { depth: 2.0, bevelEnabled: true, bevelSize: 0.48, bevelThickness: 0.48, bevelSegments: 2, steps: 1, curveSegments: 12 })
   const positions = geo.getAttribute('position')
-  for (let i = 0; i < positions.count; i++) positions.setZ(i, positions.getZ(i) + positions.getY(i) / r * 11 - (positions.getX(i) / r - .45) * 2 - 2)
+  for (let i = 0; i < positions.count; i++) {
+    const px = positions.getX(i) / r
+    const py = positions.getY(i) / r
+    positions.setZ(i, positions.getZ(i) + py * 12.5 - (px - 0.45) * 2.4 - 2.2)
+  }
   geo.computeVertexNormals()
-  for (let i = 0; i < blades; i++) mesh(p, geo.clone(), m.blade, [0, 0, -1], [0, 0, i * TAU / blades])
+  for (let i = 0; i < blades; i++) mesh(p, geo.clone(), m.blade, [0, 0, -1], [0, 0, (i * TAU) / blades])
   geo.dispose()
-  disc(p, r * .265, 4, [0, 0, 1], m.black)
-  disc(p, r * .23, .7, [0, 0, 3.2], m.dark)
-  mesh(p, new T.TorusGeometry(r * .23, .32, 6, 48), m.fin, [0, 0, 3.6])
+  if (linkedRing) {
+    ring(p, r * 0.915, 2.2, 2.6, [0, 0, -1.2], m.blade)
+  }
+  disc(p, r * 0.265, 4.2, [0, 0, 1], m.black)
+  disc(p, r * 0.23, 0.8, [0, 0, 3.2], m.dark)
+  mesh(p, new T.TorusGeometry(r * 0.23, 0.36, 8, 56), m.edge, [0, 0, 3.65])
   p.userData = { kind: 'axial-fan', blades, face: rear ? 'rear' : 'front' }
 }
 function blower(root: T.Object3D, x: number, z: number, m: Mats) {
@@ -239,10 +255,10 @@ function flowThrough(root: T.Object3D, id: GeForceProductId, l: number, h: numbe
     for (const y of [-h / 2 + 14, h / 2 - 14]) box(sink, [117, 3, d - 9], [side * x, y, 0], m.dark, 1)
   }
   ring(p, r + .6, blackwell ? 2 : 3, 2.2, [-x, 0, z - .3], m.dark)
-  axialFan(root, 'left-front-fan', -x, z - .5, r, 9, m)
+  axialFan(root, 'left-front-fan', -x, z - .5, r, 9, m, false, true)
   if (blackwell) {
     ring(p, r + .6, 2, 2.2, [x, 0, z - .3], m.dark)
-    axialFan(root, 'right-front-fan', x, z - .5, r, 9, m)
+    axialFan(root, 'right-front-fan', x, z - .5, r, 9, m, false, true)
     // Central rear cover leaves both fin stacks open, matching double flow-through.
     const rear = group(root, 'compact-central-backplate', [0, 0, -d / 2 - .5], [0, Math.PI, 0])
     plate(rear, polygon([[-50, -h / 2 + 9], [-24, 0], [-50, h / 2 - 9], [50, h / 2 - 9], [24, 0], [50, -h / 2 + 9]]), 1.3, [0, 0, 0], m.dark)
@@ -250,7 +266,7 @@ function flowThrough(root: T.Object3D, id: GeForceProductId, l: number, h: numbe
   } else {
     const rearRing = group(p, '', [x, 0, -d / 2 + .5], [0, Math.PI, 0])
     ring(rearRing, r + .6, 3, 2.2, [0, 0, 0], m.dark)
-    axialFan(root, 'right-rear-flow-through-fan', x, -d / 2 + 1, r, 9, m, true)
+    axialFan(root, 'right-rear-flow-through-fan', x, -d / 2 + 1, r, 9, m, true, true)
     backplate(root, l, h, d, m, labels, nvidiaProduct(id).name, true)
   }
   label(p, labels, nvidiaProduct(id).name, [41, 7], [0, -h / 2 + 15, z + 5.9], 'transparent', '#bcc5c9')

@@ -1,6 +1,6 @@
 {
   "nvidia-gb200-nvl72": {
-    "bytes": 624000,
+    "bytes": 624136,
     "triangles": 226276,
     "meshes": 28,
     "materials": 10,
@@ -10,7 +10,7 @@
       1.1387175903320312
     ],
     "units": "metres",
-    "sha256": "3a1a243966256becf3eb23eb18843544ef48b14f8bf509860360034625a1bc98",
+    "sha256": "db3b6490e7c29800f0eea22a9d00861ee0c91af9d85ef8f12a24952dedad4319",
     "source": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
     "referenceChecked": "2026-09-06",
@@ -18,7 +18,7 @@
     "engineeringAccuracy": false
   },
   "nvidia-gb300-nvl72": {
-    "bytes": 668696,
+    "bytes": 668832,
     "triangles": 248308,
     "meshes": 28,
     "materials": 10,
@@ -28,7 +28,7 @@
       1.1387175903320312
     ],
     "units": "metres",
-    "sha256": "0fd5851f997a7c55a583d70cf51e01e4d2581a6144d2dc88c0874e83a252d3e0",
+    "sha256": "a3c2f04221654ec32c3c04f67e52f6d637116e43662cfcfc537f11348c4fb78e",
     "source": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
     "referenceChecked": "2026-09-06",
@@ -36,17 +36,17 @@
     "engineeringAccuracy": false
   },
   "nvidia-dgx-b300": {
-    "bytes": 146476,
-    "triangles": 32850,
-    "meshes": 24,
+    "bytes": 513452,
+    "triangles": 167560,
+    "meshes": 25,
     "materials": 9,
     "dimensions": [
       0.4826000061035156,
       0.442,
-      0.9089657517433167
+      0.9107657395362855
     ],
     "units": "metres",
-    "sha256": "2d9adcb43fe638ebce2d7a011318cf9fc849190b4c00a316606fb2e06d6af44a",
+    "sha256": "dabb1adeba7a91ec39a1f8a774ff07cf3acf71721c2723aef105e965a68dbd85",
     "source": "https://www.nvidia.com/en-us/data-center/dgx-b300/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
     "referenceChecked": "2026-09-06",
@@ -54,17 +54,17 @@
     "engineeringAccuracy": false
   },
   "nvidia-b300-sxm": {
-    "bytes": 81300,
-    "triangles": 18546,
-    "meshes": 14,
-    "materials": 8,
+    "bytes": 168240,
+    "triangles": 51934,
+    "meshes": 16,
+    "materials": 9,
     "dimensions": [
       0.14,
-      0.013600000381469727,
+      0.013749999821186066,
       0.15
     ],
     "units": "metres",
-    "sha256": "8c05109fac5072d51638d75c49529090dff35400427e97fb9bcbc0e018551e70",
+    "sha256": "3b99fae9f4d3a566116d75461a58cd2431e26696d6be1aaee18d2b0aec4faf1a",
     "source": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
     "technicalSource": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html",
     "referenceChecked": "2026-09-06",
@@ -72,17 +72,17 @@
     "engineeringAccuracy": false
   },
   "nvidia-dgx-spark": {
-    "bytes": 53372,
-    "triangles": 7744,
-    "meshes": 11,
+    "bytes": 123760,
+    "triangles": 33586,
+    "meshes": 13,
     "materials": 9,
     "dimensions": [
       0.15,
-      0.0505,
-      0.1539500015258789
+      0.050499999976158144,
+      0.1534500015258789
     ],
     "units": "metres",
-    "sha256": "4d057dbb997e66e8f29692a6aa45ea8e602d453aab74e2619a9da64c4a021243",
+    "sha256": "547155c01c06eb97e479b9314c63dda40b5c712609df2fe65ec6862d60438a78",
     "source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgx-spark/system-overview.html",
     "referenceChecked": "2026-09-06",
@@ -90,7 +90,7 @@
     "engineeringAccuracy": false
   },
   "nvidia-dgx-station": {
-    "bytes": 102548,
+    "bytes": 102552,
     "triangles": 18080,
     "meshes": 21,
     "materials": 8,
@@ -100,7 +100,7 @@
       0.44436573953628544
     ],
     "units": "metres",
-    "sha256": "e68da934e22edc66af82fc94c137a456d203628a7566b1a0f6f4e1bdbdf8e3b8",
+    "sha256": "ef5be473e1e04c1313ddc7351f8000f6ab9f7e882d86d9769bb2cedebf032206",
     "source": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgx-station-development-guide/Intro.html",
     "referenceChecked": "2026-09-06",
@@ -108,8 +108,8 @@
     "engineeringAccuracy": false
   },
   "nvidia-gtx-1080-ti": {
-    "bytes": 187988,
-    "triangles": 32808,
+    "bytes": 201024,
+    "triangles": 36368,
     "meshes": 29,
     "materials": 12,
     "dimensions": [
@@ -118,7 +118,7 @@
       0.04392999958992006
     ],
     "units": "metres",
-    "sha256": "885a7447ca90332d052bd5fd967d680ecbed191200a50a8e62627bc0169e4d2e",
+    "sha256": "7e6d71326af441cc3ca31fa38e600e5a78ee5815ac47a3c4b9a4aa09672fda2e",
     "source": "https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1080-ti/",
     "technicalSource": "https://www.nvidia.com/content/geforce-gtx/gtx_1080_ti_user_guide.pdf",
     "referenceChecked": "2026-09-07",
@@ -126,17 +126,17 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-2080-ti": {
-    "bytes": 183720,
-    "triangles": 37738,
+    "bytes": 216788,
+    "triangles": 49130,
     "meshes": 31,
     "materials": 10,
     "dimensions": [
       0.2683900073719025,
       0.12779999923706054,
-      0.045407128095626845
+      0.04554000020027162
     ],
     "units": "metres",
-    "sha256": "ca457dd68ce399b6fa0b1fd2465b762895c3abc22649c7f5442dcd9949911551",
+    "sha256": "1ac9f12127dd4eb679ab49c6c5f7b7f7e130a81feeec813b45a870fbb550db5e",
     "source": "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/graphics-cards/rtx-2080-ti.html",
     "technicalSource": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-founders-graphics-card-breakdown/",
     "referenceChecked": "2026-09-07",
@@ -144,17 +144,17 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-3090": {
-    "bytes": 186604,
-    "triangles": 33822,
+    "bytes": 222080,
+    "triangles": 47054,
     "meshes": 32,
     "materials": 11,
     "dimensions": [
       0.31500000607967377,
       0.1500999984741211,
-      0.06680000305175782
+      0.06691000175476075
     ],
     "units": "metres",
-    "sha256": "6bdf7cfdf0b2a2d7d83fcedef0a15d0366cfa061e3d13b56cf135d7ec9b3575e",
+    "sha256": "6357cfe655a925072eb7d1cc9a794d47bd708cd778842ff8938774c2689cfbd3",
     "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/",
     "technicalSource": "https://www.nvidia.com/en-us/geforce/news/introducing-rtx-30-series-graphics-cards/",
     "referenceChecked": "2026-09-07",
@@ -162,17 +162,17 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-4090": {
-    "bytes": 184592,
-    "triangles": 33642,
+    "bytes": 220308,
+    "triangles": 46874,
     "meshes": 33,
     "materials": 11,
     "dimensions": [
       0.30600000607967376,
       0.1490999984741211,
-      0.06680000305175782
+      0.06691000175476075
     ],
     "units": "metres",
-    "sha256": "180f637a6e1184f96c75f9b44d1a227ce705fba8143ce2cb70092302a4b6ab7c",
+    "sha256": "4b4c3ce53c1e84e4a2ab282a940cee372e2f07797955d4233b2c9c1166051fba",
     "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
     "technicalSource": "https://www.nvidia.com/en-gb/geforce/news/rtx-40-series-graphics-cards-announcements/",
     "referenceChecked": "2026-09-07",
@@ -180,8 +180,8 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-5090": {
-    "bytes": 174728,
-    "triangles": 31286,
+    "bytes": 204048,
+    "triangles": 43278,
     "meshes": 30,
     "materials": 11,
     "dimensions": [
@@ -190,7 +190,7 @@
       0.045799999237060546
     ],
     "units": "metres",
-    "sha256": "332802ede1e154d10e3a0840e05ed60a668ad0c0b280d5476e5fb88f9eba532b",
+    "sha256": "d083100164d5eb77a2ccc7fcb50c90ed32ab5c960f8af5eb6f80c375d27743e2",
     "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
     "technicalSource": "https://www.nvidia.com/content/geforce-gtx/geforce-rtx-5090-user-guide-r2.pdf",
     "referenceChecked": "2026-09-07",

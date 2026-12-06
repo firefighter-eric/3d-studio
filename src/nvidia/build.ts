@@ -12,18 +12,28 @@ const material = (name: string, color: string, metalness = .65, roughness = .38)
 }
 function materials() {
   return {
-    shell: material('graphite-anodized-aluminum', '#30343b', .72, .36),
-    dark: material('dark-machined-metal', '#151b20', .48, .42),
-    black: material('black-polymer', '#080e12', .1, .58),
-    gold: material('champagne-brushed-metal', '#afa078', .82, .31),
-    silver: material('stainless-steel', '#8c959b', .83, .29),
-    pcb: material('solder-mask', '#143d32', .25, .57),
-    copper: material('copper-traces', '#bda167', .85, .31),
-    die: material('silicon-die', '#3b5158', .86, .2),
-    hbm: material('memory-package', '#454b4d', .65, .33),
-    blue: material('coolant-supply', '#344f6c', .3, .4),
-    red: material('coolant-return', '#744234', .3, .4),
-    green: Object.assign(material('status-green', '#86bd32', .25, .3), { emissive: new T.Color('#6bac16'), emissiveIntensity: .4 }),
+    shell: material('graphite-anodized-aluminum', '#2d3238', 0.78, 0.34),
+    dark: material('dark-machined-metal', '#14191e', 0.56, 0.38),
+    black: material('black-polymer', '#080c10', 0.1, 0.56),
+    gold: Object.assign(
+      new T.MeshPhysicalMaterial({ color: '#c4b180', metalness: 0.88, roughness: 0.25, clearcoat: 0.2, clearcoatRoughness: 0.28 }),
+      { name: 'champagne-brushed-metal' },
+    ),
+    goldFacet: Object.assign(
+      new T.MeshPhysicalMaterial({ color: '#b5a170', metalness: 0.9, roughness: 0.22, clearcoat: 0.25 }),
+      { name: 'champagne-faceted-grille' },
+    ),
+    silver: material('stainless-steel', '#9ea8b0', 0.88, 0.24),
+    pcb: material('solder-mask', '#0e3a2d', 0.22, 0.48),
+    copper: material('copper-traces', '#cfa95c', 0.9, 0.26),
+    die: Object.assign(
+      new T.MeshPhysicalMaterial({ color: '#273d47', metalness: 0.92, roughness: 0.12, clearcoat: 0.85, clearcoatRoughness: 0.08 }),
+      { name: 'silicon-die' },
+    ),
+    hbm: material('memory-package', '#333a40', 0.72, 0.28),
+    blue: material('coolant-supply', '#2c5882', 0.28, 0.36),
+    red: material('coolant-return', '#8b3e30', 0.28, 0.36),
+    green: Object.assign(material('status-green', '#89cc2d', 0.2, 0.28), { emissive: new T.Color('#6bac16'), emissiveIntensity: 0.7 }),
   }
 }
 type Mats = ReturnType<typeof materials>
@@ -60,13 +70,51 @@ function label(p: T.Object3D, text: string, size: [number, number], pos: V, back
   nvidiaLabels.set(name, { text, background, color })
   part(p, new T.PlaneGeometry(...size), m, pos, rot)
 }
-function porous(p: T.Object3D, size: [number, number], pos: V, m: Mats, rot: V = [0, 0, 0]) {
-  const face = m.gold.clone(); face.name = 'porous-gold-metal'
-  nvidiaLabels.set(face.name, { text: '', background: '#a5987a', color: '#2d2e27', porous: true })
-  const sheet = new T.PlaneGeometry(...size)
-  const uv = sheet.getAttribute('uv')
-  for (let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*size[0]/29,uv.getY(i)*size[1]/25.115)
-  part(p, sheet, face, pos, rot)
+/**
+ * Builds NVIDIA's signature 3D sculpted triangular/diamond faceted champagne-gold
+ * lattice grille (used on DGX Spark and DGX B300) with real depth and crisp light-catching facets.
+ */
+function diamondGrille(
+  p: T.Object3D,
+  width: number,
+  height: number,
+  depth: number,
+  pos: V,
+  m: Mats,
+  cols: number,
+  rows: number,
+) {
+  const g = group(p, '', pos)
+  // Deep matte-black air plenum backing behind the 3D faceted lattice
+  box(g, [width - 1, height - 1, 1.2], [0, 0, -depth * 0.55], m.black)
+
+  const cellW = width / cols
+  const cellH = height / rows
+  const barT = Math.min(cellW, cellH) * 0.17
+  const diagLen = Math.hypot(cellW * 0.5, cellH)
+  const diagAngle = Math.atan2(cellW * 0.5, cellH)
+
+  // Horizontal chamfered bars
+  for (let r = 0; r <= rows; r++) {
+    const y = -height / 2 + r * cellH
+    box(g, [width, barT * 0.85, depth * 0.72], [0, y, -depth * 0.14], m.goldFacet, barT * 0.18)
+  }
+
+  // Interlaced diagonal faceted struts creating crisp 3D triangular cells + subtle faceted ridge
+  for (let r = 0; r < rows; r++) {
+    const cy = -height / 2 + (r + 0.5) * cellH
+    for (let c = 0; c < cols; c++) {
+      const x0 = -width / 2 + c * cellW
+      const shift = r % 2 === 0 ? 0 : 0.5
+      // Left-leaning strut
+      const b1 = box(g, [barT, diagLen + 0.3, depth], [x0 + cellW * 0.25, cy, 0], m.goldFacet, barT * 0.22)
+      b1.rotation.z = (shift ? 1 : -1) * diagAngle
+      // Right-leaning strut
+      const b2 = box(g, [barT, diagLen + 0.3, depth], [x0 + cellW * 0.75, cy, 0], m.goldFacet, barT * 0.22)
+      b2.rotation.z = (shift ? -1 : 1) * diagAngle
+    }
+  }
+  return g
 }
 function vents(p: T.Object3D, width: number, height: number, pos: V, m: Mats, count = 16, rot: V = [0, 0, 0]) {
   const g = group(p, '', pos, rot)
@@ -179,40 +227,91 @@ function rack(id: NvidiaProductId, m: Mats) {
 
 function gpu(m: Mats) {
   const root = new T.Group()
-  box(root, [140, 2.5, 150], [0, 5, 0], m.pcb, 2)
+  // Multi-layer high-density green SXM carrier PCB with gold perimeter grounding ring
+  box(root, [140, 2.8, 150], [0, 5.2, 0], m.pcb, 2.2)
+  for (const side of [-1, 1]) {
+    box(root, [134, 0.25, 1.4], [0, 6.68, side * 72.5], m.copper)
+    box(root, [1.4, 0.25, 144], [side * 67.5, 6.68, 0], m.copper)
+  }
+
   const core = group(root, 'blackwell-ultra-package')
-  box(core, [86, 2, 90], [0, 7.2, 3], m.black, 1)
-  box(core, [64, 1.2, 65], [0, 9, 3], m.copper, 1)
-  for (const x of [-13.2, 13.2]) {
-    box(core, [25, 1.5, 39], [x, 10.7, 3], m.die, .4)
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 6; c++) box(core, [3.1, .14, 3.1], [x - 9 + c * 3.6, 11.52, -11 + r * 4], (r + c) % 3 ? m.hbm : m.copper)
+  // Organic substrate + copper interposer frame
+  box(core, [88, 2.2, 94], [0, 7.6, 2], m.black, 1.2)
+  box(core, [78, 1.1, 82], [0, 8.85, 2], m.pcb, 0.6)
+  box(core, [68, 1.0, 68], [0, 9.5, 2], m.copper, 0.6)
+
+  // Dual reticle-sized Blackwell Ultra silicon dies + central NV-HBI silicon interconnect bridge
+  for (const x of [-13.4, 13.4]) {
+    box(core, [24.2, 2.1, 41], [x, 10.95, 2], m.die, 0.45)
+    // Micro-patterned streaming multiprocessor grid etched delicately into the mirror silicon surface
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 5; c++) {
+        box(core, [3.4, 0.12, 3.8], [x - 8.2 + c * 4.1, 12.04, -13.5 + r * 4.4], (r + c) % 4 === 0 ? m.copper : m.hbm)
+      }
+    }
   }
-  for (const x of [-33, 33]) for (let i = 0; i < 4; i++) {
-    box(core, [10, 2.4, 14], [x, 10.4, -27 + i * 20], m.hbm, .4)
-    for (let layer = 0; layer < 3; layer++) box(core, [10.2, .25, 14.2], [x, 9.8 + layer * .65, -27 + i * 20], m.silver)
+  // Central NV-HBI bridge joining the two dies
+  box(core, [2.6, 1.5, 36], [0, 10.65, 2], m.silver, 0.25)
+
+  // 8x stacked HBM3e memory cubes (4 per side) with layered silicon stack banding
+  for (const x of [-33.2, 33.2]) {
+    for (let i = 0; i < 4; i++) {
+      const z = -26 + i * 18.5
+      box(core, [10.6, 2.5, 13.6], [x, 10.85, z], m.hbm, 0.45)
+      for (let layer = 0; layer < 4; layer++) {
+        box(core, [10.85, 0.2, 13.85], [x, 10.0 + layer * 0.56, z], m.silver)
+      }
+    }
   }
-  for (const x of [-48, 48]) box(root, [5, 5, 108], [x, 10, 0], m.silver, .8)
-  for (const z of [-52, 52]) box(root, [100, 5, 5], [0, 10, z], m.silver, .8)
-  for (const x of [-48, 48]) for (const z of [-52, 52]) screw(root, [x, 13, z], m, 3, [-Math.PI / 2, 0, 0])
-  // Exposed annular lands around the four board mounting points.
-  for (const x of [-64,64]) for (const z of [-68,68]) {
-    part(root,new T.TorusGeometry(2.3,.65,6,24),m.copper,[x,6.34,z],[Math.PI/2,0,0])
-    cylinder(root,1.65,.12,[x,6.32,z],m.black,[0,0,0],20)
+
+  // Fine perimeter micro-capacitors directly on the package substrate
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 16; i++) {
+      const x = -36 + i * 4.8
+      box(core, [1.8, 0.8, 1.2], [x, 9.1, 2 + side * 40], m.copper)
+    }
   }
+
+  // Machined stainless steel retention stiffener ring with recessed chamfers & Torx fasteners
+  for (const x of [-48, 48]) box(root, [5.6, 5.2, 110], [x, 10.2, 0], m.silver, 1.1)
+  for (const z of [-53, 53]) box(root, [101, 5.2, 5.6], [0, 10.2, z], m.silver, 1.1)
+  for (const x of [-48, 48]) for (const z of [-53, 53]) screw(root, [x, 13.1, z], m, 3.1, [-Math.PI / 2, 0, 0])
+
+  // Exposed annular gold lands around the four board mounting points
+  for (const x of [-63.5, 63.5]) {
+    for (const z of [-67.5, 67.5]) {
+      part(root, new T.TorusGeometry(2.5, 0.72, 8, 28), m.copper, [x, 6.65, z], [Math.PI / 2, 0, 0])
+      cylinder(root, 1.75, 0.2, [x, 6.62, z], m.black, [0, 0, 0], 24)
+    }
+  }
+
+  // Dense VRM power delivery chokes, DrMOS stages, ceramic capacitors & high-speed copper trace buses
   const components = group(root, 'power-delivery-and-passives')
-  for (const side of [-1, 1]) for (let i = 0; i < 14; i++) {
-    const z = -58 + i * 9
-    box(components, [8, 3, 6], [side * 60, 8, z], m.dark, .4)
-    for (const dx of [-4, 4]) box(components, [1, 1, 5], [side * 60 + dx, 7, z], m.silver)
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 14; i++) {
+      const z = -58 + i * 8.9
+      box(components, [7.8, 3.4, 6.2], [side * 59.5, 8.2, z], m.dark, 0.65)
+      box(components, [6.2, 0.3, 4.6], [side * 59.5, 9.95, z], m.shell, 0.2)
+      for (const dx of [-4.2, 4.2]) box(components, [1.1, 1.2, 5.2], [side * 59.5 + dx, 7.1, z], m.silver)
+      // Companion MLCC ceramic cap beside each power phase
+      box(components, [2.2, 1.2, 1.4], [side * 52.8, 7.2, z], m.copper, 0.2)
+    }
   }
-  for (const side of [-1, 1]) for (let i = 0; i < 22; i++) {
-    const x = -52 + i * 5
-    box(components, [2.6, 1.5, 3], [x, 7, side * 63], i % 4 ? m.hbm : m.copper)
-    box(components, [1, .1, 8], [x, 6.3, side * 68], m.copper)
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 24; i++) {
+      const x = -53 + i * 4.6
+      box(components, [2.4, 1.5, 3.0], [x, 7.2, side * 62.5], i % 3 === 0 ? m.copper : m.hbm, 0.25)
+      box(components, [0.9, 0.14, 7.6], [x, 6.68, side * 67.5], m.copper)
+    }
   }
-  for (const x of [-58, 58]) for (const z of [-68, 68]) cylinder(root, 3, 3, [x, 4, z], m.copper)
-  for (const x of [-40, 0, 40]) box(root, [30, 4, 117], [x, 2, 0], m.black)
-  label(root, 'NVIDIA  B300', [50, 6], [0, 6.4, -61], '#143d32', '#c5c8b5', [-Math.PI / 2, 0, 0])
+
+  // Bottom SXM high-speed mezzanine connectors & thermal standoffs
+  for (const x of [-58, 58]) for (const z of [-67, 67]) cylinder(root, 3.1, 3.6, [x, 3.2, z], m.copper, [0, 0, 0], 20)
+  for (const x of [-38, 0, 38]) {
+    box(root, [28, 3.6, 114], [x, 1.9, 0], m.black, 0.8)
+    box(root, [24, 0.6, 108], [x, 0.25, 0], m.copper)
+  }
+  label(root, 'NVIDIA  B300', [52, 6.2], [0, 6.72, -59.5], '#0e3a2d', '#d4d8c5', [-Math.PI / 2, 0, 0])
   return root
 }
 
@@ -221,9 +320,12 @@ function server(m: Mats) {
   box(root, [473, 437, 874], [0, 220.5, -4], m.shell, 2)
   box(root, [482.6, 442, 8], [0, 221, 441], m.dark)
   const bezel = group(root, 'gold-front-bezel')
-  box(bezel, [446, 322, 16], [0, 274, 444.1], m.gold, 3)
-  porous(bezel, [435, 310], [0, 274, 452.15], m)
-  label(bezel, 'NVIDIA', [110, 22], [-143, 143, 452.2], '#a5987a', '#eee6d2')
+  // Outer machined champagne-gold frame framing the deep 3D sculpted triangular grille
+  for (const y of [118, 430]) box(bezel, [446, 11, 17], [0, y, 444.2], m.gold, 2.5)
+  for (const x of [-217.5, 217.5]) box(bezel, [11, 322, 17], [x, 274, 444.2], m.gold, 2.5)
+  diamondGrille(bezel, 424, 300, 12, [0, 274, 446.5], m, 18, 12)
+  box(bezel, [116, 26, 4], [-143, 143, 451.8], m.gold, 2)
+  label(bezel, 'NVIDIA', [106, 20], [-143, 143, 454.0], '#b5a170', '#1c2023')
   const io = group(root, 'front-io-and-removable-trays')
   for (let i = 0; i < 8; i++) port(io, 27, 13, [(i - 3.5) * 47, 97, 447], m, [0, 0, 0], true)
   for (const y of [27, 63]) {
@@ -252,26 +354,40 @@ function server(m: Mats) {
 
 function spark(m: Mats) {
   const root = new T.Group()
-  box(root, [143, 3.5, 143], [0, 1.75, 0], m.black, 5)
-  box(root, [150, 46, 150], [0, 27.5, 0], m.gold, 4)
-  // A thin lid seam runs around the aluminum enclosure.
-  box(root, [149.4, .6, 149.4], [0, 46.6, 0], m.dark, 3.6)
-  box(root, [150, 3.6, 150], [0, 48.7, 0], m.gold, 2)
-  porous(root, [143, 39], [0, 26.5, 75.01], m)
-  for (const x of [-60, 60]) {
-    box(root, [17, 39, 1.5], [x, 26, 74.9], m.black, 5)
-    box(root, [4, 29, 2], [x + Math.sign(x) * 3.8, 26, 75.4], m.gold, 1.5)
+  // Recessed anodized black plinth with low-profile rubber base (total height 50.5 mm)
+  box(root, [142, 3.8, 142], [0, 1.9, 0], m.black, 5)
+  // Main champagne-gold CNC unibody shell (recessed front face to house the 3D faceted grille)
+  box(root, [150, 42.6, 140], [0, 25.1, -5], m.gold, 4.2)
+  // Machined outer front perimeter bezel (top, bottom, left, right) around the recessed 3D grille
+  box(root, [150, 4.2, 12], [0, 44.3, 69], m.gold, 1.8)
+  box(root, [150, 4.2, 12], [0, 5.9, 69], m.gold, 1.8)
+  for (const x of [-72.6, 72.6]) box(root, [4.8, 42.6, 12], [x, 25.1, 69], m.gold, 1.8)
+
+  // Precision dark shadow reveal line + chamfered champagne-gold top lid
+  box(root, [148.6, 1.1, 148.6], [0, 46.8, 0], m.dark, 3.6)
+  box(root, [150, 3.2, 150], [0, 48.9, 0], m.gold, 1.6)
+
+  // Signature DGX Spark 3D sculpted triangular/diamond champagne-gold lattice front grille!
+  const frontGrille = group(root, 'sculpted-diamond-front-grille')
+  diamondGrille(frontGrille, 139, 34.4, 7.2, [0, 25.1, 71.2], m, 13, 3)
+
+  // Twin vertical matte-black accent pods with chamfered gold rail tabs & crisp NVIDIA badge
+  for (const x of [-58.5, 58.5]) {
+    box(frontGrille, [16.5, 34.2, 2.8], [x, 25.1, 73.6], m.black, 3.2)
+    box(frontGrille, [3.6, 26.5, 2.6], [x + Math.sign(x) * 4.0, 25.1, 74.6], m.gold, 1.3)
   }
-  label(root, 'NVIDIA', [24, 5.5], [-61, 25, 75.8], '#080e12', '#d4d0b6', [0, 0, Math.PI / 2])
+  label(frontGrille, 'NVIDIA', [22, 4.8], [-59.5, 25.1, 75.25], '#080c10', '#d8cfa8', [0, 0, Math.PI / 2])
+
+  // Precision rear I/O panel: 4x USB-C, HDMI, RJ45, dual QSFP ConnectX-7, power button + top exhaust
   const rear = group(root, 'rear-connectivity', [0, 0, -75.05], [0, Math.PI, 0])
-  box(rear, [140, 38, 1], [0, 25, 0], m.dark, 4)
-  for (const x of [-54, -37, -20, -3]) port(rear, 9, 4, [x, 19, .5], m)
-  port(rear, 15, 7, [-47, 35, .5], m)
-  port(rear, 14, 12, [15, 21, .5], m, [0, 0, 0], true)
-  for (const x of [37, 58]) port(rear, 17, 10, [x, 24, .5], m, [0, 0, 0], true)
-  cylinder(rear, 3.3, 1.2, [-65, 35, .5], m.silver, [Math.PI / 2, 0, 0])
-  box(rear, [1, 2, 1], [-65, 35, 1.3], m.green)
-  vents(rear, 89, 4, [13, 39, .5], m, 2)
+  box(rear, [140, 38, 1.2], [0, 25, 0], m.dark, 4)
+  for (const x of [-54, -37, -20, -3]) port(rear, 9, 4, [x, 19, 0.5], m)
+  port(rear, 15, 7, [-47, 35, 0.5], m)
+  port(rear, 14, 12, [15, 21, 0.5], m, [0, 0, 0], true)
+  for (const x of [37, 58]) port(rear, 17, 10, [x, 24, 0.5], m, [0, 0, 0], true)
+  cylinder(rear, 3.3, 1.2, [-65, 35, 0.5], m.silver, [Math.PI / 2, 0, 0], 20)
+  box(rear, [1.2, 2.2, 1], [-65, 35, 1.3], m.green)
+  vents(rear, 89, 4.5, [13, 39, 0.5], m, 2)
   return root
 }
 
