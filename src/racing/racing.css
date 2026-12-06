@@ -3,10 +3,11 @@
 .racing-route .main-content {max-width:1680px;padding:12px 24px 20px;width:100%}
 .racing-route .site-footer {display:none}
 .race-toolbar {display:flex;align-items:center;justify-content:space-between;min-height:34px;gap:16px;margin:0 4px 12px}
-.race-toolbar>span {font-size:11px;letter-spacing:2px;color:#b1c5bd}
-.race-toolbar i {font-style:normal;margin:0 16px;color:#4f7068}
-.race-model-link {display:flex;align-items:center;gap:9px;font-size:10px;color:#a3bbb2}
-.race-field {position:relative;isolation:isolate;overflow:hidden;width:100%;height:calc(100svh - 143px);min-height:535px;max-height:1050px;border:1px solid #7498914d;border-radius:16px;background:#bddbe4;outline:none;color:var(--race-cream,#f5f1df)}
+.race-toolbar>span {font-size:12px;letter-spacing:.04em;color:var(--subtle);font-weight:500}
+.race-toolbar i {font-style:normal;margin:0 12px;color:var(--line-strong)}
+.race-model-link {display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--muted)}
+.race-model-link:hover {color:var(--text)}
+.race-field {position:relative;isolation:isolate;overflow:hidden;width:100%;height:calc(100svh - 143px);min-height:535px;max-height:1050px;border:1px solid var(--line);border-radius:20px;background:#bddbe4;outline:none;color:var(--race-cream,#f5f1df)}
 .race-field>div:first-child {position:absolute!important;inset:0;width:100%;height:100%}
 .race-field:focus-visible {outline:2px solid #8ae9dc;outline-offset:3px}
 .race-field:fullscreen {width:100vw;height:100svh;min-height:0;max-height:none;border:0;border-radius:0}
@@ -155,23 +156,24 @@
 .race-touch-controls .race-touch-drift {background:#da7749d4;border-color:#f9c295b0}
 .race-touch-controls button:disabled {opacity:.25}
 .race-field.is-boosting:after {content:'';position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 65px #75effd70;background:linear-gradient(100deg,#bbfdff33,transparent 14%,transparent 86%,#bbfdff33)}
-.race-library-hero {background:radial-gradient(ellipse at 75% 45%,#547c7d55,transparent 60%),linear-gradient(135deg,#172d35,#122128);border-color:#547778}
-.race-library-hero .hero-copy {padding-top:55px}
+.race-library-hero {background:radial-gradient(ellipse at 74% 46%,#232934 0%,#0f1115 68%);border-color:rgba(13,13,13,.08)}
+.race-library-hero .hero-copy {padding-top:54px}
 .race-library-hero .hero-copy h2 {font-size:48px}
 .race-library-hero .hero-visual {inset:0 -4% 0 36%}
-.race-library-hero .hero-bottom .quiet-status {color:#b5d7cb}
-.race-library-hero .button.primary {background:#f47b55;color:#19323a}
+.race-library-hero .hero-bottom .quiet-status {color:rgba(255,255,255,.72)}
+.race-library-hero .button.primary {background:#ffffff;color:#0d0d0d;border-color:#ffffff}
+.race-library-hero .button.primary:hover {background:#ebebee;border-color:#ebebee}
 .race-library-hero .canvas-shell {background:transparent}
 .race-model-hero .hero-copy h2 {font-size:52px}
-.race-model-hero .hero-copy .catalog-id {color:#eea982}
-.race-model-hero .hero-copy .button.primary {background:#f3946a;color:#142b31}
+.race-model-hero .hero-copy .catalog-id {color:rgba(255,255,255,.65)}
+.race-model-hero .hero-copy .button.primary {background:#ffffff;color:#0d0d0d;border-color:#ffffff}
 .race-model-hero .hero-visual {inset:0 -4% 0 35%}
-.game-secondary-title {margin-top:37px}
+.game-secondary-title {margin-top:44px}
 .formula-download {text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
-.formula-spec-list {display:flex;flex-direction:column;gap:12px}
-.formula-spec-list>div {display:flex;align-items:center;gap:12px;font-size:10px;color:#a9c1b5}
-.formula-spec-list>div>div {height:3px;background:#314941;flex:1}
-.formula-spec-list i {display:block;height:100%;background:#f4a475}
+.formula-spec-list {display:flex;flex-direction:column;gap:10px}
+.formula-spec-list>div {display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.formula-spec-list>div>div {height:4px;background:#ececef;border-radius:4px;flex:1;overflow:hidden}
+.formula-spec-list i {display:block;height:100%;background:#0d0d0d;border-radius:4px}
 @keyframes race-pulse {50%{opacity:.35}}
 @keyframes race-event {from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
 @media(min-width:1600px){.race-setup-copy{width:410px}.race-setup h1{font-size:58px}.race-intro{font-size:14px;margin-bottom:30px}.race-car-choices>button{padding:13px}.race-start{min-height:53px}.race-setup{padding-left:5.5%}}
