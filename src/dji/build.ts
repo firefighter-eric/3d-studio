@@ -178,10 +178,131 @@ function motor(p: T.Object3D, pos: V, radius: number, bladeRadius: number, m: Ma
   cylinder(rotor, radius * .42, 2, [0, 1, 0], m.shell); screw(rotor, [0, 2.2, 0], m, 1.1, [-Math.PI / 2, 0, 0])
 }
 
+// Longitudinal stations (millimetres in the part's local frame). Offset lets
+// the arm shoulder and the blade sweep sideways without twisting the section.
+type MavicSection = [z: number, halfWidth: number, bottom: number, top: number, offset?: number]
+function mavicShell(parent: T.Object3D, stations: MavicSection[], material: T.Material,
+  exponent = .76, lower?: { skin: T.Material; seam: T.Material }) {
+  const angles = Array.from({ length: 40 }, (_, j) => j * 9)
+  if (lower) angles.push(193, 194.5, 345.5, 347)
+  angles.sort((a, b) => a - b)
+  const sides = angles.length, points: number[] = [], indices: number[] = []
+  const geometry = new T.BufferGeometry()
+  for (const [z, width, bottom, top, offset = 0] of stations) {
+    for (let j = 0; j < sides; j++) {
+      const angle = T.MathUtils.degToRad(angles[j])
+      const c = Math.cos(angle), s = Math.sin(angle)
+      points.push(offset + width * Math.sign(c) * Math.abs(c) ** exponent,
+        (top + bottom) / 2 + (top - bottom) / 2 * Math.sign(s) * Math.abs(s) ** exponent, z)
+    }
+  }
+  for (let j = 0; j < sides; j++) {
+    const start = indices.length
+    for (let i = 0; i < stations.length - 1; i++) {
+      const a = i * sides + j, b = i * sides + (j + 1) % sides
+      indices.push(a, b, a + sides, b, b + sides, a + sides)
+    }
+    if (lower) {
+      const seam = angles[j] === 193 || angles[j] === 345.5
+      geometry.addGroup(start, indices.length - start, seam ? 2 : angles[j] >= 194.5 && angles[j] < 345.5 ? 1 : 0)
+    }
+  }
+  const capStart = indices.length
+  const last = (stations.length - 1) * sides
+  for (let j = 1; j < sides - 1; j++) indices.push(0, j + 1, j, last, last + j, last + j + 1)
+  if (lower) geometry.addGroup(capStart, indices.length - capStart, 0)
+  geometry.setAttribute('position', new T.Float32BufferAttribute(points, 3))
+  geometry.setIndex(indices)
+  geometry.computeVertexNormals()
+  const mesh = new T.Mesh(geometry, lower ? [material, lower.skin, lower.seam] : material)
+  parent.add(mesh)
+  return mesh
+}
+
+function mavicArm(hull: T.Group, side: number, front: boolean, folded: boolean, m: Mats, skin: T.Material) {
+  const root: V = [side * (front ? 35 : 32), front ? 48 : 57, front ? 54 : -49]
+  const yaw = front ? (folded ? 171 : 67) : (folded ? 12 : 132)
+  const arm = group(hull, (front ? 'front' : 'rear') + (side > 0 ? '-right-arm' : '-left-arm'),
+    root, [0, side * T.MathUtils.degToRad(yaw), 0])
+  const length = front ? 127 : 115, rise = front ? -4 : 13
+  cylinder(hull, 10, 12, root, m.dark)
+  mavicShell(arm, [
+    [-7,7,-7,6], [0,11,-9,8], [10,12,-8,8], [24,9,-6,6.5],
+    [length*.47,7.3,rise*.42-5,rise*.42+5.5,side*2],
+    [length*.77,6.2,rise*.78-4.8,rise*.78+4.8,side*3],
+    [length-13,7.5,rise-6,rise+5,side*2], [length-4,12,rise-8,rise+6],
+    [length+4,12,rise-8,rise+6], [length+10,7,rise-5,rise+4],
+  ], skin)
+  cylinder(arm, 7.5, 1, [0,8.1,0], m.dark)
+  cylinder(arm, 4.6, 1, [0,8.7,0], skin)
+  const nacelle = group(arm, 'motor-pod', [0,rise,length])
+  if (front) {
+    const leg = group(nacelle, 'landing-leg', [0,-5,0], [0,0,side*.09])
+    cylinder(leg, 7.4, 33, [0,-16,0], skin, [.12,0,0], 3)
+    sphere(leg, [3.6,2.4,4], [0,-32,-2], m.dark)
+  }
+  cylinder(nacelle, 10.5, 9, [0,8,0], m.dark, [0,0,0], 12)
+  cylinder(nacelle, 10, 6, [0,15,0], m.black)
+  ring(nacelle, 9.8, .65, [0,16,0], m.silver, [Math.PI / 2,0,0])
+  // Stowed blades pivot on their hub pins and lie alongside the arm.
+  const bladeAngle = folded ? Math.PI : side * (front ? .40 : -.60)
+  for (const sign of [-1,1]) {
+    const rotation = folded ? bladeAngle - sign * .085 : bladeAngle + (sign > 0 ? Math.PI : 0)
+    const blade = group(nacelle, 'folding-blade', [sign*2.6,19,0], [0,rotation,0])
+    mavicShell(blade, [[0,2.8,-1,1], [9,4.2,-1,1.5], [24,7.4,-1.2,2,2.6],
+      [43,7.2,-.7,1.6,4.5], [61,4.6,-.4,1,5.6], [71,2.7,-.2,.7,5.9]], m.dark)
+    mavicShell(blade, [[71,2.7,-.2,.7,5.9],[74,1.25,0,.5,6.1],[74.6,.4,.1,.4,6.1]], m.orange)
+  }
+  sphere(nacelle, [7,3.2,7], [0,20,0], m.black)
+}
+
+function mavic4(folded: boolean, m: Mats) {
+  const hull = new T.Group()
+  const skin = m.shell.clone()
+  skin.name = 'mavic-basalt-grey'; skin.color.set('#696c6e'); skin.roughness = .46
+  const belly = skin.clone()
+  belly.name = 'mavic-lower-shell'; belly.color.set('#474c4f')
+  // Low tail, arched battery deck, then a raised brow with room beneath for the gimbal.
+  mavicShell(hull, [
+    [-94,12,38,46],[-90,22,31,53],[-80,30,25,59],[-65,33,20,65],
+    [-43,35,17,70],[-16,36,16,74],[10,37,18,76],[31,39,25,75],
+    [48,40,36,72],[64,36,49,69],[73,29,54,66],[78,19,57,63],[80,9,59,62],
+  ], skin, .76, { skin: belly, seam: m.dark })
+  const pack: MavicSection[] = [[-85,12,44,55],[-72,21,46,64],[-46,23,51,73],
+    [-14,23,55,78],[9,22,55,79],[21,18,60,78],[25,14,65,76]]
+  mavicShell(hull, pack, m.dark, .55)
+  mavicShell(hull, pack.map(([z,w,b,t]) => [z,w-.7,b+1.1,t+1.1]), skin, .55)
+  cylinder(hull, 4.7, .9, [0,79.8,-10], m.dark)
+  for (let i = 0; i < 4; i++) cylinder(hull, .65, .7, [(i-1.5)*2.4,79.5,-16], m.green)
+  for (const side of [-1,1]) {
+    const port = group(hull, 'side-intake', [side*35.6,43,-26], [0,side*(Math.PI/2-.035),0])
+    box(port,[29,7.5,1.5],[0,0,0],m.dark,.7)
+    for (let i=-3;i<=3;i++) box(port,[1.4,6,.7],[i*3.6,0,.85],belly,.3,[0,0,-.22])
+    // The side yokes seat the camera beneath the brow, leaving clearance around the globe.
+    const cheek = group(hull, 'gimbal-yoke', [side*27.5,0,0])
+    mavicShell(cheek,[ [44,4,36,56],[52,6,27,56],[62,5.6,19,53],
+      [73,5.5,17,47],[79,4.5,21,43],[82,2.5,28,39] ],skin)
+    cylinder(cheek,8,4,[side*1.8,33,70],m.dark,[0,0,Math.PI/2])
+    lens(hull,4.6,[side*31.5,65.6,51],m,[-.89,side*.45,0])
+    lens(hull,3.7,[side*27,52,-77],m,[-.4,side*2.55,0])
+    mavicArm(hull,side,true,folded,m,skin); mavicArm(hull,side,false,folded,m,skin)
+  }
+  const camera = group(hull,'spherical-three-camera-gimbal',[0,33,70])
+  sphere(camera,[25.5,29.5,26],[0,0,0],m.shell)
+  mavicShell(camera, [[12,19,-24,24],[17,20,-24,24],[21.4,18,-22.5,21.8],
+    [22.1,16.4,-21.4,20.4]], m.black, .55)
+  lens(camera,9.7,[0,6,22.6],m)
+  for (const side of [-1,1]) lens(camera,6.7,[side*8,-11,22.6],m)
+  label(camera,'HASSELBLAD',[19,2.6],[0,17.5,22.2],'#080d11')
+  return hull
+}
+
 function foldable(spec: StudySpec, variant: string, m: Mats) {
-  const root = new T.Group(), folded = variant === 'folded', mavic = spec.slug === 'mavic-4-pro', air = spec.slug === 'air-3s'
+  const folded = variant === 'folded'
+  if (spec.slug === 'mavic-4-pro') return mavic4(folded, m)
+  const root = new T.Group(), air = spec.slug === 'air-3s'
   const lito = spec.slug.startsWith('lito'), mini = spec.slug === 'mini-5-pro'
-  const factor = mavic ? 1.25 : air ? 1.05 : .78, body = lito ? m.white : mini ? m.light : m.shell
+  const factor = air ? 1.05 : .78, body = lito ? m.white : mini ? m.light : m.shell
   const hull = group(root, 'fuselage', [0, 46, 0]); hull.scale.setScalar(factor)
   // A tapered, curved planform gives the fuselage a recognisable aerodynamic outline.
   const plan = new T.Shape(); plan.moveTo(-27, -60); plan.bezierCurveTo(-37, -42, -37, 24, -30, 46); plan.quadraticCurveTo(-25, 64, 0, 65)
@@ -195,16 +316,12 @@ function foldable(spec: StudySpec, variant: string, m: Mats) {
     slots(hull, [side * 34.5, 3, -2], 9, 17, m, [0, side * Math.PI / 2, 0], 1.8)
     lens(hull, 6, [side * 23, 13, 58], m, [.1, side * .24, 0])
     screw(hull, [side * 22, -15, 43], m)
-    if (mavic || air || mini || spec.slug === 'lito-x1') lens(hull, 4, [side * 30, 3, -49], m, [0, side * 2.8, 0])
+    if (air || mini || spec.slug === 'lito-x1') lens(hull, 4, [side * 30, 3, -49], m, [0, side * 2.8, 0])
   }
   if (air || mini) box(hull, [24, 9, 3], [0, 19, 62], m.black, 3)
   const cam = group(hull, 'stabilized-camera', [0, -17, 60])
   beam(cam, [-19, 9, -9], [-19, -13, 1], 5, 6, m.silver); beam(cam, [-19, -13, 1], [0, -13, 1], 5, 6, m.silver)
-  if (mavic) {
-    sphere(cam, [24, 24, 22], [0, 0, 4], m.black)
-    lens(cam, 11.5, [-5, -6, 23], m); lens(cam, 6.2, [10, 9, 21], m); lens(cam, 6.2, [-7, 12, 22], m)
-    label(cam, 'HASSELBLAD', [24, 3], [0, -20, 20], '#080d11')
-  } else if (air) {
+  if (air) {
     box(cam, [27, 42, 23], [0, -2, 8], m.black, 6); lens(cam, 9, [0, 8, 21], m); lens(cam, 8.5, [0, -12, 21], m)
   } else {
     box(cam, [31, 26, 25], [0, -3, 8], m.black, 7); lens(cam, mini ? 11 : 9, [0, -3, 22], m)

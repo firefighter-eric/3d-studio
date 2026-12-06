@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { RaceSimulation, emptyRaceInput, readRaceRecords, saveRaceRecord } from './race.ts'
 import { TRACK_LENGTH, ROAD_HALF_WIDTH, trackAt, nearestTrack } from './track.ts'
 import { CAR_SPECS } from './cars.ts'
-import { Box3, PerspectiveCamera, Vector3 } from 'three'
+import { Box3, PerspectiveCamera, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { BARRIER_INNER, CAR_FOOTPRINT, carBarrierClearance, resolveCarBarriers } from './barriers.ts'
 
@@ -99,6 +99,21 @@ test('stationary or straight-line drift cannot farm nitro; a driven lap can earn
 })
 test('all exported cars contain visible meshes, four independent wheel pivots and no external resources',()=>{
   for(const car of CAR_SPECS){const data=readFileSync(new URL(`../../public/models/${car.id}.glb`,import.meta.url));assert.equal(data.readUInt32LE(0),0x46546c67);assert.equal(data.readUInt32LE(4),2);assert.equal(data.readUInt32LE(8),data.byteLength);const length=data.readUInt32LE(12),gltf=JSON.parse(data.subarray(20,20+length).toString());assert(gltf.meshes.length>=8);assert.equal(gltf.nodes.filter((n:{name?:string})=>n.name?.startsWith('wheel-')).length,4);assert(gltf.buffers.every((b:{uri?:string})=>!b.uri));assert(!gltf.images?.length);assert(data.byteLength<900_000)}
+})
+
+test('exported nose paint follows the outward-facing body along its full length', async () => {
+  for (const car of CAR_SPECS) {
+    const bytes = readFileSync(new URL(`../../public/models/${car.id}.glb`, import.meta.url))
+    const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(bytes).buffer, '')
+    const chassis = scene.getObjectByName('body-0')!, paint = scene.getObjectByName('body-1')!
+    for (const z of [1.02, 1.24, 1.64, 1.66, 1.86, 2.21]) {
+      const ray = new Raycaster(new Vector3(.012, 2, z), new Vector3(0, -1, 0))
+      const surface = ray.intersectObject(chassis)[0], stripe = ray.intersectObject(paint)[0]
+      assert.ok(surface && stripe, `${car.id}: missing upper surface at ${z}`)
+      const gap = stripe.point.y - surface.point.y
+      assert.ok(gap > 0 && gap < .0015, `${car.id}: nose paint offset ${gap} m at ${z}`)
+    }
+  }
 })
 
 test('the collision hull contains all three actual GLBs at full wheel steer and body roll',async()=>{

@@ -99,29 +99,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/mavic-4-pro-default.glb",
-        "bytes": 374004,
-        "triangles": 159048,
-        "meshes": 97,
-        "textures": 3,
+        "bytes": 323728,
+        "triangles": 128562,
+        "meshes": 88,
+        "textures": 1,
         "dimensions": [
-          0.4258390476253825,
-          0.08553118800371885,
-          0.37815566734651007
+          0.4530092186809245,
+          0.08970012187957764,
+          0.25845123986147706
         ],
-        "sha256": "c67293d0ff9c86140ffbfaf189c0554ee03ed037409acda35e336d1be907eba2"
+        "sha256": "7c2515b7610ffbd83f466724c14f99f94b52827fd1b085c5302702bbbf762511"
       },
       "folded": {
         "file": "/models/dji/mavic-4-pro-folded.glb",
-        "bytes": 374264,
-        "triangles": 159048,
-        "meshes": 97,
-        "textures": 3,
+        "bytes": 323708,
+        "triangles": 128562,
+        "meshes": 88,
+        "textures": 1,
         "dimensions": [
-          0.13375,
-          0.08553118800371885,
-          0.19604222013950345
+          0.13695751510206056,
+          0.08970012187957764,
+          0.19
         ],
-        "sha256": "36cfec8049015126cd29a61e08efe32f7678e470e814b1b383097a0eb27e8d27"
+        "sha256": "62b00f1dab46fc7dce150386efc4a39982e2da09b2c9b2509e833a4f19eb1721"
       }
     }
   },
