@@ -7,18 +7,20 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 
 type V = [number, number, number]
 export interface StudySpec { slug: string; name: string; family: string }
-export interface SurfaceLabel { text: string; background: string; screen?: boolean }
+export interface SurfaceLabel { text: string; background: string; screen?: boolean; color?: string }
 export const surfaceLabels = new Map<string, SurfaceLabel>()
 
 function materials() {
   const make = (name: string, color: string, roughness: number, metalness = 0) => new T.MeshStandardMaterial({ name, color, roughness, metalness })
   return {
-    shell: make('graphite-polymer', '#363a3b', .4, .12), dark: make('rubber', '#141919', .72),
-    black: make('black-anodized', '#080d11', .27, .35), silver: make('brushed-alloy', '#737d80', .29, .8),
-    light: make('light-grey-polymer', '#b9bcb8', .4, .08), white: make('warm-grey-polymer', '#d0d1cc', .42),
-    red: make('record-red', '#c85335', .32), orange: make('propeller-tip', '#d27834', .5),
-    glass: new T.MeshPhysicalMaterial({ name: 'coated-optical-glass', color: '#243c42', roughness: .09, metalness: .32, clearcoat: 1, clearcoatRoughness: .08 }),
-    green: new T.MeshStandardMaterial({ name: 'status-led', color: '#acd278', emissive: '#62a642', emissiveIntensity: .5, roughness: .3 }),
+    shell: make('graphite-polymer', '#353a3e', .42, .18), dark: make('rubber', '#1b2024', .68, .08),
+    black: make('black-anodized', '#12161a', .26, .55), silver: make('brushed-alloy', '#9ca5ab', .26, .86),
+    chrome: make('machined-steel', '#d0d6da', .16, .92),
+    light: make('light-grey-polymer', '#b9bcb8', .4, .08), white: make('warm-grey-polymer', '#e2e4df', .38, .04),
+    red: make('record-red', '#d14530', .3, .12), orange: make('propeller-tip', '#e06e28', .36, .1),
+    gold: make('pogo-gold', '#d8b460', .24, .92),
+    glass: new T.MeshPhysicalMaterial({ name: 'coated-optical-glass', color: '#102430', roughness: .04, metalness: .18, clearcoat: 1, clearcoatRoughness: .03 }),
+    green: new T.MeshStandardMaterial({ name: 'status-led', color: '#8ae89c', emissive: '#42c468', emissiveIntensity: .8, roughness: .25 }),
   }
 }
 type Mats = ReturnType<typeof materials>
@@ -46,10 +48,18 @@ function beam(p: T.Object3D, a: V, b: V, width: number, depth: number, mat: T.Ma
   const mesh = box(p, [width, delta.length(), depth], start.clone().add(end).multiplyScalar(.5).toArray(), mat, Math.min(width, depth) * .3)
   mesh.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), delta.normalize()); return mesh
 }
-function label(p: T.Object3D, text: string, size: [number, number], pos: V, bg = '#252b2d', rot: V = [0, 0, 0], screen = false) {
-  const key = `label:${text}:${bg}:${screen}`
-  surfaceLabels.set(key, { text, background: bg, screen })
-  return part(p, new T.PlaneGeometry(...size), new T.MeshStandardMaterial({ name: key, color: '#ffffff', roughness: screen ? .22 : .6, metalness: screen ? .12 : 0 }), pos, rot)
+function label(p: T.Object3D, text: string, size: [number, number], pos: V, bg = 'transparent', rot: V = [0, 0, 0], screen = false, color?: string) {
+  const key = `label:${text}:${bg}:${screen}:${color || ''}`
+  surfaceLabels.set(key, { text, background: bg, screen, color })
+  const mat = new T.MeshStandardMaterial({
+    name: key,
+    color: '#ffffff',
+    roughness: screen ? .14 : .45,
+    metalness: screen ? .08 : .05,
+    transparent: bg === 'transparent',
+    depthWrite: bg !== 'transparent',
+  })
+  return part(p, new T.PlaneGeometry(...size), mat, pos, rot)
 }
 function screw(p: T.Object3D, pos: V, m: Mats, r = .9, rot: V = [0, 0, 0]) {
   const g = group(p, 'fastener', pos, rot)
@@ -57,115 +67,242 @@ function screw(p: T.Object3D, pos: V, m: Mats, r = .9, rot: V = [0, 0, 0]) {
   box(g, [r * .95, .21, .16], [0, 0, .28], m.black, .05)
   box(g, [.21, r * .95, .16], [0, 0, .29], m.black, .05)
 }
-function lens(p: T.Object3D, r: number, pos: V, m: Mats, rot: V = [0, 0, 0]) {
+function lens(p: T.Object3D, r: number, pos: V, m: Mats, rot: V = [0, 0, 0], accent?: T.Material) {
   const g = group(p, 'lens-assembly', pos, rot)
-  // Stepped retaining bezel around a recessed optical element. The inner
-  // wall and glass catch real highlights as the viewing direction changes.
-  const section = [[.59,.12],[.65,.24],[.81,.27],[.9,.22],[.97,.21],[1,.14],[1,-.10],[.59,-.10],[.59,.12]]
-  const bezel = new T.LatheGeometry(section.map(([radius,z]) => new T.Vector2(radius*r,z*r)).reverse(),48)
-  part(g,bezel,m.black,[0,0,0],[Math.PI/2,0,0])
-  ring(g, r*.88,r*.025,[0,0,r*.225],m.silver)
-  cylinder(g,r*.61,r*.07,[0,0,r*.055],m.dark,[Math.PI/2,0,0])
-  sphere(g,[r*.58,r*.58,r*.14],[0,0,r*.12],m.glass)
-  ring(g,r*.38,r*.016,[0,0,r*.217],m.black)
+  // Precision stepped CNC anodized barrel + chamfered trim ring + recessed
+  // optical baffle + aperture ring + convex multi-coated sapphire glass dome.
+  const section = [
+    [.54, -.04], [.58, .12], [.64, .18], [.72, .22], [.78, .26],
+    [.86, .27], [.93, .23], [.98, .19], [1, .13], [1, -.12], [.54, -.12], [.54, -.04],
+  ]
+  const bezel = new T.LatheGeometry(section.map(([radius, z]) => new T.Vector2(radius * r, z * r)).reverse(), 64)
+  part(g, bezel, m.black, [0, 0, 0], [Math.PI / 2, 0, 0])
+  ring(g, r * .88, r * .026, [0, 0, r * .255], accent || m.silver)
+  ring(g, r * .67, r * .018, [0, 0, r * .19], m.chrome)
+  cylinder(g, r * .6, r * .08, [0, 0, r * .02], m.dark, [Math.PI / 2, 0, 0])
+  ring(g, r * .36, r * .022, [0, 0, r * .07], m.black)
+  cylinder(g, r * .24, r * .05, [0, 0, r * .05], m.black, [Math.PI / 2, 0, 0])
+  sphere(g, [r * .58, r * .58, r * .19], [0, 0, r * .08], m.glass)
   return g
 }
 function slots(p: T.Object3D, pos: V, count: number, length: number, m: Mats, rot: V = [0, 0, 0], spacing = 1.8) {
   const g = group(p, 'ventilation', pos, rot)
   for (let i = 0; i < count; i++) box(g, [length, .55, .35], [0, (i - (count - 1) / 2) * spacing, 0], m.black, .2)
 }
-function screen(p: T.Object3D, w: number, h: number, pos: V, m: Mats, text = 'OSMO', rot: V = [0, 0, 0]) {
+function screen(p: T.Object3D, w: number, h: number, pos: V, m: Mats, text = 'OSMO', rot: V = [0, 0, 0], depth = 2.2) {
   const g = group(p, 'display', pos, rot)
-  box(g, [w, h, 3], [0, 0, 0], m.black, 2)
-  label(g, text, [w - 3, h - 3], [0, 0, 1.6], '#0d2029', [0, 0, 0], true)
+  // Subtle chamfered anodized rim + flush black display glass + active OLED face.
+  box(g, [w + .6, h + .6, depth * .65], [0, 0, -depth * .12], m.silver, Math.min(2.2, Math.min(w, h) * .12))
+  box(g, [w, h, depth], [0, 0, 0], m.black, Math.min(2, Math.min(w, h) * .1))
+  label(g, text, [w - 2.4, h - 2.4], [0, 0, depth / 2 + .08], '#091218', [0, 0, 0], true)
   return g
 }
 
 function pocket(spec: StudySpec, variant: string, m: Mats) {
   const root = new T.Group(), pro = spec.slug.endsWith('4p')
-  const h = pro ? 99 : 96
-  const grip = group(root,'contoured-handgrip',[0,0,0],[-Math.PI/2,0,0])
-  sectionShell(grip,[[0,13,-10,10],[2,15.8,-12.5,12.5],[9,16.4,-13.2,13.2],
-    [32,16,-13,14],[55,16.3,-13.9,14],[h-5,17,-14,14],[h,15,-12,12]],m.shell,.51)
-  box(root, [30, h - 10, 1], [0, h / 2, -13.7], m.dark, .4)
-  box(root, [33.5, 1, 27.6], [0, 8, 0], m.black, .4)
-  for (const x of [-16.7, 16.7]) slots(root, [x, 40, 0], 7, 12, m, [0, Math.sign(x) * Math.PI / 2, 0], 2.4)
+  const h = pro ? 100 : 96
+  // Split ergonomic contoured grip: lower quick-release handle base + recessed seam + main body.
+  const grip = group(root, 'contoured-handgrip', [0, 0, 0], [-Math.PI / 2, 0, 0])
+  sectionShell(grip, [
+    [0, 12.6, -10, 10], [2.2, 15.2, -12.2, 12.2], [11.6, 15.8, -12.7, 12.7], [12.4, 15.1, -12.1, 12.1],
+  ], m.shell, .52)
+  sectionShell(grip, [
+    [12.0, 14.9, -11.9, 11.9], [14.2, 14.9, -11.9, 11.9],
+  ], m.black, .52)
+  sectionShell(grip, [
+    [13.8, 15.2, -12.2, 12.2], [14.8, 16.0, -12.9, 12.9], [36, 16.1, -13.1, 13.6],
+    [60, 16.4, -13.5, 13.8], [h - 5, 16.8, -13.6, 13.6], [h - 1.5, 15.4, -12.4, 12.4], [h, 13.8, -11.2, 11.2],
+  ], m.shell, .52)
+  // Recessed rear tactile elastomer grip inlay (strictly inside shell contour).
+  box(root, [21, 66, 1.0], [0, 50, -13.2], m.dark, .5)
+  for (let i = -8; i <= 8; i++) box(root, [16, .45, .35], [0, 50 + i * 3.2, -13.7], m.black, .15)
+  // Left microSD recess & side acoustic vents.
+  box(root, [.7, 13, 2.2], [-16.1, 56, -1], m.black, .4)
+  for (const x of [-16.15, 16.15]) slots(root, [x, 38, 0], 6, 9, m, [0, Math.sign(x) * Math.PI / 2, 0], 2.0)
+  // Bottom USB-C port with machined collar.
+  box(root, [8.6, 3.3, .8], [0, 6.2, 12.65], m.silver, 1.3)
+  box(root, [7.0, 2.1, .9], [0, 6.2, 12.75], m.black, .8)
+  // Rotating 2-inch OLED touchscreen with rear pivot collar bridging cleanly to the grip.
   const wide = (pro && variant === 'default') || (!pro && variant === 'alternate')
-  screen(root, wide ? 46 : 29, wide ? 28 : 48, [0, 70, 15], m, '4K  60', [0, 0, 0])
-  cylinder(root, 5, 3, [-7, 28, 15.5], m.black, [Math.PI / 2, 0, 0]); ring(root, 4, .6, [-7, 28, 17.2], m.silver)
-  cylinder(root, 3.4, 1.4, [8, 28, 15], m.orange, [Math.PI / 2, 0, 0]); cylinder(root, 2.3, 1.5, [8, 28, 15.5], m.black, [Math.PI / 2, 0, 0])
-  if (pro) for (const x of [-7, 7]) cylinder(root, 3.2, 1, [x, 45, 14.7], m.dark, [Math.PI / 2, 0, 0])
-  label(root, 'OSMO', [17, 5], [0, 13, 14.2]); box(root, [8, 3.1, .4], [0, 5, 14], m.black, 1)
-  for (const x of [-10, 10]) screw(root, [x, 7, -14.4], m)
-  cylinder(root, 11, 8, [0, h + 3, 0], m.black)
-  ring(root, 10.5, .7, [0, h + 5, 0], m.silver, [Math.PI / 2, 0, 0])
+  cylinder(root, 8.2, 2.8, [0, 71, 13.6], m.black, [Math.PI / 2, 0, 0])
+  ring(root, 8.2, .35, [0, 71, 14.5], m.silver)
+  screen(root, wide ? 45 : 27, wide ? 27 : 45, [0, 71, 16.0], m, '4K  60', [0, 0, 0], 2.4)
+  // Concave 5D thumb joystick + brushed bezel collar.
+  cylinder(root, 5.2, 2.0, [-6.6, 31, 14.1], m.dark, [Math.PI / 2, 0, 0])
+  cylinder(root, 4.4, 2.4, [-6.6, 31, 14.8], m.black, [Math.PI / 2, 0, 0])
+  ring(root, 4.1, .45, [-6.6, 31, 16.0], m.silver)
+  // Signature shutter/record button with orange accent ring.
+  cylinder(root, 3.6, 1.5, [7.2, 31, 14.0], m.orange, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.5, 1.8, [7.2, 31, 14.3], m.black, [Math.PI / 2, 0, 0])
+  // Pro dual function & zoom tactile buttons + front stereo mic pinholes.
+  if (pro) {
+    for (const x of [-6.6, 7.2]) {
+      cylinder(root, 2.8, 1.1, [x, 45.5, 13.9], m.dark, [Math.PI / 2, 0, 0])
+      ring(root, 2.7, .22, [x, 45.5, 14.4], m.black)
+    }
+  }
+  for (const x of [-5, 5]) cylinder(root, .6, .4, [x, 91, 13.6], m.black, [Math.PI / 2, 0, 0])
+  cylinder(root, .9, .3, [0, 91, 13.65], m.green, [Math.PI / 2, 0, 0])
+  label(root, 'OSMO', [18, 4.6], [0, 19.5, 13.4], 'transparent', [0, 0, 0], false, '#cfd6da')
+  // Stepped 3-axis motorized yaw neck.
+  cylinder(root, 11.2, 5.5, [0, h + 2.4, 0], m.black)
+  cylinder(root, 10.4, 3.2, [0, h + 6.2, 0], m.dark)
+  ring(root, 10.6, .55, [0, h + 4.8, 0], m.silver, [Math.PI / 2, 0, 0])
+  // Sculpted curved L-arm gimbal yoke (yaw -> roll elbow -> pitch motor).
   const gimbal = group(root, 'three-axis-gimbal')
-  beam(gimbal, [11, h + 6, -2], [21, h + 26, -2], 9, 12, m.shell)
-  cylinder(gimbal, 10, 11, [18, h + 29, -2], m.dark, [0, 0, Math.PI / 2])
-  box(gimbal, [30, pro ? 45 : 28, 27], [0, h + 28, 0], m.shell, 7)
-  if (pro) for (const dy of [-10.3, 10.3]) lens(gimbal, 8.8, [0, h + 28 + dy, 14], m)
-  else { box(gimbal, [24, 23, 2], [0, h + 28, 14], m.black, 5); lens(gimbal, 8.8, [0, h + 28, 16], m) }
-  label(gimbal, 'DJI', [11, 5], [0, h + 28, -13.6], '#363a3b', [0, Math.PI, 0])
+  const armCurve = new T.CatmullRomCurve3([
+    new T.Vector3(0, h + 6.5, -1.5),
+    new T.Vector3(12, h + 8.5, -2.0),
+    new T.Vector3(19.5, h + 15.5, -2.0),
+    new T.Vector3(19.5, h + 30, -1.5),
+  ])
+  part(gimbal, new T.TubeGeometry(armCurve, 32, 4.2, 20, false), m.shell)
+  cylinder(gimbal, 9.2, 9.5, [18.5, h + 30.5, -1.5], m.dark, [0, 0, Math.PI / 2])
+  ring(gimbal, 9.1, .45, [23.3, h + 30.5, -1.5], m.silver, [0, Math.PI / 2, 0])
+  cylinder(gimbal, 5.4, 1.2, [23.4, h + 30.5, -1.5], m.black, [0, 0, Math.PI / 2])
+  // Dual-lens Pro camera head with recessed glass fascia & distinct wide/tele optics.
+  box(gimbal, [29, pro ? 44 : 28, 24], [0, h + 30.5, 0], m.shell, 6.2)
+  box(gimbal, [22.5, pro ? 37.5 : 22, 1.4], [0, h + 30.5, 11.6], m.black, 4.5)
+  if (pro) {
+    lens(gimbal, 8.8, [0, h + 39.8, 12.1], m, [0, 0, 0], m.chrome)
+    lens(gimbal, 7.6, [0, h + 21.4, 12.1], m, [0, 0, 0], m.silver)
+    sphere(gimbal, [.9, .9, .4], [8.5, h + 47.5, 12.2], m.green)
+  } else {
+    lens(gimbal, 8.8, [0, h + 30.5, 12.2], m, [0, 0, 0], m.chrome)
+  }
+  label(gimbal, 'DJI', [11, 4.8], [0, h + 30.5, -12.15], 'transparent', [0, Math.PI, 0], false, '#cfd6da')
   return root
 }
 
 function action(spec: StudySpec, m: Mats) {
   const root = new T.Group()
-  sectionShell(root,[[-15.5,32,5,45],[-13,35,2.8,47],[-9,36.5,1.5,48.5],
-    [11,36.5,1.5,48.5],[14,35.8,2.4,47.8],[15.5,33,4,46]],m.shell,.31)
-  box(root, [71, 45, 2], [0, 25, 15.4], m.dark, 5)
-  box(root, [71, 1, 30], [0, 6.5, 0], m.black, .4)
-  screen(root, 27, 31, [-19, 27, 17], m, '4K / 60')
-  const outer = part(root, new T.CylinderGeometry(18.8, 18.8, 5, 8), m.black, [17, 28, 19], [Math.PI / 2, Math.PI / 8, 0])
-  outer.name = 'octagonal-lens-protector'; lens(root, 16.8, [17, 28, 22], m)
-  label(root, 'ACTION 6', [27, 4.3], [-15, 7, 16.5], '#141919')
-  screen(root, 65, 38, [0, 26, -16], m, '4K  60', [0, Math.PI, 0])
-  box(root, [11, 1.8, 8], [22, 48.5, -1], m.dark, 2); cylinder(root, 2.3, .3, [22, 49.5, -1], m.red)
-  box(root, [1, 30, 20], [36.6, 24, 0], m.dark, .4)
-  slots(root, [-36.6, 27, 0], 7, 9, m, [0, -Math.PI / 2, 0])
-  cylinder(root, 2.3, .5, [30, 7, 16.7], m.black, [Math.PI / 2, 0, 0])
-  box(root, [30, 3, 20], [0, 1.8, 0], m.black, 1.3)
-  for (const x of [-12, 12]) screw(root, [x, 4, 15], m)
+  // Precision rugged action-camera unibody (70.5 × 44.2 × 31.6 mm) with uniform edge radii.
+  box(root, [70.5, 44.2, 31.6], [0, 22.1, 0], m.shell, 6.2)
+  // Recessed dark elastomer front fascia strictly inside the body contour (zero overhang).
+  box(root, [61.5, 35.6, 1.4], [0, 22.1, 15.35], m.dark, 4.2)
+  // Flush front square OLED status display on left + transparent ACTION 6 silkscreen.
+  screen(root, 24.5, 25.0, [-16.2, 24.8, 15.95], m, '4K / 60', [0, 0, 0], 1.6)
+  label(root, 'ACTION 6', [25, 4.6], [-16.2, 8.6, 16.18], 'transparent', [0, 0, 0], false, '#d8dfe2')
+  // Recessed color-temperature sensor & front mic pinhole.
+  cylinder(root, 1.9, .6, [-1.4, 8.6, 15.95], m.black, [Math.PI / 2, 0, 0])
+  sphere(root, [1.2, 1.2, .45], [-1.4, 8.6, 16.25], m.glass)
+  cylinder(root, .7, .4, [-5.6, 8.6, 16.05], m.black, [Math.PI / 2, 0, 0])
+  // Iconic chamfered octagonal knurled lens protector on right.
+  const octShape = new T.Shape()
+  const octR = 16.8
+  for (let i = 0; i < 8; i++) {
+    const a = Math.PI / 8 + i * Math.PI / 4
+    const x = Math.cos(a) * octR, y = Math.sin(a) * octR
+    if (i === 0) octShape.moveTo(x, y); else octShape.lineTo(x, y)
+  }
+  octShape.closePath()
+  const octHole = new T.Path(); octHole.absarc(0, 0, 13.6, 0, Math.PI * 2, true); octShape.holes.push(octHole)
+  const octGeo = new T.ExtrudeGeometry(octShape, { depth: 4.8, bevelEnabled: true, bevelSize: .9, bevelThickness: .9, bevelSegments: 3, curveSegments: 32 })
+  const outer = part(root, octGeo, m.dark, [15.4, 22.4, 15.4])
+  outer.name = 'octagonal-lens-protector'
+  // Subtle rubber grip ribs on the octagon faces + crimson/silver lens accent.
+  ring(root, 14.4, .45, [15.4, 22.4, 20.8], m.red)
+  lens(root, 14.3, [15.4, 22.4, 19.6], m, [0, 0, 0], m.chrome)
+  // Flush rear full-bleed touchscreen.
+  screen(root, 58.5, 34.5, [0, 22.1, -15.65], m, '4K  60', [0, Math.PI, 0], 1.6)
+  // Top quick-record button with signature crimson ring + stereo mic grille.
+  box(root, [12.5, 1.4, 8.6], [19.5, 44.3, 0], m.dark, 2.2)
+  ring(root, 3.2, .45, [19.5, 45.05, 0], m.red, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.7, .7, [19.5, 45.0, 0], m.black)
+  slots(root, [-14, 44.25, 0], 4, 10, m, [Math.PI / 2, 0, 0], 1.5)
+  // Flush side battery door (right) and quick-switch USB-C door (left) — zero overhang.
+  box(root, [.7, 27.5, 18.5], [35.2, 22.1, 0], m.dark, .4)
+  box(root, [.5, 8, 3.2], [35.55, 22.1, 0], m.black, .3)
+  box(root, [.7, 24, 17.5], [-35.2, 22.1, 0], m.dark, .4)
+  cylinder(root, 2.4, .7, [-35.45, 27.5, 0], m.black, [0, 0, Math.PI / 2])
+  ring(root, 2.4, .28, [-35.7, 27.5, 0], m.silver, [0, Math.PI / 2, 0])
+  slots(root, [-35.3, 15.5, 0], 4, 7.5, m, [0, -Math.PI / 2, 0], 1.6)
+  // Bottom magnetic quick-release base with twin stainless latch clips.
+  box(root, [27, 1.5, 14.5], [0, .75, 0], m.black, 1.2)
+  for (const x of [-10.2, 10.2]) box(root, [4.2, 1.2, 9.5], [x, .6, 0], m.silver, .5)
   return root
 }
 
 function panorama(spec: StudySpec, m: Mats) {
   const root = new T.Group(), second = spec.slug === '360-2'
-  const outer = group(root,'panoramic-housing',[0,0,0],[-Math.PI/2,0,0])
-  sectionShell(outer,[[0,23,-12,12],[3,28,-15,15],[10,30,-16,16],
-    [47,30.5,-16.5,16.5],[78,30,-16,16],[86,27,-14.5,14.5],[89,23,-12,12]],second?m.shell:m.dark,.47)
-  box(root, [56, 34, 1], [0, 23, 16.4], m.black, .4)
+  // Sleek compact panoramic candy-bar housing (50 × 86 × 30 mm) with smooth rounded corners.
+  box(root, [50, 86, 30], [0, 44, 0], second ? m.shell : m.dark, 8.2)
+  // Smooth contour-matched anodized mid-frame seam ring (exact 8.2 mm corner radius).
+  const seam = new T.Shape()
+  const sw = 25.1, sh = 43.1, sr = 8.2
+  seam.moveTo(-sw + sr, -sh); seam.lineTo(sw - sr, -sh); seam.quadraticCurveTo(sw, -sh, sw, -sh + sr)
+  seam.lineTo(sw, sh - sr); seam.quadraticCurveTo(sw, sh, sw - sr, sh); seam.lineTo(-sw + sr, sh)
+  seam.quadraticCurveTo(-sw, sh, -sw, sh - sr); seam.lineTo(-sw, -sh + sr); seam.quadraticCurveTo(-sw, -sh, -sw + sr, -sh)
+  const seamHole = new T.Path()
+  const iw = 23.6, ih = 41.6, ir = 7.0
+  seamHole.moveTo(-iw + ir, -ih); seamHole.lineTo(iw - ir, -ih); seamHole.quadraticCurveTo(iw, -ih, iw, -ih + ir)
+  seamHole.lineTo(iw, ih - ir); seamHole.quadraticCurveTo(iw, ih, iw - ir, ih); seamHole.lineTo(-iw + ir, ih)
+  seamHole.quadraticCurveTo(-iw, ih, -iw, ih - ir); seamHole.lineTo(-iw, -ih + ir); seamHole.quadraticCurveTo(-iw, -ih, -iw + ir, -ih)
+  seam.holes.push(seamHole)
+  part(root, new T.ExtrudeGeometry(seam, { depth: 1.4, bevelEnabled: false, curveSegments: 24 }), m.black, [0, 44, -.7])
+  // Dual opposing hemispherical fisheye optics (front & rear).
   for (const side of [-1, 1]) {
-    const optical = lens(root, 21, [0, 65, side * 18], m, side === 1 ? [0, 0, 0] : [0, Math.PI, 0])
-    sphere(optical, [14, 14, 8], [0, 0, 5], m.glass)
+    const optical = lens(root, 18.2, [0, 64.5, side * 14.8], m, side === 1 ? [0, 0, 0] : [0, Math.PI, 0], m.chrome)
+    // Protruding multi-coated hemispherical fisheye front element.
+    sphere(optical, [12.8, 12.8, 9.2], [0, 0, 4.0], m.glass)
+    ring(optical, 12.6, .35, [0, 0, 4.2], m.black)
   }
-  screen(root, 48, 27, [0, 25, 18], m, '8K  360°')
-  for (const x of [-16, 16]) cylinder(root, 2.7, .8, [x, 7.5, 17], x < 0 && second ? m.red : m.silver, [Math.PI / 2, 0, 0])
-  label(root, second ? 'OSMO 360 II' : 'OSMO 360', [36, 8], [0, 27, -16.6], '#141919', [0, Math.PI, 0])
-  slots(root, [-30.5, 35, 0], 9, 12, m, [0, -Math.PI / 2, 0])
-  box(root, [1, 35, 21], [30.5, 28, 0], m.dark, .4)
-  cylinder(root, 3, 1, [0, 0, 0], m.silver)
+  // Flush front OLED touchscreen cleanly inset inside body width (zero overhang).
+  screen(root, 37.5, 23.0, [0, 26.5, 14.75], m, '8K  360°', [0, 0, 0], 1.6)
+  // Tactile shutter (orange ring) & mode buttons + status LED pill below screen.
+  cylinder(root, 3.1, 1.0, [-10.5, 9.5, 14.85], second ? m.orange : m.silver, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.2, 1.2, [-10.5, 9.5, 15.05], m.black, [Math.PI / 2, 0, 0])
+  cylinder(root, 2.8, 1.0, [10.5, 9.5, 14.85], m.dark, [Math.PI / 2, 0, 0])
+  ring(root, 2.7, .28, [10.5, 9.5, 15.35], m.silver)
+  box(root, [4.6, 1.1, .5], [0, 9.5, 15.0], m.green, .4)
+  // Rear recessed elastomer grip pad + transparent OSMO 360 II silkscreen.
+  box(root, [35, 25, .8], [0, 24, -14.85], m.dark, 3.2)
+  label(root, second ? 'OSMO 360 II' : 'OSMO 360', [30, 5.2], [0, 24, -15.32], 'transparent', [0, Math.PI, 0], false, '#d2d8dc')
+  // Flush side stereo mic vents (left) and battery/microSD door (right).
+  slots(root, [-25.05, 42, 0], 7, 10, m, [0, -Math.PI / 2, 0], 1.7)
+  box(root, [.7, 32, 16], [24.95, 32, 0], m.dark, .4)
+  box(root, [.5, 7.5, 3.2], [25.25, 32, 0], m.black, .3)
+  // Recessed bottom 1/4"-20 stainless tripod thread & magnetic quick-release base.
+  box(root, [24, 1.4, 14], [0, .7, 0], m.black, 1.2)
+  cylinder(root, 3.4, 1.6, [0, .8, 0], m.chrome)
+  cylinder(root, 2.2, 1.7, [0, .75, 0], m.black)
   return root
 }
 
 function nano(m: Mats) {
   const root = new T.Group()
-  sectionShell(root,[[-14,23,44,68],[-11,28,41,71],[-5,30,40,72],
-    [8,30,40,72],[13,28,41,71],[14.4,24,43,69]],m.shell,.48)
-  lens(root, 14, [16, 56, 16], m)
-  label(root, 'DJI', [14, 10], [-11, 56, 14.5], '#363a3b', [0, 0, -Math.PI / 2])
-  box(root, [4.1, 7.1, 1], [-23, 56, 14.1], m.dark, 1.3)
-  box(root, [1.4, 3.8, .45], [-23, 56, 14.7], m.green, .6)
-  cylinder(root, .55, .5, [-17, 56, 14.5], m.black, [Math.PI / 2, 0, 0])
-  box(root, [9.2, .85, 4.4], [-12, 71.9, 0], m.dark, .4)
-  box(root, [57, 36, 17], [0, 20, -3], m.shell, 6)
-  screen(root, 52, 31, [0, 20, 7], m, '4K  NANO')
-  for (const side of [-1, 1]) {
-    box(root, [1.1, 4.6, 7], [side * 28.6, 29, -3], m.dark, .5)
+  // Upper wearable camera capsule: true stadium/pebble profile (56 × 29 × 26 mm).
+  box(root, [56, 29, 26], [0, 54.5, 0], m.shell, 11.2)
+  // Right-offset wide-angle optical assembly with brushed accent ring.
+  lens(root, 12.2, [13.5, 54.5, 12.8], m, [0, 0, 0], m.chrome)
+  // Upright horizontal transparent DJI silkscreen (no sideways rotation, no sticker patch).
+  label(root, 'DJI', [14, 5.6], [-10.0, 54.5, 13.12], 'transparent', [0, 0, 0], false, '#d8dfe2')
+  // Vertical recessed LED status pill + mic pinhole + flush top shutter button.
+  box(root, [3.4, 7.2, .9], [-20.5, 54.5, 12.75], m.dark, 1.2)
+  box(root, [1.2, 4.0, .5], [-20.5, 54.5, 13.2], m.green, .5)
+  cylinder(root, .6, .4, [-15.8, 54.5, 13.0], m.black, [Math.PI / 2, 0, 0])
+  box(root, [10.5, 1.0, 5.4], [-11, 69.1, 0], m.dark, 1.2)
+  // Rear magnetic contact rings on the wearable capsule.
+  for (const x of [-13.5, 13.5]) {
+    cylinder(root, 3.6, .6, [x, 54.5, -12.95], m.silver, [Math.PI / 2, 0, 0])
+    cylinder(root, 2.4, .7, [x, 54.5, -13.0], m.black, [Math.PI / 2, 0, 0])
   }
-  box(root, [45, 2, 14], [0, 39, -3], m.black, .5)
-  for (const x of [-16, 16]) cylinder(root, 3.5, .6, [x, 50, -14.2], m.silver, [Math.PI / 2, 0, 0])
-  slots(root, [-30, 56, 0], 5, 9, m, [0, -Math.PI / 2, 0])
+  // Precision interlocking magnetic dock rail with gold pogo contacts (clean zero-gap seat).
+  box(root, [44, 4.4, 20.5], [0, 39.2, 0], m.black, 1.6)
+  for (let i = -2; i <= 2; i++) cylinder(root, .65, .6, [i * 3.2, 39.2, 10.3], m.gold, [Math.PI / 2, 0, 0])
+  // Lower Multifunctional Vision Dock: matching 56 mm width, rounded compact form.
+  box(root, [56, 36, 23.5], [0, 19.2, 0], m.shell, 7.2)
+  // Flush front OLED live-view screen strictly inside the rounded dock face.
+  screen(root, 44.5, 26.5, [0, 19.2, 11.45], m, '4K  NANO', [0, 0, 0], 1.6)
+  // Tactile dual magnetic quick-release side buttons + USB-C port.
+  for (const side of [-1, 1]) {
+    box(root, [1.4, 7.5, 9.5], [side * 28.0, 26.5, 0], m.dark, .6)
+    box(root, [.5, 4.2, 6.2], [side * 28.65, 26.5, 0], m.black, .3)
+  }
+  box(root, [.8, 7.2, 3.1], [28.0, 11.5, 0], m.silver, 1.1)
+  box(root, [.9, 5.8, 1.9], [28.1, 11.5, 0], m.black, .7)
+  // Bottom quick-release mount recess.
+  box(root, [24, 1.4, 13], [0, .7, 0], m.black, 1.1)
   return root
 }
 
@@ -507,52 +644,94 @@ function cinema(m: Mats) {
 
 function mic(spec: StudySpec, m: Mats) {
   const root = new T.Group(), flagship = spec.slug === 'mic-3', second = spec.slug.includes('2'), s = spec.slug.endsWith('2s')
-  const w = flagship ? 114 : 102, h = flagship ? 37 : 34, depth = 48
+  const w = flagship ? 112 : 96, h = flagship ? 38 : 33, depth = flagship ? 49 : 44
+  const corner = flagship ? 8 : 11
   const tray = group(root, 'charging-case')
-  // The molded perimeter is open at the top, with a separate charging tray.
-  const caseMetal = m.shell.clone()
-  caseMetal.name = 'satin-charging-case'; caseMetal.color.set('#70716f'); caseMetal.metalness = .48
-  const loop = (width:number,depth:number,r:number) => {
-    const shape = new T.Shape(), x=width/2, z=depth/2
-    shape.moveTo(-x+r,-z);shape.lineTo(x-r,-z);shape.quadraticCurveTo(x,-z,x,-z+r)
-    shape.lineTo(x,z-r);shape.quadraticCurveTo(x,z,x-r,z);shape.lineTo(-x+r,z)
-    shape.quadraticCurveTo(-x,z,-x,z-r);shape.lineTo(-x,-z+r);shape.quadraticCurveTo(-x,-z,-x+r,-z)
+  const caseMat = flagship
+    ? new T.MeshPhysicalMaterial({ name: 'satin-charging-case', color: '#5b6166', metalness: .62, roughness: .28, clearcoat: .2, clearcoatRoughness: .25 })
+    : new T.MeshStandardMaterial({ name: 'matte-pebble-case', color: '#42474c', metalness: .16, roughness: .42 })
+  const loop = (width: number, d: number, r: number) => {
+    const shape = new T.Shape(), x = width / 2, z = d / 2
+    shape.moveTo(-x + r, -z); shape.lineTo(x - r, -z); shape.quadraticCurveTo(x, -z, x, -z + r)
+    shape.lineTo(x, z - r); shape.quadraticCurveTo(x, z, x - r, z); shape.lineTo(-x + r, z)
+    shape.quadraticCurveTo(-x, z, -x, z - r); shape.lineTo(-x, -z + r); shape.quadraticCurveTo(-x, -z, -x + r, -z)
     return shape
   }
-  const wall = loop(w-1,depth-1,7)
-  wall.holes.push(loop(w-6.5,depth-6.5,4.5))
-  part(tray,new T.ExtrudeGeometry(wall,{depth:h-1,bevelEnabled:true,bevelSize:.5,bevelThickness:.5,bevelSegments:2,curveSegments:8}),caseMetal,[0,.5,0],[-Math.PI/2,0,0])
-  box(tray,[w-4,3,depth-4],[0,2,0],caseMetal,1.4)
-  const insert = loop(w-8,depth-8,4)
-  for (const x of [-(flagship?35:31),0,flagship?35:31]) {
-    const socket = loop(x===0?32:28,x===0?24:20,3)
-    const well = new T.Path(socket.getPoints(8).map(v=>new T.Vector2(v.x+x,v.y)))
+  const wall = loop(w - 1.6, depth - 1.6, corner)
+  wall.holes.push(loop(w - 7.4, depth - 7.4, Math.max(4, corner - 3)))
+  part(tray, new T.ExtrudeGeometry(wall, { depth: h - 1.8, bevelEnabled: true, bevelSize: .8, bevelThickness: .8, bevelSegments: 4, curveSegments: 24 }), caseMat, [0, .8, 0], [-Math.PI / 2, 0, 0])
+  const floor = loop(w - 2.4, depth - 2.4, Math.max(4, corner - .8))
+  part(tray, new T.ExtrudeGeometry(floor, { depth: 3.0, bevelEnabled: true, bevelSize: .5, bevelThickness: .5, bevelSegments: 2, curveSegments: 24 }), caseMat, [0, .5, 0], [-Math.PI / 2, 0, 0])
+  // Interior charging bay deck with 3 exact socket wells and subtle gold contact pins.
+  const txX = flagship ? 34.5 : 29.5
+  const insert = loop(w - 7.8, depth - 7.8, Math.max(3.5, corner - 3.5))
+  for (const x of [-txX, 0, txX]) {
+    const socket = loop(x === 0 ? (flagship ? 31 : 27) : (flagship ? 25.5 : 22), x === 0 ? 22 : 17.5, 3.5)
+    const well = new T.Path(socket.getPoints(16).map(v => new T.Vector2(v.x + x, v.y)))
     insert.holes.push(well)
   }
-  part(tray,new T.ExtrudeGeometry(insert,{depth:4,bevelEnabled:false,curveSegments:8}),m.dark,[0,h-10,0],[-Math.PI/2,0,0])
-  const lid = group(tray, 'open-hinged-lid', [0, h - 1, -depth / 2], [-.35, 0, 0])
-  box(lid, [w, depth, 5], [0, depth / 2, -1], caseMetal, 3)
-  box(lid, [w - 8, depth - 9, 4], [0, depth / 2, 2.2], m.black, 3)
-  for (const x of [-28, 0, 28]) box(lid, [22, 13, 3], [x, 12, 5], m.dark, 3)
-  cylinder(tray, 2.5, w - 21, [0, h, -depth / 2], m.silver, [0, 0, Math.PI / 2])
-  box(tray, [25, 15, 2], [0, h - 5, depth / 2 + .6], m.shell, 2)
-  box(tray, [16, .6, .6], [0, h - 9, depth / 2 + 1.8], m.black, .2)
-  for (let i = 0; i < 4; i++) sphere(tray, [.6, .6, .3], [-7.5 + i * 5, 10, depth / 2 + .2], m.green)
-  box(tray, [10, 3.4, 1], [0, 11, -depth / 2 - .1], m.black, 1)
-  for (const side of [-1, 1]) {
-    const tx = group(root, `transmitter-${side}`, [side * (flagship ? 35 : 31), 27, 0], [0, side * -.15, 0])
-    const mat = second && side < 0 ? m.white : m.shell
-    box(tx, [flagship ? 24 : 22, flagship ? 31 : 25, 15], [0, 8, 0], mat, flagship ? 5 : 6)
-    box(tx, [15, 22, 3], [0, 8, -9], m.black, 2)
-    label(tx, 'DJI', [12, 8], [0, 9, 7.7], second && side < 0 ? '#d0d1cc' : '#363a3b')
-    for (let x = -6; x <= 6; x += 2.4) for (let z = -3; z <= 3; z += 2) cylinder(tx, .45, .3, [x, flagship ? 24 : 21, z], m.black)
-    cylinder(tx, 1.8, .6, [11.4, 7, 0], m.black, [0, 0, Math.PI / 2]); sphere(tx, [.5, 1.5, .25], [-7, 16, 7.6], m.green)
+  part(tray, new T.ExtrudeGeometry(insert, { depth: 4, bevelEnabled: false, curveSegments: 20 }), m.dark, [0, h - 8.5, 0], [-Math.PI / 2, 0, 0])
+  // Open hinged lid with clean flush inner liner (no floating blocks).
+  const lid = group(tray, 'open-hinged-lid', [0, h - .8, -depth / 2], [-.30, 0, 0])
+  box(lid, [w, depth, 5.4], [0, depth / 2, -1.2], caseMat, flagship ? 4.2 : 6.0)
+  box(lid, [w - 8, depth - 8.5, 2.4], [0, depth / 2, 1.2], m.dark, 3.2)
+  // Subtle recessed inner contour cushion ring inside the lid.
+  const liner = loop(w - 13, depth - 13, 3.5)
+  liner.holes.push(loop(w - 17, depth - 17, 2.5))
+  part(lid, new T.ExtrudeGeometry(liner, { depth: 1.0, bevelEnabled: true, bevelSize: .3, bevelThickness: .3, bevelSegments: 2, curveSegments: 16 }), m.black, [0, depth / 2, 2.2])
+  // Precision brushed steel rear hinge barrel & USB-C port.
+  cylinder(tray, 2.2, w - 28, [0, h - .2, -depth / 2 + .2], m.silver, [0, 0, Math.PI / 2])
+  box(tray, [9.5, 3.4, 1.0], [0, 10, -depth / 2 - .1], m.silver, 1.2)
+  box(tray, [7.8, 2.1, 1.1], [0, 10, -depth / 2 - .15], m.black, .7)
+  // Refined front release clasp (flagship) vs sleek contoured thumb groove (Mini 2S).
+  if (flagship) {
+    box(tray, [21, 9.2, 1.4], [0, h - 7.5, depth / 2 + .1], m.black, 2.2)
+    box(tray, [18, 6.8, 1.6], [0, h - 7.5, depth / 2 + .45], m.shell, 1.8)
+    box(tray, [10, .8, .5], [0, h - 7.5, depth / 2 + 1.3], m.silver, .3)
+  } else {
+    box(tray, [20, 3.2, 1.0], [0, h - 3.6, depth / 2 + .15], m.black, 1.4)
   }
-  const rx = group(root, 'receiver', [0, 24, 1])
-  box(rx, [flagship ? 28 : 27, flagship ? 29 : 21, 19], [0, 8, 0], m.dark, 4)
-  if (flagship || s) screen(rx, 21, 15, [0, 10, 10], m, flagship ? '-12 dB' : 'RX')
-  else label(rx, 'DJI', [15, 7], [0, 9, 9.7], '#141919')
-  cylinder(rx, 4, 5, [16, 12, 0], m.silver, [0, 0, Math.PI / 2])
+  // 4-LED battery status bar cleanly flush on front face.
+  for (let i = 0; i < 4; i++) sphere(tray, [.65, .65, .38], [-7.5 + i * 5, 10.5, depth / 2 + .26], m.green)
+  // Dual wireless transmitters (TX1 & TX2) with recessed metallic acoustic mesh tops.
+  for (const side of [-1, 1]) {
+    const tx = group(root, `transmitter-${side}`, [side * txX, flagship ? 28 : 23, 0], [0, side * -.12, 0])
+    const whiteTx = second && side < 0
+    const bodyMat = whiteTx ? m.white : m.shell
+    const tw = flagship ? 23 : 20, th = flagship ? 30 : 23, td = flagship ? 14.5 : 12.5
+    box(tx, [tw, th, td], [0, th / 2 - 4, 0], bodyMat, flagship ? 4.4 : 5.6)
+    // Flush front gloss trim panel (flagship) + transparent DJI silkscreen.
+    if (flagship) box(tx, [tw - 6.5, th - 8, .5], [0, th / 2 - 4, td / 2 - .1], m.dark, 2.4)
+    label(tx, 'DJI', [11, 4.6], [0, th / 2 - 4, td / 2 + .26], 'transparent', [0, 0, 0], false, whiteTx ? '#2b3034' : '#d6dcdf')
+    // Recessed acoustic capsule & fine metallic mesh grille on top (never protruding dots).
+    const topY = th - 4.2
+    box(tx, [tw - 7.5, 1.0, td - 5.5], [0, topY, 0], m.black, 1.6)
+    box(tx, [tw - 9.0, .6, td - 6.8], [0, topY + .35, 0], m.silver, 1.2)
+    const cols = flagship ? 6 : 5
+    for (let i = 0; i < cols; i++) {
+      const gx = (i - (cols - 1) / 2) * 2.0
+      box(tx, [.55, .4, td - 8.2], [gx, topY + .68, 0], m.black, .15)
+    }
+    // Rear magnetic clip bar + side tactile buttons + status LED pill.
+    box(tx, [tw - 9, th - 9, 2.4], [0, th / 2 - 4, -td / 2 - 1.1], m.black, 1.4)
+    cylinder(tx, 1.5, .7, [side * (tw / 2 + .1), th / 2 - 2, 0], flagship ? m.red : m.dark, [0, 0, Math.PI / 2])
+    cylinder(tx, 1.3, .7, [side * (tw / 2 + .1), th / 2 - 7, 0], m.dark, [0, 0, Math.PI / 2])
+    box(tx, [1.0, 2.8, .4], [-tw / 2 + 3.6, th - 9.2, td / 2 + .15], m.green, .4)
+  }
+  // Centered Receiver (RX) raised cleanly above front case rim with knurled encoder dial.
+  const rx = group(root, 'receiver', [0, flagship ? 28 : 23, 1])
+  const rw = flagship ? 28 : 25, rh = flagship ? 27 : 21, rd = flagship ? 18 : 16
+  box(rx, [rw, rh, rd], [0, rh / 2 - 4, 0], m.dark, 4.2)
+  if (flagship || s) screen(rx, rw - 6, rh - 10, [0, rh / 2 - 2.5, rd / 2 + .1], m, flagship ? '-12 dB' : 'RX', [0, 0, 0], 1.4)
+  else label(rx, 'DJI', [14, 5.5], [0, rh / 2 - 3, rd / 2 + .15], 'transparent', [0, 0, 0], false, '#d6dcdf')
+  // Precision knurled rotary gain encoder dial on right side of RX.
+  const dialX = rw / 2 + 2.0, dialY = rh / 2 - 2.5, dialR = flagship ? 3.8 : 3.0
+  cylinder(rx, dialR, 4.2, [dialX, dialY, 0], m.black, [0, 0, Math.PI / 2])
+  cylinder(rx, dialR * .84, 4.5, [dialX + .15, dialY, 0], m.silver, [0, 0, Math.PI / 2])
+  for (let i = 0; i < 14; i++) {
+    const a = i * Math.PI * 2 / 14
+    box(rx, [3.6, .5, .45], [dialX, dialY + Math.cos(a) * dialR, Math.sin(a) * dialR], m.silver, .15, [a, 0, 0])
+  }
   return root
 }
 
