@@ -146,10 +146,10 @@ function OrbitFloor({ y = -2.7 }: { y?: number }) {
     mesh.instanceMatrix.needsUpdate = true
   }, [])
   return <group position={[0, y, 0]}>
-    {[2, 2.45, 3.2, 4.1].map((r, i) => <mesh key={r} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[r, r + (i === 1 ? 0.013 : 0.007), 100]} /><meshBasicMaterial color={i === 1 ? '#857555' : '#3c4140'} transparent opacity={i === 1 ? 0.65 : 0.45} side={THREE.DoubleSide} /></mesh>)}
+    {[2, 2.45, 3.2, 4.1].map((r, i) => <mesh key={r} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[r, r + (i === 1 ? 0.013 : 0.007), 100]} /><meshBasicMaterial color={i === 1 ? '#a4aab2' : '#cfd3d8'} transparent opacity={i === 1 ? 0.7 : 0.55} side={THREE.DoubleSide} /></mesh>)}
     <instancedMesh ref={ticks} args={[undefined, undefined, 40]}>
       <planeGeometry args={[0.012, 0.07]} />
-      <meshBasicMaterial color="#59605a" transparent opacity={0.45} />
+      <meshBasicMaterial color="#b4bac2" transparent opacity={0.6} />
     </instancedMesh>
   </group>
 }

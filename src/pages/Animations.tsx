@@ -37,19 +37,19 @@ const xMap = (v: number) => 24+v/68000*222, yMap = (v: number) => 130-v/110000*9
 const flightPath = Array.from({ length: 86 }, (_, i) => { const s = sampleMission(i*5); return `${i === 0 ? 'M' : 'L'}${xMap(s.position[0]).toFixed(1)},${yMap(s.position[1]).toFixed(1)}` }).join(' ')
 function Trajectory({ sample }: { sample: MissionSample }) {
   return <div className="mission-map"><div className="mission-small-heading"><span>返场轨迹</span><span>示意 · 非等比例</span></div><svg viewBox="0 0 280 152" role="img" aria-label="助推器从发射场向海上飞行，返场点火后沿弧形轨迹返回塔架">
-    <defs><linearGradient id="sea-fill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#254959" stopOpacity=".3"/><stop offset="1" stopColor="#254959" stopOpacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="sea-fill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#0d0d0d" stopOpacity=".06"/><stop offset="1" stopColor="#0d0d0d" stopOpacity="0"/></linearGradient></defs>
     <path d="M22 132 H269 V150 H22Z" fill="url(#sea-fill)" />
-    {[40, 85, 130].map(y => <path key={y} d={`M20 ${y} H268`} stroke="#253c45" strokeWidth=".6" strokeDasharray="3 4" />)}
-    <path d={flightPath} fill="none" stroke="#667b7b" strokeWidth="1.5" />
-    <path d="M15 132V119h7v13m-9-8h11" fill="none" stroke="#d0ed87" />
-    <circle cx={xMap(sample.position[0])} cy={yMap(sample.position[1])} r="4" fill="#d0ed87" stroke="#152229" strokeWidth="2" />
+    {[40, 85, 130].map(y => <path key={y} d={`M20 ${y} H268`} stroke="#e2e2e4" strokeWidth=".8" strokeDasharray="3 4" />)}
+    <path d={flightPath} fill="none" stroke="#8e8e93" strokeWidth="1.5" />
+    <path d="M15 132V119h7v13m-9-8h11" fill="none" stroke="#0d0d0d" strokeWidth="1.2" />
+    <circle cx={xMap(sample.position[0])} cy={yMap(sample.position[1])} r="4.5" fill="#10a37f" stroke="#ffffff" strokeWidth="2" />
     <text x="29" y="147">STARBASE</text><text x="197" y="147">海上方向 →</text>
     <text x="126" y="20">滑行 / 下降</text><text x="189" y="70">返场点火</text>
   </svg></div>
 }
 function EngineDiagram({ count }: { count: number }) {
   const engines = [[20, 22], [10, 13], [3, 4.5]].flatMap(([n,r], ring) => Array.from({length:n}, (_, i) => ({ x: 32+Math.cos(i/n*Math.PI*2)*r, y: 32+Math.sin(i/n*Math.PI*2)*r, on: count === 33 || count === 13 && ring > 0 || count === 3 && ring === 2 })))
-  return <svg viewBox="0 0 64 64" role="img" aria-label={`助推器 ${count} 台发动机点火`}><circle cx="32" cy="32" r="29" fill="#17252b" stroke="#33474d" />{engines.map((e,i) => <circle key={i} cx={e.x} cy={e.y} r="2.6" fill={e.on ? '#ffc983' : '#41565e'} />)}</svg>
+  return <svg viewBox="0 0 64 64" role="img" aria-label={`助推器 ${count} 台发动机点火`}><circle cx="32" cy="32" r="29" fill="#f7f7f8" stroke="#e5e5e5" />{engines.map((e,i) => <circle key={i} cx={e.x} cy={e.y} r="2.6" fill={e.on ? '#d95d39' : '#d4d4d8'} />)}</svg>
 }
 function AnimationWorkspace({ back }: { back: () => void }) {
   const [player] = useState(() => new MissionPlayer())
