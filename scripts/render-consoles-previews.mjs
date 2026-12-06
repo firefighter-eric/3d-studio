@@ -1,34 +1,51 @@
-// Render product-library artwork from the actual runtime models. Requires a
-// running dev server and Playwright (PLAYWRIGHT_MODULE may point to a host copy).
-import { mkdir } from 'node:fs/promises'
-import { readFile } from 'node:fs/promises'
+// Render studio-grade product previews directly from the shipped GLB files
+// using local Blender Cycles (Metal GPU / CPU fallback) and sharp.
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
-const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
-const origin = process.env.CONSOLE_PREVIEW_ORIGIN || 'http://localhost:5180'
+const blender = process.env.BLENDER_PATH
+  || (existsSync('/Applications/Blender.app/Contents/MacOS/Blender') ? '/Applications/Blender.app/Contents/MacOS/Blender' : 'blender')
+
+const renderer = fileURLToPath(new URL('./render-glb-preview.py', import.meta.url))
 const manifest = JSON.parse(await readFile(new URL('../src/consoles/manifest.json', import.meta.url), 'utf8'))
-await mkdir(new URL('../public/models/consoles/', import.meta.url), { recursive: true })
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-webgl', '--use-gl=angle', '--use-angle=metal'] })
-try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1.5 })
-  for (const id of Object.keys(manifest)) {
-    await page.goto(`${origin}/#models/${id}`)
-    await page.locator(`[data-model="${id}"][data-rendered="true"]`).waitFor({ timeout: 60000 })
-    await page.evaluate(() => {
-      const el = document.querySelector('.workspace-canvas')
-      el.style.setProperty('width', '900px', 'important')
-      el.style.setProperty('height', '600px', 'important')
-      el.style.setProperty('min-height', '600px', 'important')
-    })
-    await page.waitForFunction(() => {
-      const c = document.querySelector('.workspace-canvas canvas')
-      return c && c.clientWidth === 900 && c.clientHeight === 600
-    })
-    // ResizeObserver and the demand renderer both run before sampling artwork.
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))))
-    const data = await page.locator('.workspace-canvas canvas').evaluate(canvas => canvas.toDataURL('image/png'))
-    const bytes = Buffer.from(data.split(',')[1], 'base64')
-    await sharp(bytes).resize(900, 600).webp({ quality: 94, alphaQuality: 100 }).toFile(new URL(`../public/models/consoles/${id}.webp`, import.meta.url).pathname)
-    console.log(`${id}: rendered 900 × 600 preview`)
+const outDir = fileURLToPath(new URL('../public/models/consoles/', import.meta.url))
+await mkdir(outDir, { recursive: true })
+
+const angles = {
+  'microsoft-xbox-series-x': { azimuth: -28, elevation: 34, fill: 0.78, exposure: 0.45 },
+  'microsoft-xbox-series-s': { azimuth: -38, elevation: 14, fill: 0.78, exposure: 0.32 },
+  'sony-ps5-slim': { azimuth: 32, elevation: 11, fill: 0.80, exposure: 0.28 },
+  'sony-ps5-pro': { azimuth: 32, elevation: 11, fill: 0.80, exposure: 0.28 },
+}
+
+for (const id of Object.keys(manifest)) {
+  const glb = join(outDir, `${id}.glb`)
+  const tmpPng = join(tmpdir(), `3d-studio-${id}.png`)
+  const cfg = angles[id] || { azimuth: 30, elevation: 16, fill: 0.78, exposure: 0.15 }
+  try {
+    execFileSync(blender, [
+      '--background', '--factory-startup', '--python', renderer, '--',
+      '--input', glb,
+      '--output', tmpPng,
+      '--width', '1350',
+      '--height', '900',
+      '--azimuth', String(cfg.azimuth),
+      '--elevation', String(cfg.elevation),
+      '--fill', String(cfg.fill),
+      '--exposure', String(cfg.exposure),
+      '--samples', '64',
+    ], { stdio: 'inherit' })
+    await sharp(tmpPng)
+      .resize(900, 600, { kernel: 'lanczos3' })
+      .webp({ quality: 95, alphaQuality: 100 })
+      .toFile(join(outDir, `${id}.webp`))
+    console.log(`${id}: rendered 900 × 600 Cycles studio preview`)
+  } finally {
+    await rm(tmpPng, { force: true })
   }
-} finally { await browser.close() }
+}

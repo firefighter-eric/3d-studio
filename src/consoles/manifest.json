@@ -1,16 +1,16 @@
 {
   "microsoft-xbox-series-x": {
-    "bytes": 174524,
-    "triangles": 44284,
-    "meshes": 17,
-    "materials": 9,
+    "bytes": 359260,
+    "triangles": 75176,
+    "meshes": 21,
+    "materials": 10,
     "dimensions": [
-      0.15119999694824218,
-      0.3006000061273575,
-      0.15639000248908996
+      0.151,
+      0.30060000607967374,
+      0.15567000370025635
     ],
     "units": "metres",
-    "sha256": "cc024da642507ec978454d9b55d370dc7787e4744ad476fc41f44fc6cc3e393b",
+    "sha256": "cfb8b1b56f522bd003be618d08003a1ce4d4b9f4c6ca599cbb0210e6e98ee02d",
     "source": "https://www.xbox.com/en-US/consoles/xbox-series-x",
     "technicalSource": "https://www.xbox.com/en-US/consoles/compare",
     "referenceChecked": "2026-09-07",
@@ -18,17 +18,17 @@
     "engineeringAccuracy": false
   },
   "microsoft-xbox-series-s": {
-    "bytes": 342988,
-    "triangles": 90800,
-    "meshes": 16,
+    "bytes": 287008,
+    "triangles": 71828,
+    "meshes": 18,
     "materials": 8,
     "dimensions": [
-      0.0670999999523163,
-      0.275,
-      0.15643999791145324
+      0.06538342001438141,
+      0.27549999999999997,
+      0.15567000370025635
     ],
     "units": "metres",
-    "sha256": "80aaf8ae3c831c06f5cb16290fbde32fa75e108ee4d6e9b18ca1f312bc27012f",
+    "sha256": "146fc210e362452dd7f601380cb105f5b22dbfeeaf91f05d4953db5339efca9e",
     "source": "https://www.xbox.com/en-US/consoles/xbox-series-s",
     "technicalSource": "https://www.xbox.com/en-US/consoles/compare",
     "referenceChecked": "2026-09-07",
@@ -36,17 +36,17 @@
     "engineeringAccuracy": false
   },
   "sony-ps5-slim": {
-    "bytes": 188608,
-    "triangles": 56032,
-    "meshes": 23,
-    "materials": 11,
+    "bytes": 252780,
+    "triangles": 73748,
+    "meshes": 25,
+    "materials": 12,
     "dimensions": [
-      0.132,
-      0.367,
-      0.21384248352050783
+      0.13139999389648438,
+      0.3684999999523163,
+      0.21288298034667968
     ],
     "units": "metres",
-    "sha256": "44b95809dadefbef9733c5e3fd4b99f5a1c9c6cf3cfebd5e191f645c7b12fd8e",
+    "sha256": "e87754663aa9f8aa455213651db53ed6d314f374f90bd9be2b6871306db1841f",
     "source": "https://www.playstation.com/en-us/ps5/",
     "technicalSource": "https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/",
     "referenceChecked": "2026-09-07",
@@ -54,17 +54,17 @@
     "engineeringAccuracy": false
   },
   "sony-ps5-pro": {
-    "bytes": 199608,
-    "triangles": 61000,
-    "meshes": 27,
-    "materials": 10,
+    "bytes": 255272,
+    "triangles": 75944,
+    "meshes": 28,
+    "materials": 11,
     "dimensions": [
-      0.132,
-      0.397,
-      0.21186143493652343
+      0.13139999389648438,
+      0.39849999995231633,
+      0.21099984741210936
     ],
     "units": "metres",
-    "sha256": "77fabda86e60efbc2359651cfb3622eeeaf57e661726c6283476210e10973fe8",
+    "sha256": "25dc22498f738d841f53da22c54c06962d1a5b28bb3dc8d6c89ebac58a7847f1",
     "source": "https://www.playstation.com/en-us/ps5/ps5-pro/",
     "technicalSource": "https://blog.playstation.com/2025/04/21/playstation-5-pro-teardown-an-inside-look-at-the-most-advanced-playstation-console-to-date/",
     "referenceChecked": "2026-09-07",
