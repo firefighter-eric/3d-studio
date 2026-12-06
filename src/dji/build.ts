@@ -372,180 +372,437 @@ function sectionShell(parent: T.Object3D, stations: ShellSection[], material: T.
 }
 
 function mavicArm(hull: T.Group, side: number, front: boolean, folded: boolean, m: Mats, skin: T.Material) {
-  const root: V = [side * (front ? 35 : 32), front ? 48 : 57, front ? 54 : -49]
+  const root: V = [side * (front ? 34 : 31), front ? 48 : 57, front ? 53 : -49]
   const yaw = front ? (folded ? 171 : 67) : (folded ? 12 : 132)
   const arm = group(hull, (front ? 'front' : 'rear') + (side > 0 ? '-right-arm' : '-left-arm'),
     root, [0, side * T.MathUtils.degToRad(yaw), 0])
   const length = front ? 127 : 115, rise = front ? -4 : 13
-  cylinder(hull, 10, 12, root, m.dark)
+  cylinder(hull, 9.5, 11, root, m.dark)
   sectionShell(arm, [
-    [-7,7,-7,6], [0,11,-9,8], [10,12,-8,8], [24,9,-6,6.5],
-    [length*.47,7.3,rise*.42-5,rise*.42+5.5,side*2],
-    [length*.77,6.2,rise*.78-4.8,rise*.78+4.8,side*3],
-    [length-13,7.5,rise-6,rise+5,side*2], [length-4,12,rise-8,rise+6],
-    [length+4,12,rise-8,rise+6], [length+10,7,rise-5,rise+4],
+    [-7, 7, -7, 6], [0, 11, -9, 8], [10, 12, -8, 8], [24, 9, -6, 6.5],
+    [length * .47, 7.3, rise * .42 - 5, rise * .42 + 5.5, side * 2],
+    [length * .77, 6.2, rise * .78 - 4.8, rise * .78 + 4.8, side * 3],
+    [length - 13, 7.5, rise - 6, rise + 5, side * 2], [length - 4, 12, rise - 8, rise + 6],
+    [length + 4, 12, rise - 8, rise + 6], [length + 10, 7, rise - 5, rise + 4],
   ], skin)
-  cylinder(arm, 7.5, 1, [0,8.1,0], m.dark)
-  cylinder(arm, 4.6, 1, [0,8.7,0], skin)
-  const nacelle = group(arm, 'motor-pod', [0,rise,length])
+  cylinder(arm, 7.2, 1.2, [0, 8.2, 0], m.dark)
+  cylinder(arm, 4.4, 1.4, [0, 8.7, 0], m.silver)
+  const nacelle = group(arm, 'motor-pod', [0, rise, length])
   if (front) {
-    const leg = group(nacelle, 'landing-leg', [0,-5,0], [0,0,side*.09])
-    cylinder(leg, 7.4, 33, [0,-16,0], skin, [.12,0,0], 3)
-    sphere(leg, [3.6,2.4,4], [0,-32,-2], m.dark)
+    const leg = group(nacelle, 'landing-leg', [0, -5, 0], [0, 0, side * .09])
+    cylinder(leg, 7.2, 33, [0, -16, 0], skin, [.12, 0, 0], 2.8)
+    sphere(leg, [3.5, 2.4, 3.8], [0, -32.2, -2], m.dark)
   }
-  cylinder(nacelle, 10.5, 9, [0,8,0], m.dark, [0,0,0], 12)
-  cylinder(nacelle, 10, 6, [0,15,0], m.black)
-  ring(nacelle, 9.8, .65, [0,16,0], m.silver, [Math.PI / 2,0,0])
+  cylinder(nacelle, 10.6, 9, [0, 8, 0], m.dark, [0, 0, 0], 11.8)
+  cylinder(nacelle, 10, 6, [0, 15, 0], m.black)
+  ring(nacelle, 9.9, .65, [0, 16, 0], m.silver, [Math.PI / 2, 0, 0])
   // Stowed blades pivot on their hub pins and lie alongside the arm.
   const bladeAngle = folded ? Math.PI : side * (front ? .40 : -.60)
-  for (const sign of [-1,1]) {
+  for (const sign of [-1, 1]) {
     const rotation = folded ? bladeAngle - sign * .085 : bladeAngle + (sign > 0 ? Math.PI : 0)
-    const blade = group(nacelle, 'folding-blade', [sign*2.6,19,0], [0,rotation,0])
-    sectionShell(blade, [[0,2.8,-1,1], [9,4.2,-1,1.5], [24,7.4,-1.2,2,2.6],
-      [43,7.2,-.7,1.6,4.5], [61,4.6,-.4,1,5.6], [71,2.7,-.2,.7,5.9]], m.dark)
-    sectionShell(blade, [[71,2.7,-.2,.7,5.9],[74,1.25,0,.5,6.1],[74.6,.4,.1,.4,6.1]], m.orange)
+    const blade = group(nacelle, 'folding-blade', [sign * 2.6, 19, 0], [0, rotation, 0])
+    sectionShell(blade, [[0, 2.8, -1, 1], [9, 4.2, -1, 1.5], [24, 7.4, -1.2, 2, 2.6],
+      [43, 7.2, -.7, 1.6, 4.5], [61, 4.6, -.4, 1, 5.6], [71, 2.7, -.2, .7, 5.9]], m.dark)
+    sectionShell(blade, [[71, 2.7, -.2, .7, 5.9], [74, 1.25, 0, .5, 6.1], [74.6, .4, .1, .4, 6.1]], m.orange)
   }
-  sphere(nacelle, [7,3.2,7], [0,20,0], m.black)
+  sphere(nacelle, [6.8, 3.0, 6.8], [0, 20, 0], m.black)
+  ring(nacelle, 4.2, .35, [0, 21.6, 0], m.silver, [Math.PI / 2, 0, 0])
 }
 
 function mavic4(folded: boolean, m: Mats) {
   const hull = new T.Group()
   const skin = m.shell.clone()
-  skin.name = 'mavic-basalt-grey'; skin.color.set('#696c6e'); skin.roughness = .46
+  skin.name = 'mavic-basalt-grey'; skin.color.set('#6d7276'); skin.roughness = .42; skin.metalness = .22
   const belly = skin.clone()
-  belly.name = 'mavic-lower-shell'; belly.color.set('#474c4f')
-  // Low tail, arched battery deck, then a raised brow with room beneath for the gimbal.
+  belly.name = 'mavic-lower-shell'; belly.color.set('#43484c'); belly.roughness = .48
+  // Low tail, arched battery deck, then a raised brow with room beneath for the Infinity Gimbal.
   sectionShell(hull, [
-    [-94,12,38,46],[-90,22,31,53],[-80,30,25,59],[-65,33,20,65],
-    [-43,35,17,70],[-16,36,16,74],[10,37,18,76],[31,39,25,75],
-    [48,40,36,72],[64,36,49,69],[73,29,54,66],[78,19,57,63],[80,9,59,62],
+    [-94, 12, 38, 46], [-90, 22, 31, 53], [-80, 30, 25, 59], [-65, 33, 20, 65],
+    [-43, 35, 17, 70], [-16, 36, 16, 74], [10, 37, 18, 76], [31, 39, 25, 75],
+    [48, 40, 36, 72], [64, 36, 49, 69], [73, 29, 54, 66], [78, 19, 57, 63], [80, 9, 59, 62],
   ], skin, .76, { skin: belly, seam: m.dark })
-  const pack: ShellSection[] = [[-85,12,44,55],[-72,21,46,64],[-46,23,51,73],
-    [-14,23,55,78],[9,22,55,79],[21,18,60,78],[25,14,65,76]]
+  const pack: ShellSection[] = [[-85, 12, 44, 55], [-72, 21, 46, 64], [-46, 23, 51, 73],
+    [-14, 23, 55, 78], [9, 22, 55, 79], [21, 18, 60, 78], [25, 14, 65, 76]]
   sectionShell(hull, pack, m.dark, .55)
-  sectionShell(hull, pack.map(([z,w,b,t]) => [z,w-.7,b+1.1,t+1.1]), skin, .55)
-  cylinder(hull, 4.7, .9, [0,79.8,-10], m.dark)
-  for (let i = 0; i < 4; i++) cylinder(hull, .65, .7, [(i-1.5)*2.4,79.5,-16], m.green)
-  for (const side of [-1,1]) {
-    const port = group(hull, 'side-intake', [side*35.6,43,-26], [0,side*(Math.PI/2-.035),0])
-    box(port,[29,7.5,1.5],[0,0,0],m.dark,.7)
-    for (let i=-3;i<=3;i++) box(port,[1.4,6,.7],[i*3.6,0,.85],belly,.3,[0,0,-.22])
-    // The side yokes seat the camera beneath the brow, leaving clearance around the globe.
-    const cheek = group(hull, 'gimbal-yoke', [side*27.5,0,0])
-    sectionShell(cheek,[ [44,4,36,56],[52,6,27,56],[62,5.6,19,53],
-      [73,5.5,17,47],[79,4.5,21,43],[82,2.5,28,39] ],skin)
-    cylinder(cheek,8,4,[side*1.8,33,70],m.dark,[0,0,Math.PI/2])
-    lens(hull,4.6,[side*31.5,65.6,51],m,[-.89,side*.45,0])
-    lens(hull,3.7,[side*27,52,-77],m,[-.4,side*2.55,0])
-    mavicArm(hull,side,true,folded,m,skin); mavicArm(hull,side,false,folded,m,skin)
+  sectionShell(hull, pack.map(([z, w, b, t]) => [z, w - .7, b + 1.1, t + 1.1]), skin, .55)
+  cylinder(hull, 4.7, .9, [0, 79.8, -10], m.dark)
+  ring(hull, 4.7, .3, [0, 80.2, -10], m.silver, [Math.PI / 2, 0, 0])
+  for (let i = 0; i < 4; i++) cylinder(hull, .65, .7, [(i - 1.5) * 2.4, 79.6, -16.5], m.green)
+  label(hull, 'DJI', [16, 6.2], [0, 74.6, 39], 'transparent', [-Math.PI / 2 + .14, 0, 0], false, '#d8dfe2')
+  for (const side of [-1, 1]) {
+    const port = group(hull, 'side-intake', [side * 35.6, 43, -26], [0, side * (Math.PI / 2 - .035), 0])
+    box(port, [29, 7.5, 1.5], [0, 0, 0], m.dark, .7)
+    for (let i = -3; i <= 3; i++) box(port, [1.4, 6, .7], [i * 3.6, 0, .85], belly, .3, [0, 0, -.22])
+    // Sculpted side yokes seat the spherical Infinity Gimbal cleanly beneath the brow.
+    const cheek = group(hull, 'gimbal-yoke', [side * 27.5, 0, 0])
+    sectionShell(cheek, [[44, 4, 36, 56], [52, 6, 27, 56], [62, 5.6, 19, 53],
+      [73, 5.5, 17, 47], [79, 4.5, 21, 43], [82, 2.5, 28, 39]], skin)
+    cylinder(cheek, 8, 4.2, [side * 1.8, 33, 70], m.dark, [0, 0, Math.PI / 2])
+    ring(cheek, 7.6, .4, [side * 3.9, 33, 70], m.silver, [0, Math.PI / 2, 0])
+    lens(hull, 4.6, [side * 31.5, 65.6, 51], m, [-.89, side * .45, 0], m.dark)
+    lens(hull, 3.7, [side * 27, 52, -77], m, [-.4, side * 2.55, 0], m.dark)
+    mavicArm(hull, side, true, folded, m, skin); mavicArm(hull, side, false, folded, m, skin)
   }
-  const camera = group(hull,'spherical-three-camera-gimbal',[0,33,70])
-  sphere(camera,[25.5,29.5,26],[0,0,0],m.shell)
-  sectionShell(camera, [[12,19,-24,24],[17,20,-24,24],[21.4,18,-22.5,21.8],
-    [22.1,16.4,-21.4,20.4]], m.black, .55)
-  lens(camera,9.7,[0,6,22.6],m)
-  for (const side of [-1,1]) lens(camera,6.7,[side*8,-11,22.6],m)
-  label(camera,'HASSELBLAD',[19,2.6],[0,17.5,22.2],'#080d11')
+  const camera = group(hull, 'spherical-three-camera-gimbal', [0, 33, 70])
+  sphere(camera, [25.5, 29.2, 25.5], [0, 0, 0], m.shell)
+  sectionShell(camera, [[12, 19, -24, 24], [17, 20, -24, 24], [21.4, 18, -22.5, 21.8],
+    [22.1, 16.4, -21.4, 20.4]], m.black, .55)
+  lens(camera, 9.6, [0, 5.5, 22.4], m, [0, 0, 0], m.chrome)
+  for (const side of [-1, 1]) lens(camera, 6.6, [side * 8.2, -10.8, 22.4], m, [0, 0, 0], m.silver)
+  label(camera, 'HASSELBLAD', [19, 2.6], [0, 17.6, 22.35], 'transparent', [0, 0, 0], false, '#d8dfe2')
   return hull
+}
+
+function foldedDroneArm(hull: T.Group, side: number, front: boolean, folded: boolean, m: Mats,
+  body: T.Material, tipMat: T.Material, opts: { root: V; tip: V; legLen: number; propR: number; motorR: number }) {
+  const a = opts.root
+  const b: V = [...opts.tip]
+  if (folded) {
+    const length = new T.Vector3(...a).distanceTo(new T.Vector3(...b))
+    b[0] = side * (front ? 46 : 43)
+    b[1] = front ? -4 : 11
+    b[2] = a[2] - (front ? 1 : -1) * Math.sqrt(Math.max(100, length ** 2 - (b[0] - a[0]) ** 2 - (b[1] - a[1]) ** 2))
+  }
+  const arm = group(hull, `arm-${side}-${front ? 1 : -1}`)
+  const delta = new T.Vector3(...b).sub(new T.Vector3(...a))
+  const spar = group(arm, 'tapered-spar', a)
+  spar.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), delta.clone().normalize())
+  const l = delta.length(), w = front ? 6.6 : 5.4
+  sectionShell(spar, [
+    [-4, w * .95, -5.2, 5.2], [5, w * 1.25, -6.0, 5.8], [l * .25, w, -4.8, 4.8],
+    [l * .78, w * .68, -3.6, 3.8], [l - 8, w * .96, -4.6, 4.6], [l + 2, w * 1.15, -5.2, 4.8],
+  ], body, .62)
+  // Integrated low-profile folding pivot cap (no oversized protruding silver cylinder).
+  cylinder(arm, 6.8, 10.5, a, m.dark)
+  cylinder(arm, 4.6, 11.2, a, body)
+  // Teardrop aerodynamic landing leg under front motor pods.
+  if (front) {
+    const leg = group(arm, 'landing-leg', [b[0], b[1] - 3, b[2]], [0, 0, side * .06])
+    cylinder(leg, 5.4, opts.legLen, [0, -opts.legLen / 2, 1.5], body, [.1, 0, 0], 2.4)
+    sphere(leg, [2.8, 2.0, 3.4], [0, -opts.legLen, 3.0], m.dark)
+  } else {
+    cylinder(arm, 4.2, 6, [b[0], b[1] - 6, b[2]], m.dark, [0, 0, 0], 2.6)
+  }
+  // Brushless motor nacelle + swept folding 2-blade propeller.
+  const pod = group(arm, 'motor-pod', b)
+  cylinder(pod, opts.motorR * 1.04, 7.5, [0, 4.5, 0], m.dark, [0, 0, 0], opts.motorR * 1.15)
+  cylinder(pod, opts.motorR * .96, 4.2, [0, 9.5, 0], m.black)
+  ring(pod, opts.motorR * .94, .45, [0, 10.6, 0], m.silver, [Math.PI / 2, 0, 0])
+  const rotorYaw = folded ? (front ? -Math.PI / 2 : Math.PI / 2) : side * .62 + (front ? .28 : -.28)
+  for (const sign of [-1, 1]) {
+    const rot = folded ? rotorYaw - sign * .09 : rotorYaw + (sign > 0 ? Math.PI : 0)
+    const blade = group(pod, 'folding-blade', [sign * 2.2, 12.6, 0], [0, rot, 0])
+    const r = opts.propR
+    sectionShell(blade, [
+      [0, 2.4, -.8, .8], [r * .14, 3.6, -.9, 1.2], [r * .36, 6.2, -1.0, 1.6, 2.0],
+      [r * .66, 5.8, -.6, 1.3, 3.4], [r * .88, 3.8, -.35, .85, 4.2], [r * .95, 2.2, -.2, .55, 4.4],
+    ], m.dark)
+    sectionShell(blade, [[r * .95, 2.2, -.2, .55, 4.4], [r * .99, 1.0, 0, .4, 4.5], [r, .35, .05, .3, 4.5]], tipMat)
+  }
+  sphere(pod, [5.2, 2.4, 5.2], [0, 13.5, 0], m.black)
+  ring(pod, 3.2, .3, [0, 14.8, 0], m.silver, [Math.PI / 2, 0, 0])
 }
 
 function foldable(spec: StudySpec, variant: string, m: Mats) {
   const folded = variant === 'folded'
   if (spec.slug === 'mavic-4-pro') return mavic4(folded, m)
-  const root = new T.Group(), air = spec.slug === 'air-3s'
-  const lito = spec.slug.startsWith('lito'), mini = spec.slug === 'mini-5-pro'
-  const factor = air ? 1.05 : .78, body = lito ? m.white : m.light.clone()
-  if (air) { body.name = 'air-urban-grey'; body.color.set('#8a8e8c') }
-  const hull = group(root, 'fuselage', [0, 46, 0]); hull.scale.setScalar(factor)
-  const waist = air ? 34 : mini ? 31 : 33
-  const roof = air ? 22 : mini ? 18 : 16
-  sectionShell(hull, [
-    [-66,13,-5,9],[-59,24,-11,15],[-38,waist-2,-15,roof],[-10,waist,-17,roof+2],
-    [18,waist+2,-16,roof+1],[39,waist+3,-11,roof],[54,29,-5,roof-2],[62,23,1,roof-5],
-    [66,15,7,roof-7],
-  ],body,.69)
-  sectionShell(hull,[[-60,12,6,15],[-47,20,10,21],[-20,22,12,26],
-    [-3,21,14,26],[6,17,16,24],[10,12,17,22]],body,.55)
-  cylinder(hull, 4.2, .8, [0, 27, -18], m.dark)
-  for (let i = 0; i < 4; i++) box(hull, [2.3, .45, 1.2], [-5 + i * 3.4, 27.2, -28], m.green, .2)
-  label(hull, 'DJI', [16, 7], [0, roof+1.55, 15], lito ? '#d0d1cc' : mini ? '#b9bcb8' : '#363a3b', [-Math.PI / 2, 0, 0])
-  for (const side of [-1, 1]) {
-    slots(hull, [side * 34.5, 3, -2], 9, 17, m, [0, side * Math.PI / 2, 0], 1.8)
-    lens(hull, 6, [side * 23, 13, 58], m, [.1, side * .24, 0])
-    screw(hull, [side * 22, -15, 43], m)
-    if (air || mini || spec.slug === 'lito-x1') lens(hull, 4, [side * 30, 3, -49], m, [0, side * 2.8, 0])
-  }
-  if (air || mini) box(hull, [24, 9, 3], [0, 19, 62], m.black, 3)
-  const cam = group(hull, 'stabilized-camera', [0, -17, 60])
-  beam(cam, [-19, 9, -9], [-19, -13, 1], 5, 6, m.silver); beam(cam, [-19, -13, 1], [0, -13, 1], 5, 6, m.silver)
+  const root = new T.Group(), air = spec.slug === 'air-3s', mini = spec.slug === 'mini-5-pro', lito = spec.slug.startsWith('lito')
+  const factor = air ? 1.04 : mini ? .78 : .84
+  const upper = m.light.clone()
+  const lower = m.shell.clone()
   if (air) {
-    box(cam, [27, 42, 23], [0, -2, 8], m.black, 6); lens(cam, 9, [0, 8, 21], m); lens(cam, 8.5, [0, -12, 21], m)
+    upper.name = 'air-slate-upper'; upper.color.set('#8f9496'); upper.roughness = .40; upper.metalness = .16
+    lower.name = 'air-slate-belly'; lower.color.set('#474c50'); lower.roughness = .48
+  } else if (mini) {
+    upper.name = 'mini-pearl-upper'; upper.color.set('#cfd2cd'); upper.roughness = .38; upper.metalness = .08
+    lower.name = 'mini-mid-belly'; lower.color.set('#858a8c'); lower.roughness = .46
   } else {
-    box(cam, [31, 26, 25], [0, -3, 8], m.black, 7); lens(cam, mini ? 11 : 9, [0, -3, 22], m)
+    upper.name = 'lito-alabaster-upper'; upper.color.set('#e5e6e2'); upper.roughness = .34; upper.metalness = .08
+    lower.name = 'lito-charcoal-belly'; lower.color.set('#444a4f'); lower.roughness = .44
   }
-  for (const side of [-1, 1]) for (const front of [-1, 1]) {
-    const a: V = [side * 31, 4, front * 41]
-    const b: V = [side * (front > 0 ? 116 : 110), front > 0 ? -4 : 8, front * 102]
-    if (folded) {
-      const length = new T.Vector3(...a).distanceTo(new T.Vector3(...b))
-      b[0] = side * (front > 0 ? 50 : 47); b[1] = front > 0 ? -5 : 12
-      b[2] = a[2] - front * Math.sqrt(length**2 - (b[0]-a[0])**2 - (b[1]-a[1])**2)
+  const hull = group(root, 'fuselage', [0, 46, 0]); hull.scale.setScalar(factor)
+  if (air) {
+    // DJI Air 3S: sleek shark-nose fuselage with arched brow & recessed dual-cam gimbal cavity.
+    sectionShell(hull, [
+      [-74, 12, -3, 10], [-65, 24, -10, 17], [-42, 33, -15, 23], [-10, 35, -16, 26],
+      [18, 36, -14, 25], [40, 35, -6, 24], [55, 31, 6, 22], [65, 24, 12, 20], [70, 13, 14, 18],
+    ], upper, .72, { skin: lower, seam: m.dark })
+    // Flush top battery pack with recessed perimeter seam + power button + 4 LEDs.
+    const pack: ShellSection[] = [[-64, 12, 9, 17], [-50, 21, 13, 24], [-18, 23, 17, 29], [4, 21, 18, 29], [16, 15, 20, 27]]
+    sectionShell(hull, pack, m.dark, .55)
+    sectionShell(hull, pack.map(([z, w, b, t]) => [z, w - .6, b + .9, t + .9]), upper, .55)
+    cylinder(hull, 4.0, .8, [0, 29.8, -14], m.dark)
+    for (let i = 0; i < 4; i++) cylinder(hull, .65, .6, [(i - 1.5) * 2.5, 29.7, -22], m.green)
+    label(hull, 'DJI', [15, 5.8], [0, 25.1, 32], 'transparent', [-Math.PI / 2 + .08, 0, 0], false, '#383e42')
+    // Recessed forward LiDAR optical glass visor bar on nose brow.
+    box(hull, [24, 5.2, 2.6], [0, 16.2, 67.2], m.black, 2.0)
+    box(hull, [20, 3.0, 1.4], [0, 16.2, 68.1], m.glass, 1.2)
+    // Integrated sculpted nose cheek cradles framing the vertical dual-camera gimbal cleanly!
+    for (const side of [-1, 1]) {
+      sectionShell(hull, [
+        [36, 4.5, -12, 16, side * 22], [48, 5.2, -16, 18, side * 21],
+        [58, 4.5, -15, 16, side * 19], [64, 2.8, -8, 12, side * 17],
+      ], upper, .6)
+      lens(hull, 5.0, [side * 25.5, 15.5, 55.5], m, [-.35, side * .45, 0], m.dark)
+      lens(hull, 3.8, [side * 25, 8, -56], m, [-.2, side * 2.65, 0], m.dark)
+      slots(hull, [side * 34.8, 3, -4], 8, 16, m, [0, side * Math.PI / 2, 0], 1.8)
     }
-    const arm = group(hull, `arm-${side}-${front}`)
-    const delta = new T.Vector3(...b).sub(new T.Vector3(...a))
-    const spar = group(arm,'tapered-spar',a)
-    spar.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),delta.clone().normalize())
-    const l = delta.length(), w = front > 0 ? 6.4 : 5.3
-    sectionShell(spar,[[-2,w,-5,5],[5,w*1.28,-6,5.7],[l*.25,w,-4.8,4.8],
-      [l*.78,w*.7,-3.7,3.9],[l-6,w*.94,-4.4,4.4],[l,w,-4,4]],body)
-    cylinder(arm, 8, 12, a, m.silver)
-    if (front > 0) beam(arm, [b[0], b[1], b[2]], [b[0], b[1] - 29, b[2] + 8], 5, 6, body)
-    box(arm, [5, 3, 6], [b[0], b[1] - (front > 0 ? 28 : 7), b[2] + (front > 0 ? 8 : 0)], m.dark, 1)
-    motor(arm, b, 9.5, 61, m, folded ? -front*Math.PI/2 : side*.65+front*.25, 2, folded)
-
+    // 3-axis gimbal mounted directly into the nose roof & cheek bay (zero detached sticks!).
+    const cam = group(hull, 'stabilized-camera', [0, -5, 52])
+    cylinder(cam, 7.5, 6, [0, 14, -4], m.dark)
+    beam(cam, [0, 12, -4], [-14, 10, -4], 4.8, 5.2, m.black)
+    beam(cam, [-14, 10, -4], [-14, -1, 1], 4.6, 5.2, m.black)
+    cylinder(cam, 5.2, 4.5, [-13.5, -1, 1], m.dark, [0, 0, Math.PI / 2])
+    box(cam, [25, 36, 21], [0, -1, 3], m.black, 5.6)
+    box(cam, [20, 31, 1.2], [0, -1, 13.4], m.dark, 4.2)
+    lens(cam, 8.2, [0, 7.5, 13.8], m, [0, 0, 0], m.chrome)
+    lens(cam, 7.6, [0, -9.5, 13.8], m, [0, 0, 0], m.silver)
+    for (const side of [-1, 1]) for (const front of [true, false]) {
+      foldedDroneArm(hull, side, front, folded, m, upper, m.orange, {
+        root: [side * 32, front ? 3 : 8, front ? 38 : -42],
+        tip: [side * (front ? 118 : 110), front ? -3 : 10, front ? 104 : -98],
+        legLen: 28, propR: 62, motorR: 9.2,
+      })
+    }
+  } else if (mini) {
+    // DJI Mini 5 Pro: iconic compact Mini silhouette with sculpted frog-eye brow sensors & nested vertical-capable gimbal.
+    sectionShell(hull, [
+      [-66, 11, -3, 10], [-56, 22, -10, 16], [-34, 30, -14, 20], [-8, 31, -15, 22],
+      [18, 32, -13, 21], [40, 32, -5, 20], [54, 28, 5, 19], [62, 21, 11, 17], [66, 11, 13, 15],
+    ], upper, .68, { skin: lower, seam: m.dark })
+    // Subtle flush battery lid on rear-top + 4 green LEDs + crisp dark transparent DJI silkscreen.
+    const pack: ShellSection[] = [[-60, 11, 8, 15], [-42, 19, 12, 21], [-12, 20, 15, 24], [8, 17, 16, 23]]
+    sectionShell(hull, pack, m.dark, .55)
+    sectionShell(hull, pack.map(([z, w, b, t]) => [z, w - .6, b + .8, t + .8]), upper, .55)
+    cylinder(hull, 3.6, .7, [0, 24.8, -18], m.dark)
+    for (let i = 0; i < 4; i++) cylinder(hull, .6, .5, [(i - 1.5) * 2.2, 24.7, -25], m.green)
+    label(hull, 'DJI', [15, 5.6], [0, 21.6, 26], 'transparent', [-Math.PI / 2 + .06, 0, 0], false, '#383d40')
+    // Signature Mini 5 Pro sculpted frog-eye omnidirectional vision sensor domes on the front brow!
+    for (const side of [-1, 1]) {
+      sphere(hull, [8.5, 7.2, 8.5], [side * 22.5, 13.5, 52], upper)
+      lens(hull, 5.6, [side * 23.5, 13.5, 58.5], m, [-.12, side * .32, 0], m.dark)
+      lens(hull, 3.6, [side * 23, 8, -48], m, [-.15, side * 2.7, 0], m.dark)
+      slots(hull, [side * 31.2, 2, -4], 7, 14, m, [0, side * Math.PI / 2, 0], 1.7)
+      // Sculpted lower chin cheeks framing the compact 3-axis gimbal cleanly.
+      sectionShell(hull, [
+        [34, 4.0, -10, 12, side * 20], [46, 4.6, -13, 13, side * 19],
+        [56, 3.8, -10, 11, side * 17],
+      ], upper, .6)
+    }
+    // Integrated compact vertical-capable 3-axis single-camera gimbal nestled inside nose recess.
+    const cam = group(hull, 'stabilized-camera', [0, -4, 48])
+    cylinder(cam, 6.8, 5, [0, 11, -4], m.dark)
+    beam(cam, [0, 10, -4], [-13, 8, -3], 4.2, 4.6, m.silver)
+    beam(cam, [-13, 8, -3], [-13, -2, 2], 4.2, 4.6, m.silver)
+    cylinder(cam, 4.8, 4, [-12.5, -2, 2], m.dark, [0, 0, Math.PI / 2])
+    box(cam, [26, 24, 21], [0, -2, 3], m.black, 6.4)
+    lens(cam, 9.6, [0, -2, 13.4], m, [0, 0, 0], m.chrome)
+    for (const side of [-1, 1]) for (const front of [true, false]) {
+      foldedDroneArm(hull, side, front, folded, m, upper, m.orange, {
+        root: [side * 29, front ? 2 : 7, front ? 36 : -39],
+        tip: [side * (front ? 112 : 104), front ? -3 : 9, front ? 98 : -92],
+        legLen: 25, propR: 58, motorR: 8.6,
+      })
+    }
+  } else {
+    // DJI Lito X1: distinct futuristic alabaster-white sleek fuselage with wrap-around dark optical visor & silver-tip blades.
+    sectionShell(hull, [
+      [-68, 10, -2, 8], [-56, 23, -9, 15], [-30, 32, -13, 19], [0, 34, -14, 20],
+      [26, 33, -10, 19], [46, 29, -2, 17], [58, 23, 5, 15], [64, 14, 8, 13],
+    ], upper, .78, { skin: lower, seam: m.dark })
+    // Flush sculpted battery hump & sleek recessed dark optical visor band across nose.
+    const pack: ShellSection[] = [[-56, 10, 7, 13], [-36, 18, 11, 19], [-6, 19, 13, 22], [14, 15, 14, 21]]
+    sectionShell(hull, pack, m.dark, .6)
+    sectionShell(hull, pack.map(([z, w, b, t]) => [z, w - .6, b + .8, t + .8]), upper, .6)
+    for (let i = 0; i < 4; i++) cylinder(hull, .55, .5, [(i - 1.5) * 2.2, 22.8, -20], m.green)
+    label(hull, 'DJI', [14, 5.4], [0, 20.6, 26], 'transparent', [-Math.PI / 2 + .07, 0, 0], false, '#2b3035')
+    // Continuous wrap-around gloss visor band on sculpted nose brow.
+    box(hull, [38, 6.4, 6.5], [0, 10.6, 58.6], m.black, 2.8)
+    box(hull, [34, 3.8, 1.6], [0, 10.6, 61.5], m.glass, 1.5)
+    for (const side of [-1, 1]) {
+      lens(hull, 3.8, [side * 11.5, 10.6, 61.8], m, [0, side * .18, 0], m.dark)
+      lens(hull, 3.4, [side * 24, 6, -48], m, [-.1, side * 2.75, 0], m.dark)
+      slots(hull, [side * 33.2, 2, -6], 6, 14, m, [0, side * Math.PI / 2, 0], 1.8)
+    }
+    // Sleek compact rounded chin gimbal tucked tightly beneath the dark visor brow.
+    const cam = group(hull, 'stabilized-camera', [0, -3.5, 48])
+    cylinder(cam, 6.4, 5.5, [0, 9.5, -2], m.dark)
+    beam(cam, [0, 8, -2], [12.5, 6, -2], 4.0, 4.4, m.dark)
+    beam(cam, [12.5, 6, -2], [12.5, -2.5, 2], 4.0, 4.4, m.dark)
+    box(cam, [24, 22, 20], [0, -2.5, 2.5], m.dark, 7.5)
+    lens(cam, 8.8, [0, -2.5, 12.6], m, [0, 0, 0], m.silver)
+    for (const side of [-1, 1]) for (const front of [true, false]) {
+      foldedDroneArm(hull, side, front, folded, m, upper, m.silver, {
+        root: [side * 30, front ? 1 : 6, front ? 34 : -38],
+        tip: [side * (front ? 108 : 102), front ? -2 : 8, front ? 96 : -90],
+        legLen: 23, propR: 56, motorR: 8.4,
+      })
+    }
   }
   return root
 }
 
 function guarded(spec: StudySpec, m: Mats) {
-  const root = new T.Group(), flip = spec.slug === 'flip', avata = spec.slug === 'avata-360', neo2 = spec.slug === 'neo-2'
-  const body = flip || neo2 ? m.light : m.shell, r = flip ? 43 : avata ? 47 : 32, span = r + 7
-  const y = flip ? 30 : avata ? 25 : 20
-  const half = avata ? 63.5 : 46.5
-  const top = y + (flip ? 26 : 15), low = y - (flip ? 26 : 15)
-  sectionShell(root,[[-half,12,low+7,top-6],[-half*.78,18,low+1,top-1],
-    [-half*.25,flip?19:22,low,top],[half*.42,flip?18:22,low+1,top],
-    [half*.85,18,low+4,top-1],[half,14,low+8,top-4]],body,.6)
-  box(root, [29, 2, 52], [0, y + (flip ? 29 : 16), -10], body, 4)
-  label(root, flip ? 'DJI FLIP' : avata ? 'AVATA 360' : neo2 ? 'DJI NEO 2' : 'DJI NEO', [27, 8], [0, y + (flip ? 30.2 : 17.2), 9], flip || !neo2 && !avata ? '#b9bcb8' : '#363a3b', [-Math.PI / 2, 0, 0])
-  for (const side of [-1, 1]) for (const front of [-1, 1]) {
-    const x = side * span, z = front * span
-    beam(root, [side * 13, 12, front * 31], [x, 11, z], 8, 7, body)
-    const cage = group(root, 'propeller-guard', [x, 16, z])
-    const shape = new T.Shape(); shape.absarc(0, 0, r + 2.2, 0, Math.PI * 2, false)
-    const hole = new T.Path(); hole.absarc(0, 0, r, 0, Math.PI * 2, true); shape.holes.push(hole)
-    part(cage, new T.ExtrudeGeometry(shape, { depth: flip ? 4 : 9, bevelEnabled: true, bevelSize: .5, bevelThickness: .5, bevelSegments: 2, curveSegments: 48 }), body, [0, 4, 0], [Math.PI / 2, 0, 0])
-    ring(cage, r + .8, 1.1, [0, flip ? 8 : 9, 0], body, [Math.PI / 2, 0, 0])
-    const spokes = flip ? 18 : neo2 ? 9 : 5
-    if (neo2) ring(cage,r*.61,.76,[0,10.7,0],body,[Math.PI/2,0,0])
-    for (let i = 0; i < spokes; i++) {
-      const a = i * Math.PI * 2 / spokes
-      beam(cage, [Math.sin(a) * 8, flip ? 9 : 1, Math.cos(a) * 8], [Math.sin(a + (flip ? .14 : .03)) * r, flip ? 8 : 7, Math.cos(a + (flip ? .14 : .03)) * r], flip ? .85 : 1.4, flip ? 1.4 : 1.7, body)
+  const root = new T.Group(), flip = spec.slug === 'flip', avata = spec.slug === 'avata-360'
+  if (flip) {
+    // DJI Flip: vertical sculpted pearl-grey fuselage, flush top battery, real ToF forehead visor,
+    // integrated chin gimbal, and authentic full-coverage carbon-spoke prop guards.
+    const upper = m.light.clone(); upper.name = 'flip-pearl-grey'; upper.color.set('#d1d4d0'); upper.roughness = .38
+    const lower = m.shell.clone(); lower.name = 'flip-dark-chassis'; lower.color.set('#464b4f'); lower.roughness = .48
+    const carbon = m.dark.clone(); carbon.name = 'flip-carbon-spoke'; carbon.color.set('#282d32'); carbon.roughness = .42; carbon.metalness = .25
+    // Sculpted vertical central fuselage (zero floating plates!).
+    sectionShell(root, [
+      [-48, 10, 14, 42], [-42, 16, 8, 49], [-24, 18.5, 5, 53], [6, 18.5, 5, 54],
+      [28, 17.5, 8, 52], [40, 15, 14, 48], [46, 10.5, 20, 42],
+    ], upper, .62, { skin: lower, seam: m.dark })
+    // Flush integrated top battery deck contour + power button + 4 LEDs + crisp dark transparent DJI FLIP silkscreen.
+    const deck: ShellSection[] = [[-36, 9, 44, 51], [-22, 13.5, 48, 55.2], [8, 13.5, 49, 55.6], [22, 11.5, 48, 54.4]]
+    sectionShell(root, deck, m.dark, .5)
+    sectionShell(root, deck.map(([z, w, b, t]) => [z, w - .6, b + .8, t + .8]), upper, .5)
+    cylinder(root, 3.2, .7, [0, 56.2, -10], m.dark)
+    for (let i = 0; i < 4; i++) cylinder(root, .55, .5, [(i - 1.5) * 2.1, 56.0, -17], m.green)
+    label(root, 'DJI FLIP', [22, 5.4], [0, 55.8, 12], 'transparent', [-Math.PI / 2 + .06, 0, 0], false, '#32373b')
+    // Real recessed 3D ToF / IR forehead optical visor seamlessly set into upper nose (NO "SENSOR" placard!).
+    box(root, [21, 9.5, 3.2], [0, 40.5, 43.2], m.black, 2.8)
+    box(root, [17.5, 6.2, 1.4], [0, 40.5, 44.5], m.glass, 1.8)
+    for (const side of [-1, 1]) lens(root, 2.6, [side * 4.8, 40.5, 44.8], m, [0, 0, 0], m.dark)
+    // Integrated 3-axis front camera gimbal nestled directly under the brow.
+    const cam = group(root, 'front-gimbal', [0, 17.5, 47])
+    cylinder(cam, 6.2, 5, [0, 9, -3], m.dark)
+    beam(cam, [0, 8, -3], [-12, 6, -1], 3.8, 4.4, m.dark)
+    beam(cam, [-12, 6, -1], [-12, -2, 2], 3.8, 4.4, m.dark)
+    box(cam, [23, 21, 19], [0, -2, 2.5], m.black, 5.8)
+    lens(cam, 8.8, [0, -2, 12.2], m, [0, 0, 0], m.chrome)
+    // Rear cooling vents cleanly inset on the curved tail (zero floating screws!).
+    slots(root, [0, 28, -46.8], 7, 16, m, [0, Math.PI, 0], 1.8)
+    // 4 foldable enclosed carbon-spoke prop guards.
+    const r = 43, spanX = 52, spanZ = 51
+    for (const side of [-1, 1]) for (const front of [-1, 1]) {
+      const x = side * spanX, z = front * spanZ
+      // Contoured folding boom arm joining fuselage cleanly to motor hub.
+      beam(root, [side * 15, 16, front * 24], [x, 14, z], 7.5, 6.2, upper)
+      cylinder(root, 5.4, 7.5, [side * 16.5, 16, front * 25], m.dark)
+      const cage = group(root, 'propeller-guard', [x, 14, z])
+      // Airfoil outer duct shroud ring (top & bottom connected rim).
+      const rim = new T.Shape(); rim.absarc(0, 0, r + 2.4, 0, Math.PI * 2, false)
+      const hole = new T.Path(); hole.absarc(0, 0, r, 0, Math.PI * 2, true); rim.holes.push(hole)
+      part(cage, new T.ExtrudeGeometry(rim, { depth: 8.5, bevelEnabled: true, bevelSize: .55, bevelThickness: .55, bevelSegments: 3, curveSegments: 56 }), upper, [0, 7.5, 0], [Math.PI / 2, 0, 0])
+      // Inner top hub protection ring + 16 slender radial tensioned carbon spokes.
+      ring(cage, 10.5, .9, [0, 8.4, 0], carbon, [Math.PI / 2, 0, 0])
+      for (let i = 0; i < 16; i++) {
+        const a = i * Math.PI * 2 / 16
+        beam(cage, [Math.sin(a) * 10.5, 8.4, Math.cos(a) * 10.5], [Math.sin(a + .12) * r, 7.6, Math.cos(a + .12) * r], .85, 1.2, carbon)
+        if (i % 4 === 0) {
+          beam(cage, [Math.sin(a) * 8, -1.0, Math.cos(a) * 8], [Math.sin(a) * r, -.5, Math.cos(a) * r], 2.0, 1.8, upper)
+        }
+      }
+      motor(root, [x, 14, z], 6.4, r - 3.5, m, side * .65 + front * .25, 3)
+      cylinder(root, 6.8, 5, [x, 10.5, z], m.dark, [0, 0, 0], 5.2)
     }
-    if (flip || neo2) for (let i=0;i<4;i++) {
-      const a = i*Math.PI/2+.4
-      beam(cage,[Math.sin(a)*r,0,Math.cos(a)*r],[Math.sin(a)*r,8,Math.cos(a)*r],1.8,2,body)
-    }
-    motor(root, [x, 14, z], 6.5, r - 3, m, side * .7, 3)
-    box(root, [9, 6, 11], [x, 5, z], m.dark, 2)
+    return root
   }
-  const camera = group(root, 'front-gimbal', [0, avata ? 18 : 14, avata ? 70 : 53])
-  box(camera, [29, avata ? 47 : 26, 25], [0, 0, 0], m.black, 7)
-  lens(camera, avata ? 16 : 11, [0, 0, 14], m)
-  if (avata) lens(camera, 16, [0, 0, -15], m, [0, Math.PI, 0])
-  if (flip || neo2) { box(root, [27, 12, 2], [0, y + 17, 48], m.black, 3); label(root, 'SENSOR', [20, 4], [0, y + 17, 49.2], '#080d11') }
-  slots(root, [0, y, -47], 8, 24, m, [0, Math.PI, 0])
-  for (const x of [-12, 12]) screw(root, [x, y + 10, -47.8], m)
+
+  if (!avata) {
+    // DJI Neo 2: ultra-compact palm-sized vlog cinewhoop with molded solid ducts,
+    // arched top finger-guard bridges, flush circular mode button, and clean micro-visor (zero billboards/floating dots!).
+    const upper = m.light.clone(); upper.name = 'neo2-pearl-silver'; upper.color.set('#d8dad6'); upper.roughness = .36
+    const lower = m.shell.clone(); lower.name = 'neo2-charcoal-belly'; lower.color.set('#555a5e'); lower.roughness = .46
+    sectionShell(root, [
+      [-47, 11, 12, 26], [-40, 17, 7, 32], [-20, 20.5, 5, 35.5], [10, 20.5, 5, 35.5],
+      [30, 19, 7, 34], [41, 15, 11, 31], [47, 9, 15, 27],
+    ], upper, .62, { skin: lower, seam: m.dark })
+    // Iconic Neo flush circular backlit mode selector button + status LED ring on top!
+    cylinder(root, 6.2, .9, [0, 35.6, 14], m.dark)
+    ring(root, 5.2, .35, [0, 36.1, 14], m.green, [Math.PI / 2, 0, 0])
+    cylinder(root, 3.6, 1.0, [0, 35.7, 14], upper)
+    for (let i = 0; i < 4; i++) cylinder(root, .55, .5, [(i - 1.5) * 2.1, 35.6, -24], m.green)
+    label(root, 'DJI NEO 2', [22, 4.8], [0, 35.8, -6], 'transparent', [-Math.PI / 2, 0, 0], false, '#353a3e')
+    // Flush micro-sensor dark glass visor curved cleanly into nose brow (NO sticking-up "SENSOR" sign!).
+    box(root, [18, 4.6, 2.2], [0, 27.2, 43.2], m.black, 1.8)
+    box(root, [14.5, 2.6, 1.0], [0, 27.2, 44.0], m.glass, 1.0)
+    // Integrated 2-axis front camera gimbal cleanly tucked into lower nose cheeks.
+    for (const side of [-1, 1]) {
+      sectionShell(root, [[24, 3.2, 7, 25, side * 14], [38, 3.5, 8, 22, side * 13], [46, 2.5, 11, 19, side * 12]], upper, .6)
+    }
+    const cam = group(root, 'front-gimbal', [0, 15.5, 43])
+    box(cam, [20, 18, 17], [0, 0, 2], m.black, 5.2)
+    lens(cam, 8.0, [0, 0, 10.6], m, [0, 0, 0], m.chrome)
+    // Rear vents cleanly inside curved tail (zero floating screws!).
+    slots(root, [0, 19, -46.2], 5, 14, m, [0, Math.PI, 0], 1.7)
+    // 4 molded solid-wall cinewhoop prop ducts with integrated arched top finger-guard bridges.
+    const r = 32.5, spanX = 39.5, spanZ = 38.5
+    for (const side of [-1, 1]) for (const front of [-1, 1]) {
+      const x = side * spanX, z = front * spanZ
+      beam(root, [side * 15, 12, front * 22], [x, 10, z], 8.2, 6.4, upper)
+      const duct = group(root, 'propeller-guard', [x, 10, z])
+      // Solid curved-wall molded cinewhoop shroud.
+      const wall = new T.Shape(); wall.absarc(0, 0, r + 2.5, 0, Math.PI * 2, false)
+      const hole = new T.Path(); hole.absarc(0, 0, r, 0, Math.PI * 2, true); wall.holes.push(hole)
+      part(duct, new T.ExtrudeGeometry(wall, { depth: 12.5, bevelEnabled: true, bevelSize: .65, bevelThickness: .65, bevelSegments: 3, curveSegments: 52 }), upper, [0, 11.5, 0], [Math.PI / 2, 0, 0])
+      // Sleek arched top finger-guard inner ring + 4 slim aerodynamic bridges (clean, never cluttered).
+      ring(duct, r * .55, .95, [0, 13.8, 0], upper, [Math.PI / 2, 0, 0])
+      for (let i = 0; i < 4; i++) {
+        const a = i * Math.PI / 2 + Math.PI / 4
+        beam(duct, [Math.sin(a) * r * .55, 13.8, Math.cos(a) * r * .55], [Math.sin(a) * (r + .8), 11.8, Math.cos(a) * (r + .8)], 1.6, 1.5, upper)
+        beam(duct, [Math.sin(a) * 6.5, .4, Math.cos(a) * 6.5], [Math.sin(a) * r, .4, Math.cos(a) * r], 2.2, 1.8, lower)
+      }
+      motor(root, [x, 10, z], 5.8, r - 3.2, m, side * .7 + front * .3, 3)
+      cylinder(root, 6.2, 5, [x, 7.5, z], m.dark, [0, 0, 0], 4.8)
+    }
+    return root
+  }
+
+  // DJI Avata 360: stealth matte-graphite FPV cinewhoop with thick-walled aerodynamic prop ducts
+  // and twin-fisheye 360° panoramic nose gimbal pod.
+  const upper = m.shell.clone(); upper.name = 'avata-stealth-graphite'; upper.color.set('#383e44'); upper.roughness = .38; upper.metalness = .24
+  const lower = m.dark.clone(); lower.name = 'avata-carbon-belly'; lower.color.set('#1f2428'); lower.roughness = .48
+  sectionShell(root, [
+    [-64, 12, 14, 30], [-54, 20, 9, 37], [-26, 23, 7, 42], [10, 23, 7, 41],
+    [38, 21, 10, 38], [54, 17, 14, 34], [62, 11, 18, 29],
+  ], upper, .64, { skin: lower, seam: m.black })
+  // Flush top battery pack with recessed perimeter seam + 4 green charge LEDs + AVATA 360 transparent silkscreen.
+  const pack: ShellSection[] = [[-52, 11, 31, 38], [-32, 16.5, 36, 44], [2, 16.5, 37, 44.5], [18, 13.5, 36, 42.5]]
+  sectionShell(root, pack, m.black, .55)
+  sectionShell(root, pack.map(([z, w, b, t]) => [z, w - .6, b + .8, t + .8]), upper, .55)
+  for (let i = 0; i < 4; i++) cylinder(root, .65, .6, [(i - 1.5) * 2.5, 45.2, -26], m.green)
+  label(root, 'AVATA 360', [26, 5.2], [0, 44.6, 2], 'transparent', [-Math.PI / 2 + .04, 0, 0], false, '#d8dfe2')
+  // Rear heat-sink louver vents.
+  slots(root, [0, 22, -63.4], 7, 18, m, [0, Math.PI, 0], 1.9)
+  // Thick-walled aerodynamic FPV cinewhoop prop ducts + high-pitch 3-blade rotors + orange front nav strips.
+  const r = 45.5, spanX = 54, spanZ = 52
+  for (const side of [-1, 1]) for (const front of [-1, 1]) {
+    const x = side * spanX, z = front * spanZ
+    beam(root, [side * 16, 13, front * 28], [x, 12, z], 9.5, 7.5, lower)
+    const duct = group(root, 'propeller-guard', [x, 12, z])
+    const wall = new T.Shape(); wall.absarc(0, 0, r + 3.2, 0, Math.PI * 2, false)
+    const hole = new T.Path(); hole.absarc(0, 0, r, 0, Math.PI * 2, true); wall.holes.push(hole)
+    part(duct, new T.ExtrudeGeometry(wall, { depth: 14.5, bevelEnabled: true, bevelSize: .85, bevelThickness: .85, bevelSegments: 3, curveSegments: 56 }), upper, [0, 12.5, 0], [Math.PI / 2, 0, 0])
+    ring(duct, r + 1.4, .95, [0, 13.4, 0], m.dark, [Math.PI / 2, 0, 0])
+    // 4 aerodynamic bottom stator cross-arms supporting the FPV brushless motor.
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2 + Math.PI / 4
+      beam(duct, [Math.sin(a) * 7.5, -.8, Math.cos(a) * 7.5], [Math.sin(a) * r, -.5, Math.cos(a) * r], 2.6, 2.2, lower)
+    }
+    if (front > 0) {
+      box(duct, [12, 2.0, 1.4], [side * 18, 6, r + 2.8], m.orange, .6, [0, side * .38, 0])
+    }
+    motor(root, [x, 12, z], 7.0, r - 3.5, m, side * .6 + front * .2, 3)
+    cylinder(root, 7.4, 6, [x, 8.5, z], m.black, [0, 0, 0], 5.6)
+  }
+  // Twin shock-damper forks cradling the streamlined front/rear dual-fisheye 360° camera capsule.
+  for (const side of [-1, 1]) {
+    sectionShell(root, [
+      [44, 4.0, 11, 31, side * 17.5], [58, 4.2, 13, 30, side * 17.0], [70, 3.2, 16, 28, side * 16.5],
+    ], upper, .6)
+    cylinder(root, 5.2, 3.2, [side * 17.5, 22, 68], m.dark, [0, 0, Math.PI / 2])
+    ring(root, 4.8, .35, [side * 19.2, 22, 68], m.silver, [0, Math.PI / 2, 0])
+  }
+  const camera = group(root, 'front-gimbal', [0, 22, 68])
+  box(camera, [27, 36, 25], [0, 0, 0], m.black, 8.2)
+  for (const dir of [-1, 1]) {
+    const opt = lens(camera, 13.5, [0, 0, dir * 12.2], m, dir === 1 ? [0, 0, 0] : [0, Math.PI, 0], m.chrome)
+    sphere(opt, [9.2, 9.2, 6.2], [0, 0, 3.2], m.glass)
+  }
   return root
 }
 

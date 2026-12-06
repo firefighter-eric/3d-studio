@@ -99,29 +99,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/mavic-4-pro-default.glb",
-        "bytes": 272156,
-        "triangles": 101682,
-        "meshes": 88,
-        "textures": 1,
+        "bytes": 335444,
+        "triangles": 127668,
+        "meshes": 94,
+        "textures": 2,
         "dimensions": [
-          0.4530092186809245,
-          0.08970012187957764,
-          0.25845123986147706
+          0.4510092186809245,
+          0.08919992370605469,
+          0.25745123986147705
         ],
-        "sha256": "d67bcaa06ebc2c51223174425b9b4408a0ba8e723b9a1670d249f035ffa38f48"
+        "sha256": "53fc9b9306c76a4278cd26d8e862c4db32319d7fff80779de28d332d937d10c0"
       },
       "folded": {
         "file": "/models/dji/mavic-4-pro-folded.glb",
-        "bytes": 272140,
-        "triangles": 101682,
-        "meshes": 88,
-        "textures": 1,
+        "bytes": 335424,
+        "triangles": 127668,
+        "meshes": 94,
+        "textures": 2,
         "dimensions": [
-          0.13695751510206056,
-          0.08970012187957764,
-          0.19
+          0.13495751510206055,
+          0.08919992370605469,
+          0.1895
         ],
-        "sha256": "f282bd3685de0227c6db306e32a3707040b9d52258c9556620bae4bfd287b83c"
+        "sha256": "4f54e64c1ee3311d0551798c8b4b1870ba77f67a9889b15598e888acf4a36a9b"
       }
     }
   },
@@ -132,29 +132,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/air-3s-default.glb",
-        "bytes": 249312,
-        "triangles": 120714,
-        "meshes": 91,
+        "bytes": 274600,
+        "triangles": 111838,
+        "meshes": 81,
         "textures": 1,
         "dimensions": [
-          0.35770480000532134,
-          0.07079619792312385,
-          0.31765076057106856
+          0.33859033198219246,
+          0.06879902981081042,
+          0.3319003748252037
         ],
-        "sha256": "69b987afa86581d5b3cd58f54a91cc388317dc48be173dd738ef7af4ecd03702"
+        "sha256": "337172d0e3ab8f4568fcdf4879c0374e4161e1b7646abbcd3ab4a8704c805ae3"
       },
       "folded": {
         "file": "/models/dji/air-3s-folded.glb",
-        "bytes": 249912,
-        "triangles": 120714,
-        "meshes": 91,
+        "bytes": 274640,
+        "triangles": 111838,
+        "meshes": 81,
         "textures": 1,
         "dimensions": [
-          0.12979198132287706,
-          0.07079619792312385,
-          0.16293982364638412
+          0.2256394484667572,
+          0.06983902981081042,
+          0.15601908851514304
         ],
-        "sha256": "7a133746ba83ad87888034fc5d3c52a679b1d52a6d938fe20da43e26063c0c38"
+        "sha256": "8ebd3b269e6487e7b908f2025867455de903740addcaed809c4f6cc5a635f205"
       }
     }
   },
@@ -165,29 +165,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/mini-5-pro-default.glb",
-        "bytes": 232568,
-        "triangles": 113898,
-        "meshes": 87,
+        "bytes": 297248,
+        "triangles": 105442,
+        "meshes": 76,
         "textures": 1,
         "dimensions": [
-          0.26572356571823874,
-          0.04752146131432057,
-          0.23596913642422235
+          0.2396948543318745,
+          0.04532439619251786,
+          0.23368257054971425
         ],
-        "sha256": "27de9013b65495c3e553d757fb69d12c3d93ce2d1dda8fa814436aebe73bab94"
+        "sha256": "4318e200b79ee74db196234b04aaebebc0b54a71d6255eb42fac29f8bd310b5c"
       },
       "folded": {
         "file": "/models/dji/mini-5-pro-folded.glb",
-        "bytes": 233168,
-        "triangles": 113898,
-        "meshes": 87,
+        "bytes": 297304,
+        "triangles": 105442,
+        "meshes": 76,
         "textures": 1,
         "dimensions": [
-          0.09641690041128012,
-          0.048301461314320566,
-          0.12224221293764395
+          0.16301492427187142,
+          0.047469451178160295,
+          0.11078500546015818
         ],
-        "sha256": "07bf5b11198f63fdde7e754428578915a3b9b2232aa74fdd380443f70d8d9290"
+        "sha256": "c54b3eee398b3b83981b127a0a93fe6f38d247e57eb20be7833815285af21f4a"
       }
     }
   },
@@ -198,16 +198,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/flip-default.glb",
-        "bytes": 233908,
-        "triangles": 139476,
-        "meshes": 56,
-        "textures": 2,
+        "bytes": 262904,
+        "triangles": 159294,
+        "meshes": 68,
+        "textures": 1,
         "dimensions": [
-          0.1914005355834961,
-          0.0592,
-          0.1914005355834961
+          0.1959004364013672,
+          0.051549140167236336,
+          0.1939004364013672
         ],
-        "sha256": "4050ecf4e2bd3c35762d91f0280329c35dc67a46bfc092e2141d1d457ba17a13"
+        "sha256": "78e0bfc923f6c7c5fbaeb2aefca1872d843fce164953312da701935bdcd76a0f"
       }
     }
   },
@@ -218,16 +218,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/neo-2-default.glb",
-        "bytes": 226732,
-        "triangles": 124068,
-        "meshes": 56,
-        "textures": 2,
+        "bytes": 222704,
+        "triangles": 110030,
+        "meshes": 59,
+        "textures": 1,
         "dimensions": [
-          0.14740053558349608,
-          0.04200013732910156,
-          0.14740053558349608
+          0.15030059051513672,
+          0.03143287014961243,
+          0.14830059051513672
         ],
-        "sha256": "9b9575a8caa7e1528834c65e291e62ba269bfeba2b0e2050789aaee452b90fcf"
+        "sha256": "983f94fc1fed81532a59fc3db4d7b0b71c136a5db5edaeb4f1fccc969784b85f"
       }
     }
   },
@@ -238,16 +238,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/avata-360-default.glb",
-        "bytes": 199508,
-        "triangles": 105718,
-        "meshes": 58,
+        "bytes": 268116,
+        "triangles": 119934,
+        "meshes": 69,
         "textures": 1,
         "dimensions": [
-          0.20740053558349608,
-          0.0477,
-          0.20740053558349608
+          0.20710066986083986,
+          0.04149996025562287,
+          0.20454519216282802
         ],
-        "sha256": "cfab5b4b76f92ecb5918d3b595fa4f8d517b7971d3695003ce1a7798253d1aa2"
+        "sha256": "ea0007b1288f13a46fa7d711eb835ddae0d0848bf39644b1b38b9b996e742be6"
       }
     }
   },
@@ -258,29 +258,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/lito-x1-default.glb",
-        "bytes": 229312,
-        "triangles": 113310,
-        "meshes": 86,
+        "bytes": 250484,
+        "triangles": 98546,
+        "meshes": 75,
         "textures": 1,
         "dimensions": [
-          0.26572356571823874,
-          0.04752146131432057,
-          0.23596913642422235
+          0.2504608964524587,
+          0.045243921649271046,
+          0.2451304428471035
         ],
-        "sha256": "dc53b61c46d120a5f8b09832166913b098b4d9d5eb39c4ea7b1c47c11ceb1dd0"
+        "sha256": "7c6e479e49ea8cad3869bbf4fd30c307e35217f9d1732f6464b26b480ae25097"
       },
       "folded": {
         "file": "/models/dji/lito-x1-folded.glb",
-        "bytes": 229912,
-        "triangles": 113310,
-        "meshes": 86,
+        "bytes": 250540,
+        "triangles": 98546,
+        "meshes": 75,
         "textures": 1,
         "dimensions": [
-          0.09641690041128012,
-          0.048301461314320566,
-          0.12182101185159963
+          0.1722080752035423,
+          0.04944392164927104,
+          0.11585695616856317
         ],
-        "sha256": "872a253ae0328dc12440d5955b242ad3fd499a9216856e35f38bcd5a68f6ca95"
+        "sha256": "cd5ac459d962fea0e9c8b1c823af8c96e27948c50d381e5235c884b4c840378e"
       }
     }
   },
