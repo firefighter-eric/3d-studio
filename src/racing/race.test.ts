@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { RaceSimulation, emptyRaceInput } from './race.ts'
+import { RaceSimulation, emptyRaceInput, readRaceRecords, saveRaceRecord } from './race.ts'
 import { TRACK_LENGTH, ROAD_HALF_WIDTH, trackAt, nearestTrack } from './track.ts'
 import { CAR_SPECS } from './cars.ts'
 import { Box3, PerspectiveCamera, Vector3 } from 'three'
@@ -63,11 +63,32 @@ test('physical pickup contact fills one slot; items are consumed and stocks stay
   r.nitro=3;r.item='turbo';race.useItem(r);assert.equal(r.nitro,3);assert.equal(r.item,null);assert(r.boost>0)
   r.item='shield';race.useItem(r);assert.equal(r.shield,8);assert.equal(r.item,null)
 })
-test('pulse targets only an opponent ahead in range and respects active shields',()=>{
+test('pulse targets only an opponent ahead in range, respects active shields, and records caster origin',()=>{
   const race=started(),r=place(race,100),target=race.racers[1];for(const other of race.racers.slice(1))other.progress=0
   target.progress=110;target.speed=30;target.shield=2;r.item='pulse';race.useItem(r);assert.equal(target.slow,0)
+  assert.equal(race.pulseX,r.x);assert.equal(race.pulseZ,r.z)
   target.shield=0;r.item='pulse';race.useItem(r);assert(target.slow>2);assert(target.speed<20)
   target.progress=180;target.slow=0;r.item='pulse';race.useItem(r);assert.equal(target.slow,0)
+  const ai=race.racers[2];ai.x=42;ai.z=-19;ai.progress=50;ai.item='pulse';race.useItem(ai)
+  assert.equal(race.pulseX,42);assert.equal(race.pulseZ,-19)
+})
+test('saveRaceRecord keeps the fastest time per car and difficulty',()=>{
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  const storage=new Map<string,string>()
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>storage.get(k)??null,setItem:(k:string,v:string)=>storage.set(k,v)}})
+  try{
+    saveRaceRecord({car:'formula-r1',difficulty:'casual',time:115,lap:37,position:2,date:'2026-09-08T00:00:00Z'})
+    saveRaceRecord({car:'formula-r1',difficulty:'casual',time:120,lap:39,position:1,date:'2026-09-08T00:01:00Z'})
+    saveRaceRecord({car:'formula-r1',difficulty:'casual',time:108,lap:35,position:1,date:'2026-09-08T00:02:00Z'})
+    saveRaceRecord({car:'formula-r3',difficulty:'sport',time:102,lap:33,position:1,date:'2026-09-08T00:03:00Z'})
+    const records=readRaceRecords()
+    assert.equal(records.length,2)
+    assert.equal(records.find(item=>item.car==='formula-r1')?.time,108)
+    assert.equal(records.find(item=>item.car==='formula-r3')?.time,102)
+  }finally{
+    if(original)Object.defineProperty(globalThis,'localStorage',original)
+    else Reflect.deleteProperty(globalThis,'localStorage')
+  }
 })
 test('stationary or straight-line drift cannot farm nitro; a driven lap can earn it',()=>{
   const idle=started();idle.player.nitro=0;advance(idle,3,{...emptyRaceInput(),drift:true,steer:1});assert.equal(idle.player.driftAwards,0)

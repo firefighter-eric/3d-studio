@@ -61,7 +61,6 @@ curl -i -H 'Accept: text/x-vite-ping' http://127.0.0.1:5180/
 | Apple | Python 下载 → Blender 转换 → `npm run models:apple` |
 | DJI | `npm run models:dji` → `node scripts/render-dji-previews.mjs` |
 | NVIDIA | `npm run models:nvidia` → `npm run models:nvidia:previews`；两者支持型号参数 |
-| Tesla | `npm run models:tesla` → `npm run models:tesla:previews` |
 | Xbox / PS5 | `npm run models:consoles` → `npm run models:consoles:previews` |
 | 猎鹰重型短片 | `npm run film:falcon-heavy` |
 | 赛车完整平衡模拟 | `npm run test:race` |
@@ -76,7 +75,7 @@ npm install --prefix /tmp/3d-studio-tools playwright
 export PLAYWRIGHT_MODULE=/tmp/3d-studio-tools/node_modules/playwright/index.mjs
 ```
 
-安装 Playwright 不等于安装 Google Chrome；这些脚本用 `channel: 'chrome'`。NVIDIA、Tesla、主机和视频脚本当前带 macOS Metal / ANGLE 启动参数，跨平台制作需先调整并验证浏览器启动配置，不能宣称在所有操作系统已验证。
+安装 Playwright 不等于安装 Google Chrome；这些脚本用 `channel: 'chrome'`。NVIDIA、主机和视频脚本当前带 macOS Metal / ANGLE 启动参数，跨平台制作需先调整并验证浏览器启动配置，不能宣称在所有操作系统已验证。
 
 先在一个终端启动 `npm run dev`，另一个终端运行预览或视频命令。导出过程中不要修改对应渲染源文件，以免 Vite 热更新造成前后帧不一致。仅视频脚本还支持自动查找宿主机 Codex 的 Playwright；其他预览脚本需要模块可导入或显式指定。
 
@@ -90,7 +89,6 @@ export PLAYWRIGHT_MODULE=/tmp/3d-studio-tools/node_modules/playwright/index.mjs
 | `DJI_SOURCE_CACHE` | DJI 原始文件缓存；默认系统临时目录下 `3d-studio-dji-sources` |
 | `DJI_PREVIEW_ORIGIN` | DJI 渲染服务，默认 `http://localhost:5180` |
 | `NVIDIA_PREVIEW_ORIGIN` | NVIDIA 渲染服务，同上 |
-| `TESLA_PREVIEW_ORIGIN` | Tesla 渲染服务，同上 |
 | `CONSOLE_PREVIEW_ORIGIN` | 主机渲染服务，同上，变量名是单数 `CONSOLE` |
 | `FALCON_FILM_ORIGIN` | 视频渲染的开发服务，同上；预览生产包没有导出接口 |
 | `FFMPEG_PATH` | 视频编码器，默认从 PATH 查找 `ffmpeg` |

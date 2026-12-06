@@ -39,8 +39,9 @@ flowchart TD
 | [components/Models.tsx](../src/components/Models.tsx) | `AssetModel` 分派；四种基础原创网格 |
 | [components/StudioCanvas.tsx](../src/components/StudioCanvas.tsx) | 模型和基地画布、镜头、灯光、就绪标记与错误边界 |
 | [components/Interface.tsx](../src/components/Interface.tsx) | 导航视觉、按钮、选择框和查看工具栏 |
-| [components/VisiblePreview.tsx](../src/components/VisiblePreview.tsx) | 接近视口才挂载实时预览，离开后卸载 |
-| `src/apple/`、`dji/`、`nvidia/`、`tesla/`、`consoles/` | 品牌规格、来源、模型加载、详情、建模源与资产检查 |
+| [components/VisiblePreview.tsx](../src/components/VisiblePreview.tsx) | 对无静态缩略图的卡片限流渲染（最多 2 路并发），抓帧缓存为图片后立即卸载画布 |
+| [components/useManagedGLTF.ts](../src/components/useManagedGLTF.ts) | GLB 共享引用计数、延迟 GPU 资源释放与 `webglcontextlost` 监听 |
+| `src/apple/`、`dji/`、`nvidia/`、`consoles/` | 品牌规格、来源、模型加载、详情、建模源与资产检查 |
 | [spacecraft/build.ts](../src/spacecraft/build.ts)、[SpacecraftModel.tsx](../src/spacecraft/SpacecraftModel.tsx) | 航天几何生成及运行时级段、发动机、关节处理 |
 | [pages/Animations.tsx](../src/pages/Animations.tsx)、`src/animation/` | 两套回收的动画库、播放器、采样、镜头与场地 |
 | [game/simulation.ts](../src/game/simulation.ts)、[FlightGame.tsx](../src/pages/FlightGame.tsx) | 射击模拟、React 菜单 / HUD / 输入；三维场景和 Web Audio 分在同目录 |
@@ -48,7 +49,7 @@ flowchart TD
 | [scripts](../scripts) | 服务启动、模型导入 / 导出、预览和电影渲染、完整玩法模拟 |
 | [public](../public) | 网站随包交付的 GLB、图片、清单和 Draco 解码器 |
 
-早期 `AppleCollection`、`DjiCollection`、`NvidiaCollection` 等文件仍在目录中；当前主库入口是 `ModelLibrary.tsx`，不要只修改旧收藏页而误以为统一库已经更新。DJI 的独立 `DjiCanvas` 仍被共同详情使用，用于构型和资源加载。
+主模型库入口统一为 `ModelLibrary.tsx`（早期品牌独立收藏页组件与旧样式已清理）。DJI 的独立 `DjiCanvas` 仍被共同详情使用，用于构型和灯光取景。
 
 ## 共享资产契约
 
@@ -110,11 +111,11 @@ interface SceneInstance {
 
 模型和场景通过 `AssetModel` 复用同一份 GLB / 组件。独立实例的变换与关节状态应隔离，不能修改共享缓存后让另一个查看器跟着分离。航天模型的重复发动机由 [instances.ts](../src/spacecraft/instances.ts) 实例化；表面显示增强在 [surfaces.ts](../src/spacecraft/surfaces.ts)，下载保留通用 PBR 材质。
 
-模型查看器在非自动旋转时使用 `frameloop="demand"`，交互使画布重新渲染；实时预览用 IntersectionObserver 控制挂载。图片预览减少列表 WebGL 上下文数。像素比按画布上限限制，静态结构合并、重复结构实例化，动画关节保持可寻址。新加载器要明确缓存、克隆与销毁的资源所有权，避免卸载一个实例时销毁仍在使用的材质或纹理。
+模型查看器在非自动旋转时使用 `frameloop="demand"`，交互使画布重新渲染；无静态图的卡片通过 `VisiblePreview` 限流（最多 2 个并发 WebGL 上下文）并抓帧缓存后即刻卸载画布。GLB 加载统一经由 `useManagedGLTF` 做引用计数与 1500 ms 延迟 GPU 资源回收，避免连续查看多个大模型造成显存累积。生产构建关闭 `preserveDrawingBuffer`（仅开发环境开启以支持本地预览抓帧），并监听 `webglcontextlost` 提示恢复。
 
 射击和赛车使用 120 Hz 固定模拟步长并限制异常长帧；输入由页面采集，Three.js 场景读模拟状态，DOM HUD 分别约每 100 ms / 80 ms 同步。暂停冻结模拟，后台切换清理输入并暂停。玩法平衡与碰撞可在无 WebGL 的测试中验证，最终画面和输入方向仍要在浏览器验证。
 
-回收动画按绝对时间采样位置、姿态、发动机、关节和镜头。回退时间后重建对应状态，避免只有顺序播放才正确的累积动画。Falcon Heavy 实时与视频导出共用 `mission.ts`、`world.ts`、`Canvas.tsx`；详情见 [动画与视频](ANIMATIONS.md)。只有动画路由当前使用 React `lazy` 延迟加载，不能将所有功能都描述为已按路由拆包。
+回收动画按绝对时间采样位置、姿态、发动机、关节和镜头。回退时间后重建对应状态，避免只有顺序播放才正确的累积动画。Falcon Heavy 实时与视频导出共用 `mission.ts`、`world.ts`、`Canvas.tsx`；详情见 [动画与视频](ANIMATIONS.md)。详情工作台、场景库、动画与两款游戏均通过 React `lazy` 按路由拆包加载。
 
 ## 错误处理与运行边界
 

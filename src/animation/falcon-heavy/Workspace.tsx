@@ -10,7 +10,7 @@ const cameras: [CameraMode,string][] = [['director','导演镜头'],['pair','双
 export default function FalconHeavyWorkspace({ back }: { back: () => void }) {
   const [player] = useState(() => new FlightPlayer()), [snapshot,setSnapshot] = useState(() => sampleFlight(0))
   const [playing,setPlaying] = useState(false), [ready,setReady] = useState(false), [mode,setMode] = useState<CameraMode>('director')
-  const [speed,setSpeed] = useState(1), [notice,setNotice] = useState(''), shell = useRef<HTMLDivElement>(null)
+  const [speed,setSpeed] = useState(1), [fullscreen,setFullscreen] = useState(false), [notice,setNotice] = useState(''), shell = useRef<HTMLDivElement>(null)
   const exporting = import.meta.env.DEV && new URLSearchParams(location.search).get('render') === 'falcon-heavy'
   const sync = useCallback(() => { setSnapshot(sampleFlight(player.time)); setPlaying(player.playing) }, [player])
   const seek = useCallback((time: number) => { player.seek(time); sync() }, [player,sync])
@@ -24,12 +24,16 @@ export default function FalconHeavyWorkspace({ back }: { back: () => void }) {
       if (e.code === 'Home') { e.preventDefault(); reset() }
     }
     const hidden = () => { if (document.hidden) { player.playing = false; sync() } }
-    window.addEventListener('keydown',key); document.addEventListener('visibilitychange',hidden)
-    return () => { player.playing = false; window.removeEventListener('keydown',key); document.removeEventListener('visibilitychange',hidden) }
+    const full = () => setFullscreen(document.fullscreenElement === shell.current)
+    window.addEventListener('keydown',key); document.addEventListener('visibilitychange',hidden); document.addEventListener('fullscreenchange',full)
+    return () => { player.playing = false; window.removeEventListener('keydown',key); document.removeEventListener('visibilitychange',hidden); document.removeEventListener('fullscreenchange',full) }
   }, [player,reset,seek,sync,toggle])
   const expand = async () => {
-    try { if (document.fullscreenElement) await document.exitFullscreen(); else await shell.current?.requestFullscreen() }
-    catch { setNotice('此浏览器未能进入全屏，可继续在当前窗口观看。') }
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else if (shell.current?.requestFullscreen) await shell.current.requestFullscreen()
+      else setNotice('此浏览器暂不支持全屏，可横置设备观看。')
+    } catch { setNotice('此浏览器未能进入全屏，可继续在当前窗口观看。') }
   }
   if (exporting) return <div className="fh-export" data-rendered={ready}><FalconHeavyCanvas player={player} mode="director" onReady={() => setReady(true)} onTick={sync} exporting /></div>
   const phaseIndex = phases.findIndex(p => p.id === snapshot.phase.id)
@@ -51,7 +55,7 @@ export default function FalconHeavyWorkspace({ back }: { back: () => void }) {
           <div className="mission-time-row"><strong>{formatTime(snapshot.time)}</strong><span>{snapshot.phase.short}<i />00:56</span></div>
           <input className="mission-scrubber" type="range" min={0} max={DURATION} step={.05} value={snapshot.time} aria-label="回收进度" aria-valuetext={`${formatTime(snapshot.time)}，${snapshot.phase.title}`} style={{'--progress':`${snapshot.time/DURATION*100}%`} as React.CSSProperties} onChange={e => seek(Number(e.target.value))} />
           <div className="mission-markers" aria-hidden="true">{phases.filter(p => !['entry','legs'].includes(p.id)).map(p => <span key={p.id} style={{left:`${p.time/DURATION*100}%`}}>{p.short}</span>)}</div>
-          <div className="mission-control-row"><div className="mission-transport"><button className="mission-play" disabled={!ready} onClick={toggle} aria-label={playing ? '暂停动画' : snapshot.complete ? '重新播放' : '播放动画'}>{playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}</button><button onClick={reset} aria-label="回到起点"><RotateCcw size={18} /></button><label className="mission-speed"><select aria-label="播放速度" value={speed} onChange={e => { const n=Number(e.target.value);player.speed=n;setSpeed(n) }}><option value={.5}>0.5× 慢放</option><option value={1}>1× 速度</option><option value={2}>2× 速度</option></select><ChevronDown size={13} /></label></div><div className="mission-extra-controls"><span title="无音轨"><VolumeX size={15} /><small>无音轨</small></span><button onClick={expand} aria-label="全屏观看"><Expand size={18} /></button></div></div>
+          <div className="mission-control-row"><div className="mission-transport"><button className="mission-play" disabled={!ready} onClick={toggle} aria-label={playing ? '暂停动画' : snapshot.complete ? '重新播放' : '播放动画'}>{playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}</button><button onClick={reset} aria-label="回到起点"><RotateCcw size={18} /></button><label className="mission-speed"><select aria-label="播放速度" value={speed} onChange={e => { const n=Number(e.target.value);player.speed=n;setSpeed(n) }}><option value={.5}>0.5× 慢放</option><option value={1}>1× 速度</option><option value={2}>2× 速度</option></select><ChevronDown size={13} /></label></div><div className="mission-extra-controls"><span title="无音轨"><VolumeX size={15} /><small>无音轨</small></span><button onClick={expand} aria-label={fullscreen ? '退出全屏' : '全屏观看'} title={fullscreen ? '退出全屏' : '全屏观看'}><Expand size={18} /></button></div></div>
           {notice && <p className="mission-notice" role="status">{notice}</p>}
         </div>
       </div>

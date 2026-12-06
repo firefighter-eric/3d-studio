@@ -1,10 +1,11 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer, OrbitControls, useGLTF } from '@react-three/drei'
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import type { OrbitControls as ControlsImpl } from 'three-stdlib'
 import * as THREE from 'three'
-import { CanvasBoundary } from '../components/StudioCanvas'
+import { CanvasBoundary, ContextLossGuard } from '../components/StudioCanvas'
+import { useManagedGLTF } from '../components/useManagedGLTF'
 import { buildArm, disposeStructure, Ground, LaunchSite } from './LaunchSite'
 import { MissionPlayer, sampleMission, SITE, smooth } from './mission'
 import { Plumes, Smoke, HotstageVents } from './FlightEffects'
@@ -79,7 +80,7 @@ function CatchArms({ shared }: { shared: SharedRef }) {
 }
 
 function Vehicles({ shared }: { shared: SharedRef }) {
-  const { scene } = useGLTF('/models/starship.glb')
+  const { scene } = useManagedGLTF('/models/starship.glb', undefined, { clone: false })
   const booster = useRef<THREE.Group>(null), ship = useRef<THREE.Group>(null), ring = useRef<THREE.Group>(null)
   const objects = useMemo(() => {
     const booster = scene.getObjectByName('booster')!.clone(true), ship = scene.getObjectByName('ship')!.clone(true), ring = scene.getObjectByName('hotstage')!.clone(true)
@@ -116,16 +117,16 @@ function Vehicles({ shared }: { shared: SharedRef }) {
   </>
 }
 
-function Director({ shared }: { shared: SharedRef }) {
+function Director({ shared, mode }: { shared: SharedRef; mode: CameraMode }) {
   const controls = useRef<ControlsImpl>(null)
   const { camera, size } = useThree()
   const previous = useRef({ revision: -1, mode: '' }), target = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => {
-    const s = shared.current.sample, mode = shared.current.mode
-    const {look,eye}=missionCamera(s,mode,size.width/size.height)
+    const s = shared.current.sample, activeMode = shared.current.mode
+    const {look,eye}=missionCamera(s,activeMode,size.width/size.height)
     target.set(...look).multiplyScalar(SCALE)
-    const reset = previous.current.revision !== shared.current.player.revision || previous.current.mode !== mode
-    if (mode !== 'follow' || reset) {
+    const reset = previous.current.revision !== shared.current.player.revision || previous.current.mode !== activeMode
+    if (activeMode !== 'follow' || reset) {
       camera.position.set(...eye).multiplyScalar(SCALE)
       camera.lookAt(target)
     } else if (controls.current) {
@@ -133,14 +134,15 @@ function Director({ shared }: { shared: SharedRef }) {
       camera.position.add(delta)
     }
     if (controls.current) { controls.current.target.copy(target); controls.current.update() }
-    previous.current = { revision: shared.current.player.revision, mode }
+    previous.current = { revision: shared.current.player.revision, mode: activeMode }
   }, -1)
-  return <OrbitControls ref={controls} enabled={shared.current.mode === 'follow'} enablePan={false} enableDamping dampingFactor={.08} minDistance={.7} maxDistance={20} minPolarAngle={.03} maxPolarAngle={Math.PI*.93} />
+  return <OrbitControls ref={controls} enabled={mode === 'follow'} enablePan={false} enableDamping dampingFactor={.08} minDistance={.7} maxDistance={20} minPolarAngle={.03} maxPolarAngle={Math.PI*.93} />
 }
 
-function Flight({ shared, onReady, onTick, preview }: { shared: SharedRef; onReady: () => void; onTick: () => void; preview: boolean }) {
+function Flight({ shared, mode, time, onReady, onTick, preview }: { shared: SharedRef; mode: CameraMode; time: number; onReady: () => void; onTick: () => void; preview: boolean }) {
   const frames = useRef(0), next = useRef(0), lastTime = useRef(-Infinity)
   const invalidate = useThree(state => state.invalidate)
+  useEffect(() => { invalidate() }, [mode, time, invalidate])
   useFrame((_, dt) => {
     if (!preview) shared.current.player.advance(dt)
     shared.current.sample = sampleMission(shared.current.player.time)
@@ -159,14 +161,16 @@ function Flight({ shared, onReady, onTick, preview }: { shared: SharedRef; onRea
       <Lightformer form="rect" position={[-5, 3, -3]} rotation={[0, Math.PI, 0]} scale={[5, 10, 1]} intensity={2} />
     </Environment>
     <group scale={SCALE}><Ground /><LaunchSite /><CatchArms shared={shared} /><Smoke shared={shared} /><Vehicles shared={shared} /></group>
-    <Director shared={shared} />
+    <Director shared={shared} mode={mode} />
   </>
 }
 
 export function RecoveryCanvas({ player, mode, onReady, onTick, preview = false }: { player: MissionPlayer; mode: CameraMode; onReady: () => void; onTick: () => void; preview?: boolean }) {
   const shared = useRef<Shared>({ player, mode, sample: sampleMission(player.time) })
+  const [contextLost, setContextLost] = useState(false)
   shared.current.mode = mode
-  return <CanvasBoundary><Canvas frameloop={player.playing ? 'always' : 'demand'} shadows={preview ? false : 'percentage'} dpr={[1, 1.5]} camera={{ position: [2, 1.8, 3], fov: 40, near: .01, far: 160000 }} gl={{ antialias: true, logarithmicDepthBuffer: true, preserveDrawingBuffer: true }} aria-label={preview ? '星舰发射回收动画预览' : '星舰发射与助推器回收三维动画'}>
-    <Suspense fallback={null}><Flight shared={shared} onReady={onReady} onTick={onTick} preview={preview} /></Suspense>
-  </Canvas></CanvasBoundary>
+  return <CanvasBoundary><div className="canvas-shell"><Canvas frameloop={player.playing ? 'always' : 'demand'} shadows={preview ? false : 'percentage'} dpr={[1, 1.5]} camera={{ position: [2, 1.8, 3], fov: 40, near: .01, far: 160000 }} gl={{ antialias: true, logarithmicDepthBuffer: true, preserveDrawingBuffer: import.meta.env.DEV }} aria-label={preview ? '星舰发射回收动画预览' : '星舰发射与助推器回收三维动画'}>
+    <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
+    <Suspense fallback={null}><Flight shared={shared} mode={mode} time={player.time} onReady={onReady} onTick={onTick} preview={preview} /></Suspense>
+  </Canvas>{contextLost && <div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，请刷新页面继续观看。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div>}</div></CanvasBoundary>
 }

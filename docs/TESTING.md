@@ -40,11 +40,10 @@ git diff --check
 | [apple/apple.test.ts](../src/apple/apple.test.ts) | 九款 GLB 解码、纹理、尺寸与原点、预览、本地解码器及场景保存 |
 | [dji/dji.test.ts](../src/dji/dji.test.ts) | 产品 / 构型清单、实际 Draco 解码、指纹、来源与场景兼容 |
 | [nvidia/nvidia.test.ts](../src/nvidia/nvidia.test.ts) | 型号区别、结构、指纹、解码、包围盒和文件预算 |
-| [tesla/tesla.test.ts](../src/tesla/tesla.test.ts) | 全部模型 / 预览、目录、来源、尺寸、文件预算与场景接入 |
 | [consoles/consoles.test.ts](../src/consoles/consoles.test.ts) | Xbox / PS5 品牌与版本、GLB / 预览、内嵌资源与尺寸 |
 | [data/model-library.test.ts](../src/data/model-library.test.ts) | ID 唯一、中文 / 英文别名、交叉筛选、型号区分、排序和地址往返 |
 
-品牌专用命令为 `npm run test:dji`、`test:nvidia`、`test:tesla`、`test:consoles`。Apple / SpaceX 可直接运行 `node_modules/.bin/tsx --test` 加对应文件路径。
+品牌专用命令为 `npm run test:dji`、`test:nvidia`、`test:consoles`。Apple / SpaceX 可直接运行 `node_modules/.bin/tsx --test` 加对应文件路径。
 
 完整玩法模拟单独运行：
 

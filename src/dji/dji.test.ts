@@ -59,9 +59,9 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
 })
 
 test('DJI models join the shared scene and survive local layout persistence', () => {
-  const previous = globalThis.localStorage
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   const storage = new Map<string, string>()
-  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value) } })
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value) } })
   try {
     const selected = ['dji-osmo-pocket-4p', 'dji-mavic-4-pro', 'dji-mic-3'] as const
     const instances = createInstances([...selected], [])
@@ -69,5 +69,8 @@ test('DJI models join the shared scene and survive local layout persistence', ()
     instances.forEach(instance => { assert.ok(instance.scale > 0 && instance.scale <= 3); assert.ok(assetById[instance.assetId]) })
     saveAdditions(instances)
     assert.deepEqual(readAdditions(), instances)
-  } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: previous }) }
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original)
+    else Reflect.deleteProperty(globalThis, 'localStorage')
+  }
 })

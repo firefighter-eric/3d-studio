@@ -1,10 +1,11 @@
-import { Component, Suspense, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { Component, Fragment, Suspense, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import * as THREE from 'three'
 import { AssetModel } from './Models'
+import { bindContextLoss } from './useManagedGLTF'
 import { assetById } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { isCarId } from '../racing/cars'
@@ -14,29 +15,53 @@ import { isAppleProductId, appleDisplayHeight } from '../apple/specs'
 import { isGeForceProductId, isNvidiaProductId, nvidiaDisplayHeight } from '../nvidia/specs'
 import type { NvidiaProductId } from '../nvidia/specs'
 import { NvidiaLighting } from '../nvidia/NvidiaModel'
-import { isTeslaProductId, teslaDisplayHeight, teslaProduct } from '../tesla/specs'
-import { TeslaLighting } from '../tesla/TeslaModel'
 import { isConsoleProductId, consoleDisplayHeight } from '../consoles/specs'
 import type { ConsoleProductId } from '../consoles/specs'
 import { ConsoleLighting } from '../consoles/ConsoleModel'
 
 export interface ViewActions { reset: () => void; zoom: (direction: number) => void; rotate: (direction: number) => void }
 
-class RenderBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false }
+class RenderBoundary extends Component<{ children: ReactNode }, { failed: boolean; retryKey: number }> {
+  state = { failed: false, retryKey: 0 }
   static getDerivedStateFromError() { return { failed: true } }
-  render() { return this.state.failed ? <div className="render-fallback"><strong>三维视图暂时无法启动</strong><p>请使用支持 WebGL 的浏览器，并打开硬件加速后刷新页面。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div> : this.props.children }
+  render() {
+    if (this.state.failed) {
+      return <div className="render-fallback" role="alert">
+        <strong>三维视图暂时无法启动</strong>
+        <p>请使用支持 WebGL 的浏览器，并打开硬件加速后重试。</p>
+        <button className="button secondary" onClick={() => this.setState(s => ({ failed: false, retryKey: s.retryKey + 1 }))}>重试加载</button>
+      </div>
+    }
+    return <Fragment key={this.state.retryKey}>{this.props.children}</Fragment>
+  }
 }
 
 export function CanvasBoundary({ children }: { children: ReactNode }) { return <RenderBoundary>{children}</RenderBoundary> }
 
-function RenderReady({ onReady }: { onReady: () => void }) {
-  const frames = useRef(0), invalidate = useThree(state => state.invalidate)
+export function ContextLossGuard({ onLost, onRestored }: { onLost: () => void; onRestored: () => void }) {
+  const gl = useThree(state => state.gl)
+  useEffect(() => bindContextLoss(gl.domElement, onLost, onRestored), [gl, onLost, onRestored])
+  return null
+}
+
+function RenderReady({ onReady, onSnapshot }: { onReady: () => void; onSnapshot?: (url: string) => void }) {
+  const frames = useRef(0)
+  const { gl, scene, camera, invalidate } = useThree()
   useFrame(() => {
     if (frames.current >= 2) return
     frames.current++
-    if (frames.current === 2) onReady()
-    else invalidate()
+    if (frames.current === 2) {
+      if (onSnapshot) {
+        try {
+          gl.render(scene, camera)
+          const webp = gl.domElement.toDataURL('image/webp', 0.92)
+          onSnapshot(webp.startsWith('data:image/webp') ? webp : gl.domElement.toDataURL('image/png'))
+        } catch { /* Fallback to keeping the live canvas visible if toDataURL is blocked. */ }
+      }
+      onReady()
+    } else {
+      invalidate()
+    }
   })
   return null
 }
@@ -82,7 +107,7 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
     }
     else if (nvidiaId) camera.position.set(...(isGeForceProductId(nvidiaId) ? [4.3, 3.2, 10] : nvidiaId === 'nvidia-b300-sxm' ? [4.8, 8, 9] : nvidiaId === 'nvidia-dgx-spark' ? [5.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-b300' ? [4.2, 4.2, 10] : [3.2, 1.6, 10.8]) as [number, number, number]).multiplyScalar(fit)
     else if (consoleId) camera.position.set(...(consoleId === 'microsoft-xbox-series-s' ? [-7, 2.6, 8.5] : consoleId === 'microsoft-xbox-series-x' ? [-5, 7.5, 9.7] : [5.8, 2.1, 10]) as [number, number, number]).multiplyScalar(fit)
-    else camera.position.set(...(car ? [6.5, 3.7, 9] : [4.8, 1.9, 10]) as [number,number,number]).multiplyScalar(fit)
+    else camera.position.set(...(car ? [6.5, 3.7, 9] : [4.8, 1.9, 10]) as [number, number, number]).multiplyScalar(fit)
     controls.current?.target.set(0, scene ? 0.7 : spacecraft && view === 'engines' ? -2.82 : spacecraft && view === 'upper' ? 1.75 + (separated ? 0.6 : 0) : spacecraft ? narrow ? separated ? 0.42 : 0.05 : separated ? -0.2 : -0.55 : 0, 0)
     controls.current?.update(); controls.current?.saveState(); invalidate()
   }, [camera, invalidate, interactive, scene, car, spacecraft, starship, falconHeavy, view, separated, nvidiaId, consoleId, size.width, size.height])
@@ -104,31 +129,50 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
 })
 
 function OrbitFloor({ y = -2.7 }: { y?: number }) {
+  const ticks = useRef<THREE.InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const mesh = ticks.current
+    if (!mesh) return
+    const dummy = new THREE.Object3D()
+    for (let i = 0; i < 40; i++) {
+      const angle = (i / 40) * Math.PI * 2
+      dummy.position.set(Math.sin(angle) * 3.7, 0, Math.cos(angle) * 3.7)
+      dummy.rotation.set(-Math.PI / 2, 0, -angle)
+      dummy.scale.set(1, i % 5 === 0 ? 0.15 / 0.07 : 1, 1)
+      dummy.updateMatrix()
+      mesh.setMatrixAt(i, dummy.matrix)
+    }
+    mesh.instanceMatrix.needsUpdate = true
+  }, [])
   return <group position={[0, y, 0]}>
     {[2, 2.45, 3.2, 4.1].map((r, i) => <mesh key={r} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[r, r + (i === 1 ? 0.013 : 0.007), 100]} /><meshBasicMaterial color={i === 1 ? '#857555' : '#3c4140'} transparent opacity={i === 1 ? 0.65 : 0.45} side={THREE.DoubleSide} /></mesh>)}
-    {Array.from({ length: 40 }, (_, i) => <mesh key={i} position={[Math.sin(i / 40 * Math.PI * 2) * 3.7, 0, Math.cos(i / 40 * Math.PI * 2) * 3.7]} rotation={[-Math.PI / 2, 0, -i / 40 * Math.PI * 2]}><planeGeometry args={[0.012, i % 5 === 0 ? 0.15 : 0.07]} /><meshBasicMaterial color="#59605a" transparent opacity={0.45} /></mesh>)}
+    <instancedMesh ref={ticks} args={[undefined, undefined, 40]}>
+      <planeGeometry args={[0.012, 0.07]} />
+      <meshBasicMaterial color="#59605a" transparent opacity={0.45} />
+    </instancedMesh>
   </group>
 }
 
-export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean; compact?: boolean; autoRotate?: boolean; separated?: boolean; view?: SpacecraftView }>(function ModelCanvas({ id, hero = false, compact = false, autoRotate = false, separated = false, view = 'full' }, ref) {
+export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean; compact?: boolean; autoRotate?: boolean; separated?: boolean; view?: SpacecraftView; onSnapshot?: (url: string) => void }>(function ModelCanvas({ id, hero = false, compact = false, autoRotate = false, separated = false, view = 'full', onSnapshot }, ref) {
   const asset = assetById[id]
   const [ready, setReady] = useState(false)
+  const [contextLost, setContextLost] = useState(false)
   const car = isCarId(id)
   const spacecraft = isSpacecraftId(id)
   const apple = isAppleProductId(id)
   const nvidia = isNvidiaProductId(id)
-  const tesla = isTeslaProductId(id)
   const gameConsole = isConsoleProductId(id)
-  const y = gameConsole ? -consoleDisplayHeight(id) * asset.viewScale / 2 : tesla ? -teslaDisplayHeight(id) * asset.viewScale / 2 : nvidia ? -nvidiaDisplayHeight(id) * asset.viewScale / 2 : apple ? -appleDisplayHeight(id) * asset.viewScale / 2 : spacecraft ? -2.9 : car ? -.68 : id === 'rocket' ? (hero ? 0.15 : 0.4) : id === 'basalt' ? -1.1 : id === 'launchpad' ? -0.4 : -1.65
-  return <CanvasBoundary><div className="canvas-shell" data-rendered={ready} data-model={id} data-view={view} data-separated={separated}><Canvas camera={{ position: compact ? spacecraft ? id === 'starship' ? [6.8, 0.8, 8.6] : [4.5, 0.8, 10] : [6, 4, 9] : [4.8, 1.9, 10], fov: compact ? 36 : 35 }} dpr={[1, 1.8]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} aria-label={`${asset.name}三维视图`}>
+  const y = gameConsole ? -consoleDisplayHeight(id) * asset.viewScale / 2 : nvidia ? -nvidiaDisplayHeight(id) * asset.viewScale / 2 : apple ? -appleDisplayHeight(id) * asset.viewScale / 2 : spacecraft ? -2.9 : car ? -.68 : id === 'rocket' ? (hero ? 0.15 : 0.4) : id === 'basalt' ? -1.1 : id === 'launchpad' ? -0.4 : -1.65
+  return <CanvasBoundary><div className="canvas-shell" data-rendered={ready} data-model={id} data-view={view} data-separated={separated}><Canvas camera={{ position: compact ? spacecraft ? id === 'starship' ? [6.8, 0.8, 8.6] : [4.5, 0.8, 10] : [6, 4, 9] : [4.8, 1.9, 10], fov: compact ? 36 : 35 }} dpr={compact ? [1, 1.4] : [1, 1.8]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: import.meta.env.DEV }} aria-label={`${asset.name}三维视图`}>
+    <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
-      {gameConsole ? <ConsoleLighting /> : tesla ? <TeslaLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
+      {gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}><AssetModel id={id} separated={separated} /></group>
-      {!compact && !apple && !nvidia && !tesla && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={spacecraft ? -3.04 : car ? -.7 : id === 'rocket' ? -2.75 : -1.95} />}
-      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car || tesla && teslaProduct(id).family === '汽车'} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
-      <RenderReady onReady={() => setReady(true)} />
+      {!compact && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={spacecraft ? -3.04 : car ? -.7 : id === 'rocket' ? -2.75 : -1.95} />}
+      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
+      <RenderReady onReady={() => setReady(true)} onSnapshot={onSnapshot} />
     </Suspense>
-  </Canvas>{!ready && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}</div></CanvasBoundary>
+  </Canvas>{!ready && !contextLost && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}{contextLost && <div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，正在等待恢复或可刷新重试。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div>}</div></CanvasBoundary>
 })
 
 export function BaseWorld({ instances }: { instances: SceneInstance[] }) {
@@ -149,7 +193,9 @@ export function BaseWorld({ instances }: { instances: SceneInstance[] }) {
 
 export const WorldCanvas = forwardRef<ViewActions, { instances: SceneInstance[]; preview?: boolean; autoRotate?: boolean }>(function WorldCanvas({ instances, preview = false, autoRotate = false }, ref) {
   const [ready, setReady] = useState(false)
-  return <CanvasBoundary><div className="canvas-shell" data-rendered={ready}><Canvas shadows={{ type: THREE.PCFShadowMap }} camera={{ position: [25, 23, 31], fov: preview ? 42 : 46, near: 0.1, far: 150 }} dpr={[1, 1.5]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} aria-label="静海发射基地三维场景">
+  const [contextLost, setContextLost] = useState(false)
+  return <CanvasBoundary><div className="canvas-shell" data-rendered={ready}><Canvas shadows={{ type: THREE.PCFShadowMap }} camera={{ position: [25, 23, 31], fov: preview ? 42 : 46, near: 0.1, far: 150 }} dpr={[1, 1.5]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: import.meta.env.DEV }} aria-label="静海发射基地三维场景">
+    <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}><StudioLights shadows /><BaseWorld instances={instances} /><Controls ref={ref} scene autoRotate={autoRotate} interactive={!preview} /><RenderReady onReady={() => setReady(true)} /></Suspense>
-  </Canvas>{!ready && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}</div></CanvasBoundary>
+  </Canvas>{!ready && !contextLost && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}{contextLost && <div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，正在等待恢复或可刷新重试。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div>}</div></CanvasBoundary>
 })

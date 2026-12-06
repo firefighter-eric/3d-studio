@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import { DjiModel } from './DjiModel'
 import { djiFile, djiProduct } from './specs'
 import type { DjiId } from './specs'
+import { ContextLossGuard } from '../components/StudioCanvas'
 import type { ViewActions } from '../components/StudioCanvas'
 
 class ModelBoundary extends Component<{ children: ReactNode; file: string }, { failed: boolean }> {
@@ -54,10 +55,12 @@ const Controls = forwardRef<ViewActions, { autoRotate: boolean; hero: boolean }>
 
 export const DjiCanvas = forwardRef<ViewActions, { id: DjiId; variant?: string; autoRotate?: boolean; hero?: boolean }>(function DjiCanvas({ id, variant = 'default', autoRotate = false, hero = false }, ref) {
   const [ready, setReady] = useState(false)
+  const [contextLost, setContextLost] = useState(false)
   const info = djiFile(id, variant)
   const h = 4.5 * info.dimensions[1] / Math.max(...info.dimensions)
   return <ModelBoundary key={`${id}-${variant}`} file={info.file}><div className="canvas-shell dji-canvas" data-rendered={ready} data-model={id} data-variant={variant}>
-    <Canvas camera={{ position: [5, 3.2, 9], fov: 34, near: .025, far: 100 }} dpr={[1, 1.75]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }} aria-label={`${djiProduct(id).name}三维视图`}>
+    <Canvas camera={{ position: [5, 3.2, 9], fov: 34, near: .025, far: 100 }} dpr={[1, 1.75]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: import.meta.env.DEV }} aria-label={`${djiProduct(id).name}三维视图`}>
+      <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
       <Suspense fallback={null}>
         <ambientLight intensity={.65} />
         <hemisphereLight args={['#e6eff5', '#45423b', 1]} />
@@ -73,6 +76,7 @@ export const DjiCanvas = forwardRef<ViewActions, { id: DjiId; variant?: string; 
         <Ready onReady={() => setReady(true)} />
       </Suspense>
     </Canvas>
-    {!ready && <div className="canvas-loading" role="status"><span />正在加载模型与材质…</div>}
+    {!ready && !contextLost && <div className="canvas-loading" role="status"><span />正在加载模型与材质…</div>}
+    {contextLost && <div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，正在等待恢复或可刷新重试。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div>}
   </div></ModelBoundary>
 })

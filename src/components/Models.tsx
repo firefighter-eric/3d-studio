@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { AssetId, Vec3 } from '../data/catalog'
@@ -12,8 +12,6 @@ import { isDjiId } from '../dji/specs'
 import { DjiModel } from '../dji/DjiModel'
 import { isNvidiaProductId } from '../nvidia/specs'
 import { NvidiaModel } from '../nvidia/NvidiaModel'
-import { isTeslaProductId } from '../tesla/specs'
-import { TeslaModel } from '../tesla/TeslaModel'
 import { isConsoleProductId } from '../consoles/specs'
 import { ConsoleModel } from '../consoles/ConsoleModel'
 
@@ -25,12 +23,31 @@ function Band({ y, radius, color = metal, thickness = 0.023 }: { y: number; radi
   return <mesh position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[radius, thickness, 8, 48]} /><meshStandardMaterial color={color} metalness={0.75} roughness={0.35} /></mesh>
 }
 
+function InstancedRivets({ positions, radius, color, metalness, roughness }: { positions: readonly Vec3[]; radius: number; color: string; metalness: number; roughness: number }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const mesh = ref.current
+    if (!mesh) return
+    const matrix = new THREE.Matrix4()
+    positions.forEach(([x, y, z], index) => {
+      matrix.makeTranslation(x, y, z)
+      mesh.setMatrixAt(index, matrix)
+    })
+    mesh.instanceMatrix.needsUpdate = true
+  }, [positions])
+  return <instancedMesh ref={ref} args={[undefined, undefined, positions.length]}>
+    <sphereGeometry args={[radius, 6, 6]} />
+    <meshStandardMaterial color={color} metalness={metalness} roughness={roughness} />
+  </instancedMesh>
+}
+
 function Porthole({ y, radius, z }: { y: number; radius: number; z: number }) {
+  const bolts = useMemo<Vec3[]>(() => Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * radius, Math.sin(i * Math.PI / 4) * radius, 0.057]), [radius])
   return <group position={[0, y, z]}>
     <mesh><torusGeometry args={[radius, 0.052, 12, 36]} /><meshStandardMaterial color="#a8a997" metalness={0.8} roughness={0.26} /></mesh>
     <mesh position={[0, 0, 0.008]} scale={[1, 1, 0.3]}><sphereGeometry args={[radius * 0.88, 32, 20]} /><meshPhysicalMaterial color="#16414a" metalness={0.48} roughness={0.1} clearcoat={1} emissive="#0d282c" emissiveIntensity={0.3} /></mesh>
     <mesh position={[-radius * 0.25, radius * 0.32, radius * 0.28]} rotation={[0, 0, -0.4]}><capsuleGeometry args={[radius * 0.05, radius * 0.45, 3, 8]} /><meshBasicMaterial color="#97c6ce" transparent opacity={0.55} /></mesh>
-    {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[Math.cos(i * Math.PI / 4) * radius, Math.sin(i * Math.PI / 4) * radius, 0.057]}><sphereGeometry args={[0.018, 6, 6]} /><meshStandardMaterial color="#d4d2bd" metalness={0.8} roughness={0.4} /></mesh>)}
+    <InstancedRivets positions={bolts} radius={0.018} color="#d4d2bd" metalness={0.8} roughness={0.4} />
   </group>
 }
 
@@ -44,8 +61,14 @@ function RocketMark() {
     const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace
     return texture
   }, [])
+  useEffect(() => () => map.dispose(), [map])
   return <mesh position={[0, -0.69, 0.795]} rotation={[-0.1, 0, 0]}><planeGeometry args={[0.48, 0.3]} /><meshStandardMaterial map={map} transparent depthWrite={false} roughness={0.7} polygonOffset polygonOffsetFactor={-1} /></mesh>
 }
+
+const ROCKET_RIVETS: Vec3[] = [-1.12, 0.99].flatMap(y => Array.from({ length: 16 }, (_, i): Vec3 => {
+  const r = y > 0 ? 0.73 : 0.702
+  return [Math.sin(i * Math.PI / 8) * r, y, Math.cos(i * Math.PI / 8) * r]
+}))
 
 export function Rocket({ engineOn = false }: { engineOn?: boolean }) {
   const flame = useRef<THREE.Group>(null)
@@ -64,10 +87,7 @@ export function Rocket({ engineOn = false }: { engineOn?: boolean }) {
     <Band y={0.91} radius={0.742} thickness={0.012} color="#9b9c92" />
     <Band y={-0.15} radius={0.825} thickness={0.012} color="#a8a89c" />
     <Band y={-1.27} radius={0.665} thickness={0.04} />
-    {[-1.12, 0.99].map(y => Array.from({ length: 16 }, (_, i) => {
-      const r = y > 0 ? 0.73 : 0.702
-      return <mesh key={`${y}-${i}`} position={[Math.sin(i * Math.PI / 8) * r, y, Math.cos(i * Math.PI / 8) * r]}><sphereGeometry args={[0.019, 6, 6]} /><meshStandardMaterial color="#737c77" metalness={0.6} roughness={0.6} /></mesh>
-    }))}
+    <InstancedRivets positions={ROCKET_RIVETS} radius={0.019} color="#737c77" metalness={0.6} roughness={0.6} />
     <Porthole y={0.61} radius={0.225} z={0.785} />
     <Porthole y={0.05} radius={0.166} z={0.821} />
     <RocketMark />
@@ -83,17 +103,36 @@ export function Rocket({ engineOn = false }: { engineOn?: boolean }) {
   </group>
 }
 
+function createBasaltGeometry() {
+  const geo = new THREE.IcosahedronGeometry(1, 1)
+  const points = geo.attributes.position
+  for (let i = 0; i < points.count; i++) {
+    const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
+    const f = 1 + Math.sin(x * 14 + z * 6) * 0.1 + Math.cos(y * 8) * 0.07
+    points.setXYZ(i, x * f * 1.18, Math.max(-0.6, y * f * 0.8), z * f)
+  }
+  geo.computeVertexNormals()
+  return geo
+}
+
+let sharedBasaltGeometry: THREE.BufferGeometry | null = null
+let basaltUsers = 0
+
 export function Basalt({ dark = false }: { dark?: boolean }) {
   const geometry = useMemo(() => {
-    const geo = new THREE.IcosahedronGeometry(1, 1)
-    const points = geo.attributes.position
-    for (let i = 0; i < points.count; i++) {
-      const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
-      const f = 1 + Math.sin(x * 14 + z * 6) * 0.1 + Math.cos(y * 8) * 0.07
-      points.setXYZ(i, x * f * 1.18, Math.max(-0.6, y * f * 0.8), z * f)
-    }
-    geo.computeVertexNormals(); return geo
+    if (!sharedBasaltGeometry) sharedBasaltGeometry = createBasaltGeometry()
+    return sharedBasaltGeometry
   }, [])
+  useEffect(() => {
+    basaltUsers++
+    return () => {
+      basaltUsers = Math.max(0, basaltUsers - 1)
+      if (basaltUsers === 0 && sharedBasaltGeometry) {
+        sharedBasaltGeometry.dispose()
+        sharedBasaltGeometry = null
+      }
+    }
+  }, [geometry])
   return <group name="asset-basalt" position={[0, 0.6, 0]}>
     <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial color={dark ? '#101e2a' : '#626c6d'} flatShading roughness={0.98} metalness={0.12} /></mesh>
     <mesh position={[0.82, -0.35, 0.64]} scale={0.3} rotation={[0.3, 0.7, 0]} geometry={geometry} castShadow><meshStandardMaterial color={dark ? '#162432' : '#86908a'} flatShading roughness={1} /></mesh>
@@ -120,10 +159,15 @@ export function Launchpad() {
 }
 
 function Strut({ a, b, radius = 0.055 }: { a: Vec3; b: Vec3; radius?: number }) {
-  const from = new THREE.Vector3(...a), to = new THREE.Vector3(...b)
-  const mid = from.clone().add(to).multiplyScalar(0.5)
-  const quaternion = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize())
-  return <mesh position={mid} quaternion={quaternion} castShadow><cylinderGeometry args={[radius, radius, from.distanceTo(to), 10]} /><meshStandardMaterial color="#829195" metalness={0.7} roughness={0.4} /></mesh>
+  const { mid, quaternion, length } = useMemo(() => {
+    const from = new THREE.Vector3(...a), to = new THREE.Vector3(...b)
+    return {
+      mid: from.clone().add(to).multiplyScalar(0.5),
+      quaternion: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize()),
+      length: from.distanceTo(to),
+    }
+  }, [a[0], a[1], a[2], b[0], b[1], b[2]])
+  return <mesh position={mid} quaternion={quaternion} castShadow><cylinderGeometry args={[radius, radius, length, 10]} /><meshStandardMaterial color="#829195" metalness={0.7} roughness={0.4} /></mesh>
 }
 
 export function Antenna() {
@@ -143,7 +187,6 @@ export function Antenna() {
 
 export function AssetModel({ id, separated = false }: { id: AssetId; separated?: boolean }) {
   if (isConsoleProductId(id)) return <ConsoleModel id={id} />
-  if (isTeslaProductId(id)) return <TeslaModel id={id} />
   if (isNvidiaProductId(id)) return <NvidiaModel id={id} />
   if (isDjiId(id)) return <DjiModel id={id} />
   if (isAppleProductId(id)) return <AppleModel id={id} />
