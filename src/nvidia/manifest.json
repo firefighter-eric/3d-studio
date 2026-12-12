@@ -72,20 +72,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-dgx-spark": {
-    "bytes": 123760,
-    "triangles": 33586,
-    "meshes": 13,
-    "materials": 9,
+    "bytes": 752576,
+    "triangles": 152472,
+    "meshes": 18,
+    "materials": 8,
     "dimensions": [
-      0.15,
-      0.050499999976158144,
-      0.1534500015258789
+      0.15000000596046448,
+      0.05050000175833702,
+      0.15006500482559204
     ],
     "units": "metres",
-    "sha256": "547155c01c06eb97e479b9314c63dda40b5c712609df2fe65ec6862d60438a78",
+    "sha256": "14737f4223e824330efd6e47130b62de23be7fda85962cd83678abfe17f125c0",
     "source": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgx-spark/system-overview.html",
-    "referenceChecked": "2026-09-06",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
