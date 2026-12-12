@@ -155,3 +155,16 @@ async function checkOpposedFans(id: 'nvidia-rtx-3090' | 'nvidia-rtx-4090', blade
 
 test('RTX 3090 retains opposite nine-blade fans and open triple-slot I/O', () =>
   checkOpposedFans('nvidia-rtx-3090', 9))
+
+test('RTX 4090 uses seven linked blades on each face and four bracket exhaust windows', async () => {
+  await checkOpposedFans('nvidia-rtx-4090', 7)
+  const { hit, nodes } = await inspectGpu('nvidia-rtx-4090')
+  for (const name of ['rotor-rim-intake', 'rotor-rim-exhaust']) {
+    const bounds = getBounds(nodes.find(n => n.getName() === name)!)
+    assert.ok(bounds.max[0] - bounds.min[0] > .11)
+  }
+  for (let i = 0; i < 4; i++) {
+    assert.equal(hit([-200, 25 + 21 * i, 6], [1, 0, 0]), 'baffles')
+    assert.equal(hit([-200, 35.5 + 21 * i, 6], [1, 0, 0]), 'io-bracket-and-display-ports')
+  }
+})

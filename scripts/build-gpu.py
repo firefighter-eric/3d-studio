@@ -128,14 +128,16 @@ def pcb(end,level,bridge=True):
 def bracket(slot_count,usb=False):
     # Sketch of the stamped metal flange in the YZ plane, including locating toes.
     w = 20*slot_count-1.6
-    h = height+8 if slot_count==3 else 107
-    z0 = height-h-1
+    ada_card = model_id == 'nvidia-rtx-4090'
+    h = (height-12 if ada_card else height+8) if slot_count==3 else 107
+    z0 = -9 if ada_card else height-h-1
     flange = Part().box(-1,0,z0+h/2,1.3,w,h)
     tabs = Part()
     for j in range(slot_count):
         y = w/2-9.6-20*j
         side(tabs,-1.65,y,z0,[(-5,1),(-5,-6),(-3,-9),(4,-9),(5,-7),(5,1)],1.3)
-    tabs.box(-5.4,0,height-1.65,9,w,1.3)
+    top = z0+h
+    tabs.box(-5.4,0,top-.65,9,w,1.3)
     flange_tabs = tabs.build('retention-tabs',nickel,.13)
     obj = flange.build('io-bracket-and-display-ports',nickel,.115,2)
     holes = Part()
@@ -154,7 +156,11 @@ def bracket(slot_count,usb=False):
         for j in range(10):
             brass.box(2.8,port_y+.49,z+(j-4.5)*(.55 if kind=='usb' else 1.1),4,.09,.32)
     if slot_count==3:
-        side(holes,-3,-5.4,z0+53,rounded(w-17,85,2.3),5)
+        if ada_card:
+            for j in range(4):
+                side(holes,-3,-5.4,z0+16+21*j,rounded(w-17,19.6,1.75),5)
+        else:
+            side(holes,-3,-5.4,z0+53,rounded(w-17,85,2.3),5)
         for y in (-21,10):
             for z in (z0+6,z0+100):
                 side(hardware,-1.91,y,z,circle(2,24),1)
@@ -169,7 +175,7 @@ def bracket(slot_count,usb=False):
     cut(obj,holes)
     holes = Part()
     for j in range(slot_count):
-        flat(holes,-8.6,w/2-9.6-20*j,height-4,circle(2.2,20),6)
+        flat(holes,-8.6,w/2-9.6-20*j,top-3,circle(2.2,20),6)
     cut(flange_tabs,holes)
     shadows.box(14 if slot_count==3 else 4,-6,z0+h*.5,1,w-13,h-2)
 
@@ -484,6 +490,9 @@ def loops(material,rail,bend):
                     continue
                 section.append([(length-a-d*sin(t) if side else a+d*sin(t),y,mid+s*(b-d*cos(t)))
                                 for d,y in [(0,-half+3),(0,half-3),(2.6,half-3),(2.6,-half+3)]])
+            # Leave the bracket exhaust clear through the rolled short end.
+            if not side and model_id == 'nvidia-rtx-4090':
+                section = section[:6]
             walls.loft(section)
     walls.box(length-2.4,0,mid,2.18,depth-6,height-2*bend+1)
     walls.build('curved-end-bands',material,.33,2)
@@ -567,12 +576,67 @@ def ampere():
     label('edge-legend','GEFORCE RTX',(262,.6,height-1.35),74,9.8,edge,'top',.016)
 
 
+
+def ada():
+    pcb(178,23.8,False)
+    bracket(3)
+    power(143,18,[6],True,True)
+    alloy = finish('Ada · satin titanium',(.435,.389,.354),.305,.88)
+    loops(alloy,6.27,19.8)
+    # Ada's reinforced blade tips turn together as one ring. The two rotors
+    # are on opposite faces with a deeper shroud around the delivery side.
+    for reverse in (False,True):
+        x = length-62 if reverse else 62
+        axial(x,55.95,7,'exhaust' if reverse else 'intake',reverse,True)
+    ducts, webs = Part(), Part()
+    for i in range(68):
+        z = 4.9+i*1.68
+        end = length/2-abs(z-mid)-6.7
+        ducts.box(end/2+1,-.43,z,end-2,30.7,.46)
+        ext = sqrt(max(0,59.2**2-(z-mid)**2))
+        for lo,hi in [(5.4,62-ext),(62+ext,end-.5)]:
+            if hi-lo>1:
+                webs.box((lo+hi)/2,-21.64,z,hi-lo,13.92,.43)
+    ducts.build('ada-horizontal-fins',fin,.085,2)
+    webs.build('ada-intake-vanes',graphite,.084,2)
+    cooling = Part()
+    chevrons(cooling,True,-half+1.54,half-15,2.08,.29)
+    cooling.build('ada-flow-through-fins',graphite,.085,2)
+    banks = Part()
+    centre_fins(banks,153)
+    banks.build('ada-interleaved-waist',fin,.086,2)
+
+    plate = Part().face(0,half-4.56,0,flow_outline(6.19,False,17.7),3.77)
+    for s in (-1,1):
+        plate.face(length/2,half-4.32,mid,[(0,s*7),(-52,s*(mid-1.4)),(52,s*(mid-1.4))],2.82)
+    cover = plate.build('ada-vapour-chamber-shield',graphite,.43,3)
+    cut(cover,Part().box(153,25,height,25,20,21))
+    # The rim meets a raised pad at the intersection, with two contrasting strips.
+    trim = Part()
+    for s in (-1,1):
+        for sign in (-1,1):
+            strip = [(length/2+s*t,mid+sign*(t+d)) for t,d in
+                     [(7,7),(35,7),(35,7.74),(7,7.74)]]
+            trim.face(0,-half+.21,0,strip,1.4)
+    trim.build('ada-polished-inlays',edge)
+    model = label('reverse-model','RTX 4090',(62,half-.74,mid),62,10.25,al,'back',.012)
+    model.rotation_euler[1] = pi
+    badge(49,half-.66,mid-38,31)
+    led = finish('Frosted light guide',(.87,.91,.96),.39,glow=1.75)
+    label('ada-side-light','GEFORCE RTX',(255,.42,height-1.35),73,9.25,led,'top',.018)
+    # Fine folded lip and open vent above the four-section exhaust grille.
+    cuff = Part().box(1.3,-2,height-11.2,3.2,depth-10,15.6).build('upper-exhaust-cuff',alloy,.46)
+    cut(cuff,Part().box(1.5,-4,height-11.2,9,37.5,11.8))
+
+
 if pascal:
     pascal_cooler()
 elif model_id == 'nvidia-rtx-2080-ti':
     turing_cooler()
 elif model_id == 'nvidia-rtx-3090':
     ampere()
+elif model_id == 'nvidia-rtx-4090':
+    ada()
 else:
     raise ValueError(model_id)
 deliver()
