@@ -8,7 +8,7 @@
 
 `build.ts` 中的 Xbox 顶部 / 圆形散热孔是几何孔洞，PS5 四片外壳是有厚度的曲面，PS5 Pro 保留三道散热开缝。前后连接区域、显示与供电接口、光驱开口均使用三维几何。贴图仅为本项目绘制的小型标记，全部内嵌；未把产品照片贴成模型。
 
-PS5 Pro 单独由 [Blender 脚本](../../scripts/build-ps5-pro.py) 和 [背板标记](../../scripts/ps5-pro-io.svg) 生成。参考 [PlayStation 官方产品图](https://www.playstation.com/en-us/ps5/ps5-pro/) 的前脸、侧板与腰线，并对照 [TechRadar 背面照片](https://www.techradar.com/gaming/ps5-pro-review) 和 [GamesRadar 接口近照](https://www.gamesradar.com/hardware/ps5-pro-review/) 核对端口顺序。鳍片、插座内部和支架采用外观近似，不适用于装配。未使用第三方网格。
+两款 PS5 均由 [Blender 脚本](../../scripts/build-ps5.py) 和各自的 [Slim 标记](../../scripts/ps5-slim-io.svg) / [Pro 标记](../../scripts/ps5-pro-io.svg) 生成。轻薄光驱版按[官方发布图](https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/)重做光驱侧盖、吸入口和分体外壳。Pro 参考 [PlayStation 官方产品图](https://www.playstation.com/en-us/ps5/ps5-pro/) 的前脸、侧板与腰线，并对照 [TechRadar 背面照片](https://www.techradar.com/gaming/ps5-pro-review) 和 [GamesRadar 接口近照](https://www.gamesradar.com/hardware/ps5-pro-review/) 核对端口顺序。鳍片、插座内部和支架采用外观近似，不适用于装配。未使用第三方网格。
 
 运行 `npm run models:consoles -- sony-ps5-pro` 可单独重建，再用 `npm run models:consoles:previews -- sony-ps5-pro` 更新预览。需本地 Blender（已验证 5.2.1），可通过 `BLENDER_PATH` 指定可执行程序。每次重建都会覆盖 `output/consoles/` 中的同名中间文件，包括带可编辑倒角与布尔修改器的 `sony-ps5-pro.blend`。请另存手动修改的版本。发布时只使用压缩 GLB 和 WebP。
 

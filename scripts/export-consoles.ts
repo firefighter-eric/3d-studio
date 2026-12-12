@@ -27,14 +27,14 @@ const manifestFile = 'src/consoles/manifest.json'
 const manifest: Record<string, unknown> = only ? JSON.parse(await readFile(manifestFile, 'utf8')) : {}
 
 async function source(id: typeof CONSOLE_PRODUCTS[number]['id']) {
-  if (id === 'sony-ps5-pro') {
+  if (id === 'sony-ps5-pro' || id === 'sony-ps5-slim') {
     const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
     const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
     const dir = 'output/consoles'
     await mkdir(dir, { recursive: true })
-    await sharp('scripts/ps5-pro-io.svg').png().toFile(`${dir}/ps5-pro-io.png`)
+    await sharp(`scripts/${id.slice(5)}-io.svg`).png().toFile(`${dir}/${id}-io.png`)
     execFileSync(blender, ['--background', '--factory-startup', '--python-exit-code', '1',
-      '--python', 'scripts/build-ps5-pro.py', '--', dir], { stdio: 'inherit' })
+      '--python', 'scripts/build-ps5.py', '--', dir, id], { stdio: 'inherit' })
     return io.read(`${dir}/${id}.glb`)
   }
   const model = buildConsoleModel(id)
@@ -76,7 +76,7 @@ for (const product of CONSOLE_PRODUCTS) {
     bytes: output.length, triangles, meshes, materials: document.getRoot().listMaterials().length,
     dimensions: bounds.max.map((value, i) => value - bounds.min[i]), units: 'metres',
     sha256: createHash('sha256').update(output).digest('hex'), source: product.source,
-    technicalSource: product.technicalSource, referenceChecked: product.id === 'sony-ps5-pro' ? '2026-12-12' : '2026-09-07',
+    technicalSource: product.technicalSource, referenceChecked: product.brand === 'sony' ? '2026-12-12' : '2026-09-07',
     provenance: 'original exterior reconstruction', engineeringAccuracy: false,
   }
   console.log(`${product.name}: ${(output.length / 1048576).toFixed(2)} MB, ${triangles} triangles, ${meshes} meshes`)

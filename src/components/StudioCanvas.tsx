@@ -96,14 +96,14 @@ export function StudioLights({ shadows = false, product = false }: { shadows?: b
 const consoleViews: Record<ConsoleProductId, [number, number, number]> = {
   'microsoft-xbox-series-s': [-7, 2.6, 8.5],
   'microsoft-xbox-series-x': [-5, 7.5, 9.7],
-  'sony-ps5-slim': [5.8, 2.1, 10],
+  'sony-ps5-slim': [6.5, 1.68, 10.9],
   'sony-ps5-pro': [-7.5, 1.68, 10.25],
 }
 
 const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; spacecraft?: boolean; starship?: boolean; falconHeavy?: boolean; view?: SpacecraftView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, spacecraft = false, starship = false, falconHeavy = false, view = 'full', separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
-  const inspectPro = consoleId === 'sony-ps5-pro'
-  const minDistance = scene ? 12 : spacecraft ? 0.45 : inspectPro ? 2.4 : 5
+  const inspectPS5 = consoleId === 'sony-ps5-pro' || consoleId === 'sony-ps5-slim'
+  const minDistance = scene ? 12 : spacecraft ? 0.45 : inspectPS5 ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {
     if (!scene && !interactive) return
@@ -119,10 +119,10 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
     else if (consoleId) camera.position.set(...consoleViews[consoleId]).multiplyScalar(fit)
     else camera.position.set(...(car ? [6.5, 3.7, 9] : [4.8, 1.9, 10]) as [number, number, number]).multiplyScalar(fit)
     controls.current?.target.set(0, scene ? 0.7 : spacecraft && view === 'engines' ? -2.82 : spacecraft && view === 'upper' ? 1.75 + (separated ? 0.6 : 0) : spacecraft ? narrow ? separated ? 0.42 : 0.05 : separated ? -0.2 : -0.55 : 0, 0)
-    // Leave room for the floating controls below the Pro's ring stand.
-    if (inspectPro && controls.current) controls.current.target.y = -.55
+    // Leave room for the floating controls below the PS5 ring stand.
+    if (inspectPS5 && controls.current) controls.current.target.y = -.55
     controls.current?.update(); controls.current?.saveState(); invalidate()
-  }, [camera, invalidate, interactive, scene, car, spacecraft, starship, falconHeavy, view, separated, nvidiaId, consoleId, inspectPro, size.width, size.height])
+  }, [camera, invalidate, interactive, scene, car, spacecraft, starship, falconHeavy, view, separated, nvidiaId, consoleId, inspectPS5, size.width, size.height])
   useImperativeHandle(ref, () => ({
     reset() { controls.current?.reset(); invalidate() },
     zoom(direction) {
@@ -137,7 +137,7 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
       camera.position.copy(target).add(offset); controls.current?.update(); invalidate()
     },
   }), [camera, invalidate, scene, minDistance])
-  return <OrbitControls ref={controls} makeDefault enabled={interactive} autoRotate={autoRotate} autoRotateSpeed={0.6} enablePan={scene || spacecraft || inspectPro} enableDamping dampingFactor={0.08} minDistance={minDistance} maxDistance={scene ? 90 : 20} minPolarAngle={0.15} maxPolarAngle={scene ? Math.PI / 2.1 : Math.PI * 0.96} />
+  return <OrbitControls ref={controls} makeDefault enabled={interactive} autoRotate={autoRotate} autoRotateSpeed={0.6} enablePan={scene || spacecraft || inspectPS5} enableDamping dampingFactor={0.08} minDistance={minDistance} maxDistance={scene ? 90 : 20} minPolarAngle={0.15} maxPolarAngle={scene ? Math.PI / 2.1 : Math.PI * 0.96} />
 })
 
 function OrbitFloor({ y = -2.7 }: { y?: number }) {
