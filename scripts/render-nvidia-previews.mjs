@@ -30,7 +30,7 @@ const angles = {
   'nvidia-dgx-b300': { azimuth: 26, elevation: 18, fill: 0.78, exposure: 0.25 },
   'nvidia-b300-sxm': { azimuth: 24, elevation: 52, fill: 0.86, exposure: 0.94 },
   'nvidia-dgx-spark': { azimuth: 27, elevation: 18, fill: 0.89, exposure: 0.84 },
-  'nvidia-dgx-station': { azimuth: 24, elevation: 12, fill: 0.82, exposure: 0.50 },
+  'nvidia-dgx-station': { azimuth: -17, elevation: 7, fill: 0.9, exposure: 1.27 },
 }
 
 for (const id of ids) {

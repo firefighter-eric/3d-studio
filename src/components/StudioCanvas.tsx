@@ -117,7 +117,7 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
       else if (view === 'upper') camera.position.set(starship ? 3.2 : 2.2, 2.7, starship ? 3.9 : 4.5).multiplyScalar(fit)
       else camera.position.set(starship ? 6.8 : 4.8, 1.0, starship ? 8.6 : 10).multiplyScalar(fit * (separated ? narrow ? 1.6 : 1.4 : narrow ? 1.43 : 1.22))
     }
-    else if (nvidiaId) camera.position.set(...(isGeForceProductId(nvidiaId) ? [4.3, 3.2, 10] : nvidiaId === 'nvidia-b300-sxm' ? [4.8, 8, 9] : nvidiaId === 'nvidia-dgx-spark' ? [5.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-b300' ? [4.2, 4.2, 10] : [3.2, 1.6, 10.8]) as [number, number, number]).multiplyScalar(fit)
+    else if (nvidiaId) camera.position.set(...(isGeForceProductId(nvidiaId) ? [4.3, 3.2, 10] : nvidiaId === 'nvidia-b300-sxm' ? [4.8, 8, 9] : nvidiaId === 'nvidia-dgx-spark' ? [5.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-b300' ? [4.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-station' ? [-4.2, 1.35, 13.55] : [4.4, 1.6, 14.5]) as [number, number, number]).multiplyScalar(fit)
     else if (consoleId) camera.position.set(...consoleViews[consoleId]).multiplyScalar(fit)
     else if (phoneView === 'reverse') camera.position.set(-4.8, 1.9, -10).multiplyScalar(fit)
     else if (phoneView === 'camera') camera.position.set(1.7, 0.35, 3.55).multiplyScalar(fit).add(phoneCameraTarget)
@@ -125,6 +125,9 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
     controls.current?.target.set(0, scene ? 0.7 : spacecraft && view === 'engines' ? -2.82 : spacecraft && view === 'upper' ? 1.75 + (separated ? 0.6 : 0) : spacecraft ? narrow ? separated ? 0.42 : 0.05 : separated ? -0.2 : -0.55 : 0, 0)
     // Leave room for the floating controls below each console.
     if (consoleId && controls.current) controls.current.target.y = -.55
+    if (controls.current && (nvidiaId === 'nvidia-dgx-station' || nvidiaId?.endsWith('nvl72'))) {
+      controls.current.target.y = -.36
+    }
     if (phoneView === 'camera') controls.current?.target.copy(phoneCameraTarget)
     controls.current?.update(); controls.current?.saveState(); invalidate()
   }, [camera, invalidate, interactive, scene, car, spacecraft, starship, falconHeavy, view, phoneView, separated, nvidiaId, consoleId, size.width, size.height])

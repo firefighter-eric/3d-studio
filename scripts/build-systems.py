@@ -200,6 +200,111 @@ def spark():
     tag.location = Vector((0,.061,.00361))
 
 
+def honeycomb(part,x,y,z,cols,rows,pitch,sign=1):
+    # A folded hexagonal lip around a genuine opening.
+    for j in range(rows):
+        for i in range(cols-j%2):
+            cx = x+pitch*(i-(cols-1-j%2)/2)
+            cz = z+pitch*.866*(j-(rows-1)/2)
+            part.loft([[(cx+r*pitch*cos(a),y-d*sign,cz+r*pitch*sin(a))
+                        for a in (pi/6+k*pi/3 for k in range(6))]
+                       for r,d in [(.5774,.12),(.511,0),(.473,.29),(.473,1.8)]],loop=True)
+
+
+def screw(x,y,z,r=2.8):
+    shields.face(x,y,z,circle(r,20),-.93)
+    voids.face(x,y+.09,z,circle(r*.55,6),-.18)
+
+
+def iec(x,y,z):
+    path = [(-14,-10),(14,-10),(14,5),(9,10),(-9,10),(-14,5)]
+    inserts.loft([[(x+a*t,d,z+b*t) for a,b in path]
+                  for t,d in [(1.27,y-4),(1.27,y),(1,y),(1,y-4)]],loop=True)
+    voids.box(x,y-4,z,36,.46,25)
+    for j in (-1,0,1):
+        shields.box(x+j*8,y-2,z+(4 if not j else -3),1.4,3.73,5.6)
+
+
+def station():
+    # The front curves follow the black X-face in NVIDIA's presentation.
+    # The rear tray is illustrative since the OEM workstations differ.
+    body = finish('Station · midnight aluminium',(.037,.042,.054),.382,.68)
+    wing = finish('Station · titanium',(.192,.191,.206),.319,.82)
+    z0 = H/2+4
+    voids.face(0,-206,z0,rounded(W-3,H-11,26,18),406)
+    Part().box(0,-2,4.55,143,D-30,9.1).build('rubber-base',black,3.1,4)
+    bezel(Part(),0,z0,[(W,H-8,27,-186),(W,H-8,27,211),
+                       (W-5,H-13,24.5,211),(W-5,H-13,24.5,-186)]).build('station-shell',body,.64)
+    bezel(Part(),0,z0,[(W-.46,H-8.46,26.77,-215),(W-.46,H-8.46,26.77,-186.8),
+                       (W-10,H-18,22,-186.8),(W-10,H-18,22,-215)]).build('sculpted-front-rim',graphite,.96,4)
+    slats,wings,steps = Part(),Part(),Part()
+    for s in (-1,1):
+        path = [(s*x,z0+t*z) for t in (1,-1) for x,z in
+                [(77,88),(75,83),(9,14),(6,10),(4.7,6),(4,0)][::t] if x!=4 or t==1]
+        wings.face(0,-214.35,0,path,7.62)
+        # Each rolled shoulder meets a narrow central neck.
+        steps.loft([[(s*(x+dx),y,z0+z) for dx,y in [(-3.7,-214.9),(.2,-214.9),(.2,-206),(-3.7,-206)]]
+                    for x,z in [(76,99),(75,94),(72,88),(8,19),(4,14),(2,10),(1.7,4),
+                                (1.7,-4),(2,-10),(4,-14),(8,-19),(72,-88),(75,-94),(76,-99)]])
+        for i in range(47):
+            u = 18+i*4.19
+            half_width = min(73,4+(u-18)*.93)
+            if u>190:
+                half_width = 50+sqrt(max(0,23**2-(u-190)**2))
+            slats.loft([[(a,y,z0+s*(u+b)) for y,b in [(-213.6,.4),(-212.7,1.52),(-206,1.52),
+                                                       (-206,-1.47),(-212.98,-1.47),(-213.6,-.83)]]
+                        for a in (-half_width,half_width)])
+    slats.build('louvred-intakes',graphite,.28,3)
+    steps.build('continuous-x-reveal',black,.68,3)
+    wings.build('titanium-cheeks',wing,1.29,5)
+    text = label('diagonal-legend','DGX STATION',(-49.8,-214.38,z0+40),44,4.25,light,'front',.016)
+    text.rotation_euler[1] = radians(46)
+    word = label('station-wordmark','NVIDIA',(-80.05,-199,82),41,6.35,gold,'vertical')
+    word.rotation_euler[2] = -pi/2
+    # Rolled seams and finger lift on the removable side panels.
+    seams = Part()
+    for s in (-1,1):
+        for pos in (-179,200):
+            seams.box(s*79.95,pos,z0,.32,1.19,387)
+        for pos in (37,421):
+            seams.box(s*79.96,10,pos,.31,380,1.06)
+        seams.box(s*79.97,192,243,.42,8.2,68)
+    seams.build('door-seals',black,.098)
+    # The I/O shield and expansion blanks seat on a common return panel.
+    backing = Part().face(0,199.7,z0,rounded(155.5,437.5,24.7,12),4.58)
+    backing.box(-18.5,206.64,353,106.5,5.39,111)
+    backing.box(0,206.61,53,144,5.25,70.1)
+    backing.box(-17,207.13,265,85,5.7,14.1)
+    backing.box(1,204.68,165,140,1.26,142)
+    backing.build('rear-subframe',black,.41)
+    vent,slotted,carriers = Part(),Part(),Part()
+    honeycomb(vent,-18.5,211,353,16,19,6.35)
+    honeycomb(vent,-24,211,54,13,10,6.05)
+    for x in (-65,28):
+        for z in (306,401):
+            screw(x,212.1,z)
+    for i in range(7):
+        z = 106+i*19.86
+        carriers.box(1,207,z,138,4,18.89)
+        screw(62,210.3,z,2.45)
+        if i in (4,5):
+            for x in (-31,1,33):
+                port(None,x,214.7,z,'qsfp' if i==4 else 'hdmi')
+        else:
+            for j in range(17):
+                slotted.face(-50+j*6,209.13,z,rounded(3.58,11.88,1.75),-.42)
+    vent.build('psu-and-fan-grilles',graphite)
+    carriers.build('expansion-covers',graphite,.74)
+    slotted.build('slot-recesses',dark)
+    connections = Part().box(55,206,347,35.7,4,153).build('rear-io-shield',metal,.53)
+    cutouts = Part()
+    for j,kind in enumerate(['ethernet','ethernet','usb','usb','hdmi','type-c','type-c']):
+        port(cutouts,55,208,288+j*19,kind)
+    cut(connections,cutouts)
+    iec(47,214.9,53)
+    plate(-17,210,265,81)
+
+
 def deliver():
     for part,name,mat in [(inserts,'insulators',black),(shields,'socket-shields',metal),
                           (pins,'contact-fingers',mirror),(voids,'interior',dark),(lights,'activity',green)]:
@@ -228,6 +333,8 @@ def deliver():
 
 if model_id == 'nvidia-dgx-spark':
     spark()
+elif model_id == 'nvidia-dgx-station':
+    station()
 else:
     raise ValueError(model_id)
 deliver()

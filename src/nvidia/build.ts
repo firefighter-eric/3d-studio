@@ -256,45 +256,6 @@ function server(m: Mats) {
   return root
 }
 
-function station(m: Mats) {
-  const root = new T.Group()
-  box(root, [164, 12, 388], [0, 6, 0], m.black, 5)
-  box(root, [180, 437, 430], [0, 231.5, 0], m.shell, 10)
-  box(root, [172, 425, 5], [0, 231, 213], m.dark, 12)
-  for (const y of [132, 330]) {
-    box(root, [158, 184, 4], [0, y, 216], m.black, 20)
-    vents(root, 138, 158, [0, y, 218.1], m, 58)
-  }
-  const face = group(root, 'crossed-front-fascia')
-  // Broad triangular metal cheeks form the characteristic X around the vents.
-  for (const side of [-1, 1]) {
-    const shape = new T.Shape()
-    shape.moveTo(side * 84, 346); shape.lineTo(side * 5, 232); shape.quadraticCurveTo(0, 228, side * 5, 221); shape.lineTo(side * 84, 110); shape.closePath()
-    part(face, new T.ExtrudeGeometry(shape, { depth: 3, bevelEnabled: true, bevelSize: 1.5, bevelThickness: 1, bevelSegments: 2, steps: 1 }), m.shell, [0, 0, 219])
-  }
-  label(root, 'NVIDIA', [44, 9], [-65, 154, 223.5], '#30343b', '#c4b998', [0, 0, Math.PI / 2])
-  label(root, 'DGX STATION', [71, 8], [0, 433, 216.5], '#151b20', '#a5aca9')
-  for (const x of [-29, -10, 10, 29]) port(root, x < 0 ? 12 : 8, x < 0 ? 6 : 4, [x, 29, 217], m)
-  cylinder(root, 4.5, 1, [61, 30, 218], m.black, [Math.PI / 2, 0, 0]); box(root, [1, 3, .4], [61, 30, 219], m.green)
-  for (const side of [-1, 1]) {
-    const g = group(root, 'side-panel', [side * 90, 225, -2], [0, side * Math.PI / 2, 0])
-    box(g, [386, 382, .6], [0, 0, 0], m.dark, 8)
-    box(g, [380, 376, .7], [0, 0, .7], m.shell, 8)
-    vents(g, 90, 214, [-130, 1, 1.3], m, 46)
-    for (const x of [-181, 181]) for (const y of [-182, 182]) screw(g, [x, y, 1.4], m)
-  }
-  const rear = group(root, 'rear-connectivity-and-exhaust', [0, 0, -215.2], [0, Math.PI, 0])
-  box(rear, [157, 410, 1], [0, 230, 0], m.dark, 3)
-  for (const y of [245, 368]) fan(rear, 50, [0, y, 1], m)
-  for (let i = 0; i < 4; i++) port(rear, 11, 7, [-58, 242 + i * 20, 1], m)
-  for (const x of [-36, 0, 36]) port(rear, 21, 12, [x, 166, 1], m, [0, 0, 0], true)
-  for (let i = 0; i < 4; i++) vents(rear, 117, 10, [0, 100 + i * 14, 1], m, 2)
-  port(rear, 29, 22, [-46, 52, 1], m); vents(rear, 69, 44, [27, 52, 1], m, 9)
-  return root
-}
-
-// Collapse static detail geometry by material. Named assemblies remain in the
-// GLB for inspection, while thousands of screws/vents never become draw calls.
 function batchStatic(p: T.Object3D) {
   for (const child of [...p.children]) if (!(child instanceof T.Mesh)) batchStatic(child)
   const batches = new Map<T.Material, T.BufferGeometry[]>()
@@ -328,9 +289,9 @@ function batchStatic(p: T.Object3D) {
 }
 
 export function buildNvidiaModel(id: NvidiaProductId) {
-  if (nvidiaProduct(id).family === 'GPU' || id === 'nvidia-dgx-spark') throw new Error('Use the Blender generator for this model')
+  if (!id.endsWith('nvl72') && id !== 'nvidia-dgx-b300') throw new Error('Use the Blender generator for this model')
   const m = materials()
-  const model = id.endsWith('nvl72') ? rack(id, m) : id === 'nvidia-dgx-b300' ? server(m) : station(m)
+  const model = id.endsWith('nvl72') ? rack(id, m) : server(m)
   model.name = id
   batchStatic(model)
   model.scale.setScalar(.001)

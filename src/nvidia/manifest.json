@@ -90,20 +90,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-dgx-station": {
-    "bytes": 102552,
-    "triangles": 18080,
-    "meshes": 21,
-    "materials": 8,
+    "bytes": 225336,
+    "triangles": 77680,
+    "meshes": 19,
+    "materials": 10,
     "dimensions": [
-      0.18737797975540163,
-      0.45,
-      0.44436573953628544
+      0.16035999357700348,
+      0.44999998807907104,
+      0.42990000545978546
     ],
     "units": "metres",
-    "sha256": "ef5be473e1e04c1313ddc7351f8000f6ab9f7e882d86d9769bb2cedebf032206",
+    "sha256": "a47ec6e58f29a313147ff594ac63f10fbc9c0b16f50ba7b1b3b6e68a6fff184d",
     "source": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgx-station-development-guide/Intro.html",
-    "referenceChecked": "2026-09-06",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
