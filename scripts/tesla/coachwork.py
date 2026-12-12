@@ -164,7 +164,7 @@ class Body:
                 st.stroke('Shutline',[side(mix(self.wrap(y,1),y+shift,t**1.16)-22*sin(t*pi),mix(shoulder,self.base+119,t),1)
                                       for t in steps(0,1,54)],2.5)
             st.stroke('Shutline',[side(y,self.base+119,1) for y in steps(door-20,shut-585,80)],2.6)
-            handles = [post-210,shut-238]
+            handles = [post-154,post+148] if getattr(self.d, 'falcon', False) else [post-210,shut-238]
             if getattr(self.d, 'flush', False):
                 for y in handles:
                     z = self.section(y)[3]-134
