@@ -188,7 +188,7 @@ function port(p: T.Object3D, type: 'usb-a' | 'usb-c' | 'hdmi' | 'ethernet' | 'po
   }
 }
 
-function rearConnections(root: T.Object3D, xbox: boolean, w: number, h: number, d: number, m: Mats, pro = false) {
+function rearConnections(root: T.Object3D, xbox: boolean, w: number, h: number, d: number, m: Mats) {
   const p = group(root, 'rear-ports-and-exhaust', [0, 0, -d / 2 - 0.3], [0, Math.PI, 0])
   const panelWidth = xbox ? Math.min(w - 14, 126) : 44
   box(p, [panelWidth, h - 24, 1.2], [0, h / 2 + 2, 0], m.shellDark, 2.2, 3)
@@ -196,7 +196,7 @@ function rearConnections(root: T.Object3D, xbox: boolean, w: number, h: number, 
     box(p, [panelWidth - 8, 2.4, 0.7], [0, y, 0.72], m.black, 0.5, 2)
     for (const x of [-panelWidth * 0.28, 0, panelWidth * 0.28]) box(p, [1.1, 2.4, 0.85], [x, y, 0.9], m.grille)
   }
-  const y0 = pro ? 48 : 26
+  const y0 = 26
   port(p, 'power', [0, y0, 0.9], m)
   port(p, 'hdmi', [0, y0 + 23, 0.9], m)
   port(p, 'ethernet', [0, y0 + 47, 0.9], m)
@@ -379,15 +379,15 @@ const smoothstep = (e0: number, e1: number, x: number) => {
   return t * t * (3 - 2 * t)
 }
 
-function coverPoint(side: number, v: number, u: number, h: number, d: number, pro: boolean): V {
+function coverPoint(side: number, v: number, u: number, h: number, d: number): V {
   // Base width profile: gentle S-curve waist tapering inward at the middle and flaring softly at the collar
-  const collarFlare = (pro ? 11.5 : 10.5) * smoothstep(0.55, 1.0, v) ** 1.7 * (0.28 + 0.72 * u ** 1.6)
+  const collarFlare = 10.5 * smoothstep(0.55, 1.0, v) ** 1.7 * (0.28 + 0.72 * u ** 1.6)
   const waistTuck = -2.4 * Math.sin(Math.PI * v) * (0.45 + 0.55 * (1 - u))
   const crownCurve = 3.2 * Math.cos(v * Math.PI * 1.85) + 3.2 * Math.sin(Math.PI * u)
-  let x = (pro ? 35.0 : 32.0) + crownCurve + collarFlare + waistTuck
+  let x = 32.0 + crownCurve + collarFlare + waistTuck
 
   // Organic contoured optical drive bulge on the PS5 Slim right lower faceplate (zero step at split=0.57)
-  if (!pro && side === 1 && v < 0.564) {
+  if (side === 1 && v < 0.564) {
     const vNorm = v / 0.564
     const vProfile = Math.sin(vNorm * Math.PI) ** 1.35
     const uProfile = smoothstep(0.05, 0.34, u) * (1 - 0.15 * smoothstep(0.84, 1.0, u))
@@ -406,7 +406,7 @@ function coverPoint(side: number, v: number, u: number, h: number, d: number, pr
  * Builds a closed, smoothly chamfered double-curved faceplate shell.
  * Edges roll smoothly over 3 bevel rings instead of looking like sharp paperboard.
  */
-function coverGeometry(side: number, from: number, to: number, h: number, d: number, pro: boolean, inset = 0) {
+function coverGeometry(side: number, from: number, to: number, h: number, d: number, inset = 0) {
   const rows = Math.max(6, Math.ceil((to - from) * 44))
   const cols = 26
   const thickness = 3.2
@@ -422,7 +422,7 @@ function coverGeometry(side: number, from: number, to: number, h: number, d: num
     const edgePull = isOuterEdge ? 0.008 : 0
     const u = Math.min(1, Math.max(0, uRaw + (col === 0 ? edgePull : col === cols ? -edgePull : 0)))
     const v = Math.min(to, Math.max(from, vRaw + (row === 0 ? edgePull * (to - from) : row === rows ? -edgePull * (to - from) : 0)))
-    const p = coverPoint(side, v, u, h, d, pro)
+    const p = coverPoint(side, v, u, h, d)
     const offset = layerIdx === 0 ? inset : inset + thickness
     p[0] -= side * offset
     return [p, [uRaw, row / rows]]
@@ -463,7 +463,7 @@ function coverGeometry(side: number, from: number, to: number, h: number, d: num
   for (const [r, c] of boundary) {
     const u = c / cols
     const v = from + ((to - from) * r) / rows
-    const p = coverPoint(side, v, u, h, d, pro)
+    const p = coverPoint(side, v, u, h, d)
     p[0] -= side * (inset + thickness * 0.5)
     positions.push(...p)
     uv.push(u, r / rows)
@@ -490,14 +490,14 @@ function coverGeometry(side: number, from: number, to: number, h: number, d: num
   return geo
 }
 
-function playstation(id: ConsoleProductId, m: Mats) {
-  const pro = id === 'sony-ps5-pro'
+function slim(m: Mats) {
+  const id = 'sony-ps5-slim'
   const [, h, d] = consoleProduct(id).dimensions
   const root = new T.Group()
 
   // Glossy piano-black sculpted center core with smooth front-to-back arched crown
   const core = group(root, 'black-center-chassis')
-  const coreW = pro ? 48 : 42
+  const coreW = 42
   const coreD = d - 36
   const coreH = h - 36
   box(core, [coreW, coreH - 14, coreD], [0, 12 + (coreH - 14) / 2, -4], m.core, 8.5, 5)
@@ -518,26 +518,15 @@ function playstation(id: ConsoleProductId, m: Mats) {
   disc(base, 57, 1.2, [0, 3.9, -2], m.grille, [0, 0, 0], 80).scale.z = 1.18
   box(base, [44, 7.5, 76], [0, 7.2, -5], m.shellDark, 2.5, 3)
 
-  // Four split curved faceplates (upper gloss + lower matte on Slim; uniform matte + 3 black airflow slits on Pro)
-  const split = pro ? 0.53 : 0.57
+  // Four split curved faceplates (upper gloss + lower matte)
+  const split = 0.57
   for (const side of [-1, 1]) {
     const prefix = side < 0 ? 'left' : 'right'
-    part(group(root, `${prefix}-lower-white-cover`), coverGeometry(side, 0, split - 0.006, h, d, pro), m.white)
-    part(group(root, `${prefix}-upper-white-cover`), coverGeometry(side, pro ? 0.625 : split + 0.006, 1, h, d, pro), pro ? m.white : m.gloss)
+    part(group(root, `${prefix}-lower-white-cover`), coverGeometry(side, 0, split - 0.006, h, d), m.white)
+    part(group(root, `${prefix}-upper-white-cover`), coverGeometry(side, split + 0.006, 1, h, d), m.gloss)
 
-    if (pro) {
-      // Sculpted triple shark-gill airflow slits unique to PS5 Pro
-      for (let i = 0; i < 3; i++) {
-        const from = 0.53 + i * 0.032
-        part(group(root, `${prefix}-airflow-slit-${i + 1}`), coverGeometry(side, from, from + 0.019, h, d, true, 2.6), m.black)
-        if (i < 2) {
-          part(core, coverGeometry(side, from + 0.019, from + 0.032, h, d, true, 0.8), m.shellDark)
-        }
-      }
-    } else {
-      // Recessed glossy black accent stripe cleanly tucked inside the Slim split seam
-      part(core, coverGeometry(side, split - 0.005, split + 0.005, h, d, false, 3.2), m.black)
-    }
+    // Recessed glossy black accent stripe tucked inside the Slim split seam
+    part(core, coverGeometry(side, split - 0.005, split + 0.005, h, d, 3.2), m.black)
   }
 
   // Angled intake louvers tucked neatly into the gap + recessed ice-blue LED light guides
@@ -545,14 +534,13 @@ function playstation(id: ConsoleProductId, m: Mats) {
   for (const side of [-1, 1]) {
     for (let i = 0; i < 42; i++) {
       const v = 0.09 + (i / 41) * 0.84
-      if (pro && v > 0.52 && v < 0.63) continue
-      const p = coverPoint(side, v, 0.96, h, d, pro)
+      const p = coverPoint(side, v, 0.96, h, d)
       const fin = box(intake, [4.2, 1.15, 11.5], [p[0] - side * 5.2, p[1], p[2] - 8.5], m.grille, 0.25, 2)
       fin.rotation.x = 0.28
     }
     const ledPoints = Array.from({ length: 40 }, (_, i): V => {
       const v = 0.14 + (i / 39) * 0.78
-      const p = coverPoint(side, v, 0.985, h, d, pro)
+      const p = coverPoint(side, v, 0.985, h, d)
       return [p[0] - side * 4.8, p[1], p[2] - 2.6]
     })
     tube(intake, ledPoints, 0.72, m.blue, 64, 8)
@@ -565,15 +553,15 @@ function playstation(id: ConsoleProductId, m: Mats) {
   box(front, [2.2, 10.5, 1.0], [0, 32, frontZ + 0.4], m.metal, 0.7, 2)
 
   // PS5 Slim sculpted optical drive slot & eject button nested organically into the right lower bulge
-  if (!pro) {
+  {
     const drive = group(root, 'slim-optical-drive-opening')
     const fascia = new T.Shape()
-    const low = coverPoint(1, 0.012, 1, h, d, false)
-    const high = coverPoint(1, 0.562, 1, h, d, false)
+    const low = coverPoint(1, 0.012, 1, h, d)
+    const high = coverPoint(1, 0.562, 1, h, d)
     fascia.moveTo(coreW / 2 - 1, low[1])
     fascia.lineTo(low[0] - 1.4, low[1])
     for (let i = 1; i <= 40; i++) {
-      const p = coverPoint(1, 0.012 + (i / 40) * 0.55, 1, h, d, false)
+      const p = coverPoint(1, 0.012 + (i / 40) * 0.55, 1, h, d)
       fascia.lineTo(p[0] - 1.4, p[1])
     }
     fascia.lineTo(coreW / 2 - 1, high[1])
@@ -582,7 +570,7 @@ function playstation(id: ConsoleProductId, m: Mats) {
     const verts = fasciaGeo.getAttribute('position')
     for (let i = 0; i < verts.count; i++) {
       const vEst = Math.max(0.01, Math.min(0.56, (verts.getY(i) - 11) / (h - 15)))
-      verts.setZ(i, verts.getZ(i) + coverPoint(1, vEst, 1, h, d, false)[2] - 2.1)
+      verts.setZ(i, verts.getZ(i) + coverPoint(1, vEst, 1, h, d)[2] - 2.1)
     }
     fasciaGeo.computeVertexNormals()
     part(drive, fasciaGeo, m.white)
@@ -590,21 +578,21 @@ function playstation(id: ConsoleProductId, m: Mats) {
     // Deep curved optical disc slot following the front bulge contour
     const slotPts = Array.from({ length: 32 }, (_, i): V => {
       const v = 0.13 + (i / 31) * 0.31
-      const p = coverPoint(1, v, 1, h, d, false)
+      const p = coverPoint(1, v, 1, h, d)
       return [p[0] - 10.5, p[1], p[2] + 0.65]
     })
     tube(drive, slotPts, 1.35, m.black, 48, 8)
-    const ejectPt = coverPoint(1, 0.1, 1, h, d, false)
+    const ejectPt = coverPoint(1, 0.1, 1, h, d)
     box(drive, [2.0, 6.2, 1.0], [ejectPt[0] - 10.5, ejectPt[1], ejectPt[2] + 0.6], m.metal, 0.6, 2)
   }
 
   // Subtle etched-look brand markings on the front center spine and upper faceplate
   const badge = group(root, 'console-brand-markings')
-  const markPos = coverPoint(1, 0.85, 0.58, h, d, pro)
+  const markPos = coverPoint(1, 0.85, 0.58, h, d)
   textMark(badge, 'PS5', [24, 6.4], [markPos[0] + 0.65, markPos[1], markPos[2]], '#929aa0', [0, Math.PI / 2, 0])
   textMark(badge, 'SONY', [18, 3.6], [0, coreH - 14, frontZ + 0.35], '#7e8891')
 
-  rearConnections(root, false, coreW, h - 12, d - 28, m, pro)
+  rearConnections(root, false, coreW, h - 12, d - 28, m)
   return root
 }
 
@@ -630,9 +618,9 @@ function batch(root: T.Object3D) {
   }
 }
 
-export function buildConsoleModel(id: ConsoleProductId) {
+export function buildConsoleModel(id: Exclude<ConsoleProductId, 'sony-ps5-pro'>) {
   const m = materials()
-  const root = id === 'microsoft-xbox-series-x' ? seriesX(m) : id === 'microsoft-xbox-series-s' ? seriesS(m) : playstation(id, m)
+  const root = id === 'microsoft-xbox-series-x' ? seriesX(m) : id === 'microsoft-xbox-series-s' ? seriesS(m) : slim(m)
   root.name = id
   batch(root)
   root.scale.setScalar(0.001)

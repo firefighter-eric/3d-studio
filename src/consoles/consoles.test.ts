@@ -1,3 +1,4 @@
+import { Float32BufferAttribute, BufferGeometry, Mesh, Raycaster, Vector3 } from 'three'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
@@ -70,4 +71,35 @@ for (const product of CONSOLE_PRODUCTS) test(`${product.name}: shipped GLB and p
   } else assert.ok(nodes.some(node => node.getName() === (product.id.endsWith('-x') ? 'concave-green-top-vent' : 'circular-side-cooling-grille')))
   const preview = await sharp(`public${consolePreviewUrl(product.id)}`).metadata()
   assert.equal(preview.width, 900); assert.equal(preview.height, 600)
+})
+
+test('PS5 Pro body fits the physical envelope independently of its stand and exposes both USB-C sockets', async () => {
+  const doc = await io.read('public/models/consoles/sony-ps5-pro.glb')
+  const nodes = doc.getRoot().listNodes()
+  const covers = nodes.filter(node => node.getName().endsWith('-white-cover')).map(getBounds)
+  assert.equal(covers.length, 4)
+  const dimensions = CONSOLE_PRODUCTS.find(product => product.id === 'sony-ps5-pro')!.dimensions
+  dimensions.forEach((mm, axis) => {
+    const span = Math.max(...covers.map(b => b.max[axis])) - Math.min(...covers.map(b => b.min[axis]))
+    assert.ok(Math.abs(span * 1000 - mm) < 2, `body axis ${axis} in millimetres`)
+  })
+
+  // Probe the actual delivered geometry, including any chassis in front of the sockets.
+  const meshes = nodes.flatMap(node => (node.getMesh()?.listPrimitives() ?? []).map(primitive => {
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(primitive.getAttribute('POSITION')!.getArray()!, 3))
+    geometry.setIndex(Array.from(primitive.getIndices()!.getArray()!))
+    const mesh = new Mesh(geometry)
+    mesh.name = node.getName()
+    mesh.matrixWorld.fromArray(node.getWorldMatrix())
+    return mesh
+  }))
+  const frontHit = (x: number, y: number) => new Raycaster(
+    new Vector3(x / 1000, y / 1000, .2), new Vector3(0, 0, -1),
+  ).intersectObjects(meshes, false)[0]?.object.name
+  for (const y of [101, 121]) {
+    assert.equal(frontHit(0, y), 'socket-insulators')
+    assert.equal(frontHit(4, y), 'front-piano-black')
+  }
+  assert.equal(frontHit(0, 41), 'power-switch')
 })

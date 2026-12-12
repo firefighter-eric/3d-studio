@@ -1,5 +1,7 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
@@ -19,13 +21,32 @@ Object.defineProperty(globalThis, 'FileReader', { value: NodeFileReader, configu
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   'draco3d.decoder': await draco3d.createDecoderModule(), 'draco3d.encoder': await draco3d.createEncoderModule(),
 })
-const manifest: Record<string, unknown> = {}
+const only = process.argv[2]
+if (only && !CONSOLE_PRODUCTS.some(p => p.id === only)) throw new Error(`Unknown console: ${only}`)
+const manifestFile = 'src/consoles/manifest.json'
+const manifest: Record<string, unknown> = only ? JSON.parse(await readFile(manifestFile, 'utf8')) : {}
+
+async function source(id: typeof CONSOLE_PRODUCTS[number]['id']) {
+  if (id === 'sony-ps5-pro') {
+    const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
+    const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
+    const dir = 'output/consoles'
+    await mkdir(dir, { recursive: true })
+    await sharp('scripts/ps5-pro-io.svg').png().toFile(`${dir}/ps5-pro-io.png`)
+    execFileSync(blender, ['--background', '--factory-startup', '--python-exit-code', '1',
+      '--python', 'scripts/build-ps5-pro.py', '--', dir], { stdio: 'inherit' })
+    return io.read(`${dir}/${id}.glb`)
+  }
+  const model = buildConsoleModel(id)
+  const raw = await new GLTFExporter().parseAsync(model, { binary: true }) as ArrayBuffer
+  return io.readBinary(new Uint8Array(raw))
+}
+
 await mkdir('public/models/consoles', { recursive: true })
 for (const product of CONSOLE_PRODUCTS) {
+  if (only && product.id !== only) continue
   consoleMarkings.clear()
-  const model = buildConsoleModel(product.id)
-  const raw = await new GLTFExporter().parseAsync(model, { binary: true }) as ArrayBuffer
-  const document = await io.readBinary(new Uint8Array(raw))
+  const document = await source(product.id)
   for (const material of document.getRoot().listMaterials()) {
     const svg = consoleMarkings.get(material.getName())
     if (!svg) continue
@@ -55,9 +76,9 @@ for (const product of CONSOLE_PRODUCTS) {
     bytes: output.length, triangles, meshes, materials: document.getRoot().listMaterials().length,
     dimensions: bounds.max.map((value, i) => value - bounds.min[i]), units: 'metres',
     sha256: createHash('sha256').update(output).digest('hex'), source: product.source,
-    technicalSource: product.technicalSource, referenceChecked: '2026-09-07',
+    technicalSource: product.technicalSource, referenceChecked: product.id === 'sony-ps5-pro' ? '2026-12-12' : '2026-09-07',
     provenance: 'original exterior reconstruction', engineeringAccuracy: false,
   }
   console.log(`${product.name}: ${(output.length / 1048576).toFixed(2)} MB, ${triangles} triangles, ${meshes} meshes`)
 }
-await writeFile('src/consoles/manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+await writeFile(manifestFile, JSON.stringify(manifest, null, 2) + '\n')

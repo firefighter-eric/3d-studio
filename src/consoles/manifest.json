@@ -54,20 +54,20 @@
     "engineeringAccuracy": false
   },
   "sony-ps5-pro": {
-    "bytes": 255272,
-    "triangles": 75944,
-    "meshes": 28,
+    "bytes": 381336,
+    "triangles": 105348,
+    "meshes": 27,
     "materials": 11,
     "dimensions": [
-      0.13139999389648438,
-      0.39849999995231633,
-      0.21099984741210936
+      0.17399999499320984,
+      0.3944602906703949,
+      0.2154182717204094
     ],
     "units": "metres",
-    "sha256": "25dc22498f738d841f53da22c54c06962d1a5b28bb3dc8d6c89ebac58a7847f1",
+    "sha256": "b1c721b14cbcc7fe0c86fa5f6ca00f35bbf7570e5c69b5c5e631ba82ee64b89e",
     "source": "https://www.playstation.com/en-us/ps5/ps5-pro/",
     "technicalSource": "https://blog.playstation.com/2025/04/21/playstation-5-pro-teardown-an-inside-look-at-the-most-advanced-playstation-console-to-date/",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   }

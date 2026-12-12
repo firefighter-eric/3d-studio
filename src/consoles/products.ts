@@ -34,8 +34,8 @@ export const CONSOLE_PRODUCTS = [
   },
   {
     id: 'sony-ps5-pro', name: 'PS5 Pro', brand: 'sony', brandName: 'Sony', family: 'PlayStation',
-    edition: 'Pro · 数字版', description: '三道散热叶片，刻下 Pro 的轮廓。',
-    detail: 'PS5 Pro 数字版外观重建。修长的白色双侧面板与中央三道黑色散热开缝相接，配有前后接口、百叶风道和蓝色灯带，附展示用底座。',
+    edition: 'Pro · 数字版', description: '白色曲面侧板之间，三道独立散热鳍沿机身展开。',
+    detail: 'PS5 Pro 数字版外观重建。四片白色曲面外壳包裹内凹顶盖，两侧各有三道独立散热鳍。蓝色灯带沿中框延伸，前置双 USB-C 和背面接口均可放大查看。附环形展示底座。',
     features: ['PS5 Pro', '三道散热开缝', '数字版', '双前置 USB-C'],
     aliases: ['PS5', 'PS 5', 'PlayStation 5', 'Play Station', '索尼', 'Pro', '增强版', '数字版'],
     appearance: '白色修长机身 · 三道黑色散热开缝', dimensions: [89, 388, 216],
