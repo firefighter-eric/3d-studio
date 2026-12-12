@@ -24,6 +24,14 @@ export const TESLA = [
     track: [1690, 1690], clearance: 126, tires: [[255, 45, 19], [285, 40, 19]],
     source: 'https://www.tesla.com/ownersmanual/models/en_us/GUID-91E5877F-3CD2-4B3B-B2B8-B5DB4A6C0A05.html',
   },
+  {
+    id: 'tesla-model-x', name: 'Model X', edition: '双电机 · 中等悬架高度',
+    description: '银灰色 SUV。前风挡向上延伸至车顶，鹰翼门以闭合姿态展示，后扰流板横跨尾窗下沿。',
+    features: ['20 英寸轮组', '全景风挡', '鹰翼门轮廓'],
+    length: 5057, width: 1999, mirrors: 2271, height: 1680, wheelbase: 2965, front: 988,
+    track: [1705, 1710], clearance: 166, tires: [[265, 45, 20], [275, 45, 20]],
+    source: 'https://www.tesla.com/ownersmanual/modelx/en_us/GUID-91E5877F-3CD2-4B3B-B2B8-B5DB4A6C0A05.html',
+  },
 ] as const
 
 export type TeslaId = typeof TESLA[number]['id']
