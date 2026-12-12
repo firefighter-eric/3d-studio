@@ -84,6 +84,7 @@ def label(name,text,center,w,h,mat,orientation='front',bold=.025):
     obj.location = Vector(center)/1000
     obj.dimensions = Vector({'front':(w,.17,h),'vertical':(h,.17,w),'back':(w,.17,h),
                              'top':(w,h,.17),'reverse':(w,h,.17),'bottom':(w,h,.17)}[orientation])/1000
+    return obj
 
 
 def badge(x,y,z,w=36):
@@ -127,7 +128,7 @@ def pcb(end,level,bridge=True):
 def bracket(slot_count,usb=False):
     # Sketch of the stamped metal flange in the YZ plane, including locating toes.
     w = 20*slot_count-1.6
-    h = 107
+    h = height+8 if slot_count==3 else 107
     z0 = height-h-1
     flange = Part().box(-1,0,z0+h/2,1.3,w,h)
     tabs = Part()
@@ -152,18 +153,25 @@ def bracket(slot_count,usb=False):
         shadows.box(7,port_y,z,1,7.5,18)
         for j in range(10):
             brass.box(2.8,port_y+.49,z+(j-4.5)*(.55 if kind=='usb' else 1.1),4,.09,.32)
-    for i in range(4 if slot_count==2 else 7):
-        for j in range(25):
-            y = -w/2+4+i*6.15
-            z = z0+4+3.93*j
-            flip = 1 if (i+j)%2 else -1
-            side(holes,-3,y,z,[(flip*u,v) for u,v in [(-2.58,-3.01),(-2.58,3.01),(2.58,0)]],5)
+    if slot_count==3:
+        side(holes,-3,-5.4,z0+53,rounded(w-17,85,2.3),5)
+        for y in (-21,10):
+            for z in (z0+6,z0+100):
+                side(hardware,-1.91,y,z,circle(2,24),1)
+                side(heads,-1.97,y,z,circle(.93,6),.18)
+    else:
+        for i in range(4):
+            for j in range(25):
+                y = -w/2+4+i*6.15
+                z = z0+4+3.93*j
+                flip = 1 if (i+j)%2 else -1
+                side(holes,-3,y,z,[(flip*u,v) for u,v in [(-2.58,-3.01),(-2.58,3.01),(2.58,0)]],5)
     cut(obj,holes)
     holes = Part()
     for j in range(slot_count):
         flat(holes,-8.6,w/2-9.6-20*j,height-4,circle(2.2,20),6)
     cut(flange_tabs,holes)
-    shadows.box(4,-6,z0+h*.5,1,w-13,h-2)
+    shadows.box(14 if slot_count==3 else 4,-6,z0+h*.5,1,w-13,h-2)
 
 
 def power(start,level,groups,modern=False,sense=False):
@@ -422,10 +430,149 @@ def turing_cooler():
     badge(44,20,mid)
 
 
+
+def flow_outline(inset,right=False,bend=14):
+    # Rounded pentagons share a tangent at the waist. Offset their diagonal
+    # edges along the normal so the two metallic loops keep a constant width.
+    m = length/2
+    tip = m+.95-inset*sqrt(2)
+    h = mid-inset
+    corners = [(inset,-h,bend),(tip-h,-h,bend*.58),(tip,0,6),
+               (tip-h,h,bend*.58),(inset,h,bend)]
+    path = []
+    for i,(x,z,r) in enumerate(corners):
+        def step(j):
+            a,b,_ = corners[j%5]
+            d = sqrt((a-x)**2+(b-z)**2)
+            return (a-x)*r/d,(b-z)*r/d
+        ax,az = step(i-1)
+        bx,bz = step(i+1)
+        for k in range(13):
+            t = k/12
+            u = x+ax*(1-t)**2+bx*t*t
+            v = z+az*(1-t)**2+bz*t*t
+            path.append((length-u if right else u,mid+v))
+    return path
+
+
+def loops(material,rail,bend):
+    # Milled faces on both sides of the die-cast perimeter.
+    frame = Part()
+    for side in (False,True):
+        def path(inset,y):
+            return [(x,y,z) for x,z in flow_outline(inset,side,bend-inset*.34)]
+        for sign in (-1,1):
+            frame.loft([path(a,sign*(half-d)) for a,d in
+                        [(0,2),(.3,1.16),(1,.35),(1.6,0),(rail-.77,0),
+                         (rail,.7),(rail,4.1),(rail-.5,4.5),(.5,4.5),(0,4)]],loop=True)
+    for sign in (-1,1):
+        frame.face(length/2,sign*(half-.21),mid,[(-6.3,0),(0,5.4),(6.3,0),(0,-5.4)],-sign*5)
+    frame.build('crossed-perimeter-rails',material)
+    # Cap the long edges while leaving both ends of the centre bank exposed.
+    walls = Part()
+    for side in (False,True):
+        for s in (-1,1):
+            for i in range(19):
+                t = i*pi/36
+                a = bend+1-(bend-1.4)*sin(t)
+                b = mid-bend+(bend-1.4)*cos(t)
+                if i==0:
+                    section = []
+                    for u in (length/2-mid-3,bend+1):
+                        section.append([(length-u if side else u,y,mid+s*(mid-d))
+                                        for d,y in [(1.4,-half+3),(1.4,half-3),(4,half-3),(4,-half+3)]])
+                    continue
+                section.append([(length-a-d*sin(t) if side else a+d*sin(t),y,mid+s*(b-d*cos(t)))
+                                for d,y in [(0,-half+3),(0,half-3),(2.6,half-3),(2.6,-half+3)]])
+            walls.loft(section)
+    walls.box(length-2.4,0,mid,2.18,depth-6,height-2*bend+1)
+    walls.build('curved-end-bands',material,.33,2)
+
+
+def chevrons(part,right,low,high,pitch,thickness):
+    # Clip a field of folded diagonal fins to the inner rail contour.
+    # On each half, z = x - intercept measured from the outer short edge.
+    for k in range(int(length/pitch)):
+        b = k*pitch-mid
+        lo = max(5,b)
+        hi = min(b+mid-5,(length/2-5+b)*.5)
+        if hi-lo < 1.3:
+            continue
+        for s in (-1,1):
+            part.loft([[(length-u if right else u,y,mid+s*(u-b+d))
+                       for d,y in [(-thickness,low),(thickness,low),(thickness,high),(-thickness,high)]]
+                       for u in (lo,hi)])
+
+
+def centre_fins(part,offset):
+    # Clip sloped blades to the waist, clearing the power socket at the top.
+    for s in (-1,1):
+        z1 = mid-.96
+        for i in range(66):
+            end = (i-32.5)*1.76
+            slope = .68*s
+            intercept = end-slope*z1
+            z0 = max((intercept+4)/(1-slope),(4-intercept)/(1+slope))
+            if z1-z0 < .62:
+                continue
+            back = half-4
+            if s>0 and abs(length/2+end-offset)<17:
+                back = half-18
+            part.loft([[(length/2+intercept+slope*z+dx,y,mid+s*z) for dx,y in
+                        [(-.23,-half+1),(.23,-half+1),(.23,back),(-.23,back)]] for z in (z0,z1)])
+
+
+def ampere():
+    pcb(182,24,False)
+    bracket(3)
+    power(155,19,[6],True)
+    Part().face(62,20.8,height,[(-43,-5),(-43,2.5),(42,2.5),(42,-5)],5).build('nvlink-bridge',black,.5)
+    for i in range(56):
+        brass.box(31+i*1.12,20.68,height+.49,.77,.31,3.4)
+
+    champagne = finish('Ampere · champagne alloy',(.58,.51,.445),.265,.89)
+    loops(champagne,4.95,15)
+    axial(64,55,9,'intake')
+    axial(length-64,55,9,'exhaust',True)
+    fins = Part()
+    for i in range(66):
+        z = 5+i*1.75
+        end = length/2-abs(z-mid)-6.5
+        fins.box(end/2+1,-.7,z,end-2,30.5,.39)
+    fins.build('horizontal-blower-fins',fin,.08,2)
+    # The top layer of the left fin bank is interrupted by a circular fan well.
+    webs = Part()
+    for i in range(62):
+        z = 5+i*1.85
+        ext = sqrt(max(0,57.66**2-(z-mid)**2))
+        for lo,hi in [(5,64-ext),(64+ext,length/2-abs(z-mid)-5.1)]:
+            if hi-lo>.7:
+                webs.box((lo+hi)/2,-21.7,z,hi-lo,14,.41)
+    webs.build('ampere-inlet-surround',graphite,.065,2)
+    cooling = Part()
+    chevrons(cooling,True,-half+1,half-15,2.37,.27)
+    cooling.build('ampere-herringbone-exhaust',fin,.07,2)
+    banks = Part()
+    centre_fins(banks,165)
+    banks.build('central-fin-banks',graphite,.09,2)
+    # Seam at the leading edge of the short PCB, with one continuous reverse plate.
+    cover = Part().face(0,half-4.8,0,flow_outline(4.85),4.14)
+    for s in (-1,1):
+        cover.face(length/2,half-4.8,mid,[(0,s*5),(-54,s*(mid-.9)),(54,s*(mid-.9))],3.35)
+    plate = cover.build('ampere-reverse-shield',graphite,.24,2)
+    cut(plate,Part().box(165,25,height,25,16,19))
+    model = label('reverse-model','RTX 3090',(68,half-.6,mid),64,10,nickel,'back',.018)
+    model.rotation_euler[1] = pi
+    badge(58,half-.51,mid-36,31)
+    label('edge-legend','GEFORCE RTX',(262,.6,height-1.35),74,9.8,edge,'top',.016)
+
+
 if pascal:
     pascal_cooler()
 elif model_id == 'nvidia-rtx-2080-ti':
     turing_cooler()
+elif model_id == 'nvidia-rtx-3090':
+    ampere()
 else:
     raise ValueError(model_id)
 deliver()

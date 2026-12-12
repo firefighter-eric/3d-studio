@@ -139,3 +139,19 @@ test('RTX 2080 Ti has two exposed 13-blade rotors and a fifth USB-C aperture', a
   assert.equal(hit([-200, 104.5, -13], [1, 0, 0]), 'socket-inserts')
   assert.equal(hit([0, 66, 150], [0, 0, -1]), 'turing-black-waist')
 })
+
+async function checkOpposedFans(id: 'nvidia-rtx-3090' | 'nvidia-rtx-4090', blades: number) {
+  const { hit, nodes } = await inspectGpu(id)
+  for (const [face, sign] of [['intake', 1], ['exhaust', -1]] as const) {
+    const fan = nodes.find(node => node.getName() === 'axial-' + face)!
+    assert.equal(fan.getExtras().blades, blades)
+    const [x, y] = fan.getWorldTranslation().map(v => v * 1000)
+    assert.equal(hit([x, y, sign * 150], [0, 0, -sign]), 'motor-cap-' + face)
+    assert.equal(hit([x + 29, y, sign * 150], [0, 0, -sign]), 'axial-' + face)
+  }
+  for (let i = 0; i < 4; i++) assert.equal(hit([-200, 24.5 + 20 * i, -23], [1, 0, 0]), 'socket-inserts')
+  assert.ok(Math.abs(nvidiaModelInfo(id).dimensions[2] * 1000 - 61) < 1)
+}
+
+test('RTX 3090 retains opposite nine-blade fans and open triple-slot I/O', () =>
+  checkOpposedFans('nvidia-rtx-3090', 9))

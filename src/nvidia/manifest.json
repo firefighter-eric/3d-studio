@@ -144,20 +144,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-3090": {
-    "bytes": 222080,
-    "triangles": 47054,
-    "meshes": 32,
+    "bytes": 324472,
+    "triangles": 108648,
+    "meshes": 28,
     "materials": 11,
     "dimensions": [
-      0.31500000607967377,
-      0.1500999984741211,
-      0.06691000175476075
+      0.3229704909026623,
+      0.14430000633001328,
+      0.061000000685453415
     ],
     "units": "metres",
-    "sha256": "6357cfe655a925072eb7d1cc9a794d47bd708cd778842ff8938774c2689cfbd3",
+    "sha256": "9effd28ea92ffce8239356be60ab0d8f521e51bea9192ed31918920a52c2417b",
     "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/",
     "technicalSource": "https://www.nvidia.com/en-us/geforce/news/introducing-rtx-30-series-graphics-cards/",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
