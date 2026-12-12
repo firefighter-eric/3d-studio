@@ -9,7 +9,7 @@ import { dedup, draco, getBounds, prune, weld } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import { buildNvidiaModel, nvidiaLabels } from '../src/nvidia/build.ts'
-import { NVIDIA_PRODUCTS, isGeForceProductId, isNvidiaProductId } from '../src/nvidia/products.ts'
+import { NVIDIA_PRODUCTS, isNvidiaProductId } from '../src/nvidia/products.ts'
 
 class NodeFileReader {
   result: ArrayBuffer | null = null
@@ -50,7 +50,7 @@ for (let y=0;y<tileSize;y++) for (let x=0;x<tileSize;x++) {
 }
 const pngTile = (pixels: Buffer) => sharp(pixels,{raw:{width:tileSize,height:tileSize,channels:3}}).png().toBuffer()
 const [porousImage, porousNormal] = await Promise.all([pngTile(colorPixels),pngTile(normalPixels)])
-const blenderModels = new Set<string>(['nvidia-gtx-1080-ti', 'nvidia-rtx-2080-ti', 'nvidia-rtx-3090', 'nvidia-rtx-4090'])
+const blenderModels = new Set<string>(['nvidia-gtx-1080-ti', 'nvidia-rtx-2080-ti', 'nvidia-rtx-3090', 'nvidia-rtx-4090', 'nvidia-rtx-5090'])
 
 async function source(product: typeof NVIDIA_PRODUCTS[number]) {
   if (blenderModels.has(product.id)) {
@@ -107,7 +107,7 @@ for (const product of products) {
     bytes: output.length, triangles, meshes, materials: document.getRoot().listMaterials().length,
     dimensions: bounds.max.map((v, i) => v - bounds.min[i]), units: 'metres',
     sha256: createHash('sha256').update(output).digest('hex'), source: product.source,
-    technicalSource: product.technicalSource, referenceChecked: blenderModels.has(product.id) ? '2026-12-12' : isGeForceProductId(product.id) ? '2026-09-07' : '2026-09-06',
+    technicalSource: product.technicalSource, referenceChecked: blenderModels.has(product.id) ? '2026-12-12' : '2026-09-06',
     provenance: 'original exterior reconstruction', engineeringAccuracy: false,
   }
   console.log(`${product.name}: ${(output.length / 1048576).toFixed(2)} MB, ${Math.round(triangles)} triangles, ${meshes} meshes`)

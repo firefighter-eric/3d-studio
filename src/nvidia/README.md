@@ -18,6 +18,8 @@ RTX 3090 按 [NVIDIA 公版](https://www.nvidia.com/en-us/geforce/graphics-cards
 
 RTX 4090 参照 [NVIDIA Ada 公版](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/) 与 ServeTheHome 的正面和挡板照片，重建七叶连环扇、分段排风窗、加宽钛色边框和带四个信号触点的供电座。风道与灯条为外观近似。
 
+RTX 5090 参照 [NVIDIA Blackwell 公版](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) 和 TechPowerUp 多角度拆解照片。双槽框架内分别制作两个同面进风口、弯曲贯通鳍片、三段板件和内倾供电插座。板件边缘、倾角与鳍片曲率为近似。
+
 Blender 脚本以毫米建模，在 `output/nvidia/<型号 ID>.blend` 保留可编辑部件和布尔切削工具。再次导出会覆盖同名文件，手工修改请另存。可用 `BLENDER_PATH` 指定可执行程序，已用 Blender 5.2.1 验证。
 
 ```sh

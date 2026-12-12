@@ -168,3 +168,18 @@ test('RTX 4090 uses seven linked blades on each face and four bracket exhaust wi
     assert.equal(hit([-200, 35.5 + 21 * i, 6], [1, 0, 0]), 'io-bracket-and-display-ports')
   }
 })
+
+test('RTX 5090 exposes two rear fin banks, both front fans and the recessed power socket', async () => {
+  const { hit, nodes } = await inspectGpu('nvidia-rtx-5090')
+  for (const side of ['left', 'right']) {
+    const fan = nodes.find(n => n.getName() === 'axial-' + side)!
+    const [x, y] = fan.getWorldTranslation().map(v => v * 1000)
+    assert.equal(fan.getExtras().blades, 7)
+    assert.equal(hit([x, y, 150], [0, 0, -1]), 'motor-cap-' + side)
+    assert.equal(hit([x + 29, y, 150], [0, 0, -1]), 'axial-' + side)
+    assert.equal(hit([x, y, -150], [0, 0, 1]), 'through-fins-' + side)
+  }
+  assert.equal(hit([22, 200, 0], [0, -1, 0]), 'power-connectors')
+  assert.equal(hit([5, 200, 0], [0, -1, 0]), 'slotted-spine')
+  for (let i = 0; i < 4; i++) assert.equal(hit([-200, 24.5 + 20 * i, -13], [1, 0, 0]), 'socket-inserts')
+})

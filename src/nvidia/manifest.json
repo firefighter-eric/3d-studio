@@ -180,20 +180,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-5090": {
-    "bytes": 204048,
-    "triangles": 43278,
+    "bytes": 281528,
+    "triangles": 89348,
     "meshes": 30,
-    "materials": 11,
+    "materials": 12,
     "dimensions": [
-      0.30600000607967376,
-      0.1490999984741211,
-      0.045799999237060546
+      0.31397048477083445,
+      0.1408855840563774,
+      0.03999999910593033
     ],
     "units": "metres",
-    "sha256": "d083100164d5eb77a2ccc7fcb50c90ed32ab5c960f8af5eb6f80c375d27743e2",
+    "sha256": "b6ebb0439ef498427a021852e3f216362e7d0abd3837a2401c463a62607b0b96",
     "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
     "technicalSource": "https://www.nvidia.com/content/geforce-gtx/geforce-rtx-5090-user-guide-r2.pdf",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   }
