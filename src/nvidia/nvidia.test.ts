@@ -258,3 +258,13 @@ async function checkRack(id: 'nvidia-gb200-nvl72' | 'nvidia-gb300-nvl72') {
 
 test('GB200 NVL72 retains the 10/9/8 tray order and two banks of four power shelves', () =>
   checkRack('nvidia-gb200-nvl72'))
+
+test('GB300 NVL72 exposes smooth NVLink covers, a left air inlet and both FD83 couplings', async () => {
+  await checkRack('nvidia-gb300-nvl72')
+  const { hit } = await inspectHardware('nvidia-gb300-nvl72')
+  for (let i = 8; i < 17; i++) {
+    assert.equal(hit([30, 520 + (i + .5) * 44.45, 700], [0, 0, -1]), 'smooth-switch-faces')
+  }
+  assert.equal(hit([-113, 551.525, 700], [0, 0, -1]), 'ultra-vent-returns')
+  for (const x of [-205, 205]) assert.equal(hit([x + 19, 254, -700], [0, 0, 1]), 'fd83-couplings')
+})

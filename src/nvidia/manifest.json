@@ -18,20 +18,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-gb300-nvl72": {
-    "bytes": 668832,
-    "triangles": 248308,
-    "meshes": 28,
-    "materials": 10,
+    "bytes": 340528,
+    "triangles": 147144,
+    "meshes": 32,
+    "materials": 12,
     "dimensions": [
-      0.6037451782226563,
-      2.24,
-      1.1387175903320312
+      0.6000000238418579,
+      2.240000009536743,
+      1.0989999771118164
     ],
     "units": "metres",
-    "sha256": "a3c2f04221654ec32c3c04f67e52f6d637116e43662cfcfc537f11348c4fb78e",
+    "sha256": "a4a1bdd020b91b96d87cbbf59cdec3a9602bc44a124fee13ffc45827018118a9",
     "source": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
-    "referenceChecked": "2026-09-06",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
