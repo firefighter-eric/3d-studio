@@ -184,7 +184,7 @@ function batchStatic(p: T.Object3D) {
 }
 
 export function buildNvidiaModel(id: NvidiaProductId) {
-  if (!id.endsWith('nvl72')) throw new Error('Use the Blender generator for this model')
+  if (id !== 'nvidia-gb300-nvl72') throw new Error('Use the Blender generator for this model')
   const m = materials()
   const model = rack(id, m)
   model.name = id

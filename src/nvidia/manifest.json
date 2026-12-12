@@ -1,19 +1,19 @@
 {
   "nvidia-gb200-nvl72": {
-    "bytes": 624136,
-    "triangles": 226276,
-    "meshes": 28,
-    "materials": 10,
+    "bytes": 332684,
+    "triangles": 147440,
+    "meshes": 27,
+    "materials": 12,
     "dimensions": [
-      0.6037451782226563,
-      2.24,
-      1.1387175903320312
+      0.6000000238418579,
+      2.240000009536743,
+      1.0989999771118164
     ],
     "units": "metres",
-    "sha256": "db3b6490e7c29800f0eea22a9d00861ee0c91af9d85ef8f12a24952dedad4319",
+    "sha256": "d7f23e78c31c95a6a547b7f52aeb1134525437a8365ec3d345ad9256cae9a973",
     "source": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
-    "referenceChecked": "2026-09-06",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },

@@ -464,6 +464,201 @@ def server():
 
 
 
+def pipe(part,points,r,steps=9):
+    # Parallel-transport the section so small service loops do not twist.
+    axis = Vector((1,0,0))
+    rows = []
+    for i,p in enumerate(points):
+        tangent = (Vector(points[min(len(points)-1,i+1)])-Vector(points[max(0,i-1)])).normalized()
+        if abs(axis.dot(tangent))>.998:
+            axis = tangent.orthogonal()
+        axis = (axis-tangent*axis.dot(tangent)).normalized()
+        normal = tangent.cross(axis)
+        rows.append([tuple(Vector(p)+axis*a+normal*b) for a,b in circle(r,steps)])
+    return part.loft(rows)
+
+
+def rack_socket(rims,x,z,w=22,h=11,y=-511):
+    # Shared folded-metal returns. Leave a visible cavity around the tongue.
+    rims.loft([[(x+a*u,d,z+b*v) for a,b in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+               for u,v,d in [(w/2,h/2,y+7),(w/2,h/2,y),(w/2-1.12,h/2-1.12,y),
+                              (w/2-1.12,h/2-1.12,y+7)]],loop=True)
+    voids.box(x,y+5.64,z,w,1,h)
+    pins.box(x,y+4.84,z-1.6,w-4,2.5,1.14)
+
+
+def rack_frame():
+    shell = finish('Rack · powder coat',(.023,.026,.031),.49,.37)
+    posts,panels,fillers = Part(),Part(),Part()
+    for s in (-1,1):
+        for y in (-511,511):
+            posts.box(s*277,y,H/2,46,77,H)
+            posts.box(s*247,y,H/2,14,39,H-90)
+        for j in range(2):
+            panels.box(s*294,(j-.5)*470,H/2,11.8,465.5,H-151)
+            for y in [-206,206]:
+                for z in (112,722,1500,2128):
+                    x = s*298
+                    shields.loft([[(x+s*d,(j-.5)*470+y+a,z+b) for a,b in circle(5,12)] for d in (0,2)])
+        posts.box(s*285,0,H/2,18,943,H-54)
+        panels.box(0,0,H/2+s*(H/2-35),599,1098,70)
+        for z,count in [(127,4),(2098,1)]:
+            for j in range(count):
+                fillers.box(0,s*498,z+j*45,505,32,43.6)
+                for u in (-165,0,165):
+                    voids.box(u,s*514,z+j*45,114,2,4.77)
+        for z in (91,2149):
+            posts.box(0,s*522,z,511,35,39)
+    posts.build('seismic-frame',graphite,2.12,2)
+    panels.build('removable-side-skins',shell,2.2)
+    fillers.build('blanking-plates',black,1.85)
+    plate(0,-549.32,2204,248,False)
+
+
+def rack_power():
+    supplies,fan_rings,guards = Part(),Part(),Part()
+    for bank in (290,1762):
+        for row in range(4):
+            z = bank+22.2+row*44.45
+            for col in range(6):
+                x = (col-2.5)*79.8
+                supplies.box(x,-3,z,78.14,977,43.12)
+                for side in (-1,1):
+                    a = x+side*17.2
+                    fan_rings.loft([[(a+u,y,z+v) for u,v in circle(r,16)]
+                                   for r,y in [(16.72,-491),(16.72,-498),(14.87,-499),(14.87,-491)]],loop=True)
+                    voids.face(a,-493,z,circle(15.21,16),2.5)
+                    for i in range(-2,3):
+                        guards.box(a,-497,z+i*5.1,2*sqrt(224-(i*5.1)**2),1.55,1.51)
+                shields.box(x,-495,z-19,59.8,7,2.54)
+                lights.box(x+36,-492,z+13,2.21,2,5.14)
+                inserts.box(x,489,z,35,9,26)
+                voids.box(x,494,z,25,2,17)
+    supplies.build('eight-power-shelves',graphite,1.11,2)
+    fan_rings.build('psu-rolled-rims',metal)
+    guards.build('psu-fan-guards',graphite)
+
+
+def rack_back():
+    cartridge,brackets,hoses = Part(),Part(),Part()
+    fittings,clamps = Part(),Part()
+    braid = finish('Braided lines',(.046,.048,.056),.368,.24)
+    for s in (-1,1):
+        x = s*205
+        tube = Part()
+        flat(tube,x,431,256,circle(18.6,32),1696)
+        tube.build('return' if s>0 else 'supply',graphite,.76)
+        for j in range(27):
+            z = 520+44.45*(j+.5)
+            flat(shields,x,431,z-7,circle(20.1,12),14)
+            cartridge.box(s*91,405,z,171,75,42.91)
+            for k in range(6):
+                inserts.box(s*(20+k*27),447,z,22.7,13.2,30)
+            for cx in (x,s*157):
+                fittings.face(cx,463,z,circle(9.54,8),-14)
+                inserts.face(cx,464,z,circle(8.57,12),-2)
+            pipe(hoses,[(x,432,z),(x,466,z),(s*197,483,z),(s*181,491,z),
+                        (s*166,483,z),(s*157,469,z),(s*157,448,z)],6.47)
+        for j in range(3):
+            z = 307+j*52
+            shields.face(x,461,z,circle(18,12),-35)
+            fittings.face(x,501,z,circle(18.8,12),-21)
+            inserts.face(x,497,z,circle(19,12),-4.73)
+            fittings.face(s*118,507,z,circle(16.46,12),-15)
+            pipe(hoses,[(x,460,z),(x,485,z),(s*200,508,z),(s*181,524,z),
+                        (s*151,529,z),(s*130,523,z),(s*118,495,z),(s*118,478,z)],13.6,14)
+        brackets.box(s*236,490,1120,17,47,1802)
+        for z in (237,725,1218,1693,1998):
+            brackets.box(s*226,471,z,34,104,15)
+        for j in range(9):
+            cartridge.box(s*100,461,574+j*133.35,199,8,7.1)
+        for z in (592,923,1305,1653):
+            clamps.box(s*69,487,z,129,6,15)
+            clamps.box(s*131,472,z,6,34,15)
+            screw(s*124,491,z,3.65)
+        for i in range(7):
+            x = s*(14+18*i)
+            pipe(hoses,[(x,438,511),(x,472,555),(x+s*7,477,620),
+                        (x+s*7,477,1620),(x,470,1688),(x,433,1720)],6.53)
+    cartridge.build('nvlink-cable-cartridges',graphite,.93,2)
+    hoses.build('coolant-branches-and-looms',braid)
+    fittings.build('quick-couplings',metal)
+    clamps.build('cable-restraints',graphite,1.44,2)
+    brackets.build('manifold-braces',graphite,1.97)
+
+
+def rack():
+    rack_frame()
+    rack_power()
+    rack_back()
+    fascia = finish('Rack · satin champagne',(.464,.365,.236),.421,.79)
+    pale = finish('Management ports',(.559,.535,.478),.38,.48)
+    cages,tor,drives,grids,rails = Part(),Part(),Part(),Part(),Part()
+    compute,switches,latches = Part(),Part(),Part()
+    for z,h in [(520+27*44.45/2,1257.4),(2014,134)]:
+        bezel(rails,0,z,[(509,h,31,-466),(509,h,31,-523),(505,h-4,29,-527),
+                         (498,h-11,26,-529),(487,h-22,20,-526),(483,h-26,19,-466)])
+    rails.build('rolled-bezel-rails',fascia)
+    for j in range(2):
+        z = 1991+j*44.45
+        tor.box(0,-3,z,481,978,43.4)
+        for i in range(24):
+            for row in (-1,1):
+                x = -201+(i+i//8*.41)*15.65
+                rack_socket(tor,x,z+row*8,14.27,13.57,-498)
+        for x in (191,214):
+            rack_socket(cages,x,z,18,13,-498)
+    tor.build('dual-management-switches',pale)
+    # From the bottom up, eight compute sleds, nine switches, ten compute sleds.
+    for j in range(27):
+        z = 520+44.45*(j+.5)
+        is_switch = 8<=j<17
+        tray = switches if is_switch else compute
+        tray.box(0,-64,z,482,866,43.53)
+        for s in (-1,1):
+            latches.box(s*229,-505,z,18,19,40.93)
+            latches.box(s*215.4,-511,z,5,17,39.9)
+            lights.box(s*207,-499,z+13,2.98,4,3.18)
+        if is_switch:
+            for i in range(6):
+                rack_socket(cages,-190+i*20,z,16.44,12.5)
+            for i in range(22):
+                grids.box(-67+i*12.55,-499,z,10.7,4.1,31)
+            for d in (-13,-6.5,0,6.5,13):
+                voids.box(64,-501.13,z+d,271,.71,3.28)
+            continue
+        # E1.S cache carriers, blanks and BMC service column.
+        for k in range(8):
+            x = -69+k*14.91
+            voids.box(x,-498,z,14,3.83,38)
+            drives.box(x,-503,z,11.29,9.6,36.25)
+            inserts.box(x+3.22,-508,z,2.17,1.08,26.95)
+            if k%2==0:
+                lights.box(x-2,-508,z+11,2,1.05,3)
+        rack_socket(cages,58,z-7,14.78,11.85)
+        rack_socket(cages,58,z+9,14,7.5)
+        pins.box(73,-505,z,7,17,30)
+        for s in (-1,1):
+            x = s*144
+            voids.box(x,-498,z,122,4,38)
+            for i in range(18):
+                grids.box(x+(i-8.5)*6.84,-502,z,1.36,5,37)
+            for i in range(6):
+                grids.box(x,-502.44,z+(i-2.5)*6.35,120,4.96,1.13)
+            for pos in (112,157):
+                rack_socket(cages,s*pos,z-9.6,25.4,12.24)
+            for pos in (113,138,181):
+                rack_socket(cages,s*pos,z+9,20,11.95)
+        rack_socket(cages,-191,z-9,14,11)
+    compute.build('eighteen-compute-trays',fascia,.64,2)
+    switches.build('nine-nvlink-switches',fascia,.6,2)
+    drives.build('cache-carriers',gold,.62,2)
+    grids.build('compute-and-switch-vents',fascia)
+    latches.build('tray-ejectors',gold,1.36,2)
+    cages.build('network-port-cages',metal)
+
+
+
 def deliver():
     for part,name,mat in [(inserts,'insulators',black),(shields,'socket-shields',metal),
                           (pins,'contact-fingers',mirror),(voids,'interior',dark),(lights,'activity',green)]:
@@ -496,6 +691,8 @@ elif model_id == 'nvidia-dgx-station':
     station()
 elif model_id == 'nvidia-dgx-b300':
     server()
+elif model_id == 'nvidia-gb200-nvl72':
+    rack()
 else:
     raise ValueError(model_id)
 deliver()
