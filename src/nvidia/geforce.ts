@@ -174,26 +174,6 @@ function backplate(root: T.Object3D, l: number, h: number, d: number, m: Mats, l
   for (const x of [-w / 2 + 7, w / 2 - 7]) for (const y of [-h / 2 + 11, h / 2 - 11]) screw(p, [x, y, 2], m)
 }
 
-function turing(root: T.Object3D, l: number, h: number, d: number, m: Mats, labels: Labels) {
-  const p = group(root, 'dual-fan-aluminum-shroud'), z = d / 2 - 4
-  const face = rounded(l - 5, h - 7, 19)
-  for (const x of [-76, 76]) circleHole(face, x, 0, 45.5)
-  plate(p, face, 3, [0, 0, z], m.frame, .7)
-  const inset = rounded(l - 18, h - 21, 28)
-  for (const x of [-76, 76]) circleHole(inset, x, 0, 46.8)
-  plate(p, inset, .7, [0, 0, z + 3.6], m.dark, .2)
-  for (const side of [-1, 1]) box(p, [l - 26, 6, d - 4], [0, side * (h / 2 - 6), 0], m.frame, 2)
-  for (const x of [-76, 76]) ring(p, 44.7, 2, 1.3, [x, 0, z + 3.8], m.edge)
-  const sink = group(root, 'full-length-heatsink')
-  fins(sink, 0, l - 19, h - 23, d - 18, -2, m, 2.3)
-  axialFan(root, 'left-front-fan', -76, z + 3, 44, 13, m)
-  axialFan(root, 'right-front-fan', 76, z + 3, 44, 13, m)
-  label(p, labels, 'RTX 2080 Ti', [44, 9], [0, 0, z + 4.6], '#262c31')
-  label(p, labels, 'GEFORCE RTX', [91, 13], [-10, h / 2 - 2.8, 0], '#262c31', '#8dcc45', [-Math.PI / 2, 0, 0])
-  for (const x of [-l / 2 + 15, l / 2 - 15]) for (const y of [-h / 2 + 17, h / 2 - 17]) screw(p, [x, y, z + 3.8], m)
-  backplate(root, l, h, d, m, labels, 'RTX 2080 Ti')
-}
-
 function flowThrough(root: T.Object3D, id: GeForceProductId, l: number, h: number, d: number, m: Mats, labels: Labels) {
   const blackwell = id.endsWith('5090'), ada = id.endsWith('4090')
   const p = group(root, 'flow-through-metal-frame'), r = blackwell ? 56 : ada ? 55 : 52, x = blackwell ? 84 : 85, z = d / 2 - 3
@@ -244,8 +224,7 @@ function flowThrough(root: T.Object3D, id: GeForceProductId, l: number, h: numbe
 export function buildGeForceModel(id: GeForceProductId, labels: Labels) {
   const root = new T.Group(), m = materials(id), [l, h, d] = nvidiaProduct(id).dimensions
   connectors(root, id, l, h, d, m)
-  if (id === 'nvidia-gtx-1080-ti') throw new Error('Use the Blender GPU builder for Pascal')
-  else if (id === 'nvidia-rtx-2080-ti') turing(root, l, h, d, m, labels)
+  if (id === 'nvidia-gtx-1080-ti' || id === 'nvidia-rtx-2080-ti') throw new Error('Use the Blender GPU builder for Pascal and Turing')
   else flowThrough(root, id, l, h, d, m, labels)
   return root
 }

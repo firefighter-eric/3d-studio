@@ -126,20 +126,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-2080-ti": {
-    "bytes": 216788,
-    "triangles": 49130,
-    "meshes": 31,
-    "materials": 10,
+    "bytes": 273896,
+    "triangles": 102536,
+    "meshes": 29,
+    "materials": 11,
     "dimensions": [
-      0.2683900073719025,
-      0.12779999923706054,
-      0.04554000020027162
+      0.27668548468500376,
+      0.12069999985396862,
+      0.04091999866068363
     ],
     "units": "metres",
-    "sha256": "1ac9f12127dd4eb679ab49c6c5f7b7f7e130a81feeec813b45a870fbb550db5e",
+    "sha256": "2671aa85aabdf42199ac0ec5da70e7545b0f79503e6f6c0788b3976478548246",
     "source": "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/graphics-cards/rtx-2080-ti.html",
     "technicalSource": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-founders-graphics-card-breakdown/",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
