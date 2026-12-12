@@ -94,7 +94,7 @@ export function StudioLights({ shadows = false, product = false }: { shadows?: b
 }
 
 const consoleViews: Record<ConsoleProductId, [number, number, number]> = {
-  'microsoft-xbox-series-s': [-7, 2.6, 8.5],
+  'microsoft-xbox-series-s': [-8.9, 3.25, 9.54],
   'microsoft-xbox-series-x': [-5.35, 7.65, 10.35],
   'sony-ps5-slim': [6.5, 1.68, 10.9],
   'sony-ps5-pro': [-7.5, 1.68, 10.25],
