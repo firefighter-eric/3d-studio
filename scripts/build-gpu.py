@@ -20,6 +20,7 @@ scene.unit_settings.system = 'METRIC'
 scene.unit_settings.length_unit = 'MILLIMETERS'
 half = depth/2
 pascal = model_id == 'nvidia-gtx-1080-ti'
+dual_flow = model_id == 'nvidia-rtx-5090'
 height = width-14.2
 mid = height/2
 
@@ -104,7 +105,8 @@ def badge(x,y,z,w=36):
 
 
 def pcb(end,level,bridge=True):
-    blade = Part().box(end/2,level,mid,end,1.6,height-2)
+    blade = (Part().box(end/2,level,2.5,end,1.6,5) if dual_flow else
+             Part().box(end/2,level,mid,end,1.6,height-2))
     for start,count in [(35,11),(47.7,71)]:
         blade.box(start+count/2,level,-4,count+.65,1.6,11)
         for j in range(count):
@@ -130,7 +132,7 @@ def bracket(slot_count,usb=False):
     w = 20*slot_count-1.6
     ada_card = model_id == 'nvidia-rtx-4090'
     h = (height-12 if ada_card else height+8) if slot_count==3 else 107
-    z0 = -9 if ada_card else height-h-1
+    z0 = -9 if ada_card or dual_flow else height-h-1
     flange = Part().box(-1,0,z0+h/2,1.3,w,h)
     tabs = Part()
     for j in range(slot_count):
@@ -138,8 +140,8 @@ def bracket(slot_count,usb=False):
         side(tabs,-1.65,y,z0,[(-5,1),(-5,-6),(-3,-9),(4,-9),(5,-7),(5,1)],1.3)
     top = z0+h
     tabs.box(-5.4,0,top-.65,9,w,1.3)
-    flange_tabs = tabs.build('retention-tabs',nickel,.13)
-    obj = flange.build('io-bracket-and-display-ports',nickel,.115,2)
+    flange_tabs = tabs.build('retention-tabs',graphite if dual_flow else nickel,.13)
+    obj = flange.build('io-bracket-and-display-ports',graphite if dual_flow else nickel,.115,2)
     holes = Part()
     port_y = w/2-6.2
     types = ['dp','hdmi','dp','dp'] + (['usb'] if usb else [])
@@ -165,6 +167,11 @@ def bracket(slot_count,usb=False):
             for z in (z0+6,z0+100):
                 side(hardware,-1.91,y,z,circle(2,24),1)
                 side(heads,-1.97,y,z,circle(.93,6),.18)
+    elif dual_flow:
+        for y in (-13,12):
+            for z in (z0+5,z0+101):
+                side(hardware,-1.96,y,z,circle(2.15,24),1.3)
+                side(heads,-2.02,y,z,circle(1.06,6),.19)
     else:
         for i in range(4):
             for j in range(25):
@@ -182,6 +189,7 @@ def bracket(slot_count,usb=False):
 
 def power(start,level,groups,modern=False,sense=False):
     housings = Part()
+    first_pin = len(brass.verts)
     pitch = 3 if modern else 4.2
     for cols in groups:
         span = cols*pitch+1.8
@@ -200,6 +208,13 @@ def power(start,level,groups,modern=False,sense=False):
             for i in range(4):
                 brass.box(center+1.9*(i-1.5),level-4.7,height+.98,.62,.62,.5)
         start += span+1.4
+    if dual_flow:
+        angle = radians(18)
+        for part,first in [(housings,0),(brass,first_pin)]:
+            for i in range(first,len(part.verts)):
+                x,y,z = part.verts[i]
+                a,b = x-center,z-height
+                part.verts[i] = (center+a*cos(angle)+b*sin(angle),y,height-4-a*sin(angle)+b*cos(angle))
     housings.build('power-connectors',black,.095,2)
 
 
@@ -339,7 +354,7 @@ def pascal_cooler():
 def axial(x,r,blades,side_name,reverse=False,band=False,turing=False):
     """Swept, pitched airfoils. Sections retain thickness at both edges."""
     sign = 1 if reverse else -1
-    hub = r*(.355 if turing else .29)
+    hub = r*(.355 if turing else .268 if dual_flow else .29)
     blade = Part()
     pitch = 2*pi/blades
     for i in range(blades):
@@ -350,7 +365,7 @@ def axial(x,r,blades,side_name,reverse=False,band=False,turing=False):
             for layer in (1,-1):
                 for k in (range(10) if layer==1 else reversed(range(10))):
                     u = k/9
-                    a = pitch*(i + (.19 if turing else .59)*t*t - .14*t +
+                    a = pitch*(i + (.19 if turing else .51 if dual_flow else .59)*t*t - .14*t +
                                (u-.5)*(1.12-.12*t-.055*t**8))
                     a *= -sign
                     rr = hub-.75+(r-hub+.75)*t-(1.6 if turing else 2.9)*t**10*(2*u-1)**4
@@ -629,6 +644,76 @@ def ada():
     cut(cuff,Part().box(1.5,-4,height-11.2,9,37.5,11.8))
 
 
+
+def blackwell():
+    m = length/2
+    alloy = finish('Blackwell · bead-blasted titanium',(.246,.234,.225),.317,.86)
+    shield = finish('Vapour chamber · gunmetal',(.073,.077,.081),.388,.77)
+    bracket(2)
+    pcb(134,12.8,False)
+    # Three separate boards. Neither of the two fin banks sits behind a full PCB.
+    core = Part().box(9,12.8,51,17,1.6,88)
+    core.face(m,6,mid,[(s*x,z) for s in (-1,1)
+                        for x,z in ((41,-56),(11,-16),(11,16),(41,56))[::-s]],1.65)
+    core.build('split-logic-and-io-boards',board,.23)
+    loops(alloy,3.24,17)
+    fascia,bores = Part(),Part()
+    for right in (False,True):
+        x = length-62.3 if right else 62.3
+        axial(x,55.27,7,'right' if right else 'left',False,True)
+        fascia.face(0,-half+.83,0,flow_outline(3.1,right,15.9),12.67)
+        bores.face(x,-half-2,mid,circle(57.55,160),18)
+    cut(fascia.build('twin-inlet-shroud',graphite,.32),bores)
+
+    # Bow the outlet edges of the lamellae. The air path is open between
+    # adjacent fins, right up to the fan throat on the opposite face.
+    for right in (False,True):
+        bank = Part()
+        for j in range(101):
+            u = 4.8+1.405*j
+            h = min(mid-3.47,m-5.1-u)
+            if u < 15:
+                h -= .081*(15-u)**2
+            rows = []
+            for k in range(13):
+                t = k/6-1
+                z = mid+t*h
+                a = u+1.54*sin(pi*t)*(1-t*t)*min(1,j/10)
+                outlet = half-1.12-2.2*(1-t*t)*sin(pi*u/m)**2
+                rows.append([(length-a-d if right else a+d,y,z) for d,y in
+                             [(-.31,-6.45),(.31,-6.45),(.31,outlet-.5),(.19,outlet),(-.31,outlet)]])
+            bank.loft(rows)
+        bank.build('through-fins-'+('right' if right else 'left'),fin)
+
+    # Separate shells on either side of the compact mid-board, split along the X.
+    caps = Part()
+    for sign in (-1,1):
+        for s in (-1,1):
+            caps.face(m,sign*(half-.81),mid,
+                      [(x,s*z) for x,z in [(-60,mid-.31),(-3.5,4.4),(0,3.5),(3.5,4.4),(60,mid-.31)]],
+                      -sign*3.8)
+    caps.build('blackwell-centre-panels',shield,.37)
+    # A single non-intersecting hourglass keeps the connector subtraction exact.
+    profile = [(-61,mid-4.6),(-7.7,5),(-7.7,-5),(-61,-mid+4.6)]
+    bridge = Part().face(m,-15.9,mid,profile+[(-x,z) for x,z in reversed(profile)],31.8)
+    chamber = bridge.build('central-spreader',graphite,.42)
+    pocket = Part().box(m+18,1,height-4,29,16,19)
+    cut(chamber,pocket)
+    top = Part().box(m,0,height-2.12,130,32,4.12).build('slotted-spine',alloy,.59)
+    cut(top,pocket)
+    slots = Part()
+    for y in (-11.7,11.7):
+        flat(slots,m,y,height-6,rounded(116,2.05,1),9)
+        shadows.box(m,y,height-4.26,117,2.7,.3)
+    cut(top,slots)
+    power(m+7.7,1.2,[6],True,True)
+    badge(m,half-.77,13,36)
+    model = label('blackwell-engraving','RTX 5090',(m+23,half-.77,mid+38),41,7.3,nickel,'back',.012)
+    model.rotation_euler[1] = -pi/4
+    label('blackwell-side-legend','GEFORCE RTX',(256,0,height-1.35),72,9.27,edge,'top',.015)
+    Part().box(2,0,mid,3,depth-6,height-26).build('closed-end-wall',alloy,.55)
+
+
 if pascal:
     pascal_cooler()
 elif model_id == 'nvidia-rtx-2080-ti':
@@ -637,6 +722,8 @@ elif model_id == 'nvidia-rtx-3090':
     ampere()
 elif model_id == 'nvidia-rtx-4090':
     ada()
+elif model_id == 'nvidia-rtx-5090':
+    blackwell()
 else:
     raise ValueError(model_id)
 deliver()
