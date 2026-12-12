@@ -1,12 +1,32 @@
-import { ArrowLeft, ArrowUpRight, Check, Mouse, MoveUpRight, RotateCcw, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, Mouse, MoveUpRight, RotateCcw, RotateCw, Search, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { useRef } from 'react'
 import type { ReactNode, RefObject } from 'react'
 import type { ViewActions } from './StudioCanvas'
 
 export function OrbitLogo() { return <svg viewBox="0 0 40 32" fill="none" aria-hidden="true"><ellipse cx="20" cy="16" rx="18" ry="7.2" transform="rotate(-30 20 16)" stroke="currentColor" strokeWidth="1.5" /><ellipse cx="20" cy="16" rx="17" ry="7.5" transform="rotate(28 20 16)" stroke="currentColor" strokeOpacity=".42" strokeWidth="1.35" /><circle cx="20" cy="16" r="3" fill="currentColor" /></svg> }
 export function PageHeading({ title, subtitle, count }: { title: string; subtitle: string; count?: string }) { return <div className="page-heading"><div><h1>{title}</h1><p>{subtitle}</p></div>{count && <span className="collection-count">{count}</span>}</div> }
-export function SelectionButton({ selected, onClick, label, compact = false }: { selected: boolean; onClick: () => void; label: string; compact?: boolean }) { return <button type="button" className={`selection-control ${compact ? 'compact' : ''} ${selected ? 'selected' : ''}`} onClick={onClick} aria-pressed={selected} aria-label={`${selected ? '取消选择' : '选择'}${label}`}><span className="checkbox-mark">{selected && <Check size={14} strokeWidth={2.5} />}</span>{!compact && <span>{selected ? '已选为创作素材' : '选为创作素材'}</span>}</button> }
+export function SelectionButton({ selected, onClick, label, compact = false }: { selected: boolean; onClick: () => void; label: string; compact?: boolean }) {
+  return <button type="button" className={`selection-control ${compact ? 'compact' : ''} ${selected ? 'selected' : ''}`} onClick={onClick} aria-pressed={selected} aria-label={compact ? `${selected ? '取消选择' : '选择'}${label}` : `${selected ? '已加入待选列表' : '加入待选列表'}：${label}`}>
+    <span className="checkbox-mark" aria-hidden="true">{selected && <Check size={14} strokeWidth={2.5} />}</span>
+    {!compact && <span>{selected ? '已加入待选列表' : '加入待选列表'}</span>}
+  </button>
+}
+export function ModelSearch({ label, placeholder, value, onChange }: { label: string; placeholder: string; value: string; onChange: (value: string) => void }) {
+  const input = useRef<HTMLInputElement>(null)
+  return <div className="model-search">
+    <Search size={19} aria-hidden="true" />
+    <input ref={input} type="search" aria-label={label} placeholder={placeholder} value={value} onChange={event => onChange(event.target.value)} />
+    {value && <button type="button" aria-label="清除搜索" onClick={() => { onChange(''); input.current?.focus() }}><X size={16} aria-hidden="true" /></button>}
+  </div>
+}
 export function BackButton({ children, onClick }: { children: ReactNode; onClick: () => void }) { return <button className="back-button" onClick={onClick}><ArrowLeft size={16} />{children}</button> }
-export function InteractionHint({ scene = false }: { scene?: boolean }) { return <span className="interaction-hint"><Mouse size={16} /><span>{scene ? '拖动环绕 · 右键平移 · 滚轮缩放' : '拖动旋转 · 滚轮缩放'}</span></span> }
+export function InteractionHint({ pan = false }: { pan?: boolean }) {
+  return <span className="interaction-hint">
+    <Mouse size={16} aria-hidden="true" />
+    <span className="pointer-hint">{pan ? '拖动环绕 · 右键平移 · 滚轮缩放' : '拖动环绕 · 滚轮缩放'}</span>
+    <span className="touch-hint">{pan ? '单指环绕 · 双指平移或捏合缩放' : '单指环绕 · 双指捏合缩放'}</span>
+  </span>
+}
 export function ViewToolbar({ actions, autoRotate, setAutoRotate }: { actions: RefObject<ViewActions | null>; autoRotate: boolean; setAutoRotate: (value: boolean) => void }) {
   return <div className="view-toolbar" role="toolbar" aria-label="三维视角控制">
     <button aria-label="放大" title="放大" onClick={() => actions.current?.zoom(1)}><ZoomIn size={18} /></button>

@@ -20,6 +20,7 @@ import type { ConsoleProductId } from '../consoles/specs'
 import { ConsoleLighting } from '../consoles/ConsoleModel'
 
 export interface ViewActions { reset: () => void; zoom: (direction: number) => void; rotate: (direction: number) => void }
+export type PhoneView = 'pair' | 'reverse' | 'camera'
 
 class RenderBoundary extends Component<{ children: ReactNode }, { failed: boolean; retryKey: number }> {
   state = { failed: false, retryKey: 0 }
@@ -99,11 +100,12 @@ const consoleViews: Record<ConsoleProductId, [number, number, number]> = {
   'sony-ps5-slim': [6.5, 1.68, 10.9],
   'sony-ps5-pro': [-7.5, 1.68, 10.25],
 }
+const phoneCameraTarget = new THREE.Vector3(0.45, 1.36, 0.18)
 
-const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; spacecraft?: boolean; starship?: boolean; falconHeavy?: boolean; view?: SpacecraftView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, spacecraft = false, starship = false, falconHeavy = false, view = 'full', separated = false, nvidiaId, consoleId }, ref) {
+const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; spacecraft?: boolean; starship?: boolean; falconHeavy?: boolean; view?: SpacecraftView; phoneView?: PhoneView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, spacecraft = false, starship = false, falconHeavy = false, view = 'full', phoneView, separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
   const inspect = !!consoleId || (!!nvidiaId && (isGeForceProductId(nvidiaId) || nvidiaId === 'nvidia-b300-sxm'))
-  const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect ? 2.4 : 5
+  const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect || phoneView ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {
     if (!scene && !interactive) return
@@ -117,12 +119,15 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
     }
     else if (nvidiaId) camera.position.set(...(isGeForceProductId(nvidiaId) ? [4.3, 3.2, 10] : nvidiaId === 'nvidia-b300-sxm' ? [4.8, 8, 9] : nvidiaId === 'nvidia-dgx-spark' ? [5.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-b300' ? [4.2, 4.2, 10] : [3.2, 1.6, 10.8]) as [number, number, number]).multiplyScalar(fit)
     else if (consoleId) camera.position.set(...consoleViews[consoleId]).multiplyScalar(fit)
+    else if (phoneView === 'reverse') camera.position.set(-4.8, 1.9, -10).multiplyScalar(fit)
+    else if (phoneView === 'camera') camera.position.set(1.7, 0.35, 3.55).multiplyScalar(fit).add(phoneCameraTarget)
     else camera.position.set(...(car ? [6.5, 3.7, 9] : [4.8, 1.9, 10]) as [number, number, number]).multiplyScalar(fit)
     controls.current?.target.set(0, scene ? 0.7 : spacecraft && view === 'engines' ? -2.82 : spacecraft && view === 'upper' ? 1.75 + (separated ? 0.6 : 0) : spacecraft ? narrow ? separated ? 0.42 : 0.05 : separated ? -0.2 : -0.55 : 0, 0)
     // Leave room for the floating controls below each console.
     if (consoleId && controls.current) controls.current.target.y = -.55
+    if (phoneView === 'camera') controls.current?.target.copy(phoneCameraTarget)
     controls.current?.update(); controls.current?.saveState(); invalidate()
-  }, [camera, invalidate, interactive, scene, car, spacecraft, starship, falconHeavy, view, separated, nvidiaId, consoleId, size.width, size.height])
+  }, [camera, invalidate, interactive, scene, car, spacecraft, starship, falconHeavy, view, phoneView, separated, nvidiaId, consoleId, size.width, size.height])
   useImperativeHandle(ref, () => ({
     reset() { controls.current?.reset(); invalidate() },
     zoom(direction) {
@@ -165,7 +170,7 @@ function OrbitFloor({ y = -2.7 }: { y?: number }) {
   </group>
 }
 
-export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean; compact?: boolean; autoRotate?: boolean; separated?: boolean; view?: SpacecraftView; onSnapshot?: (url: string) => void }>(function ModelCanvas({ id, hero = false, compact = false, autoRotate = false, separated = false, view = 'full', onSnapshot }, ref) {
+export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean; compact?: boolean; autoRotate?: boolean; separated?: boolean; view?: SpacecraftView; phoneView?: PhoneView; onSnapshot?: (url: string) => void }>(function ModelCanvas({ id, hero = false, compact = false, autoRotate = false, separated = false, view = 'full', phoneView, onSnapshot }, ref) {
   const asset = assetById[id]
   const [ready, setReady] = useState(false)
   const [contextLost, setContextLost] = useState(false)
@@ -182,7 +187,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
       {gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}><AssetModel id={id} separated={separated} /></group>
       {!compact && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={floorY} />}
-      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
+      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady onReady={() => setReady(true)} onSnapshot={onSnapshot} />
     </Suspense>
   </Canvas>{!ready && !contextLost && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}{contextLost && <div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，正在等待恢复或可刷新重试。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div>}</div></CanvasBoundary>

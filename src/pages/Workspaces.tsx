@@ -1,23 +1,25 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Plus, Trash2, Undo2 } from 'lucide-react'
-import { assets, assetById, baseInstances, MAX_ADDITIONS } from '../data/catalog'
+import { assetById, baseInstances, MAX_ADDITIONS } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { ModelCanvas, WorldCanvas } from '../components/StudioCanvas'
-import type { ViewActions } from '../components/StudioCanvas'
-import { BackButton, InteractionHint, SelectionButton, ViewToolbar } from '../components/Interface'
+import type { PhoneView, ViewActions } from '../components/StudioCanvas'
+import { BackButton, InteractionHint, ModelSearch, SelectionButton, ViewToolbar } from '../components/Interface'
 import { isCarId,carSpec } from '../racing/cars'
 import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
 import type { SpacecraftView } from '../spacecraft/specs'
 import spacecraftManifest from '../spacecraft/manifest.json'
 import { isAppleProductId, appleProduct } from '../apple/specs'
 import { AppleDetails } from '../apple/AppleDetails'
-import { isNvidiaProductId, nvidiaProduct } from '../nvidia/specs'
+import { isGeForceProductId, isNvidiaProductId, nvidiaProduct } from '../nvidia/specs'
 import { NvidiaDetails, NvidiaSourceNote } from '../nvidia/NvidiaDetails'
 import { isConsoleProductId, consoleProduct } from '../consoles/specs'
 import { ConsoleDetails, ConsoleSourceNote } from '../consoles/ConsoleDetails'
 import { isDjiId, djiProduct, djiFile } from '../dji/specs'
 import { DjiCanvas } from '../dji/DjiCanvas'
-import { libraryModelById, MODEL_BRANDS, MODEL_TYPES, MODEL_SOURCES } from '../data/model-library'
+import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById, MODEL_BRANDS, MODEL_TYPES, MODEL_SOURCES } from '../data/model-library'
+
+const phoneViews: ReadonlyArray<readonly [PhoneView, string]> = [['pair', '双机全貌'], ['reverse', '另一侧'], ['camera', '相机特写']]
 
 export function ModelWorkspace({ id, selected, toggleSelection, back, play, add }: { id: AssetId; selected: boolean; toggleSelection: () => void; back: () => void; play: () => void; add: () => void }) {
   const asset = libraryModelById[id], actions = useRef<ViewActions>(null)
@@ -30,26 +32,28 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
   const modelInfo = isSpacecraftId(id) ? spacecraftManifest[id] : null
   const [autoRotate, setAutoRotate] = useState(false), [separated, setSeparated] = useState(false)
   const [view, setView] = useState<SpacecraftView>('full'), [variant, setVariant] = useState('default')
+  const [phoneView, setPhoneView] = useState<PhoneView>('pair')
   const djiInfo = dji ? djiFile(dji.id, variant) : null
   const download = djiInfo?.file ?? asset.download
   return <>
     <div className="workspace-heading"><BackButton onClick={back}>返回模型库</BackButton><span>{MODEL_BRANDS[asset.brand]} / {MODEL_TYPES[asset.type]}</span></div>
     <section className="workspace-layout model-workspace">
       <div className="workspace-canvas">
-        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} />}
+        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}
         <div className="canvas-label"><Box size={15} />{asset.name}</div>
         {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{([['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => { setAutoRotate(false); setView(value) }}>{label}</button>)}</div>}
+        {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}
         {dji && dji.variants.length > 1 && <div className="model-view-options" role="group" aria-label="产品模型构型">{dji.variants.map(item => <button key={item.key} aria-pressed={item.key === variant} onClick={() => { setVariant(item.key); setAutoRotate(false) }}>{item.label}</button>)}</div>}
         <ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} />
-        <div className="workspace-hint"><InteractionHint scene /></div>
+        <div className="workspace-hint"><InteractionHint pan={!!(dji || spacecraft || consoleItem || id === 'nvidia-b300-sxm' || (nvidia && isGeForceProductId(nvidia.id)))} /></div>
       </div>
       <aside className="workspace-sidebar">
         <div className="sidebar-title"><span className="catalog-id">{MODEL_BRANDS[asset.brand]} · {MODEL_TYPES[asset.type]}</span><h1>{asset.name}</h1><p>{asset.description}</p></div>
         <div className="model-detail-source"><span className={`model-source ${asset.source}`}>{MODEL_SOURCES[asset.source]}</span><span>{download ? 'GLB · 可下载' : '实时三维模型'}</span></div>
         <div className="model-actions">
-          <SelectionButton selected={selected} onClick={toggleSelection} label={asset.name} />
           <button className="button primary full-width" onClick={add}><Plus size={18} />加入发射基地</button>
           {download && <a className="button secondary full-width" href={download} download={dji ? `${dji.slug}-${variant}.glb` : true}><Download size={17} />{dji && dji.variants.length > 1 ? '下载当前构型 GLB' : '下载模型 GLB'}</a>}
+          <SelectionButton selected={selected} onClick={toggleSelection} label={asset.name} />
         </div>
         <p className="detail-description">{asset.detail}</p>
         {spacecraft ? <>
@@ -75,6 +79,32 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
   </>
 }
 
+function SceneAssetPicker({ selected, toggleSelection, addSelected, full }: { selected: AssetId[]; toggleSelection: (id: AssetId) => void; addSelected: () => void; full: boolean }) {
+  const [query, setQuery] = useState('')
+  const list = useRef<HTMLDivElement>(null)
+  const results = filterModels({ ...DEFAULT_MODEL_FILTERS, query })
+  return <div className="scene-asset-picker">
+    <ModelSearch label="搜索场景素材" placeholder="搜索模型、品牌或型号" value={query} onChange={value => {
+      setQuery(value)
+      if (list.current) list.current.scrollTop = 0
+    }} />
+    <div className="scene-asset-options" role="group" aria-label="可加入场景的模型" ref={list}>
+      {results.map(model => <button key={model.id} type="button" aria-pressed={selected.includes(model.id)} onClick={() => toggleSelection(model.id)}>
+        <span className="scene-asset-thumb" aria-hidden="true">
+          {model.preview ? <img src={model.preview} alt="" width="40" height="34" loading="lazy" /> : <Box size={17} />}
+        </span>
+        <span className="scene-asset-name"><strong>{model.name}</strong><small>{MODEL_BRANDS[model.brand]} · {MODEL_TYPES[model.type]}</small></span>
+        <span className="checkbox-mark" aria-hidden="true">{selected.includes(model.id) && <Check size={13} />}</span>
+      </button>)}
+      {!results.length && <p className="scene-asset-empty">没有找到匹配的模型。</p>}
+    </div>
+    <div className="scene-asset-footer">
+      <p role="status">{results.length} 个匹配 · 已选 {selected.length} 个</p>
+      <button className="button primary full-width" disabled={!selected.length || full} onClick={addSelected}><Plus size={18} />{full ? '新增空间已满' : '加入选中的模型'}</button>
+    </div>
+  </div>
+}
+
 export function SceneWorkspace({ additions, selected, toggleSelection, addSelected, undo, clear, back, goModels }: { additions: SceneInstance[]; selected: AssetId[]; toggleSelection: (id: AssetId) => void; addSelected: () => void; undo: () => void; clear: () => void; back: () => void; goModels: () => void }) {
   const actions = useRef<ViewActions>(null), [autoRotate, setAutoRotate] = useState(false)
   const instances = [...baseInstances, ...additions]
@@ -82,8 +112,15 @@ export function SceneWorkspace({ additions, selected, toggleSelection, addSelect
   return <>
     <div className="workspace-heading"><BackButton onClick={back}>返回场景</BackButton><span>TRANQUILITY BASE</span></div>
     <section className="workspace-layout scene-workspace">
-      <div className="workspace-canvas"><WorldCanvas instances={instances} ref={actions} autoRotate={autoRotate} /><div className="canvas-label"><Layers size={15} />静海发射基地</div><ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} /><div className="workspace-hint"><InteractionHint scene /></div><span className="instance-count">{instances.length} 个模型实例</span></div>
-      <aside className="workspace-sidebar"><div className="sidebar-title"><span className="catalog-id">共享素材，组合世界</span><h1>静海发射基地</h1><p>选择模型，加入这片空间。</p></div><div className="scene-asset-options">{assets.map(asset => <button key={asset.id} className={selected.includes(asset.id) ? 'selected' : ''} aria-pressed={selected.includes(asset.id)} onClick={() => toggleSelection(asset.id)}><Box size={18} /><span>{asset.name}</span><span className="checkbox-mark">{selected.includes(asset.id) && <Check size={13} />}</span></button>)}</div><button className="button primary full-width" disabled={!selected.length || full} onClick={addSelected}><Plus size={18} />{full ? '新增空间已满' : `加入选中的模型${selected.length ? ` (${selected.length})` : ''}`}</button><p className="sidebar-footnote">新素材会依次排列在基地前方。最多新增 {MAX_ADDITIONS} 个实例，布局自动保存在本机。</p><div className="scene-added-heading"><span>本次新增</span><strong>{additions.length} / {MAX_ADDITIONS}</strong></div>{additions.length > 0 ? <><ul className="added-list">{additions.map((instance, i) => <li key={instance.id}><span>{assetById[instance.assetId].name}</span><small>{String(i + 1).padStart(2, '0')}</small></li>)}</ul><div className="scene-edit-actions"><button disabled={!additions.length} onClick={undo}><Undo2 size={15} />撤销上一个</button><button disabled={!additions.length} onClick={clear}><Trash2 size={15} />清空新增</button></div></> : <p className="empty-note">还没有新增模型。试着选中一件素材。</p>}<button className="text-link" onClick={goModels}>浏览全部模型<ArrowUpRight size={15} /></button></aside>
+      <div className="workspace-canvas"><WorldCanvas instances={instances} ref={actions} autoRotate={autoRotate} /><div className="canvas-label"><Layers size={15} />静海发射基地</div><ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} /><div className="workspace-hint"><InteractionHint pan /></div><span className="instance-count">{instances.length} 个模型实例</span></div>
+      <aside className="workspace-sidebar">
+        <div className="sidebar-title"><h1>静海发射基地</h1><p>选择模型，加入这片空间。</p></div>
+        <SceneAssetPicker selected={selected} toggleSelection={toggleSelection} addSelected={addSelected} full={full} />
+        <p className="sidebar-footnote">新素材会依次排列在基地前方。最多新增 {MAX_ADDITIONS} 个实例，布局自动保存在本机。</p>
+        <div className="scene-added-heading"><span>本次新增</span><strong>{additions.length} / {MAX_ADDITIONS}</strong></div>
+        {additions.length > 0 ? <><ul className="added-list">{additions.map((instance, i) => <li key={instance.id}><span>{assetById[instance.assetId].name}</span><small>{String(i + 1).padStart(2, '0')}</small></li>)}</ul><div className="scene-edit-actions"><button onClick={undo}><Undo2 size={15} />撤销上一个</button><button onClick={clear}><Trash2 size={15} />清空新增</button></div></> : <p className="empty-note">还没有新增模型。</p>}
+        <button className="text-link" onClick={goModels}>浏览全部模型<ArrowUpRight size={15} /></button>
+      </aside>
     </section>
   </>
 }
