@@ -64,52 +64,6 @@ function label(p: T.Object3D, text: string, size: [number, number], pos: V, back
   nvidiaLabels.set(name, { text, background, color })
   part(p, new T.PlaneGeometry(...size), m, pos, rot)
 }
-/**
- * Builds NVIDIA's signature 3D sculpted triangular/diamond faceted champagne-gold
- * lattice grille (used on DGX Spark and DGX B300) with real depth and crisp light-catching facets.
- */
-function diamondGrille(
-  p: T.Object3D,
-  width: number,
-  height: number,
-  depth: number,
-  pos: V,
-  m: Mats,
-  cols: number,
-  rows: number,
-) {
-  const g = group(p, '', pos)
-  // Deep matte-black air plenum backing behind the 3D faceted lattice
-  box(g, [width - 1, height - 1, 1.2], [0, 0, -depth * 0.55], m.black)
-
-  const cellW = width / cols
-  const cellH = height / rows
-  const barT = Math.min(cellW, cellH) * 0.17
-  const diagLen = Math.hypot(cellW * 0.5, cellH)
-  const diagAngle = Math.atan2(cellW * 0.5, cellH)
-
-  // Horizontal chamfered bars
-  for (let r = 0; r <= rows; r++) {
-    const y = -height / 2 + r * cellH
-    box(g, [width, barT * 0.85, depth * 0.72], [0, y, -depth * 0.14], m.goldFacet, barT * 0.18)
-  }
-
-  // Interlaced diagonal faceted struts creating crisp 3D triangular cells + subtle faceted ridge
-  for (let r = 0; r < rows; r++) {
-    const cy = -height / 2 + (r + 0.5) * cellH
-    for (let c = 0; c < cols; c++) {
-      const x0 = -width / 2 + c * cellW
-      const shift = r % 2 === 0 ? 0 : 0.5
-      // Left-leaning strut
-      const b1 = box(g, [barT, diagLen + 0.3, depth], [x0 + cellW * 0.25, cy, 0], m.goldFacet, barT * 0.22)
-      b1.rotation.z = (shift ? 1 : -1) * diagAngle
-      // Right-leaning strut
-      const b2 = box(g, [barT, diagLen + 0.3, depth], [x0 + cellW * 0.75, cy, 0], m.goldFacet, barT * 0.22)
-      b2.rotation.z = (shift ? -1 : 1) * diagAngle
-    }
-  }
-  return g
-}
 function vents(p: T.Object3D, width: number, height: number, pos: V, m: Mats, count = 16, rot: V = [0, 0, 0]) {
   const g = group(p, '', pos, rot)
   box(g, [width, height, 1], [0, 0, 0], m.black)
@@ -125,28 +79,6 @@ function port(p: T.Object3D, width: number, height: number, pos: V, m: Mats, rot
   box(g, [width - 2, height - 2, 1], [0, 0, 1.2], m.black, .4)
   if (contact) for (let i = 0; i < 4; i++) box(g, [1, 1, .4], [-width / 4 + i * width / 6, -height / 4, 1.8], m.copper)
 }
-function fan(p: T.Object3D, radius: number, pos: V, m: Mats, rot: V = [0, 0, 0]) {
-  const g = group(p, '', pos, rot)
-  box(g, [radius * 2.14, radius * 2.14, 7], [0, 0, -4], m.dark, 3)
-  cylinder(g, radius, 1, [0, 0, 0], m.black, [Math.PI / 2, 0, 0], 32)
-  const profile = new T.Shape()
-  profile.moveTo(radius*.15,-radius*.08)
-  profile.bezierCurveTo(radius*.48,-radius*.32,radius*.82,-radius*.19,radius*.93,radius*.12)
-  profile.quadraticCurveTo(radius*.9,radius*.32,radius*.75,radius*.31)
-  profile.quadraticCurveTo(radius*.45,radius*.08,radius*.13,radius*.14)
-  profile.closePath()
-  for (let i = 0; i < 7; i++) {
-    const blade = new T.ExtrudeGeometry(profile,{depth:1,bevelEnabled:false,curveSegments:7})
-    const vertices = blade.getAttribute('position')
-    for (let j=0;j<vertices.count;j++) vertices.setZ(j,vertices.getZ(j)+vertices.getY(j)*.12)
-    blade.computeVertexNormals()
-    part(g,blade,m.shell,[0,0,1],[0,0,i*Math.PI*2/7])
-  }
-  cylinder(g, radius * .2, 3, [0, 0, 2], m.dark, [Math.PI / 2, 0, 0], 20)
-  for (const ratio of [.4, .65, .88]) part(g, new T.TorusGeometry(radius * ratio, .7, 5, 32), m.silver, [0, 0, 4])
-  for (const a of [0, Math.PI / 2]) { const rib = box(g, [1, radius * 1.95, 1], [0, 0, 4], m.silver); rib.rotation.z = a }
-}
-
 function rack(id: NvidiaProductId, m: Mats) {
   const root = new T.Group(), ultra = id === 'nvidia-gb300-nvl72'
   const frame = group(root, 'rack-frame')
@@ -219,43 +151,6 @@ function rack(id: NvidiaProductId, m: Mats) {
   return root
 }
 
-function server(m: Mats) {
-  const root = new T.Group()
-  box(root, [473, 437, 874], [0, 220.5, -4], m.shell, 2)
-  box(root, [482.6, 442, 8], [0, 221, 441], m.dark)
-  const bezel = group(root, 'gold-front-bezel')
-  // Outer machined champagne-gold frame framing the deep 3D sculpted triangular grille
-  for (const y of [118, 430]) box(bezel, [446, 11, 17], [0, y, 444.2], m.gold, 2.5)
-  for (const x of [-217.5, 217.5]) box(bezel, [11, 322, 17], [x, 274, 444.2], m.gold, 2.5)
-  diamondGrille(bezel, 424, 300, 12, [0, 274, 446.5], m, 18, 12)
-  box(bezel, [116, 26, 4], [-143, 143, 451.8], m.gold, 2)
-  label(bezel, 'NVIDIA', [106, 20], [-143, 143, 454.0], '#b5a170', '#1c2023')
-  const io = group(root, 'front-io-and-removable-trays')
-  for (let i = 0; i < 8; i++) port(io, 27, 13, [(i - 3.5) * 47, 97, 447], m, [0, 0, 0], true)
-  for (const y of [27, 63]) {
-    vents(io, 421, 24, [0, y, 446], m, 6)
-    for (const x of [-216, 216]) box(io, [8, 23, 5], [x, y, 449], m.silver, 1)
-  }
-  for (const x of [-236, 236]) for (const y of [20, 116, 324, 424]) screw(root, [x, y, 447], m, 3)
-  // Sheet-metal seams, service panels, embossing and fasteners on both sides.
-  for (const side of [-1, 1]) {
-    const g = group(root, 'side-service-panels', [side * 237, 220, -8], [0, side * Math.PI / 2, 0])
-    for (let i = 0; i < 4; i++) {
-      box(g, [167, 247, 1.4], [-310 + i * 207, -15, 0], m.dark, 5)
-      box(g, [163, 243, 1.6], [-310 + i * 207, -15, 1], m.shell, 4)
-      for (const y of [-155, 155]) screw(g, [-310 + i * 207, y, 2], m, 2.5)
-    }
-    for (const y of [-190, 120, 192]) box(g, [840, 1, 1], [0, y, 1], m.dark)
-  }
-  for (let i = 0; i < 5; i++) box(root, [420, 1, 3], [0, 439.3, -330 + i * 151], m.silver)
-  const rear = group(root, 'rear-fans-and-power', [0, 0, -452.1], [0, Math.PI, 0])
-  box(rear, [470, 437, 4], [0, 220, -3], m.dark)
-  for (const y of [191, 334]) for (const x of [-146, 0, 146]) fan(rear, 60, [x, y, 0], m)
-  for (let i = 0; i < 12; i++) port(rear, 29, 24, [(i % 6 - 2.5) * 71, i < 6 ? 35 : 86, 0], m)
-  label(rear, 'DGX B300', [86, 15], [0, 428, 1])
-  return root
-}
-
 function batchStatic(p: T.Object3D) {
   for (const child of [...p.children]) if (!(child instanceof T.Mesh)) batchStatic(child)
   const batches = new Map<T.Material, T.BufferGeometry[]>()
@@ -289,9 +184,9 @@ function batchStatic(p: T.Object3D) {
 }
 
 export function buildNvidiaModel(id: NvidiaProductId) {
-  if (!id.endsWith('nvl72') && id !== 'nvidia-dgx-b300') throw new Error('Use the Blender generator for this model')
+  if (!id.endsWith('nvl72')) throw new Error('Use the Blender generator for this model')
   const m = materials()
-  const model = id.endsWith('nvl72') ? rack(id, m) : server(m)
+  const model = rack(id, m)
   model.name = id
   batchStatic(model)
   model.scale.setScalar(.001)

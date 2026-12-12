@@ -141,6 +141,25 @@ def foam(sign,windows):
     cells.build('foam-'+('rear' if sign>0 else 'front'),gold)
 
 
+def emblem(x,y,z,scale,vertical=False):
+    # Relief on the polished grip or the rack bezel.
+    eye = Part()
+    # Split positive and negative halves of the eye across the rectangular field.
+    def transform(path):
+        return [(v,-u) if vertical else (u*scale,v*scale) for u,v in path]
+    outer = [(-3.91,.16),(-3.34,.85),(-2.52,1.48),(-1.31,2.03),(-.38,2.19),
+             (.55,2.13),(1.85,1.76),(3.26,.89),(3.56,.58),(1.91,-.84),(1.1,-.31),
+             (2.18,.58),(1.43,1.04),(.27,1.36),(-.58,1.42),(-1.34,1.24),(-2.27,.84),
+             (-2.98,.17),(-2.27,-.59),(-1.43,-1.06),(-.36,-1.32),(.68,-1.27),
+             (1.83,-.96),(2.82,-.33),(3.62,-.72),(2.35,-1.61),(1.14,-2.02),
+             (-.33,-2.16),(-1.46,-1.9),(-2.51,-1.38),(-3.27,-.64)]
+    inner = [(-2.17,.12),(-1.55,.64),(-.52,1.01),(.41,.82),(1.1,.36),(.45,-.19),
+             (-.19,.32),(-.85,.35),(-1.29,.09),(-.71,-.32),(-.02,-.58),(-.28,-.96),(-1.38,-.62)]
+    for path in [outer,inner]:
+        eye.face(x,y,z,transform(path),.126)
+    eye.build('brand-emblem',green if vertical else gold)
+
+
 def spark():
     # A continuous metal sleeve with two open ends and a low, inset pedestal.
     bezel(Part(),0,27.2,[(150,46.6,.84,-75),(150,46.6,.84,75),
@@ -168,22 +187,7 @@ def spark():
     recess.build('satin-grips',gold,.78,5)
     logo = label('spark-wordmark','NVIDIA',(-50.15,-74.969,24.71),17,3.88,light,'vertical',.033)
     logo.rotation_euler[1] = pi
-    # Green eye in relief above the vertical lettering.
-    eye = Part()
-    # Split positive and negative halves of the eye across the rectangular field.
-    def emblem(path):
-        return [(v,-u) for u,v in path]
-    outer = [(-3.91,.16),(-3.34,.85),(-2.52,1.48),(-1.31,2.03),(-.38,2.19),
-             (.55,2.13),(1.85,1.76),(3.26,.89),(3.56,.58),(1.91,-.84),(1.1,-.31),
-             (2.18,.58),(1.43,1.04),(.27,1.36),(-.58,1.42),(-1.34,1.24),(-2.27,.84),
-             (-2.98,.17),(-2.27,-.59),(-1.43,-1.06),(-.36,-1.32),(.68,-1.27),
-             (1.83,-.96),(2.82,-.33),(3.62,-.72),(2.35,-1.61),(1.14,-2.02),
-             (-.33,-2.16),(-1.46,-1.9),(-2.51,-1.38),(-3.27,-.64)]
-    inner = [(-2.17,.12),(-1.55,.64),(-.52,1.01),(.41,.82),(1.1,.36),(.45,-.19),
-             (-.19,.32),(-.85,.35),(-1.29,.09),(-.71,-.32),(-.02,-.58),(-.28,-.96),(-1.38,-.62)]
-    for path in [outer,inner]:
-        eye.face(-50.15,-75.065,37.35,emblem(path),.126)
-    eye.build('green-emblem',green)
+    emblem(-50.15,-75.065,37.35,1,True)
     panel = Part().face(0,74.78,16.64,rounded(131.27,16.14,4.11,12),-2.21).build('spark-io',gold,.145)
     holes = Part()
     for i in range(4):
@@ -305,6 +309,161 @@ def station():
     plate(-17,210,265,81)
 
 
+def porous_panel(obj):
+    """Tileable, seeded cellular height field for the 400 mm wide filter."""
+    import numpy as np
+    n,count = 512,44
+    rng = np.random.default_rng(12)
+    centers = rng.random((count,count,2))*.91+.045
+    z,x = np.indices((n,n))*count/n
+    nearest = np.full_like(z,5.)
+    second = nearest.copy()
+    for dz in (-1,0,1):
+        for dx in (-1,0,1):
+            i,j = x.astype(int)+dx,z.astype(int)+dz
+            jitter = centers[j%count,i%count]
+            d = np.hypot(x-i-jitter[:,:,0],z-j-jitter[:,:,1])
+            second = np.minimum(second,np.maximum(d,nearest))
+            nearest = np.minimum(d,nearest)
+    field = np.exp(-((second-nearest)/.29)**2)
+    field = .81*field + .19*rng.random(x.shape)
+    height = np.sqrt(field)
+    def slope(axis):
+        return 1.83*(np.roll(height,1,axis)-np.roll(height,-1,axis))
+    normal = np.stack([slope(1),slope(0),np.ones_like(z)],axis=-1)
+    normal = .5+normal*.5/np.linalg.norm(normal,axis=-1,keepdims=True)
+    color = np.sqrt(.014+.96*field[:,:,None])*np.array([.978,.875,.713])
+    mesh = obj.data
+    uv = mesh.uv_layers.new()
+    for loop in mesh.loops:
+        v = mesh.vertices[loop.vertex_index].co
+        uv.data[loop.index].uv = (v.x*10,v.z*10)
+    tree = mesh.materials[0].node_tree
+    shader = next(node for node in tree.nodes if node.type=='BSDF_PRINCIPLED')
+    for name,data in [('Base Color',color),('Normal',normal)]:
+        image = bpy.data.images.new('Cellular '+name,n,n,alpha=False)
+        if name=='Normal':
+            image.colorspace_settings.name = 'Non-Color'
+        image.pixels.foreach_set(np.dstack((data,np.ones_like(z))).astype('float32').ravel())
+        image.pack()
+        node = tree.nodes.new('ShaderNodeTexImage')
+        node.image = image
+        if name=='Normal':
+            unpack = tree.nodes.new('ShaderNodeNormalMap')
+            tree.links.new(node.outputs[0],unpack.inputs['Color'])
+            node = unpack
+        tree.links.new(node.outputs[0],shader.inputs[name])
+
+
+def server():
+    zinc = finish('Zinc coated steel',(.55,.558,.57),.441,.61)
+    iron = finish('Cast fan carrier',(.029,.032,.035),.444,.45)
+    skin = finish('Sintered bronze',(.47,.38,.26),.47,.51)
+    Part().box(0,0,221,438,856,442).build('ten-unit-chassis',zinc,2.1,4)
+    rails,folds,locks = Part(),Part(),Part()
+    for s in (-1,1):
+        x = s*230.15
+        rails.box(x,-423,221,22.3,28,442)
+        rails.box(s*223.8,427,221,14,14,438)
+        folds.box(x,-437.3,221,11,1.3,428)
+        for z in (37,155,287,405):
+            locks.face(x,-439,z,circle(6.41,28),4)
+            voids.face(x,-439.14,z,circle(3.74,6),2)
+        # Stamped side ribs and captive screw heads.
+        for j in range(4):
+            cy = (j-1.5)*197
+            folds.loft([[(s*d,cy+a,201+b) for a,b in rounded(w,h,r)] for d,w,h,r in
+                        [(218.5,166,216,10),(221,160,210,9),(221,155,205,8),(218.5,149,199,6)]],loop=True)
+        for z in (19,69,321,427):
+            for j in range(11):
+                y = -393+j*78.6
+                locks.loft([[(s*t,y+a,z+b) for a,b in circle(2.78,14)] for t in (218.8,220.2)])
+        folds.box(219.65*s,0,316,1.6,845,1.4)
+        for j in range(15):
+            flat(locks,s*197,-390+j*55.7,441.5,circle(2.61,12),.64)
+    for j in range(4):
+        folds.box(0,(j-1.5)*190,441.97,372,2,.29)
+    rails.build('rack-ears',black,1.45)
+    folds.build('pressed-side-ribs',metal)
+    locks.build('rack-fasteners',graphite)
+    # Removable upper bezel. A cellular normal map preserves the rolled edge
+    # and the porous surface without tessellating the full filter at pore scale.
+    surround = Part().box(0,-439,270,422,23,344).build('removable-bezel',gold,1.65,5)
+    cut(surround,Part().face(0,-456,270,rounded(407,332,24,15),11))
+    screen = Part().face(0,-450.11,270,rounded(406.75,331.71,23.8,15),6).build('porous-filter',skin,.92,4)
+    porous_panel(screen)
+    label('filter-wordmark','NVIDIA',(-96,-450.31,147),79,15.8,gold,'front',.045)
+    emblem(-154,-450.44,147,4.14)
+    # GPU tray with two banks of four OSFP ports above the drive and DPU tray.
+    trays,grid,drives = Part(),Part(),Part()
+    for z,h in [(85,23.84),(49,43.83),(13,24.3)]:
+        trays.box(0,-433,z,417,12.6,h)
+        for s in (-1,1):
+            trays.box(s*201,-444,z,13.2,16.2,h-2)
+    for s in (-1,1):
+        for j in range(4):
+            port(None,s*(81+j*31),-445,85,'qsfp',-1)
+        port(None,s*163,-445,57,'ethernet',-1)
+        for j in range(2):
+            port(None,s*(102+j*24),-445,57,'sfp',-1)
+        lights.box(s*147,-440,57,3,2,3)
+    for i in range(8):
+        x = (i-3.5)*15.37
+        drives.box(x,-442,49,13.96,5.95,37.83)
+        inserts.box(x,-446,49,6.7,3.3,30)
+        shields.box(x,-447.8,57,7.81,.96,3.2)
+        lights.box(x,-447.88,37,2.3,.74,2.6)
+    for x in (105,177):
+        port(None,x,-445,13,'ethernet',-1)
+    port(None,132,-445,13,'usb',-1)
+    port(None,152,-445,13,'hdmi',-1)
+    for j in range(3):
+        lights.face(73+j*8,-441,13,circle(1.94,14),2.4)
+    for x,z,w,h in [(0,85,126,19),(0,13,125,22),(-131,13,112,22),(-130,36,109,15),(130,36,109,15)]:
+        for i in range(1,int(w/4)):
+            grid.box(x-w/2+i*4,-440,z,.84,1.94,h)
+        for i in range(1,int(h/4)):
+            grid.box(x,-440.4,z-h/2+i*4,w,1.91,.76)
+    trays.build('front-service-trays',black,.63)
+    grid.build('tray-vents',graphite)
+    drives.build('eight-e1s-drives',graphite,.76)
+    # AC variant, twelve inlets above four rows of five quick-change fan modules.
+    carriers,handles,rotors,units = Part(),Part(),Part(),Part()
+    for i in range(12):
+        x,z = (i%6-2.5)*71.3,377+i//6*42.24
+        units.box(x,436.7,z,70,18.1,40.91)
+        iec(x,449.55,z)
+        for s in (-1,1):
+            for j in range(5):
+                voids.box(x+s*26.8,446,z+6.3*j-12.6,10,1,2.91)
+    units.build('twelve-ac-supplies',iron,1.47)
+    for i in range(20):
+        x,z = (i%5-2)*85.2,45+i//5*87.94
+        bezel(carriers,x,z,[(83.5,86.54,4,427),(83.5,86.54,4,446),
+                            (73,75,8,446),(73,75,8,427)])
+        voids.box(x,429,z,76,2.7,79)
+        rotors.face(x,439,z,circle(11.72,36),-9)
+        for k in range(9):
+            rotors.loft([[(x+r*cos(a+u),y,z+r*sin(a+u)) for u,y in
+                          [(0,431),(.064,431),(.63,437.34),(.55,437.34)]]
+                         for r,a in [(r,k*2*pi/9+t) for r,t in [(10,0),(21,.042),(29,.15),(36,.34)]]])
+        for j in range(17):
+            grid_x = x+(j-8)*4.11
+            inserts.box(grid_x,441.9,z,1.13,1.32,77)
+            inserts.box(x,442.5,z+(j-8)*4.13,74,1.26,1.24)
+        handles.box(x,447.1,z,11.6,10,78.8)
+        handles.box(x,446,z+31,15,9.78,14.2)
+        lights.box(x+9.36,446.23,z+39.83,3,.76,1.81)
+    carriers.build('fan-cassettes',iron,.73,2)
+    handles.build('fan-pulls',graphite,1.73)
+    rotors.build('twenty-impellers',black)
+    plate(0,0,0,86)
+    nameplate = bpy.data.objects['manufacturer-plate']
+    nameplate.location = Vector((0,.366,.4421))
+    nameplate.rotation_euler = (pi/2,0,pi)
+
+
+
 def deliver():
     for part,name,mat in [(inserts,'insulators',black),(shields,'socket-shields',metal),
                           (pins,'contact-fingers',mirror),(voids,'interior',dark),(lights,'activity',green)]:
@@ -335,6 +494,8 @@ if model_id == 'nvidia-dgx-spark':
     spark()
 elif model_id == 'nvidia-dgx-station':
     station()
+elif model_id == 'nvidia-dgx-b300':
+    server()
 else:
     raise ValueError(model_id)
 deliver()

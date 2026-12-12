@@ -36,20 +36,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-dgx-b300": {
-    "bytes": 513452,
-    "triangles": 167560,
-    "meshes": 25,
-    "materials": 9,
+    "bytes": 1321168,
+    "triangles": 77852,
+    "meshes": 21,
+    "materials": 11,
     "dimensions": [
-      0.4826000061035156,
-      0.442,
-      0.9107657395362855
+      0.48260000348091125,
+      0.44214999118812776,
+      0.90420001745224
     ],
     "units": "metres",
-    "sha256": "dabb1adeba7a91ec39a1f8a774ff07cf3acf71721c2723aef105e965a68dbd85",
+    "sha256": "b6e312e5731d297ce58d98569a7d0700c4a7d04f3e12098ee9e9648bcf691b1e",
     "source": "https://www.nvidia.com/en-us/data-center/dgx-b300/",
     "technicalSource": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
-    "referenceChecked": "2026-09-06",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
