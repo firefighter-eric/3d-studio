@@ -162,20 +162,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-rtx-4090": {
-    "bytes": 220308,
-    "triangles": 46874,
-    "meshes": 33,
-    "materials": 11,
+    "bytes": 327472,
+    "triangles": 107378,
+    "meshes": 29,
+    "materials": 13,
     "dimensions": [
-      0.30600000607967376,
-      0.1490999984741211,
-      0.06691000175476075
+      0.31397048756480217,
+      0.1420300006866455,
+      0.061000000685453415
     ],
     "units": "metres",
-    "sha256": "4b4c3ce53c1e84e4a2ab282a940cee372e2f07797955d4233b2c9c1166051fba",
+    "sha256": "a0a22da3257d0fd26eff69a7dd80a0156da4e7101898e83f485d026a130e23c6",
     "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
     "technicalSource": "https://www.nvidia.com/en-gb/geforce/news/rtx-40-series-graphics-cards-announcements/",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },

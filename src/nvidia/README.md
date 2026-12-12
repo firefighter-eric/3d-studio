@@ -16,6 +16,8 @@ RTX 2080 Ti 参照 [NVIDIA 公版设计说明](https://www.nvidia.com/en-us/gefo
 
 RTX 3090 按 [NVIDIA 公版](https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/) 和实物照片重建香槟色双环、正反两枚风扇、斜鳍阵列、桥接触点和三槽挡板。叶片型面、鳍片节距和短 PCB 轮廓为近似。
 
+RTX 4090 参照 [NVIDIA Ada 公版](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/) 与 ServeTheHome 的正面和挡板照片，重建七叶连环扇、分段排风窗、加宽钛色边框和带四个信号触点的供电座。风道与灯条为外观近似。
+
 Blender 脚本以毫米建模，在 `output/nvidia/<型号 ID>.blend` 保留可编辑部件和布尔切削工具。再次导出会覆盖同名文件，手工修改请另存。可用 `BLENDER_PATH` 指定可执行程序，已用 Blender 5.2.1 验证。
 
 ```sh

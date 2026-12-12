@@ -224,7 +224,7 @@ function flowThrough(root: T.Object3D, id: GeForceProductId, l: number, h: numbe
 export function buildGeForceModel(id: GeForceProductId, labels: Labels) {
   const root = new T.Group(), m = materials(id), [l, h, d] = nvidiaProduct(id).dimensions
   connectors(root, id, l, h, d, m)
-  if (id === 'nvidia-gtx-1080-ti' || id === 'nvidia-rtx-2080-ti' || id === 'nvidia-rtx-3090') throw new Error('Use the Blender GPU builder for this card')
-  else flowThrough(root, id, l, h, d, m, labels)
+  if (id !== 'nvidia-rtx-5090') throw new Error('Use the Blender GPU builder for this card')
+  flowThrough(root, id, l, h, d, m, labels)
   return root
 }
