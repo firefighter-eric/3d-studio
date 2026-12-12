@@ -130,7 +130,7 @@ npm run test:dji
 | NVIDIA | `npm run models:nvidia` | `npm run models:nvidia:previews` | `npm run test:nvidia` |
 | 主机 | `npm run models:consoles` | `npm run models:consoles:previews` | `npm run test:consoles` |
 
-NVIDIA 的导出与预览可加 `-- nvidia-rtx-5090` 等单款 ID；主机导出与预览也支持单款 ID，如 `-- sony-ps5-pro`。重建 PS5 Pro 和渲染主机预览需要本地 Blender，见[主机制作说明](../src/consoles/README.md)。来源、近似范围、变体与特征在各 [模块说明](README.md) 中详列。Xbox / PS5 模型不包含主机模拟器。
+NVIDIA 的导出与预览可加 `-- nvidia-rtx-5090` 等单款 ID；主机导出与预览也支持单款 ID，如 `-- sony-ps5-pro`。重建两款 PS5 和渲染主机预览需要本地 Blender，见[主机制作说明](../src/consoles/README.md)。来源、近似范围、变体与特征在各 [模块说明](README.md) 中详列。Xbox / PS5 模型不包含主机模拟器。
 
 ### 原创资产与赛车
 

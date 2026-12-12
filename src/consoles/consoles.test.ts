@@ -73,12 +73,11 @@ for (const product of CONSOLE_PRODUCTS) test(`${product.name}: shipped GLB and p
   assert.equal(preview.width, 900); assert.equal(preview.height, 600)
 })
 
-test('PS5 Pro body fits the physical envelope independently of its stand and exposes both USB-C sockets', async () => {
-  const doc = await io.read('public/models/consoles/sony-ps5-pro.glb')
+for (const { id, name, dimensions } of CONSOLE_PRODUCTS.filter(p => p.brand === 'sony')) test(`${name} body fits the physical envelope and exposes its front controls`, async () => {
+  const doc = await io.read(`public/models/consoles/${id}.glb`)
   const nodes = doc.getRoot().listNodes()
   const covers = nodes.filter(node => node.getName().endsWith('-white-cover')).map(getBounds)
   assert.equal(covers.length, 4)
-  const dimensions = CONSOLE_PRODUCTS.find(product => product.id === 'sony-ps5-pro')!.dimensions
   dimensions.forEach((mm, axis) => {
     const span = Math.max(...covers.map(b => b.max[axis])) - Math.min(...covers.map(b => b.min[axis]))
     assert.ok(Math.abs(span * 1000 - mm) < 2, `body axis ${axis} in millimetres`)
@@ -102,4 +101,9 @@ test('PS5 Pro body fits the physical envelope independently of its stand and exp
     assert.equal(frontHit(4, y), 'front-piano-black')
   }
   assert.equal(frontHit(0, 41), 'power-switch')
+  if (id === 'sony-ps5-slim') {
+    for (const y of [40, 95, 150]) assert.equal(frontHit(32, y), 'slim-optical-drive-opening')
+    assert.equal(frontHit(32, 29), 'disc-eject')
+    assert.equal(frontHit(39, 95), 'slim-drive-fascia')
+  }
 })

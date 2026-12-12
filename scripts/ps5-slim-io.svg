@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="2280" viewBox="0 0 206 1140">
+  <rect width="206" height="1140" fill="#2b2e35"/>
+  <g fill="#96989e" font-family="Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="103" y="1095" font-style="italic" letter-spacing="3">HDMI</text>
+    <text x="103" y="784" letter-spacing="2">LAN</text>
+    <text transform="translate(171,179) rotate(-90)">10</text>
+    <text transform="translate(171,389) rotate(-90)">10</text>
+  </g>
+  <g fill="none" stroke="#96989e" stroke-width="3.5">
+    <path d="M88 510h30v19H88z M103 529v12 M75 541h56 M80 541v10 M126 541v10"/>
+    <path id="usb" d="M163 248v-54m-5 7 5-8 5 8m-5 30 11-10v-12m-11 28-11-10v-13"/>
+    <use href="#usb" y="210"/>
+  </g>
+</svg>

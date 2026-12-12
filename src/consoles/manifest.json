@@ -36,20 +36,20 @@
     "engineeringAccuracy": false
   },
   "sony-ps5-slim": {
-    "bytes": 252780,
-    "triangles": 73748,
-    "meshes": 25,
+    "bytes": 379624,
+    "triangles": 105992,
+    "meshes": 27,
     "materials": 12,
     "dimensions": [
-      0.13139999389648438,
-      0.3684999999523163,
-      0.21288298034667968
+      0.17399999499320984,
+      0.3644603192806244,
+      0.21540310978889465
     ],
     "units": "metres",
-    "sha256": "e87754663aa9f8aa455213651db53ed6d314f374f90bd9be2b6871306db1841f",
+    "sha256": "426b336d96fe0e65557b8b44a531c66b69f2f1deeaedddabdd17becb6228cd78",
     "source": "https://www.playstation.com/en-us/ps5/",
     "technicalSource": "https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },

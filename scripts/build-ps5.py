@@ -1,4 +1,4 @@
-"""Build the digital PS5 Pro in Blender. Coordinates in mm, front towards -Y.
+"""Build the PS5 Slim Disc or Pro Digital in Blender. Coordinates in mm, front towards -Y.
 Run via npm run models:consoles -- sony-ps5-pro in a factory-startup process.
 """
 import sys
@@ -13,7 +13,11 @@ out = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
 out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.name = 'PS5 Pro · Digital'
+model_id = sys.argv[sys.argv.index('--') + 2]
+slim = model_id == 'sony-ps5-slim'
+height = 358 if slim else 388
+shorter = 388-height
+scene.name = 'PS5 Slim · Disc' if slim else 'PS5 Pro · Digital'
 scene.unit_settings.system = 'METRIC'
 scene.unit_settings.length_unit = 'MILLIMETERS'
 scene.world = bpy.data.worlds.new('Studio')
@@ -141,16 +145,28 @@ def lerp(a, b, t):
 # The front wings flare towards the top. At the *back* the foot is widest.
 # u runs front to back; v runs from the bottom to the top, excluding the ring.
 def width(u, v):
-    front = 16.6 + 5.5*v + 22.4*v*v
-    back = 42.4 - 26*v + 4.9*v*v
+    front = (13.2 + 5*v + 21*v*v) if slim else 16.6 + 5.5*v + 22.4*v*v
+    back = (37.7 - 22*v + 4.6*v*v) if slim else 42.4 - 26*v + 4.9*v*v
     return lerp(front, back, u) + (8.6-1.6*v)*sin(pi*u)
 
 
 def panel(u, v):
     bottom = 7 + 3.5*u + 2*sin(pi*u)
-    top = 395 - 32*u + 4.7*sin(pi*u)
+    top = height + 7 - 32*u + 4.7*sin(pi*u)
     y = lerp(-108 + 9.2*sin(pi*v), 108 - 3.3*v, u)
     return width(u, v), y, lerp(bottom, top, v)
+
+
+def smooth(t):
+    t = min(1, max(0, t))
+    return t*t*(3-2*t)
+
+
+def drive_width(u, v):
+    # The right cheek remains broad along the slot and sweeps in above it.
+    shoulder = 1-smooth((v-.435)/.149)
+    depth = 1-smooth((u-.56)/.41)
+    return lerp(width(u,v), 55.7 + 1.4*sin(pi*u), shoulder*depth)
 
 
 def skin(side, low, high, rows):
@@ -177,6 +193,8 @@ def skin(side, low, high, rows):
             else:
                 vv = v
             x,y,z = panel(u,vv)
+            if slim and side > 0 and low == 0:
+                x = drive_width(u,vv)
             strip.append((side*x, y, z))
         for offset in (0, 2.6):
             part.verts.extend((x-side*offset,y,z) for x,y,z in strip)
@@ -213,16 +231,28 @@ def emblem(shell):
          (9.7,-3.5),(9.1,-3.15),(7.5,-3.1),(5.6,-3.65),(2.5,-4.7)],
     ]
     for path in paths:
-        tool.loft([[(x, 78-u, 339+v) for u,v in path] for x in (-40,-15)])
+        tool.loft([[(x, 78-u, 339-shorter+v) for u,v in path] for x in (-40,-15)])
     cut(shell, tool, bevel_edges=False)
-    backing.box(-20, 78, 339, 1, 31, 24).build('emblem-liner', dark)
+    backing.box(-20, 78, 339-shorter, 1, 31, 24).build('emblem-liner', dark)
 
+
+if slim:
+    gloss = finish('Gloss white · upper panels', (.94,.95,.97), .145)
 
 for side, label in [(-1, 'left'), (1, 'right')]:
-    skin(side, 0, .568, 32).build(label+'-lower-white-cover', white, .88, 4)
-    upper = skin(side, .652, 1, 23).build(label+'-upper-white-cover', white, .74, 4)
+    skin(side, 0, .632 if slim else .568, 42 if slim else 32).build(label+'-lower-white-cover', white, .88, 4)
+    upper_finish = gloss if slim else white
+    upper = skin(side, .646 if slim else .652, 1, 23).build(label+'-upper-white-cover', upper_finish, .74, 4)
     if side < 0:
         emblem(upper)
+    if slim:
+        rings = []
+        for k in range(35):
+            x,y,z = panel(k/34, .639)
+            rings.append([(side*(x-dx),y,z+dz) for dx,dz in
+                          [(1.8,-3.2),(1.8,3.2),(9,3.2),(9,-3.2)]])
+        Part().loft(rings).build(label+'-slim-seam',piano,.45)
+        continue
     for i in range(3):
         # Individual tapered fins with open gaps and a deep common plenum.
         rings = []
@@ -240,13 +270,13 @@ def nose(v):
 
 
 def half(v):
-    return 10.35 + 1.8*v + 17.4*v*v
+    return (9.1 + 2*v + 15.5*v*v) if slim else 10.35 + 1.8*v + 17.4*v*v
 
 
 # Black centre: recessed structural tub with a separate U-shaped top, running
 # under the overhanging front edge. Neither rear nor front is a cylinder.
 def roof(u, t):
-    return 380 - 31*u + 5*sin(pi*u) - 7.4*(1-t*t)
+    return 380 - shorter - 31*u + 5*sin(pi*u) - 7.4*(1-t*t)
 
 
 tub = []
@@ -277,7 +307,7 @@ for i in range(65):
     v = t*.96
     y = nose(v)
     w = half(v)
-    z = lerp(8,380,t)
+    z = lerp(8,380-shorter,t)
     row = [(w*s,y+.48*s*s,z-7.4*(1-s*s)*t**10) for k in range(21) for s in [k/10-1]]
     front.append(row + [(x,y0+8.4,z0-1.55*t) for x,y0,z0 in reversed(row)])
 Part().loft(front).build('front-piano-black', piano, .52, 4)
@@ -290,7 +320,7 @@ for side in (-1,1):
         v = t*.96
         w = half(v)
         y = nose(v)
-        z = 8+372*t
+        z = 8+(372-shorter)*t
         rail.append([(side*(w+a),y+b,z) for a,b in [(-.1,.5),(1.8,.72),(1.8,12),(-.1,12)]])
         # A tapered diffuser, fading into its bezel below the collar.
         strength = min(1,t*18,(1-t)*5)
@@ -306,7 +336,7 @@ blades = Part()
 for side in (-1,1):
     for j in range(37):
         v = .051+j*.0245
-        if .56 < v < .656:
+        if (not slim and .56 < v < .656) or (slim and side == 1 and v < .63):
             continue
         rings = []
         for u in (.019,.069,.135):
@@ -346,15 +376,37 @@ def socket(x,y,z,outline,wall,sign):
     plugs.face(x,y-sign*4.5,z,outline,-sign*.9)
 
 
+if slim:
+    # Bridge the drive cover to the centre reveal. The slot is a through-cut,
+    # with a second recessed baffle and a separate inset eject key.
+    drive = []
+    for i in range(57):
+        v = .004+.624*i/56
+        x,y,z = panel(0,v)
+        inner = half(v)+1.95
+        outer = drive_width(0,v)-1.4
+        drive.append([(a,y+b,z) for a,b in
+                      [(inner,.95),(outer,.95),(outer,5.8),(inner,5.8)]])
+    fascia = Part().loft(drive).build('slim-drive-fascia',white,.52)
+    cut(fascia,Part().face(32,-112,92,rounded(6.4,137,2.8,12),28))
+    slot = Part().face(32,-100.6,92,rounded(6.34,137,2.78),12)
+    for i,(x,y,z) in enumerate(slot.verts):
+        slot.verts[i] = (x,y+9.2*sin(pi*(z-7)/height),z)
+    slot.box(30,-37,88,24,101,142)
+    slot.build('slim-optical-drive-opening',dark,.28)
+    Part().face(32,-106.2,29.7,rounded(5.1,9.8,1.35),8).build('disc-eject',silver,.28)
+    Part().face(32,-106.24,30,[(-1.55,-.7),(1.55,-.7),(0,1.5)],.1).box(
+        32,-106.21,28.65,3.1,.1,.32).build('disc-eject-symbol',satin)
+
 for z in (101,121):
-    y = nose((z-8)/388)
+    y = nose((z-8)/height)
     openings.face(0,y-2,z,rounded(4.4,10.1,2.12),13)
     socket(0,y+.68,z,rounded(3.38,9.05,1.67,10),.86,-1)
     plugs.box(0,y+3.25,z,.65,4.2,6.45)
     for j in range(12):
         for side in (-1,1):
             contacts.box(.34*side,y+2.55,z-2.75+j*.5,.065,1.85,.22)
-y = nose(33/388)
+y = nose(33/height)
 openings.face(0,y-2,41,rounded(2.9,14,1.4),13)
 cut(objects['front-piano-black'], openings)
 plugs.face(0,y+.72,41,rounded(2.83,13.85,1.36),8)
@@ -366,7 +418,7 @@ def stroke(points, thick=.14):
         a,b = points[max(0,i-1)],points[min(len(points)-1,i+1)]
         dx,dz = b[0]-a[0],b[1]-a[1]
         length = sqrt(dx*dx+dz*dz)
-        y = nose((z-8)/388)-.09
+        y = nose((z-8)/height)-.09
         rings.append([(x+dz*k/length,y+d,z-dx*k/length)
                       for k,d in [(-thick,0),(thick,0),(thick,.13),(-thick,.13)]])
     legends.loft(rings)
@@ -382,9 +434,9 @@ legends.build('front-symbols',ink)
 
 # Rear exhaust is a bank of individual swept slats flanking the offset I/O rail.
 vent = Part()
-for i in range(33):
+for i in range(30 if slim else 33):
     z = 24+i*9.5
-    v = (z-8)/352
+    v = (z-8)/(352-shorter)
     span = width(1,v)-3.55
     for side in (-1,1):
         gap = 12 if z<46 else 1
@@ -402,17 +454,17 @@ vent.build('rear-ports-and-exhaust',fins,.38,2)
 
 back = Part().box(-5.8,100.4,136,20.6,13.2,114)
 back.box(0,100.45,29,24.6,13.9,36)
-back.box(0,100.2,340.5,29,11,18)
-plugs.box(0,94,341,12,2,7)
+back.box(0,100.2,340.5-shorter,29,11,18)
+plugs.box(0,94,341-shorter,12,2,7)
 back.box(0,97.2,63,2.6,13.8,33)
-back.box(0,97.2,263.5,2.6,11,141)
+back.box(0,97.2,263.5-shorter/2,2.6,11,141-shorter)
 # The plate artwork is embedded in both outputs. Planar projection is mirrored
 # in X because the markings are read from behind the console.
 panel_mat = satin.copy()
 panel_mat.name = 'Rear I/O · screen print'
 tree = panel_mat.node_tree
 image = tree.nodes.new('ShaderNodeTexImage')
-image.image = bpy.data.images.load(str(out/'ps5-pro-io.png'))
+image.image = bpy.data.images.load(str(out/f'{model_id}-io.png'))
 image.image.pack()
 image.location = (-600, 260)
 shader = next(n for n in tree.nodes if n.type == 'BSDF_PRINCIPLED')
@@ -424,7 +476,9 @@ for loop in plate.data.loops:
     uvs.data[loop.index].uv = ((4.5-1000*x)/20.6,(1000*z-79)/114) if .078 < z < .194 and y > .106 else (.02,.02)
 
 holes = Part()
-for z in (96,117):
+usb_levels = (154,175) if slim else (96,117)
+lan_z, hdmi_z = (129,96) if slim else (140,173)
+for z in usb_levels:
     holes.face(-5.8,91,z,rounded(7.7,15.5,.9),20)
     socket(-5.8,106.5,z,rounded(6.3,14,.48),.91,1)
     plugs.box(-7.1,104.3,z,1.54,4.4,11.8)
@@ -432,15 +486,15 @@ for z in (96,117):
         contacts.box(-6.25,103.9,z-3.75+i*2.5,.16,2.5,1.1)
 lan = [(-6,-6.9),(4,-6.9),(4,-3.6),(6,-3.6),(6,3.6),(4,3.6),(4,6.9),(-6,6.9)]
 hdmi = [(-3.1,-5.1),(-1.2,-7.3),(3.1,-7.3),(3.1,7.3),(-1.2,7.3),(-3.1,5.1)]
-for z, path in [(140,lan),(173,hdmi)]:
+for z, path in [(lan_z,lan),(hdmi_z,hdmi)]:
     path = [(-x, h) for x,h in path]  # viewed from +Y
     holes.face(-5.8,91,z,[(x*1.12,h*1.12) for x,h in path],20)
     socket(-5.8,106.5,z,path,.91,1)
-plugs.box(-5.8,104.4,173,1.02,3.8,10.5)
+plugs.box(-5.8,104.4,hdmi_z,1.02,3.8,10.5)
 for i in range(8):
-    contacts.box(-1.2,103.6,136.5+i,.65,3.8,.46)
+    contacts.box(-1.2,103.6,lan_z-3.5+i,.65,3.8,.46)
 for i in range(10):
-    contacts.box(-6.4,104,168.5+i,.2,2.8,.28)
+    contacts.box(-6.4,104,hdmi_z-4.5+i,.2,2.8,.28)
 # Two connected lobes form the figure-eight AC socket.
 ac_path = [(4.35*cos(a), sign*4 + 4.35*sin(a)) for sign in (1,-1)
            for i in range(25) for a in [-.58 + i*(pi+1.16)/24 + (pi if sign < 0 else 0)]]
@@ -448,7 +502,7 @@ holes.face(0,90,29,ac_path,21)
 plugs.face(0,101,29,rounded(11.4,19.1,2),1.4)
 for z in (24.9,33.1):
     sleeves.face(0,101.4,z,circle(1.18),5.12)
-holes.face(0,91,341,rounded(7.4,3.7,1.6),20)
+holes.face(0,91,341-shorter,rounded(7.4,3.7,1.6),20)
 cut(objects['connector-fascia'],holes)
 sleeves.build('nickel-socket-liners',silver,.07,2)
 plugs.build('socket-insulators',dark,.075,2)
@@ -473,6 +527,6 @@ for area in bpy.context.screen.areas:
         space.shading.color_type = 'MATERIAL'
         space.overlay.show_overlays = False
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'sony-ps5-pro.blend'))
-bpy.ops.export_scene.gltf(filepath=str(out/'sony-ps5-pro.glb'),export_format='GLB',
+bpy.ops.wm.save_as_mainfile(filepath=str(out/f'{model_id}.blend'))
+bpy.ops.export_scene.gltf(filepath=str(out/f'{model_id}.glb'),export_format='GLB',
                           use_renderable=True, export_apply=True, export_yup=True)
