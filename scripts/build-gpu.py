@@ -21,7 +21,7 @@ scene.unit_settings.length_unit = 'MILLIMETERS'
 half = depth/2
 pascal = model_id == 'nvidia-gtx-1080-ti'
 dual_flow = model_id == 'nvidia-rtx-5090'
-height = width-14.2
+height = width if model_id == 'nvidia-b300-sxm' else width-14.2
 mid = height/2
 
 al = finish('Satin aluminium', (.59,.62,.65), .315, .79)
@@ -350,7 +350,6 @@ def pascal_cooler():
     label('green-side-legend','GEFORCE GTX',(127,.2,height-.38),93,9.3,green,'top')
 
 
-
 def axial(x,r,blades,side_name,reverse=False,band=False,turing=False):
     """Swept, pitched airfoils. Sections retain thickness at both edges."""
     sign = 1 if reverse else -1
@@ -449,7 +448,6 @@ def turing_cooler():
         for z in (6,height-6):
             fastener(x,19.94,z,1.21,1)
     badge(44,20,mid)
-
 
 
 def flow_outline(inset,right=False,bend=14):
@@ -591,7 +589,6 @@ def ampere():
     label('edge-legend','GEFORCE RTX',(262,.6,height-1.35),74,9.8,edge,'top',.016)
 
 
-
 def ada():
     pcb(178,23.8,False)
     bracket(3)
@@ -642,7 +639,6 @@ def ada():
     # Fine folded lip and open vent above the four-section exhaust grille.
     cuff = Part().box(1.3,-2,height-11.2,3.2,depth-10,15.6).build('upper-exhaust-cuff',alloy,.46)
     cut(cuff,Part().box(1.5,-4,height-11.2,9,37.5,11.8))
-
 
 
 def blackwell():
@@ -714,6 +710,199 @@ def blackwell():
     Part().box(2,0,mid,3,depth-6,height-26).build('closed-end-wall',alloy,.55)
 
 
+def sxm_package():
+    # The open package is an explanatory view. Die artwork is an illustrative
+    # lithographic pattern and does not reproduce a production mask.
+    substrate = finish('Organic substrate',(.021,.024,.029),.42,.31)
+    frame = finish('Plated stiffener',(.67,.48,.245),.29,.84)
+    flat(Part(),0,0,7.05,rounded(87.6,90,1.15),2.23).build('blackwell-ultra-package',substrate,.24)
+    rim = Part()
+    for w,d,z,h in [(87,89,9.28,.58),(86,88,9.86,1.38)]:
+        rim.loft([[(x,y,t) for x,y in rounded(a,b,r)] for a,b,r,t in
+                  [(w,d,1,z),(w,d,1,z+h),(78,80,.8,z+h),(78,80,.8,z)]],loop=True)
+    rim.build('package-stiffener',frame,.15)
+    flat(Part(),0,0,9.26,rounded(71.1,53,.67),1.39).build('interposer',graphite,.16)
+    # Two rectangles separated by the inter-die bond line.
+    silicon = finish('Passivated silicon',(.145,.106,.157),.215,.76)
+    tile = finish('Metal layers',(.304,.21,.247),.233,.79)
+    traces = finish('Lithography',(.501,.371,.252),.262,.83)
+    masks,lines,edges = Part(),Part(),Part()
+    stacks,laminate = Part(),Part()
+    memory = finish('HBM top metal',(.54,.416,.216),.29,.73)
+    for s in (-1,1):
+        x = s*10.89
+        Part().box(x,0,11.84,21.51,49.78,2.46).build('compute-die-'+('a' if s<0 else 'b'),silicon,.135)
+        for i in range(4):
+            y = (i-1.5)*12.55
+            stacks.box(s*28.07,y,11.74,11.8,11.91,2.26)
+            for k in range(12):
+                laminate.box(s*28.07,y,10.78+k*.157,11.91,12,.071)
+            for j in (-1,1):
+                lines.box(s*28.07+j*5.55,y,12.879,.063,11.38,.032)
+            for j in range(5):
+                lines.box(s*28.07,y-5.62+j*.206,12.879,10.91,.086,.036)
+        # Fine asymmetric lanes and two mirrored arrays per die.
+        for j in range(8):
+            y = (j-3.5)*5.94
+            for k in range(2):
+                a = s*(5.7+k*9.01)
+                for t in range(5):
+                    b = a+(t-2)*1.47
+                    masks.box(b,y,13.081,1.31,5.34,.038)
+                    for u in range(4):
+                        lines.box(b,y+(u-1.5)*1.32,13.109,1.06,.17,.034)
+                lines.box(a,y-2.84,13.087,8.83,.092,.05)
+        for i in range(5):
+            lines.box(s*(9.52+.184*i),0,13.086,.089,47.8,.055)
+        for i in range(30):
+            masks.box(s*20.38,(i-14.5)*1.58,13.088,1.08,1.32,.046)
+        edges.box(x,0,10.74,21.75,50.24,.19)
+    edges.build('bond-lines',nickel)
+    masks.build('die-metal-fields',tile)
+    lines.build('die-routing-detail',traces)
+    stacks.build('eight-hbm3e-stacks',memory,.13)
+    laminate.build('hbm-layer-edges',nickel)
+    banks,ends = Part(),Part()
+    for s in (-1,1):
+        for i in range(38):
+            x = (i-18.5)*1.79
+            for j in (28.16,31.26):
+                if abs(x)<6 and j>30:
+                    continue
+                banks.box(x,s*j,9.69,1.02,2.36,.8)
+                for d in (-.96,.96):
+                    ends.box(x,s*j+d,9.714,1.065,.46,.86)
+        for j in range(23):
+            y = (j-11)*2.86
+            ends.box(s*37.2,y,9.36,.91,1.43,.19)
+    banks.build('substrate-capacitors',graphite,.096,2)
+    ends.build('substrate-terminations',frame)
+    label('package-silkscreen','BLACKWELL  ULTRA',(0,36.05,9.34),29,2.18,al,'top',.015)
+    flat(brass,-36,-36,9.27,[(-1,-1),(-1,1),(1,-1)],.14)
+
+
+def sxm():
+    mask = finish('SXM · forest solder mask',(.009,.047,.031),.378,.28)
+    silk = finish('Silkscreen',(.65,.658,.556),.52)
+    ceramic = finish('Ceramic',(.295,.227,.143),.52,.16)
+    copper = finish('Masked copper',(.029,.102,.068),.35,.49)
+    pcb_obj = flat(Part(),0,0,4.2,rounded(length,depth,2.65),2.9).build('sxm-carrier',mask,.175)
+    apertures,pads,paths,vias = Part(),Part(),Part(),Part()
+    for s in (-1,1):
+        for x,y in [(65.4,-70.65),(65.4,70.65),(66.1,0),(48,-48),(48,48)]:
+            flat(apertures,s*x,y,3,circle(1.57,36),6)
+            pads.loft([[(s*x+a,y+b,z) for a,b in circle(r,36)]
+                       for r,z in [(2.91,4.11),(2.91,7.19),(1.49,7.19),(1.49,4.11)]],loop=True)
+        for i in range(9):
+            # Bundled 45-degree fan-out on both faces of the carrier.
+            for top in (4.16,7.13):
+                for sign in (-1,1):
+                    a = s*(i*.54+5)
+                    paths.loft([[(x+u,y,z) for u,z in [(-.099,top-.035),(.099,top-.035),
+                                                       (.099,top+.035),(-.099,top+.035)]]
+                                for x,y in [(a,sign*43),(a,sign*(49+i*.23)),(a+s*11,sign*(60+i*.23)),
+                                            (a+s*11,sign*69)]])
+        for t in (-1,1):
+            # Short differential runs from the backplane socket to the package.
+            for j in range(22):
+                a,b = 2.8+j*1.71,32.7-j*.07
+                for offset in (-.19,.19):
+                    paths.loft([[(s*(x+u+offset),t*y,z) for u,z in
+                                 [(-.09,4.13),(.09,4.13),(.09,4.205),(-.09,4.205)]]
+                                for x,y in [(a,b),(a,b+5),(a+4,b+9),(a+4,52)]])
+            for i in range(28):
+                flat(vias,s*68.32,t*(5+2.23*i),7.08,circle(.31,10),.09)
+                flat(vias,s*(2+i*2.16),t*63.74,7.08,circle(.31,10),.09)
+    cut(pcb_obj,apertures)
+    pads.build('plated-through-holes',gold,.06,2)
+    paths.build('fan-out-traces',copper)
+    vias.build('test-pads',gold)
+    sxm_package()
+
+    ferrite,mouldings,mlcc,caps,tin,ic,legend = (Part() for _ in range(7))
+    def capacitor(x,y,w=2.25,d=1.02,bottom=False):
+        z = 3.78 if bottom else 7.53
+        mlcc.box(x,y,z,w,d,.76)
+        for t in (-1,1):
+            tin.box(x+t*w*.419,y,z,w*.2,d+.04,.87)
+    for s in (-1,1):
+        # Power stages, moulded chokes, metal end caps and bypass parts.
+        for j in range(7):
+            y = (j-3)*12.1
+            x = 52.68*s
+            mouldings.box(x,y,8.35,14.15,11.76,2.53)
+            ferrite.box(x,y,11.8,13.7,10.96,6.4)
+            legend.box(x+4.78*s,y,15,1.16,8,.075)
+            for k in (-1,1):
+                tin.box(x+k*6.73,y,8.74,1.02,7.7,2.91)
+                if j!=3:
+                    ic.box(s*63.23,y+k*2.87,8.1,4.16,4.56,1.86)
+            for k in range(5):
+                if j!=3 or abs(k-2)==2:
+                    capacitor(66.86*s,y+(k-2)*1.87)
+                tin.box(s*60.76,y+(k-2)*2.24,7.45,.82,.52,.54)
+        for t in (-1,1):
+            for j in range(8):
+                x = (5.25+j*5.26)*s
+                caps.box(x,49.1*t,8.07,4.28,6.38,1.89)
+                for k in (-1,1):
+                    tin.box(x,49.1*t+k*2.97,8.135,4.39,.69,2.04)
+                for k in range(3):
+                    capacitor(x, t*(54.38+k*1.74),3.58)
+            for i in range(4):
+                x = (43+i*6.21)*s
+                ic.box(x,57.84*t,8.18,4.18,6.25,2.12)
+                for j in range(6):
+                    tin.box(x+s*2.41,57.84*t+j-2.5,7.44,1,.49,.61)
+                if i!=1:
+                    for k in range(3):
+                        capacitor(x,t*(51.8-k*1.86))
+            for i in range(16):
+                capacitor(s*(7.36+i*2.87),t*61.46)
+        for j in range(16):
+            for i in range(8):
+                capacitor(s*(2.55+4.19*i),(j-7.5)*3.95,3.05,1.63,True)
+    ferrite.build('power-inductors',rotor,.62,4)
+    mouldings.build('choke-bases',graphite,.29)
+    legend.build('polarity-stripes',nickel)
+    caps.build('polymer-capacitors',silk,.15,2)
+    ic.build('power-stages',black,.14,2)
+    mlcc.build('chip-capacitors',ceramic)
+    tin.build('tin-terminations',al)
+    # Keyed sockets on the underside with separate contact combs and ribs.
+    connectors = Part()
+    for sign in (-1,1):
+        for a in (-1,1):
+            x,y = sign*50,a*23
+            connectors.box(x,y,3.71,15.6,41.9,1.05)
+            for dx in (-7,0,7):
+                connectors.box(x+dx,y,1.91,1.41,41.7,3.82)
+            for k in (-1,1):
+                connectors.box(x,y+20.45*k,1.94,15.13,1.24,3.86)
+                for i in range(42):
+                    brass.box(x+k*3.54,y+(i-20.5)*.92,1.41,3.82,.48,1.92)
+            x,y = sign*24,56.8*a
+            connectors.box(x,y,3.42,43.52,11.6,1.59)
+            for k in (-1,1):
+                connectors.box(x,y+k*5.31,1.36,43.47,1.09,2.71)
+                for i in range(40):
+                    brass.box(x+i-19.5,y+k*2.42,1.6,.48,3.24,2.26)
+        for x in (-48,-24,0,24,48):
+            y = sign*69.8
+            connectors.box(x,y,8.23,21.8,7.79,2.26)
+            for dx in (-10,10):
+                connectors.box(x+dx,y,10.04,1.78,7.85,3.62)
+            connectors.box(x,y-3*sign,10.02,19,1.65,3.69)
+            for j in range(24):
+                brass.box(x+(j-11.5)*.746,y+sign,9.62,.38,5.56,.62)
+    connectors.build('sxm-connectors',black,.16,2)
+    # Place the embedded ID flat on the bottom of the board.
+    badge(0,0,0,43)
+    tag = bpy.data.objects['product-identification']
+    tag.rotation_euler = (-pi/2,0,0)
+    tag.location = Vector((0,-.039,.00415))
+
+
 if pascal:
     pascal_cooler()
 elif model_id == 'nvidia-rtx-2080-ti':
@@ -724,6 +913,8 @@ elif model_id == 'nvidia-rtx-4090':
     ada()
 elif model_id == 'nvidia-rtx-5090':
     blackwell()
+elif model_id == 'nvidia-b300-sxm':
+    sxm()
 else:
     raise ValueError(model_id)
 deliver()

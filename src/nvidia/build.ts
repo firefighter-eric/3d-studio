@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { isGeForceProductId, nvidiaProduct } from './products'
+import { nvidiaProduct } from './products'
 import type { NvidiaProductId } from './products'
 
 type V = [number, number, number]
@@ -25,11 +25,6 @@ function materials() {
     silver: material('stainless-steel', '#9ea8b0', 0.88, 0.24),
     pcb: material('solder-mask', '#0e3a2d', 0.22, 0.48),
     copper: material('copper-traces', '#cfa95c', 0.9, 0.26),
-    die: Object.assign(
-      new T.MeshPhysicalMaterial({ color: '#273d47', metalness: 0.92, roughness: 0.12, clearcoat: 0.85, clearcoatRoughness: 0.08 }),
-      { name: 'silicon-die' },
-    ),
-    hbm: material('memory-package', '#333a40', 0.72, 0.28),
     blue: material('coolant-supply', '#2c5882', 0.28, 0.36),
     red: material('coolant-return', '#8b3e30', 0.28, 0.36),
     green: Object.assign(material('status-green', '#89cc2d', 0.2, 0.28), { emissive: new T.Color('#6bac16'), emissiveIntensity: 0.7 }),
@@ -224,96 +219,6 @@ function rack(id: NvidiaProductId, m: Mats) {
   return root
 }
 
-function gpu(m: Mats) {
-  const root = new T.Group()
-  // Multi-layer high-density green SXM carrier PCB with gold perimeter grounding ring
-  box(root, [140, 2.8, 150], [0, 5.2, 0], m.pcb, 2.2)
-  for (const side of [-1, 1]) {
-    box(root, [134, 0.25, 1.4], [0, 6.68, side * 72.5], m.copper)
-    box(root, [1.4, 0.25, 144], [side * 67.5, 6.68, 0], m.copper)
-  }
-
-  const core = group(root, 'blackwell-ultra-package')
-  // Organic substrate + copper interposer frame
-  box(core, [88, 2.2, 94], [0, 7.6, 2], m.black, 1.2)
-  box(core, [78, 1.1, 82], [0, 8.85, 2], m.pcb, 0.6)
-  box(core, [68, 1.0, 68], [0, 9.5, 2], m.copper, 0.6)
-
-  // Dual reticle-sized Blackwell Ultra silicon dies + central NV-HBI silicon interconnect bridge
-  for (const x of [-13.4, 13.4]) {
-    box(core, [24.2, 2.1, 41], [x, 10.95, 2], m.die, 0.45)
-    // Micro-patterned streaming multiprocessor grid etched delicately into the mirror silicon surface
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 5; c++) {
-        box(core, [3.4, 0.12, 3.8], [x - 8.2 + c * 4.1, 12.04, -13.5 + r * 4.4], (r + c) % 4 === 0 ? m.copper : m.hbm)
-      }
-    }
-  }
-  // Central NV-HBI bridge joining the two dies
-  box(core, [2.6, 1.5, 36], [0, 10.65, 2], m.silver, 0.25)
-
-  // 8x stacked HBM3e memory cubes (4 per side) with layered silicon stack banding
-  for (const x of [-33.2, 33.2]) {
-    for (let i = 0; i < 4; i++) {
-      const z = -26 + i * 18.5
-      box(core, [10.6, 2.5, 13.6], [x, 10.85, z], m.hbm, 0.45)
-      for (let layer = 0; layer < 4; layer++) {
-        box(core, [10.85, 0.2, 13.85], [x, 10.0 + layer * 0.56, z], m.silver)
-      }
-    }
-  }
-
-  // Fine perimeter micro-capacitors directly on the package substrate
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 16; i++) {
-      const x = -36 + i * 4.8
-      box(core, [1.8, 0.8, 1.2], [x, 9.1, 2 + side * 40], m.copper)
-    }
-  }
-
-  // Machined stainless steel retention stiffener ring with recessed chamfers & Torx fasteners
-  for (const x of [-48, 48]) box(root, [5.6, 5.2, 110], [x, 10.2, 0], m.silver, 1.1)
-  for (const z of [-53, 53]) box(root, [101, 5.2, 5.6], [0, 10.2, z], m.silver, 1.1)
-  for (const x of [-48, 48]) for (const z of [-53, 53]) screw(root, [x, 13.1, z], m, 3.1, [-Math.PI / 2, 0, 0])
-
-  // Exposed annular gold lands around the four board mounting points
-  for (const x of [-63.5, 63.5]) {
-    for (const z of [-67.5, 67.5]) {
-      part(root, new T.TorusGeometry(2.5, 0.72, 8, 28), m.copper, [x, 6.65, z], [Math.PI / 2, 0, 0])
-      cylinder(root, 1.75, 0.2, [x, 6.62, z], m.black, [0, 0, 0], 24)
-    }
-  }
-
-  // Dense VRM power delivery chokes, DrMOS stages, ceramic capacitors & high-speed copper trace buses
-  const components = group(root, 'power-delivery-and-passives')
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 14; i++) {
-      const z = -58 + i * 8.9
-      box(components, [7.8, 3.4, 6.2], [side * 59.5, 8.2, z], m.dark, 0.65)
-      box(components, [6.2, 0.3, 4.6], [side * 59.5, 9.95, z], m.shell, 0.2)
-      for (const dx of [-4.2, 4.2]) box(components, [1.1, 1.2, 5.2], [side * 59.5 + dx, 7.1, z], m.silver)
-      // Companion MLCC ceramic cap beside each power phase
-      box(components, [2.2, 1.2, 1.4], [side * 52.8, 7.2, z], m.copper, 0.2)
-    }
-  }
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 24; i++) {
-      const x = -53 + i * 4.6
-      box(components, [2.4, 1.5, 3.0], [x, 7.2, side * 62.5], i % 3 === 0 ? m.copper : m.hbm, 0.25)
-      box(components, [0.9, 0.14, 7.6], [x, 6.68, side * 67.5], m.copper)
-    }
-  }
-
-  // Bottom SXM high-speed mezzanine connectors & thermal standoffs
-  for (const x of [-58, 58]) for (const z of [-67, 67]) cylinder(root, 3.1, 3.6, [x, 3.2, z], m.copper, [0, 0, 0], 20)
-  for (const x of [-38, 0, 38]) {
-    box(root, [28, 3.6, 114], [x, 1.9, 0], m.black, 0.8)
-    box(root, [24, 0.6, 108], [x, 0.25, 0], m.copper)
-  }
-  label(root, 'NVIDIA  B300', [52, 6.2], [0, 6.72, -59.5], '#0e3a2d', '#d4d8c5', [-Math.PI / 2, 0, 0])
-  return root
-}
-
 function server(m: Mats) {
   const root = new T.Group()
   box(root, [473, 437, 874], [0, 220.5, -4], m.shell, 2)
@@ -462,9 +367,9 @@ function batchStatic(p: T.Object3D) {
 }
 
 export function buildNvidiaModel(id: NvidiaProductId) {
+  if (nvidiaProduct(id).family === 'GPU') throw new Error('GPU models are generated by Blender')
   const m = materials()
-  if (isGeForceProductId(id)) throw new Error("GeForce models are generated by Blender")
-  const model = id.endsWith('nvl72') ? rack(id, m) : id === 'nvidia-dgx-b300' ? server(m) : id === 'nvidia-b300-sxm' ? gpu(m) : id === 'nvidia-dgx-spark' ? spark(m) : station(m)
+  const model = id.endsWith('nvl72') ? rack(id, m) : id === 'nvidia-dgx-b300' ? server(m) : id === 'nvidia-dgx-spark' ? spark(m) : station(m)
   model.name = id
   batchStatic(model)
   model.scale.setScalar(.001)

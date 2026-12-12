@@ -54,20 +54,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-b300-sxm": {
-    "bytes": 168240,
-    "triangles": 51934,
-    "meshes": 16,
-    "materials": 9,
+    "bytes": 276500,
+    "triangles": 122738,
+    "meshes": 27,
+    "materials": 17,
     "dimensions": [
-      0.14,
-      0.013749999821186066,
-      0.15
+      0.14000000059604645,
+      0.01503750029951334,
+      0.15000000596046448
     ],
     "units": "metres",
-    "sha256": "3b99fae9f4d3a566116d75461a58cd2431e26696d6be1aaee18d2b0aec4faf1a",
+    "sha256": "cdc4a161924e0ca8f12f7c2aed36f84fff3ab448cf6ec90c69b48e974484304d",
     "source": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
     "technicalSource": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html",
-    "referenceChecked": "2026-09-06",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
