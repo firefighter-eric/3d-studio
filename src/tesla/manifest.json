@@ -20,5 +20,16 @@
     ],
     "draws": 49,
     "triangles": 231766
+  },
+  "tesla-model-s": {
+    "bytes": 612372,
+    "sha256": "43c7af28725a8a88657729637b5bdd2be391caa2275fc3f2bbd4112dbb37d95c",
+    "boundsMetres": [
+      2.189000129699707,
+      1.429985761642456,
+      5.021000385284424
+    ],
+    "draws": 50,
+    "triangles": 236406
   }
 }

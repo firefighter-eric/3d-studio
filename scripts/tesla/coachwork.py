@@ -164,7 +164,15 @@ class Body:
                 st.stroke('Shutline',[side(mix(self.wrap(y,1),y+shift,t**1.16)-22*sin(t*pi),mix(shoulder,self.base+119,t),1)
                                       for t in steps(0,1,54)],2.5)
             st.stroke('Shutline',[side(y,self.base+119,1) for y in steps(door-20,shut-585,80)],2.6)
-            for y in [post-210,shut-238]:
+            handles = [post-210,shut-238]
+            if getattr(self.d, 'flush', False):
+                for y in handles:
+                    z = self.section(y)[3]-134
+                    for mat, h, depth in [('Obsidian',17,3),('Steel',12,6)]:
+                        st.patch(mat, [[side(y+t,z+t*.055+v*h*scale,depth) for v in (-1,0,1)]
+                                       for t,scale in [(-107,.4),(-97,1),(97,1),(107,.4)]],out)
+                handles = []
+            for y in handles:
                 z = self.section(y)[3]-146
                 st.patch('Obsidian', [[side(y+t, z+t*.065+v*dz, 4) for v in steps(-1,1,4)]
                                        for t,dz in [(-110,1),(-105,9),(-40,10),(31,10),(48,16),(106,16),(110,9),(99,1)]],out)

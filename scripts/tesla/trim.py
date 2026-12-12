@@ -142,3 +142,26 @@ def cladding(body, sign):
         st.patch('Graphite',rows,(sign,0,0))
     st.patch('Graphite',[[t.reflect(body.side(y,body.base+z,14)) for z in steps(26,112,6)]
                           for y in steps(body.axles[0]+body.wells[0],body.axles[1]-body.wells[1],72)],(sign,0,0))
+
+
+def signature(t, front, rear, duct):
+    """Palladium chrome spear, corner ducts, rear light reflectors and inset garnish."""
+    t.st.group = 'fascia'
+    t.band(False,'Obsidian',[(0,front-78,front+10),(.115,front-35,front+6),(.45,front-8,front+4),
+                              (.54,front+1,front+3)],8)
+    t.band(False,'Brushed',[(0,front-21,front-13),(.068,front-31,front-22),(.117,front-29,front-25)],14)
+    t.band(False,'Brushed',[(0,front-69,front-25),(.016,front-41,front-26),(.055,front-33,front-31)],16)
+    t.band(False,'Obsidian',[(.65,duct-30,duct-26),(.735,duct-57,duct+36),(.85,duct-67,duct+48),
+                              (.90,duct-74,duct+26),(.935,duct-78,duct-73)],7)
+    t.band(False,'Steel',[(.718,duct+7,duct+11),(.828,duct+22,duct+31),(.89,duct+19,duct+24)],12)
+    t.band(True,'Obsidian',[(0,rear-39,rear+18),(.56,rear-36,rear+19),(.67,rear-30,rear+17)],6)
+    t.band(True,'Obsidian',[(.48,rear-22,rear+5),(.57,rear-70,rear+39),(.825,rear-82,rear+48),
+                            (.985,rear-100,rear+23),(1,rear-81,rear+13)],8)
+    t.band(True,'Ruby',[(.51,rear-10,rear+2),(.59,rear-19,rear+28),(.84,rear-20,rear+31),
+                        (.985,rear-29,rear+8)],12)
+    t.band(True,'Stop',[(.55,rear+6,rear+11),(.8,rear+12,rear+24),(.985,rear-14,rear+4)],16)
+    t.band(True,'Ruby',[(.565,rear-49,rear-45),(.66,rear-62,rear-40),(.95,rear-77,rear-50),
+                        (.985,rear-69,rear-34)],12)
+    t.return_lens('Obsidian',10,rear+6,rear-115,272)
+    t.return_lens('Ruby',14,rear-2,rear-85,231)
+    t.return_lens('Stop',18,rear-9,rear-31,164)

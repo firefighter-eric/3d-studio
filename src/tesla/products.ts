@@ -16,6 +16,14 @@ export const TESLA = [
     track: [1636, 1636], clearance: 167, tires: [[255, 45, 19], [255, 45, 19]],
     source: 'https://www.tesla.com/ownersmanual/modely/en_us/GUID-1E76B638-7B12-4D9A-8767-94B7F1E92A0E.html',
   },
+  {
+    id: 'tesla-model-s', name: 'Model S', edition: '双电机 · 中等悬架高度',
+    description: '红色五门掀背轿车。低矮车顶延伸至上翘的尾缘，前翼子板与后轮拱外扩，前后轮胎采用不同宽度。',
+    features: ['19 英寸轮组', '掀背尾门', '双电机 AWD'],
+    length: 5021, width: 1987, mirrors: 2189, height: 1430, wheelbase: 2960, front: 961,
+    track: [1690, 1690], clearance: 126, tires: [[255, 45, 19], [285, 40, 19]],
+    source: 'https://www.tesla.com/ownersmanual/models/en_us/GUID-91E5877F-3CD2-4B3B-B2B8-B5DB4A6C0A05.html',
+  },
 ] as const
 
 export type TeslaId = typeof TESLA[number]['id']

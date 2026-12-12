@@ -7,9 +7,10 @@ from coachwork import Body
 from wheels import wheels
 import bpy
 import highland
+import palladium_s
 import juniper
 
-designs = {'tesla-model-3': highland, 'tesla-model-y': juniper}
+designs = {'tesla-model-3': highland, 'tesla-model-s': palladium_s, 'tesla-model-y': juniper}
 
 
 def build(spec, output):
