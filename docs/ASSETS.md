@@ -4,7 +4,7 @@
 
 ## 当前收录
 
-2026-09-08 按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对：**53 个模型、7 个品牌、18 种类型**。以下数量按模型卡片计算，构型不重复计数。
+2026-12-13 按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对：**54 个模型、8 个品牌、18 种类型**。以下数量按模型卡片计算，构型不重复计数。
 
 | 品牌 | 数量 | 收录范围 | 来源 |
 | --- | ---: | --- | --- |
@@ -12,11 +12,12 @@
 | Apple | 9 | iPhone 17 Pro、MacBook Pro / Air、iPad Pro、Vision Pro、iMac、Mac mini、Watch Series 11、AirPods Pro 3 | 官网 AR 展示资产转换 |
 | DJI | 19 | Osmo、无人机、稳定器、Ronin 与 Mic；共 26 个构型 | 3 款官网展示、16 款外观重建 |
 | NVIDIA | 11 | GB200 / GB300 NVL72、DGX B300、B300 SXM 示意、DGX Spark / Station；GTX 1080 Ti、RTX 2080 Ti、3090、4090、5090 | 外观重建 |
+| Tesla | 1 | Model 3 | 外观重建 |
 | Microsoft | 2 | Xbox Series X 光驱版、Series S 数字版 | 外观重建 |
 | Sony | 2 | PS5 轻薄光驱版、PS5 Pro 数字版 | 外观重建 |
 | 原创 | 7 | 探索者 01、玄武岩、发射平台、信号天线、赤焰 R1、潮汐 R2、流星 R3 | 原创设计 |
 
-合计 12 个「官网展示」、34 个「外观重建」、7 个「原创设计」。49 个模型有下载入口；前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
+合计 12 个「官网展示」、35 个「外观重建」、7 个「原创设计」。50 个模型有下载入口；前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
 
 `NV72` 是 NVL72 的搜索别名；本项目将 `NV Studio` 作为 DGX Station 的检索别名，没有另一个同名硬件模型。RTX 系列采用明确记录的 Founders Edition 外观，不能泛化为所有非公版显卡。
 
@@ -33,6 +34,7 @@
 | 下载 GLB | 米制、Y 轴向上；包围盒包括附件、支架、底座或伸出的结构 |
 | Apple / DJI / NVIDIA / 主机 | X/Z 居中，最低点在 Y=0；具体来源模型的尺度精度见对应清单 |
 | SpaceX | 原点在发动机出口平面；级段、关节、侧助推器保留自己的相对变换 |
+| Tesla | 米制、Y 向上，+Z 为车头，车轮最低点在 Y=0。整车宽度含后视镜 |
 | 原创赛车 | 米制、Y 向上、+Z 前进，保留可转向 / 自转的车轮节点 |
 | 模型查看器 | 根据家族、包围盒和观察位置适配取景，不代表统一实物比例 |
 | 共享场景 | 使用目录中的 `sceneScale`；产品按展品比例展示，三款 SpaceX 共同采用 `0.08` |
@@ -57,6 +59,7 @@
 | NVIDIA | [products.ts](../src/nvidia/products.ts)、[模块说明](../src/nvidia/README.md) | [manifest.json](../src/nvidia/manifest.json) |
 | Xbox / PS5 | [products.ts](../src/consoles/products.ts)、[模块说明](../src/consoles/README.md) | [manifest.json](../src/consoles/manifest.json) |
 | SpaceX | [specs.ts](../src/spacecraft/specs.ts)、[build.ts](../src/spacecraft/build.ts) | [manifest.json](../src/spacecraft/manifest.json)：字节数、几何统计、尺寸、瓦片数和单位 |
+| Tesla | [车型与尺寸出处](../src/tesla/products.ts) | [清单](../src/tesla/manifest.json) 与 [解码测试](../src/tesla/tesla.test.ts) |
 | 原创赛车 | [cars.ts](../src/racing/cars.ts)、[赛车设计](design/racing.md) | [实际 GLB 测试](../src/racing/race.test.ts)，当前没有独立 manifest |
 
 这些 manifest 当前不是一个统一 schema。SpaceX 清单没有资产 SHA-256 字段；其结构与尺寸由实际 GLB 测试核对，Falcon Heavy 视频清单另外记录所用模型指纹。不要声称所有家族都有相同的溯源字段或检查能力。
@@ -65,9 +68,14 @@ Apple 与部分 DJI 模型来自品牌公开展示资源，版权及商标归各
 
 ## 制作流程
 
-### Model 3 重建准备
+### Tesla 外观重建
 
-旧 Tesla 家族已从当前工作树撤下，新模型尚未收录。用户要求使用 Blender 图形界面从零手工建模；固定车型、重新核对的官方尺寸、参考图来源、制作步骤和实际进度见 [Model 3 重建记录](modeling/MODEL_3_REBUILD.md)。
+以 [Tesla 车主手册的车型参数](../src/tesla/products.ts) 和多角度外观参考为依据。曲面、灯具、轮毂、接缝和底部为外观近似，深色玻璃未制作内饰。无可动机构。Model 3 的参考与检查见[重建记录](modeling/MODEL_3_REBUILD.md)。
+
+1. 在 Node 24 下运行 `npm run models:tesla:guides`。将 `output/tesla/<id>-guides.py` 的内容交给 Blender MCP 运行。使用干净的 Blender 工程，因为保存副本会包含打开的场景。
+2. 检查 `<id>-guides.blend` 里的 Frame 截面与轮轴位置。Frame 的四个控制点依次定义冠顶、顶边、窗下沿和肩线。其余曲线辅助观察。修改设计后同步维护 `scripts/tesla/` 的对应参数。
+3. `npm run models:tesla -- tesla-model-3` 生成独立的可编辑工程、Draco GLB、清单和实际 GLB 的 Cycles 预览。源工程只在本地 `output/tesla/`，参数和制作脚本随 Git 保存。省略 ID 会处理所有已收录的 Tesla 车型，需要提前准备全部控制线。
+4. 对照正侧、首尾、灰模和漆面反射。运行 `npm run check`、`npm test` 和 `npm run build`，用已登录的 Chrome 查看详情、缩放和下载入口。
 
 ### SpaceX
 

@@ -10,7 +10,8 @@ import { NVIDIA_PRODUCTS, isGeForceProductId } from '../nvidia/specs'
 import type { NvidiaProductId } from '../nvidia/specs'
 import { CONSOLE_PRODUCTS } from '../consoles/specs'
 import type { ConsoleProductId } from '../consoles/specs'
-export type AssetId = 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
+import { TESLA, type TeslaId } from '../tesla/products'
+export type AssetId = TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
 export type Vec3 = [number, number, number]
 
 export interface ModelAsset {
@@ -26,6 +27,7 @@ export interface ModelAsset {
 
 export const assets: ModelAsset[] = [
   ...CONSOLE_PRODUCTS.map(product => ({ id: product.id, name: product.name, english: `${product.brandName.toUpperCase()} / ${product.family.toUpperCase()}`, category: `${product.brandName} · 游戏主机`, description: product.description, detail: product.detail, viewScale: 5.4, sceneScale: 2.5 })),
+  ...TESLA.map(p => ({ id: p.id, name: p.name, english: `TESLA / ${p.name.toUpperCase()}`, category: 'Tesla · 汽车', description: p.description, detail: p.features.join('、'), viewScale: 7000 / p.length, sceneScale: .54 })),
   ...NVIDIA_PRODUCTS.map(product => ({ id: product.id, name: product.name, english: `NVIDIA / ${product.english}`, category: `NVIDIA · ${product.family}`, description: product.description, detail: product.detail, viewScale: isGeForceProductId(product.id) ? 6.5 : product.family === '机柜' ? 5.5 : 4.8, sceneScale: 2.6 })),
   ...DJI_PRODUCTS.map(product => ({ id: product.id, name: product.name, english: `DJI / ${product.slug.toUpperCase()}`, category: `DJI · ${product.category}`, description: product.description, detail: `${qualityLabel(product.quality)}。${product.features.join('、')}。支持环绕查看与场景组合。`, viewScale: 1, sceneScale: .55 })),
   ...APPLE_PRODUCTS.map(product => ({ id: product.id, name: product.name, english: `APPLE / ${product.family.toUpperCase()}`, category: 'Apple 产品', description: product.description, detail: product.detail, viewScale: 4.4, sceneScale: 2.2 })),

@@ -1,0 +1,50 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { NodeIO } from '@gltf-transform/core'
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { dedup, draco as dracoCompression, getBounds, prune, weld } from '@gltf-transform/functions'
+import draco from 'draco3dgltf'
+import sharp from 'sharp'
+import { TESLA, isTesla } from '../../src/tesla/products.ts'
+
+const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
+const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
+  'draco3d.decoder': await draco.createDecoderModule(),
+  'draco3d.encoder': await draco.createEncoderModule(),
+})
+const requested = process.argv.slice(2)
+for (const id of requested) if (!isTesla(id)) throw new Error('Unknown vehicle ' + id)
+const path = 'src/tesla/manifest.json'
+const manifest = requested.length && existsSync(path) ? JSON.parse(await readFile(path, 'utf8')) : {}
+await mkdir('public/models/tesla', { recursive: true })
+const run = (script, ...args) => execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1',
+  '-P', script, '--', ...args], { stdio: 'inherit' })
+for (const spec of TESLA) {
+  const { id } = spec
+  if (requested.length && !requested.includes(id)) continue
+  const target = 'public/models/tesla/' + id
+  const base = 'output/tesla/' + id
+  if (!existsSync(base + '-guides.blend')) throw new Error('Run the prepared ' + id + ' guide script in Blender MCP first')
+  run('scripts/tesla/studio.py', JSON.stringify(spec))
+  const doc = await io.read(base + '.glb')
+  doc.getRoot().getAsset().copyright = '3D Studio exterior study. Tesla vehicle designs and marks belong to Tesla.'
+  await doc.transform(weld(), dedup(), prune(), dracoCompression({ quantizePosition: 16, quantizeNormal: 12 }))
+  const bytes = await io.writeBinary(doc)
+  await writeFile(target + '.glb', bytes)
+  const root = (await io.readBinary(bytes)).getRoot()
+  const { min, max } = getBounds(root.listScenes()[0])
+  const draws = root.listNodes().flatMap(n => n.getMesh()?.listPrimitives() || [])
+  manifest[id] = {
+    bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'),
+    boundsMetres: max.map((v, i) => v - min[i]), draws: draws.length,
+    triangles: draws.reduce((sum, p) => sum + p.getIndices().getCount() / 3, 0),
+  }
+  run('scripts/render-glb-preview.py', '--input', target + '.glb', '--output', base + '.png',
+    '--width', '1350', '--height', '900', '--fill', '1.02', '--fov', '21',
+    '--azimuth', '50', '--elevation', '12', '--exposure', '.55', '--samples', '24')
+  await sharp(base + '.png').resize(900, 600).webp({ quality: 96 }).toFile(target + '.webp')
+}
+await writeFile(path, JSON.stringify(manifest, null, 2) + '\n')
