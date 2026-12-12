@@ -1,19 +1,19 @@
 {
   "microsoft-xbox-series-x": {
-    "bytes": 359260,
-    "triangles": 75176,
+    "bytes": 377024,
+    "triangles": 104124,
     "meshes": 21,
-    "materials": 10,
+    "materials": 9,
     "dimensions": [
-      0.151,
-      0.30060000607967374,
-      0.15567000370025635
+      0.15168999880552292,
+      0.3009999990463257,
+      0.15138999372720718
     ],
     "units": "metres",
-    "sha256": "cfb8b1b56f522bd003be618d08003a1ce4d4b9f4c6ca599cbb0210e6e98ee02d",
+    "sha256": "f900f01d40e08c7dcfc6215c62836235dca4bb6eafc63a19bb1fbfbcaf11b9fd",
     "source": "https://www.xbox.com/en-US/consoles/xbox-series-x",
     "technicalSource": "https://www.xbox.com/en-US/consoles/compare",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },

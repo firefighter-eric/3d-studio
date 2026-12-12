@@ -6,7 +6,9 @@
 
 `products.ts` 保存品牌、版本、中文和英文搜索别名及官方来源，每款的参考核对日期见 `manifest.json`。主体尺寸以官方资料为参照：Series X 151 × 301 × 151 mm、Series S 竖放 65 × 275 × 151 mm、PS5 Slim 竖放 96 × 358 × 216 mm、PS5 Pro 竖放 89 × 388 × 216 mm。接口、曲面、光驱、风道与灯带为近似重建。PS5 下载模型包含展示用底座，不表示底座随官方产品附送；包围盒不能用于机箱、展柜装配验证。
 
-`build.ts` 中的 Xbox 顶部 / 圆形散热孔是几何孔洞，PS5 四片外壳是有厚度的曲面，PS5 Pro 保留三道散热开缝。前后连接区域、显示与供电接口、光驱开口均使用三维几何。贴图仅为本项目绘制的小型标记，全部内嵌；未把产品照片贴成模型。
+Xbox 顶部 / 圆形散热孔是几何孔洞，PS5 四片外壳是有厚度的曲面，PS5 Pro 保留三道散热开缝。前后连接区域、显示与供电接口、光驱开口均使用三维几何。贴图仅为本项目绘制的小型标记，全部内嵌；未把产品照片贴成模型。
+
+Xbox Series X 的 [Blender 脚本](../../scripts/build-xbox.py) 参考 [微软 Carbon Black 光驱版](https://www.xbox.com/en-US/consoles/xbox-series-x)，重建内凹孔阵列、绿色孔壁、光驱、前后接口和底座。风扇叶片、开孔位置和丝印按可见外观近似。两套脚本复用 [几何构建和导出函数](../../scripts/console_geometry.py)。
 
 两款 PS5 均由 [Blender 脚本](../../scripts/build-ps5.py) 和各自的 [Slim 标记](../../scripts/ps5-slim-io.svg) / [Pro 标记](../../scripts/ps5-pro-io.svg) 生成。轻薄光驱版按[官方发布图](https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/)重做光驱侧盖、吸入口和分体外壳。Pro 参考 [PlayStation 官方产品图](https://www.playstation.com/en-us/ps5/ps5-pro/) 的前脸、侧板与腰线，并对照 [TechRadar 背面照片](https://www.techradar.com/gaming/ps5-pro-review) 和 [GamesRadar 接口近照](https://www.gamesradar.com/hardware/ps5-pro-review/) 核对端口顺序。鳍片、插座内部和支架采用外观近似，不适用于装配。未使用第三方网格。
 

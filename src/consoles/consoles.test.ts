@@ -83,6 +83,21 @@ for (const { id, name, dimensions } of CONSOLE_PRODUCTS.filter(p => p.brand === 
     assert.ok(Math.abs(span * 1000 - mm) < 2, `body axis ${axis} in millimetres`)
   })
 
+  const frontHit = probeGeometry(doc)
+  for (const y of [101, 121]) {
+    assert.equal(frontHit(0, y), 'socket-insulators')
+    assert.equal(frontHit(4, y), 'front-piano-black')
+  }
+  assert.equal(frontHit(0, 41), 'power-switch')
+  if (id === 'sony-ps5-slim') {
+    for (const y of [40, 95, 150]) assert.equal(frontHit(32, y), 'slim-optical-drive-opening')
+    assert.equal(frontHit(32, 29), 'disc-eject')
+    assert.equal(frontHit(39, 95), 'slim-drive-fascia')
+  }
+})
+
+function probeGeometry(doc: Awaited<ReturnType<NodeIO['read']>>) {
+  const nodes = doc.getRoot().listNodes()
   // Probe the actual delivered geometry, including any chassis in front of the sockets.
   const meshes = nodes.flatMap(node => (node.getMesh()?.listPrimitives() ?? []).map(primitive => {
     const geometry = new BufferGeometry()
@@ -93,17 +108,20 @@ for (const { id, name, dimensions } of CONSOLE_PRODUCTS.filter(p => p.brand === 
     mesh.matrixWorld.fromArray(node.getWorldMatrix())
     return mesh
   }))
-  const frontHit = (x: number, y: number) => new Raycaster(
-    new Vector3(x / 1000, y / 1000, .2), new Vector3(0, 0, -1),
+  return (x: number, y: number, side: 1 | -1 = 1) => new Raycaster(
+    new Vector3(x / 1000, y / 1000, side * .2), new Vector3(0, 0, -side),
   ).intersectObjects(meshes, false)[0]?.object.name
-  for (const y of [101, 121]) {
-    assert.equal(frontHit(0, y), 'socket-insulators')
-    assert.equal(frontHit(4, y), 'front-piano-black')
-  }
-  assert.equal(frontHit(0, 41), 'power-switch')
-  if (id === 'sony-ps5-slim') {
-    for (const y of [40, 95, 150]) assert.equal(frontHit(32, y), 'slim-optical-drive-opening')
-    assert.equal(frontHit(32, 29), 'disc-eject')
-    assert.equal(frontHit(39, 95), 'slim-drive-fascia')
+}
+
+test('Series X front controls and rear sockets are visible through the enclosure', async () => {
+  const hit = probeGeometry(await io.read('public/models/consoles/microsoft-xbox-series-x.glb'))
+  assert.equal(hit(-58, 278), 'xbox-power-button')
+  assert.equal(hit(-58, 161), 'eject-key')
+  for (const y of [20, 82, 145]) assert.equal(hit(-58, y), 'optical-drive-felt')
+  assert.equal(hit(57, 48), 'pairing-ir-window')
+  assert.equal(hit(57, 26), 'socket-insulators')
+  assert.equal(hit(0, 205, -1), 'rear-ports-and-exhaust')
+  for (const [x, y] of [[-9, 101], [-9, 81], [-9, 59], [-9, 32], [9, 30], [9, 66]]) {
+    assert.equal(hit(x, y, -1), 'socket-insulators')
   }
 })
