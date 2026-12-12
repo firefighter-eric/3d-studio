@@ -183,3 +183,20 @@ test('RTX 5090 exposes two rear fin banks, both front fans and the recessed powe
   assert.equal(hit([5, 200, 0], [0, -1, 0]), 'slotted-spine')
   for (let i = 0; i < 4; i++) assert.equal(hit([-200, 24.5 + 20 * i, -13], [1, 0, 0]), 'socket-inserts')
 })
+
+test('B300 SXM exposes the paired dies, eight HBM stacks, open mounting holes and underside contacts', async () => {
+  const { hit } = await inspectGpu('nvidia-b300-sxm')
+  for (const sign of [-1, 1]) {
+    assert.equal(hit([10 * sign, 80, 0], [0, -1, 0]), sign < 0 ? 'compute-die-a' : 'compute-die-b')
+    for (let j = 0; j < 4; j++) {
+      assert.equal(hit([28 * sign, 80, (j - 1.5) * 12.55], [0, -1, 0]), 'eight-hbm3e-stacks')
+    }
+    assert.equal(hit([52.68 * sign, 80, 0], [0, -1, 0]), 'power-inductors')
+    assert.equal(hit([50 * sign, -80, 23], [0, 1, 0]), 'sxm-connectors')
+    assert.equal(hit([46.46 * sign, -80, 23.46], [0, 1, 0]), 'plated-contacts')
+    for (const [x, z] of [[65.4, 70.65], [65.4, -70.65], [66.1, 0], [48, 48], [48, -48]]) {
+      assert.equal(hit([x * sign, 80, z], [0, -1, 0]), undefined)
+      assert.equal(hit([(x + 2.2) * sign, 80, z], [0, -1, 0]), 'plated-through-holes')
+    }
+  }
+})
