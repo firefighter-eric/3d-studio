@@ -20,10 +20,13 @@ const angles = {
   'microsoft-xbox-series-x': { azimuth: -28, elevation: 34, fill: 0.78, exposure: 0.45 },
   'microsoft-xbox-series-s': { azimuth: -38, elevation: 14, fill: 0.78, exposure: 0.32 },
   'sony-ps5-slim': { azimuth: 32, elevation: 11, fill: 0.80, exposure: 0.28 },
-  'sony-ps5-pro': { azimuth: 32, elevation: 11, fill: 0.80, exposure: 0.28 },
+  'sony-ps5-pro': { azimuth: -34, elevation: 9, fill: 0.86, exposure: 1.0 },
 }
 
+const only = process.argv[2]
+if (only && !Object.hasOwn(manifest, only)) throw new Error(`Unknown console: ${only}`)
 for (const id of Object.keys(manifest)) {
+  if (only && id !== only) continue
   const glb = join(outDir, `${id}.glb`)
   const tmpPng = join(tmpdir(), `3d-studio-${id}.png`)
   const cfg = angles[id] || { azimuth: 30, elevation: 16, fill: 0.78, exposure: 0.15 }

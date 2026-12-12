@@ -123,14 +123,14 @@ npm run test:dji
 
 ### NVIDIA、Xbox 与 PS5
 
-两个模块都包含 `products.ts`、`specs.ts`、`build.ts`、加载器、详情、manifest 与测试。制作顺序为修改规格 / 建模源、导出、在运行的详情页渲染缩略图、检查实际文件和界面。预览统一位于对应 `public/models/<family>/`，900 × 600 WebP。
+两个模块都包含 `products.ts`、`specs.ts`、`build.ts`、加载器、详情、manifest 与测试。制作顺序为修改规格 / 建模源、导出、从导出的模型渲染缩略图、检查实际文件和界面。预览统一位于对应 `public/models/<family>/`，900 × 600 WebP。
 
 | 家族 | 导出 | 预览 | 验证 |
 | --- | --- | --- | --- |
 | NVIDIA | `npm run models:nvidia` | `npm run models:nvidia:previews` | `npm run test:nvidia` |
 | 主机 | `npm run models:consoles` | `npm run models:consoles:previews` | `npm run test:consoles` |
 
-NVIDIA 的导出与预览可加 `-- nvidia-rtx-5090` 等单款 ID；主机脚本目前按整组导出，不要假定有相同参数。来源、近似范围、变体与特征在各 [模块说明](README.md) 中详列。Xbox / PS5 模型不包含主机模拟器。
+NVIDIA 的导出与预览可加 `-- nvidia-rtx-5090` 等单款 ID；主机导出与预览也支持单款 ID，如 `-- sony-ps5-pro`。重建 PS5 Pro 和渲染主机预览需要本地 Blender，见[主机制作说明](../src/consoles/README.md)。来源、近似范围、变体与特征在各 [模块说明](README.md) 中详列。Xbox / PS5 模型不包含主机模拟器。
 
 ### 原创资产与赛车
 
