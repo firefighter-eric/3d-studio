@@ -2,7 +2,7 @@ import { TESLA } from '../../src/tesla/products.ts'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const designs = { 'tesla-model-3': 'highland' }
+const designs = { 'tesla-model-3': 'highland', 'tesla-model-y': 'juniper' }
 const output = resolve('output/tesla')
 await mkdir(output, { recursive: true })
 for (const spec of TESLA) {
