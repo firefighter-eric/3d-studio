@@ -17,7 +17,7 @@ const outDir = fileURLToPath(new URL('../public/models/consoles/', import.meta.u
 await mkdir(outDir, { recursive: true })
 
 const angles = {
-  'microsoft-xbox-series-x': { azimuth: -28, elevation: 34, fill: 0.78, exposure: 0.45 },
+  'microsoft-xbox-series-x': { azimuth: -28, elevation: 34, fill: 0.83, exposure: 1.55 },
   'microsoft-xbox-series-s': { azimuth: -38, elevation: 14, fill: 0.78, exposure: 0.32 },
   'sony-ps5-slim': { azimuth: 30, elevation: 10, fill: 0.86, exposure: 0.95 },
   'sony-ps5-pro': { azimuth: -34, elevation: 9, fill: 0.86, exposure: 1.0 },

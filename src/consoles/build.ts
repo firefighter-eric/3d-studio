@@ -2,7 +2,6 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { consoleProduct } from './products'
-import type { ConsoleProductId } from './products'
 
 type V = [number, number, number]
 export const consoleMarkings = new Map<string, string>()
@@ -210,94 +209,6 @@ function rearConnections(root: T.Object3D, xbox: boolean, w: number, h: number, 
   }
 }
 
-function seriesX(m: Mats) {
-  const root = new T.Group()
-  const body = group(root, 'series-x-tower')
-  const [w, h, d] = consoleProduct('microsoft-xbox-series-x').dimensions // 151 x 301 x 151 mm
-
-  // Main carbon-black tower: compensate outer bevel so exact final width/depth = 151 x 151 mm
-  const bevel = 1.4
-  const wallT = 4.6
-  const walls = rounded(w - bevel * 2, d - bevel * 2, 3.6)
-  walls.holes.push(rounded(w - wallT * 2, d - wallT * 2, 2.2))
-  part(body, extrude(walls, h - 6.8, bevel, 24, 4), m.shell, [0, 3.6, 0], [-Math.PI / 2, 0, 0])
-
-  // Solid recessed bottom skirt & signature circular integrated stand
-  box(body, [w - 4, 4.2, d - 4], [0, 4.4, 0], m.shellDark, 1.8, 3)
-  disc(body, 61, 2.8, [0, 1.4, 0], m.shellDark, [0, 0, 0], 80)
-  part(body, new T.TorusGeometry(58, 0.9, 12, 80), m.black, [0, 0.9, 0], [Math.PI / 2, 0, 0])
-
-  // Signature concave top dish built cleanly per-cell (zero long-triangle crease artifacts)
-  const top = group(root, 'concave-green-top-vent')
-  const spacing = 12.2
-  const holeR = 4.55
-  const dishDepth = 6.2
-  const dishRadius = 72.0
-  const topMat = mat('xbox-matte-top-grille', '#171c1f', 0.05, 0.72)
-
-  // Solid inner border collar around the 11x11 array
-  const rimFrame = rounded(w - wallT * 2 + 1.0, d - wallT * 2 + 1.0, 2.0)
-  rimFrame.holes.push(rounded(spacing * 11 - 0.1, spacing * 11 - 0.1, 1.2))
-  part(top, extrude(rimFrame, 3.0, 0.2, 16, 2), topMat, [0, h - 3.6, 0], [-Math.PI / 2, 0, 0])
-
-  // Deep interior fan shroud & 7-blade exhaust rotor visible through the apertures
-  box(top, [w - 10, 1.5, d - 10], [0, h - 22, 0], m.black, 1, 2)
-  disc(top, 59, 1.8, [0, h - 19, 0], m.shellDark, [0, 0, 0], 64)
-  disc(top, 18, 3.2, [0, h - 16.5, 0], m.grille, [0, 0, 0], 40)
-  for (let i = 0; i < 7; i++) {
-    const a = (i * Math.PI * 2) / 7
-    const blade = box(top, [36, 1.6, 12], [Math.cos(a) * 34, h - 17, Math.sin(a) * 34], m.grille, 0.5, 2)
-    blade.rotation.set(0.26, -a, 0)
-  }
-
-  // Build each cell as a tilted concave tile with a circular bore + vivid Xbox green inner sleeve
-  const cellShape = rounded(spacing + 0.08, spacing + 0.08, 0.1)
-  circleHole(cellShape, 0, 0, holeR, 18)
-  const cellTemplate = extrude(cellShape, 2.4, 0, 12, 1)
-  cellTemplate.rotateX(-Math.PI / 2)
-
-  for (let row = -5; row <= 5; row++) {
-    for (let col = -5; col <= 5; col++) {
-      const x = col * spacing
-      const z = row * spacing
-      const r2 = (x * x + z * z) / (dishRadius * dishRadius)
-      const falloff = Math.max(0, 1 - r2)
-      const dip = dishDepth * falloff * falloff
-      const slope = r2 < 1 ? (4 * dishDepth * falloff) / (dishRadius * dishRadius) : 0
-      const tile = cellTemplate.clone()
-      const pos = tile.getAttribute('position')
-      for (let i = 0; i < pos.count; i++) {
-        const wx = x + pos.getX(i)
-        const wz = z + pos.getZ(i)
-        const wr2 = (wx * wx + wz * wz) / (dishRadius * dishRadius)
-        const wDip = dishDepth * Math.max(0, 1 - wr2) ** 2
-        pos.setY(i, pos.getY(i) - wDip)
-      }
-      tile.computeVertexNormals()
-      part(top, tile, topMat, [x, h - 3.0, z])
-
-      // Green inner sleeve starts just 1.1mm below the top lip so the iconic green parallax glows cleanly
-      const sleeve = part(top, new T.CylinderGeometry(holeR - 0.12, holeR - 0.25, 6.2, 18, 1, true), m.green, [x, h - 4.8 - dip, z])
-      sleeve.rotation.set(-slope * z * 0.4, 0, slope * x * 0.4)
-    }
-  }
-  cellTemplate.dispose()
-
-  // Front fascia: crisp disc slot recess, eject button, illuminated Xbox button, USB-A & pairing button
-  const front = group(root, 'front-disc-drive-and-controls')
-  box(front, [4.2, 130, 0.8], [-44, 112, d / 2 - 0.15], m.shellDark, 1.0, 3)
-  box(front, [2.2, 126, 1.0], [-44, 112, d / 2 + 0.05], m.black, 0.5, 2)
-  disc(front, 2.3, 0.7, [-44, 38, d / 2 + 0.2], m.shellDark, [Math.PI / 2, 0, 0], 24)
-  disc(front, 1.35, 0.85, [-44, 38, d / 2 + 0.28], m.metal, [Math.PI / 2, 0, 0], 20)
-  xboxButton(front, [45, 263, d / 2 + 0.05], 8.2, m, false)
-  port(front, 'usb-a', [44, 36, d / 2 - 0.15], m)
-  disc(front, 2.2, 0.65, [44, 51, d / 2 + 0.2], m.black, [Math.PI / 2, 0, 0], 24)
-  textMark(front, 'XBOX', [28, 6.2], [0, 14, d / 2 + 0.22], '#6d777d')
-
-  rearConnections(root, true, w, h, d, m)
-  return root
-}
-
 function seriesS(m: Mats) {
   const root = new T.Group()
   const [w, h, d] = consoleProduct('microsoft-xbox-series-s').dimensions // 65 x 275 x 151 mm
@@ -396,9 +307,9 @@ function batch(root: T.Object3D) {
   }
 }
 
-export function buildConsoleModel(id: Extract<ConsoleProductId, `microsoft-${string}`>) {
+export function buildConsoleModel(id: 'microsoft-xbox-series-s') {
   const m = materials()
-  const root = id === 'microsoft-xbox-series-x' ? seriesX(m) : seriesS(m)
+  const root = seriesS(m)
   root.name = id
   batch(root)
   root.scale.setScalar(0.001)
