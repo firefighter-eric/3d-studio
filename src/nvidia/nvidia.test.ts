@@ -241,3 +241,20 @@ test('DGX B300 AC exposes two banks of OSFP, eight drives, twenty fans and twelv
     assert.equal(hit([(i % 6 - 2.5) * 71.3, 381 + Math.floor(i / 6) * 42.24, -550], [0, 0, 1]), 'socket-shields')
   }
 })
+
+async function checkRack(id: 'nvidia-gb200-nvl72' | 'nvidia-gb300-nvl72') {
+  const { hit } = await inspectHardware(id)
+  for (let i = 0; i < 27; i++) {
+    const y = 520 + (i + .5) * 44.45
+    assert.equal(hit([0, y, -700], [0, 0, 1]), i >= 8 && i < 17 ? 'nine-nvlink-switches' : 'eighteen-compute-trays')
+    if (i < 8 || i >= 17) assert.equal(hit([-69, y, 700], [0, 0, -1]), 'cache-carriers')
+  }
+  for (const bank of [290, 1762]) for (let row = 0; row < 4; row++) {
+    assert.equal(hit([22.7, bank + 22.2 + row * 44.45, 700], [0, 0, -1]), 'psu-fan-guards')
+  }
+  for (const y of [1991, 2035.45]) assert.equal(hit([0, y, 700], [0, 0, -1]), 'dual-management-switches')
+  for (const x of [-205, 205]) assert.equal(hit([x, 542.225, -700], [0, 0, 1]), 'coolant-branches-and-looms')
+}
+
+test('GB200 NVL72 retains the 10/9/8 tray order and two banks of four power shelves', () =>
+  checkRack('nvidia-gb200-nvl72'))

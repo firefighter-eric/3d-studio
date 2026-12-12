@@ -52,7 +52,7 @@ const pngTile = (pixels: Buffer) => sharp(pixels,{raw:{width:tileSize,height:til
 const [porousImage, porousNormal] = await Promise.all([pngTile(colorPixels),pngTile(normalPixels)])
 
 const native = (product: typeof NVIDIA_PRODUCTS[number]) =>
-  product.family !== '机柜'
+  product.id !== 'nvidia-gb300-nvl72'
 
 async function source(product: typeof NVIDIA_PRODUCTS[number]) {
   if (native(product)) {
