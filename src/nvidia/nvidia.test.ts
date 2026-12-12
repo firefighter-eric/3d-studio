@@ -215,3 +215,12 @@ test('DGX Spark has two metal foam panels, twin grips and one recessed row of so
   assert.equal(hit([12.18, 15.17, -120], [0, 0, 1]), 'insulators')
   assert.equal(hit([-8.76, 16.47, -120], [0, 0, 1]), 'interior')
 })
+
+test('Station keeps the sculpted waist clear of its two banks of horizontal louvres', async () => {
+  const { hit } = await inspectHardware('nvidia-dgx-station')
+  for (const side of [-1, 1]) {
+    assert.equal(hit([side * 47, 229, 300], [0, 0, -1]), 'titanium-cheeks')
+    assert.equal(hit([0, 229 + side * 101.8, 300], [0, 0, -1]), 'louvred-intakes')
+  }
+  assert.equal(hit([55, 326, -300], [0, 0, 1]), 'insulators')
+})

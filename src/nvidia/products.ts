@@ -112,7 +112,7 @@ export const NVIDIA_PRODUCTS = [
     features: ['GB300 Desktop Superchip', 'Grace CPU', '桌边 AI 工作站'],
     source: 'https://www.nvidia.com/en-us/products/workstations/dgx-station/',
     technicalSource: 'https://docs.nvidia.com/dgx/dgx-station-development-guide/Intro.html',
-    dimensions: [180, 450, 430], dimensionNote: '参考展示图估算；各 OEM 机箱外形不同',
+    dimensions: [160, 450, 430], dimensionNote: '参考展示图估算；各 OEM 机箱外形不同',
     appearance: '曜石黑机身 · 交叉金属前脸',
   },
   ...GEFORCE_PRODUCTS,
