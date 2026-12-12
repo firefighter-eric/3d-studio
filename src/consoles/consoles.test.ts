@@ -96,7 +96,7 @@ for (const { id, name, dimensions } of CONSOLE_PRODUCTS.filter(p => p.brand === 
   }
 })
 
-function probeGeometry(doc: Awaited<ReturnType<NodeIO['read']>>) {
+function probeGeometry(doc: Awaited<ReturnType<NodeIO['read']>>, axis: 'front' | 'left' | 'top' = 'front') {
   const nodes = doc.getRoot().listNodes()
   // Probe the actual delivered geometry, including any chassis in front of the sockets.
   const meshes = nodes.flatMap(node => (node.getMesh()?.listPrimitives() ?? []).map(primitive => {
@@ -108,9 +108,12 @@ function probeGeometry(doc: Awaited<ReturnType<NodeIO['read']>>) {
     mesh.matrixWorld.fromArray(node.getWorldMatrix())
     return mesh
   }))
-  return (x: number, y: number, side: 1 | -1 = 1) => new Raycaster(
-    new Vector3(x / 1000, y / 1000, side * .2), new Vector3(0, 0, -side),
-  ).intersectObjects(meshes, false)[0]?.object.name
+  return (x: number, y: number, side: 1 | -1 = 1) => {
+    const ray = new Raycaster(new Vector3(x / 1000, y / 1000, side * .5), new Vector3(0, 0, -side))
+    if (axis === 'left') ray.set(new Vector3(-.5, y / 1000, x / 1000), new Vector3(1, 0, 0))
+    if (axis === 'top') ray.set(new Vector3(x / 1000, .5, y / 1000), new Vector3(0, -1, 0))
+    return ray.intersectObjects(meshes, false)[0]?.object.name
+  }
 }
 
 test('Series X front controls and rear sockets are visible through the enclosure', async () => {
@@ -124,4 +127,24 @@ test('Series X front controls and rear sockets are visible through the enclosure
   for (const [x, y] of [[-9, 101], [-9, 81], [-9, 59], [-9, 32], [9, 30], [9, 66]]) {
     assert.equal(hit(x, y, -1), 'socket-insulators')
   }
+})
+
+test('Series S preserves its staggered controls, back panel and perforated vents', async () => {
+  const doc = await io.read('public/models/consoles/microsoft-xbox-series-s.glb')
+  const hit = probeGeometry(doc)
+  assert.equal(hit(-15.6, 250), 'xbox-power-button')
+  assert.equal(hit(14, 40), 'pairing-ir-window')
+  assert.equal(hit(14, 20), 'socket-insulators')
+  for (const [x, y] of [[12, 198], [15, 171], [15, 144], [15, 117], [15, 81], [13.5, 36]]) {
+    assert.equal(hit(x, y, -1), 'socket-insulators')
+  }
+
+  const left = probeGeometry(doc, 'left')
+  assert.equal(left(0, 195), 'compact-exhaust-rotor')
+  assert.equal(left(2.16, 195), 'circular-side-cooling-grille')
+  assert.equal(left(2.21, 21), 'intake-liner')
+  assert.equal(left(0, 21), 'white-exhaust-panel')
+  const top = probeGeometry(doc, 'top')
+  assert.equal(top(0, 2.21), 'intake-liner')
+  assert.equal(top(0, 0), 'upper-intake')
 })

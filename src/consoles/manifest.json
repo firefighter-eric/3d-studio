@@ -18,20 +18,20 @@
     "engineeringAccuracy": false
   },
   "microsoft-xbox-series-s": {
-    "bytes": 287008,
-    "triangles": 71828,
-    "meshes": 18,
-    "materials": 8,
+    "bytes": 309664,
+    "triangles": 134018,
+    "meshes": 20,
+    "materials": 9,
     "dimensions": [
-      0.06538342001438141,
-      0.27549999999999997,
-      0.15567000370025635
+      0.06486000120639801,
+      0.2750000059604645,
+      0.15146999806165695
     ],
     "units": "metres",
-    "sha256": "146fc210e362452dd7f601380cb105f5b22dbfeeaf91f05d4953db5339efca9e",
+    "sha256": "812c582d3bbd13dc29cf9d7ea5995d1e207b4da3714ead0f5c383bef4e611cc1",
     "source": "https://www.xbox.com/en-US/consoles/xbox-series-s",
     "technicalSource": "https://www.xbox.com/en-US/consoles/compare",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },
