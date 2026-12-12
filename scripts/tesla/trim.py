@@ -64,7 +64,7 @@ class Trim:
             st.patch('Graphite',[[tip(y,x) for y in (lo,hi)] for x,lo,hi in
                      [(0,-23,4),(5,-6,11),(13,5,11),(32,5,8),(36,3,6)]],(0,0,1))
 
-    def tailgate(self, height, base, plate, name=True):
+    def tailgate(self, height, base, plate, name=True, inset=0):
         st = self.st
         st.group = 'badges'
         def point(q,z):
@@ -72,8 +72,8 @@ class Trim:
         st.stroke('Shutline', [point(q,base) for q in steps(0,.56,36)] +
                   [point(.56+.10*sin(t),base+53*(1-cos(t))) for t in steps(.01,pi/2,15)] +
                   [point(.66+.018*t,mix(base+54,height,t)) for t in steps(0,1,30)], 2.5)
-        self.band(True,'Obsidian',[(0,plate-75,plate+75),(.267,plate-75,plate+75),(.28,plate-65,plate+65)],6)
-        self.band(True,'Graphite',[(0,plate-66,plate+66),(.262,plate-66,plate+66),(.27,plate-61,plate+61)],10)
+        self.band(True,'Obsidian',[(0,plate-75,plate+75),(.267,plate-75,plate+75),(.28,plate-65,plate+65)],6+inset)
+        self.band(True,'Graphite',[(0,plate-66,plate+66),(.262,plate-66,plate+66),(.27,plate-61,plate+61)],10+inset)
         if self.sign < 0 or not name:
             return
         # Individual strokes follow the curved hatch, including the separate Tesla crossbars.
@@ -84,7 +84,7 @@ class Trim:
             [[(-1,1),(-1,-1),(1,-1)]],
             [[(-1,1),(1,1)],[(-1,-1),(-1,0),(1,0),(1,-1)]]]):
             for path in glyph:
-                st.stroke('Brushed',[point((2-i)*.14-.022*x,height+12*z) for x,z in path],2.7)
+                st.stroke('Brushed',[self.end(True,(2-i)*.14-.022*x,height+12*z,3+inset) for x,z in path],2.7)
 
     def intake(self, lo, hi, reach):
         self.st.group = 'fascia'
@@ -124,3 +124,21 @@ class Trim:
         for q in steps(1,.94,12):
             rows.append([self.end(True,q,z,offset) for z in steps(low,high,10)])
         self.st.patch(mat,rows,(self.sign,1,0))
+
+
+def cladding(body, sign):
+    t = Trim(body, sign)
+    st = body.studio
+    st.group = 'coachwork'
+    for y, radius, well in zip(body.axles, body.radii, body.wells):
+        rows = []
+        for angle in steps(0,pi,70):
+            rows.append([t.reflect(body.side(y-r*cos(angle),radius+r*sin(angle),7))
+                         for r in steps(well-4,well+33,6)])
+        for i,d in [(0,-1),(-1,1)]:
+            x = y+d*well
+            row = [t.reflect(body.side(x+d*r,body.bottom(x),7)) for r in steps(-4,33,6)]
+            rows.insert(0,row) if i==0 else rows.append(row)
+        st.patch('Graphite',rows,(sign,0,0))
+    st.patch('Graphite',[[t.reflect(body.side(y,body.base+z,14)) for z in steps(26,112,6)]
+                          for y in steps(body.axles[0]+body.wells[0],body.axles[1]-body.wells[1],72)],(sign,0,0))

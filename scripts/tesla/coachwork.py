@@ -133,7 +133,7 @@ class Body:
                     st.patch(mat, [[roof(y,t) for t in steps(u,v,count)] for y in ys], norm)
             for v, lo, hi, r in [(1,front,rear,5), (1.29,a,b,10), (2,a,b,10)]:
                 st.stroke('Obsidian', [roof(y, v) for y in steps(lo, hi, 120)], r)
-            for y in (front, rear, post):
+            for y in ((front, rear) if getattr(self.d, 'single_pane', False) else (front, rear, post)):
                 st.stroke('Obsidian', [roof(y, v, 1) for v in steps(0,1,28)], 6)
             for y, w, lean in [(post, 54, 101), (quarter, 19, 41)]:
                 st.patch('Obsidian', [[roof(y+lean*(2-v)/.71+t, v, 3) for t in steps(-w,w,5)]
