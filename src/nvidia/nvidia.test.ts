@@ -224,3 +224,20 @@ test('Station keeps the sculpted waist clear of its two banks of horizontal louv
   }
   assert.equal(hit([55, 326, -300], [0, 0, 1]), 'insulators')
 })
+
+test('DGX B300 AC exposes two banks of OSFP, eight drives, twenty fans and twelve inlets', async () => {
+  const { hit } = await inspectHardware('nvidia-dgx-b300')
+  assert.equal(hit([0, 220, 550], [0, 0, -1]), 'porous-filter')
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      assert.equal(hit([s * (81 + i * 31), 85, 550], [0, 0, -1]), 'insulators')
+      assert.equal(hit([s * (i + .5) * 15.37 + 5, 49, 550], [0, 0, -1]), 'eight-e1s-drives')
+    }
+  }
+  for (let i = 0; i < 20; i++) {
+    assert.equal(hit([(i % 5 - 2) * 85.2, 45 + Math.floor(i / 5) * 87.94, -550], [0, 0, 1]), 'fan-pulls')
+  }
+  for (let i = 0; i < 12; i++) {
+    assert.equal(hit([(i % 6 - 2.5) * 71.3, 381 + Math.floor(i / 6) * 42.24, -550], [0, 0, 1]), 'socket-shields')
+  }
+})
