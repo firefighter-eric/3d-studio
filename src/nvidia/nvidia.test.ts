@@ -127,3 +127,15 @@ test('GTX 1080 Ti exposes the blower, transparent duct window and four display s
   assert.equal(hit([x - 100, y, 150], [0, 0, -1]), 'inspection-window')
   for (let i = 0; i < 4; i++) assert.equal(hit([-200, 24.5 + 20 * i, -13], [1, 0, 0]), 'socket-inserts')
 })
+
+test('RTX 2080 Ti has two exposed 13-blade rotors and a fifth USB-C aperture', async () => {
+  const { hit, nodes } = await inspectGpu('nvidia-rtx-2080-ti')
+  for (const side of ['left', 'right']) {
+    const fan = nodes.find(n => n.getName() === 'axial-' + side)!
+    const [x, y] = fan.getWorldTranslation().map(v => v * 1000)
+    assert.equal(hit([x, y, 150], [0, 0, -1]), 'motor-cap-' + side)
+    assert.equal(hit([x + 29, y, 150], [0, 0, -1]), 'axial-' + side)
+  }
+  assert.equal(hit([-200, 104.5, -13], [1, 0, 0]), 'socket-inserts')
+  assert.equal(hit([0, 66, 150], [0, 0, -1]), 'turing-black-waist')
+})

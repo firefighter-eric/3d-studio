@@ -321,8 +321,111 @@ def pascal_cooler():
     label('green-side-legend','GEFORCE GTX',(127,.2,height-.38),93,9.3,green,'top')
 
 
+
+def axial(x,r,blades,side_name,reverse=False,band=False,turing=False):
+    """Swept, pitched airfoils. Sections retain thickness at both edges."""
+    sign = 1 if reverse else -1
+    hub = r*(.355 if turing else .29)
+    blade = Part()
+    pitch = 2*pi/blades
+    for i in range(blades):
+        rows = []
+        for j in range(17):
+            t = j/16
+            row = []
+            for layer in (1,-1):
+                for k in (range(10) if layer==1 else reversed(range(10))):
+                    u = k/9
+                    a = pitch*(i + (.19 if turing else .59)*t*t - .14*t +
+                               (u-.5)*(1.12-.12*t-.055*t**8))
+                    a *= -sign
+                    rr = hub-.75+(r-hub+.75)*t-(1.6 if turing else 2.9)*t**10*(2*u-1)**4
+                    chord = (7.4 if turing else 10.6)*(1-.24*t)
+                    lift = -u*chord + 1.09*sin(pi*u) - 1.5*t*t + layer*(.24+.23*sin(pi*u))
+                    row.append((rr*cos(a),sign*lift,rr*sin(a)))
+            rows.append(row)
+        blade.loft(rows)
+    obj = blade.build('axial-'+side_name,rotor)
+    obj.location = Vector((x,sign*(half-1.56),mid))/1000
+    obj['kind'],obj['face'],obj['blades'] = 'axial-fan','rear' if reverse else 'front',blades
+    def profile(part,data):
+        ring(part,x,0,mid,[(a,sign*(half-b)) for a,b in data],144)
+    wheel,trim = Part(),Part()
+    profile(wheel,[(hub,2.6),(hub-.46,1.7),(hub-1,1.35),(hub-2,1.35),(hub-2,11),(hub,11)])
+    if band:
+        profile(wheel,[(r+.88,2),(r+.58,1.5),(r-.46,1.6),(r-.46,12.6),(r+.88,12.6)])
+    wheel.build('rotor-rim-'+side_name,rotor)
+    cap = Part()
+    cap.loft([[(x+a,sign*(half-b),mid+c) for a,c in circle(rr,144)]
+              for rr,b in [(hub-1.42,12.5),(hub-1.42,1.54),(hub-1.77,.86),
+                           (hub-2.26,.71),(hub-2.82,1),(hub-3.6,.78),(1,.49)]])
+    cap.build('motor-cap-'+side_name,al if turing else graphite)
+    if turing:
+        profile(trim,[(hub-.8,1.25),(hub-1,.79),(hub-1.53,.6),(hub-1.85,1.45)])
+    rim = r+(1.9 if band else 1.0)
+    profile(trim,[(rim+1.95,.9),(rim+1.55,.17),(rim+.55,.22),(rim,.86),(rim,12),(rim+1.95,12)])
+    trim.build('machined-throat-'+side_name,edge if turing else nickel)
+
+
+def turing_cooler():
+    pcb(length-2,15,False)
+    bracket(2,True)
+    power(length-41,9,[4,4])
+    # The protective bridge cap takes the place of the two exposed SLI fingers.
+    Part().face(46,12.7,height, [(-31,-4),(-31,.2),(-26,3.7),(26,3.7),(31,.2),(31,-4)],5).build('nvlink-cap',black,.48)
+    centers = (61,length-61)
+    banks = Part()
+    for i in range(166):
+        banks.box(5+i*1.55,3.7,mid,.32,19.2,height-4)
+    banks.build('turing-aluminium-fins',nickel,.075,2)
+    shadows.box(length/2,13.75,mid,length-5,1,height-4)
+
+    # Solid cast ends curve from the front onto the short sides.
+    cheeks,cutters = Part(),Part()
+    for i,x in enumerate(centers):
+        cx = 40 if i==0 else length-40
+        path = rounded(79.95,32,5.6,12)
+        flat(cheeks,cx,-3.9,.86,path,height-1.72)
+        cutters.face(x,-27,mid,circle(46.45,160),24)
+        axial(x,44,13,'left' if i==0 else 'right',turing=True)
+        for z in (mid-37.1,mid+37.1):
+            px = 23.6 if i==0 else length-23.6
+            ring(shadows,px,0,z,[(4.1,-19.96),(3,-19.96),(3,-19.66),(4.1,-19.66)],48)
+            fastener(px,-19.98,z,3.02)
+    cut(cheeks.build('turing-rounded-end-castings',al,.46),cutters)
+    bridge = Part().face(length/2,-19.98,mid,rounded(length-158,height-6,2),14)
+    holes = Part()
+    for x in centers:
+        holes.face(x,-26,mid,circle(46.5,160),25)
+    cut(bridge.build('turing-black-waist',graphite,.37),holes)
+    label('turing-model','RTX 2080 Ti',(length/2,-20.035,mid),61,7.35,nickel,'vertical',.012)
+    Part().box(length/2,-4.36,height-1.63,110,23.3,3.24).build('turing-spine',black,.65)
+    label('led-legend','GEFORCE RTX',(length/2,-4,height+.02),89,9.7,green,'top')
+    # Fine stepped traces turn away from the lettering on the aluminium back.
+    Part().face(length/2,16.6,mid,rounded(length-1.4,height-1.7,2.1),3.2).build('turing-backplate',al,.63)
+    channels = Part()
+    for s in (-1,1):
+        for i in range(8):
+            points = [(15,3.5+3.84*i),(72-i*3.8,3.5+3.84*i),
+                      (94-i*3.8,14.3+3.84*i),(192+i*3.2,14.3+3.84*i),
+                      (214+i*3.2,3.5+3.84*i),(264,3.5+3.84*i)]
+            channels.loft([[(x,y,mid+s*z+h) for y,h in [(19.7,-.27),(19.94,-.21),(19.94,.21),(19.7,.27)]]
+                           for x,z in points])
+    channels.build('turing-backplate-lines',nickel)
+    label('backplate-type','RTX 2080 Ti',(136,19.86,mid),64,8.3,graphite,'back',.012)
+    for x in (63,132):
+        for z in (15, height-15):
+            fastener(x,19.93,z,2.68,1)
+    for x in (6,21,78,124,220,260):
+        for z in (6,height-6):
+            fastener(x,19.94,z,1.21,1)
+    badge(44,20,mid)
+
+
 if pascal:
     pascal_cooler()
+elif model_id == 'nvidia-rtx-2080-ti':
+    turing_cooler()
 else:
     raise ValueError(model_id)
 deliver()

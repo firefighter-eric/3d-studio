@@ -12,6 +12,8 @@
 
 GTX 1080 Ti 参考 [NVIDIA 发布图](https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1080-ti/) 和 HotHardware 正视图，重建银色切面、烟灰色透明窗、水平鳍片、离心涡轮和三角孔挡板。叶片曲率、螺钉位置、背板槽纹及不可见内部采用外观近似。
 
+RTX 2080 Ti 参照 [NVIDIA 公版设计说明](https://www.nvidia.com/en-us/geforce/news/geforce-rtx-founders-graphics-card-breakdown/) 和 TechPowerUp 正反面照片。两组 13 叶轴流扇使用变桨距曲面，银色弧面端盖、黑色中段与背板分件制作。槽纹深度、扇叶弧度和散热器内部为近似。
+
 Blender 脚本以毫米建模，在 `output/nvidia/<型号 ID>.blend` 保留可编辑部件和布尔切削工具。再次导出会覆盖同名文件，手工修改请另存。可用 `BLENDER_PATH` 指定可执行程序，已用 Blender 5.2.1 验证。
 
 ```sh
