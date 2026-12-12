@@ -50,7 +50,7 @@ for (let y=0;y<tileSize;y++) for (let x=0;x<tileSize;x++) {
 }
 const pngTile = (pixels: Buffer) => sharp(pixels,{raw:{width:tileSize,height:tileSize,channels:3}}).png().toBuffer()
 const [porousImage, porousNormal] = await Promise.all([pngTile(colorPixels),pngTile(normalPixels)])
-const blenderModels = new Set<string>(['nvidia-gtx-1080-ti', 'nvidia-rtx-2080-ti'])
+const blenderModels = new Set<string>(['nvidia-gtx-1080-ti', 'nvidia-rtx-2080-ti', 'nvidia-rtx-3090'])
 
 async function source(product: typeof NVIDIA_PRODUCTS[number]) {
   if (blenderModels.has(product.id)) {
