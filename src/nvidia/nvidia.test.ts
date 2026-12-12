@@ -1,3 +1,5 @@
+import { BufferGeometry, Float32BufferAttribute, Mesh, Raycaster, Vector3 } from 'three'
+import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
@@ -90,4 +92,38 @@ for (const product of NVIDIA_PRODUCTS) test(`${product.name}: shipping GLB decod
   assert.equal(draws, info.meshes)
   assert.ok(draws <= 40, 'detail must be batched for shared scenes')
   assert.ok(triangles > 5000 && triangles < 300000)
+})
+
+// Probe the shipped, Draco-decoded geometry. Node tags alone cannot tell us
+// whether a shroud closed over the impeller or a bracket obscured a socket.
+async function inspectGpu(id: typeof NVIDIA_PRODUCTS[number]['id']) {
+  const preview = await sharp(`public/models/nvidia/${id}.webp`).metadata()
+  assert.deepEqual([preview.width, preview.height], [900, 600])
+  const doc = await io.read(`public${nvidiaModelUrl(id)}`)
+  const nodes = doc.getRoot().listNodes()
+  const meshes = nodes.flatMap(node => (node.getMesh()?.listPrimitives() ?? []).map(primitive => {
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(primitive.getAttribute('POSITION')!.getArray()!, 3))
+    geometry.setIndex(Array.from(primitive.getIndices()!.getArray()!))
+    const mesh = new Mesh(geometry)
+    mesh.name = node.getName()
+    mesh.matrixWorld.fromArray(node.getWorldMatrix())
+    return mesh
+  }))
+  type Point = [number, number, number]
+  function hit(origin: Point, direction: Point) {
+    return new Raycaster(new Vector3(...origin).multiplyScalar(.001), new Vector3(...direction))
+      .intersectObjects(meshes, false)[0]?.object.name
+  }
+  return { hit, nodes }
+}
+
+test('GTX 1080 Ti exposes the blower, transparent duct window and four display sockets', async () => {
+  const { hit, nodes } = await inspectGpu('nvidia-gtx-1080-ti')
+  const blower = nodes.find(node => node.getExtras().kind === 'radial-blower')!
+  const [x, y] = blower.getWorldTranslation().map(v => v * 1000)
+  assert.equal(hit([x, y, 150], [0, 0, -1]), 'spun-aluminium-hub')
+  assert.equal(hit([x + 29, y, 150], [0, 0, -1]), 'centrifugal-impeller')
+  assert.equal(hit([x - 100, y, 150], [0, 0, -1]), 'inspection-window')
+  for (let i = 0; i < 4; i++) assert.equal(hit([-200, 24.5 + 20 * i, -13], [1, 0, 0]), 'socket-inserts')
 })
