@@ -102,7 +102,8 @@ const consoleViews: Record<ConsoleProductId, [number, number, number]> = {
 
 const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; spacecraft?: boolean; starship?: boolean; falconHeavy?: boolean; view?: SpacecraftView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, spacecraft = false, starship = false, falconHeavy = false, view = 'full', separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
-  const minDistance = scene ? 12 : spacecraft ? 0.45 : consoleId ? 2.4 : 5
+  const inspect = !!consoleId || (!!nvidiaId && (isGeForceProductId(nvidiaId) || nvidiaId === 'nvidia-b300-sxm'))
+  const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {
     if (!scene && !interactive) return
@@ -136,7 +137,7 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
       camera.position.copy(target).add(offset); controls.current?.update(); invalidate()
     },
   }), [camera, invalidate, scene, minDistance])
-  return <OrbitControls ref={controls} makeDefault enabled={interactive} autoRotate={autoRotate} autoRotateSpeed={0.6} enablePan={scene || spacecraft || !!consoleId} enableDamping dampingFactor={0.08} minDistance={minDistance} maxDistance={scene ? 90 : 20} minPolarAngle={0.15} maxPolarAngle={scene ? Math.PI / 2.1 : Math.PI * 0.96} />
+  return <OrbitControls ref={controls} makeDefault enabled={interactive} autoRotate={autoRotate} autoRotateSpeed={0.6} enablePan={scene || spacecraft || inspect} enableDamping dampingFactor={0.08} minDistance={minDistance} maxDistance={scene ? 90 : 20} minPolarAngle={0.15} maxPolarAngle={scene ? Math.PI / 2.1 : Math.PI * 0.96} />
 })
 
 function OrbitFloor({ y = -2.7 }: { y?: number }) {

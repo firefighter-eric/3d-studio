@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
@@ -48,11 +50,30 @@ for (let y=0;y<tileSize;y++) for (let x=0;x<tileSize;x++) {
 }
 const pngTile = (pixels: Buffer) => sharp(pixels,{raw:{width:tileSize,height:tileSize,channels:3}}).png().toBuffer()
 const [porousImage, porousNormal] = await Promise.all([pngTile(colorPixels),pngTile(normalPixels)])
-for (const product of products) {
-  nvidiaLabels.clear()
+const blenderModels = new Set<string>(['nvidia-gtx-1080-ti'])
+
+async function source(product: typeof NVIDIA_PRODUCTS[number]) {
+  if (blenderModels.has(product.id)) {
+    const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
+    const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
+    const dir = 'output/nvidia'
+    await mkdir(dir, { recursive: true })
+    const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="768" height="112">
+      <rect width="768" height="112" fill="#151618"/>
+      <text x="384" y="77" font-family="Arial,sans-serif" font-weight="bold" font-size="58" letter-spacing="4" text-anchor="middle" fill="#d4d5d3">NVIDIA  ·  ${xml(product.name)}</text></svg>`
+    await sharp(Buffer.from(badge)).png().toFile(`${dir}/${product.id}.png`)
+    execFileSync(blender, ['--background', '--factory-startup', '--python-exit-code', '1',
+      '--python', 'scripts/build-gpu.py', '--', dir, product.id, ...product.dimensions.map(String)], { stdio: 'inherit' })
+    return io.read(`${dir}/${product.id}.glb`)
+  }
   const model = buildNvidiaModel(product.id)
   const raw = await new GLTFExporter().parseAsync(model, { binary: true }) as ArrayBuffer
-  const document = await io.readBinary(new Uint8Array(raw))
+  return io.readBinary(new Uint8Array(raw))
+}
+
+for (const product of products) {
+  nvidiaLabels.clear()
+  const document = await source(product)
   for (const material of document.getRoot().listMaterials()) {
     const artwork = nvidiaLabels.get(material.getName())
     if (!artwork) continue
@@ -86,7 +107,7 @@ for (const product of products) {
     bytes: output.length, triangles, meshes, materials: document.getRoot().listMaterials().length,
     dimensions: bounds.max.map((v, i) => v - bounds.min[i]), units: 'metres',
     sha256: createHash('sha256').update(output).digest('hex'), source: product.source,
-    technicalSource: product.technicalSource, referenceChecked: isGeForceProductId(product.id) ? '2026-09-07' : '2026-09-06',
+    technicalSource: product.technicalSource, referenceChecked: blenderModels.has(product.id) ? '2026-12-12' : isGeForceProductId(product.id) ? '2026-09-07' : '2026-09-06',
     provenance: 'original exterior reconstruction', engineeringAccuracy: false,
   }
   console.log(`${product.name}: ${(output.length / 1048576).toFixed(2)} MB, ${Math.round(triangles)} triangles, ${meshes} meshes`)

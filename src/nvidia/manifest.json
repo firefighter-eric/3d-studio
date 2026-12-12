@@ -108,20 +108,20 @@
     "engineeringAccuracy": false
   },
   "nvidia-gtx-1080-ti": {
-    "bytes": 201024,
-    "triangles": 36368,
-    "meshes": 29,
-    "materials": 12,
+    "bytes": 238928,
+    "triangles": 75854,
+    "meshes": 27,
+    "materials": 13,
     "dimensions": [
-      0.26869999692440033,
-      0.12329999923706056,
-      0.04392999958992006
+      0.27597049716860056,
+      0.11950000002980232,
+      0.04124999977648258
     ],
     "units": "metres",
-    "sha256": "7e6d71326af441cc3ca31fa38e600e5a78ee5815ac47a3c4b9a4aa09672fda2e",
+    "sha256": "3346dd199a3cd9eaee502da33612036bfbbfd8f6e05103117d1bbc5638ce7ef5",
     "source": "https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1080-ti/",
     "technicalSource": "https://www.nvidia.com/content/geforce-gtx/gtx_1080_ti_user_guide.pdf",
-    "referenceChecked": "2026-09-07",
+    "referenceChecked": "2026-12-12",
     "provenance": "original exterior reconstruction",
     "engineeringAccuracy": false
   },

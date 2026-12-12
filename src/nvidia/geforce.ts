@@ -97,18 +97,6 @@ function axialFan(root: T.Object3D, name: string, x: number, z: number, r: numbe
   mesh(p, new T.TorusGeometry(r * 0.23, 0.36, 8, 56), m.edge, [0, 0, 3.65])
   p.userData = { kind: 'axial-fan', blades, face: rear ? 'rear' : 'front' }
 }
-function blower(root: T.Object3D, x: number, z: number, m: Mats) {
-  const p = group(root, 'blower-rotor', [x, 0, z])
-  disc(p, 34, 1.5, [0, 0, -6], m.black)
-  for (let i = 0; i < 48; i++) {
-    const a = i * TAU / 48
-    box(p, [8.7, .9, 7], [Math.cos(a) * 28.9, Math.sin(a) * 28.9, -2.2], m.blade, .3).rotation.z = a + .28
-  }
-  disc(p, 23.4, 4, [0, 0, .5], m.dark)
-  disc(p, 21.6, .6, [0, 0, 2.7], m.black)
-  ring(p, 34.7, 2.2, 2, [0, 0, -1], m.edge)
-  p.userData = { kind: 'radial-blower', blades: 48, face: 'front' }
-}
 function fins(p: T.Object3D, x: number, width: number, height: number, depth: number, z: number, m: Mats, pitch = 2.25) {
   // Bound each blade to the fin bank. The flow-through banks diverge
   // from the central X frame, while older straight stacks stay parallel.
@@ -186,29 +174,6 @@ function backplate(root: T.Object3D, l: number, h: number, d: number, m: Mats, l
   for (const x of [-w / 2 + 7, w / 2 - 7]) for (const y of [-h / 2 + 11, h / 2 - 11]) screw(p, [x, y, 2], m)
 }
 
-function pascal(root: T.Object3D, l: number, h: number, d: number, m: Mats, labels: Labels) {
-  const p = group(root, 'faceted-blower-shroud'), z = d / 2 - 5
-  const outer = polygon([[-l / 2 + 2, -h / 2 + 9], [-l / 2 + 13, -h / 2 + 2], [l / 2 - 14, -h / 2 + 2], [l / 2 - 2, -h / 2 + 17], [l / 2 - 2, h / 2 - 16], [l / 2 - 16, h / 2 - 2], [-l / 2 + 16, h / 2 - 2], [-l / 2 + 2, h / 2 - 14]])
-  circleHole(outer, 80, 0, 37.4)
-  outer.holes.push(polygon([[-99, -32], [-88, -41], [15, -41], [25, -28], [25, 29], [12, 41], [-88, 41], [-99, 29]]))
-  plate(p, outer, 5, [0, 0, z], m.frame, .6)
-  for (const side of [-1, 1]) {
-    plate(p, polygon([[-96, side * 42], [18, side * 42], [32, side * 52], [-109, side * 52]]), 1.5, [0, 0, z + 4.7], m.edge, .2)
-    plate(p, polygon([[37, side * 13], [46, side * 42], [124, side * 39], [114, side * 52], [29, side * 52]]), 1.1, [0, 0, z + 4.8], m.frame, .2)
-    box(p, [l - 12, 5, d - 8], [0, side * (h / 2 - 5), -2], m.dark, 1)
-  }
-  const sink = group(root, 'vapor-chamber-and-window-fins')
-  box(sink, [113, 76, 2], [-38, 0, -d / 2 + 8], m.dark)
-  fins(sink, -38, 111, 74, d - 19, -1, m, 2)
-  const glass = Object.assign(mat('geforce-heatsink-window', '#7a9cab', .2, .18), { transparent: true, opacity: .15, depthWrite: false })
-  mesh(p, new T.PlaneGeometry(99, 65), glass, [-39, 0, z + 3])
-  blower(root, 80, z + 2, m)
-  label(p, labels, 'GTX 1080 Ti', [72, 11], [-115, 0, z + 5.8], 'transparent', '#23292d', [0, 0, Math.PI / 2])
-  label(p, labels, 'GEFORCE GTX', [90, 14], [-27, h / 2 - 2.1, 0], '#262c31', '#8dcc45', [-Math.PI / 2, 0, 0])
-  for (const x of [-105, 31, 123]) for (const y of [-44, 44]) screw(p, [x, y, z + 5.8], m)
-  backplate(root, l, h, d, m, labels, 'GTX 1080 Ti')
-}
-
 function turing(root: T.Object3D, l: number, h: number, d: number, m: Mats, labels: Labels) {
   const p = group(root, 'dual-fan-aluminum-shroud'), z = d / 2 - 4
   const face = rounded(l - 5, h - 7, 19)
@@ -279,7 +244,7 @@ function flowThrough(root: T.Object3D, id: GeForceProductId, l: number, h: numbe
 export function buildGeForceModel(id: GeForceProductId, labels: Labels) {
   const root = new T.Group(), m = materials(id), [l, h, d] = nvidiaProduct(id).dimensions
   connectors(root, id, l, h, d, m)
-  if (id === 'nvidia-gtx-1080-ti') pascal(root, l, h, d, m, labels)
+  if (id === 'nvidia-gtx-1080-ti') throw new Error('Use the Blender GPU builder for Pascal')
   else if (id === 'nvidia-rtx-2080-ti') turing(root, l, h, d, m, labels)
   else flowThrough(root, id, l, h, d, m, labels)
   return root

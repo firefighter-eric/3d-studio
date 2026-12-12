@@ -20,6 +20,7 @@ const outDir = fileURLToPath(new URL('../public/models/nvidia/', import.meta.url
 await mkdir(outDir, { recursive: true })
 
 const angles = {
+  'nvidia-gtx-1080-ti': { azimuth: -22, elevation: 15, fill: 0.86, exposure: 1.24 },
   'nvidia-gb200-nvl72': { azimuth: 20, elevation: 10, fill: 0.84, exposure: 0.35 },
   'nvidia-gb300-nvl72': { azimuth: 20, elevation: 10, fill: 0.84, exposure: 0.35 },
   'nvidia-dgx-b300': { azimuth: 26, elevation: 18, fill: 0.78, exposure: 0.25 },
