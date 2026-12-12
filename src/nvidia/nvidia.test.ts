@@ -96,7 +96,7 @@ for (const product of NVIDIA_PRODUCTS) test(`${product.name}: shipping GLB decod
 
 // Probe the shipped, Draco-decoded geometry. Node tags alone cannot tell us
 // whether a shroud closed over the impeller or a bracket obscured a socket.
-async function inspectGpu(id: typeof NVIDIA_PRODUCTS[number]['id']) {
+async function inspectHardware(id: typeof NVIDIA_PRODUCTS[number]['id']) {
   const preview = await sharp(`public/models/nvidia/${id}.webp`).metadata()
   assert.deepEqual([preview.width, preview.height], [900, 600])
   const doc = await io.read(`public${nvidiaModelUrl(id)}`)
@@ -119,7 +119,7 @@ async function inspectGpu(id: typeof NVIDIA_PRODUCTS[number]['id']) {
 }
 
 test('GTX 1080 Ti exposes the blower, transparent duct window and four display sockets', async () => {
-  const { hit, nodes } = await inspectGpu('nvidia-gtx-1080-ti')
+  const { hit, nodes } = await inspectHardware('nvidia-gtx-1080-ti')
   const blower = nodes.find(node => node.getExtras().kind === 'radial-blower')!
   const [x, y] = blower.getWorldTranslation().map(v => v * 1000)
   assert.equal(hit([x, y, 150], [0, 0, -1]), 'spun-aluminium-hub')
@@ -129,7 +129,7 @@ test('GTX 1080 Ti exposes the blower, transparent duct window and four display s
 })
 
 test('RTX 2080 Ti has two exposed 13-blade rotors and a fifth USB-C aperture', async () => {
-  const { hit, nodes } = await inspectGpu('nvidia-rtx-2080-ti')
+  const { hit, nodes } = await inspectHardware('nvidia-rtx-2080-ti')
   for (const side of ['left', 'right']) {
     const fan = nodes.find(n => n.getName() === 'axial-' + side)!
     const [x, y] = fan.getWorldTranslation().map(v => v * 1000)
@@ -141,7 +141,7 @@ test('RTX 2080 Ti has two exposed 13-blade rotors and a fifth USB-C aperture', a
 })
 
 async function checkOpposedFans(id: 'nvidia-rtx-3090' | 'nvidia-rtx-4090', blades: number) {
-  const { hit, nodes } = await inspectGpu(id)
+  const { hit, nodes } = await inspectHardware(id)
   for (const [face, sign] of [['intake', 1], ['exhaust', -1]] as const) {
     const fan = nodes.find(node => node.getName() === 'axial-' + face)!
     assert.equal(fan.getExtras().blades, blades)
@@ -158,7 +158,7 @@ test('RTX 3090 retains opposite nine-blade fans and open triple-slot I/O', () =>
 
 test('RTX 4090 uses seven linked blades on each face and four bracket exhaust windows', async () => {
   await checkOpposedFans('nvidia-rtx-4090', 7)
-  const { hit, nodes } = await inspectGpu('nvidia-rtx-4090')
+  const { hit, nodes } = await inspectHardware('nvidia-rtx-4090')
   for (const name of ['rotor-rim-intake', 'rotor-rim-exhaust']) {
     const bounds = getBounds(nodes.find(n => n.getName() === name)!)
     assert.ok(bounds.max[0] - bounds.min[0] > .11)
@@ -170,7 +170,7 @@ test('RTX 4090 uses seven linked blades on each face and four bracket exhaust wi
 })
 
 test('RTX 5090 exposes two rear fin banks, both front fans and the recessed power socket', async () => {
-  const { hit, nodes } = await inspectGpu('nvidia-rtx-5090')
+  const { hit, nodes } = await inspectHardware('nvidia-rtx-5090')
   for (const side of ['left', 'right']) {
     const fan = nodes.find(n => n.getName() === 'axial-' + side)!
     const [x, y] = fan.getWorldTranslation().map(v => v * 1000)
@@ -185,7 +185,7 @@ test('RTX 5090 exposes two rear fin banks, both front fans and the recessed powe
 })
 
 test('B300 SXM exposes the paired dies, eight HBM stacks, open mounting holes and underside contacts', async () => {
-  const { hit } = await inspectGpu('nvidia-b300-sxm')
+  const { hit } = await inspectHardware('nvidia-b300-sxm')
   for (const sign of [-1, 1]) {
     assert.equal(hit([10 * sign, 80, 0], [0, -1, 0]), sign < 0 ? 'compute-die-a' : 'compute-die-b')
     for (let j = 0; j < 4; j++) {
@@ -199,4 +199,19 @@ test('B300 SXM exposes the paired dies, eight HBM stacks, open mounting holes an
       assert.equal(hit([(x + 2.2) * sign, 80, z], [0, -1, 0]), 'plated-through-holes')
     }
   }
+})
+
+test('DGX Spark has two metal foam panels, twin grips and one recessed row of sockets', async () => {
+  const { hit, nodes } = await inspectHardware('nvidia-dgx-spark')
+  for (const face of ['front', 'rear']) {
+    const mesh = nodes.find(n => n.getName() === 'foam-' + face)!.getMesh()!
+    assert.ok(mesh.listPrimitives()[0].getIndices()!.getCount() > 110000)
+  }
+  for (const s of [-1, 1]) assert.equal(hit([s * 62.1, 27, 120], [0, 0, -1]), 'satin-grips')
+  for (const x of [51.1, 43.54, 35.98, 28.42, -32.28, -51.46]) {
+    assert.equal(hit([x, 16.7, -120], [0, 0, 1]), 'insulators')
+  }
+  assert.equal(hit([0, 16, -120], [0, 0, 1]), 'spark-io')
+  assert.equal(hit([12.18, 15.17, -120], [0, 0, 1]), 'insulators')
+  assert.equal(hit([-8.76, 16.47, -120], [0, 0, 1]), 'interior')
 })

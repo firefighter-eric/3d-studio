@@ -29,7 +29,7 @@ const angles = {
   'nvidia-gb300-nvl72': { azimuth: 20, elevation: 10, fill: 0.84, exposure: 0.35 },
   'nvidia-dgx-b300': { azimuth: 26, elevation: 18, fill: 0.78, exposure: 0.25 },
   'nvidia-b300-sxm': { azimuth: 24, elevation: 52, fill: 0.86, exposure: 0.94 },
-  'nvidia-dgx-spark': { azimuth: 28, elevation: 22, fill: 0.78, exposure: 0.20 },
+  'nvidia-dgx-spark': { azimuth: 27, elevation: 18, fill: 0.89, exposure: 0.84 },
   'nvidia-dgx-station': { azimuth: 24, elevation: 12, fill: 0.82, exposure: 0.50 },
 }
 

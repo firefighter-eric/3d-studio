@@ -51,8 +51,11 @@ for (let y=0;y<tileSize;y++) for (let x=0;x<tileSize;x++) {
 const pngTile = (pixels: Buffer) => sharp(pixels,{raw:{width:tileSize,height:tileSize,channels:3}}).png().toBuffer()
 const [porousImage, porousNormal] = await Promise.all([pngTile(colorPixels),pngTile(normalPixels)])
 
+const native = (product: typeof NVIDIA_PRODUCTS[number]) =>
+  product.family === 'GPU' || product.id === 'nvidia-dgx-spark'
+
 async function source(product: typeof NVIDIA_PRODUCTS[number]) {
-  if (product.family === 'GPU') {
+  if (native(product)) {
     const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
     const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
     const dir = 'output/nvidia'
@@ -62,7 +65,7 @@ async function source(product: typeof NVIDIA_PRODUCTS[number]) {
       <text x="384" y="77" font-family="Arial,sans-serif" font-weight="bold" font-size="58" letter-spacing="4" text-anchor="middle" fill="#d4d5d3">NVIDIA  ·  ${xml(product.name)}</text></svg>`
     await sharp(Buffer.from(badge)).png().toFile(`${dir}/${product.id}.png`)
     execFileSync(blender, ['--background', '--factory-startup', '--python-exit-code', '1',
-      '--python', 'scripts/build-gpu.py', '--', dir, product.id, ...product.dimensions.map(String)], { stdio: 'inherit' })
+      '--python', product.family === 'GPU' ? 'scripts/build-gpu.py' : 'scripts/build-systems.py', '--', dir, product.id, ...product.dimensions.map(String)], { stdio: 'inherit' })
     return io.read(`${dir}/${product.id}.glb`)
   }
   const model = buildNvidiaModel(product.id)
@@ -106,7 +109,7 @@ for (const product of products) {
     bytes: output.length, triangles, meshes, materials: document.getRoot().listMaterials().length,
     dimensions: bounds.max.map((v, i) => v - bounds.min[i]), units: 'metres',
     sha256: createHash('sha256').update(output).digest('hex'), source: product.source,
-    technicalSource: product.technicalSource, referenceChecked: product.family === 'GPU' ? '2026-12-12' : '2026-09-06',
+    technicalSource: product.technicalSource, referenceChecked: native(product) ? '2026-12-12' : '2026-09-06',
     provenance: 'original exterior reconstruction', engineeringAccuracy: false,
   }
   console.log(`${product.name}: ${(output.length / 1048576).toFixed(2)} MB, ${Math.round(triangles)} triangles, ${meshes} meshes`)

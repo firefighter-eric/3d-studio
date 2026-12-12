@@ -104,7 +104,7 @@ const phoneCameraTarget = new THREE.Vector3(0.45, 1.36, 0.18)
 
 const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; spacecraft?: boolean; starship?: boolean; falconHeavy?: boolean; view?: SpacecraftView; phoneView?: PhoneView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, spacecraft = false, starship = false, falconHeavy = false, view = 'full', phoneView, separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
-  const inspect = !!consoleId || (!!nvidiaId && (isGeForceProductId(nvidiaId) || nvidiaId === 'nvidia-b300-sxm'))
+  const inspect = !!consoleId || !!nvidiaId
   const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect || phoneView ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {

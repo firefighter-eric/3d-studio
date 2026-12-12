@@ -98,7 +98,7 @@ export const NVIDIA_PRODUCTS = [
   {
     id: 'nvidia-dgx-spark', name: 'DGX Spark', family: '桌面', english: 'GRACE BLACKWELL / GB10',
     description: '让桌面，装下一点超级计算。',
-    detail: '150 mm 见方的桌面 AI 计算机。重建金属顶盖、纹理透气前板与两侧深色凹槽，背部配有 USB-C、HDMI、以太网及高速互联接口。',
+    detail: '150 mm 见方的桌面 AI 计算机。重建金属顶盖、多孔金属前板与双侧镜面凹槽，背部配有 USB-C、HDMI、以太网及高速互联接口。',
     features: ['GB10 Superchip', '128 GB 统一内存', '150 × 150 × 50.5 mm'],
     source: 'https://www.nvidia.com/en-us/products/workstations/dgx-spark/',
     technicalSource: 'https://docs.nvidia.com/dgx/dgx-spark/system-overview.html',
