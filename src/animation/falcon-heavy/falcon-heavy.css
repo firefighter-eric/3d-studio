@@ -36,6 +36,12 @@
 .fh-model-link:hover { background: var(--surface); }
 .fh-export { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1000; background: #75a4bc; }
 body:has(.fh-export) { overflow: hidden; }
-@media (max-width: 1050px) { .fh-viewport .mission-camera-switch { bottom: 80px; } }
-@media (max-width: 800px) { .fh-viewport .mission-camera-switch { top: 20px; bottom: auto; } .fh-model-link { grid-column: 1 / -1; border-top: 1px solid #efefef; } }
-@media (max-width: 600px) { .fh-viewport { height: 390px; } .fh-viewport .mission-camera-switch { top: auto; bottom: 84px; } .fh-viewport .mission-overlay-title strong { font-size: 18px; } .fh-landing-status { left: 16px; right: 16px; bottom: 26px; gap: 8px; } .fh-preview-link { min-height: 260px; } .fh-viewport .mission-start { bottom: 140px; } .fh-engine-counts { gap: 36px; } }
+@media (max-width: 800px) {
+  .fh-model-link { grid-column: 1 / -1; border-top: 1px solid #efefef; }
+}
+@media (max-width: 600px) {
+  .fh-viewport .mission-overlay-title strong { font-size: 18px; }
+  .fh-landing-status { left: 16px; right: 16px; bottom: 32px; gap: 8px; }
+  .fh-preview-link { min-height: 260px; }
+  .fh-engine-counts { gap: 36px; }
+}
