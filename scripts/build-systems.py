@@ -157,7 +157,7 @@ def emblem(x,y,z,scale,vertical=False):
              (-.19,.32),(-.85,.35),(-1.29,.09),(-.71,-.32),(-.02,-.58),(-.28,-.96),(-1.38,-.62)]
     for path in [outer,inner]:
         eye.face(x,y,z,transform(path),.126)
-    eye.build('brand-emblem',green if vertical else gold)
+    eye.build('green-emblem' if vertical else 'brand-emblem',green if vertical else gold)
 
 
 def spark():
@@ -487,7 +487,7 @@ def rack_socket(rims,x,z,w=22,h=11,y=-511):
     pins.box(x,y+4.84,z-1.6,w-4,2.5,1.14)
 
 
-def rack_frame():
+def rack_frame(ultra):
     shell = finish('Rack · powder coat',(.023,.026,.031),.49,.37)
     posts,panels,fillers = Part(),Part(),Part()
     for s in (-1,1):
@@ -502,7 +502,8 @@ def rack_frame():
                     shields.loft([[(x+s*d,(j-.5)*470+y+a,z+b) for a,b in circle(5,12)] for d in (0,2)])
         posts.box(s*285,0,H/2,18,943,H-54)
         panels.box(0,0,H/2+s*(H/2-35),599,1098,70)
-        for z,count in [(127,4),(2098,1)]:
+        # Leave space below the rear power bay for the twin GB300 couplers.
+        for z,count in [(127,2 if ultra and s>0 else 4),(2098,1)]:
             for j in range(count):
                 fillers.box(0,s*498,z+j*45,505,32,43.6)
                 for u in (-165,0,165):
@@ -539,10 +540,19 @@ def rack_power():
     guards.build('psu-fan-guards',graphite)
 
 
-def rack_back():
+def rack_back(ultra):
     cartridge,brackets,hoses = Part(),Part(),Part()
     fittings,clamps = Part(),Part()
     braid = finish('Braided lines',(.046,.048,.056),.368,.24)
+    if ultra:
+        ferrules,collars = Part(),Part()
+        bay = Part().box(0,452,241,499,9,92).build('supply-access-panel',graphite,1.73)
+        holes = Part()
+        for x in (-205,205):
+            holes.face(x,442,254,circle(29.81,36),22)
+        cut(bay,holes)
+        for j in range(3):
+            inserts.box(0,457.31,212+j*26,276,3.8,8.18)
     for s in (-1,1):
         x = s*205
         tube = Part()
@@ -559,16 +569,31 @@ def rack_back():
                 inserts.face(cx,464,z,circle(8.57,12),-2)
             pipe(hoses,[(x,432,z),(x,466,z),(s*197,483,z),(s*181,491,z),
                         (s*166,483,z),(s*157,469,z),(s*157,448,z)],6.47)
-        for j in range(3):
-            z = 307+j*52
-            shields.face(x,461,z,circle(18,12),-35)
-            fittings.face(x,501,z,circle(18.8,12),-21)
-            inserts.face(x,497,z,circle(19,12),-4.73)
-            fittings.face(s*118,507,z,circle(16.46,12),-15)
-            pipe(hoses,[(x,460,z),(x,485,z),(s*200,508,z),(s*181,524,z),
-                        (s*151,529,z),(s*130,523,z),(s*118,495,z),(s*118,478,z)],13.6,14)
+        if ultra:
+            # The GB300 diagram terminates each manifold at an FD83 coupling.
+            # Use stepped turned sections for the exposed, uncabled end.
+            x0,z0 = x,254
+            ferrules.loft([[(x0+a,y,z0+b) for a,b in circle(r,48)]
+                            for r,y in [(19,421),(25.6,454),(25.6,477),(23.4,480),
+                                        (25,484),(25,498),(22,504),(22,526),
+                                        (24,530),(24,537),(21.5,540),(16.8,540),
+                                        (16.8,515),(14,513)]])
+            voids.face(x0,516,z0,circle(16.8,36),-4)
+            collars.face(x0,491,z0,circle(29.8,12),-18)
+            for j in range(5):
+                inserts.face(x0,507+j*4.6,z0,circle(22.32,36),-1.2)
+            brackets.box(x0,492,z0-32,68,78,6)
+        else:
+            for j in range(3):
+                z = 307+j*52
+                shields.face(x,461,z,circle(18,12),-35)
+                fittings.face(x,501,z,circle(18.8,12),-21)
+                inserts.face(x,497,z,circle(19,12),-4.73)
+                fittings.face(s*118,507,z,circle(16.46,12),-15)
+                pipe(hoses,[(x,460,z),(x,485,z),(s*200,508,z),(s*181,524,z),
+                            (s*151,529,z),(s*130,523,z),(s*118,495,z),(s*118,478,z)],13.6,14)
         brackets.box(s*236,490,1120,17,47,1802)
-        for z in (237,725,1218,1693,1998):
+        for z in (202 if ultra else 237,725,1218,1693,1998):
             brackets.box(s*226,471,z,34,104,15)
         for j in range(9):
             cartridge.box(s*100,461,574+j*133.35,199,8,7.1)
@@ -580,6 +605,9 @@ def rack_back():
             x = s*(14+18*i)
             pipe(hoses,[(x,438,511),(x,472,555),(x+s*7,477,620),
                         (x+s*7,477,1620),(x,470,1688),(x,433,1720)],6.53)
+    if ultra:
+        ferrules.build('fd83-couplings',metal)
+        collars.build('coupling-locks',gold,.92,2)
     cartridge.build('nvlink-cable-cartridges',graphite,.93,2)
     hoses.build('coolant-branches-and-looms',braid)
     fittings.build('quick-couplings',metal)
@@ -587,10 +615,10 @@ def rack_back():
     brackets.build('manifold-braces',graphite,1.97)
 
 
-def rack():
-    rack_frame()
+def rack(ultra=False):
+    rack_frame(ultra)
     rack_power()
-    rack_back()
+    rack_back(ultra)
     fascia = finish('Rack · satin champagne',(.464,.365,.236),.421,.79)
     pale = finish('Management ports',(.559,.535,.478),.38,.48)
     cages,tor,drives,grids,rails = Part(),Part(),Part(),Part(),Part()
@@ -610,6 +638,8 @@ def rack():
             rack_socket(cages,x,z,18,13,-498)
     tor.build('dual-management-switches',pale)
     # From the bottom up, eight compute sleds, nine switches, ten compute sleds.
+    if ultra:
+        shields_ultra,vent_tabs = Part(),Part()
     for j in range(27):
         z = 520+44.45*(j+.5)
         is_switch = 8<=j<17
@@ -620,6 +650,16 @@ def rack():
             latches.box(s*215.4,-511,z,5,17,39.9)
             lights.box(s*207,-499,z+13,2.98,4,3.18)
         if is_switch:
+            if ultra:
+                # The nine switch covers are smooth on the right. Their service
+                # cluster is offset to the left of the extraction seam.
+                shields_ultra.box(60,-502,z,286,11,41.2)
+                for k in range(4):
+                    rack_socket(cages,-189+k*25,z,18.11,12.84)
+                rack_socket(cages,-93,z,11.78,8.33)
+                for dx in (-74,194):
+                    vent_tabs.box(dx,-507.5,z,2.68,1.93,28.3)
+                continue
             for i in range(6):
                 rack_socket(cages,-190+i*20,z,16.44,12.5)
             for i in range(22):
@@ -646,10 +686,19 @@ def rack():
             for i in range(6):
                 grids.box(x,-502.44,z+(i-2.5)*6.35,120,4.96,1.13)
             for pos in (112,157):
-                rack_socket(cages,s*pos,z-9.6,25.4,12.24)
+                rack_socket(cages,s*pos,z-9.6,27 if ultra else 25.4,12.24)
+            if ultra and s<0:
+                # GB300 leaves this area open for airflow above the two OSFP
+                # sockets. GB200 has an additional bank of management ports.
+                for k in range(3):
+                    vent_tabs.box(x,-505,z+3+k*6.3,118,1.67,1.58)
+                continue
             for pos in (113,138,181):
                 rack_socket(cages,s*pos,z+9,20,11.95)
         rack_socket(cages,-191,z-9,14,11)
+    if ultra:
+        shields_ultra.build('smooth-switch-faces',fascia,1.28,3)
+        vent_tabs.build('ultra-vent-returns',gold)
     compute.build('eighteen-compute-trays',fascia,.64,2)
     switches.build('nine-nvlink-switches',fascia,.6,2)
     drives.build('cache-carriers',gold,.62,2)
@@ -693,6 +742,8 @@ elif model_id == 'nvidia-dgx-b300':
     server()
 elif model_id == 'nvidia-gb200-nvl72':
     rack()
+elif model_id == 'nvidia-gb300-nvl72':
+    rack(ultra=True)
 else:
     raise ValueError(model_id)
 deliver()

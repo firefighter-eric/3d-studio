@@ -68,7 +68,7 @@ export const NVIDIA_PRODUCTS = [
   {
     id: 'nvidia-gb300-nvl72', name: 'GB300 NVL72', family: '机柜', english: 'BLACKWELL ULTRA / NVL72',
     description: '从芯片，到整座 AI 工厂。',
-    detail: 'Blackwell Ultra 机柜外观重建。金属计算托盘、密集网络接口、线缆束、供电模块与冷却歧管组成可环绕查看的完整机柜。',
+    detail: 'Blackwell Ultra 机柜外观重建。正面展示计算托盘、平面交换托盘盖板与上下供电架，背面展示线缆束、液冷歧管与 FD83 接头。',
     features: ['72 × Blackwell Ultra GPU', '36 × Grace CPU', 'NVLink 互联'],
     source: 'https://www.nvidia.com/en-us/data-center/gb300-nvl72/',
     technicalSource: 'https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html',
