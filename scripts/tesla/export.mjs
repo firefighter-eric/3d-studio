@@ -15,7 +15,11 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'draco3d.decoder': await draco.createDecoderModule(),
   'draco3d.encoder': await draco.createEncoderModule(),
 })
-const requested = process.argv.slice(2)
+const master = process.argv.includes('--master')
+const requested = process.argv.slice(2).filter(arg => arg !== '--master')
+if (master && (requested.length !== 1 || requested[0] !== 'tesla-model-3')) {
+  throw new Error('Use --master tesla-model-3 for the high-density Blender file')
+}
 for (const id of requested) if (!isTesla(id)) throw new Error('Unknown vehicle ' + id)
 const path = 'src/tesla/manifest.json'
 const manifest = requested.length && existsSync(path) ? JSON.parse(await readFile(path, 'utf8')) : {}
@@ -28,10 +32,19 @@ for (const spec of TESLA) {
   const target = 'public/models/tesla/' + id
   const base = 'output/tesla/' + id
   if (!existsSync(base + '-guides.blend')) throw new Error('Run the prepared ' + id + ' guide script in Blender MCP first')
+  if (master) {
+    run('scripts/tesla/studio.py', '--master', JSON.stringify(spec))
+    continue
+  }
   run('scripts/tesla/studio.py', JSON.stringify(spec))
   const doc = await io.read(base + '.glb')
   doc.getRoot().getAsset().copyright = '3D Studio exterior study. Tesla vehicle designs and marks belong to Tesla.'
-  await doc.transform(weld(), dedup(), prune(), dracoCompression({ quantizePosition: 16, quantizeNormal: 12 }))
+  // Spend more time on connectivity compression for the million-triangle
+  // sedan. Retain the same position and normal precision as the other cars.
+  const speed = id === 'tesla-model-3' ? 3 : 5
+  await doc.transform(weld(), dedup(), prune(), dracoCompression({
+    quantizePosition: 16, quantizeNormal: 12, encodeSpeed: speed, decodeSpeed: speed,
+  }))
   const bytes = await io.writeBinary(doc)
   await writeFile(target + '.glb', bytes)
   const root = (await io.readBinary(bytes)).getRoot()
@@ -47,4 +60,4 @@ for (const spec of TESLA) {
     '--azimuth', '50', '--elevation', '12', '--exposure', '.55', '--samples', '24')
   await sharp(base + '.png').resize(900, 600).webp({ quality: 96 }).toFile(target + '.webp')
 }
-await writeFile(path, JSON.stringify(manifest, null, 2) + '\n')
+if (!master) await writeFile(path, JSON.stringify(manifest, null, 2) + '\n')

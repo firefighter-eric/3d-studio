@@ -10,5 +10,5 @@ for (const spec of TESLA) {
   const guides = await readFile('scripts/tesla/guides.py', 'utf8')
   const target = JSON.stringify(resolve(output, spec.id + '-guides.blend'))
   await writeFile(resolve(output, spec.id + '-guides.py'),
-    'spec = ' + JSON.stringify(spec) + '\ndestination = ' + target + '\n' + design.split('\ndef ')[0] + '\n' + guides)
+    'spec = ' + JSON.stringify(spec) + '\ndestination = ' + target + '\nguide_suffix = "-guides"\n' + design.split('\ndef ')[0] + '\n' + guides)
 }

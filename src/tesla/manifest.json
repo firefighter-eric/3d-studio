@@ -1,14 +1,14 @@
 {
   "tesla-model-3": {
-    "bytes": 596080,
-    "sha256": "295388b662d5ff2ee72361bcce3d347abeabd118606ba57fc8bc4399d0307ac9",
+    "bytes": 1762860,
+    "sha256": "fb47f7996313c6625dca1f7332efb55593cf68525410afd380f3d51e35bc3d61",
     "boundsMetres": [
       2.0889999866485596,
-      1.439989686012268,
+      1.4422991470173656,
       4.720000267028809
     ],
-    "draws": 47,
-    "triangles": 233350
+    "draws": 56,
+    "triangles": 1003730
   },
   "tesla-model-y": {
     "bytes": 593268,

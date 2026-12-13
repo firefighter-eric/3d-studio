@@ -15,7 +15,7 @@ def wheels(body):
             def point(r, d, a):
                 return (sign*(x+d), y+r*cos(a), radius+r*sin(a))
 
-            def lathe(mat, profile, count=92):
+            def lathe(mat, profile, count=body.wheel_segments):
                 studio.patch(mat, [[point(r, d, t) for t in steps(0,2*pi,count)]
                                    for r, d in profile][::sign])
 
@@ -28,10 +28,12 @@ def wheels(body):
             for r, d in [(radius-29,w-1),(rim+29,w-1)]:
                 lathe('Rubber', [(r+2,d-1),(r,d+1),(r-2,d-1)])
             lathe('Obsidian', [(rim-10,-.85*w),(rim-3,w-8),(rim-16,w-8),(rim-20,0),(1,0)])
-            lathe('Brushed', [(rim+7,w-12),(rim+6,w-6),(rim+2,w-5),(rim-3,w-7)])
+            lathe(body.rim_finish, [(rim+7,w-12),(rim+6,w-6),(rim+2,w-5),(rim-3,w-7)])
             lathe('Steel',[(rim*.69,w-45),(rim*.68,w-41),(75,w-41),(72,w-33),(1,w-33)])
             lathe('Satin',[(51,w-35),(49,w-7),(41,w-3),(1,w-2)],56)
             body.d.spokes(studio,point,rim,w,sign)
+            if getattr(body.d,'centre_cap',False):
+                continue
             for j in range(5):
                 a = 2*pi*j/5
                 studio.stroke('Steel',[point(29,w-2,a),point(29,w+1,a)],5)

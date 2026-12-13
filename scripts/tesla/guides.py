@@ -4,7 +4,7 @@ Only creates a dedicated guide scene. The active scene/file stays untouched.
 import bpy
 from math import sin, cos, pi
 
-guide_name = spec['id']+'-guides'
+guide_name = spec['id']+guide_suffix
 old = bpy.data.scenes.get(guide_name)
 if old and old.get('teslaWorkshop') and old != bpy.context.scene:
     for obj in list(old.objects):
@@ -42,5 +42,10 @@ for name, data in [('Front fascia',nose), ('Rear valance',tail)]:
     control(name, [(0,d if name=='Front fascia' else spec['length']-d,z) for z,d,sweep in data])
     control(name+' return', [(spec['width']/2,d+sweep if name=='Front fascia' else spec['length']-d-sweep,z)
                              for z,d,sweep in data])
+if spec['id'] == 'tesla-model-3':
+    control('Quarter crown', [(x,y,z) for y,x,z in quarter])
+    for name, data in door_cuts.items():
+        control(name, [(890,y,z) for z,y in data])
+    control('Door die', [(890+x,2400,390+z) for z,x in door_relief])
 print(scene.name, len(scene.objects), 'control curves')
 bpy.ops.wm.save_as_mainfile(filepath=destination, copy=True, compress=True)

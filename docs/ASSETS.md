@@ -70,12 +70,13 @@ Apple 与部分 DJI 模型来自品牌公开展示资源，版权及商标归各
 
 ### Tesla 外观重建
 
-以 [Tesla 车主手册的车型参数](../src/tesla/products.ts) 和多角度外观参考为依据。曲面、灯具、轮毂、接缝和底部为外观近似，深色玻璃未制作内饰。无可动机构。Model 3 的参考与检查见[重建记录](modeling/MODEL_3_REBUILD.md)。
+以 [Tesla 车主手册的车型参数](../src/tesla/products.ts) 和多角度外观参考为依据。曲面、灯具、轮毂、接缝和底部为外观近似，Model 3 按车窗可见范围制作了简化座舱，另外三款使用深色不透明玻璃。四款均无可动机构。Model 3 的网页 GLB 目标约 100 万三角面，文件小于 2 MiB。中国版规格、机位参考与检查见[重建记录](modeling/MODEL_3_REBUILD.md)。
 
 1. 在 Node 24 下运行 `npm run models:tesla:guides`。将 `output/tesla/<id>-guides.py` 的内容交给 Blender MCP 运行。使用干净的 Blender 工程，因为保存副本会包含打开的场景。
 2. 检查 `<id>-guides.blend` 里的 Frame 截面与轮轴位置。Frame 的四个控制点依次定义冠顶、顶边、窗下沿和肩线。其余曲线辅助观察。修改设计后同步维护 `scripts/tesla/` 的对应参数。
 3. `npm run models:tesla -- tesla-model-3` 生成独立的可编辑工程、Draco GLB、清单和实际 GLB 的 Cycles 预览。源工程只在本地 `output/tesla/`，参数和制作脚本随 Git 保存。省略 ID 会处理所有已收录的 Tesla 车型，需要提前准备全部控制线。
-4. 对照正侧、首尾、灰模和漆面反射。运行 `npm run check`、`npm test` 和 `npm run build`，用已登录的 Chrome 查看详情、缩放和下载入口。
+4. Model 3 可另运行 `npm run models:tesla -- --master tesla-model-3` 生成高密度的 `tesla-model-3-master.blend`。该命令只写本地母版，保留网页模型和清单。
+5. 对照正侧、首尾、灰模和漆面反射。运行 `npm run check`、`npm test` 和 `npm run build`，用已登录的 Chrome 查看详情、缩放和下载入口。
 
 ### SpaceX
 
