@@ -24,22 +24,22 @@ class Trim:
             rows.append([self.end(rear,q,z,offset) for z in steps(a,b,12)])
         self.st.patch(mat, rows, (0,1 if rear else -1,0))
 
-    def side_hardware(self):
+    def side_hardware(self, *, repeater_lift=0, mirror_shift=0, mirror_lift=0, mirror_height=1):
         st, sign, body = self.st, self.sign, self.body
         _,_,a,_,_,_,door,_ = body.d.canopy
         st.group = 'badges'
         # Repeater camera, inlaid in the front wing.
-        z = body.section(door)[-2]-55
+        z = body.section(door)[-2]-55+repeater_lift
         st.patch('Obsidian', [[self.reflect(body.side(door+y,z+h,4)) for h in steps(lo,hi,4)]
                                for y,lo,hi in [(-221,-7,0),(-210,-27,5),(-175,-51,6),(-143,-45,7),
                                                (-65,-6,8),(-62,5,6)]],(sign,0,0))
         st.stroke('Steel',[self.reflect(body.side(door+y,z+2,7)) for y in (-206,-71)],3)
         st.group = 'mirrors'
         # Stalk and tapered mirror skull with a black lower bowl and silvered rear face.
-        y, z = a+235, body.section(a+210)[3]+53
+        y, z = a+235+mirror_shift, body.section(a+210)[3]+53+mirror_lift
         edge = body.spec['mirrors']/2
         def p(x,f,h):
-            return (sign*(edge+x), y+f, z+h)
+            return (sign*(edge+x), y+f, z+h*mirror_height)
         st.stroke('Obsidian',[p(-287,-90,-67),p(-209,-49,-54),p(-117,10,-34)],25,16)
         def ring(f,w,h,up):
             return [p(-112+w*cos(t),f-21*cos(t),up+h*sin(t)*(1-.25*cos(t))) for t in steps(0,pi*2,48)]

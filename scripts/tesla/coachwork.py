@@ -6,6 +6,13 @@ from surface import clamp, fade, mix, steps, curve
 
 
 class Body:
+    longitudinal_steps = 204
+    density = 1
+    flank_steps = (74,74,51)
+    cap_steps = 54
+    wheel_segments = 92
+    rim_finish = 'Brushed'
+
     def __init__(self, studio, design):
         self.studio, self.d = studio, design
         self.spec = p = studio.spec
@@ -113,7 +120,7 @@ class Body:
         st = self.studio
         front, rear, a, b, post, quarter, door, shut = self.d.canopy
         # The same rail guides the paint, daylight opening, seals and pillar trims.
-        stations = sorted(set(steps(0, self.length, 204)+[k[0] for k in self.d.sections]+
+        stations = sorted(set(steps(0, self.length, self.longitudinal_steps)+[k[0] for k in self.d.sections]+
                               [front, rear, a, b, post, quarter]))
         for sign in (-1, 1):
             def mirror(p):
@@ -123,72 +130,101 @@ class Body:
             def side(y, z, h=0):
                 return mirror(self.side(y, z, h))
             out = (sign, 0, 0)
-            for u, v, count, start, stop, norm in [
-                    (0, 1, 18, front, rear, (0,0,1)), (1, 1.29, 6, 0, 0, (sign,0,1)),
-                    (1.29, 2, 9, a, b, out), (2, 3, 12, 0, 0, (sign,0,1))]:
-                for lo, hi, mat in [(0,start,'Enamel'), (start,stop,'Solar glass'), (stop,self.length,'Enamel')]:
-                    if hi <= lo:
-                        continue
-                    ys = [y for y in stations if lo <= y <= hi]
-                    st.patch(mat, [[roof(y,t) for t in steps(u,v,count)] for y in ys], norm)
-            for v, lo, hi, r in [(1,front,rear,5), (1.29,a,b,10), (2,a,b,10)]:
-                st.stroke('Obsidian', [roof(y, v) for y in steps(lo, hi, 120)], r)
-            for y in ((front, rear) if getattr(self.d, 'single_pane', False) else (front, rear, post)):
-                st.stroke('Obsidian', [roof(y, v, 1) for v in steps(0,1,28)], 6)
-            for y, w, lean in [(post, 54, 101), (quarter, 19, 41)]:
-                st.patch('Obsidian', [[roof(y+lean*(2-v)/.71+t, v, 3) for t in steps(-w,w,5)]
-                                      for v in steps(1.29,2,10)], out)
-            # Fillets around the daylight opening.
-            for y, direction in [(a,1), (b,-1)]:
-                st.patch('Obsidian', [[roof(y+direction*mix(0, 8+62*(2*v-1)**4, t), mix(1.29,2,v),3)
-                                        for t in steps(0,1,6)] for v in steps(0,1,16)], out)
+            self.greenhouse(sign, stations, roof)
 
             def flank_column(y, low):
                 high = self.section(self.station(y))[-2]
-                return [side(y,mix(low,high,t)) for t in steps(0,1,32)]
+                return [side(y,mix(low,high,t)) for t in self.column_steps(y,low,high)]
             last = self.start
-            for axle, radius, well in zip(self.axles, self.radii, self.wells):
-                st.patch('Enamel', [flank_column(y,self.bottom(y)) for y in steps(last,axle-well,74)],out)
-                arc = [(axle-well*cos(t), radius+well*sin(t)) for t in steps(0,pi,76)]
+            for index, (axle, radius, well) in enumerate(zip(self.axles, self.radii, self.wells)):
+                st.patch('Enamel', [flank_column(y,self.bottom(y)) for y in steps(last,axle-well,self.flank_steps[index]*self.density)],out)
+                arc = [(axle-well*cos(t), radius+well*sin(t)) for t in steps(0,pi,76*self.density)]
                 st.patch('Enamel', [flank_column(y,z) for y,z in arc], out)
                 last = axle+well
                 opening = [(axle-well,self.bottom(axle-well))]+arc+[(last,self.bottom(last))]
                 lip = [side(y,z) for y,z in opening]
-                st.patch('Felt', [[p, Vector((sign*540,p.y,p.z)), Vector((sign*540,p.y,self.base))]
+                st.patch('Felt', [[p, Vector((sign*540,p.y,p.z)), Vector((sign*540,p.y,self.well_floor(p.y)))]
                                   for p in lip], out)
                 st.stroke('Enamel', lip, 5)
-            st.patch('Enamel', [flank_column(y,self.bottom(y)) for y in steps(last,self.end,51)],out)
-            for y, shift in [(door, -20),(post, 16),(shut,-585)]:
-                st.stroke('Shutline',[roof(y,v,1) for v in steps(2,3,25)],2.5)
-                shoulder = self.section(y)[-2]
-                st.stroke('Shutline',[side(mix(self.wrap(y,1),y+shift,t**1.16)-22*sin(t*pi),mix(shoulder,self.base+119,t),1)
-                                      for t in steps(0,1,54)],2.5)
-            st.stroke('Shutline',[side(y,self.base+119,1) for y in steps(door-20,shut-585,80)],2.6)
-            handles = [post-154,post+148] if getattr(self.d, 'falcon', False) else [post-210,shut-238]
-            if getattr(self.d, 'flush', False):
-                for y in handles:
-                    z = self.section(y)[3]-134
-                    for mat, h, depth in [('Obsidian',17,3),('Steel',12,6)]:
-                        st.patch(mat, [[side(y+t,z+t*.055+v*h*scale,depth) for v in (-1,0,1)]
-                                       for t,scale in [(-107,.4),(-97,1),(97,1),(107,.4)]],out)
-                handles = []
-            for y in handles:
-                z = self.section(y)[3]-146
-                st.patch('Obsidian', [[side(y+t, z+t*.065+v*dz, 4) for v in steps(-1,1,4)]
-                                       for t,dz in [(-110,1),(-105,9),(-40,10),(31,10),(48,16),(106,16),(110,9),(99,1)]],out)
-            st.patch('Satin', [[side(y,self.base+z,h) for h,z in [(-43,0),(0,6),(12,37),(6,55)]]
-                               for y in steps(self.axles[0]+self.wells[0],self.axles[1]-self.wells[1],90)],out)
+            st.patch('Enamel', self.rear_flank(last, flank_column, side), out)
+            self.doors(sign, roof, side)
             for rear_end, data, end in [(False,self.d.nose,self.start),(True,self.d.tail,self.end)]:
                 s = self.length if rear_end else 0
-                zs = sorted(set([z[0] for z in data]+steps(data[0][0],data[-1][0],54)))
+                zs = self.cap_rows(data)
                 def cap(q,z):
                     return mirror(self.bumper(rear_end,q,z))
-                across = [self.upper(s,t).x/self.section(s)[-1] for lo,hi,n in
-                          [(0,1,18),(1,1.29,6),(1.29,2,9),(2,3,12)] for t in steps(lo,hi,n)[:-1]]+[1]
-                st.patch('Enamel',[[cap(q,z) for q in across] for z in zs],(0,1 if rear_end else -1,0))
+                profile = [self.upper(s,t) for lo,hi,n in
+                          [(0,1,18),(1,1.29,6),(1.29,2,9),(2,3,12)] for t in steps(lo,hi,n*self.density)[:-1]]+[self.upper(s,3)]
+                across = [p.x/self.section(s)[-1] for p in profile]
+                across[-1] = 1
+                rows = [[cap(q,z) for q in across] for z in zs]
+                if rear_end and getattr(self.d,'shared_lip',False):
+                    rows[-1] = [mirror(p) for p in profile]
+                st.patch('Enamel',rows,(0,1 if rear_end else -1,0))
 
                 st.patch('Felt', [[cap(q,zs[0]),Vector((sign*q*(self.section(s)[-1]-56),end,zs[0]))]
                                   for q in across], (0,0,-1))
-            st.patch('Felt', [[Vector((0,y,self.base)),side(y,self.bottom(y)) if
-                      all(abs(y-a)>w for a,w in zip(self.axles,self.wells)) else Vector((sign*540,y,self.base))]
+            st.patch('Felt', [[Vector((0,y,self.well_floor(y))),side(y,self.bottom(y)) if
+                      all(abs(y-a)>w for a,w in zip(self.axles,self.wells)) else Vector((sign*540,y,self.well_floor(y)))]
                       for y in steps(self.start,self.end,180)], (0,0,-1))
+
+    def cap_rows(self, data):
+        return sorted(set([z[0] for z in data]+steps(data[0][0],data[-1][0],self.cap_steps*self.density)))
+
+    def rear_flank(self, last, column, side):
+        return [column(y,self.bottom(y)) for y in steps(last,self.end,self.flank_steps[-1]*self.density)]
+
+    def greenhouse(self, sign, stations, roof):
+        st = self.studio
+        front, rear, a, b, post, quarter, door, shut = self.d.canopy
+        out = (sign, 0, 0)
+        for u, v, count, start, stop, norm in [
+                (0, 1, 18, front, rear, (0,0,1)), (1, 1.29, 6, 0, 0, (sign,0,1)),
+                (1.29, 2, 9, a, b, out), (2, 3, 12, 0, 0, (sign,0,1))]:
+            for lo, hi, mat in [(0,start,'Enamel'), (start,stop,'Solar glass'), (stop,self.length,'Enamel')]:
+                if hi <= lo:
+                    continue
+                ys = [y for y in stations if lo <= y <= hi]
+                st.patch(mat, [[roof(y,t) for t in steps(u,v,count)] for y in ys], norm)
+        for v, lo, hi, r in [(1,front,rear,5), (1.29,a,b,10), (2,a,b,10)]:
+            st.stroke('Obsidian', [roof(y, v) for y in steps(lo, hi, 120)], r)
+        for y in ((front, rear) if getattr(self.d, 'single_pane', False) else (front, rear, post)):
+            st.stroke('Obsidian', [roof(y, v, 1) for v in steps(0,1,28)], 6)
+        for y, w, lean in [(post, 54, 101), (quarter, 19, 41)]:
+            st.patch('Obsidian', [[roof(y+lean*(2-v)/.71+t, v, 3) for t in steps(-w,w,5)]
+                                  for v in steps(1.29,2,10)], out)
+        # Fillets around the daylight opening.
+        for y, direction in [(a,1), (b,-1)]:
+            st.patch('Obsidian', [[roof(y+direction*mix(0, 8+62*(2*v-1)**4, t), mix(1.29,2,v),3)
+                                    for t in steps(0,1,6)] for v in steps(0,1,16)], out)
+
+    def doors(self, sign, roof, side):
+        st = self.studio
+        front, rear, a, b, post, quarter, door, shut = self.d.canopy
+        out = (sign, 0, 0)
+        for y, shift in [(door, -20),(post, 16),(shut,-585)]:
+            st.stroke('Shutline',[roof(y,v,1) for v in steps(2,3,25)],2.5)
+            shoulder = self.section(y)[-2]
+            st.stroke('Shutline',[side(mix(self.wrap(y,1),y+shift,t**1.16)-22*sin(t*pi),mix(shoulder,self.base+119,t),1)
+                                  for t in steps(0,1,54)],2.5)
+        st.stroke('Shutline',[side(y,self.base+119,1) for y in steps(door-20,shut-585,80)],2.6)
+        handles = [post-154,post+148] if getattr(self.d, 'falcon', False) else [post-210,shut-238]
+        if getattr(self.d, 'flush', False):
+            for y in handles:
+                z = self.section(y)[3]-134
+                for mat, h, depth in [('Obsidian',17,3),('Steel',12,6)]:
+                    st.patch(mat, [[side(y+t,z+t*.055+v*h*scale,depth) for v in (-1,0,1)]
+                                   for t,scale in [(-107,.4),(-97,1),(97,1),(107,.4)]],out)
+            handles = []
+        for y in handles:
+            z = self.section(y)[3]-146
+            st.patch('Obsidian', [[side(y+t, z+t*.065+v*dz, 4) for v in steps(-1,1,4)]
+                                   for t,dz in [(-110,1),(-105,9),(-40,10),(31,10),(48,16),(106,16),(110,9),(99,1)]],out)
+        st.patch('Satin', [[side(y,self.base+z,h) for h,z in [(-43,0),(0,6),(12,37),(6,55)]]
+                           for y in steps(self.axles[0]+self.wells[0],self.axles[1]-self.wells[1],90)],out)
+
+    def well_floor(self, y):
+        return self.base
+
+    def column_steps(self, y, low, high):
+        return steps(0, 1, 32)

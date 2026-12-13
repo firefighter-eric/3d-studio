@@ -30,7 +30,7 @@ def build(spec, output):
     studio.finish('Ruby', (.38,.002,.007), .21, .45)
     studio.finish('Stop', (.78,.006,.012), .25, .16, glow=.62)
     studio.finish('Ice', (.86,.94,1), .19, .2, glow=1.8)
-    body = Body(studio, design)
+    body = getattr(design, 'Coach', Body)(studio, design)
     body.build()
     # Include rolled arch lips in body width. Axle centres and mirror housing
     # positions are independent dimensions and must stay at their own datums.
@@ -43,7 +43,8 @@ def build(spec, output):
             for v in verts:
                 v.x *= scale
     scene = studio.assemble()
-    filename = Path(output) / (spec['id']+'.blend')
+    name = spec['id'] + ('-master' if spec.get('surfaceSamples',1)>1 else '')
+    filename = Path(output) / (name+'.blend')
     bpy.context.window.scene = scene
     bpy.ops.wm.save_as_mainfile(filepath=str(filename), compress=True)
     print(filename, len(scene.objects), 'objects',sum(len(o.data.polygons) for o in scene.objects),'faces')
@@ -57,8 +58,10 @@ if __name__ == '__main__':
     folder = Path('output/tesla').resolve()
     filename = str(folder/(spec['id']+'-guides.blend'))
     with bpy.data.libraries.load(filename) as (_, target):
-        target.scenes = [spec['id']+'-guides']
+        target.scenes = [spec['id']+getattr(designs[spec['id']], 'guide_suffix', '-guides')]
     guides = target.scenes[0]
+    if guides is None:
+        raise ValueError('Missing current guide scene. Regenerate with prepare.mjs and Blender MCP.')
     design = designs[spec['id']]
     # The saved MCP frames are editable. Their evaluated control points drive the loft.
     def frame(obj):
@@ -66,6 +69,25 @@ if __name__ == '__main__':
         c, rail, sill, shoulder = points
         return tuple(round(x, 2) for x in (c.y+spec['length']/2, c.z, rail.z, rail.x, sill.z, shoulder.z, shoulder.x))
     design.sections = sorted(frame(o) for o in guides.objects if o.name.startswith('Frame '))
+    if design == highland:
+        # Read the die and centreline profile from the same editable guide scene.
+        def controls(name):
+            obj = next(o for o in guides.objects if o.name.split('.')[0] == name)
+            return [(obj.matrix_world @ p.co.xyz)*1000 for p in obj.data.splines[0].points]
+        design.quarter = [(round(p.y+spec['length']/2,2),round(p.x,2),round(p.z,2))
+                          for p in controls('Quarter crown')]
+        design.door_cuts = {
+            name: [(round(p.z,2),round(p.y+spec['length']/2,2)) for p in controls(name)]
+            for name in design.door_cuts
+        }
+        design.door_relief = [(round(p.z-390,2),round(p.x-890,2)) for p in controls('Door die')]
+        design.tail = [(round(p.z,2),round(spec['length']/2-p.y,2),sweep)
+                       for p,(_,_,sweep) in zip(controls('Rear valance'),design.tail,strict=True)]
+    if '--master' in sys.argv:
+        if design != highland:
+            raise ValueError('High-density export only supports Highland')
+        spec['surfaceSamples'] = 4
     build(spec, folder)
-    bpy.ops.export_scene.gltf(filepath=str(folder/(spec['id']+'.glb')), export_format='GLB',
+    if '--master' not in sys.argv:
+        bpy.ops.export_scene.gltf(filepath=str(folder/(spec['id']+'.glb')), export_format='GLB',
                               use_active_scene=True, export_apply=True, export_yup=True)

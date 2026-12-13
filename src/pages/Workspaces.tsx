@@ -13,6 +13,7 @@ import { isAppleProductId, appleProduct } from '../apple/specs'
 import { AppleDetails } from '../apple/AppleDetails'
 import { isGeForceProductId, isNvidiaProductId, nvidiaProduct } from '../nvidia/specs'
 import { isTesla } from '../tesla/products'
+import { highlandViews, type HighlandView } from '../tesla/highland-views'
 import { TeslaDetails } from '../tesla/Tesla'
 import { NvidiaDetails, NvidiaSourceNote } from '../nvidia/NvidiaDetails'
 import { isConsoleProductId, consoleProduct } from '../consoles/specs'
@@ -34,6 +35,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
   const modelInfo = isSpacecraftId(id) ? spacecraftManifest[id] : null
   const [autoRotate, setAutoRotate] = useState(false), [separated, setSeparated] = useState(false)
   const [view, setView] = useState<SpacecraftView>('full'), [variant, setVariant] = useState('default')
+  const [highlandView, setHighlandView] = useState<HighlandView>('front')
   const [phoneView, setPhoneView] = useState<PhoneView>('pair')
   const djiInfo = dji ? djiFile(dji.id, variant) : null
   const download = djiInfo?.file ?? asset.download
@@ -41,8 +43,16 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
     <div className="workspace-heading"><BackButton onClick={back}>返回模型库</BackButton><span>{MODEL_BRANDS[asset.brand]} / {MODEL_TYPES[asset.type]}</span></div>
     <section className="workspace-layout model-workspace">
       <div className="workspace-canvas">
-        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}
+        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} highlandView={highlandView} phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}
         <div className="canvas-label"><Box size={15} />{asset.name}</div>
+        {id === 'tesla-model-3' && <div className="model-view-options" role="group" aria-label="Model 3 观察位置">
+          {(Object.keys(highlandViews) as HighlandView[]).map(key =>
+            <button key={key} aria-pressed={highlandView === key} onClick={() => {
+              setAutoRotate(false)
+              if (key === highlandView) actions.current?.reset()
+              else setHighlandView(key)
+            }}>{highlandViews[key].label}</button>)}
+        </div>}
         {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{([['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => { setAutoRotate(false); setView(value) }}>{label}</button>)}</div>}
         {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}
         {dji && dji.variants.length > 1 && <div className="model-view-options" role="group" aria-label="产品模型构型">{dji.variants.map(item => <button key={item.key} aria-pressed={item.key === variant} onClick={() => { setVariant(item.key); setAutoRotate(false) }}>{item.label}</button>)}</div>}
