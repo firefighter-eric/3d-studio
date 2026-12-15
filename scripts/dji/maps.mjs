@@ -314,3 +314,41 @@ const statusPanel=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="5
 <circle cx="257" cy="434" r="9"/><text x="256" y="480" font-size="20" text-anchor="middle">0.0°</text>
 </g></svg>`
 await sharp(Buffer.from(statusPanel)).png().toFile(out+'rs-status.png')
+
+// Ronin-4D carbon link. Two-over-two twill over a 24 mm square.
+const fibre=Buffer.alloc(384*384*3)
+for(let j=0;j<384;j++)for(let i=0;i<384;i++){
+  const a=i/24,b=j/24
+  const warp=((Math.floor(a)+3*Math.floor(b))%4)<2
+  const u=warp?a:b
+  const v=warp?b:a
+  const sheen=Math.sin(Math.PI*(u%1))**.4
+  const f=(warp?47:34)+(warp?27:11)*sheen+
+    1.7*Math.sin(Math.PI*22*u)+3*Math.cos(v*3.14159)+2.5*(random()-.5)
+  const k=(j*384+i)*3
+  fibre[k]=f
+  fibre[k+1]=f
+  fibre[k+2]=f+2
+}
+await sharp(fibre,{raw:{width:384,height:384,channels:3}}).png().toFile(out+'twill.png')
+const viewfinder=`<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#0b0c0e">
+    <path d="M0 0h1280v42H0zM0 677h1280v43H0zM0 0h79v720H0zM1201 0h79v720h-79z"/>
+  </g>
+  <g fill="#efefef" font-family="Arial,sans-serif" font-size="22" font-weight="bold">
+    <text x="25" y="31">24.00</text><text x="211" y="31">EI   800</text><text x="470" y="31">180°</text>
+    <text x="662" y="31">T3.0</text><text x="887" y="31">17 mm</text><text x="1110" y="31">5600K</text>
+    <text x="19" y="710">A001 C007</text><text x="281" y="710">8K   2.39</text>
+    <text x="553" y="710" fill="#ee5552">00:00:32:17</text><text x="844" y="710">ProRes RAW</text>
+    <text x="1085" y="710">2h 32min</text><text x="17" y="98">ND</text><text x="21" y="131">–</text>
+    <text x="16" y="208">MF</text><text x="12" y="277">LUT</text><text x="1219" y="111">20</text>
+    <text x="1219" y="277">10</text><text x="1219" y="438">5</text><text x="1219" y="607">2</text>
+  </g>
+  <path stroke="#a7b4bc" stroke-width="3" stroke-dasharray="3 14" d="M1235 124V260M1235 299v108M1235 455v115"/>
+  <path stroke="#4ce094" stroke-width="9" d="M26 627V439M47 627V411"/>
+  <path stroke="#f4c449" stroke-width="9" d="M47 411V369"/>
+  <path stroke="#d54941" stroke-width="3" fill="none" d="M80 43h1120v632H80z"/>
+  <circle cx="531" cy="703" r="8" fill="#d8433c"/>
+</svg>`
+await sharp(out+'landscape.png').extract({left:124,top:109,width:1032,height:515})
+  .resize(1280,720).composite([{input:Buffer.from(viewfinder)}]).png().toFile(out+'ronin-monitor.png')
