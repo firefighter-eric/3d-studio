@@ -169,7 +169,7 @@ def blade(at,angle,span,hand,width,rest=False,lift=0,marks=.036,style=0):
 
 
 def rotor(at,r,side,front,heading,length,width,folded=False,flip=False,tip=.036,
-          restHeading=None,lean=0,lift=0,style=0,body='wing',bridge=False):
+          restHeading=None,lean=0,lift=0,style=0,body='wing',bridge=False,pins=False):
     """Assembly origin is the ledge under the dark bell. Preserve that datum
     when the complete front arm flips over for the storage pose."""
     group('Rotor station',at,Matrix.Rotation(radians(lean),3,'Y') @
@@ -203,7 +203,21 @@ def rotor(at,r,side,front,heading,length,width,folded=False,flip=False,tip=.036,
         disc('Fold pin',root,r*.209,r*.367,m['cap'],T,r*.04,46)
     # Propeller cap has a separate finish so the physical envelope can also
     # be measured with the propellers excluded, as in the product specs.
-    if bridge:
+    if pins:
+        # Unbridged version with two individually capped, inset pin heads.
+        group('Split hub',zero,Matrix.Rotation(radians(heading),3,'Z'))
+        for i in (-1,1):
+            x=i*.604*r
+            disc('Hub retainer',(x,0,1.561*r),.321*r,.598*r,m['cap'],T,r*.038,72)
+            disc('Hub washer',(x,0,1.845*r),.276*r,.034*r,m['prop'],T,r*.014,52)
+            disc('Hub screw',(x,0,1.864*r),.195*r,.058*r,m['mark'],T,r*.022,52)
+            for angle in (0,90):
+                panel('Hub socket',(x,0,1.893*r),.241*r,.066*r,.024*r,.015*r,m['prop'],.005*r,
+                      T,angle+31,steps=3,bevel=2)
+            if hand<0:
+                ring('Index',(x,0,1.861*r),.291*r,.255*r,.041*r,m['mark'],T,.013*r,48)
+        end()
+    elif bridge:
         group('Bridge',zero,Matrix.Rotation(radians(heading),3,'Z'))
         panel('Hub',(0,0,1.738*r),1.932*r,.611*r,.299*r,.195*r,m['cap'],r*.077,T)
         panel('Hub recess',(0,0,1.83*r),1.828*r,.467*r,.231*r,.043*r,m['prop'],r*.02,T)
