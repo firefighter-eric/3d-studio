@@ -236,3 +236,58 @@ const channels=[0,1].map(i=>`<g transform="translate(${25+i*485} 40)">
   <text x="32" y="214" font-size="38">-24　　 -12　　 0</text>
 </g>`).join('')
 await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320"><rect width="100%" height="100%" fill="#040609"/><g font-family="Arial,sans-serif" fill="#fafafa">${channels}</g></svg>`)).png().toFile(out+'audio.png')
+
+// An overhead grass-court illustration for the phone and its remote monitor.
+async function court(){
+  let turf='',strings=''
+  for(let i=0;i<8500;i++){
+    const x=random()*1536,y=random()*864
+    turf+='<path stroke="'+(random()>.68?'#a3ad59':'#172507')+'" opacity="'+(.09+random()*.28)+'" stroke-width="'+(.73+random()*4)+'" d="M'+x+' '+y+'l-3 -9"/>'
+  }
+  for(let i=-5;i<=5;i++)strings+='<path d="M'+i*9+' -71v142M-60 '+i*12+'h120" stroke-width="1.5" stroke="#efede1" opacity=".85"/>'
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="864">
+   <defs>
+    <linearGradient id="grass" x2=".22" y2="1"><stop stop-color="#182807"/><stop offset=".42" stop-color="#40551a"/><stop offset="1" stop-color="#152406"/></linearGradient>
+    <linearGradient id="cloth" x2=".45" y2=".65"><stop stop-color="#fff"/><stop offset=".55" stop-color="#efe9dc"/><stop offset="1" stop-color="#a4967e"/></linearGradient>
+    <linearGradient id="tan" x2=".73" y2="1"><stop stop-color="#ffe0b7"/><stop offset=".61" stop-color="#c7815a"/><stop offset="1" stop-color="#754332"/></linearGradient>
+    <clipPath id="net"><ellipse rx="51" ry="69"/></clipPath>
+    <g id="racket"><path d="M-32 53L0 124 32 53M0 124V230" stroke-width="9" stroke="#b8bec3" fill="none"/>
+     <path d="M0 152v92" stroke-width="17" stroke="#ffffe4"/><ellipse rx="52" ry="71" fill="none" stroke="white" stroke-width="7"/><g clip-path="url(#net)">${strings}</g></g>
+    <g id="player">
+     <path d="M-8 88Q53 139 119 111L210 220 259 237 268 210 223 188 152 71 68 38Z" fill="url(#tan)"/>
+     <path d="M9 92L80 151 226 275 272 268 254 244 169 161 57 41Z" fill="url(#tan)"/>
+     <path d="M195 193L217 169 234 187 282 184Q322 190 291 210L246 237 230 229Z M201 258L236 230 253 247 305 241Q343 256 299 278L245 292Z" fill="url(#cloth)"/>
+     <path d="M-73 60L32 -3 115 44 88 100 64 147 -28 129Z" fill="#e9e2d3"/>
+     <path d="M-76 75L-105 -83Q-79 -136 -36 -117L55 -19 61 67 11 105Z" fill="url(#cloth)"/>
+     <path d="M-67 -61L-54 52 41 100 -58 87Z" fill="#696154" opacity=".31"/>
+     <path d="M-32 -101L61 -41 138 -62 160 -49 143 -25 52 2 -46 -44Z" fill="url(#tan)"/>
+     <path d="M-52 -21Q-3 10 71 47L150 -6 166 7 165 24 78 81 -48 36Z" fill="url(#tan)"/>
+     <path d="M-102 -85L-58 -122 -11 -97 -28 -40 -53 -8 -73 -16Z" fill="#f5f4ee"/>
+     <ellipse cx="-64" cy="-125" rx="55" ry="61" fill="#633a25"/>
+     <path d="M-47 -173Q-4 -164 1 -132L10 -119 -1 -110 -15 -75 -50 -70 -61 -84Z" fill="url(#tan)"/>
+     <path d="M-117 -107Q-135 -182 -84 -194Q-21 -219 -8 -165Q61 -182 51 -157L0 -137 -55 -166 -78 -121Z" fill="url(#cloth)"/>
+    </g>
+   </defs>
+   <rect width="1536" height="864" fill="url(#grass)"/>${turf}
+   <g transform="rotate(-10 768 432)">
+   <path d="M-120 351H1730" stroke-width="11" stroke="#f3eedf"/>
+   <path d="M399 397L828 176 940 207 1438 48 1568 63 1301 239 1220 280 1444 353 1335 422 1027 568 568 523Z" fill="#080d04" opacity=".82"/>
+   <use href="#player" transform="translate(680 340) scale(-1.11 1.15) rotate(12)"/>
+   <use href="#player" transform="translate(869 349) scale(1.25) rotate(14)"/>
+   <use href="#racket" transform="translate(536 626) rotate(161)"/>
+   <use href="#racket" transform="translate(974 117) rotate(-14)"/>
+   <circle cx="1053" cy="168" r="18" fill="#d6ef38"/><path d="M1039 158q13 15 21 20" stroke="white" stroke-width="2" fill="none"/>
+   </g>
+   <g fill="white" font-family="Arial,sans-serif" font-size="32" font-weight="600">
+    <rect x="652" y="37" width="180" height="54" rx="19" fill="#e23734"/><text x="686" y="77">00:09</text>
+    <text x="52" y="73">▣ 90%</text>
+    <circle cx="1403" cy="436" r="84" fill="#0c0c0f" opacity=".49"/><rect x="1371" y="406" rx="13" width="64" height="64" fill="#ff3827"/>
+    <circle cx="1405" cy="726" r="48"/>
+    <text x="1208" y="224">4</text><text x="1208" y="310">2</text><text x="1190" y="401" fill="#f9db22">1x</text>
+   </g>
+   </svg>`
+  const bytes=await sharp(Buffer.from(svg)).png().toBuffer()
+  await sharp(bytes).png().toFile(out+'court.png')
+  await sharp(bytes).extract({left:302,top:0,width:864,height:864}).resize(536).png().toFile(out+'remote.png')
+}
+await court()
