@@ -51,7 +51,7 @@
   "rs-5": {
     "specs": "https://www.dji.com/cn/rs-5/specs",
     "drawing": "https://dl.djicdn.com/downloads/DJI_RS_5/20260115/UM_2/DJI_RS_5_User_Manual_zh-cn.pdf#page=6",
-    "reference": "RS 5 工作状态含手柄高 418.8 mm，不含相机与快开三脚架。按套装图加装三脚架、增强追踪模块及电控手提转接手柄。调平位置、界面与间隙为近似。",
+    "reference": "RS 5 工作状态含手柄高 418.8 mm，不含相机与快开三脚架。按套装图加装三脚架、增强追踪模块及电控手提转接手柄。横拍双层快装板空载，未装相机手拧螺丝。调平位置、加强筋间距、扣件尺寸和界面按图估算。",
     "boundsMm": { "default": [269.73, 510.21, 319.53] },
     "landmarks": ["Ronin graphite", "Black machined rail", "RS green tally", "RS tracker objective", "RS status display"]
   },

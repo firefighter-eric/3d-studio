@@ -21,7 +21,7 @@
 | 无人机 | [DJI Lito X1](https://www.dji.com/cn/lito-x1) | Blender MCP 外观重建，双激光雷达窗、上下视觉镜头、独立桨根和两种机臂姿态 |
 | 无人机 | [DJI Inspire 3](https://www.dji.com/cn/inspire-3) | 官网展示模型；环拍形态 / 仰拍形态 |
 | 稳定器 | [Osmo Mobile 8P](https://www.dji.com/cn/osmo-mobile-8p) | Blender MCP 外观重建，三轴折臂、FrameTap 遥控器、横置手机与跟拍模块 |
-| 稳定器 | [DJI RS 5](https://www.dji.com/cn/rs-5) | Blender MCP 外观重建，三轴电机、快装板、增强追踪模块、电控手提转接手柄和三脚架 |
+| 稳定器 | [DJI RS 5](https://www.dji.com/cn/rs-5) | Blender MCP 外观重建，三轴电机、双层快装板与锁扣、增强追踪模块、电控手提转接手柄和快开三脚架 |
 | 稳定器 | [DJI RS 4 Pro](https://www.dji.com/cn/rs-4-pro) | 官网展示模型 |
 | 稳定器 | [DJI RS 4 Mini](https://www.dji.com/cn/rs-4-mini) | 官网展示模型；云台单机 / 云台套装 |
 | 稳定器 | [DJI Ronin 4D](https://www.dji.com/cn/ronin-4d) | Blender MCP 外观重建，X9 云台、Z 轴碳纤维连杆、变焦镜头、LiDAR、PROSSD 和监视器 |

@@ -189,30 +189,48 @@ function checkNeoOpening(scene: import('@gltf-transform/core').Scene) {
   assert.ok(first > .025 && first < .029, 'Neo 2 camera height changed')
 }
 
-// Return the first visible depth within the bottom 5 mm of the delivered mesh.
-function bottomDepths(scene: import('@gltf-transform/core').Scene, points: [number, number][]) {
+// Distances from the probe origins to the first surface of a decoded GLB,
+// in millimetres. Skip triangles outside the band occupied by the part.
+function surfaceDistances(scene: import('@gltf-transform/core').Scene, probes: Ray[], low: number, high: number) {
   const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
-  const up = new Vector3(0, 1, 0)
-  const probes = points.map(([x, z]) => ({
-    ray: new Ray(new Vector3(x / 1000, -.001, z / 1000), up),
-    depth: Infinity,
-  }))
+  const distances = probes.map(() => Infinity)
   scene.traverse(node => {
     const matrix = new Matrix4().fromArray(node.getWorldMatrix())
     for (const prim of node.getMesh()?.listPrimitives() ?? []) {
       const pos = prim.getAttribute('POSITION')!.getArray()!, idx = prim.getIndices()!.getArray()!
       for (let i = 0; i < idx.length; i += 3) {
-        a.fromArray(pos, idx[i]*3).applyMatrix4(matrix)
-        b.fromArray(pos, idx[i+1]*3).applyMatrix4(matrix)
-        c.fromArray(pos, idx[i+2]*3).applyMatrix4(matrix)
-        if (Math.min(a.y, b.y, c.y) > .005) continue
-        for (const probe of probes) {
-          if (probe.ray.intersectTriangle(a, b, c, false, hit)) probe.depth = Math.min(hit.y, probe.depth)
+        a.fromArray(pos, idx[i]*3).applyMatrix4(matrix).multiplyScalar(1000)
+        b.fromArray(pos, idx[i+1]*3).applyMatrix4(matrix).multiplyScalar(1000)
+        c.fromArray(pos, idx[i+2]*3).applyMatrix4(matrix).multiplyScalar(1000)
+        if (Math.min(a.y, b.y, c.y) > high || Math.max(a.y, b.y, c.y) < low) continue
+        for (const [j, ray] of probes.entries()) {
+          if (ray.intersectTriangle(a, b, c, false, hit)) {
+            distances[j] = Math.min(ray.origin.distanceTo(hit), distances[j])
+          }
         }
       }
     }
   })
-  return probes.map(p => p.depth * 1000)
+  return distances
+}
+
+function bottomDepths(scene: import('@gltf-transform/core').Scene, points: [number, number][]) {
+  const up = new Vector3(0, 1, 0)
+  const probes = points.map(([x, z]) => new Ray(new Vector3(x, -1, z), up))
+  return surfaceDistances(scene, probes, -1, 5).map(distance => distance - 1)
+}
+
+// On the unloaded RS 5 the centre hole must reveal the lower plate.
+// The three smaller sockets face forward, below the two support pads.
+function checkRS5Mount(scene: import('@gltf-transform/core').Scene) {
+  const top = [-16.91, 0, 16.91].map(dx =>
+    new Ray(new Vector3(19.06 + dx, 401, 70.02), new Vector3(0, -1, 0)))
+  const end = [-6.71, 0, 6.71].map(dx =>
+    new Ray(new Vector3(19.06 + dx, 380.2, 148), new Vector3(0, 0, -1)))
+  const [left, hole, right, ...sockets] = surfaceDistances(scene, [...top, ...end], 375, 402)
+  for (const pad of [left, right]) assert.ok(pad > 2.4 && pad < 2.8, 'RS 5 camera support pad')
+  assert.ok(hole > 14 && hole < 15, 'RS 5 empty upper plate opening')
+  for (const bore of sockets) assert.ok(bore > 5.5 && bore < 6.9, 'RS 5 front mount socket')
 }
 
 function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
@@ -287,6 +305,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
       if (product.slug === '360-2') checkPanoramicShoe(scene)
+      if (product.slug === 'rs-5') checkRS5Mount(scene)
       if (product.family === 'mic') checkMicDock(scene, product.slug === 'mic-mini-2s')
       if (product.slug === 'neo-2') checkNeoOpening(scene)
       if (product.slug === 'avata-360') checkAvataProps(scene)
