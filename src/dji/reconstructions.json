@@ -30,7 +30,7 @@
   "mic-3": {
     "specs": "https://www.dji.com/mic-3/specs",
     "drawing": "https://dl.djicdn.com/downloads/DJI%20Mic%203/202604/DJI_MIC3_UM_zh-cn.pdf#page=5",
-    "reference": "充电盒合盖尺寸 106.30 × 42.50 × 59.20 mm。展示开盖的两发一收套装，开角、卡槽深度、刻字和接收器电平画面依据产品图近似。",
+    "reference": "充电盒合盖尺寸 106.30 × 42.50 × 59.20 mm。发射器带磁铁 28.77 × 28.34 × 16.35 mm，接收器 53.85 × 28.69 × 22 mm。开角、灯窗、充电针间距和电平画面依据产品图与手册估算。",
     "boundsMm": { "default": [106.3, 72.31, 82.12] },
     "landmarks": ["Bead blasted case", "Mic 3 titanium", "Mic 3 receiver OLED", "Mic link green", "Accessory satin"]
   },

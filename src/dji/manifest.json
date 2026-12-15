@@ -455,8 +455,8 @@
     "variants": {
       "default": {
         "file": "/models/dji/mic-3-default.glb",
-        "bytes": 1343720,
-        "triangles": 292538,
+        "bytes": 1507064,
+        "triangles": 346136,
         "meshes": 22,
         "textures": 2,
         "dimensions": [
@@ -464,7 +464,7 @@
           0.07231047084928832,
           0.08211710304021835
         ],
-        "sha256": "058a1c5c7ebe8b29652dddf4010bec2f9df66aa199e9b3ea05b72945c6613eef"
+        "sha256": "7de2f35fa8a4ab7816b18df6d8804e3188fb840e8213e6d7d1b318fea20a2d93"
       }
     }
   },
