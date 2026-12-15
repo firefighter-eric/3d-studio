@@ -5,5 +5,12 @@
     "reference": "72.8 × 47.2 × 33.1 mm，前屏 1.46 英寸，后屏 2.5 英寸。镜头内部、锁扣深度和屏幕画面为示意。",
     "boundsMm": { "default": [72.8, 47.2, 33.1] },
     "landmarks": ["1.46 inch viewfinder", "2.5 inch viewfinder", "Violet green coating", "Graphite weather seal"]
+  },
+  "nano": {
+    "specs": "https://www.dji.com/nano/specs",
+    "drawing": "https://dl.djicdn.com/downloads/Osmo_Nano/20251124/Osmo_Nano_User_Manual_en.pdf#page=5",
+    "reference": "相机宽 57.3 mm，屏幕底座宽 59.1 mm。组合朝向与官方正视图一致，磁吸接点、壳内细节和屏幕画面为示意。",
+    "boundsMm": { "default": [59.1, 69.03, 28.49] },
+    "landmarks": ["Nano front glass", "Vision Dock OLED", "Dock graphite", "Smoked Nano PC"]
   }
 }
