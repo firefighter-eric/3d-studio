@@ -75,20 +75,20 @@
   "dji-nano": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/nano-default.glb",
-        "bytes": 128636,
-        "triangles": 19832,
-        "meshes": 14,
+        "bytes": 892552,
+        "triangles": 219548,
+        "meshes": 21,
         "textures": 2,
         "dimensions": [
-          0.05780000495910645,
-          0.06960056304931642,
-          0.029562560664176937
+          0.0590800940990448,
+          0.0690305083990097,
+          0.028524894267320633
         ],
-        "sha256": "719524ab4dfa5e370d007c0058081c25f181b7c6e9c792241443bfa7d0a9598d"
+        "sha256": "517604f3543f8127bbfafd96550641e7150b1a5c3e3360f430a5538829bd7928"
       }
     }
   },

@@ -79,11 +79,11 @@
     "category": "Osmo 相机",
     "family": "nano",
     "quality": "reconstructed",
-    "description": "轻巧的穿戴式拍摄组合",
+    "description": "磁吸小相机与同向安装的多功能屏幕底座。",
     "features": [
-      "磁吸相机",
-      "可拆显示模块",
-      "广角镜头"
+      "横置磁吸相机",
+      "同向触屏",
+      "双侧释放键"
     ],
     "source": "https://www.dji.com/cn/nano",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/7eb0793bd25680509afcd4515ec614a2@640*640.png",
