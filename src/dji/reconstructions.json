@@ -37,7 +37,7 @@
   "mic-mini-2s": {
     "specs": "https://www.dji.com/cn/mic-mini-2s/specs",
     "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/mic-mini-2s/20260702/UM/DJI_MICMINI2S_um_zh-cn.pdf#page=6",
-    "reference": "合盖外壳 106.30 × 42.50 × 59.20 mm，标准接收器长 46.50 mm。开角、托架凹槽和磁吸背夹间隙按照片重建，未装防风套和收纳线。",
+    "reference": "合盖外壳 106.30 × 42.50 × 59.20 mm，发射器不含背夹 28.58 × 28.04 × 13.52 mm，标准接收器 46.50 × 29.61 × 19.32 mm。按说明书区分底部数据口、扩展接口和充电触点。开角、凹槽、针距与夹具间隙按图估算，未装防风套和收纳线。",
     "boundsMm": { "default": [106.3, 72.19, 82.38] },
     "landmarks": ["Mini pearl TX", "Clip pearl grey", "Mini compact receiver", "Bead blasted case", "DJI signal orange"]
   },
