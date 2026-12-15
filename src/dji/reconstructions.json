@@ -69,5 +69,14 @@
     "boundsMm": { "default": [542.71, 166.55, 470.26], "folded": [124.8, 106.6, 257.6] },
     "landmarks": ["Moulded upper shell", "Hasselblad glass", "Curved sensor glass", "Composite blade", "Orange safety tip"],
     "airframeMm": { "default": [390.5, 135.2, 328.7], "folded": [124.8, 103.4, 257.6] }
+  },
+  "air-3s": {
+    "specs": "https://www.dji.com/cn/air-3s/specs",
+    "drawing": "https://dl.djicdn.com/downloads/DJI_Air_3S/UM/20260423/DJI_Air_3S_um_zh-cn1.pdf#page=13",
+    "reference": "大疆标称长、宽、高为展开 266.11 × 325.47 × 106 mm，收纳 214.19 × 100.63 × 89.17 mm，均不含桨叶。展示模型保留桨叶，云台悬挂、外壳过渡及静止桨角按图估算。",
+    "boundsMm": { "default": [425.9, 127.16, 415.88], "folded": [100.63, 95.01, 214.2] },
+    "airframeMm": { "default": [325.47, 106, 266.11], "folded": [100.63, 89.17, 214.19] },
+    "landmarks": ["Air dual lens frame", "Forward rangefinder", "Main objective", "Air orange", "Composite blade"],
+    "optics": 8
   }
 }

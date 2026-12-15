@@ -129,11 +129,11 @@
     "category": "无人机",
     "family": "foldable",
     "quality": "reconstructed",
-    "description": "旅行中的双摄视角",
+    "description": "竖排双摄航拍机，还原展开与收纳时的机臂姿态、前窗和云台悬挂。",
     "features": [
-      "竖排双摄",
-      "前向传感器",
-      "折叠机臂"
+      "竖排双摄云台",
+      "前向激光雷达窗口",
+      "可切换收纳外观"
     ],
     "source": "https://www.dji.com/cn/air-3s",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/204e70db1a193ad14c14a61db633dca9@640*640.png",
