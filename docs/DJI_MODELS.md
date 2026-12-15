@@ -16,7 +16,7 @@
 | 无人机 | [DJI Air 3S](https://www.dji.com/cn/air-3s) | Blender MCP 外观重建，梯形前窗、竖排双摄云台、下视模组与折叠机臂 |
 | 无人机 | [DJI Mini 5 Pro](https://www.dji.com/cn/mini-5-pro) | Blender MCP 外观重建，双眉前窗、单摄下托架、横条桨毂、背部电池和收纳构型 |
 | 无人机 | [DJI Flip](https://www.dji.com/cn/flip) | Blender MCP 外观重建，前后两种轮距、双层辐条保护罩、梯形前窗与悬吊云台 |
-| 无人机 | [DJI Neo 2](https://www.dji.com/cn/neo-2) | 外观近似重建 |
+| 无人机 | [DJI Neo 2](https://www.dji.com/cn/neo-2) | Blender MCP 外观重建，双色前脸、双环保护罩、机腹支撑、三叶桨和上下视觉镜头 |
 | 无人机 | [DJI Avata 360](https://www.dji.com/cn/avata-360) | 外观近似重建 |
 | 无人机 | [DJI Lito X1](https://www.dji.com/cn/lito-x1) | Blender MCP 外观重建，双激光雷达窗、上下视觉镜头、独立桨根和两种机臂姿态 |
 | 无人机 | [DJI Inspire 3](https://www.dji.com/cn/inspire-3) | 官网展示模型；环拍形态 / 仰拍形态 |

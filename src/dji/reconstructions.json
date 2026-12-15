@@ -106,5 +106,14 @@
     "airframeMm": { "default": [280, 79, 233] },
     "optics": 2,
     "landmarks": ["Flip rolled guard", "Flip carbon ribs", "Flip camera hood", "Flip front visor", "Mode indicators", "Composite blade", "Main objective"]
+  },
+  "neo-2": {
+    "specs": "https://www.dji.com/cn/neo-2/specs",
+    "drawing": "https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20260427/DJI_Neo_2_User_Manual_v1.2_zh_cn.pdf#page=17",
+    "reference": "按含桨保、不含数字图传模块的 147 × 171 × 41 mm 版本重建。镂空护环、前脸开孔、云台和三叶桨的细部按官网照片与手册估算。",
+    "boundsMm": { "default": [171, 41, 147] },
+    "airframeMm": { "default": [171, 41, 147] },
+    "optics": 3,
+    "landmarks": ["Neo shroud", "Neo safety hoops", "Neo lower ribs", "Laser window", "Neo display", "Composite blade", "Main objective"]
   }
 }
