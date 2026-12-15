@@ -435,11 +435,11 @@
     "category": "麦克风",
     "family": "mic",
     "quality": "reconstructed",
-    "description": "小巧的无线收音组合",
+    "description": "开盖的双发无线收音套装，配备触屏接收器和磁吸背夹。",
     "features": [
       "双发射器",
-      "显示接收器",
-      "充电盒"
+      "触屏与增益拨轮",
+      "磁吸背夹"
     ],
     "source": "https://www.dji.com/cn/mic-3",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/0db93b9c855eed4e874234d2326a5cd0@640*640.png",
