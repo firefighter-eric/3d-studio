@@ -252,11 +252,11 @@
     "category": "无人机",
     "family": "foldable",
     "quality": "reconstructed",
-    "description": "轻盈的航拍视角",
+    "description": "白色折叠航拍机，配有前向激光雷达、上下视觉镜头和悬挂式单摄云台。",
     "features": [
-      "折叠机臂",
-      "独立云台",
-      "前向感知"
+      "前向激光雷达窗口",
+      "上下单目视觉镜头",
+      "展开与收纳两种构型"
     ],
     "source": "https://www.dji.com/cn/lito-x1",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/9e110344ffce2fb6fe7c4a181f148892@640*640.png",

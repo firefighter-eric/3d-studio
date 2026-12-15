@@ -88,5 +88,14 @@
     "optics": 7,
     "landmarks": ["Mini filter frame", "Mini front glass", "Main objective", "Composite blade", "Orange safety tip"],
     "propeller": "https://store.dji.com/product/dji-mini-5-propellers"
+  },
+  "lito-x1": {
+    "specs": "https://www.dji.com/cn/lito-x1/specs",
+    "drawing": "https://dl.djicdn.com/downloads/DJI_Lito_X1/UM/20260422/DJI_Lito_X1_User_Manual_zh-cn.pdf#page=14",
+    "reference": "大疆标称长、宽、高均不含桨叶。展开为 183 × 251 × 79 mm，折叠为 144 × 94 × 62 mm。模型保留桨叶。悬挂、铰链、进风槽、传感器窗口和静止桨角按图估算。",
+    "boundsMm": { "default": [317.08, 87.09, 283.58], "folded": [94, 68.28, 144] },
+    "airframeMm": { "default": [251, 79, 183], "folded": [94, 62, 144] },
+    "optics": 3,
+    "landmarks": ["Lito front windows", "Lito lens hood", "Brushed silver bells", "Main objective", "Composite blade", "Orange safety tip"]
   }
 }

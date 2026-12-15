@@ -254,33 +254,33 @@
   "dji-lito-x1": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/lito-x1-default.glb",
-        "bytes": 250484,
-        "triangles": 98546,
-        "meshes": 75,
-        "textures": 1,
+        "bytes": 1987304,
+        "triangles": 476498,
+        "meshes": 27,
+        "textures": 3,
         "dimensions": [
-          0.2504608964524587,
-          0.045243921649271046,
-          0.2451304428471035
+          0.31707844138145447,
+          0.08708623796701431,
+          0.2835828363895416
         ],
-        "sha256": "7c6e479e49ea8cad3869bbf4fd30c307e35217f9d1732f6464b26b480ae25097"
+        "sha256": "c8227a42407a8a0cd6454221a3a51ee6e048b54676fcdbc084dd299fdbfb38ff"
       },
       "folded": {
         "file": "/models/dji/lito-x1-folded.glb",
-        "bytes": 250540,
-        "triangles": 98546,
-        "meshes": 75,
-        "textures": 1,
+        "bytes": 2066368,
+        "triangles": 478986,
+        "meshes": 27,
+        "textures": 3,
         "dimensions": [
-          0.1722080752035423,
-          0.04944392164927104,
-          0.11585695616856317
+          0.09400796890258789,
+          0.06827784155029804,
+          0.14399994909763336
         ],
-        "sha256": "cd5ac459d962fea0e9c8b1c823af8c96e27948c50d381e5235c884b4c840378e"
+        "sha256": "16663848d4db93eb2effdca6ef76f696b0c6ffde23940f7ad92121c7cb89c2ac"
       }
     }
   },
