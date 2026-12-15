@@ -189,14 +189,12 @@ function checkNeoOpening(scene: import('@gltf-transform/core').Scene) {
   assert.ok(first > .025 && first < .029, 'Neo 2 camera height changed')
 }
 
-// Probe the decoded model from below. A solid plate over the USB-C well
-// preserves its outside dimensions but hides the carrier and both pad rows.
-function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
+// Return the first visible depth within the bottom 5 mm of the delivered mesh.
+function bottomDepths(scene: import('@gltf-transform/core').Scene, points: [number, number][]) {
   const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
   const up = new Vector3(0, 1, 0)
-  // Contact center in the bottom-centered, Y-up export, in metres.
-  const probes = [0, .00087, -.00087].map(dz => ({
-    ray: new Ray(new Vector3(.00017, -.001, .00701 + dz), up),
+  const probes = points.map(([x, z]) => ({
+    ray: new Ray(new Vector3(x / 1000, -.001, z / 1000), up),
     depth: Infinity,
   }))
   scene.traverse(node => {
@@ -214,9 +212,25 @@ function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
       }
     }
   })
-  const [tongue, left, right] = probes.map(p => p.depth * 1000)
+  return probes.map(p => p.depth * 1000)
+}
+
+function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
+  const [tongue, left, right] = bottomDepths(scene, [0, .87, -.87].map(dz => [.17, 7.01 + dz]))
   assert.ok(tongue > .7 && tongue < 1.2, 'Pocket USB-C tongue hidden or absent')
   for (const gap of [left, right]) assert.ok(gap > 2.5 && gap < 4, 'Pocket USB-C opening obstructed')
+}
+
+// A full-width bar across the latch can hide the channel in the bottom view.
+function checkPanoramicShoe(scene: import('@gltf-transform/core').Scene) {
+  for (const side of [-1, 1]) {
+    const [lip, seat, channel, a, b] = bottomDepths(scene, [
+      [16.5 * side, 0], [16.5 * side, 4], [20.3 * side, 0], [6 * side, 4.05], [6 * side, -4.05],
+    ])
+    assert.ok(lip < .25 && seat > .45 && seat < .83, '360 II latch step')
+    assert.ok(channel > 1.5 && channel < 2.1, '360 II clear outer channel')
+    assert.ok(a < .05 && b < .05, '360 II exposed contacts')
+  }
 }
 
 test('every shipped DJI variant decodes, is self-contained, and agrees with its manifest', async () => {
@@ -235,6 +249,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(json.images.every((image: { uri?: string }) => !image.uri), `${product.name}: external image`)
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
+      if (product.slug === '360-2') checkPanoramicShoe(scene)
       if (product.slug === 'neo-2') checkNeoOpening(scene)
       if (product.slug === 'avata-360') checkAvataProps(scene)
       if (product.slug === 'mini-5-pro' && variant.key === 'default') checkMiniSweep(scene)
