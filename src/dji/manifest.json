@@ -234,20 +234,33 @@
   "dji-avata-360": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/avata-360-default.glb",
-        "bytes": 268116,
-        "triangles": 119934,
-        "meshes": 69,
-        "textures": 1,
+        "bytes": 2693236,
+        "triangles": 753352,
+        "meshes": 29,
+        "textures": 3,
         "dimensions": [
-          0.20710066986083986,
-          0.04149996025562287,
-          0.20454519216282802
+          0.24600303173065186,
+          0.05553600593303364,
+          0.1990000158548355
         ],
-        "sha256": "ea0007b1288f13a46fa7d711eb835ddae0d0848bf39644b1b38b9b996e742be6"
+        "sha256": "3542bbdb9e2a0936197f9b79cb9e623fc7c1154f0c39c2ba20ac431652870368"
+      },
+      "panorama": {
+        "file": "/models/dji/avata-360-panorama.glb",
+        "bytes": 2692840,
+        "triangles": 753352,
+        "meshes": 29,
+        "textures": 3,
+        "dimensions": [
+          0.24600303173065186,
+          0.049730002880096436,
+          0.2047880108158071
+        ],
+        "sha256": "1bf3851bc89224b6852b0872b9901740a7dea939a9f860f73f76df79593c8d58"
       }
     }
   },

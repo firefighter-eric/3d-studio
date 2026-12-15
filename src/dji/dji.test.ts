@@ -9,6 +9,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import draco3d from 'draco3dgltf'
 import { getBounds } from '@gltf-transform/functions'
 import { DJI_PRODUCTS, djiFile, djiReference, filterDjiProducts, isDjiId } from './specs'
+import reconstructions from './reconstructions.json'
 import { assetById, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 
 test('DJI collection keeps the newest selected generation in each product line', () => {
@@ -22,6 +23,15 @@ test('DJI collection keeps the newest selected generation in each product line',
   assert.equal(filterDjiProducts('麦克风', 'official', '').length, 0)
 })
 
+
+test('every non-official DJI pose has a Blender reconstruction with a reference envelope', () => {
+  const studies = DJI_PRODUCTS.filter(p => p.quality === 'reconstructed')
+  assert.deepEqual(Object.keys(reconstructions).sort(), studies.map(p => p.slug).sort())
+  for (const product of studies) {
+    const study = djiReference(product.slug)!
+    assert.deepEqual(Object.keys(study.boundsMm).sort(), product.variants.map(v => v.key).sort(), product.name)
+  }
+})
 
 // DJI quotes some airframe dimensions with the propellers removed.
 // Check the actual decoded positions, excluding both blades and retainers.
@@ -77,11 +87,12 @@ function checkMiniSweep(scene: import('@gltf-transform/core').Scene) {
 // The circular lens caps use radial UVs, with one vertex at the optical
 // centre. Probe outwards on the decoded mesh, where a solid fairing can
 // otherwise obscure the lens while bounds and material tests still pass.
-function checkOptics(scene: import('@gltf-transform/core').Scene, expected: number, label: string) {
+function checkOptics(scene: import('@gltf-transform/core').Scene, expected: number, label: string, objectiveAxis?: 'y' | 'z') {
   const glass = new Set(['Curved sensor glass', 'Main objective', 'Hasselblad glass'])
   const housings = new Set(['Moulded upper shell', 'Lower case', 'Folding arm finish',
-    'Air dual lens frame', 'Gimbal cladding', 'Camera face', 'Infinity grey'])
+    'Air dual lens frame', 'Gimbal cladding', 'Camera face', 'Infinity grey', 'Continuous moulding'])
   const probes: Ray[] = []
+  const objectives: Vector3[] = []
   scene.traverse(node => {
     const world = new Matrix4().fromArray(node.getWorldMatrix())
     for (const prim of node.getMesh()?.listPrimitives() ?? []) {
@@ -93,11 +104,17 @@ function checkOptics(scene: import('@gltf-transform/core').Scene, expected: numb
         if (Math.abs(uv[i] - .5) + Math.abs(uv[i+1] - .5) > .003) continue
         const centre = new Vector3().fromArray(positions, i/2*3).applyMatrix4(world)
         const axis = new Vector3().fromArray(normals, i/2*3).transformDirection(world)
+        if (prim.getMaterial()?.getName() === 'Main objective') objectives.push(axis)
         probes.push(new Ray(centre.addScaledVector(axis, .00008), axis))
       }
     }
   })
   assert.equal(probes.length, expected, label + ' lens centres')
+  // In the Avata's panoramic pose both lenses turn with the camera head.
+  if (objectiveAxis) {
+    assert.equal(objectives.length, 2, label + ' dual lenses')
+    assert.ok(objectives[0][objectiveAxis] * objectives[1][objectiveAxis] < -.999, label + ' lens orientation')
+  }
   const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
   scene.traverse(node => {
     const world = new Matrix4().fromArray(node.getWorldMatrix())
@@ -118,6 +135,33 @@ function checkOptics(scene: import('@gltf-transform/core').Scene, expected: numb
       }
     }
   })
+}
+
+// Four separate tips must reach the stated 83.1 mm diameter. The
+// manufacturer's front view shows one blade nearly edge-on.
+function checkAvataProps(scene: import('@gltf-transform/core').Scene) {
+  const rotors = Array.from({ length: 4 }, () => [] as Vector3[])
+  scene.traverse(node => {
+    const world = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (prim.getMaterial()?.getName() !== 'Composite blade') continue
+      const xyz = prim.getAttribute('POSITION')!.getArray()!
+      for (let j = 0; j < xyz.length; j += 3) {
+        const point = new Vector3().fromArray(xyz, j).applyMatrix4(world).multiplyScalar(1000)
+        rotors[Number(point.x > 0) + 2 * Number(point.z > 0)].push(point)
+      }
+    }
+  })
+  for (const points of rotors) {
+    const centre = new Box3().setFromPoints(points).getCenter(new Vector3())
+    const lengths = new Float64Array(4)
+    for (const p of points) {
+      const x = p.x - centre.x, z = p.z - centre.z
+      const sector = Number(x > 0) + 2 * Number(z > 0)
+      lengths[sector] = Math.max(lengths[sector], Math.hypot(x, z))
+    }
+    for (const radius of lengths) assert.ok(Math.abs(radius * 2 - 83.1) < .2, 'Avata blade tips')
+  }
 }
 
 // The Neo's camera is exposed from above as well as from the front.
@@ -192,6 +236,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
       if (product.slug === 'neo-2') checkNeoOpening(scene)
+      if (product.slug === 'avata-360') checkAvataProps(scene)
       if (product.slug === 'mini-5-pro' && variant.key === 'default') checkMiniSweep(scene)
       const bounds = getBounds(scene)
       assert.ok(Math.abs(bounds.min[1]) < .0001, `${product.name}: model must rest at ground level`)
@@ -220,7 +265,8 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
         }
         if ('optics' in study) {
           assert.ok(typeof study.optics === 'number' && study.optics > 0)
-          checkOptics(scene, study.optics, product.name + ' ' + variant.key)
+          const axis = product.slug === 'avata-360' ? (variant.key === 'panorama' ? 'y' : 'z') : undefined
+          checkOptics(scene, study.optics, product.name + ' ' + variant.key, axis)
         }
         if ('airframeMm' in study) {
           const reference = (study.airframeMm as Record<string, number[]>)[variant.key]
