@@ -161,33 +161,33 @@
   "dji-mini-5-pro": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/mini-5-pro-default.glb",
-        "bytes": 297248,
-        "triangles": 105442,
-        "meshes": 76,
-        "textures": 1,
+        "bytes": 2259180,
+        "triangles": 527464,
+        "meshes": 29,
+        "textures": 3,
         "dimensions": [
-          0.2396948543318745,
-          0.04532439619251786,
-          0.23368257054971425
+          0.3137286305427551,
+          0.09099079668521881,
+          0.25925516337156296
         ],
-        "sha256": "4318e200b79ee74db196234b04aaebebc0b54a71d6255eb42fac29f8bd310b5c"
+        "sha256": "70dfd10f06f85964966657b6f418fb6f5da3bbd8c4e3535e53fcfb97ab79375b"
       },
       "folded": {
         "file": "/models/dji/mini-5-pro-folded.glb",
-        "bytes": 297304,
-        "triangles": 105442,
-        "meshes": 76,
-        "textures": 1,
+        "bytes": 2297320,
+        "triangles": 527464,
+        "meshes": 29,
+        "textures": 3,
         "dimensions": [
-          0.16301492427187142,
-          0.047469451178160295,
-          0.11078500546015818
+          0.0950005054473877,
+          0.07432974083349109,
+          0.15700001269578934
         ],
-        "sha256": "c54b3eee398b3b83981b127a0a93fe6f38d247e57eb20be7833815285af21f4a"
+        "sha256": "84a307245faf24d08ed09ccd19cfca232eae155d43b22e4fc77f0011f60440f7"
       }
     }
   },

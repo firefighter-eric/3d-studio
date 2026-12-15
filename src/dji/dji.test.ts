@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Matrix4, Ray, Vector3 } from 'three'
+import { Box3, Matrix4, Ray, Vector3 } from 'three'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 // @ts-expect-error The Draco package does not ship TypeScript declarations.
@@ -48,6 +48,30 @@ function checkAirframe(scene: import('@gltf-transform/core').Scene, expected: nu
   for (const [i, mm] of expected.entries()) {
     assert.ok(Math.abs(size[i] - mm) < .2, `${label} bare airframe axis ${i} is ${size[i]}, expected ${mm} mm`)
   }
+}
+
+// DJI lists an unfolded size with propellers but does not specify an
+// azimuth. On the Mini 5 Pro the quoted width and length correspond to
+// the estimated envelope swept by a 152.4 mm disc at each of four hubs.
+// The actual static GLB dimensions are checked independently.
+function checkMiniSweep(scene: import('@gltf-transform/core').Scene) {
+  const hubs = Array.from({ length: 4 }, () => new Box3())
+  scene.traverse(node => {
+    const m = new Matrix4().fromArray(node.getWorldMatrix())
+    const point = new Vector3()
+    for (const primitive of node.getMesh()?.listPrimitives() ?? []) {
+      if (primitive.getMaterial()?.getName() !== 'Propeller retainer') continue
+      const pos = primitive.getAttribute('POSITION')!.getArray()!
+      for (let i = 0; i < pos.length; i += 3) {
+        point.fromArray(pos, i).applyMatrix4(m)
+        hubs[Number(point.x > 0) + 2*Number(point.z > 0)].expandByPoint(point)
+      }
+    }
+  })
+  assert.ok(hubs.every(h => !h.isEmpty()), 'Mini 5 Pro requires four propeller bridges')
+  const size = new Box3().setFromPoints(hubs.map(h => h.getCenter(new Vector3()))).getSize(new Vector3())
+  assert.ok(Math.abs(size.x*1000 + 152.4 - 380) < .2, 'Mini 5 Pro estimated swept width')
+  assert.ok(Math.abs(size.z*1000 + 152.4 - 304) < .2, 'Mini 5 Pro estimated swept length')
 }
 
 // The circular lens caps use radial UVs, with one vertex at the optical
@@ -142,6 +166,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(json.images.every((image: { uri?: string }) => !image.uri), `${product.name}: external image`)
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
+      if (product.slug === 'mini-5-pro' && variant.key === 'default') checkMiniSweep(scene)
       const bounds = getBounds(scene)
       assert.ok(Math.abs(bounds.min[1]) < .0001, `${product.name}: model must rest at ground level`)
       for (let i = 0; i < 3; i++) {

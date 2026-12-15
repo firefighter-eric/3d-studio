@@ -156,11 +156,11 @@
     "category": "无人机",
     "family": "foldable",
     "quality": "reconstructed",
-    "description": "小巧机身，大画幅视野",
+    "description": "轻巧的折叠航拍机，分别展示下托式单摄云台、前脸感知窗口和交错收纳的桨叶。",
     "features": [
-      "单摄云台",
-      "前向传感器",
-      "轻量机臂"
+      "1 英寸相机云台",
+      "双眉感知窗口",
+      "折叠机臂和桨叶"
     ],
     "source": "https://www.dji.com/cn/mini-5-pro",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/3462d29fa23cf5d29fce9171fb2b6b9d@640*640.png",
