@@ -291,3 +291,26 @@ async function court(){
   await sharp(bytes).extract({left:302,top:0,width:864,height:864}).resize(536).png().toFile(out+'remote.png')
 }
 await court()
+
+// Ronin operator display. This is a static UI illustration.
+const statusPanel=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="504">
+<rect width="100%" height="100%" fill="#0c1016"/>
+<g fill="#e4edf4" font-family="Arial,sans-serif" font-weight="600">
+<text x="30" y="50" font-size="30">BT　 M1</text><text x="387" y="50" font-size="31">86%</text>
+<path d="M465 22h25v31h-25Z" fill="#77ca7c"/>
+<rect x="22" y="82" width="468" height="138" rx="21" fill="#232932"/>
+<text x="109" y="174" font-size="71" text-anchor="middle">PF</text>
+<text x="198" y="142" font-size="29">Pan follow</text>
+<text x="198" y="184" font-size="25" fill="#9ca7b6">Medium</text>
+<path d="M440 123l19 23-19 23" fill="none" stroke="#8895a4" stroke-width="7"/>
+<g fill="#242a31"><rect x="22" y="240" width="141" height="148" rx="22"/><rect x="185" y="240" width="142" height="148" rx="22"/><rect x="349" y="240" width="141" height="148" rx="22"/></g>
+<g fill="none" stroke="#edf5ff" stroke-width="7">
+<circle cx="92" cy="303" r="30"/><path d="M92 261v84M50 303h84"/>
+<rect x="230" y="282" width="54" height="45" rx="8"/><circle cx="257" cy="304" r="12"/>
+<path d="M386 320l21-46 23 46 22-46" stroke="#81dc92"/>
+</g>
+<g text-anchor="middle" font-size="22"><text x="92" y="368">Balance</text><text x="256" y="368">Control</text><text x="420" y="368">Tune</text></g>
+<path d="M26 434H485" stroke="#5a6574" stroke-width="3"/><path d="M114 434H384" stroke="#9ddaff" stroke-width="6"/>
+<circle cx="257" cy="434" r="9"/><text x="256" y="480" font-size="20" text-anchor="middle">0.0°</text>
+</g></svg>`
+await sharp(Buffer.from(statusPanel)).png().toFile(out+'rs-status.png')

@@ -342,20 +342,20 @@
   "dji-rs-5": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/rs-5-default.glb",
-        "bytes": 202972,
-        "triangles": 72850,
-        "meshes": 15,
+        "bytes": 1720640,
+        "triangles": 385692,
+        "meshes": 25,
         "textures": 3,
         "dimensions": [
-          0.20122252433816387,
-          0.3981932526734265,
-          0.18400668272297369
+          0.26972779631614685,
+          0.5102100372314453,
+          0.319526806473732
         ],
-        "sha256": "22b95a37774cd5630773214fb3c3bc846885c9f18885889facc090934a948b5a"
+        "sha256": "6600990d4cf7e9047ce4ca054a89f170a224c92f576352ab4ec568e00f42548f"
       }
     }
   },
