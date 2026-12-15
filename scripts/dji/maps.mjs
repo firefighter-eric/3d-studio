@@ -176,3 +176,51 @@ async function objective(){
   await sharp(pixels,{raw:{width:size,height:size,channels:3}}).png().toFile(out+'optic.png')
 }
 await objective()
+
+// Original sunrise, two crops for the rotating OLED.
+async function summit(vertical) {
+  const w=vertical?720:1280,h=vertical?1280:720
+  let paths=''
+  const line=(x,y,c,u,v,a)=>'<path fill="'+c+'" d="M'+x+' '+y+'L'+u+' '+v+' '+a+' '+v+'Z"/>'
+  const peakX=w*.537,peakY=h*.368
+  let drift=0
+  for(let i=0;i<860;i++){
+    const x=i*w/860, dx=x-peakX
+    drift=.78*drift+random()-.5
+    const z=h*(.67+.02*Math.sin(i*.029))+drift*12
+    paths+=line(peakX+dx*.04,peakY+Math.abs(dx)*.019+drift*5,
+      (dx< -w*.18+drift*16?['#f4b067','#d07947','#d58956','#efb165']:dx<-w*.01+drift*15?
+       ['#995a43','#925e51','#603d3a','#875044']:['#2b354f','#343f58','#4a5167','#26304c'])[Math.floor(random()*4)],x-45,z,x+42)
+  }
+  for(let i=0;i<6;i++){
+    const t=i/5,ratio=h*(.635+.085*i)
+    let path='M-10 '+h
+    for(let x=-10;x<w+16;x+=4){
+      drift=.77*drift+random()-.5
+      const y=ratio+(.05*Math.cos(x/147+i*.8)+.02*Math.sin(x/44+i*1.5))*h+drift*8
+      path+='L'+x+' '+y
+    }
+    paths+='<path d="'+path+' L'+(w+8)+' '+h+'Z" fill="'+['#586074','#cc9c74','#8c6657','#614340','#3a3240','#1e2537'][i]+'"/>'
+  }
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+    <defs>
+      <linearGradient id="dawn" x2=".05" y2=".8"><stop stop-color="#304f7d"/><stop offset=".43" stop-color="#758caa"/><stop offset=".74" stop-color="#ffd1a1"/><stop offset="1" stop-color="#bc9079"/></linearGradient>
+      <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#ffddb0" stop-opacity="0"/><stop offset=".64" stop-color="#ffddb0" stop-opacity=".38"/><stop offset="1" stop-color="#ffddb0" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#dawn)"/>${paths}
+    <rect width="100%" height="${h*.45}" y="${h*.29}" fill="url(#mist)"/>
+    <g fill="#fff" font-family="Arial,sans-serif" font-size="47" font-weight="bold">
+     <path d="M41 44h28v26H41Z M82 44h28v26H82Z M41 83h28v26H41Z M82 83h28v26H82Z"/>
+     <g transform="translate(37 ${h*.5})"><circle cy="-40" r="9"/><circle r="9"/><circle cy="40" r="9"/></g>
+     <rect x="${w-36}" y="${h*.39}" width="11" height="${h*.23}" rx="5"/>
+     <circle cx="${w-30}" cy="${h*.5}" r="14"/>
+     <rect x="38" y="${h-92}" width="67" height="49" rx="9"/><circle cx="71" cy="${h-67}" r="16" fill="#313444"/>
+     <text x="125" y="${h-46}">${vertical?'9:16':'16:9'}</text><text text-anchor="end" x="${w-116}" y="${h-46}">24/25</text>
+     <path transform="translate(${w-76} ${h-69})" d="M0 24L-25 1C-52-26-16-43 0-21C17-43 52-28 25 0Z" stroke="white" fill="none" stroke-width="6"/>
+    </g></svg>`
+  await sharp(Buffer.from(svg)).png().toFile(out+(vertical?'vertical':'summit')+'.png')
+}
+await summit(false)
+await summit(true)
+
+await sharp(out+'optic.png').flop().linear([1.57,1.48,1.31],[6,7,8]).png().toFile(out+'pocket-optic.png')

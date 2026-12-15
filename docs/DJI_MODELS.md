@@ -8,7 +8,7 @@
 
 | 类别 | 产品 | 模型来源 |
 | --- | --- | --- |
-| Osmo 相机 | [Osmo Pocket 4P](https://www.dji.com/cn/osmo-pocket-4p) | 外观近似重建；横屏 / 竖屏 |
+| Osmo 相机 | [Osmo Pocket 4P](https://www.dji.com/cn/osmo-pocket-4p) | Blender MCP 外观重建，双摄镜组、三轴云台与横竖两种屏幕姿态 |
 | Osmo 相机 | [Osmo Action 6](https://www.dji.com/cn/osmo-action-6) | Blender MCP 外观重建，双屏、滚花镜头环与快拆凹槽 |
 | Osmo 相机 | [Osmo 360 II](https://www.dji.com/cn/360-2) | Blender MCP 外观重建，双面球冠镜片、触屏、背部卡槽与底部快拆座 |
 | Osmo 相机 | [Osmo Nano](https://www.dji.com/cn/nano) | Blender MCP 外观重建，横置相机、卡扣与屏幕底座扬声器 |

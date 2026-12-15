@@ -19,5 +19,12 @@
     "reference": "机身 61 × 81 × 36.3 mm，2 英寸触屏。镜片内反射、保护镜卡槽深度、仓盖机构和取景画面为近似。",
     "boundsMm": { "default": [61, 81, 36.3] },
     "landmarks": ["360 magnesium grey", "Dual fish eye AR", "2 inch panorama", "Dark red shutter"]
+  },
+  "osmo-pocket-4p": {
+    "specs": "https://www.dji.com/cn/osmo-pocket-4p/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-pocket-4p/UM/v1.02/OSMO_POCKET_4P_User_Manual_v1.0_zh-cn.pdf#page=7",
+    "reference": "官方标称 159.5 × 63.3 × 33.5 mm。此处云台朝前展开，横竖屏共用 2 英寸触屏。展开后的横向跨度、支臂角度和镜片内反射按产品图重建，屏幕画面为示意。",
+    "boundsMm": { "default": [49.18, 159.5, 63.3], "alternate": [49.18, 159.5, 63.3] },
+    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "Pocket dual aspect OLED"]
   }
 }

@@ -6,11 +6,11 @@
     "category": "Osmo 相机",
     "family": "pocket",
     "quality": "reconstructed",
-    "description": "双摄口袋云台相机",
+    "description": "三轴口袋云台相机，上方中焦镜头与下方广角镜头共用俯仰轴。",
     "features": [
-      "双摄镜头",
-      "横向触屏",
-      "三轴结构"
+      "中焦与广角双摄",
+      "横竖旋转屏",
+      "五维摇杆"
     ],
     "source": "https://www.dji.com/cn/osmo-pocket-4p",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/3513fa01b1a45ee541791fff1b965a67@640*640.png",
