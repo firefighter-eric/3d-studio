@@ -97,5 +97,14 @@
     "airframeMm": { "default": [251, 79, 183], "folded": [94, 62, 144] },
     "optics": 3,
     "landmarks": ["Lito front windows", "Lito lens hood", "Brushed silver bells", "Main objective", "Composite blade", "Orange safety tip"]
+  },
+  "flip": {
+    "specs": "https://www.dji.com/cn/flip/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/dji_flip/UM/DJI_Flip_User_Manual_zh-cn.pdf#page=14",
+    "reference": "按展开尺寸 233 × 280 × 79 mm 和手册第 14 至 15 页校对。辐条截面、机臂关节、相机吊架与图标均按外观近似，展示静止展开姿态。",
+    "boundsMm": { "default": [280, 79, 233] },
+    "airframeMm": { "default": [280, 79, 233] },
+    "optics": 2,
+    "landmarks": ["Flip rolled guard", "Flip carbon ribs", "Flip camera hood", "Flip front visor", "Mode indicators", "Composite blade", "Main objective"]
   }
 }

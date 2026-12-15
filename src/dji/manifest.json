@@ -194,20 +194,20 @@
   "dji-flip": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/flip-default.glb",
-        "bytes": 262904,
-        "triangles": 159294,
-        "meshes": 68,
-        "textures": 1,
+        "bytes": 2735744,
+        "triangles": 573865,
+        "meshes": 26,
+        "textures": 3,
         "dimensions": [
-          0.1959004364013672,
-          0.051549140167236336,
-          0.1939004364013672
+          0.2800000011920929,
+          0.07899914681911469,
+          0.23301757127046585
         ],
-        "sha256": "78e0bfc923f6c7c5fbaeb2aefca1872d843fce164953312da701935bdcd76a0f"
+        "sha256": "bf9f8b74bbdc3f5988a9965433e9a327dd6199491bcd6c051829f69030c8531e"
       }
     }
   },

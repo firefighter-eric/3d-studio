@@ -183,11 +183,11 @@
     "category": "无人机",
     "family": "guarded",
     "quality": "reconstructed",
-    "description": "全包桨叶保护的折叠无人机",
+    "description": "四组全包围保护罩采用双层辐条，前脸为梯形深色面板，下方悬挂单摄云台。",
     "features": [
-      "辐条保护罩",
-      "折叠结构",
-      "竖向主机身"
+      "全包围辐条保护罩",
+      "前窗模式指示灯",
+      "悬挂式单摄云台"
     ],
     "source": "https://www.dji.com/cn/flip",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/32a4df4ce9e014fa44a38e24cc7fa97e@640*640.png",
