@@ -26,5 +26,12 @@
     "reference": "官方标称 159.5 × 63.3 × 33.5 mm。此处云台朝前展开，横竖屏共用 2 英寸触屏。展开后的横向跨度、支臂角度和镜片内反射按产品图重建，屏幕画面为示意。",
     "boundsMm": { "default": [49.18, 159.5, 63.3], "alternate": [49.18, 159.5, 63.3] },
     "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "Pocket dual aspect OLED"]
+  },
+  "mic-3": {
+    "specs": "https://www.dji.com/mic-3/specs",
+    "drawing": "https://dl.djicdn.com/downloads/DJI%20Mic%203/202604/DJI_MIC3_UM_zh-cn.pdf#page=5",
+    "reference": "充电盒合盖尺寸 106.30 × 42.50 × 59.20 mm。展示开盖的两发一收套装，开角、卡槽深度、刻字和接收器电平画面依据产品图近似。",
+    "boundsMm": { "default": [106.3, 72.31, 82.12] },
+    "landmarks": ["Bead blasted case", "Mic 3 titanium", "Mic 3 receiver OLED", "Mic link green", "Accessory satin"]
   }
 }

@@ -355,13 +355,20 @@ def usb_c(shell, at, axis, roll=0, inset=3.5):
     c, n, basis = Vector(at), Vector(axis), frame(axis, roll)
     recess(shell, panel('USB-C opening', c-n*(inset*.5-.25), 9.24,3.43,1.69,
                         inset+.58,m['gap'],.19,axis,roll,steps=11))
-    for depth,w,h,corner,mat in [(inset-.25,9.17,3.36,1.66,m['steel']),
-                                  (inset-.49,8.55,2.77,1.36,m['gap']),
-                                  (inset-.98,6.7,.78,.35,m['alloy'])]:
-        panel('Type C',c-n*(inset-depth*.5),w,h,corner,depth,mat,.08,axis,roll)
+    # Return the rolled metal lip down the inside of the opening so the
+    # connector tongue remains visible. No end caps at the mouth.
+    profile = [(9.15,3.34,-inset),(9.15,3.34,-.31),(9.12,3.31,-.245),
+               (9.01,3.20,-.205),(8.75,2.94,-.205),(8.62,2.81,-.245),
+               (8.55,2.74,-.32),(8.55,2.74,-inset)]
+    rim = [c + basis @ Vector((x,y,z)) for w,h,z in profile
+           for x,y in outline(w,h,h*.493,14)]
+    mesh('USB-C ferrule',rim,strips(len(profile),60,True),m['steel'])
+    panel('Socket floor',c-n*(inset-.065),8.6,2.84,1.38,.18,m['gap'],.046,axis,roll)
+    panel('Contact carrier',c-n*((inset+.98)/2),6.7,.78,.35,inset-.98,
+          m['alloy'],.08,axis,roll)
     group('Data and power pads',c,basis)
     for i in range(12):
         for sign in (-1,1):
-            panel('USB pad',((i-5.5)*.5,sign*.394,-1.94),
+            panel('USB pad',((i-5.5)*.5,sign*.394,-1.81),
                   .22,1.35,.085,.037,m['gold'],.012,(0,sign,0),steps=3,bevel=1)
     end()

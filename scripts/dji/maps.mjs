@@ -224,3 +224,15 @@ await summit(false)
 await summit(true)
 
 await sharp(out+'optic.png').flop().linear([1.57,1.48,1.31],[6,7,8]).png().toFile(out+'pocket-optic.png')
+
+// Live stereo level and charge indicators on the Mic 3.
+const channels=[0,1].map(i=>`<g transform="translate(${25+i*485} 40)">
+  <rect width="430" height="244" rx="30" fill="#22272a"/>
+  <text x="36" y="71" font-size="44" font-weight="600">TX${i+1}</text>
+  <rect x="286" y="32" width="99" height="47" rx="8" fill="none" stroke="white" stroke-width="6"/><rect x="295" y="42" width="${i?74:67}" height="28" rx="5" fill="#68e38d"/>
+  <rect x="32" y="108" width="360" height="54" rx="6" fill="#42494f"/>
+  <rect x="32" y="108" width="${i?222:308}" height="54" rx="6" fill="#64e26a"/>
+  <rect x="287" y="108" width="${i?2:46}" height="54" fill="#ffcd60"/>
+  <text x="32" y="214" font-size="38">-24　　 -12　　 0</text>
+</g>`).join('')
+await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320"><rect width="100%" height="100%" fill="#040609"/><g font-family="Arial,sans-serif" fill="#fafafa">${channels}</g></svg>`)).png().toFile(out+'audio.png')

@@ -438,20 +438,20 @@
   "dji-mic-3": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/mic-3-default.glb",
-        "bytes": 190696,
-        "triangles": 49466,
-        "meshes": 29,
+        "bytes": 1343720,
+        "triangles": 292538,
+        "meshes": 22,
         "textures": 2,
         "dimensions": [
-          0.112,
-          0.08377943790272588,
-          0.06807984735485323
+          0.10630001127719879,
+          0.07231047084928832,
+          0.08211710304021835
         ],
-        "sha256": "bb66202709dbe235f0190c293410a088b3741723406eab5484f0cd39ad0d1df1"
+        "sha256": "058a1c5c7ebe8b29652dddf4010bec2f9df66aa199e9b3ea05b72945c6613eef"
       }
     }
   },
