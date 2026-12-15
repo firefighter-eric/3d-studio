@@ -300,3 +300,42 @@ def logo(at, width, mat, axis=F, roll=0):
             verts = [Vector(at) + basis @ Vector(((x-47.5)*width/95, (25-y)*width/95, 0))
                      for x, y in points]
             mesh('Brand ink', verts, [tuple(reversed(range(len(points))))], mat, False)
+
+
+def optic(name, at, radius, sag, mat, axis=F, count=128, steps=24):
+    """Spherical cap with an optically centred UV layout and finite edge slope."""
+    sphere = (radius*radius + sag*sag) / (2*sag)
+    basis, c = frame(axis), Vector(at)
+    verts, uv = [], []
+    for i in range(steps, 0, -1):
+        r = radius*i/steps
+        z = sqrt(sphere*sphere - r*r) - sphere + sag
+        for j in range(count):
+            x, y = r*cos(tau*j/count), r*sin(tau*j/count)
+            verts.append(c + basis @ Vector((x, y, z)))
+            uv.append((.5+x/(2*radius), .5+y/(2*radius)))
+    faces = strips(steps, count)
+    k = len(verts)
+    verts.append(c + basis @ Vector((0, 0, sag)))
+    uv.append((.5, .5))
+    faces.extend((k-count+j, k-count+(j+1)%count, k) for j in range(count))
+    return mesh(name, verts, faces, mat, True, uv)
+
+
+def jack(at, axis, depth, outside=4.25):
+    """Quarter-inch tripod bush. A narrow helical root at 20 turns per inch."""
+    c, n = Vector(at), Vector(axis)
+    ring('Steel collar', c-n*.13, outside, 3.17, .34, m['edge'], axis)
+    ring('Tapped bore', c-n*(depth/2), 3.31, 3.09, depth, m['alloy'], axis, .026, 80)
+    disc('Thread end', c-n*(depth-.05), 3.16, .1, m['gap'], axis, count=56)
+    verts, faces = [], []
+    basis = frame(axis)
+    for j in range(int((depth-.93)*64/1.27)):
+        a, z = tau*j/64, -.5-j*1.27/64
+        for r, h in [(3.11,.32), (2.67,.054), (2.67,-.045), (3.11,-.32)]:
+            verts.append(c + basis @ Vector((r*cos(a), r*sin(a), z+h)))
+        if j:
+            for i in range(3):
+                k = j*4+i
+                faces.append((k-4, k, k+1, k-3))
+    mesh('1/4-20 helix', verts, faces, m['steel'])

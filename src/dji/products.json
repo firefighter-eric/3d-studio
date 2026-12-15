@@ -56,11 +56,11 @@
     "category": "Osmo 相机",
     "family": "panorama",
     "quality": "reconstructed",
-    "description": "记录全景中的每一面",
+    "description": "双面全景相机，配备可更换镜片和底部磁吸快拆座。",
     "features": [
-      "双面鱼眼",
-      "前置触屏",
-      "紧凑机身"
+      "双面鱼眼镜头",
+      "2 英寸触屏",
+      "保护镜卡槽"
     ],
     "source": "https://www.dji.com/cn/360-2",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/b5cd64336de7be5af17c2b2634ab8efb@640*640.png",
