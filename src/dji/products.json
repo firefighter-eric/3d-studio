@@ -310,11 +310,11 @@
     "category": "稳定器",
     "family": "mobile",
     "quality": "reconstructed",
-    "description": "将稳定的画面握在手中",
+    "description": "安装跟拍模块与横置示意手机的三轴云台，内置三脚架收起。",
     "features": [
-      "机身显示屏",
-      "三轴关节",
-      "手机夹具"
+      "FrameTap 取景遥控器",
+      "磁吸手机夹",
+      "跟拍和补光模块"
     ],
     "source": "https://www.dji.com/cn/osmo-mobile-8p",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/67a4e32d5118234583df678e7ac385fb@640*640.png",

@@ -322,20 +322,20 @@
   "dji-osmo-mobile-8p": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/osmo-mobile-8p-default.glb",
-        "bytes": 288716,
-        "triangles": 81846,
-        "meshes": 36,
-        "textures": 3,
+        "bytes": 1359940,
+        "triangles": 259226,
+        "meshes": 21,
+        "textures": 4,
         "dimensions": [
-          0.15402251434326172,
-          0.2888000030517578,
-          0.045910202059924604
+          0.16159626841545105,
+          0.3079255521297455,
+          0.09876485541462898
         ],
-        "sha256": "982ac13c9aa2cac3544ed0470859c3b5d20b636ff625441cd4ac9264a1ebec29"
+        "sha256": "ccdf1e450c36ee7df0a214420791b25c9101108661fc71d4cccd5e4ded38a217"
       }
     }
   },

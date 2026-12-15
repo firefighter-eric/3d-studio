@@ -20,7 +20,7 @@
 | 无人机 | [DJI Avata 360](https://www.dji.com/cn/avata-360) | 外观近似重建 |
 | 无人机 | [DJI Lito X1](https://www.dji.com/cn/lito-x1) | 外观近似重建；展开 / 折叠 |
 | 无人机 | [DJI Inspire 3](https://www.dji.com/cn/inspire-3) | 官网展示模型；环拍形态 / 仰拍形态 |
-| 稳定器 | [Osmo Mobile 8P](https://www.dji.com/cn/osmo-mobile-8p) | 外观近似重建 |
+| 稳定器 | [Osmo Mobile 8P](https://www.dji.com/cn/osmo-mobile-8p) | Blender MCP 外观重建，三轴折臂、FrameTap 遥控器、横置手机与跟拍模块 |
 | 稳定器 | [DJI RS 5](https://www.dji.com/cn/rs-5) | 外观近似重建 |
 | 稳定器 | [DJI RS 4 Pro](https://www.dji.com/cn/rs-4-pro) | 官网展示模型 |
 | 稳定器 | [DJI RS 4 Mini](https://www.dji.com/cn/rs-4-mini) | 官网展示模型；云台单机 / 云台套装 |

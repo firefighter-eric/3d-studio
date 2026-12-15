@@ -372,3 +372,32 @@ def usb_c(shell, at, axis, roll=0, inset=3.5):
             panel('USB pad',((i-5.5)*.5,sign*.394,-1.81),
                   .22,1.35,.085,.037,m['gold'],.012,(0,sign,0),steps=3,bevel=1)
     end()
+
+
+def cylinder_logo(center, radius, width, material):
+    """Subdivide the ink along cylinder generators to keep it on the surface."""
+    group('Curved emblem', center)
+    logo((0,-radius,0),width,material)
+    inv = bench['basis'].transposed()
+    for obj in list(bench['collection'].objects):
+        verts, faces = [], []
+        for tri in obj.data.loop_triangles:
+            corners = [inv @ (obj.data.vertices[i].co*1000 - bench['origin']) for i in tri.vertices]
+            for j in range(22):
+                poly=corners
+                for direction,bound in [(1,width*(j/22-.5)),(-1,width*((j+1)/22-.5))]:
+                    cut=[]
+                    for a,b in zip(poly,poly[1:]+poly[:1]):
+                        inside = direction*(a.x-bound) >= 0
+                        if inside:
+                            cut.append(a)
+                        if inside != (direction*(b.x-bound) >= 0):
+                            cut.append(a.lerp(b,(bound-a.x)/(b.x-a.x)))
+                    poly=cut
+                if len(poly)>=3:
+                    faces.append(tuple(range(len(verts),len(verts)+len(poly))))
+                    verts.extend([(radius*sin(v.x/radius),-radius*cos(v.x/radius),v.z) for v in poly])
+        mesh('Radial pad print',verts,faces,material,False)
+        obj.hide_render = True
+        obj.hide_viewport = True
+    end()
