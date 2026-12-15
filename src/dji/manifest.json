@@ -458,20 +458,20 @@
   "dji-mic-mini-2s": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/mic-mini-2s-default.glb",
-        "bytes": 175416,
-        "triangles": 45938,
-        "meshes": 26,
-        "textures": 3,
+        "bytes": 1504520,
+        "triangles": 323272,
+        "meshes": 20,
+        "textures": 1,
         "dimensions": [
-          0.096,
-          0.0740032765495953,
-          0.06070348849186134
+          0.10630001127719879,
+          0.07218881776930175,
+          0.08238311856985092
         ],
-        "sha256": "3d7e1fdfbb4d11ee6ed6c00495d50fb43a04dd664e26895bd29bce8788f1d900"
+        "sha256": "018426bd4d63aa4eb817d00d8ebe8c80f67e6bd5b710aae5d51a2ef3e78ebe0e"
       }
     }
   }

@@ -26,7 +26,7 @@
 | 稳定器 | [DJI RS 4 Mini](https://www.dji.com/cn/rs-4-mini) | 官网展示模型；云台单机 / 云台套装 |
 | 稳定器 | [DJI Ronin 4D](https://www.dji.com/cn/ronin-4d) | 外观近似重建 |
 | 麦克风 | [DJI Mic 3](https://www.dji.com/cn/mic-3) | Blender MCP 外观重建，两枚发射器、接收器电平屏、滚花拨轮和开盖充电盒 |
-| 麦克风 | [DJI Mic Mini 2S](https://www.dji.com/cn/mic-mini-2s) | 外观近似重建 |
+| 麦克风 | [DJI Mic Mini 2S](https://www.dji.com/cn/mic-mini-2s) | Blender MCP 外观重建，白色发射器、带侧拨轮的标准接收器和专用充电内托 |
 
 ## 来源与精度
 
