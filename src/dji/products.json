@@ -458,11 +458,11 @@
     "category": "麦克风",
     "family": "mic",
     "quality": "reconstructed",
-    "description": "随身携带的声音工具",
+    "description": "两枚白色发射器与带增益拨轮的标准接收器，展示开盖收纳状态。",
     "features": [
       "双发射器",
-      "紧凑接收器",
-      "充电盒"
+      "侧面增益拨轮",
+      "磁吸充电收纳"
     ],
     "source": "https://www.dji.com/cn/mic-mini-2s",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/5e237e08a38db5ab040af1c2fd8f7e7a@640*640.png",

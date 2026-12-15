@@ -33,5 +33,12 @@
     "reference": "充电盒合盖尺寸 106.30 × 42.50 × 59.20 mm。展示开盖的两发一收套装，开角、卡槽深度、刻字和接收器电平画面依据产品图近似。",
     "boundsMm": { "default": [106.3, 72.31, 82.12] },
     "landmarks": ["Bead blasted case", "Mic 3 titanium", "Mic 3 receiver OLED", "Mic link green", "Accessory satin"]
+  },
+  "mic-mini-2s": {
+    "specs": "https://www.dji.com/cn/mic-mini-2s/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/mic-mini-2s/20260702/UM/DJI_MICMINI2S_um_zh-cn.pdf#page=6",
+    "reference": "合盖外壳 106.30 × 42.50 × 59.20 mm，标准接收器长 46.50 mm。开角、托架凹槽和磁吸背夹间隙按照片重建，未装防风套和收纳线。",
+    "boundsMm": { "default": [106.3, 72.19, 82.38] },
+    "landmarks": ["Mini pearl TX", "Clip pearl grey", "Mini compact receiver", "Bead blasted case", "DJI signal orange"]
   }
 }
