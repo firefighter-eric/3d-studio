@@ -54,5 +54,12 @@
     "reference": "RS 5 工作状态含手柄高 418.8 mm，不含相机与快开三脚架。按套装图加装三脚架、增强追踪模块及电控手提转接手柄。调平位置、界面与间隙为近似。",
     "boundsMm": { "default": [269.73, 510.21, 319.53] },
     "landmarks": ["Ronin graphite", "Black machined rail", "RS green tally", "RS tracker objective", "RS status display"]
+  },
+  "ronin-4d": {
+    "specs": "https://www.dji.com/cn/ronin-4d/specs",
+    "drawing": "https://dl.djicdn.com/downloads/DJI_Ronin_4D/20231214/DJI_Ronin_4D_User_Manual_v1.4_cn.pdf#page=7",
+    "reference": "按官网拆下双手柄、装有 DL PZ 17–28 mm 镜头、LiDAR 和 5.5 英寸监视器的主图重建。镜头外径 78 mm，含罩长 117.2 mm。裸机身参考 235 × 115 × 160 mm，展开姿态、线束、壳体分缝及监看画面为近似。",
+    "boundsMm": { "default": [293.98, 282.18, 387.98] },
+    "landmarks": ["4D twill", "PROSSD aluminium", "DL PZ objective", "Ronin monitor", "LiDAR window"]
   }
 }

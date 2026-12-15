@@ -418,20 +418,20 @@
   "dji-ronin-4d": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/ronin-4d-default.glb",
-        "bytes": 388012,
-        "triangles": 118408,
-        "meshes": 38,
-        "textures": 2,
+        "bytes": 2878368,
+        "triangles": 699730,
+        "meshes": 27,
+        "textures": 4,
         "dimensions": [
-          0.22567302616619814,
-          0.23393798876474078,
-          0.3592997301076549
+          0.29398319870233536,
+          0.2821809072047472,
+          0.38797497749328613
         ],
-        "sha256": "501fafd69c4f40c190b7c2b78709ad71adba5ee224507df05562667469fee75a"
+        "sha256": "ee11cde565d2309235ba3751b67e064d67fb9b006790961729e3fc554153ff7c"
       }
     }
   },

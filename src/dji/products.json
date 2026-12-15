@@ -412,11 +412,11 @@
     "category": "稳定器",
     "family": "cinema",
     "quality": "reconstructed",
-    "description": "一体化电影摄影系统",
+    "description": "按官网拆下手柄的展示姿态还原一体化电影机，搭载 X9 云台相机和 DL PZ 变焦镜头。",
     "features": [
       "四轴稳定结构",
-      "电影镜头",
-      "监看屏"
+      "17–28 mm 镜头",
+      "5.5 英寸监视器"
     ],
     "source": "https://www.dji.com/cn/ronin-4d",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/1f07875128a18b20b6dd9d102d5f4e51@640*640.png",
