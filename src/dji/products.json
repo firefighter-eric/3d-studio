@@ -229,11 +229,11 @@
     "category": "无人机",
     "family": "guarded",
     "quality": "reconstructed",
-    "description": "全景视角的飞行平台",
+    "description": "带一体式桨叶保护罩的全景无人机。切换单镜头与全景模式，观察双面镜头、侧轴和前下视摄像头的相对位置。",
     "features": [
-      "双面全景镜头",
-      "一体保护罩",
-      "四旋翼"
+      "可转向双面鱼眼模组",
+      "一体式护圈与四叶桨",
+      "前下视镜头和激光雷达窗"
     ],
     "source": "https://www.dji.com/cn/avata-360",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/19c15ba39f4574808ca6b0380b7d44dc@640*640.png",
@@ -241,7 +241,11 @@
     "variants": [
       {
         "key": "default",
-        "label": "外观展示"
+        "label": "单镜头"
+      },
+      {
+        "key": "panorama",
+        "label": "全景"
       }
     ]
   },

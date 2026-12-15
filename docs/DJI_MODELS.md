@@ -17,7 +17,7 @@
 | 无人机 | [DJI Mini 5 Pro](https://www.dji.com/cn/mini-5-pro) | Blender MCP 外观重建，双眉前窗、单摄下托架、横条桨毂、背部电池和收纳构型 |
 | 无人机 | [DJI Flip](https://www.dji.com/cn/flip) | Blender MCP 外观重建，前后两种轮距、双层辐条保护罩、梯形前窗与悬吊云台 |
 | 无人机 | [DJI Neo 2](https://www.dji.com/cn/neo-2) | Blender MCP 外观重建，双色前脸、双环保护罩、机腹支撑、三叶桨和上下视觉镜头 |
-| 无人机 | [DJI Avata 360](https://www.dji.com/cn/avata-360) | 外观近似重建 |
+| 无人机 | [DJI Avata 360](https://www.dji.com/cn/avata-360) | Blender MCP 外观重建，双面鱼眼模组、单镜头与全景姿态、一体式护圈、四叶桨和机腹散热片 |
 | 无人机 | [DJI Lito X1](https://www.dji.com/cn/lito-x1) | Blender MCP 外观重建，双激光雷达窗、上下视觉镜头、独立桨根和两种机臂姿态 |
 | 无人机 | [DJI Inspire 3](https://www.dji.com/cn/inspire-3) | 官网展示模型；环拍形态 / 仰拍形态 |
 | 稳定器 | [Osmo Mobile 8P](https://www.dji.com/cn/osmo-mobile-8p) | Blender MCP 外观重建，三轴折臂、FrameTap 遥控器、横置手机与跟拍模块 |
@@ -32,13 +32,15 @@
 
 3 款产品来自 DJI 官网公开三维展示文件，共 5 个源 GLB。模型版权与商标属于 DJI，公开产品页面未提供独立再分发授权条款；本项目保留来源记录，不声明这些资产为原创或开放许可。
 
-另外 16 款依据官方产品照片制作可旋转的三维网格，包含外壳、镜片、云台、按钮、接口、散热孔、旋翼或充电盒等主要外观结构。屏幕与标识贴图由脚本绘制，没有把产品照片贴在平面上冒充模型。由于没有测量数据或多视角扫描，尺寸、曲面与局部结构是外观近似。界面卡片、详情和 GLB 元数据都区分来源，不能将高面数解释为工程精度。
+另外 16 款共 22 个构型，由 Blender MCP 按厂商尺寸、产品照片和说明书线稿重建。曲面、装配细节、屏幕内容、镜片内层和部分配件位置按外观估算。各款均保留独立的建模脚本，界面和 GLB 元数据标有来源。三角面数仅表示网格密度。
 
-产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 26 个构型均使用米制坐标、Y 轴向上、底部居中的原点。近似模型按估计比例导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
+产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 27 个构型均使用米制坐标、Y 轴向上、底部居中的原点。重建模型按清单中的毫米尺寸换算为米后导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
 
 ## 导出与预览
 
 [重建清单](../src/dji/reconstructions.json) 记录每款的规格、说明书线稿、近似部位和各构型验收包围盒（毫米，X 宽、Y 高、Z 深）。包围盒是展示姿态下的建模回归基准。含配件或旋翼的外廓不能直接与厂商裸机尺寸等同。参考图片仅用于对照，不随模型分发。
+
+[Avata 360 规格](https://www.dji.com/cn/avata-360/specs)列出长 246、宽 199、高 55.5 mm。结合[桨叶直径](https://store.dji.com/nl/product/dji-avata-360-propellers?set_region=NL)与正面、斜俯图的轮廓，模型将 246 mm 对应左右方向，199 mm 对应前后方向。这是比例推算，厂商测量坐标未经确认。全景构型将同一模组转过 90°，实测模型前后长约 204.8 mm。
 
 以 [Osmo Action 6](https://www.dji.com/osmo-action-6/specs) 为例，按正面照片标定显示区和光轴，依照[手册第 6 页](https://dl.djicdn.com/downloads/DJI_Osmo_Action_6/UM/1104/DJI_Osmo_Action_6_User_Manual_v1.0_en.pdf#page=6)校对底座和两侧。机身前壳为深度基准。显示内容为自绘示意，镜片内层和锁扣行程为近似。
 
@@ -56,7 +58,7 @@ blender -b --factory-startup -P scripts/dji/inspect.py -- osmo-action-6 default 
 
 检查脚本末尾六个可选参数依次为特写方位角、仰角、中心 X/Y/Z（Blender 坐标，毫米）和取景宽度（毫米）。正面、背面、灰模、反射和局部特写都从发布用 GLB 渲染。最后在 Chrome 实际检查网页的构型切换、细节和交互。
 
-官网模型由 `scripts/import-dji.ts` 校验固定指纹，缓存位置可通过 `DJI_SOURCE_CACHE` 覆盖。未列入重建清单的近似模型沿用 `src/dji/build.ts`。不传产品名时会处理全部型号，需要事先准备清单内每款的 MCP 导出。Draco 压缩后重新解码计算统计，纹理使用内嵌 WebP。模型卡片为 600 × 450 的本地 Cycles 渲染图，运行时不依赖 DJI CDN。
+官网模型由 `scripts/import-dji.ts` 校验固定指纹，缓存位置可通过 `DJI_SOURCE_CACHE` 覆盖。缺少官网来源或重建记录时导入会报错。不传产品名时会处理全部型号，需要事先准备清单内每款的 MCP 导出。Draco 压缩后重新解码计算统计，纹理使用内嵌 WebP。模型卡片为 600 × 450 的本地 Cycles 渲染图，运行时不依赖 DJI CDN。
 
 ## 验证方法与历史结果
 

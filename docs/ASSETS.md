@@ -10,7 +10,7 @@
 | --- | ---: | --- | --- |
 | SpaceX | 3 | Falcon 9 Block 5、Starship / Super Heavy、Falcon Heavy | 外观重建 |
 | Apple | 9 | iPhone 17 Pro、MacBook Pro / Air、iPad Pro、Vision Pro、iMac、Mac mini、Watch Series 11、AirPods Pro 3 | 官网 AR 展示资产转换 |
-| DJI | 19 | Osmo、无人机、稳定器、Ronin 与 Mic；共 26 个构型 | 3 款官网展示、16 款外观重建 |
+| DJI | 19 | Osmo、无人机、稳定器、Ronin 与 Mic；共 27 个构型 | 3 款官网展示、16 款外观重建 |
 | NVIDIA | 11 | GB200 / GB300 NVL72、DGX B300、B300 SXM 示意、DGX Spark / Station；GTX 1080 Ti、RTX 2080 Ti、3090、4090、5090 | 外观重建 |
 | Tesla | 4 | Model 3、Model Y、Model S、Model X | 外观重建 |
 | Microsoft | 2 | Xbox Series X 光驱版、Series S 数字版 | 外观重建 |
@@ -119,7 +119,7 @@ Apple PNG 预览在 `public/models/apple/` 与 GLB 同名。当前没有专用 A
 
 ### DJI
 
-完整 19 款、26 个构型、3 款官方源文件与 16 款重建说明见 [DJI 专项指南](DJI_MODELS.md)。不以颜色和套装扩充重复卡片；产品线与收录日期以 `products.json` 为准。
+完整 19 款、27 个构型、3 款官网展示模型与 16 款重建说明见 [DJI 专项指南](DJI_MODELS.md)。不以颜色和套装扩充重复卡片；产品线与收录日期以 `products.json` 为准。
 
 ```sh
 npm run models:dji
@@ -128,7 +128,7 @@ node scripts/render-dji-previews.mjs
 npm run test:dji
 ```
 
-导入校验原始指纹并缓存源 GLB，[已精修型号](../src/dji/reconstructions.json) 由 [Blender MCP 脚本](../scripts/dji) 建模，其余外观模型沿用 [dji/build.ts](../src/dji/build.ts)。导出采用 Draco 和内嵌 WebP；统计从实际解码的交付文件计算。预览为 `public/models/dji/thumbnails/` 中的 600 × 450 WebP。官网模型沿用其记录的展示比例，重建模型的局部结构与比例有估计成分。
+导入校验原始指纹并缓存源 GLB，[16 款外观重建](../src/dji/reconstructions.json) 均由 [Blender MCP 脚本](../scripts/dji) 建模。导出采用 Draco 和内嵌 WebP。统计从实际解码的交付文件计算。预览为 `public/models/dji/thumbnails/` 中的 600 × 450 WebP。官网模型沿用其记录的展示比例，重建模型的局部结构与比例有估计成分。
 
 ### NVIDIA、Xbox 与 PS5
 

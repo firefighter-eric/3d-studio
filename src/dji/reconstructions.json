@@ -115,5 +115,15 @@
     "airframeMm": { "default": [171, 41, 147] },
     "optics": 3,
     "landmarks": ["Neo shroud", "Neo safety hoops", "Neo lower ribs", "Laser window", "Neo display", "Composite blade", "Main objective"]
+  },
+  "avata-360": {
+    "specs": "https://www.dji.com/cn/avata-360/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/avata-360/UM/20260623/DJI_Avata_360_User_Manual_zh-cn.pdf#page=16",
+    "propeller": "https://store.dji.com/nl/product/dji-avata-360-propellers?set_region=NL",
+    "reference": "官网标注长 246、宽 199、高 55.5 mm。按正面与斜俯图、83.1 mm 桨径推算，模型单镜头状态取左右 246、前后 199 mm。全景状态转动镜头模组，外廓随之改变。机身曲面、护圈和支架为看图估算。",
+    "boundsMm": { "default": [246, 55.5, 199], "panorama": [246, 49.73, 204.79] },
+    "airframeMm": { "default": [246, 55.5, 199], "panorama": [246, 49.73, 204.79] },
+    "optics": 4,
+    "landmarks": ["Warm index band", "Motor copper", "Belly cooling fins", "Curved sensor glass", "Main objective", "Composite blade"]
   }
 }
