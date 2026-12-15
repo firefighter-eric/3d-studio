@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
+import { Matrix4, Ray, Vector3 } from 'three'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 // @ts-expect-error The Draco package does not ship TypeScript declarations.
@@ -21,6 +22,37 @@ test('DJI collection keeps the newest selected generation in each product line',
   assert.equal(filterDjiProducts('麦克风', 'official', '').length, 0)
 })
 
+
+// Probe the decoded model from below. A solid plate over the USB-C well
+// preserves its outside dimensions but hides the carrier and both pad rows.
+function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
+  const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
+  const up = new Vector3(0, 1, 0)
+  // Contact center in the bottom-centered, Y-up export, in metres.
+  const probes = [0, .00087, -.00087].map(dz => ({
+    ray: new Ray(new Vector3(.00017, -.001, .00701 + dz), up),
+    depth: Infinity,
+  }))
+  scene.traverse(node => {
+    const matrix = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      const pos = prim.getAttribute('POSITION')!.getArray()!, idx = prim.getIndices()!.getArray()!
+      for (let i = 0; i < idx.length; i += 3) {
+        a.fromArray(pos, idx[i]*3).applyMatrix4(matrix)
+        b.fromArray(pos, idx[i+1]*3).applyMatrix4(matrix)
+        c.fromArray(pos, idx[i+2]*3).applyMatrix4(matrix)
+        if (Math.min(a.y, b.y, c.y) > .005) continue
+        for (const probe of probes) {
+          if (probe.ray.intersectTriangle(a, b, c, false, hit)) probe.depth = Math.min(hit.y, probe.depth)
+        }
+      }
+    }
+  })
+  const [tongue, left, right] = probes.map(p => p.depth * 1000)
+  assert.ok(tongue > .7 && tongue < 1.2, 'Pocket USB-C tongue hidden or absent')
+  for (const gap of [left, right]) assert.ok(gap > 2.5 && gap < 4, 'Pocket USB-C opening obstructed')
+}
+
 test('every shipped DJI variant decodes, is self-contained, and agrees with its manifest', async () => {
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule() })
   for (const product of DJI_PRODUCTS) {
@@ -36,6 +68,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri), `${product.name}: external buffer`)
       assert.ok(json.images.every((image: { uri?: string }) => !image.uri), `${product.name}: external image`)
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
+      if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
       const bounds = getBounds(scene)
       assert.ok(Math.abs(bounds.min[1]) < .0001, `${product.name}: model must rest at ground level`)
       for (let i = 0; i < 3; i++) {
