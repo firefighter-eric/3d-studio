@@ -102,11 +102,11 @@
     "category": "无人机",
     "family": "foldable",
     "quality": "reconstructed",
-    "description": "三摄影像与全向云台",
+    "description": "配备球形三摄云台的折叠航拍机，分别还原展开和带桨收纳两种外观。",
     "features": [
-      "球形三摄云台",
-      "折叠机臂",
-      "避障传感器"
+      "哈苏三摄影像系统",
+      "球形云台",
+      "反折机臂与收纳桨叶"
     ],
     "source": "https://www.dji.com/cn/mavic-4-pro",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/979ab68fd602bd3440fc4fb12f3ea38e@640*640.png",

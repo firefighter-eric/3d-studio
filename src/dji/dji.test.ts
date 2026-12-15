@@ -23,6 +23,33 @@ test('DJI collection keeps the newest selected generation in each product line',
 })
 
 
+// DJI quotes some airframe dimensions with the propellers removed.
+// Check the actual decoded positions, excluding both blades and retainers.
+// Each dimension is in millimetres, in the viewer's X,Y,Z order.
+function checkAirframe(scene: import('@gltf-transform/core').Scene, expected: number[], label: string) {
+  const removable = new Set(['Composite blade', 'Orange safety tip', 'Propeller retainer', 'Hub paint'])
+  const lo = new Vector3(Infinity, Infinity, Infinity)
+  const hi = new Vector3(-Infinity, -Infinity, -Infinity)
+  const p = new Vector3()
+  scene.traverse(node => {
+    const world = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (removable.has(prim.getMaterial()?.getName() ?? '')) continue
+      const positions = prim.getAttribute('POSITION')!.getArray()!
+      for (let i = 0; i < positions.length; i += 3) {
+        p.fromArray(positions, i).applyMatrix4(world)
+        lo.min(p)
+        hi.max(p)
+      }
+    }
+  })
+  const size = hi.sub(lo).multiplyScalar(1000).toArray()
+  assert.equal(expected.length, 3)
+  for (const [i, mm] of expected.entries()) {
+    assert.ok(Math.abs(size[i] - mm) < .2, `${label} bare airframe axis ${i} is ${size[i]}, expected ${mm} mm`)
+  }
+}
+
 // Probe the decoded model from below. A solid plate over the USB-C well
 // preserves its outside dimensions but hides the carrier and both pad rows.
 function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
@@ -93,6 +120,11 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
         assert.equal(target?.length, 3, product.name + ' lacks a reference envelope')
         for (const [i, mm] of target.entries()) {
           assert.ok(Math.abs(info.dimensions[i] * 1000 - mm) < .15, product.name + ' changed envelope')
+        }
+        if ('airframeMm' in study) {
+          const reference = (study.airframeMm as Record<string, number[]>)[variant.key]
+          assert.ok(reference, product.name + ' missing bare airframe dimensions')
+          checkAirframe(root.getDefaultScene()!, reference, product.name + ' ' + variant.key)
         }
         const names = new Set(root.listMaterials().map(m => m.getName()))
         for (const landmark of study.landmarks) assert.ok(names.has(landmark), product.name + ' lost ' + landmark)
