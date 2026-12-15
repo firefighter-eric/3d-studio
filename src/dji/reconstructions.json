@@ -78,5 +78,15 @@
     "airframeMm": { "default": [325.47, 106, 266.11], "folded": [100.63, 89.17, 214.19] },
     "landmarks": ["Air dual lens frame", "Forward rangefinder", "Main objective", "Air orange", "Composite blade"],
     "optics": 8
+  },
+  "mini-5-pro": {
+    "specs": "https://www.dji.com/cn/mini-5-pro/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/mini_5_pro/UM/DJI_Mini_5_Pro_User_Manual_zh-cn.pdf#page=13",
+    "reference": "折叠不含桨 157 × 95 × 68 mm。官网展开含桨 304 × 380 × 91 mm，未注明桨叶角度。按 6 英寸桨的旋转范围估算长宽，网页静止姿态约 259 × 314 × 91 mm。折叠关节、脚架、支架及格栅按图近似。",
+    "boundsMm": { "default": [313.73, 91, 259.25], "folded": [95, 74.33, 157] },
+    "airframeMm": { "default": [255.51, 76.07, 170.39], "folded": [95, 68, 157] },
+    "optics": 7,
+    "landmarks": ["Mini filter frame", "Mini front glass", "Main objective", "Composite blade", "Orange safety tip"],
+    "propeller": "https://store.dji.com/product/dji-mini-5-propellers"
   }
 }

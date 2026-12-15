@@ -169,7 +169,7 @@ def blade(at,angle,span,hand,width,rest=False,lift=0,marks=.036,style=0):
 
 
 def rotor(at,r,side,front,heading,length,width,folded=False,flip=False,tip=.036,
-          restHeading=None,lean=0,lift=0,style=0,body='wing'):
+          restHeading=None,lean=0,lift=0,style=0,body='wing',bridge=False):
     """Assembly origin is the ledge under the dark bell. Preserve that datum
     when the complete front arm flips over for the storage pose."""
     group('Rotor station',at,Matrix.Rotation(radians(lean),3,'Y') @
@@ -203,14 +203,25 @@ def rotor(at,r,side,front,heading,length,width,folded=False,flip=False,tip=.036,
         disc('Fold pin',root,r*.209,r*.367,m['cap'],T,r*.04,46)
     # Propeller cap has a separate finish so the physical envelope can also
     # be measured with the propellers excluded, as in the product specs.
-    disc('Hub',(0,0,r*1.713),r*.829,r*.142,m['cap'],T,r*.052,76)
-    disc('Dome',(0,0,r*1.781),r*.548,r*.11,m['cap'],T,r*.047,72)
-    for i in (-1,1):
-        a=radians(heading+90*i)
-        group('Hub index',zero,Matrix.Rotation(a,3,'Z'))
-        arc=[(r*.64*cos(j*.05),r*.64*sin(j*.05),r*1.785) for j in range(-7,8)]
-        seam('Index',arc,.045*r,'tip' if hand>0 else 'mark')
+    if bridge:
+        group('Bridge',zero,Matrix.Rotation(radians(heading),3,'Z'))
+        panel('Hub',(0,0,1.738*r),1.932*r,.611*r,.299*r,.195*r,m['cap'],r*.077,T)
+        panel('Hub recess',(0,0,1.83*r),1.828*r,.467*r,.231*r,.043*r,m['prop'],r*.02,T)
+        for i in (-1,1):
+            disc('Hub screw',(i*.641*r,0,1.851*r),.151*r,r*.048,m['mark'],T,r*.019,38)
+            disc('Hub socket',(i*.641*r,0,1.875*r),.089*r,r*.012,m['prop'],T,0,6)
+            if hand>0:
+                ring('Index',(i*.641*r,0,1.86*r),.186*r,.144*r,.035*r,m['tip'],T,.009*r,36)
         end()
+    else:
+        disc('Hub',(0,0,r*1.713),r*.829,r*.142,m['cap'],T,r*.052,76)
+        disc('Dome',(0,0,r*1.781),r*.548,r*.11,m['cap'],T,r*.047,72)
+        for i in (-1,1):
+            a=radians(heading+90*i)
+            group('Hub index',zero,Matrix.Rotation(a,3,'Z'))
+            arc=[(r*.64*cos(j*.05),r*.64*sin(j*.05),r*1.785) for j in range(-7,8)]
+            seam('Index',arc,.045*r,'tip' if hand>0 else 'mark')
+            end()
     if not front:
         panel('Rear beacon',(0,-.992*r,-.522*r),1.04*r,.419*r,.197*r,.195*r,m['rim'],.07*r)
         panel('Diffuser',(0,-1.075*r,-.522*r),.937*r,.318*r,.147*r,.181*r,m['indicator'],.063*r)
