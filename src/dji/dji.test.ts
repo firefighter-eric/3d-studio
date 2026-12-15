@@ -120,6 +120,31 @@ function checkOptics(scene: import('@gltf-transform/core').Scene, expected: numb
   })
 }
 
+// The Neo's camera is exposed from above as well as from the front.
+// A complete roof over the gimbal can still pass a forward optical test.
+function checkNeoOpening(scene: import('@gltf-transform/core').Scene) {
+  const ray = new Ray(new Vector3(0, .05, .058), new Vector3(0, -1, 0))
+  const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
+  let first = -Infinity, surface = ''
+  scene.traverse(node => {
+    const matrix = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      const pos = prim.getAttribute('POSITION')!.getArray()!, idx = prim.getIndices()!.getArray()!
+      for (let j = 0; j < idx.length; j += 3) {
+        a.fromArray(pos, idx[j]*3).applyMatrix4(matrix)
+        b.fromArray(pos, idx[j+1]*3).applyMatrix4(matrix)
+        c.fromArray(pos, idx[j+2]*3).applyMatrix4(matrix)
+        if (ray.intersectTriangle(a, b, c, false, hit) && hit.y > first) {
+          first = hit.y
+          surface = prim.getMaterial()?.getName() ?? ''
+        }
+      }
+    }
+  })
+  assert.equal(surface, 'Camera face', 'Neo 2 upper camera opening is blocked')
+  assert.ok(first > .025 && first < .029, 'Neo 2 camera height changed')
+}
+
 // Probe the decoded model from below. A solid plate over the USB-C well
 // preserves its outside dimensions but hides the carrier and both pad rows.
 function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
@@ -166,6 +191,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(json.images.every((image: { uri?: string }) => !image.uri), `${product.name}: external image`)
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
+      if (product.slug === 'neo-2') checkNeoOpening(scene)
       if (product.slug === 'mini-5-pro' && variant.key === 'default') checkMiniSweep(scene)
       const bounds = getBounds(scene)
       assert.ok(Math.abs(bounds.min[1]) < .0001, `${product.name}: model must rest at ground level`)

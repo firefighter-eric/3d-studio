@@ -206,11 +206,11 @@
     "category": "无人机",
     "family": "guarded",
     "quality": "reconstructed",
-    "description": "掌上起降的跟拍伙伴",
+    "description": "带全包桨保的紧凑型跟拍机。标准版机身保留非对称前窗、双环护罩和底部支撑结构。",
     "features": [
-      "桨叶保护罩",
-      "前置镜头",
-      "小型机身"
+      "双环桨叶保护罩",
+      "前置显示屏和激光雷达窗",
+      "上下单目视觉镜头"
     ],
     "source": "https://www.dji.com/cn/neo-2",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/c108f7561fdb680e96523c11e959c1cf@640*640.png",

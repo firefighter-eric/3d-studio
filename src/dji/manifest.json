@@ -214,20 +214,20 @@
   "dji-neo-2": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/neo-2-default.glb",
-        "bytes": 222704,
-        "triangles": 110030,
-        "meshes": 59,
-        "textures": 1,
+        "bytes": 2475828,
+        "triangles": 528498,
+        "meshes": 27,
+        "textures": 3,
         "dimensions": [
-          0.15030059051513672,
-          0.03143287014961243,
-          0.14830059051513672
+          0.17100000381469727,
+          0.040998589247465134,
+          0.14699144661426544
         ],
-        "sha256": "983f94fc1fed81532a59fc3db4d7b0b71c136a5db5edaeb4f1fccc969784b85f"
+        "sha256": "b51adacfba2ace56d3f4a2d78af0b47a45fc04c592773652745e30af44ec287b"
       }
     }
   },
