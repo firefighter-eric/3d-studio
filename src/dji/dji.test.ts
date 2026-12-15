@@ -137,6 +137,45 @@ function checkOptics(scene: import('@gltf-transform/core').Scene, expected: numb
   })
 }
 
+// In the manual's plan view the top bridge replaces one carbon spoke.
+// In profile, both rows slope down towards the gap between the guards.
+function checkFlipGuards(scene: import('@gltf-transform/core').Scene) {
+  const guards = Array.from({ length: 4 }, () => ({
+    upper: new Set<number>(), lower: new Set<number>(), inner: -Infinity, outer: -Infinity,
+  }))
+  const point = new Vector3()
+  scene.traverse(node => {
+    const matrix = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (prim.getMaterial()?.getName() !== 'Flip carbon ribs') continue
+      const xyz = prim.getAttribute('POSITION')!.getArray()!
+      for (let i = 0; i < xyz.length; i += 3) {
+        point.fromArray(xyz, i).applyMatrix4(matrix).multiplyScalar(1000)
+        const front = point.z > 0
+        const guard = guards[Number(point.x > 0) + 2 * Number(front)]
+        const dx = (front ? 82.54 : 59.84) - Math.abs(point.x)
+        const dz = (front ? 59.1 : -59.1) - point.z
+        if (Math.hypot(dx, dz) < 52) continue
+        const upper = point.y > 27
+        const phase = front ? 21 : (upper ? -34 : -36)
+        const slot = (Math.atan2(dz, dx) * 180 / Math.PI - phase) / 22.5
+        assert.ok(Math.abs(slot - Math.round(slot)) < .07, 'Flip spoke alignment')
+        const row = upper ? guard.upper : guard.lower
+        row.add((16 + Math.round(slot)) % 16)
+        if (Math.abs(point.z) < 10) guard.inner = Math.max(guard.inner, point.y)
+        if (Math.abs(point.z) > 108) guard.outer = Math.max(guard.outer, point.y)
+      }
+    }
+  })
+  for (const guard of guards) {
+    assert.equal(guard.lower.size, 16, 'Flip lower spoke count')
+    assert.equal(guard.upper.size, 15, 'Flip upper spoke count')
+    assert.ok(!guard.upper.has(0), 'Flip spoke crosses the bridge')
+    const rise = guard.outer - guard.inner
+    assert.ok(rise > 3.5 && rise < 5.5, 'Flip outer edge should sit higher than the inner edge')
+  }
+}
+
 // Four separate tips must reach the stated 83.1 mm diameter. The
 // manufacturer's front view shows one blade nearly edge-on.
 function checkAvataProps(scene: import('@gltf-transform/core').Scene) {
@@ -307,6 +346,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       if (product.slug === '360-2') checkPanoramicShoe(scene)
       if (product.slug === 'rs-5') checkRS5Mount(scene)
       if (product.family === 'mic') checkMicDock(scene, product.slug === 'mic-mini-2s')
+      if (product.slug === 'flip') checkFlipGuards(scene)
       if (product.slug === 'neo-2') checkNeoOpening(scene)
       if (product.slug === 'avata-360') checkAvataProps(scene)
       if (product.slug === 'mini-5-pro' && variant.key === 'default') checkMiniSweep(scene)
