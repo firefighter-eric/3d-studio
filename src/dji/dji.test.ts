@@ -50,6 +50,52 @@ function checkAirframe(scene: import('@gltf-transform/core').Scene, expected: nu
   }
 }
 
+// The circular lens caps use radial UVs, with one vertex at the optical
+// centre. Probe outwards on the decoded mesh, where a solid fairing can
+// otherwise obscure the lens while bounds and material tests still pass.
+function checkOptics(scene: import('@gltf-transform/core').Scene, expected: number, label: string) {
+  const glass = new Set(['Curved sensor glass', 'Main objective', 'Hasselblad glass'])
+  const housings = new Set(['Moulded upper shell', 'Lower case', 'Folding arm finish',
+    'Air dual lens frame', 'Gimbal cladding', 'Camera face', 'Infinity grey'])
+  const probes: Ray[] = []
+  scene.traverse(node => {
+    const world = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (!glass.has(prim.getMaterial()?.getName() ?? '')) continue
+      const positions = prim.getAttribute('POSITION')!.getArray()!
+      const normals = prim.getAttribute('NORMAL')!.getArray()!
+      const uv = prim.getAttribute('TEXCOORD_0')!.getArray()!
+      for (let i = 0; i < uv.length; i += 2) {
+        if (Math.abs(uv[i] - .5) + Math.abs(uv[i+1] - .5) > .003) continue
+        const centre = new Vector3().fromArray(positions, i/2*3).applyMatrix4(world)
+        const axis = new Vector3().fromArray(normals, i/2*3).transformDirection(world)
+        probes.push(new Ray(centre.addScaledVector(axis, .00008), axis))
+      }
+    }
+  })
+  assert.equal(probes.length, expected, label + ' lens centres')
+  const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
+  scene.traverse(node => {
+    const world = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      const name = prim.getMaterial()?.getName() ?? ''
+      if (!housings.has(name)) continue
+      const positions = prim.getAttribute('POSITION')!.getArray()!
+      const indices = prim.getIndices()!.getArray()!
+      for (let j = 0; j < indices.length; j += 3) {
+        a.fromArray(positions, indices[j]*3).applyMatrix4(world)
+        b.fromArray(positions, indices[j+1]*3).applyMatrix4(world)
+        c.fromArray(positions, indices[j+2]*3).applyMatrix4(world)
+        for (const ray of probes) {
+          if (ray.intersectTriangle(a, b, c, false, hit) && ray.origin.distanceTo(hit) < .01) {
+            assert.fail(`${label} has a lens behind ${name} near ${ray.origin.toArray()}`)
+          }
+        }
+      }
+    }
+  })
+}
+
 // Probe the decoded model from below. A solid plate over the USB-C well
 // preserves its outside dimensions but hides the carrier and both pad rows.
 function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
@@ -120,6 +166,10 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
         assert.equal(target?.length, 3, product.name + ' lacks a reference envelope')
         for (const [i, mm] of target.entries()) {
           assert.ok(Math.abs(info.dimensions[i] * 1000 - mm) < .15, product.name + ' changed envelope')
+        }
+        if ('optics' in study) {
+          assert.ok(typeof study.optics === 'number' && study.optics > 0)
+          checkOptics(scene, study.optics, product.name + ' ' + variant.key)
         }
         if ('airframeMm' in study) {
           const reference = (study.airframeMm as Record<string, number[]>)[variant.key]

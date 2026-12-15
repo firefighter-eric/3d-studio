@@ -13,7 +13,7 @@
 | Osmo 相机 | [Osmo 360 II](https://www.dji.com/cn/360-2) | Blender MCP 外观重建，双面球冠镜片、触屏、背部卡槽与底部快拆座 |
 | Osmo 相机 | [Osmo Nano](https://www.dji.com/cn/nano) | Blender MCP 外观重建，横置相机、卡扣与屏幕底座扬声器 |
 | 无人机 | [DJI Mavic 4 Pro](https://www.dji.com/cn/mavic-4-pro) | Blender MCP 外观重建，球形三摄影像云台、上视及下视镜组、收展机臂和桨叶 |
-| 无人机 | [DJI Air 3S](https://www.dji.com/cn/air-3s) | 外观近似重建；展开 / 折叠 |
+| 无人机 | [DJI Air 3S](https://www.dji.com/cn/air-3s) | Blender MCP 外观重建，梯形前窗、竖排双摄云台、下视模组与折叠机臂 |
 | 无人机 | [DJI Mini 5 Pro](https://www.dji.com/cn/mini-5-pro) | 外观近似重建；展开 / 折叠 |
 | 无人机 | [DJI Flip](https://www.dji.com/cn/flip) | 外观近似重建 |
 | 无人机 | [DJI Neo 2](https://www.dji.com/cn/neo-2) | 外观近似重建 |

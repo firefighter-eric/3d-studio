@@ -128,33 +128,33 @@
   "dji-air-3s": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/air-3s-default.glb",
-        "bytes": 274600,
-        "triangles": 111838,
-        "meshes": 81,
-        "textures": 1,
+        "bytes": 2201304,
+        "triangles": 547948,
+        "meshes": 32,
+        "textures": 3,
         "dimensions": [
-          0.33859033198219246,
-          0.06879902981081042,
-          0.3319003748252037
+          0.4259004592895508,
+          0.127163827419281,
+          0.4158792793750763
         ],
-        "sha256": "337172d0e3ab8f4568fcdf4879c0374e4161e1b7646abbcd3ab4a8704c805ae3"
+        "sha256": "9365209c20247eeb3f47a6bbd5170dc0d54dcab0b2d0c7f69c843e39c25c85d2"
       },
       "folded": {
         "file": "/models/dji/air-3s-folded.glb",
-        "bytes": 274640,
-        "triangles": 111838,
-        "meshes": 81,
-        "textures": 1,
+        "bytes": 2237048,
+        "triangles": 547948,
+        "meshes": 32,
+        "textures": 3,
         "dimensions": [
-          0.2256394484667572,
-          0.06983902981081042,
-          0.15601908851514304
+          0.10062533617019653,
+          0.09501223545521498,
+          0.2142046940088745
         ],
-        "sha256": "8ebd3b269e6487e7b908f2025867455de903740addcaed809c4f6cc5a635f205"
+        "sha256": "b5933ee6a4e0dc37efdfdc6b71492b8480e4366d5afe074a487c4e29ed6e9fba"
       }
     }
   },
