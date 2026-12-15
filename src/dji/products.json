@@ -333,11 +333,11 @@
     "category": "稳定器",
     "family": "rs",
     "quality": "reconstructed",
-    "description": "专业相机稳定器",
+    "description": "装有智能追踪模块和快开三脚架的相机稳定器，快装板空载。",
     "features": [
-      "三轴锁扣",
-      "快装板",
-      "握柄显示屏"
+      "电控手提转接手柄",
+      "增强追踪模块",
+      "快装板与三脚架"
     ],
     "source": "https://www.dji.com/cn/rs-5",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/02292f279b97ceed1a8c97bda26b0d63@640*640.png",

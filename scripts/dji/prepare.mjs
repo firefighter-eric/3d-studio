@@ -9,7 +9,8 @@ const slug = process.argv[2]
 const product = catalog.find(p => p.slug === slug && p.quality === 'reconstructed')
 if (!product) throw new Error('Expected a reconstructed DJI slug')
 const read = name => readFile('scripts/dji/'+name+'.py','utf8')
-const parts = product.family === 'mic' ? ['soundcase'] : []
+const libraries = { mic: ['soundcase'], rs: ['cinema'], cinema: ['cinema'] }
+const parts = libraries[product.family] ?? []
 const code = (await Promise.all(['workshop', ...parts, 'models/'+slug, 'master'].map(read))).join('\n')
 for(const variant of product.variants) {
   const target = resolve('output/dji', slug+'-'+variant.key)
