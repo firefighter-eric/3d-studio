@@ -101,7 +101,7 @@
   "flip": {
     "specs": "https://www.dji.com/cn/flip/specs",
     "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/dji_flip/UM/DJI_Flip_User_Manual_zh-cn.pdf#page=14",
-    "reference": "按展开尺寸 233 × 280 × 79 mm 和手册第 14 至 15 页校对。辐条截面、机臂关节、相机吊架与图标均按外观近似，展示静止展开姿态。",
+    "reference": "按展开尺寸 233 × 280 × 79 mm 和手册第 14 至 15 页校对。前后护圈相向下倾，每层有 16 个辐位，上层一处为承力桥。倾角、辐条截面、静止桨位、折叠关节和吊架间隙按图估算。",
     "boundsMm": { "default": [280, 79, 233] },
     "airframeMm": { "default": [280, 79, 233] },
     "optics": 2,

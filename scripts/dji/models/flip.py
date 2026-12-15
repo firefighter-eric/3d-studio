@@ -45,52 +45,68 @@ def flip_hub(side,front):
 
 
 def flip_guard(side,front):
-    p=Vector((side*(82.4 if front else 59.33),-59.005 if front else 58.866,29.61 if front else 27.91))
-    tilt=Matrix.Rotation(radians(-4.12 if front else -.79),3,'X')
-    angle=radians(26.02 if front else -33.16)
+    # Reprojected from the plan and both profiles on pp. 14–15. The rims
+    # slope down towards one another. Keep the 280 × 233 mm envelope
+    # measured at the outer tangent of the rolled rim.
+    pitch=radians(-2.64 if front else 2.21)
+    reach=57.44*cos(pitch)+.51*abs(sin(pitch))
+    p=Vector((side*(82.54 if front else 59.84),
+              (reach-116.5) if front else (116.5-reach),27.07 if front else 26.31))
+    tilt=Matrix.Rotation(pitch,3,'X')
+    angle=radians(20.98 if front else -33.67)
     if side>0:
         angle=pi-angle
     group('Fore cage' if front else 'Aft cage',p,tilt)
-    lathe('Rolled guard',zero,[(55.19,-6.21),(55.94,-5.98),(56.76,-4.94),
-          (57.22,-3.64),(57.48,-2.27),(57.58,-.62),(57.6,2.83),
-          (57.56,4.92),(57.37,5.74),(56.91,6.11),(56.27,6.22),
-          (55.21,6.21),(54.87,5.91),(54.81,5.18),(54.69,-4.96),(54.77,-5.94)],
+    lathe('Rolled guard',zero,[(54.96,-5.37),(55.32,-5.34),(55.91,-5.04),(56.62,-4.34),
+          (57.11,-3.17),(57.35,-1.93),(57.44,-.51),(57.46,2.83),
+          (57.42,4.92),(57.24,5.61),(56.81,5.94),(56.13,6.09),
+          (55.03,6.08),(54.73,5.79),(54.64,5.14),(54.55,-4.89),(54.65,-5.21)],
           m['rimWhite'],T,304)
-    ring('Rim split',(0,0,4.94),57.59,57.31,.173,m['join'],T,.047,256)
+    ring('Rim split',(0,0,4.94),57.45,57.17,.173,m['join'],T,.047,256)
     flip_hub(side,front)
     for i in range(16):
         az=angle+tau*i/16
         for upper in (True,False):
-            z=1 if upper else -1
-            group('Spoke',zero,Matrix.Rotation(az if upper else az-side*.056,3,'Z'))
+            # The lower layer lines up with the front bridge, while the
+            # rear anchor row is staggered slightly around the rim.
+            phase=az if upper else az+side*radians(.41 if front else 2.31)
+            z=5.67 if upper else -5.19
+            group('Spoke',zero,Matrix.Rotation(phase,3,'Z'))
             if not upper or i!=0:
                 # Small moulded anchors cradle the ends of each carbon rod.
-                disc('Carbon strut',(31.86,0,z*5.88),.433,45.74,m['carbon'],R,0,16)
-                disc('Spoke collar',(10.12,0,z*5.88),.961,2.78,m['lower'],R,.21,20)
-                panel('Rim anchor',(54.84,0,z*5.73),4.74,1.91,.83,2.41,m['rimWhite'],
-                      .63,T,steps=4,bevel=3)
+                disc('Carbon strut',(31.86,0,z),.422,45.74,m['carbon'],R,0,16)
+                disc('Spoke collar',(10.12,0,z),.887,2.78,m['lower'],R,.21,20)
+                panel('Rim socket',(54.5,0,z),4.54,2.36,.84,2.89,m['rimWhite'],
+                      .69,T if upper else D,steps=5,bevel=3)
+                disc('Spoke ferrule',(53.29,0,z),.736,2.12,m['rimWhite'],R,.18,20)
+                if not upper:
+                    panel('Underside lug',(55.11,0,-5.63),3.15,4.09,.91,2.27,
+                          m['rimWhite'],.67,D,steps=5,bevel=3)
             else:
                 stations=[(0,4.91,2.26,.64,0,0),(.1,5.11,2.41,.5,0,0),
                           (.59,4.91,2.94,.56,0,.21),(.84,4.74,3.31,.46,0,.23),
                           (.94,5.7,3.95,.39,0,.29),(1,7.29,4.54,.42,0,.33)]
-                tapered_arm((7.32,0,6.57),(56.72,0,5.91),stations,'shell','Bridge',48)
-                panel('Index',(32.82,0,8.02),.26,4.82,.11,.54,m['join'],.09,T,steps=4)
+                tapered_arm((7.32,0,6.14),(56.72,0,5.14),stations,'shell','Bridge',48)
+                panel('Index',(32.82,0,7.44),.26,4.82,.11,.54,m['join'],.09,T,steps=4)
             end()
     end()
     mount=p+tilt @ Vector((55.46*cos(angle),55.46*sin(angle),5.08))
-    pivot=Vector((side*(22.74 if front else 13.25),-31.26 if front else 27.97,36.67 if front else 32.53))
+    # Keep both pivots inboard of the guard. Only the short joint
+    # crosses the edge of the ring to meet the structural spoke.
+    pivot=Vector((side*(23.91 if front else 8.37),-30.46 if front else 17.43,34.02))
+    length=12.46 if front else 10.91
     group('Folding hinge',pivot)
-    disc('Hinge barrel',zero,5.66,15.81,m['lower'],B,.92,81)
-    disc('Pivot shell',zero,5.85,12.91,m['wing'],B,.67,92)
+    disc('Hinge barrel',zero,5.66,length,m['lower'],B,.92,81)
+    disc('Pivot shell',zero,5.85,length-2.9,m['wing'],B,.67,92)
     for k in (-1,1):
-        fastener((0,k*7.93,0),(0,k,0),1.43,'edge')
+        fastener((0,k*(length*.5+.025),0),(0,k,0),1.43,'edge')
     end()
     tapered_arm(mount,pivot,[(0,8.67,5.81,.46,0,0),(.26,8.23,6.12,.41,0,.39),
               (.71,10.46,8.64,.44,0,.44),(1,12.78,9.61,.63,0,0)],'wing','Joint',52)
     if front:
         # The two feet are staggered along the circumference, visible in
         # the underside drawing. The pads still sit on one ground plane.
-        phi=radians(-55.63 if side>0 else 212.81)
+        phi=radians(-54.5 if side>0 else 213.17)
         direction=Vector((cos(phi),sin(phi),0))
         floor=p+direction*56.52
         group('Guard foot',(floor.x,floor.y,0),Matrix.Rotation(phi,3,'Z'))
@@ -101,7 +117,7 @@ def flip_guard(side,front):
             (25.12,8.53,12.76,3.47,1.98),(26.49,10.2,13.38,2.76,2.04),
             (35.81,10.32,13.62,2.77,2.11),(38.41,10.13,13.64,2.64,2.23),
             (39.01,9.56,12.94,2.56,2.18)]:
-            rows.append([(x+u,v,z*(.971 if side<0 else 1)) for u,v in outline(w,h,r,12)])
+            rows.append([(x+u,v,z*(.872 if side<0 else .895)) for u,v in outline(w,h,r,12)])
         sections('Foot',rows,m['rimWhite'])
         panel('Traction pad',(3.96,0,.37),5.26,8.86,1.41,.74,m['lower'],.29,D)
         end()
@@ -148,6 +164,10 @@ def upper_body():
         rake=4.04*max(0,min(1,(-y-49)/19))
         rows.append(flip_row(y,w,lo,hi,t,r,rake))
     lid=sections('Sloping roof',rows,m['shell'])
+    # The yaw bearing is recessed into the nose. The cavity continues
+    # through the lower tray and clears the yoke behind the pitch motors.
+    recess(lid,panel('Gimbal pocket',(0,-51.33,32.5),39.92,45.99,4.67,
+                     52.46,m['gap'],1.53))
     seam('Battery joint',flip_row(-12.89,*profile(crown,-12.89)),.17,'join',True)
     for side in (-1,1):
         path=[]
@@ -227,15 +247,15 @@ def flip_underside():
         (59.73,24.72,44.23,47.54,50.31,.53,.57),
         (60.61,22.73,47.16,48.59,49.78,.47,.45)]
     shell=skin('Lower tray',table,m['lower'],5,166)
-    recess(shell,panel('Camera swing',(0,-52.13,30.36),39.44,48.11,7.11,50.71,m['black'],2.64))
-    panel('Bay back',(0,-27.95,37.44),36.37,21.6,4.27,5.94,m['gimbal'],1.13)
+    recess(shell,panel('Camera swing',(0,-52.13,30.36),39.44,51.52,5.41,52.7,m['black'],1.73))
+    panel('Bay back',(0,-26.51,37.44),36.37,20.32,4.27,3.41,m['gimbal'],1.13)
     for side in (-1,1):
         p,n=survey(table,side*19.61,39.63,True)
         fastener(p,n,1.37)
         p,n=survey(table,side*23.91,-16.14,True)
         fastener(p,n,1.36)
         panel('Wing cheek',(side*20.79,-31.66,39.87),5.92,22.36,2.79,14.7,m['wing'],2.47,T)
-        panel('Socket cover',(side*11.81,26.62,33.76),7.11,25.63,3.42,8.71,m['wing'],2.91,T)
+        panel('Socket cover',(side*8.64,16.72,33.76),7.11,16.39,3.42,8.71,m['wing'],2.91,T)
     group('Imaging plate',(0,-12.56,26.82))
     panel('Window frame',zero,21.37,7.36,3.54,2.12,m['wing'],.94,D)
     for side in (-1,1):
@@ -283,7 +303,7 @@ def flip_underside():
 
 
 def flip_camera():
-    group('Gimbal',(0,-52.91,33.91),Matrix.Diagonal((1.09,1.049,1.087)))
+    group('Gimbal',(0,-53.76,32.17),Matrix.Diagonal((1.127,1.049,1.118)))
     pod=[
         (-15.62,7.74,-7.68,0,7.78,.41,.41),
         (-14.39,8.66,-8.54,0,8.67,.43,.46),
@@ -324,12 +344,12 @@ def flip_camera():
 
 def model(variant):
     airframe_finish('e2e2e4','d3d4d6','d9dadb','35363b')
-    m['gimbal']=paint('Flip suspension','55565b',.42,.17,.13)
-    m['gimbal2']=paint('Flip camera','55575b',.417,.15,.109)
+    m['gimbal']=paint('Flip suspension','65666b',.42,.17,.13)
+    m['gimbal2']=paint('Flip camera','68696c',.417,.15,.109)
     m['rimWhite']=paint('Flip rolled guard','e6e6e7',.474,.075,.112)
     m['carbon']=paint('Flip carbon ribs','454648',.439,.342,.13)
     m['join']=paint('Guard parting line','a5a6a9',.458,.135)
-    m['filter']=paint('Flip camera hood','525356',.359,.347,.093)
+    m['filter']=paint('Flip camera hood','616265',.359,.347,.093)
     m['glaze']=paint('Flip front visor','18191b',.189,.083,coat=.41)
     m['lcd']=paint('Mode indicators','48cc51',.319,.086,glow=.38)
     m['index']=paint('Latch index','f78429',.387,.108)
