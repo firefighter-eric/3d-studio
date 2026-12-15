@@ -339,3 +339,29 @@ def jack(at, axis, depth, outside=4.25):
                 k = j*4+i
                 faces.append((k-4, k, k+1, k-3))
     mesh('1/4-20 helix', verts, faces, m['steel'])
+
+
+def span_panel(name, start, stop, width, depth, radius, mat, edge=.32, axis=F):
+    """Swept link with endpoints in the panel plane. Include rounded tips."""
+    a, b = Vector(start), Vector(stop)
+    delta = frame(axis).transposed() @ (b-a)
+    assert abs(delta.z) < .001
+    return panel(name, (a+b)/2, width, delta.length+radius*2, radius,
+                 depth, mat, edge, axis, atan2(-delta.x, delta.y)*180/pi)
+
+
+def usb_c(shell, at, axis, roll=0, inset=3.5):
+    # Chamfered slot and a fully recessed island. Both rows stay visible at grazing angles.
+    c, n, basis = Vector(at), Vector(axis), frame(axis, roll)
+    recess(shell, panel('USB-C opening', c-n*(inset*.5-.25), 9.24,3.43,1.69,
+                        inset+.58,m['gap'],.19,axis,roll,steps=11))
+    for depth,w,h,corner,mat in [(inset-.25,9.17,3.36,1.66,m['steel']),
+                                  (inset-.49,8.55,2.77,1.36,m['gap']),
+                                  (inset-.98,6.7,.78,.35,m['alloy'])]:
+        panel('Type C',c-n*(inset-depth*.5),w,h,corner,depth,mat,.08,axis,roll)
+    group('Data and power pads',c,basis)
+    for i in range(12):
+        for sign in (-1,1):
+            panel('USB pad',((i-5.5)*.5,sign*.394,-1.94),
+                  .22,1.35,.085,.037,m['gold'],.012,(0,sign,0),steps=3,bevel=1)
+    end()
