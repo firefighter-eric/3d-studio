@@ -233,6 +233,43 @@ function checkPanoramicShoe(scene: import('@gltf-transform/core').Scene) {
   }
 }
 
+// Cast through both gold parts of each spring contact in the shipped mesh.
+// USB-C and expansion pins also use the Contact material, away from the wells.
+function checkMicDock(scene: import('@gltf-transform/core').Scene, mini: boolean) {
+  const centreZ = mini ? 18.946 : 18.814
+  const [tx, ty, rx, ry] = mini ? [34.24, 0, 11.62, 2.75] : [35.1, .285, 14.46, 1.64]
+  const probes: {ray: Ray, crossings: number[]}[] = []
+  for (const x of [-tx, tx, rx]) {
+    for (const dx of [-1.05, 1.05]) {
+      for (const dy of x === rx ? [-1.05, 1.05] : [-2.16, 0, 2.16]) {
+        const origin = new Vector3(x + dx, 16.6, centreZ - (x === rx ? ry : ty) - dy)
+        probes.push({ray: new Ray(origin, new Vector3(0, 1, 0)), crossings: []})
+      }
+    }
+  }
+  const a = new Vector3(), b = new Vector3(), c = new Vector3(), hit = new Vector3()
+  scene.traverse(node => {
+    const matrix = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (prim.getMaterial()?.getName() !== 'Contact') continue
+      const pos = prim.getAttribute('POSITION')!.getArray()!, idx = prim.getIndices()!.getArray()!
+      for (let j = 0; j < idx.length; j += 3) {
+        a.fromArray(pos, idx[j]*3).applyMatrix4(matrix).multiplyScalar(1000)
+        b.fromArray(pos, idx[j+1]*3).applyMatrix4(matrix).multiplyScalar(1000)
+        c.fromArray(pos, idx[j+2]*3).applyMatrix4(matrix).multiplyScalar(1000)
+        for (const probe of probes) {
+          if (probe.ray.intersectTriangle(a, b, c, false, hit) && hit.y < 18) probe.crossings.push(hit.y)
+        }
+      }
+    }
+  })
+  for (const {ray, crossings} of probes) {
+    const levels = crossings.sort((a, b) => a - b).filter((y, i, all) => !i || y - all[i-1] > .003)
+    assert.equal(levels.length, 4, 'missing mic pin or pad near ' + ray.origin.toArray())
+    assert.ok(levels[2] - levels[1] < .04, 'mic contact separation near ' + ray.origin.toArray())
+  }
+}
+
 test('every shipped DJI variant decodes, is self-contained, and agrees with its manifest', async () => {
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule() })
   for (const product of DJI_PRODUCTS) {
@@ -250,6 +287,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
       if (product.slug === '360-2') checkPanoramicShoe(scene)
+      if (product.family === 'mic') checkMicDock(scene, product.slug === 'mic-mini-2s')
       if (product.slug === 'neo-2') checkNeoOpening(scene)
       if (product.slug === 'avata-360') checkAvataProps(scene)
       if (product.slug === 'mini-5-pro' && variant.key === 'default') checkMiniSweep(scene)

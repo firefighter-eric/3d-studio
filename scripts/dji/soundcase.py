@@ -76,7 +76,7 @@ def contact_pad(at,tx):
     end()
 
 
-def sound_case(rx_width, tx_center, pocket_width, opening, color, terminals=None):
+def sound_case(rx_width, tx_center, pocket_width, opening, color, terminals):
     m['case']=paint('Bead blasted case',color,.465,.38,.24)
     m['cap']=paint('Accessory satin','acacaf',.37,.62,.17)
     m['graphite']=paint('Mic liner','333337',.47,.135,.31)
@@ -101,15 +101,10 @@ def sound_case(rx_width, tx_center, pocket_width, opening, color, terminals=None
     for x,w,h in [(-tx_center,pocket_width,30.82),(tx_center,pocket_width,30.82),(0,rx_width,23.58)]:
         recess(tray,panel('Seat',(x,0,25.01),w,h,min(4.44,w*.19),20,m['gap'],1.43,T,steps=11))
         panel('Recess floor',(x,0,15.19),w-.87,h-.9,min(4.47,w*.19),.51,m['gap'],.23,T)
-        if terminals is None:
-            for i in (-1,0,1):
-                disc('Contact',(x+i*1.88,0,15.81),.62,.92,m['gold'],T,.16,32)
-        else:
-            px,py,pz=terminals[0 if x else 1]
-            dock_pins((px if x>=0 else -px,py,pz),bool(x))
-    if terminals:
-        recess(tray,panel('Relief at receiver clip',(0,-11.72,27.1),20.71,4.13,1.16,
-                           16.33,m['gap'],.93,T,steps=7))
+        px,py,pz=terminals[0 if x else 1]
+        dock_pins((px if x>=0 else -px,py,pz),bool(x))
+    recess(tray,panel('Relief at receiver clip',(0,-11.72,27.1),20.71,4.13,1.16,
+                       16.33,m['gap'],.93,T,steps=7))
     for body in (case,tray):
         for p in body.data.polygons:
             if max(abs(v) for v in p.normal)>.99999:
