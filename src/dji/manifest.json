@@ -35,20 +35,20 @@
   "dji-osmo-action-6": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/osmo-action-6-default.glb",
-        "bytes": 188704,
-        "triangles": 30658,
+        "bytes": 877652,
+        "triangles": 207708,
         "meshes": 20,
         "textures": 3,
         "dimensions": [
-          0.07176630039811135,
-          0.0454784725189209,
-          0.04012996817970277
+          0.07280350849032402,
+          0.047199683263897896,
+          0.03311176458373666
         ],
-        "sha256": "060a15aa4133e2b06eabafe38e938383f5ee1e42bbf06b1beaf9a8fc30e4f14e"
+        "sha256": "126f6c8c8f633d8cd1d9ab04df1493da1ba42bbae14ac6b32e3ad0069cc2a740"
       }
     }
   },

@@ -33,11 +33,11 @@
     "category": "Osmo 相机",
     "family": "action",
     "quality": "reconstructed",
-    "description": "记录运动中的每个瞬间",
+    "description": "可变光圈运动相机，双触屏与双向快拆槽。",
     "features": [
-      "圆形镜头框",
+      "滚花保护环",
       "前后双屏",
-      "快拆底座"
+      "双向快拆槽"
     ],
     "source": "https://www.dji.com/cn/osmo-action-6",
     "referenceImage": "https://www-cdn.djiits.com/cms/uploads/30b9ac1cceb0da14a7aeb7b032fe6345@640*640.png",

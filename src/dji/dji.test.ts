@@ -7,7 +7,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 // @ts-expect-error The Draco package does not ship TypeScript declarations.
 import draco3d from 'draco3dgltf'
 import { getBounds } from '@gltf-transform/functions'
-import { DJI_PRODUCTS, djiFile, filterDjiProducts, isDjiId } from './specs'
+import { DJI_PRODUCTS, djiFile, djiReference, filterDjiProducts, isDjiId } from './specs'
 import { assetById, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 
 test('DJI collection keeps the newest selected generation in each product line', () => {
@@ -49,6 +49,28 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(triangles > 15000 && document.getRoot().listMaterials().length >= 2)
       assert.ok(document.getRoot().listTextures().length >= 1)
       assert.equal(document.getRoot().listNodes().find(node => node.getName() === product.id)!.getExtras().engineeringAccuracy, false)
+      const study = djiReference(product.slug)
+      if (study) {
+        const root = document.getRoot()
+        const extras = root.listNodes().find(n => n.getName() === product.id)!.getExtras()
+        assert.equal(product.quality, 'reconstructed')
+        assert.equal(extras.authoring, 'Blender MCP')
+        assert.equal(extras.variant, variant.key)
+        const target = (study.boundsMm as Record<string, number[]>)[variant.key]
+        assert.equal(target?.length, 3, product.name + ' lacks a reference envelope')
+        for (const [i, mm] of target.entries()) {
+          assert.ok(Math.abs(info.dimensions[i] * 1000 - mm) < .15, product.name + ' changed envelope')
+        }
+        const names = new Set(root.listMaterials().map(m => m.getName()))
+        for (const landmark of study.landmarks) assert.ok(names.has(landmark), product.name + ' lost ' + landmark)
+        const draws = root.listMeshes().flatMap(mesh => mesh.listPrimitives())
+        assert.equal(draws.length, info.meshes)
+        assert.ok(draws.some(p => p.getMaterial()?.getNormalTexture()), product.name + ' lost its surface finish')
+        for (const primitive of draws) {
+          if (!primitive.getMaterial()?.getNormalTexture()) continue
+          assert.equal(primitive.getAttribute('TANGENT')?.getCount(), primitive.getAttribute('POSITION')?.getCount())
+        }
+      }
       if (product.quality === 'official') {
         for (const mesh of document.getRoot().listMeshes()) for (const primitive of mesh.listPrimitives()) {
           if (!primitive.getMaterial()?.getNormalTexture()) continue

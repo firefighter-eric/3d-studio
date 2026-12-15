@@ -9,7 +9,7 @@
 | 类别 | 产品 | 模型来源 |
 | --- | --- | --- |
 | Osmo 相机 | [Osmo Pocket 4P](https://www.dji.com/cn/osmo-pocket-4p) | 外观近似重建；横屏 / 竖屏 |
-| Osmo 相机 | [Osmo Action 6](https://www.dji.com/cn/osmo-action-6) | 外观近似重建 |
+| Osmo 相机 | [Osmo Action 6](https://www.dji.com/cn/osmo-action-6) | Blender MCP 外观重建，双屏、滚花镜头环与快拆凹槽 |
 | Osmo 相机 | [Osmo 360 II](https://www.dji.com/cn/360-2) | 外观近似重建 |
 | Osmo 相机 | [Osmo Nano](https://www.dji.com/cn/nano) | 外观近似重建 |
 | 无人机 | [DJI Mavic 4 Pro](https://www.dji.com/cn/mavic-4-pro) | 外观近似重建；展开 / 折叠 |
@@ -34,20 +34,29 @@
 
 另外 16 款依据官方产品照片制作可旋转的三维网格，包含外壳、镜片、云台、按钮、接口、散热孔、旋翼或充电盒等主要外观结构。屏幕与标识贴图由脚本绘制，没有把产品照片贴在平面上冒充模型。由于没有测量数据或多视角扫描，尺寸、曲面与局部结构是外观近似。界面卡片、详情和 GLB 元数据都区分来源，不能将高面数解释为工程精度。
 
-产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 26 个构型约 23.04 MiB，均使用米制坐标、Y 轴向上、底部居中的原点。近似模型按估计比例导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
+产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 26 个构型均使用米制坐标、Y 轴向上、底部居中的原点。近似模型按估计比例导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
 
 ## 导出与预览
 
+[重建清单](../src/dji/reconstructions.json) 记录每款的规格、说明书线稿、近似部位和各构型验收包围盒（毫米，X 宽、Y 高、Z 深）。包围盒是展示姿态下的建模回归基准。含配件或旋翼的外廓不能直接与厂商裸机尺寸等同。参考图片仅用于对照，不随模型分发。
+
+以 [Osmo Action 6](https://www.dji.com/osmo-action-6/specs) 为例，按正面照片标定显示区和光轴，依照[手册第 6 页](https://dl.djicdn.com/downloads/DJI_Osmo_Action_6/UM/1104/DJI_Osmo_Action_6_User_Manual_v1.0_en.pdf#page=6)校对底座和两侧。机身前壳为深度基准。显示内容为自绘示意，镜片内层和锁扣行程为近似。
+
+1. 运行 `node scripts/dji/prepare.mjs osmo-action-6`，生成本地材质及每个构型的独立 Python 脚本。
+2. 将 `output/dji/osmo-action-6-default.py` 的内容交给 Blender MCP 执行。每次在独立场景建模，仅导出该场景的可渲染部件。其他构型分别执行相应脚本。
+3. 运行 `node scripts/dji/archive.mjs osmo-action-6`。独立的 Blender 后台进程按同一脚本保存带可编辑文字、布尔切槽和内嵌材质的 .blend 副本，位于已忽略的 `output/dji/`。可用 `BLENDER_PATH` 指定 Blender。
+4. 运行下列命令处理刚才的 MCP 导出。重复用于其他已重建的型号时替换产品名和构型名。
+
 ```sh
-npm run models:dji
+npm run models:dji -- osmo-action-6
 npm run test:dji
-# 启动 npm run dev 后，使用已安装 Playwright 的环境：
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node scripts/render-dji-previews.mjs
+node scripts/render-dji-previews.mjs osmo-action-6
+blender -b --factory-startup -P scripts/dji/inspect.py -- osmo-action-6 default 13 15 17 -11 29 46
 ```
 
-`scripts/import-dji.ts` 校验官方文件的固定指纹，源文件缓存默认为系统临时目录下的 `3d-studio-dji-sources`，可用 `DJI_SOURCE_CACHE` 覆盖。近似几何由 `src/dji/build.ts` 生成；生成器不进入前端运行包。导出使用 Draco 几何压缩和最高 4K 的高质量 WebP 内嵌纹理，不主动简化曲面。Draco 可能移除零面积三角面，因此统计来自重新解码的交付文件。
+检查脚本末尾六个可选参数依次为特写方位角、仰角、中心 X/Y/Z（Blender 坐标，毫米）和取景宽度（毫米）。正面、背面、灰模、反射和局部特写都从发布用 GLB 渲染。最后在 Chrome 实际检查网页的构型切换、细节和交互。
 
-模型、纹理和 Draco 解码器均由本站提供，运行时不依赖 DJI CDN。库卡片使用真实 GLB 的 600 × 450 WebP 渲染图；进入详情、场景时模型按需加载。离开视图后回收无引用的模型资源，屏幕外的实时预览不保留 WebGL 画布。`DJI_PREVIEW_ORIGIN` 可覆盖预览脚本的默认地址 `http://localhost:5180`。
+官网模型由 `scripts/import-dji.ts` 校验固定指纹，缓存位置可通过 `DJI_SOURCE_CACHE` 覆盖。未列入重建清单的近似模型沿用 `src/dji/build.ts`。不传产品名时会处理全部型号，需要事先准备清单内每款的 MCP 导出。Draco 压缩后重新解码计算统计，纹理使用内嵌 WebP。模型卡片为 600 × 450 的本地 Cycles 渲染图，运行时不依赖 DJI CDN。
 
 ## 验证方法与历史结果
 

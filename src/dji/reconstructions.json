@@ -1,0 +1,9 @@
+{
+  "osmo-action-6": {
+    "specs": "https://www.dji.com/osmo-action-6/specs",
+    "drawing": "https://dl.djicdn.com/downloads/DJI_Osmo_Action_6/UM/1104/DJI_Osmo_Action_6_User_Manual_v1.0_en.pdf#page=6",
+    "reference": "72.8 × 47.2 × 33.1 mm，前屏 1.46 英寸，后屏 2.5 英寸。镜头内部、锁扣深度和屏幕画面为示意。",
+    "boundsMm": { "default": [72.8, 47.2, 33.1] },
+    "landmarks": ["1.46 inch viewfinder", "2.5 inch viewfinder", "Violet green coating", "Graphite weather seal"]
+  }
+}

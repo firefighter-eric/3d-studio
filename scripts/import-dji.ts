@@ -10,6 +10,7 @@ import { dedup, draco, getBounds, join, prune, textureCompress, weld } from '@gl
 import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import products from '../src/dji/products.json'
+import reconstructions from '../src/dji/reconstructions.json'
 import { buildDjiStudy, surfaceLabels } from '../src/dji/build.ts'
 
 class NodeFileReader {
@@ -151,6 +152,18 @@ for (const product of selected) {
       if (sourceSha256 !== variant.sourceSha256) throw new Error(`${product.name}: cached source digest mismatch`)
       document = await io.readBinary(raw)
       await addNormalMapTangents(document)
+    } else if (Object.hasOwn(reconstructions, product.slug)) {
+      const path = joinPath('output/dji', product.slug + '-' + variant.key + '.glb')
+      document = await io.read(path)
+      const root = document.getRoot()
+      if (root.listScenes().length !== 1 || root.listScenes()[0].getName().replace(/\.\d{3}$/, '') !== product.name + ' | ' + variant.key)
+        throw new Error('Unexpected Blender scene in ' + path)
+      if (root.listNodes().some(n => !n.getMesh())) throw new Error('Unexpected non-mesh in ' + path)
+      for (const material of root.listMaterials()) material.setName(material.getName().replace(/\.\d{3}$/, ''))
+      // Editable labels and moulded details stay separate in the Blender master.
+      // Batch them for the viewer and construct MikkTSpace after triangulation.
+      await document.transform(dedup(), join(), prune())
+      await addNormalMapTangents(document)
     } else {
       surfaceLabels.clear()
       const study = buildDjiStudy(product, variant.key)
@@ -184,7 +197,8 @@ for (const product of selected) {
     origin.setTranslation([-(initial.min[0] + initial.max[0]) / 2, -initial.min[1], -(initial.min[2] + initial.max[2]) / 2])
     scene.setName(product.name)
     document.getRoot().getAsset().copyright = product.quality === 'official' ? 'DJI. Public product-viewer asset; no separate redistribution license supplied.' : '3D Studio exterior reconstruction. DJI product design and trademarks belong to DJI.'
-    origin.setExtras({ product: product.name, provenance: product.quality, source: product.source, engineeringAccuracy: false })
+    origin.setExtras({ product: product.name, provenance: product.quality, source: product.source, engineeringAccuracy: false,
+      ...(Object.hasOwn(reconstructions, product.slug) ? { authoring: 'Blender MCP', variant: variant.key } : {}) })
     await document.transform(dedup(), prune({ keepLeaves: true }), textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [4096, 4096], quality: 95 }), draco({ quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14 }))
     const output = await io.writeBinary(document)
     // Measure the encoded delivery, since Draco removes zero-area triangles.
@@ -199,7 +213,7 @@ for (const product of selected) {
     variants[variant.key] = { file, bytes: output.length, triangles, meshes, textures: document.getRoot().listTextures().length, dimensions, sha256: hash(output), ...(sourceSha256 ? { sourceSha256 } : {}) }
     console.log(`${product.name} / ${variant.key}: ${(output.length / 1048576).toFixed(2)} MB, ${Math.round(triangles).toLocaleString()} triangles`)
   }
-  manifest[product.id] = { quality: product.quality, units: 'metres', dimensionAccuracy: product.quality === 'official' ? 'manufacturer visualization' : 'estimated exterior proportions', variants }
+  manifest[product.id] = { quality: product.quality, units: 'metres', dimensionAccuracy: product.quality === 'official' ? 'manufacturer visualization' : Object.hasOwn(reconstructions, product.slug) ? 'photo reconstruction with dimensional references' : 'estimated exterior proportions', variants }
 }
 const ordered: Record<string, unknown> = {}
 for (const product of products) if (Object.hasOwn(manifest, product.id)) ordered[product.id] = manifest[product.id]
