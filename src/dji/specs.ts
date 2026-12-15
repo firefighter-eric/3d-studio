@@ -1,5 +1,6 @@
 import products from './products.json'
 import manifest from './manifest.json'
+import reconstructions from './reconstructions.json'
 
 export type DjiId = keyof typeof manifest
 export type DjiCategory = 'Osmo 相机' | '无人机' | '稳定器' | '麦克风'
@@ -28,4 +29,9 @@ export function filterDjiProducts(category: string, quality: string, query: stri
   return DJI_PRODUCTS.filter(product => (category === '全部' || product.category === category)
     && (quality === 'all' || product.quality === quality)
     && (!search || `${product.name}${product.category}${product.family}${product.description}`.toLocaleLowerCase().replace(/\s+/g, '').includes(search)))
+}
+
+export function djiReference(slug: string) {
+  return Object.hasOwn(reconstructions, slug)
+    ? reconstructions[slug as keyof typeof reconstructions] : undefined
 }

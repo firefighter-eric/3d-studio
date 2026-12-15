@@ -128,7 +128,7 @@ node scripts/render-dji-previews.mjs
 npm run test:dji
 ```
 
-导入校验原始指纹并缓存源 GLB，重建由 [dji/build.ts](../src/dji/build.ts) 完成。导出采用 Draco 和内嵌 WebP；统计从实际解码的交付文件计算。预览为 `public/models/dji/thumbnails/` 中的 600 × 450 WebP。官网模型沿用其记录的展示比例，重建模型的局部结构与比例有估计成分。
+导入校验原始指纹并缓存源 GLB，[已精修型号](../src/dji/reconstructions.json) 由 [Blender MCP 脚本](../scripts/dji) 建模，其余外观模型沿用 [dji/build.ts](../src/dji/build.ts)。导出采用 Draco 和内嵌 WebP；统计从实际解码的交付文件计算。预览为 `public/models/dji/thumbnails/` 中的 600 × 450 WebP。官网模型沿用其记录的展示比例，重建模型的局部结构与比例有估计成分。
 
 ### NVIDIA、Xbox 与 PS5
 
