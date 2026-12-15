@@ -59,16 +59,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/360-2-default.glb",
-        "bytes": 988404,
-        "triangles": 231292,
+        "bytes": 1062948,
+        "triangles": 252182,
         "meshes": 18,
         "textures": 3,
         "dimensions": [
           0.061015503481030464,
-          0.08101050555706024,
+          0.08100999891757965,
           0.03629999980330467
         ],
-        "sha256": "65402359129c844fa7430514efef622cddf0e9daeabe56afcf6fbd610958aa67"
+        "sha256": "5c6d5ea369f4afc3c1b406e0aca8b6d448b9daec3fe65ed4bb7cc4522786264d"
       }
     }
   },

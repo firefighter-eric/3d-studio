@@ -19,22 +19,48 @@ def fisheye(axis, coating):
 
 def shoe(shell):
     group('Magnetic shoe')
-    recess(shell, panel('Shoe pocket', (0,0,-40.32), 43.5, 15.08, 3.35, 4.72, m['gap'], axis=D))
-    sole = panel('Magnetic landing surface', (0,0,-39.15),43.13,14.88,3.24,2.58,m['alloy'],.29,D)
-    for part in [sole, shell]:
-        recess(part, disc('Bore', (0,0,-38.06), 3.25, 6.65, m['gap'], D, 0, 72))
-    jack((0,0,-40.42), D, 5.34, 3.98)
-    for side in (-1, 1):
-        x = 16.46*side
-        recess(sole, panel('Latch channel', (x,0,-39.96), 6.77, 11, .49, 3, m['gap'], axis=D))
-        panel('Receiver', (x,0,-38.49), 6.75,10.97,.46,.14,m['gap'],axis=D)
-        panel('Latch lip', (x+side*.88,0,-39.86), 3.63,10.81,.27,1.04,m['edge'],axis=D)
+    recess(shell, panel('Shoe pocket',(0,0,-40.32),46.79,15.79,2.21,4.72,m['gap'],axis=D))
+    sole=panel('Magnetic landing surface',(0,0,-39.13),46.42,15.51,2.11,2.63,
+               m['alloy'],.41,D,steps=14,bevel=6)
+    for part in (sole,shell):
+        recess(part,disc('Bore',(0,0,-38.06),3.25,6.65,m['gap'],D,0,96))
+    jack((0,0,-40.42),D,5.34,3.98)
+    for side in (-1,1):
+        # In the underside drawing each slot has an open outer half.
+        # The smaller inner wall supports a short trapezoid at mid-height.
+        x=18.14*side
+        recess(sole,panel('Latch channel',(x,0,-39.96),8.11,11.53,.89,3.08,
+                          m['gap'],.17,D,steps=10))
+        panel('Recess floor',(x,0,-38.47),8.02,11.46,.83,.34,m['gap'],.134,D)
+        panel('Inner return',(x-3.29*side,0,-39.25),1.82,11.07,.55,1.98,
+              m['black'],.16,D)
+        panel('Catch seat',(x-2.53*side,0,-39.05),3.18,10.94,.48,1.66,
+              m['alloy'],.16,D)
+        rows=[]
+        for z,w,h,offset in [(-40.36,1.79,4.05,1.39),(-40.32,2.06,4.54,1.37),
+                 (-40.17,2.32,4.91,1.32),(-39.78,2.32,4.99,1.32),
+                 (-39.66,2.19,4.93,1.43),(-39.49,1.49,4.69,1.71),
+                 (-39.12,1.23,4.69,1.81),(-38.76,1.47,4.97,1.78)]:
+            rows.append([(x-offset*side+u,y*(1-.125*side*u),z)
+                         for u,y in outline(w,h,.24,8)])
+        sections('Stepped latch lip',rows,m['edge'])
+        # Return the rim down the channel. The cavity remains open.
+        rows=[]
+        for w,h,r,z in [(8.44,11.82,.98,-40.28),(8.41,11.81,.97,-40.41),
+                 (8.31,11.72,.92,-40.464),(8.07,11.48,.86,-40.464),
+                 (7.86,11.27,.78,-40.38),(7.76,11.17,.73,-40.21),
+                 (7.72,11.13,.72,-38.54),(8.16,11.55,.85,-38.54)]:
+            rows.append([(x+u,-v,z) for u,v in outline(w,h,r,10)])
+        mesh('Recess rim',sum(rows,[]),strips(len(rows),44,True),m['black'])
         for y in (-4.05,4.05):
-            disc('Socket', (6*side,y,-40.43), 1.28,.11,m['black'], D, .03, 40)
-            disc('Charge pin', (6*side,y,-40.488), .92,.045,m['gold'], D,.018,48)
+            c=(6*side,y,-40.43)
+            recess(sole,disc('Contact well',c,1.21,1.84,m['gap'],D,.097,63))
+            disc('Socket',(6*side,y,-39.95),1.19,1.06,m['black'],D,.11,62)
+            ring('Contact seal',(6*side,y,-40.38),1.15,.87,.17,m['rubber'],D,.066,68)
+            disc('Charge pin',(6*side,y,-40.396),.83,.228,m['gold'],D,.038,73)
     for p in sole.data.polygons:
-        if abs(p.normal.z) > .99999:
-            p.use_smooth = False
+        if abs(p.normal.z)>.99999:
+            p.use_smooth=False
     end()
 
 
