@@ -108,3 +108,71 @@ async function landscape() {
   await sharp(Buffer.from(svg)).png().toFile(out+'landscape.png')
 }
 await landscape()
+
+// An original wide-angle road scene, with a rider and a time / mode overlay.
+async function desert() {
+  let hills='',gravel=''
+  for (const [color,amp,base] of [['#a98762',37,198],['#d4a469',72,206],['#bc8249',55,218]]) {
+    let last=0, ridge='M0 300'
+    for(let x=0;x<=1280;x+=3) {
+      last = .87*last+random()*9-4
+      const y = base+97*((x-460)/790)**2-(amp+31*Math.cos(x/54))*Math.exp(-((x-962)**2)/85000)+last
+      ridge+='L'+x+' '+y.toFixed(1)
+    }
+    hills+='<path fill="'+color+'" d="'+ridge+' L1280 720H0Z"/>'
+  }
+  for(let i=0;i<4000;i++){
+    const x=random()*1280,y=random()**2*515+205
+    gravel+='<path stroke="'+(random()>.4?'#fff3d5':'#352921')+'" stroke-width="'+(y/200)+'" opacity=".15" d="M'+x+' '+y+'l'+(x-430)*.013+' '+(y-200)*.014+'"/>'
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">
+    <defs>
+      <linearGradient id="sky" x1="0" y1=".43" x2=".47" y2="-.1"><stop stop-color="#fff4da"/><stop offset=".58" stop-color="#98bdce"/><stop offset="1" stop-color="#377cb4"/></linearGradient>
+      <linearGradient id="tar"><stop stop-color="#51565a"/><stop offset=".4" stop-color="#918278"/><stop offset="1" stop-color="#525251"/></linearGradient>
+      <radialGradient id="sun"><stop stop-color="#fff"/><stop offset=".24" stop-color="#ffffc8" stop-opacity=".7"/><stop offset="1" stop-color="#ffc5a5" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1280" height="600" fill="url(#sky)"/>${hills}
+    <path fill="#cdab7d" d="M0 286Q502 94 1280 353V720H0Z"/>
+    <path fill="url(#tar)" d="M0 480Q160 245 453 191Q696 185 1280 632V720H0Z"/>
+    <path fill="#ffdda6" d="M244 720Q351 265 449 192Q368 253 228 720M281 720Q365 244 455 192Q388 241 297 720M468 193Q625 194 1240 720H1260Q626 192 468 193"/>
+    <path fill="#0f2135" opacity=".63" d="M0 668L166 432L218 437L84 720H0ZM541 375L662 333 869 371 972 385 1110 477 902 460 840 506 708 451Z"/>
+    ${gravel}<circle fill="url(#sun)" cx="192" cy="203" r="218"/><circle cx="192" cy="203" r="32" fill="#fff6cf"/>
+    <g transform="rotate(-32 590 302)">
+      <g stroke="#17212a" fill="none"><ellipse cx="579" cy="351" rx="14" ry="51" stroke-width="17"/><ellipse cx="601" cy="514" rx="31" ry="71" stroke-width="28"/>
+      <path d="M536 291L572 302L646 301M551 302L552 397 615 491 622 385 558 352" stroke-width="15" stroke-linejoin="round"/></g>
+      <path fill="#152334" d="M548 252L520 278 533 326 551 324 547 339 532 360 550 421 540 434 566 437 568 402 580 374 613 391 631 462 654 457 645 363 614 328 634 307 649 303 632 260 607 244Z"/>
+      <ellipse fill="#15202a" cx="572" cy="224" rx="34" ry="39"/>
+      <path fill="#415463" d="M542 218Q559 182 603 210L591 198 572 191 550 199ZM548 253L596 257 603 317 562 310Z"/>
+      <path fill="#46b2c0" d="M555 350H634L620 364 586 360 561 359Z"/><rect x="570" y="372" width="40" height="10" fill="#fe5432"/>
+    </g>
+    <g fill="white" font-family="Arial,sans-serif" font-size="48" font-weight="bold">
+      <path d="M38 40H94V107H27V54Z"/><text font-size="32" fill="#395679" x="37" y="88">SD</text><text x="121" y="91">3h15m</text>
+      <rect x="1128" y="38" width="105" height="62" rx="8" fill="none" stroke="white" stroke-width="7"/><text x="1180" y="86" text-anchor="middle" font-size="42">100</text>
+      <rect x="34" y="335" width="82" height="64" rx="6"/><path fill="#342f2c" d="M64 348L97 367 64 387Z"/>
+      <path d="M1145 345h92m-92 41h92" stroke="white" stroke-width="7"/><circle cx="1168" cy="345" r="12"/><circle cx="1211" cy="386" r="12"/>
+      <circle cx="66" cy="651" r="37" fill="none" stroke="#fff" stroke-width="6"/><circle cx="66" cy="651" r="16"/>
+      <text text-anchor="middle" x="640" y="670">8K30/UW</text><path d="M1158 647a38 37 0 1 1 7 29" fill="none" stroke="white" stroke-width="6"/>
+      <path d="M1140 628l16 29 17-28Z"/>
+    </g></svg>`
+  await sharp(Buffer.from(svg)).png().toFile(out+'desert.png')
+}
+await desert()
+
+// The pupil, barrel baffles and dichroic tint follow a convex optical surface.
+// Reflections still respond to the viewer's environment via glTF PBR.
+async function objective(){
+  const size=768, pixels=Buffer.alloc(size*size*3)
+  const gauss=(t,width)=>Math.exp(-((t/width)**2))
+  for(let j=0;j<size;j++) for(let i=0;i<size;i++){
+    const x=2*i/size-1,y=2*j/size-1,r=Math.hypot(x,y)
+    const phase = Math.cos(184*r)*.5+.5
+    const ring = gauss(r-.695,.018)+.28*gauss(r-.64,.01)+.15*gauss(r-.39,.012)+.15*gauss(r-.23,.012)
+    const ar = gauss(x+.62,.47)*gauss(y+.4,.51)+.65*gauss(x-.46,.25)*gauss(y-.44,.3)
+    const inner = gauss(r-.47,.28)
+    const glint=gauss(x+.095,.045)*gauss(y+.064,.088)+gauss(x-.035,.032)*gauss(y-.02,.025)
+    const k=3*(j*size+i)
+    for(let c=0;c<3;c++) pixels[k+c]=Math.min(255,5+glint*134+(41+ar*90)*ring+ar*[80,152,148][c]+inner*([3,12,13][c]+phase*6))
+  }
+  await sharp(pixels,{raw:{width:size,height:size,channels:3}}).png().toFile(out+'optic.png')
+}
+await objective()

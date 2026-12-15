@@ -55,20 +55,20 @@
   "dji-360-2": {
     "quality": "reconstructed",
     "units": "metres",
-    "dimensionAccuracy": "estimated exterior proportions",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
     "variants": {
       "default": {
         "file": "/models/dji/360-2-default.glb",
-        "bytes": 191372,
-        "triangles": 39032,
-        "meshes": 20,
-        "textures": 2,
+        "bytes": 988404,
+        "triangles": 231292,
+        "meshes": 18,
+        "textures": 3,
         "dimensions": [
-          0.05072459754645825,
-          0.0871999969482422,
-          0.047890868835926054
+          0.061015503481030464,
+          0.08101050555706024,
+          0.03629999980330467
         ],
-        "sha256": "83c2a21bf92c1e108c35359a5cfb3d7f064c46025730d1e5d07466645deac8d1"
+        "sha256": "65402359129c844fa7430514efef622cddf0e9daeabe56afcf6fbd610958aa67"
       }
     }
   },
