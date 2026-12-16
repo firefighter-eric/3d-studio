@@ -29,6 +29,22 @@ export const products = [
     boundsMm: [2081, 1398, 4801],
     landmarks: ['Portimao blue', 'Disc face', 'Carbon twill', 'Daytime LED', 'Light strip'],
   },
+  {
+    id: 'mercedes-amg-g63', brand: 'mercedes', type: 'car', name: 'AMG G 63',
+    edition: 'G-Class · 2027 美规',
+    description: '银色方正车身保留外露门铰链、高位转向灯和侧排气。车尾的圆形备胎罩偏向左侧，银色前护杠环绕下格栅。',
+    features: ['20 英寸 AMG 双五辐轮圈', '圆形 LED 灯组', '外置备胎'],
+    aliases: ['奔驰', '大G', 'G级', 'Mercedes-Benz G-Class', 'G63', 'AMG G 63', 'G Wagen', 'Mercedes-AMG G 63'],
+    dimension: '4,874 × 1,984 × 1,966 mm',
+    dimensionLabel: '长 × 宽 × 高',
+    note: '按美国官网英寸数据换算，长含备胎、不含前护杠，宽不含后视镜。轴距约 2,891 mm。展示版包含前护杠，伸出量、底盘、内饰与铭牌细节依据照片估算。',
+    source: 'https://www.mbusa.com/en/vehicles/model/g-class/suv/g63w4',
+    photos: 'https://www.mbusa.com/en/vehicles/model/g-class/suv/g63w4',
+    axleMm: [914, 3804.5],
+    trackMm: [1653.54, 1653.54],
+    boundsMm: [2187, 1966, 4969],
+    landmarks: ['Iridium silver', 'Disc face', 'AMG guard', 'Daytime LED', 'Spare cover'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

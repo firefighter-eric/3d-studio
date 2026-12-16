@@ -24,5 +24,18 @@
     "textures": 2,
     "sha256": "ebc97c5de3701a0185eb17d4443fe61612718dab7ed0991acad64cb42cfae818",
     "previewSha256": "4ecf205727fad1a5e651b851b3e1af77e679f6c695045eeafa237a2da8671299"
+  },
+  "mercedes-amg-g63": {
+    "bytes": 3217656,
+    "dimensions": [
+      2.1869678497314453,
+      1.9659782724374963,
+      4.969224110245705
+    ],
+    "triangles": 1359643,
+    "draws": 38,
+    "textures": 1,
+    "sha256": "e6b9803028f1e95b91fe9bf40522d35cecf25a8c1a34ec7c288621b07e2c470d",
+    "previewSha256": "786036791b8ecce7bd0ca704a7ca89ce0b08779b10c4227cf5532e0979ec7a3d"
   }
 }
