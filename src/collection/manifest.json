@@ -141,5 +141,18 @@
     "textures": 3,
     "sha256": "d6eda534caebe96a3771137adb3376304f504e82590af0a4a8993548018a1232",
     "previewSha256": "ed6a7add92c94d9dec8d8211de341fee7e64d58721b5877a5e6afb6fee467e3f"
+  },
+  "hasselblad-xcd-55v": {
+    "bytes": 3151484,
+    "dimensions": [
+      0.07600000500679016,
+      0.07600000500679016,
+      0.07679972052574158
+    ],
+    "triangles": 894142,
+    "draws": 30,
+    "textures": 2,
+    "sha256": "56f8a97c58333e3954e75732080dd2495bbdf98f0c37de2c2958d005d75c08ec",
+    "previewSha256": "99c35f2341070198179583d0bec2c7a0e420a5ba3412e4446105200cc0615718"
   }
 }

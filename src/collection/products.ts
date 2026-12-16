@@ -159,6 +159,20 @@ export const products = [
     boundsMm: [148.5, 106, 75],
     landmarks: ['Hammered magnesium', 'Grip rubber', 'Mount ring', 'Medium format sensor', 'Shutter orange', 'OLED'],
   },
+  {
+    id: 'hasselblad-xcd-55v', brand: 'hasselblad', type: 'lens', name: 'XCD 2,5/55V',
+    edition: '哈苏 X 系统 · V 系列定焦',
+    description: '镜筒前段刻有橙色 XCD 和白色 55。对焦环后拉露出双单位距离尺，景深指示线连接光圈读数，控制环和对焦环压有斜体 H 纹。',
+    features: ['55 mm 定焦', '72 mm 滤镜口径', '镜间快门'],
+    aliases: ['哈苏', 'XCD 55V', 'XCD 55', '55mm f2.5', '55mm F2.5', 'Hasselblad XCD 2.5/55V', '中画幅', 'X 卡口', '标准定焦'],
+    dimension: '76 × 72 mm',
+    dimensionLabel: '直径 × 长度',
+    note: '标称长度量到卡口接合面，另含后部卡爪。按手动对焦、未装遮光罩及前后盖的外观重建。标尺为静态读数，快门、光圈叶片、镜片曲率及卡口内部配合为近似。',
+    source: 'https://www.hasselblad.com/x-system/lenses/xcd-55v/',
+    photos: 'https://store-na.hasselblad.com/products/xcd-55',
+    boundsMm: [76, 76, 76.8],
+    landmarks: ['XCD black', 'H pattern', 'Scale orange', 'Front coating', 'Bayonet', 'Aperture leaf'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

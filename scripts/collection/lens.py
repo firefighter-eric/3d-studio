@@ -138,20 +138,25 @@ def rear_seat(y,r,bore,ears,pads,protrusion,glass,angles,socket=None):
         for poly in flange.data.polygons:
             if abs(poly.normal.y)>.9999:
                 poly.use_smooth=False
-        ring('Socket bevel',(u,-.062,v),1.483,1.204 if pads==12 else 1.127,.19,m['mount'],B,.094,84)
-        cutter=disc('Lock pin relief',(u,-.47,v),1.23,2.04,m['gap'],B,.081,68)
+        pin=1.45 if pads==9 else 1.23
+        inside=pin-.016 if pads==9 else (1.204 if pads==12 else 1.127)
+        ring('Socket bevel',(u,-.062,v),pin+.253,inside,.19,m['mount'],B,.094,84)
+        cutter=disc('Lock pin relief',(u,-.47,v),pin,2.04,m['gap'],B,.081,68)
         for obj in [outer,seal,gasket,flange]:
             recess(obj,cutter)
         disc('Socket floor',(u,-1.36,v),1.21,.171,m['gap'],B,.05)
     else:
         disc('Index hole',(r-1.98,-.06,0),1.02,.23,m['black'],B,.066)
     arc_band('Terminal rail',(0,protrusion-.8,0),B,bore-.26,glass,1.36,231,316,m['hard'],.135)
-    for a in steps(244,311,pads-1):
-        rad=.56*bore+.44*glass
+    for a in steps(250 if pads==9 else 244,290 if pads==9 else 311,pads-1):
+        rad=25.22 if pads==9 else .56*bore+.44*glass
         x,z=-rad*cos(radians(a)),rad*sin(radians(a))
         panel('Spring pad',(x,protrusion-.09,z),1.32,min(3.54,bore-glass-.71),.32,.171,m['gold'],.061,B,a-90,6)
     for j in range(5):
         shell('Rear light trap',-2.15+j*.76,-1.59+j*.76,glass+.12,glass-.49,'trim',.126,136)
+    if pads==9:
+        end()
+        return
     acoating((0,-3.92,0),glass+.05,1.79,'rear',B)
     shell('Inner air gap',-9.5,-3.87,glass+.04,glass-1.07,'baffle',.177)
     acoating((0,-9.44,0),glass-.7,1.63,'optical',B,-1)
@@ -340,3 +345,134 @@ def rf_skirt(length):
             row.append((rad*cos(a),y,-rad*sin(a)))
         rows.append(row)
     sections('Cutaway collar',rows,m['trim'],False)
+
+
+def xcd_finishes():
+    lens_finishes()
+    for key, v in [('rear',.187),('optical',.191)]:
+        bsdf=next(n for n in m[key].node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+        bsdf.inputs['Emission Strength'].default_value=v
+    m.update({
+        'tube':paint('XCD black','212124',.353,.461,.187,coat=.043),
+        'pattern':paint('H pattern','1d1d1f',.397,.381,.188),
+        'mark':paint('Scale orange','ff8224',.353,.215,glow=.305),
+        'recess':paint('Etched line','0c0c0f',.463,.246,.096),
+        'disc':paint('Leaf shutter','383839',.397,.42,.147),
+        'silver':paint('Plate lettering','b2afb0',.323,.639,.045),
+        'emerald':paint('Reflection','15554c',.104,.527,glow=.35,coat=.41),
+    })
+
+
+def h_grip(y0,y1,r,tiles,rows):
+    """Mill a slanted H relief into an unwrapped cylinder. Height
+    sampling concentrates on the chamfers bordering each letter.
+    """
+    group('Recessed H grip')
+    shell('Ring',y0-.012,y1+.012,r-.235,r-1.14,'pattern',.211,236)
+    strips=[]
+    # X positions are fractions of the pitch, Y positions of one row.
+    xs=[-.5,-.491,-.478,-.463,-.449,-.43,-.375,-.345,-.332,-.314,-.293,
+        -.21,-.185,-.164,-.146,-.128,-.111,-.057,.04,.109,.161,.18,
+        .198,.219,.236,.342,.36,.38,.4,.423,.461]
+    ts=[-.5,-.467,-.449,-.431,-.417,-.399,-.383,-.345,-.239,-.128,
+        -.082,-.061,-.043,-.029,-.014,0,.014,.029,.043,.061,.082,.128,
+        .239,.345,.383,.399,.417,.431,.449,.467,.5]
+    for j in range(rows):
+        for t in ts:
+            if j and t==-.5:
+                continue
+            y=mix(y0,y1,(j+.5+t)/rows)
+            row=[]
+            for i in range(tiles):
+                for x in xs:
+                    vertical=min(.43-abs(t),.094-min(abs(x+.24),abs(x-.285)))
+                    horizontal=min(.039-abs(t),.47+x,.297-x)
+                    inset=soft(.5+max(vertical,horizontal)/.053)
+                    radius=r-.163*inset-.19*soft(1-min(y-y0,y1-y)/.242)
+                    a=-tau*(i+x-.282*(t+j))/tiles
+                    row.append((radius*sin(a),y,radius*cos(a)))
+            strips.append(row)
+    sections('Chamfered impressions',strips,m['pattern'],False,True)
+    end()
+
+
+def xcd_mount(y):
+    group('X system')
+    shoulder=shell('Stainless shoulder',y-2.52,y-.38,36.07,28.76,'mount',.256)
+    seal=shell('Mount seal',y-1.52,y-.12,35.89,28.92,'pad',.17)
+    rear_seat(y,36.07,29.4,30.94,9,4.8,19.17,[(9,67),(115,172),(228,290)],
+              (24.61,-22.73,shoulder,seal))
+    for j,c in enumerate('HASSELBLAD'):
+        legend(c,y-1.77,36.09,(4.5-j)*2.96,1.18,1.09,90,'recess')
+    around('Registration dot',y-1.67,36.09,48)
+    disc('Dot',zero,.57,.058,m['dot'],T,.019,49)
+    end()
+    end()
+
+
+def xcd_label(y,r,label,name):
+    # Small winged letter on the screwed-on identification plate.
+    group('Plaque')
+    a=71.6
+    for dy,dr,h,mkey in [(0,0,12.44,'gap'),(.01,.058,12.11,'hard')]:
+        arc_band('Tablet',(0,y+dy,0),F,r+.064+dr,r-.61,h,90-a-15.31,90-a+15.31,m[mkey],.25)
+    for angle in [a-12.79,a+12.79]:
+        for dy in [-4.57,4.57]:
+            around('Rivet',y+dy,r+.144,angle)
+            disc('Socket',zero,.624,.127,m['black'],T,.057,51)
+            disc('Rivet',(0,0,.043),.44,.211,m['trim'],T,.098,51)
+            end()
+    around('Wings',y-2.33,r+.142,a)
+    ring('Seal',zero,1.677,1.513,.073,m['silver'],T,.029,80)
+    lettering(label,zero,1.833,1.9,m['silver'],T,90)
+    for s in [-1,1]:
+        for i in [-1,0,1]:
+            panel('Wing',(.509*i,2.74*s,0),.123,2.47,.058,.061,m['silver'],.028,T,steps=4)
+    end()
+    for j,c in enumerate('HASSELBLAD'):
+        legend(c,y+2.11,r+.139,a+(4.5-j)*2.704,1.108,1.658,90,'silver')
+    end()
+    legend('XCD',y-3.21,r,0,7.24,2.97,90,'mark')
+    width=4.48 if len(name)==2 else 3.95
+    for i,c in enumerate(name):
+        legend(c,y+3.019,r,((len(name)-1)*.5-i)*width*180/(pi*r),
+               width*.701 if c!='1' else 1.31,5.51 if c!='-' else .371)
+
+
+def xcd_filter(r,thread,glass,inscription,mark,depth):
+    group('Thread and hood bayonet')
+    shell('Filter rim',0,4.62,r,thread,'tube',.162,308)
+    shell('Ledge',1.64,3.48,r+.077,thread+.081,'trim',.076,304)
+    shell('Bezel',4.43,6.03,r-.29,thread-.1,'trim',.074)
+    for i in range(6):
+        shell('Thread',.473+i*.698,.94+i*.698,thread+.079,thread-.324,'hard',.127,163)
+    for a in [0,120,240]:
+        arc_band('Hood tab',(0,2.72,0),F,r+.375,r-.31,1.48,90-a-8.36,90-a+8.36,m['trim'],.217)
+    around('Witness',2.751,r+.375,0)
+    panel('Orange witness',zero,1.285,1.927,.134,.061,m['mark'],.027,T)
+    end()
+    shell('Legend',4.59,6.59,thread+.13,glass+2.93,'face',.214,253)
+    barrel('Flare cone',[(4.61,glass+3.68),(4.88,glass+3.39),(6.49,glass+.34),
+                         (depth,glass+.37)],glass-.23,'baffle')
+    for i in range(3):
+        shell('Light arrestor',6.83+.621*i,7.22+.621*i,glass+.17,glass-.379,'trim',.079,191)
+    radius=(thread+glass+3.64)/2
+    arc_print(inscription,(0,4.559,0),radius,210,91/radius,2.168,m['ink'])
+    arc_print(mark,(0,4.559,0),radius,-30,89/radius,2.066,m['ink'])
+    group('H monogram',(0,4.56,radius))
+    for i in [-1,1]:
+        panel('Italics',(i*1.067,0,0),.946,3.667,.066,.032,m['ink'],.016,F,-17)
+    panel('Cross bar',(-.389,0,0),3.411,.348,.047,.031,m['ink'],.014,F)
+    end()
+    end()
+
+
+def shutter_tube(y,r,stop):
+    group('Leaf shutter',(0,y,0))
+    shell('Cell',-2.62,2.38,r+.58,stop+2.11,'disc',.209,176)
+    shell('Inside edge',-.85,.17,stop+2.28,stop+1.23,'baffle',.17,171)
+    for i in range(5):
+        a=tau*i/5
+        disc('Pivot',(r*.832*cos(a),-2.617,r*.832*sin(a)),.654,.13,m['hard'],F,.049,38)
+    iris(.292,r,stop,9)
+    end()
