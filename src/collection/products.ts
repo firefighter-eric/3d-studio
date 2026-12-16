@@ -229,6 +229,20 @@ export const products = [
     boundsMm: [184, 151, 245],
     landmarks: ['Porcelain shell', 'Sensor glass', 'Speaker textile', 'Facial foam', 'Pancake lens', 'IPD wheel'],
   },
+  {
+    id: 'apple-airpods-max', brand: 'apple', type: 'headphones', name: 'AirPods Max 2',
+    edition: '午夜色 · USB-C',
+    description: '深蓝灰色铝合金耳罩配独立耳垫和不锈钢伸缩臂，顶部是透空网面。右侧保留数码旋钮、聆听模式按钮和充电接口。',
+    features: ['针织穹网', '数码旋钮', 'USB-C'],
+    aliases: ['AirPods Max', 'Apple', '耳机', '头戴耳机', '苹果', '大耳机', 'Midnight', 'Digital Crown', '降噪耳机', 'AirPods Max 2'],
+    dimension: '168.6 × 187.3 × 83.4 mm',
+    dimensionLabel: '宽 × 高 × 深',
+    note: '按 Apple 规格页含耳垫的佩戴前姿态重建。未含智能耳机套。网布织法、隐藏枢轴、接口和麦克风内部为外观近似。',
+    source: 'https://www.apple.com/airpods-max/specs/',
+    photos: 'https://www.apple.com/airpods-max/',
+    boundsMm: [168.6, 187.3, 83.4],
+    landmarks: ['Midnight aluminium', 'Mesh canopy', 'Cushion textile', 'Steel arm', 'Digital Crown'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

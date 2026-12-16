@@ -52,6 +52,15 @@ test('GeForce model aliases combine with NVIDIA, GPU and provenance filters', ()
   assert.deepEqual(search('SXM').map(model => model.id), ['nvidia-b300-sxm'])
 })
 
+test('AirPods Max is a reconstruction and keeps the official AirPods entry separate', () => {
+  const headphones = { ...DEFAULT_MODEL_FILTERS, type: 'headphones', brand: 'apple' } as const
+  const search = (query: string) => filterModels({ ...headphones, query })
+  for (const query of ['AirPods Max', 'AirPods Max 2', '大耳机']) {
+    assert.deepEqual(search(query).map(m => [m.id, m.source]), [['apple-airpods-max', 'reconstructed']])
+  }
+  assert.deepEqual(search('AirPods Pro 3').map(m => [m.id, m.source]), [['apple-airpods-pro', 'official']])
+})
+
 test('Quest aliases resolve to the Meta headset independently of Apple headsets', () => {
   for (const query of ['Quest 3', 'MetaQuest3', 'Oculus', '脸书']) {
     const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'headset', query })
