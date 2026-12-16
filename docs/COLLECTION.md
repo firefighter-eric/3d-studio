@@ -1,4 +1,4 @@
-# 产品外观重建
+# 产品展示模型
 
 [资产清单](ASSETS.md) · [参考规格](../src/collection/products.ts) · [交付文件尺寸与校验值](../src/collection/manifest.json)
 
@@ -22,6 +22,14 @@
 
 Optimus 采用 [Tesla 官网](https://www.tesla.com/SI) 白色 Gen 2 的轮廓。另核对了 Sikander Iqbal 的展厅照片（[正面](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg)、[斜侧](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)）。[参考高度 173 cm](https://humanoid.guide/product/optimus-gen2/) 来自第三方资料。模型为静态展示姿态，背部和遮挡结构按可见外观估算。
 
+## 宇树官方网格
+
+使用 [Unitree ROS 固定版本](https://github.com/unitreerobotics/unitree_ros/tree/42af0795621533717003885bdcbe1c88266a1ce4) 中的可见网格和装配坐标。来源文件及 SHA-256 记录在 [输入清单](../scripts/collection/unitree-lock.json)。署名为 Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")。完整 [BSD-3-Clause 许可及免责声明](../public/models/collection/unitree-LICENSE.txt) 随站点、GLB 的 `asset.copyright` 和 Blender 场景的 `mesh_copyright` 属性保留。静态摆姿、材质、附加外观细节和网页压缩由本项目制作。
+
+复现时将 `UNITREE_ROS_PATH` 指向上述提交的仓库根目录，默认读取 `output/collection/sources/unitree`。准备阶段使用 Python 3 标准库，校验许可证、装配文件和可见网格的原始字节，按米制转换坐标。无需运行 ROS。仅处理 `visual`，不包含控制器、碰撞或仿真功能。按前文步骤经 Blender MCP 制作、保存及导出。
+
+- [G1 23 DOF Rev 1.0](https://github.com/unitreerobotics/unitree_ros/blob/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description/g1_23dof_rev_1_0.urdf) 保留 27 个可见网格的原始形体、胸标及固定橡胶手。采用膝部微屈、双脚平放的站姿，约高 1,320、宽 451、厚 218 mm。官网不同版本的胸标、手腕和姿势有所差异，面罩透光、灯带、镜头、腰部护盖与接缝细节按照片近似。
+
 ## 已收录产品
 
 | 产品 | 版本 | 规格 | 三角面 | 参考 |
@@ -44,3 +52,4 @@ Optimus 采用 [Tesla 官网](https://www.tesla.com/SI) 白色 Gen 2 的轮廓�
 | [Meta Quest 3](https://3d-studio-hazel.vercel.app/#models/meta-quest-3) | 白色 · 512 GB · 标准软头带 | 约 184 × 151 × 245 mm | 872,594 | [规格](https://www.meta.com/quest/quest-3/) · [图片](https://www.meta.com/jp/quest/quest-3/buy-now/) |
 | [Apple AirPods Max 2](https://3d-studio-hazel.vercel.app/#models/apple-airpods-max) | 午夜色 · USB-C | 168.6 × 187.3 × 83.4 mm | 1,100,544 | [规格](https://www.apple.com/airpods-max/specs/) · [图片](https://www.apple.com/airpods-max/) |
 | [Tesla Optimus](https://3d-studio-hazel.vercel.app/#models/tesla-optimus) | Gen 2 · 白色展示原型 | 约 1,730 mm | 1,619,064 | [规格](https://www.tesla.com/SI) · [图片](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg) |
+| [Unitree G1](https://3d-studio-hazel.vercel.app/#models/unitree-g1) | 23 自由度 · Rev 1.0 · 固定橡胶手 | 1,320 × 450 × 200 mm | 769,622 | [规格](https://www.unitree.com/g1) · [图片](https://shop.unitree.com/products/unitree-g1) |

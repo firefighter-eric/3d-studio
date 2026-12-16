@@ -21,6 +21,10 @@ export function ProductDetails({ id }: { id: ProductId }) {
     </dl>
     <p className="sidebar-footnote">{item.note} 下载文件采用米制，场景中按展示比例缩放。
       <a href={item.source} target="_blank" rel="noreferrer">官方产品资料<ArrowUpRight size={11} /></a>
+      {'meshSource' in item && <>
+        <a href={item.meshSource} target="_blank" rel="noreferrer">宇树原始网格与装配<ArrowUpRight size={11} /></a>
+        <a href="/models/collection/unitree-LICENSE.txt" target="_blank" rel="noreferrer">BSD-3-Clause 许可<ArrowUpRight size={11} /></a>
+      </>}
     </p>
   </>
 }

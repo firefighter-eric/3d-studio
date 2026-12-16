@@ -257,6 +257,21 @@ export const products = [
     boundsMm: [511.87, 1730, 314.19],
     landmarks: ['Obsidian visor', 'Ceramic white', 'Neck knit', 'Joint gaiter', 'Hip drive', 'Palm pad', 'Rubber outsole'],
   },
+  {
+    id: 'unitree-g1', brand: 'unitree', type: 'robot', name: 'G1',
+    edition: '23 自由度 · Rev 1.0 · 固定橡胶手',
+    description: '采用宇树公开的 G1 机器人网格，保留胸前字标、腰髋外壳和固定橡胶手。重新区分银灰色覆盖件与深色关节，补充面罩灯带和镜头。',
+    features: ['环形灯带', '固定橡胶手', '分段关节'],
+    aliases: ['Unitree G1', '宇树 G1', '宇树科技', 'G1 23 DOF', '人形机器人', '仿生机器人', 'Humanoid', '宇树机器人'],
+    dimension: '1,320 × 450 × 200 mm',
+    dimensionLabel: '标称高 × 宽 × 厚',
+    note: '基于宇树 23 自由度版本的可见网格制作静态展品。此站姿约高 1,320、宽 451、厚 218 mm。面罩透光、灯带、镜头、护盖和材质按照片估算。',
+    source: 'https://www.unitree.com/g1',
+    photos: 'https://shop.unitree.com/products/unitree-g1',
+    meshSource: 'https://github.com/unitreerobotics/unitree_ros/blob/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description/g1_23dof_rev_1_0.urdf',
+    boundsMm: [450.57, 1319.98, 218.41],
+    landmarks: ['Satin alloy', 'Visor perimeter', 'Rubber hand', 'Knee drive', 'Battery indicator', 'Depth camera'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
