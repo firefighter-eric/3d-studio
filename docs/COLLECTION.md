@@ -2,7 +2,7 @@
 
 [资产清单](ASSETS.md) · [参考规格](../src/collection/products.ts) · [交付文件尺寸与校验值](../src/collection/manifest.json)
 
-每款产品单独建模、核对、发布。表内尺寸沿用对应厂商的标注口径。文件使用米制，Y 向上，正面朝 +Z，包围盒包含后视镜等外伸部件。记录的三角面数来自解码后的网页 GLB。每款产品的详情页说明近似范围。外观重建仅供展示，不用于加工、装配或精密量测。
+每款产品单独建模、核对、发布。表内尺寸优先采用厂商的标注口径，展示姿态和估算值另行说明。文件使用米制，Y 向上，正面朝 +Z，包围盒包含后视镜等外伸部件。记录的三角面数来自解码后的网页 GLB。每款产品的详情页说明近似范围。外观重建仅供展示，不用于加工、装配或精密量测。
 
 ## 制作与复核
 
@@ -17,6 +17,10 @@
 在兼容机身的详情页选择「镜头试装」，可切换镜头，也可以点「仅机身」查看卡口。机身和镜头各有独立模型与下载链接。「加入发射基地」放置当前页面的单件产品。
 
 [试装坐标](../src/collection/optics.ts) 使用交付模型坐标系和毫米单位。镜头标称长度从前端量至接合面，伸入机身的卡爪另计。相机和镜头共用一个缩放系数，视图根据组合后的外形重新取景。光学表面和光圈用于外观展示，内部配合尺寸按照片估算。
+
+## 机器人
+
+Optimus 采用 [Tesla 官网](https://www.tesla.com/SI) 白色 Gen 2 的轮廓。另核对了 Sikander Iqbal 的展厅照片（[正面](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg)、[斜侧](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)）。[参考高度 173 cm](https://humanoid.guide/product/optimus-gen2/) 来自第三方资料。模型为静态展示姿态，背部和遮挡结构按可见外观估算。
 
 ## 已收录产品
 
@@ -39,3 +43,4 @@
 | [Valve Steam Deck OLED](https://3d-studio-hazel.vercel.app/#models/valve-steam-deck-oled) | 黑色 · 512 GB · 手持模式 | 298 × 117 × 49 mm | 740,060 | [规格](https://www.steamdeck.com/en/tech) · [图片](https://www.steamdeck.com/en/oled) |
 | [Meta Quest 3](https://3d-studio-hazel.vercel.app/#models/meta-quest-3) | 白色 · 512 GB · 标准软头带 | 约 184 × 151 × 245 mm | 872,594 | [规格](https://www.meta.com/quest/quest-3/) · [图片](https://www.meta.com/jp/quest/quest-3/buy-now/) |
 | [Apple AirPods Max 2](https://3d-studio-hazel.vercel.app/#models/apple-airpods-max) | 午夜色 · USB-C | 168.6 × 187.3 × 83.4 mm | 1,100,544 | [规格](https://www.apple.com/airpods-max/specs/) · [图片](https://www.apple.com/airpods-max/) |
+| [Tesla Optimus](https://3d-studio-hazel.vercel.app/#models/tesla-optimus) | Gen 2 · 白色展示原型 | 约 1,730 mm | 1,619,064 | [规格](https://www.tesla.com/SI) · [图片](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg) |

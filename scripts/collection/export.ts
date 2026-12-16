@@ -9,6 +9,7 @@ import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import { addNormalMapTangents } from '../normal-map-tangents.ts'
 import { products, modelPath } from '../../src/collection/products.ts'
+import { standingHero, standingProduct } from '../../src/collection/views.ts'
 
 const requested = process.argv.slice(2)
 if (!requested.length || requested.some(key => !products.some(p => p.id === key))) {
@@ -61,7 +62,7 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   const missing = item.landmarks.filter(tag => !delivered.listMaterials().some(m => m.getName() === tag))
   if (missing.length) throw Error('Missing key finishes: ' + missing.join(', '))
   await writeFile(target + '.glb', output)
-  const [azimuth, elevation, fill] = item.type === 'car' ? [49, 12, 1.01] : [33, 17, .91]
+  const [azimuth, elevation, fill] = standingProduct(id) ? [...standingHero, .956] : item.type === 'car' ? [49, 12, 1.01] : [33, 17, .91]
   execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', 'scripts/render-glb-preview.py',
     '--', '--input', target + '.glb', '--output', raw + '.png', '--width', '1350', '--height', '900',
     '--fill', String(fill), '--fov', '21', '--azimuth', String(azimuth), '--elevation', String(elevation),

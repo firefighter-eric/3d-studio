@@ -52,6 +52,14 @@ test('GeForce model aliases combine with NVIDIA, GPU and provenance filters', ()
   assert.deepEqual(search('SXM').map(model => model.id), ['nvidia-b300-sxm'])
 })
 
+test('Optimus is a robot and Tesla vehicle queries stay limited to cars', () => {
+  const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'tesla', query })
+  for (const query of ['Tesla Bot', 'Optimus', '特斯拉机器人', '擎天柱', 'Gen 2']) {
+    assert.deepEqual(search(query).map(m => [m.id, m.type]), [['tesla-optimus', 'robot']])
+  }
+  assert.deepEqual(search('电动车').map(m => m.id), search('').filter(m => m.type === 'car').map(m => m.id))
+})
+
 test('AirPods Max is a reconstruction and keeps the official AirPods entry separate', () => {
   const headphones = { ...DEFAULT_MODEL_FILTERS, type: 'headphones', brand: 'apple' } as const
   const search = (query: string) => filterModels({ ...headphones, query })
