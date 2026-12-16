@@ -52,6 +52,14 @@ test('GeForce model aliases combine with NVIDIA, GPU and provenance filters', ()
   assert.deepEqual(search('SXM').map(model => model.id), ['nvidia-b300-sxm'])
 })
 
+test('Quest aliases resolve to the Meta headset independently of Apple headsets', () => {
+  for (const query of ['Quest 3', 'MetaQuest3', 'Oculus', '脸书']) {
+    const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'headset', query })
+    assert.deepEqual(matches.map(m => m.id), ['meta-quest-3'])
+    assert.equal(matches[0].brand, 'meta')
+  }
+})
+
 test('Console and camera search by brand, console type and precise model variants', () => {
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
   for (const query of ['Xbox', '微软', 'Microsoft']) assert.equal(search(query).length, 2)

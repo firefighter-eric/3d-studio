@@ -101,3 +101,48 @@ export async function lensCoating(dir, brand) {
   }
   await sharp(data,{raw:{width:n,height:n,channels:3}}).png().toFile(dir+'/coating.png')
 }
+
+// Tile the yarn crossovers over 24 mm and derive a tangent-space normal
+// field. The repeat stays continuous around the curved straps via their UVs.
+export async function textileFinishes(dir, random, patterns) {
+  const n=512, period=2*Math.PI/n
+  const idx=(x,y)=>((x+n)%n)+((y+n)%n)*n
+  for(const pattern of patterns) {
+    const z=new Float32Array(n*n)
+    const out=Buffer.alloc(n*n*3)
+    for(let i=0;i<n*n;i++) {
+      const x=(i%n)*period, y=Math.floor(i/n)*period
+      const w=pattern==='twill'?28*x+14*y:24*x
+      const t=pattern==='twill'?32*y-8*x:32*y
+      const loops=.51*Math.cos(w+.79*Math.sin(t))+.33*Math.cos(t-.54*Math.sin(w))
+      const pile=.24*Math.cos(2*w+.7*Math.sin(t))+.12*Math.sin(3*t)+.053*random()
+      const weave=(.5+.5*Math.cos(w))*Math.sin(t/2)*Math.cos(w/2)
+      z[i]=pattern==='twill' ? loops+pile+.35*weave :
+        .52*Math.cos(w+.64*Math.sin(t))+.23*Math.sin(t)+.41*weave+.52*pile+.19*random()
+    }
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+      const a=2.19*(z[idx(x-1,y)]-z[idx(x+1,y)])
+      const b=2.19*(z[idx(x,y+1)]-z[idx(x,y-1)])
+      const k=127.5/Math.hypot(a,b,1), j=3*idx(x,y)
+      out[j]=Math.round(127.5+k*a)
+      out[j+1]=Math.round(127.5+k*b)
+      out[j+2]=Math.round(127.5+k)
+    }
+    await sharp(out,{raw:{width:n,height:n,channels:3}}).png().toFile(dir+'/'+pattern+'.png')
+  }
+}
+
+export async function pancakeCoating(dir) {
+  // Angle-dependent highlights come from the curved mesh and environment.
+  // This low-frequency layer supplies the interference tint across the glass.
+  const n=384, out=Buffer.alloc(n*n*3)
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+    const u=x/(n-1), v=y/(n-1)
+    const q=.51*u+.49*v
+    const t=.26+.64*v+.11*Math.cos(4*q)
+    const wave=Math.sin(5.1*q-1.4)
+    const rgb=[139+58*t+52*Math.cos(q*7.3),104+84*t+31*wave,191+62*t]
+    rgb.forEach((c,i)=>{out[3*(x+n*y)+i]=Math.round(Math.min(255,Math.max(0,c)))})
+  }
+  await sharp(out,{raw:{width:n,height:n,channels:3}}).png().toFile(dir+'/pancake.png')
+}

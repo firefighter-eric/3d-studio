@@ -41,6 +41,7 @@ const brandAliases: Record<ModelBrand, string> = {
   hasselblad: 'Hasselblad 哈苏 XCD',
   nintendo: 'Nintendo 任天堂',
   valve: 'Valve Steam V社',
+  meta: 'Meta Oculus 脸书',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
