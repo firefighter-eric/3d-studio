@@ -38,6 +38,7 @@ const brandAliases: Record<ModelBrand, string> = {
   bmw: 'BMW 宝马 巴伐利亚',
   mercedes: 'Mercedes-Benz 奔驰 梅赛德斯 AMG',
   canon: 'Canon 佳能 EOS',
+  hasselblad: 'Hasselblad 哈苏 XCD',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {

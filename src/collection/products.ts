@@ -145,6 +145,20 @@ export const products = [
     boundsMm: [88.5, 88.5, 130.5],
     landmarks: ['L red band', 'Control diamonds', 'Zoom rubber', 'Front coating', 'Bayonet', 'Aperture leaf'],
   },
+  {
+    id: 'hasselblad-x2d-ii', brand: 'hasselblad', type: 'camera', name: 'X2D II 100C',
+    edition: '中画幅无反 · X 系统',
+    description: '石墨灰切面机身与橙色快门，正面可见 X 卡口和中画幅感光元件。背面保留取景器、五向摇杆、折回的触摸屏和纵向快捷键。',
+    features: ['43.8 × 32.9 mm CMOS', 'X 卡口', '3.6 英寸 OLED'],
+    aliases: ['哈苏', 'Hasselblad X2D', 'X2D2', 'X2D II', 'X2D 2', '100C', '中画幅', 'XCD', '1 亿像素'],
+    dimension: '148.5 × 106 × 75 mm',
+    dimensionLabel: '宽 × 高 × 深',
+    note: '按哈苏机身尺寸和原厂照片重建。屏幕贴合机背，显示静态读数。握柄曲率、机底、接口内侧、卡口配合与触点位置为外观近似。',
+    source: 'https://cdn.hasselblad.com/f/77891/84af8a3484/x2d_ii_100c_datasheet_multi_202610.pdf',
+    photos: 'https://store-na.hasselblad.com/products/x2d-ii-100c',
+    boundsMm: [148.5, 106, 75],
+    landmarks: ['Hammered magnesium', 'Grip rubber', 'Mount ring', 'Medium format sensor', 'Shutter orange', 'OLED'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
