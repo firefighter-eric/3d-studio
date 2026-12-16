@@ -146,3 +146,31 @@ export async function pancakeCoating(dir) {
   }
   await sharp(out,{raw:{width:n,height:n,channels:3}}).png().toFile(dir+'/pancake.png')
 }
+
+// Change the pitch of the open knit inside each ear cushion. The letters
+// are formed by the finer weave, so they stay subtle at normal distances.
+export async function driverKnit(dir, random) {
+  const w=576, h=768
+  for(const side of ['left','right']) {
+    const data=Buffer.alloc(3*w*h)
+    for(let i=0;i<w*h;i++) {
+      const x=(i%w+.5)/w*48-24, y=(Math.floor(i/w)+.5)/h*64-32
+      const hole=Math.hypot((x+.36)/7.389,(y+6.59)/6.993)
+      const stem=x>=-9.04&&x<=-3.51&&Math.abs(y)<13.325
+      const foot=y>8.137&&y<13.325&&x>=-8.83&&x<9.388
+      const bowl=(x<-.352 ? (Math.abs(y+6.59)<6.736&&Math.abs(y+6.59)>2.56&&x>=-7.651) :
+        (hole<1.10&&hole>.414))
+      const leg=y>-.991&&y<13.325&&x>-3.722+y*.596&&x<2.415+y*.563
+      const mark=stem||(side==='left'?foot:bowl||leg)
+      const f=mark?2.088:1
+      const a=x*f*.53+y*f*.433, b=y*f*.433-x*f*.53
+      const thread=u=>Math.pow(.5+.5*Math.cos(2*Math.PI*u),2.442)
+      const bands=Math.max(thread(a+.083*Math.cos(b*Math.PI*2)),thread(b-.116*Math.cos(a*Math.PI*2)))
+      const light=6+4.69*random()+bands*(mark?15.6:23.1)+1.86*Math.cos(a*49.1)
+      data[i*3]=light*.781
+      data[i*3+1]=light*.884
+      data[i*3+2]=light
+    }
+    await sharp(data,{raw:{width:w,height:h,channels:3}}).png().toFile(dir+'/'+side+'.png')
+  }
+}

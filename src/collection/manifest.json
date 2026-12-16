@@ -206,5 +206,18 @@
     "textures": 4,
     "sha256": "71a6a2ef0fbc20f16a74ac8ccef8d890b852debcebc6093237b1e1f2fddab1d9",
     "previewSha256": "b666c083fff80cd105e3eff5e9937397844e6c95856e549b403b0f9254b041fe"
+  },
+  "apple-airpods-max": {
+    "bytes": 3824528,
+    "dimensions": [
+      0.16862265765666962,
+      0.187309715986252,
+      0.08343955129384995
+    ],
+    "triangles": 1100544,
+    "draws": 17,
+    "textures": 5,
+    "sha256": "86b655c33835caa755bf7cb9bae20343ba77def1dd6af54e2b94fb8ba3986e7a",
+    "previewSha256": "5d9e1a70e9a26c03abaadc1acb528fa96b122fdb07ad1d01aa6bf602290a5260"
   }
 }

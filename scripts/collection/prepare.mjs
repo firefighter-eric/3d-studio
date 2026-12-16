@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
-import { cameraFinishes, lensCoating, pancakeCoating, textileFinishes } from './surfaces.mjs'
+import { cameraFinishes, driverKnit, lensCoating, pancakeCoating, textileFinishes } from './surfaces.mjs'
 import { products } from '../../src/collection/products.ts'
 
 const [id, action] = process.argv.slice(2)
@@ -67,6 +67,10 @@ if (action === 'archive') {
   if (id === 'meta-quest-3') {
     await textileFinishes(dir,random,['twill','knit'])
     await pancakeCoating(dir)
+  }
+  if (id === 'apple-airpods-max') {
+    await textileFinishes(dir,random,['knit','twill'])
+    await driverKnit(dir,random)
   }
   const optics = product.type === 'camera' || product.type === 'lens'
   if (product.type === 'camera') await cameraFinishes(dir, random, product.brand)
