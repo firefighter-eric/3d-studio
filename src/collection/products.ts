@@ -89,6 +89,20 @@ export const products = [
     boundsMm: [80.6, 80.6, 100.6],
     landmarks: ['G Master', 'Focus rubber', 'Front coating', 'Bayonet', 'Aperture leaf'],
   },
+  {
+    id: 'sony-fe-24-70mm-gm-ii', brand: 'sony', type: 'lens', name: 'FE 24–70mm F2.8 GM II',
+    edition: 'SEL2470GM2 · Sony E',
+    description: '镜筒按 24 mm 端建模，分开处理对焦、变焦和光圈三组环，保留阻尼切换和双对焦保持键。',
+    features: ['24–70 mm 变焦', '11 片光圈叶片', '82 mm 滤镜口径'],
+    aliases: ['索尼镜头', 'Sony G Master', 'SEL2470GM2', 'E-mount', 'E卡口', '24-70mm', '24 70', '24-70 F2.8', '大师镜头', '标准变焦'],
+    dimension: '87.8 × 119.9 mm',
+    dimensionLabel: '最大直径 × 长度',
+    note: '展示 24 mm 端收拢状态。官方长度量至卡口接合面，文件另含卡爪，不含镜头盖和遮光罩。叶片、卡爪和光学曲面为外观近似。',
+    source: 'https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm2/specifications',
+    photos: 'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel2470gm2',
+    boundsMm: [87.8, 87.8, 124.5],
+    landmarks: ['G Master', 'Focus rubber', 'Front coating', 'Bayonet', 'Aperture leaf'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

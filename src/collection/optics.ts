@@ -8,7 +8,7 @@ type Position = [number, number, number]
 // horizontal centre, base and centre of depth. Lens length ends at the
 // machined seat. Its locking lugs extend farther into the camera.
 const mounts: Partial<Record<BodyId, { seat: Position, lenses: Partial<Record<LensId, number>> }>> = {
-  'sony-alpha-1-ii': { seat: [12.95, 40.8, 19.59], lenses: { 'sony-fe-50mm-gm': 96 } },
+  'sony-alpha-1-ii': { seat: [12.95, 40.8, 19.59], lenses: { 'sony-fe-50mm-gm': 96, 'sony-fe-24-70mm-gm-ii': 119.9 } },
 }
 
 function findMount(id: ProductId) {
