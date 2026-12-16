@@ -51,3 +51,20 @@ export async function cameraFinishes(dir, random) {
   }
   await sharp(filter,{raw:{width:size,height:size,channels:3}}).png().toFile(dir+'/filter.png')
 }
+
+// Anti-reflection colour varies continuously over the element radius.
+// The separate transparent crowns and blades remain real curved geometry.
+export async function lensCoating(dir) {
+  const n=512, data=Buffer.alloc(n*n*3)
+  for (let y=0; y<n; y++) for(let x=0; x<n; x++) {
+    const u=2*(x+.5)/n-1, v=2*(y+.5)/n-1
+    const r=Math.hypot(u,v)
+    const g=(centre,spread) => Math.exp(-(((r-centre)/spread)**2))
+    const rim = g(.877,.089)*(.81-.49*u-.28*v)
+    const blue = g(.66,.119)*(.65+.25*u-.19*v)
+    const gold = g(.756,.086)*(.86-.41*v-.09*u)
+    const channel = [39+rim*124+blue*23+gold*83,29+rim*112+blue*37+gold*55,36+rim*123+blue*92+gold*13]
+    channel.forEach((c,i)=>{data[3*(x+n*y)+i]=Math.min(255,Math.round(c))})
+  }
+  await sharp(data,{raw:{width:n,height:n,channels:3}}).png().toFile(dir+'/coating.png')
+}

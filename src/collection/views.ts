@@ -1,4 +1,5 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
+import { assembly, type LensId } from './optics'
 import { findProduct, type ProductId } from './products'
 
 export const productViews = {
@@ -8,7 +9,7 @@ export type ProductView = keyof typeof productViews
 
 // Fit the perspective projection of the display envelope in the free area
 // between the view selector and toolbar, even on narrow portrait screens.
-export function frameProduct(camera: PerspectiveCamera, id: ProductId, view: ProductView, aspect: number) {
+export function frameProduct(camera: PerspectiveCamera, id: ProductId, view: ProductView, aspect: number, lens?: LensId) {
   const item = findProduct(id)
   const car = item.type === 'car'
   const [yaw, pitch] = {
@@ -19,7 +20,8 @@ export function frameProduct(camera: PerspectiveCamera, id: ProductId, view: Pro
   const right = new Vector3().crossVectors(camera.up, toward).normalize()
   const up = new Vector3().crossVectors(toward, right)
   const scale = 3.5 / Math.max(...item.boundsMm)
-  const [w, h, d] = item.boundsMm.map(mm => mm * scale)
+  const bounds = assembly(id, lens)?.boundsMm ?? item.boundsMm
+  const [w, h, d] = bounds.map(mm => mm * scale)
   camera.fov = car ? (view === 'front' || view === 'back' ? 10 : 16) : 26
   const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
   let distance = 0

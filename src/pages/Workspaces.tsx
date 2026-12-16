@@ -13,7 +13,8 @@ import { isAppleProductId, appleProduct } from '../apple/specs'
 import { AppleDetails } from '../apple/AppleDetails'
 import { isGeForceProductId, isNvidiaProductId, nvidiaProduct } from '../nvidia/specs'
 import { ProductDetails } from '../collection/Collection'
-import { isProduct } from '../collection/products'
+import { findProduct, isProduct, modelPath } from '../collection/products'
+import { compatibleLenses, type LensId } from '../collection/optics'
 import { productViews, type ProductView } from '../collection/views'
 import { isTesla } from '../tesla/products'
 import { highlandViews, type HighlandView } from '../tesla/highland-views'
@@ -39,6 +40,9 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
   const [autoRotate, setAutoRotate] = useState(false), [separated, setSeparated] = useState(false)
   const [view, setView] = useState<SpacecraftView>('full'), [variant, setVariant] = useState('default')
   const [productView, setProductView] = useState<ProductView>('hero')
+  const [selectedLens, setLens] = useState<LensId>()
+  const lenses = isProduct(id) ? compatibleLenses(id) : []
+  const lens = selectedLens && lenses.includes(selectedLens) ? selectedLens : undefined
   const [highlandView, setHighlandView] = useState<HighlandView>('front')
   const [phoneView, setPhoneView] = useState<PhoneView>('pair')
   const djiStudy = dji && djiReference(dji.slug)
@@ -48,7 +52,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
     <div className="workspace-heading"><BackButton onClick={back}>返回模型库</BackButton><span>{MODEL_BRANDS[asset.brand]} / {MODEL_TYPES[asset.type]}</span></div>
     <section className="workspace-layout model-workspace">
       <div className="workspace-canvas">
-        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} productView={productView} highlandView={highlandView} phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}
+        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} productView={productView} lens={lens} highlandView={highlandView} phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}
         <div className="canvas-label"><Box size={15} />{asset.name}</div>
         {isProduct(id) && <div className="model-view-options" role="group" aria-label="产品观察位置">
           {(Object.keys(productViews) as ProductView[]).map(key =>
@@ -75,9 +79,17 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
       <aside className="workspace-sidebar">
         <div className="sidebar-title"><span className="catalog-id">{MODEL_BRANDS[asset.brand]} · {MODEL_TYPES[asset.type]}</span><h1>{asset.name}</h1><p>{asset.description}</p></div>
         <div className="model-detail-source"><span className={`model-source ${asset.source}`}>{MODEL_SOURCES[asset.source]}</span><span>{download ? 'GLB · 可下载' : '实时三维模型'}</span></div>
+        {lenses.length > 0 && <div className="lens-picker" role="group" aria-label="镜头试装">
+          <span>镜头试装</span>
+          <button type="button" aria-pressed={!lens} onClick={() => { setLens(undefined); setAutoRotate(false) }}>仅机身</button>
+          {lenses.map(key => <button type="button" key={key} aria-pressed={key === lens}
+            onClick={() => { setLens(key); setAutoRotate(false) }}>{findProduct(key).name}</button>)}
+          {lens && <a href={`#models/${lens}`}>查看镜头详情<ArrowUpRight size={13} /></a>}
+        </div>}
         <div className="model-actions">
-          <button className="button primary full-width" onClick={add}><Plus size={18} />加入发射基地</button>
-          {download && <a className="button secondary full-width" href={download} download={dji ? `${dji.slug}-${variant}.glb` : true}><Download size={17} />{dji && dji.variants.length > 1 ? '下载当前构型 GLB' : '下载模型 GLB'}</a>}
+          <button className="button primary full-width" onClick={add}><Plus size={18} />{lens ? '将机身加入发射基地' : '加入发射基地'}</button>
+          {download && <a className="button secondary full-width" href={download} download={dji ? `${dji.slug}-${variant}.glb` : true}><Download size={17} />{dji && dji.variants.length > 1 ? '下载当前构型 GLB' : lens ? '下载机身 GLB' : '下载模型 GLB'}</a>}
+          {lens && <a className="button secondary full-width" href={modelPath(lens) + '.glb'} download><Download size={17} />下载镜头 GLB</a>}
           <SelectionButton selected={selected} onClick={toggleSelection} label={asset.name} />
         </div>
         {!isTesla(id) && !isProduct(id) && <p className="detail-description">{asset.detail}</p>}

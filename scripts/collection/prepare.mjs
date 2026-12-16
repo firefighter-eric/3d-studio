@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
-import { cameraFinishes } from './surfaces.mjs'
+import { cameraFinishes, lensCoating } from './surfaces.mjs'
 import { products } from '../../src/collection/products.ts'
 
 const [id, action] = process.argv.slice(2)
@@ -66,7 +66,8 @@ if (action === 'archive') {
   }
   const optics = product.type === 'camera' || product.type === 'lens'
   if (product.type === 'camera') await cameraFinishes(dir, random)
-  const shared = product.type === 'car' ? ['automotive'] : optics ? ['camera'] : []
+  if (product.type === 'lens') await lensCoating(dir)
+  const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : []
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
   // Car assemblies do not use DJI logo, small connector or gimbal tooling.
