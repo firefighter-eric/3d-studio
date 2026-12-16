@@ -4,7 +4,7 @@
 
 ## 当前收录
 
-按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对，现收录 **70 个模型、13 个品牌、19 种类型**。以下数量按模型卡片计算，构型不重复计数。
+按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对，现收录 **71 个模型、14 个品牌、19 种类型**。以下数量按模型卡片计算，构型不重复计数。
 
 | 品牌 | 数量 | 收录范围 | 来源 |
 | --- | ---: | --- | --- |
@@ -20,9 +20,10 @@
 | Mercedes-Benz | 1 | AMG G 63 | 外观重建 |
 | Canon | 3 | EOS R5 Mark II、RF 50mm F1.2 L USM、RF 24–70mm F2.8 L IS USM | 外观重建 |
 | Hasselblad | 3 | X2D II 100C、XCD 2,5/55V、XCD 2,8-4/35-100E | 外观重建 |
+| Nintendo | 1 | Nintendo Switch 2 | 外观重建 |
 | 原创 | 7 | 探索者 01、玄武岩、发射平台、信号天线、赤焰 R1、潮汐 R2、流星 R3 | 原创设计 |
 
-合计 12 个「官网展示」、51 个「外观重建」、7 个「原创设计」。66 个模型有下载入口。前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
+合计 12 个「官网展示」、52 个「外观重建」、7 个「原创设计」。67 个模型有下载入口。前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
 
 `NV72` 是 NVL72 的搜索别名；本项目将 `NV Studio` 作为 DGX Station 的检索别名，没有另一个同名硬件模型。RTX 系列采用明确记录的 Founders Edition 外观，不能泛化为所有非公版显卡。
 
@@ -146,7 +147,7 @@ npm run test:dji
 | 家族 | 导出 | 预览 | 验证 |
 | --- | --- | --- | --- |
 | NVIDIA | `npm run models:nvidia` | `npm run models:nvidia:previews` | `npm run test:nvidia` |
-| 主机 | `npm run models:consoles` | `npm run models:consoles:previews` | `npm run test:consoles` |
+| Xbox / PS5 | `npm run models:consoles` | `npm run models:consoles:previews` | `npm run test:consoles` |
 
 NVIDIA 的导出与预览可加 `-- nvidia-rtx-5090` 等单款 ID；主机导出与预览也支持单款 ID，如 `-- sony-ps5-pro`。重建全部 11 款 NVIDIA 硬件、四款主机以及渲染 NVIDIA 和主机预览均需要本地 Blender，见 [NVIDIA 制作说明](../src/nvidia/README.md) 与[主机制作说明](../src/consoles/README.md)。来源、近似范围、变体与特征在各 [模块说明](README.md) 中详列。Xbox / PS5 模型不包含主机模拟器。
 
@@ -170,7 +171,8 @@ npm run test:race
 | --- | --- |
 | SpaceX / Apple | 单 GLB 小于 12 MiB，另验尺寸、结构和资源 |
 | NVIDIA | 单 GLB 小于 2 MiB；最多 40 个绘制 primitive；小于 30 万三角面 |
-| 主机 | 单 GLB 小于 2 MiB；最多 40 个绘制 primitive；小于 15 万三角面 |
+| Xbox / PS5 | 单 GLB 小于 2 MiB；最多 40 个绘制 primitive；小于 15 万三角面 |
+| [独立重建产品](COLLECTION.md)（含掌机） | 单 GLB 小于 10 MiB，最多 96 个绘制 primitive，另验实物外廓与材质 |
 | DJI / 原创赛车 | 以各自实际文件测试和浏览器检查为准，不套用其他家族的统一预算 |
 
 新增模型需依次确认：ID 与来源不重复；分类和中文 / 英文别名正确；GLB 可真正解码且无外部缓冲；单位、原点和可动节点符合约定；文件统计与清单一致；卡片预览、详情近看、下载、加入场景和刷新正常。模型影响动画或游戏时还要验证它们。详见 [测试指南](TESTING.md)。

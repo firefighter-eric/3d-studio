@@ -52,7 +52,7 @@ test('GeForce model aliases combine with NVIDIA, GPU and provenance filters', ()
   assert.deepEqual(search('SXM').map(model => model.id), ['nvidia-b300-sxm'])
 })
 
-test('Xbox and PS5 search by brand, console type and precise model variants', () => {
+test('Console and camera search by brand, console type and precise model variants', () => {
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
   for (const query of ['Xbox', '微软', 'Microsoft']) assert.equal(search(query).length, 2)
   for (const query of ['PS5', 'ＰＳ５', 'PlayStation 5']) assert.equal(search(query).length, 2)
@@ -62,7 +62,13 @@ test('Xbox and PS5 search by brand, console type and precise model variants', ()
   }
   for (const query of ['A1 II', 'ILCE-1M2', 'Sony Alpha']) assert.deepEqual(search(query).map(m => m.id), ['sony-alpha-1-ii'])
   for (const [query, id] of [['Xbox Series X', 'microsoft-xbox-series-x'], ['Xbox Series S', 'microsoft-xbox-series-s'], ['Series X', 'microsoft-xbox-series-x'], ['XSS', 'microsoft-xbox-series-s'], ['PS5 Slim', 'sony-ps5-slim'], ['PS5 Pro', 'sony-ps5-pro']]) assert.deepEqual(search(query).map(model => model.id), [id])
-  assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'console' }).length, 4)
+  const consoles = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'console' })
+  assert.deepEqual(consoles.map(m => m.id).sort(), [
+    'microsoft-xbox-series-s', 'microsoft-xbox-series-x', 'nintendo-switch-2', 'sony-ps5-pro', 'sony-ps5-slim',
+  ])
+  for (const query of ['任天堂', 'Nintendo Switch 2', 'Switch2', 'Joy-Con 2']) {
+    assert.deepEqual(search(query).map(model => model.id), ['nintendo-switch-2'])
+  }
   assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'sony', type: 'console', query: '光驱' }).length, 1)
   assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'microsoft', type: 'console' }).length, 2)
   assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'console', source: 'official' }).length, 0)

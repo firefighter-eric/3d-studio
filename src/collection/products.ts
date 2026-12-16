@@ -187,6 +187,20 @@ export const products = [
     boundsMm: [90, 90, 142.8],
     landmarks: ['XCD black', 'H pattern', 'Scale orange', 'Front coating', 'Bayonet', 'Aperture leaf'],
   },
+  {
+    id: 'nintendo-switch-2', brand: 'nintendo', type: 'console', name: 'Nintendo Switch 2',
+    edition: '手持模式 · Joy-Con 2 已连接',
+    description: '两侧黑色 Joy-Con 2 通过蓝红色边缘与机身分隔。双 USB-C 接口、肩键、独立 C 键和背部收拢的 U 形支架均可近看。',
+    features: ['7.9 英寸 LCD', 'Joy-Con 2', '1920 × 1080'],
+    aliases: ['Switch2', 'NS2', 'Nintendo', '任天堂', '掌机', 'Joy-Con', 'Joy-Con 2', 'Switch 二代', 'Switch 2', '游戏机', 'NS 2'],
+    dimension: '272 × 116 × 30.7 mm',
+    dimensionLabel: '宽 × 高 × 最大厚度',
+    note: '按 Joy-Con 2 装上时的标称外廓制作。机身约 13.9 mm，最大厚度从摇杆量至 ZL/ZR 背面。屏幕熄灭，支架收拢。连接处、按键行程、背部小字与散热孔内部为外观近似。',
+    source: 'https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Specifications-2785627.html',
+    photos: 'https://www.nintendo.com/jp/hardware/switch2/specs/index.html',
+    boundsMm: [272, 116, 30.7],
+    landmarks: ['Graphite body', 'Display glass', 'Coral rail', 'Blue rail', 'Stick rubber', 'Kickstand'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

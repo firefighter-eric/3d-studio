@@ -167,5 +167,18 @@
     "textures": 2,
     "sha256": "87a9e2d6be8ca3f86f26c1c462d54182919aade2450c420daab084947c3c8f3e",
     "previewSha256": "6b268e1b4d7d6e14b8d5f93af42efb57ba20e0ce914a4f2a79711e7a8eaaecfc"
+  },
+  "nintendo-switch-2": {
+    "bytes": 1783504,
+    "dimensions": [
+      0.2720000147819519,
+      0.11603644469323626,
+      0.0307274023450326
+    ],
+    "triangles": 498434,
+    "draws": 30,
+    "textures": 1,
+    "sha256": "4ca5110314571923209ff2af9ee9f7f696aaeeeb74653e674069dad34cf64542",
+    "previewSha256": "d1449637b90f0b0cb6b4df7323865e0113095d9d588abfdff9586676c3993763"
   }
 }
