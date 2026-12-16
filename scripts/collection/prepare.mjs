@@ -67,7 +67,7 @@ if (action === 'archive') {
   const optics = product.type === 'camera' || product.type === 'lens'
   if (product.type === 'camera') await cameraFinishes(dir, random, product.brand)
   if (product.type === 'lens') await lensCoating(dir, product.brand)
-  const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : []
+  const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : product.type === 'console' ? ['handheld'] : []
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
   // Car assemblies do not use DJI logo, small connector or gimbal tooling.
