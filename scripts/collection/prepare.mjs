@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
+import { cameraFinishes } from './surfaces.mjs'
 import { products } from '../../src/collection/products.ts'
 
 const [id, action] = process.argv.slice(2)
@@ -63,11 +64,14 @@ if (action === 'archive') {
     }
     await sharp(cloth,{raw:{width:256,height:256,channels:3}}).png().toFile(dir+'/carbon.png')
   }
-  const shared = product.type === 'car' ? ['automotive'] : []
+  const optics = product.type === 'camera' || product.type === 'lens'
+  if (product.type === 'camera') await cameraFinishes(dir, random)
+  const shared = product.type === 'car' ? ['automotive'] : optics ? ['camera'] : []
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
   // Car assemblies do not use DJI logo, small connector or gimbal tooling.
   if (product.type === 'car') parts[0]=parts[0].split('def arc_print(')[0]
+  if (optics) parts[0]=parts[0].split('def logo(')[0]
   // The Cybertruck has its own tyre block pattern, wheel covers and
   // steer-by-wire interior. Only the brake pack and finishes are shared.
   if (id === 'tesla-cybertruck') parts[2]=parts[2].split('def rolling_stock(')[0]

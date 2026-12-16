@@ -61,6 +61,20 @@ export const products = [
     boundsMm: [2413.3, 1793.8, 5682.9],
     landmarks: ['Brushed steel', 'Vault shutter', 'Daytime LED', 'All terrain', 'Wheel cover', 'Glass canopy'],
   },
+  {
+    id: 'sony-alpha-1-ii', brand: 'sony', type: 'camera', name: 'α1 II',
+    edition: 'ILCE-1M2 · E 卡口',
+    description: '裸机展示全画幅感光元件、橙色卡口环和十枚触点。顶部保留双层驱动拨盘与多接口热靴，背面是折叠屏和取景器。',
+    features: ['35.9 × 24 mm 感光元件', 'E 卡口', '双层拨盘'],
+    aliases: ['Sony Alpha', 'Alpha 1 II', 'A1 II', 'α1II', 'ILCE-1M2', 'ILCE1M2B', '索尼微单', '全画幅', '微单', '相机机身'],
+    dimension: '136.1 × 96.9 × 82.9 mm',
+    dimensionLabel: '宽 × 高 × 深',
+    note: '采用 Sony 标注的机身外形，握柄至显示屏约 72.8 mm。肩带扣、接口盖、橡胶纹理和卡口深度按照片近似。屏幕收起，取景器与感光元件采用展示材质。',
+    source: 'https://www.sony.com/electronics/support/e-mount-body-ilce-1-series/ilce-1m2/specifications',
+    photos: 'https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1m2b',
+    boundsMm: [136.1, 96.9, 82.9],
+    landmarks: ['Hammered magnesium', 'Grip rubber', 'Mount ring', 'Exmor coating', 'Viewfinder glass', 'LCD panel'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
