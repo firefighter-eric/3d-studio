@@ -89,5 +89,18 @@
     "textures": 2,
     "sha256": "8b592ea098607a21ee04b8668aef9434f24295cb472f251d68cc794a5e6d4807",
     "previewSha256": "74b717a04c738a5d492ddff7518f1444687b968a589b857589e89a832810e74b"
+  },
+  "canon-eos-r5-ii": {
+    "bytes": 2615092,
+    "dimensions": [
+      0.13850050419569016,
+      0.10125210294427234,
+      0.09349910914897919
+    ],
+    "triangles": 637344,
+    "draws": 30,
+    "textures": 3,
+    "sha256": "bec23a63017cede3ad62e531562439181f990bd00f8d506c5942eceb86f252c1",
+    "previewSha256": "9a35507c39491caf8d0fa0c9ac47c0fae3ea6cd769eda20ffe7e4aa82f2f3ef9"
   }
 }

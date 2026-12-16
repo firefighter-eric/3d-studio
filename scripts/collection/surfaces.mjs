@@ -2,7 +2,7 @@ import sharp from 'sharp'
 
 // Synthesise a small tile of moulded grip rubber. Normal maps in the
 // workshop use a 24 mm repeat. The domain wraps before computing slopes.
-export async function cameraFinishes(dir, random) {
+export async function cameraFinishes(dir, random, brand) {
   const n = 768
   const period = 24
   const cells = Array.from({length: period*period}, () => [random(), random(), .7+random()*.3])
@@ -42,7 +42,11 @@ export async function cameraFinishes(dir, random) {
   for(let y=0; y<size; y++) for(let x=0; x<size; x++) {
     const t=x/(size-1), v=y/(size-1)
     const falloff = 1-.24*((t-.5)**2+(v-.5)**2)
-    const values = [
+    const values = brand === 'canon' ? [
+      12 + 17*(1-t)**2 + 9*v,
+      37 + 21*t + 7*(1-v),
+      49 + 23*t + 11*(1-v),
+    ] : [
       13+108*(1-t)**3*(1-v)**3,
       32+69*t+38*(1-v),
       82+125*(1-t*.66)*(1-v)+12*Math.sin(3*t+2*v)

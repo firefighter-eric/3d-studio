@@ -103,6 +103,20 @@ export const products = [
     boundsMm: [87.8, 87.8, 124.5],
     landmarks: ['G Master', 'Focus rubber', 'Front coating', 'Bayonet', 'Aperture leaf'],
   },
+  {
+    id: 'canon-eos-r5-ii', brand: 'canon', type: 'camera', name: 'EOS R5 Mark II',
+    edition: '全画幅微单 · RF 卡口',
+    description: '展示 36 × 24 mm 感光元件与内凹的 RF 卡口。机顶配有肩屏和模式转盘，机背保留取景器眼罩、翻转屏铰链与速控转盘。',
+    features: ['全画幅 CMOS', 'RF 卡口', '机顶信息屏'],
+    aliases: ['Canon EOS', '佳能相机', 'EOS R5 II', 'R5II', 'R5 二代', 'R52', '微单', 'RF 卡口', '全画幅'],
+    dimension: '138.5 × 101.2 × 93.5 mm',
+    dimensionLabel: '宽 × 高 × 深',
+    note: '按 Canon 的机身外形尺寸重建。显示屏折回机身，接口盖合拢。握柄截面、热靴、影像传感器镀膜、卡口内部和肩屏读数按照片近似。',
+    source: 'https://www.canon-europe.com/cameras/eos-r5-mark-ii/specifications/',
+    photos: 'https://www.usa.canon.com/shop/p/eos-r5-mark-ii',
+    boundsMm: [138.5, 101.2, 93.5],
+    landmarks: ['Hammered magnesium', 'Grip rubber', 'Mount ring', 'CMOS coating', 'Shoulder display', 'LCD panel'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
