@@ -35,6 +35,7 @@ export interface LibraryModel extends ModelAsset {
 
 const brandAliases: Record<ModelBrand, string> = {
   porsche: 'Porsche 保时捷', tesla: 'Tesla 特斯拉 电动车', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
+  bmw: 'BMW 宝马 巴伐利亚',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
