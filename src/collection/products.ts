@@ -173,6 +173,20 @@ export const products = [
     boundsMm: [76, 76, 76.8],
     landmarks: ['XCD black', 'H pattern', 'Scale orange', 'Front coating', 'Bayonet', 'Aperture leaf'],
   },
+  {
+    id: 'hasselblad-xcd-35-100e', brand: 'hasselblad', type: 'lens', name: 'XCD 2,8-4/35-100E',
+    edition: '哈苏 X 系统 · E 系列变焦',
+    description: '35 mm 广角位置的中画幅变焦镜头。前筒沿肩线过渡到窄对焦环和宽变焦环，橙色指示线与 35 刻度对齐，后段保留独立控制环。',
+    features: ['35–100 mm 变焦', '86 mm 滤镜口径', '镜间快门'],
+    aliases: ['哈苏', 'XCD 35-100E', 'XCD 35-100', '35-100mm F2.8-4', 'Hasselblad XCD 2.8-4/35-100E', '中画幅', 'X 卡口', '变焦'],
+    dimension: '90 × 138 mm',
+    dimensionLabel: '最大直径 × 收起长度',
+    note: '按 35 mm 端收起状态重建，长度量到接合面，另含后部卡爪。未装遮光罩及前后盖。标尺、镜片曲率、快门、光圈叶片与卡口内部配合为近似。',
+    source: 'https://www.hasselblad.com/x-system/lenses/xcd-35-100e/',
+    photos: 'https://store-na.hasselblad.com/products/xcd-2-8-4-35-100e',
+    boundsMm: [90, 90, 142.8],
+    landmarks: ['XCD black', 'H pattern', 'Scale orange', 'Front coating', 'Bayonet', 'Aperture leaf'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
