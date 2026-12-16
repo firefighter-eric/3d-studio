@@ -66,7 +66,7 @@ if (action === 'archive') {
   }
   const optics = product.type === 'camera' || product.type === 'lens'
   if (product.type === 'camera') await cameraFinishes(dir, random, product.brand)
-  if (product.type === 'lens') await lensCoating(dir)
+  if (product.type === 'lens') await lensCoating(dir, product.brand)
   const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : []
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
@@ -76,6 +76,15 @@ if (action === 'archive') {
   // The Cybertruck has its own tyre block pattern, wheel covers and
   // steer-by-wire interior. Only the brake pack and finishes are shared.
   if (id === 'tesla-cybertruck') parts[2]=parts[2].split('def rolling_stock(')[0]
+  // Keep the independent lens families out of each other's MCP session.
+  if (product.type === 'lens') {
+    const camera = parts[2], lens = parts[3]
+    if (product.brand !== 'canon') parts[2] = camera.split('def canon_mark(')[0]
+    if (product.brand === 'hasselblad') {
+      parts[2] = camera.split('def hotshoe(')[0]
+      parts[3] = lens.split('def front_cell(')[0] + 'def xcd_finishes(' + lens.split('def xcd_finishes(')[1]
+    } else parts[3] = lens.split('def xcd_finishes(')[0]
+  }
   const script=parts.join('\n')
   const args=JSON.stringify([product.name,product.source,id,dir,target])
   await writeFile(target+'.py',script+'\nbuild(*'+args+')\n')
