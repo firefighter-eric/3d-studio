@@ -45,6 +45,22 @@ export const products = [
     boundsMm: [2187, 1966, 4969],
     landmarks: ['Iridium silver', 'Disc face', 'AMG guard', 'Daytime LED', 'Spare cover'],
   },
+  {
+    id: 'tesla-cybertruck', brand: 'tesla', type: 'car', name: 'Cybertruck',
+    edition: 'Premium AWD · 中位空悬',
+    description: '不锈钢侧板上沿穿过前后车门，向货箱两侧收束。前风挡与玻璃车顶相交成折线，车尾保留卷帘和横向灯带。',
+    features: ['20 英寸全地形车轮', '前贯穿灯带', '半开式货箱卷帘'],
+    aliases: ['赛博皮卡', '赛博越野旅行车', '特斯拉皮卡', 'Cyber Truck', 'Cybertruck AWD', 'Tesla Cybertruck'],
+    dimension: '5,682.9 × 2,031.6 × 1,793.8 mm',
+    dimensionLabel: '长 × 宽 × 高',
+    note: '选择美规 Premium AWD、中位空气悬架和 20 英寸全地形轮胎。宽度不含后视镜，展开后约 2,413 mm。轴距 3,635 mm。车轮外缘、折边半径、底部和可见内饰参照手册插图近似。',
+    source: 'https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html',
+    photos: 'https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-E051122B-2E44-444A-9E48-4F180882D05D.html',
+    axleMm: [878.3, 4513.3],
+    trackMm: [1772, 1772],
+    boundsMm: [2413.3, 1793.8, 5682.9],
+    landmarks: ['Brushed steel', 'Vault shutter', 'Daytime LED', 'All terrain', 'Wheel cover', 'Glass canopy'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
