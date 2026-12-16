@@ -201,6 +201,20 @@ export const products = [
     boundsMm: [272, 116, 30.7],
     landmarks: ['Graphite body', 'Display glass', 'Coral rail', 'Blue rail', 'Stick rubber', 'Kickstand'],
   },
+  {
+    id: 'valve-steam-deck-oled', brand: 'valve', type: 'console', name: 'Steam Deck OLED',
+    edition: '黑色 · 512 GB · 手持模式',
+    description: '两只弧面握柄包围 7.4 英寸 OLED 面板。左右下方各有一块方形触控板，机顶集成橙色电源键和散热出风口，背部保留四个独立握把键。',
+    features: ['7.4 英寸 HDR OLED', '双触控板', '四个握把键'],
+    aliases: ['Steam Deck', 'SteamDeck OLED', 'SteamDeck', 'Valve', 'V 社', 'V社', '蒸汽掌机', '掌机', 'Steam 掌机', '512GB', '手持游戏机'],
+    dimension: '298 × 117 × 49 mm',
+    dimensionLabel: '宽 × 高 × 最大厚度',
+    note: '按 Valve 标称尺寸及 OLED 黑色机型的外观制作，屏幕熄灭。握柄内侧、肩键行程、背部标字与格栅内部为近似。未含保护套及底座。',
+    source: 'https://www.steamdeck.com/en/tech',
+    photos: 'https://www.steamdeck.com/en/oled',
+    boundsMm: [298, 117, 49],
+    landmarks: ['Graphite body', 'Display glass', 'OLED power button', 'Haptic pad', 'Stick rubber', 'Grip paddle'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
