@@ -66,7 +66,7 @@ span=float(np.ptp(cloud,axis=0).max())
 print('Imported span in mm',np.ptp(cloud,axis=0)*1000)
 
 
-def shot(label,az,el,crop=None,flat=False,distance=None,width=1050,roll=0):
+def shot(label,az,el,crop=None,flat=False,distance=None,width=1050,roll=0,height=None):
     az,el=math.radians(az),math.radians(el)
     toward=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))
     right=Vector((math.cos(az),math.sin(az),0))
@@ -93,7 +93,7 @@ def shot(label,az,el,crop=None,flat=False,distance=None,width=1050,roll=0):
         lamp.data.size,lamp.data.size_y=w*span,h*span
         lamp.data.energy=p*span**2
     scene.render.resolution_x=width
-    scene.render.resolution_y=round(width*.8)
+    scene.render.resolution_y=height if height is not None else round(width*.8)
     scene.view_layers[0].material_override=clay if flat else None
     scene.render.filepath=str((out/(label+'.png')).resolve())
     bpy.ops.render.render(write_still=True)

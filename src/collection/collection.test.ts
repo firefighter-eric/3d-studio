@@ -111,6 +111,27 @@ for (const p of products) test(p.id + ' preserves scale, material landmarks and 
     assert.ok(Math.abs(actual * 1000 - mm) < Math.max(.32, mm * .001), p.id + ' axis ' + i + ' measured ' + actual * 1000)
   }
   const draws = root.listNodes().flatMap(n => n.getMesh()?.listPrimitives() ?? [])
+  if (p.id === 'unitree-go2') {
+    // The calf and foot assets contain overlapping soles. Only the dedicated
+    // foot mesh should survive, once per leg, touching the display floor.
+    const levels = [Infinity, Infinity, Infinity, Infinity]
+    let soleTriangles = 0
+    for (const node of root.listNodes()) for (const primitive of node.getMesh()?.listPrimitives() ?? []) {
+      if (primitive.getMaterial()?.getName() !== 'Rubber sole') continue
+      soleTriangles += primitive.getIndices()!.getCount() / 3
+      const vertices = primitive.getAttribute('POSITION')!
+      const matrix = node.getWorldMatrix()
+      const point: [number, number, number] = [0, 0, 0]
+      for (let i = 0; i < vertices.getCount(); i++) {
+        const [x,y,z] = vertices.getElement(i, point)
+        const world = (k: number) => matrix[k]*x + matrix[k+4]*y + matrix[k+8]*z + matrix[k+12]
+        const quadrant = Number(world(0) > 0) + 2 * Number(world(2) > 0)
+        levels[quadrant] = Math.min(levels[quadrant], world(1))
+      }
+    }
+    assert.equal(soleTriangles, 4 * 4404)
+    assert.ok(levels.every(y => Math.abs(y) < .0001))
+  }
   assert.equal(draws.length, summary.draws)
   assert.equal(root.listTextures().length, summary.textures)
   assert.equal(draws.reduce((n, mesh) => n + mesh.getIndices()!.getCount()/3, 0), summary.triangles)

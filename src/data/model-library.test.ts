@@ -57,6 +57,10 @@ test('Unitree derivatives have distinct provenance, names and working filters', 
   for (const query of ['G1', '宇树 G1', 'Unitree G1', '固定橡胶手']) {
     assert.deepEqual(filterModels({ ...filters, query }).map(m => m.id), ['unitree-g1'])
   }
+  for (const query of ['Go2', 'Go 2', '宇树 Go2', '四足机器人', '机器狗', 'Robot Dog']) {
+    assert.deepEqual(filterModels({ ...filters, query }).map(m => m.id), ['unitree-go2'])
+  }
+  assert.deepEqual(filterModels({ ...filters, query: '宇树' }).map(m => m.id).sort(), ['unitree-g1', 'unitree-go2'])
   assert.deepEqual(readModelFilters('#models?brand=unitree&type=robot&source=derived'), filters)
   for (const source of ['official', 'reconstructed'] as const) {
     assert.equal(filterModels({ ...filters, source }).length, 0)
