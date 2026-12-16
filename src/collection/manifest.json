@@ -115,5 +115,18 @@
     "textures": 2,
     "sha256": "df47de0e956da69ad3814e9c28186e09544ab7cfa7f009d83b33911f6c6e3d6c",
     "previewSha256": "74bf7358c94a822e8bb7f576901c94e49cbe1001ed521f94a758966e8342d8f2"
+  },
+  "canon-rf-24-70mm-l": {
+    "bytes": 3405652,
+    "dimensions": [
+      0.08849680423736572,
+      0.08849950927495343,
+      0.13050000369548798
+    ],
+    "triangles": 831530,
+    "draws": 30,
+    "textures": 2,
+    "sha256": "61bae3e7130e2b231873f52565cea92b4e873de147d72f4f562f134a872a5255",
+    "previewSha256": "039d2499b12c3f3744355b5ede7e81b1fe9f61f406efb3ef08ecc33edb9af3b5"
   }
 }

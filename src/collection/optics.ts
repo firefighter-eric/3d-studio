@@ -8,7 +8,7 @@ type Position = [number, number, number]
 // horizontal centre, base and centre of depth. Lens length ends at the
 // machined seat. Its locking lugs extend farther into the camera.
 const mounts: Partial<Record<BodyId, { seat: Position, lenses: Partial<Record<LensId, number>> }>> = {
-  'canon-eos-r5-ii': { seat: [18.14, 44.5, 27.99], lenses: { 'canon-rf-50mm-l': 108 } },
+  'canon-eos-r5-ii': { seat: [18.14, 44.5, 27.99], lenses: { 'canon-rf-50mm-l': 108, 'canon-rf-24-70mm-l': 125.7 } },
   'sony-alpha-1-ii': { seat: [12.95, 40.8, 19.59], lenses: { 'sony-fe-50mm-gm': 96, 'sony-fe-24-70mm-gm-ii': 119.9 } },
 }
 
