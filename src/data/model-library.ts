@@ -34,7 +34,7 @@ export interface LibraryModel extends ModelAsset {
 }
 
 const brandAliases: Record<ModelBrand, string> = {
-  porsche: 'Porsche 保时捷', tesla: 'Tesla 特斯拉 电动车', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
+  porsche: 'Porsche 保时捷', tesla: 'Tesla 特斯拉', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
   bmw: 'BMW 宝马 巴伐利亚',
   mercedes: 'Mercedes-Benz 奔驰 梅赛德斯 AMG',
   canon: 'Canon 佳能 EOS',
@@ -51,6 +51,7 @@ const typeAliases: Record<ModelType, string> = {
   headset: 'headset VR AR 空间计算', rack: 'rack NV72 NVL72 液冷', server: 'server 算力', gpu: 'GPU 显卡 芯片',
   console: 'console gaming 游戏机 游戏主机 家用游戏机 电玩',
   lens: 'lens optics 镜头',
+  robot: 'robot robotics 机器人',
   car: 'car vehicle 汽车 车辆', facility: 'facility 建筑 基地', nature: 'nature rock 岩石',
 }
 
@@ -63,7 +64,7 @@ function describeModel(asset: ModelAsset): LibraryModel {
   }
   if (isTesla(asset.id)) {
     const car = teslaProduct(asset.id)
-    return { ...asset, brand: 'tesla', type: 'car', source: 'reconstructed', aliases: [car.edition, ...car.features],
+    return { ...asset, brand: 'tesla', type: 'car', source: 'reconstructed', aliases: ['电动车', car.edition, ...car.features],
       preview: teslaPath(asset.id) + '.webp', download: teslaPath(asset.id) + '.glb' }
   }
   if (isConsoleProductId(asset.id)) {

@@ -219,5 +219,18 @@
     "textures": 5,
     "sha256": "86b655c33835caa755bf7cb9bae20343ba77def1dd6af54e2b94fb8ba3986e7a",
     "previewSha256": "5d9e1a70e9a26c03abaadc1acb528fa96b122fdb07ad1d01aa6bf602290a5260"
+  },
+  "tesla-optimus": {
+    "bytes": 6047676,
+    "dimensions": [
+      0.5118609666824341,
+      1.7300001382827759,
+      0.3141920119524002
+    ],
+    "triangles": 1619064,
+    "draws": 23,
+    "textures": 3,
+    "sha256": "53492b17c22faf098dacb73df04d0d5c3c744b1700c7d912e7b78b3bd6e29dac",
+    "previewSha256": "95599f6e2b7fff0519c71d8a607cfb8df337bcee6a611a9a18412b074b2d59e9"
   }
 }

@@ -2,5 +2,5 @@ export const MODEL_BRANDS = { tesla: 'Tesla', porsche: 'Porsche', spacex: 'Space
 export const MODEL_TYPES = {
   rocket: '火箭', computer: '电脑', phone: '手机', tablet: '平板', drone: '无人机', camera: '相机',
   stabilizer: '稳定器', microphone: '麦克风', headphones: '耳机', watch: '手表', headset: '头显',
-  rack: '机柜', server: '服务器', gpu: 'GPU', console: '游戏主机', car: '汽车', lens: '镜头', facility: '设施', nature: '自然',
+  rack: '机柜', server: '服务器', gpu: 'GPU', console: '游戏主机', car: '汽车', lens: '镜头', robot: '机器人', facility: '设施', nature: '自然',
 } as const

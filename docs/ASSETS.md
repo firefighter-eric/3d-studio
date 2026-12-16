@@ -4,7 +4,7 @@
 
 ## 当前收录
 
-按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对，现收录 **74 个模型、16 个品牌、19 种类型**。以下数量按模型卡片计算，构型不重复计数。
+按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对，现收录 **75 个模型、16 个品牌、20 种类型**。以下数量按模型卡片计算，构型不重复计数。
 
 | 品牌 | 数量 | 收录范围 | 来源 |
 | --- | ---: | --- | --- |
@@ -12,7 +12,7 @@
 | Apple | 10 | iPhone 17 Pro、MacBook Pro / Air、iPad Pro、Vision Pro、iMac、Mac mini、Watch Series 11、AirPods Pro 3、AirPods Max 2 | 9 款官网展示，AirPods Max 2 为外观重建 |
 | DJI | 19 | Osmo、无人机、稳定器、Ronin 与 Mic；共 27 个构型 | 3 款官网展示、16 款外观重建 |
 | NVIDIA | 11 | GB200 / GB300 NVL72、DGX B300、B300 SXM 示意、DGX Spark / Station；GTX 1080 Ti、RTX 2080 Ti、3090、4090、5090 | 外观重建 |
-| Tesla | 5 | Model 3、Model Y、Model S、Model X、Cybertruck | 外观重建 |
+| Tesla | 6 | Model 3、Model Y、Model S、Model X、Cybertruck、Optimus | 外观重建 |
 | Microsoft | 2 | Xbox Series X 光驱版、Series S 数字版 | 外观重建 |
 | Sony | 5 | PS5 轻薄光驱版、PS5 Pro 数字版、α1 II、FE 50mm F1.4 GM、FE 24–70mm F2.8 GM II | 外观重建 |
 | Porsche | 1 | 911 Carrera | 外观重建 |
@@ -25,7 +25,7 @@
 | Meta | 1 | Quest 3 | 外观重建 |
 | 原创 | 7 | 探索者 01、玄武岩、发射平台、信号天线、赤焰 R1、潮汐 R2、流星 R3 | 原创设计 |
 
-合计 12 个「官网展示」、55 个「外观重建」、7 个「原创设计」。70 个模型有下载入口。前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
+合计 12 个「官网展示」、56 个「外观重建」、7 个「原创设计」。71 个模型有下载入口。前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
 
 `NV72` 是 NVL72 的搜索别名；本项目将 `NV Studio` 作为 DGX Station 的检索别名，没有另一个同名硬件模型。RTX 系列采用明确记录的 Founders Edition 外观，不能泛化为所有非公版显卡。
 

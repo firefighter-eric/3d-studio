@@ -72,14 +72,17 @@ if (action === 'archive') {
     await textileFinishes(dir,random,['knit','twill'])
     await driverKnit(dir,random)
   }
+  if (id === 'tesla-optimus') await textileFinishes(dir,random,['knit','twill'])
   const optics = product.type === 'camera' || product.type === 'lens'
   if (product.type === 'camera') await cameraFinishes(dir, random, product.brand)
   if (product.type === 'lens') await lensCoating(dir, product.brand)
   const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : product.type === 'console' ? ['handheld'] : []
+  if (product.type === 'robot') shared.push('robot')
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
   // Car assemblies do not use DJI logo, small connector or gimbal tooling.
   if (product.type === 'car') parts[0]=parts[0].split('def arc_print(')[0]
+  if (product.type === 'robot') parts[0]=parts[0].split('def arc_print(')[0]
   if (optics) parts[0]=parts[0].split('def logo(')[0]
   // The Cybertruck has its own tyre block pattern, wheel covers and
   // steer-by-wire interior. Only the brake pack and finishes are shared.

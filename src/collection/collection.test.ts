@@ -67,7 +67,7 @@ test('presets fit the whole product on landscape and portrait screens', () => {
       assert.ok(camera.position.length() < 104)
       for (const x of [-w,w]) for (const y of [-h,h]) for (const z of [-d,d]) {
         const projected = new Vector3(x,y,z).project(camera)
-        assert.ok(Math.abs(projected.x) <= .9 && Math.abs(projected.y) <= .7 && Math.abs(projected.z) < 1, p.id + ' / ' + view)
+        assert.ok(Math.abs(projected.x) <= .9 && Math.abs(projected.y) <= (p.type === 'robot' && h > Math.max(w, d) ? .65 : .7) && Math.abs(projected.z) < 1, p.id + ' / ' + view)
       }
     }
   }
