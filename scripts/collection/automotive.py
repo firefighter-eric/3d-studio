@@ -98,7 +98,7 @@ def rolling_stock(sign,y,track,section,aspect,rim_inches,brake,front,brand):
     end()
 
 
-def driver_cell(front_y,seat_y,base,span=1,colour='leather',steering=-1):
+def driver_cell(front_y,seat_y,base,span=1,colour='leather',steering=-1,steering_rise=0):
     """Seat bolsters, binnacle, centre bridge and interior returns visible through glass."""
     group('Cockpit',(0,seat_y,base),Matrix.Diagonal((span,span,span)))
     front=(front_y-seat_y)/span
@@ -132,7 +132,7 @@ def driver_cell(front_y,seat_y,base,span=1,colour='leather',steering=-1):
     panel('Vents',(0,front+202,334),336,55,14,25,m['black'],7,B)
     for j in (-1,0,1):
         panel('Louvre',(0,front+218,334+11*j),328,3,1,11,m['edge'],.8,B)
-    group('Driver controls',(x,front+346,408),frame((0,1,.335)))
+    group('Driver controls',(x,front+346,408+steering_rise),frame((0,1,.335)))
     ring('Steering rim',zero,181,149,34,m[colour],T,14.6,104)
     disc('Column',(0,0,-106),54,222,m['dark'],T,9)
     for a in (0,pi,pi*1.5):
