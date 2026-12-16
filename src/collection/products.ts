@@ -131,6 +131,20 @@ export const products = [
     boundsMm: [89.8, 89.8, 112.8],
     landmarks: ['L red band', 'Control diamonds', 'Front coating', 'Bayonet', 'Aperture leaf'],
   },
+  {
+    id: 'canon-rf-24-70mm-l', brand: 'canon', type: 'lens', name: 'RF 24–70mm F2.8 L IS USM',
+    edition: 'Canon RF · L 系列变焦',
+    description: '恒定 F2.8 标准变焦镜头，前端控制环、对焦环和变焦环各有不同纹路。保留对焦模式、光学防抖与伸缩锁定开关。',
+    features: ['24–70 mm 变焦', '9 片光圈叶片', '82 mm 滤镜口径'],
+    aliases: ['RF24-70', 'RF24-70mm F2.8L IS USM', 'Canon EOS R 镜头', '佳能', '红圈', 'USM', '防抖', '24-70mm', '大三元', '标准变焦'],
+    dimension: '88.5 × 125.7 mm',
+    dimensionLabel: '最大直径 × 长度',
+    note: '采用 24 mm 端收起的外观，标称长度量至接合面，模型另含后端卡爪。无镜头盖或遮光罩。光圈、触点、镀膜和镜片曲率为展示近似。',
+    source: 'https://sg.canon/en/consumer/rf24-70mm-f-2-8l-is-usm/main/specification',
+    photos: 'https://www.usa.canon.com/shop/p/rf24-70mm-f2-8l-is-usm',
+    boundsMm: [88.5, 88.5, 130.5],
+    landmarks: ['L red band', 'Control diamonds', 'Zoom rubber', 'Front coating', 'Bayonet', 'Aperture leaf'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']
