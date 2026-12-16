@@ -9,7 +9,7 @@
 1. 在产品页和多角度参考里确定版本、实际尺寸和配色。用毫米编写 [Blender 几何脚本](../scripts/collection/models/)，各物件保留可编辑的部件、材质和标记。使用 [公共曲面工具](../scripts/collection/forms.py) 和 [Blender 工具库](../scripts/dji/workshop.py)。
 2. 运行 `node scripts/collection/prepare.mjs <id>`，用 Blender MCP 执行 `output/collection/<id>/<id>.py`。它在独立场景中创建模型并导出米制 GLB。运行 `node scripts/collection/prepare.mjs <id> archive` 在干净的后台进程中用同一脚本保存可编辑的 .blend。
 3. 运行 `npm run models:collection -- <id>`。检查原始场景、按材质合批、生成切线和 Draco 文件，重新解码测量并渲染透明缩略图。macOS 以外可用 `BLENDER_PATH` 指定 Blender。
-4. 用 `blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- <id> '[["front",0,0],["side",90,0],["clay",145,12,null,true],["angle",46,15]]'` 从网页文件检查光照、轮廓和接缝。每个机位依次填写文件名、方位角、仰角、可选的毫米裁切框 `[x,y,z,宽]`、灰模开关、可选的透视相机距离（毫米）和图宽（像素）。方位角从正面朝右递增，裁切坐标采用 Blender 的 Z 向上坐标。
+4. 用 `blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- <id> '[["front",0,0],["side",90,0],["clay",145,12,null,true],["angle",46,15]]'` 从网页文件检查光照、轮廓和接缝。每个机位依次填写文件名、方位角、仰角、可选的毫米裁切框 `[x,y,z,宽]`、灰模开关、可选的透视相机距离（毫米）、图宽（像素）和相机绕视轴的旋转角（度）。方位角从正面朝右递增，裁切坐标采用 Blender 的 Z 向上坐标。
 5. 运行 `npm run check`、`npm test` 和 `npm run build`。在 Chrome 打开详情页检查交互和特写，发布后再核对生产域名上的 GLB 和缩略图哈希。本地参考照片、工作工程和对照渲染留在 Git 忽略的输出目录。
 
 ## 机身和镜头
@@ -30,3 +30,4 @@
 | [Sony FE 50mm F1.4 GM](https://3d-studio-hazel.vercel.app/#models/sony-fe-50mm-gm) | SEL50F14GM · Sony E | 80.6 × 96 mm | 710,042 | [规格](https://www.sony.com/electronics/support/e-mount-lenses-full-frame-lenses/sel50f14gm/specifications) · [图片](https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel50f14gm) |
 | [Sony FE 24–70mm F2.8 GM II](https://3d-studio-hazel.vercel.app/#models/sony-fe-24-70mm-gm-ii) | SEL2470GM2 · Sony E | 87.8 × 119.9 mm | 804,743 | [规格](https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm2/specifications) · [图片](https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel2470gm2) |
 | [Canon EOS R5 Mark II](https://3d-studio-hazel.vercel.app/#models/canon-eos-r5-ii) | 全画幅微单 · RF 卡口 | 138.5 × 101.2 × 93.5 mm | 637,344 | [规格](https://www.canon-europe.com/cameras/eos-r5-mark-ii/specifications/) · [图片](https://www.usa.canon.com/shop/p/eos-r5-mark-ii) |
+| [Canon RF 50mm F1.2 L USM](https://3d-studio-hazel.vercel.app/#models/canon-rf-50mm-l) | Canon RF · L 系列定焦 | 89.8 × 108 mm | 666,056 | [规格](https://sg.canon/en/consumer/rf50mm-f-1-2l-usm/main/product) · [图片](https://shop.sg.canon/products/rf50mm-f-1-2l-usm) |
