@@ -1,0 +1,73 @@
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { NodeIO } from '@gltf-transform/core'
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { dedup, draco, getBounds, join, prune, textureCompress } from '@gltf-transform/functions'
+import draco3d from 'draco3dgltf'
+import sharp from 'sharp'
+import { addNormalMapTangents } from '../normal-map-tangents.ts'
+import { products, modelPath } from '../../src/collection/products.ts'
+
+const requested = process.argv.slice(2)
+if (!requested.length || requested.some(key => !products.some(p => p.id === key))) {
+  throw Error('Pass one or more known collection IDs')
+}
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
+  'draco3d.decoder': await draco3d.createDecoderModule(),
+  'draco3d.encoder': await draco3d.createEncoderModule(),
+})
+const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
+const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
+const manifestPath = 'src/collection/manifest.json'
+const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, 'utf8')) : {}
+const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
+const stripSuffix = (name: string) => name.replace(/\.\d{3,}$/, '')
+await mkdir('public/models/collection', {recursive: true})
+
+for (const item of products.filter(p => requested.includes(p.id))) {
+  const { id, name, source, photos } = item
+  const raw = 'output/collection/' + id + '/' + id
+  const target = 'public' + modelPath(id)
+  const document = await io.read(raw + '.glb')
+  const root = document.getRoot(), [scene] = root.listScenes()
+  if (root.listScenes().length !== 1 || stripSuffix(scene.getName()) !== name + ' | ' + id ||
+      root.listNodes().some(node => !node.getMesh())) throw Error('Unexpected Blender scene for ' + id)
+  for (const mat of root.listMaterials()) mat.setName(stripSuffix(mat.getName()))
+  // Keep the editable assembly in Blender, group draws by finish for WebGL.
+  await document.transform(dedup(), join(), prune())
+  await addNormalMapTangents(document)
+  const origin = document.createNode(id)
+  for (const child of scene.listChildren()) origin.addChild(child)
+  scene.addChild(origin)
+  scene.setName(name)
+  const initial = getBounds(scene)
+  origin.setTranslation([-(initial.min[0] + initial.max[0]) / 2, -initial.min[1], -(initial.min[2] + initial.max[2]) / 2])
+  origin.setExtras({product: name, provenance: 'reconstructed', source, photos, engineeringAccuracy: false, authoring: 'Blender MCP'})
+  root.getAsset().copyright = '3D Studio exterior reconstruction. Product designs and marks belong to their respective owners.'
+  await document.transform(dedup(), prune({ keepLeaves: true }),
+    textureCompress({encoder: sharp, targetFormat: 'webp', resize: [4096,4096], quality: 96}),
+    draco({quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14, encodeSpeed: 4, decodeSpeed: 4}))
+  const output = await io.writeBinary(document)
+  const delivered = (await io.readBinary(output)).getRoot()
+  const {min, max} = getBounds(delivered.listScenes()[0])
+  const dimensions = max.map((v,i) => v-min[i])
+  const draws = delivered.listNodes().flatMap(n => n.getMesh()?.listPrimitives() || [])
+  const triangles = draws.reduce((n,p) => n + p.getIndices()!.getCount()/3, 0)
+  const summary = {bytes: output.length, dimensions, triangles, draws: draws.length,
+    textures: delivered.listTextures().length, sha256: digest(output)}
+  console.log(id, JSON.stringify(summary))
+  const missing = item.landmarks.filter(tag => !delivered.listMaterials().some(m => m.getName() === tag))
+  if (missing.length) throw Error('Missing key finishes: ' + missing.join(', '))
+  await writeFile(target + '.glb', output)
+  const [azimuth, elevation, fill] = item.type === 'car' ? [49, 12, 1.01] : [33, 17, .91]
+  execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', 'scripts/render-glb-preview.py',
+    '--', '--input', target + '.glb', '--output', raw + '.png', '--width', '1350', '--height', '900',
+    '--fill', String(fill), '--fov', '21', '--azimuth', String(azimuth), '--elevation', String(elevation),
+    '--exposure', '.55', '--samples', '24'], {stdio: 'inherit'})
+  const preview = await sharp(raw + '.png').resize(900,600).webp({quality: 96}).toBuffer()
+  await writeFile(target + '.webp', preview)
+  manifest[id] = {...summary, previewSha256: digest(preview)}
+  await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
+}

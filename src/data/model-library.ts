@@ -1,3 +1,5 @@
+import { findProduct, isProduct, modelPath } from '../collection/products'
+import { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
 import { isTesla, teslaPath, teslaProduct } from '../tesla/products'
 import { assets } from './catalog'
 import type { AssetId, ModelAsset } from './catalog'
@@ -8,12 +10,7 @@ import { consoleProduct, consolePreviewUrl, consoleModelUrl, isConsoleProductId 
 import { isSpacecraftId } from '../spacecraft/specs'
 import { isCarId } from '../racing/cars'
 
-export const MODEL_BRANDS = { tesla: 'Tesla', spacex: 'SpaceX', apple: 'Apple', dji: 'DJI', nvidia: 'NVIDIA', microsoft: 'Microsoft', sony: 'Sony', original: '原创' } as const
-export const MODEL_TYPES = {
-  rocket: '火箭', computer: '电脑', phone: '手机', tablet: '平板', drone: '无人机', camera: '相机',
-  stabilizer: '稳定器', microphone: '麦克风', headphones: '耳机', watch: '手表', headset: '头显',
-  rack: '机柜', server: '服务器', gpu: 'GPU', console: '游戏主机', car: '汽车', facility: '设施', nature: '自然',
-} as const
+export { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
 export const MODEL_SOURCES = { official: '官网展示', reconstructed: '外观重建', original: '原创设计' } as const
 export const MODEL_SORTS = { recommended: '推荐顺序', name: '名称 A–Z', brand: '按品牌' } as const
 export type ModelBrand = keyof typeof MODEL_BRANDS
@@ -37,7 +34,7 @@ export interface LibraryModel extends ModelAsset {
 }
 
 const brandAliases: Record<ModelBrand, string> = {
-  tesla: 'Tesla 特斯拉 电动车', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
+  porsche: 'Porsche 保时捷', tesla: 'Tesla 特斯拉 电动车', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
@@ -50,6 +47,12 @@ const typeAliases: Record<ModelType, string> = {
 }
 
 function describeModel(asset: ModelAsset): LibraryModel {
+  if (isProduct(asset.id)) {
+    const item = findProduct(asset.id)
+    return { ...asset, brand: item.brand, type: item.type, source: 'reconstructed',
+      aliases: [item.edition, ...item.aliases, ...item.features],
+      preview: modelPath(item.id) + '.webp', download: modelPath(item.id) + '.glb' }
+  }
   if (isTesla(asset.id)) {
     const car = teslaProduct(asset.id)
     return { ...asset, brand: 'tesla', type: 'car', source: 'reconstructed', aliases: [car.edition, ...car.features],

@@ -1,0 +1,19 @@
+# 产品外观重建
+
+[资产清单](ASSETS.md) · [参考规格](../src/collection/products.ts) · [交付文件尺寸与校验值](../src/collection/manifest.json)
+
+每款产品单独建模、核对、发布。表内尺寸沿用对应厂商的标注口径。文件使用米制，Y 向上，正面朝 +Z，包围盒包含后视镜等外伸部件。记录的三角面数来自解码后的网页 GLB。每款产品的详情页说明近似范围。外观重建仅供展示，不用于加工、装配或精密量测。
+
+## 制作与复核
+
+1. 在产品页和多角度参考里确定版本、实际尺寸和配色。用毫米编写 [Blender 几何脚本](../scripts/collection/models/)，各物件保留可编辑的部件、材质和标记。使用 [公共曲面工具](../scripts/collection/forms.py) 和 [Blender 工具库](../scripts/dji/workshop.py)。
+2. 运行 `node scripts/collection/prepare.mjs <id>`，用 Blender MCP 执行 `output/collection/<id>/<id>.py`。它在独立场景中创建模型并导出米制 GLB。运行 `node scripts/collection/prepare.mjs <id> archive` 在干净的后台进程中用同一脚本保存可编辑的 .blend。
+3. 运行 `npm run models:collection -- <id>`。检查原始场景、按材质合批、生成切线和 Draco 文件，重新解码测量并渲染透明缩略图。macOS 以外可用 `BLENDER_PATH` 指定 Blender。
+4. 用 `blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- <id> '[["front",0,0],["side",90,0],["clay",145,12,null,true],["angle",46,15]]'` 从网页文件检查光照、轮廓和接缝。每个机位依次填写文件名、方位角、仰角、可选的毫米裁切框 `[x,y,z,宽]`、灰模开关、可选的透视相机距离（毫米）和图宽（像素）。方位角从正面朝右递增，裁切坐标采用 Blender 的 Z 向上坐标。
+5. 运行 `npm run check`、`npm test` 和 `npm run build`。在 Chrome 打开详情页检查交互和特写，发布后再核对生产域名上的 GLB 和缩略图哈希。本地参考照片、工作工程和对照渲染留在 Git 忽略的输出目录。
+
+## 已收录产品
+
+| 产品 | 版本 | 规格 | 三角面 | 参考 |
+| --- | --- | --- | ---: | --- |
+| [Porsche 911 Carrera](https://3d-studio-hazel.vercel.app/#models/porsche-911-carrera) | 992.2 · Coupé | 4,542 × 1,852 × 1,302 mm | 1,013,597 | [规格](https://www.porsche.com/uk/models/911/carrera-models/911-carrera/) · [图片](https://configurator.porsche.com/en-GB/mode/model/9921B2) |

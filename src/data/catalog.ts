@@ -11,7 +11,9 @@ import type { NvidiaProductId } from '../nvidia/specs'
 import { CONSOLE_PRODUCTS } from '../consoles/specs'
 import type { ConsoleProductId } from '../consoles/specs'
 import { TESLA, type TeslaId } from '../tesla/products'
-export type AssetId = TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
+import { products, type ProductId } from '../collection/products'
+import { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
+export type AssetId = ProductId | TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
 export type Vec3 = [number, number, number]
 
 export interface ModelAsset {
@@ -26,6 +28,12 @@ export interface ModelAsset {
 }
 
 export const assets: ModelAsset[] = [
+  ...products.map(item => ({
+    id: item.id, name: item.name, english: (MODEL_BRANDS[item.brand] + ' / ' + item.name).toUpperCase(),
+    category: MODEL_BRANDS[item.brand] + ' · ' + MODEL_TYPES[item.type], description: item.description,
+    detail: item.features.join('、'), viewScale: 7000 / Math.max(...item.boundsMm),
+    sceneScale: 2500 / Math.max(...item.boundsMm),
+  })),
   ...CONSOLE_PRODUCTS.map(product => ({ id: product.id, name: product.name, english: `${product.brandName.toUpperCase()} / ${product.family.toUpperCase()}`, category: `${product.brandName} · 游戏主机`, description: product.description, detail: product.detail, viewScale: 5.4, sceneScale: 2.5 })),
   ...TESLA.map(p => ({ id: p.id, name: p.name, english: `TESLA / ${p.name.toUpperCase()}`, category: 'Tesla · 汽车', description: p.description, detail: p.features.join('、'), viewScale: 7000 / p.length, sceneScale: .54 })),
   ...NVIDIA_PRODUCTS.map(product => ({ id: product.id, name: product.name, english: `NVIDIA / ${product.english}`, category: `NVIDIA · ${product.family}`, description: product.description, detail: product.detail, viewScale: isGeForceProductId(product.id) ? 6.5 : product.family === '机柜' ? 5.5 : 4.8, sceneScale: 2.6 })),

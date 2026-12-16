@@ -1,0 +1,15 @@
+{
+  "porsche-911-carrera": {
+    "bytes": 2281732,
+    "dimensions": [
+      2.0330045223236084,
+      1.3020092630376894,
+      4.5420002937316895
+    ],
+    "triangles": 1013597,
+    "draws": 36,
+    "textures": 1,
+    "sha256": "28da736e24da8fff37f59545ac221351375ec69d9c972294618a5cb3bc8811e1",
+    "previewSha256": "4b155fd354282a0a153e24d72995d8c4558a9aec76dbcf34e6e0e2f73171d615"
+  }
+}
