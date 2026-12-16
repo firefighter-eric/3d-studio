@@ -23,6 +23,27 @@ export async function cameraFinishes(dir, random, brand) {
     const bend = Math.min(1, 5.6*(Math.sqrt(next)-Math.sqrt(nearest)))
     h[j*n+i] = top * (.68*(bend*(2-bend)) + .32*(1-Math.sqrt(nearest))) + .064*random()
   }
+  if (brand === 'hasselblad') {
+    // Broken folds in the leatherette, including a shorter cross-grain.
+    // Wrap the strokes through the edges of this normal-map tile.
+    for (let i=0;i<h.length;i++) h[i] *= .28
+    for (let j=0;j<730;j++) {
+      const x = random()*n, y = random()*n
+      const t = random()*Math.PI, length = 25 + 207*random()**2
+      const depth = .25 + random()*.92
+      const wave = 2+random()*9
+      const c = Math.cos(t), s = Math.sin(t)
+      for (let t=0;t<length;t+=.55) {
+        const a = wave*Math.sin(t*.027) + .71*Math.sin(t*.19)
+        const fade = Math.sin(Math.PI*t/length)**.65
+        for (let d=-4;d<=4;d++) {
+          const X = Math.round(x+t*c-(a+d)*s), Y = Math.round(y+t*s+(a+d)*c)
+          const v = index(X,Y,n)
+          h[v] = Math.min(h[v], .26 - fade*depth*Math.exp(-.32*d*d))
+        }
+      }
+    }
+  }
   const tile = Buffer.alloc(3*n*n)
   for(let y=0; y<n; y++) for(let x=0; x<n; x++) {
     const a=1.47*(h[index(x-1,y,n)]-h[index(x+1,y,n)])
@@ -42,7 +63,11 @@ export async function cameraFinishes(dir, random, brand) {
   for(let y=0; y<size; y++) for(let x=0; x<size; x++) {
     const t=x/(size-1), v=y/(size-1)
     const falloff = 1-.24*((t-.5)**2+(v-.5)**2)
-    const values = brand === 'canon' ? [
+    const values = brand === 'hasselblad' ? [
+      4 + 15*(1-v)**2 + t*8,
+      21 + 49*v*(1-t*.74) + 6*t,
+      27 + 27*v + 9*t,
+    ] : brand === 'canon' ? [
       12 + 17*(1-t)**2 + 9*v,
       37 + 21*t + 7*(1-v),
       49 + 23*t + 11*(1-v),
