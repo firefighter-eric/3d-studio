@@ -65,7 +65,7 @@ if (action === 'archive') {
     await sharp(cloth,{raw:{width:256,height:256,channels:3}}).png().toFile(dir+'/carbon.png')
   }
   const optics = product.type === 'camera' || product.type === 'lens'
-  if (product.type === 'camera') await cameraFinishes(dir, random)
+  if (product.type === 'camera') await cameraFinishes(dir, random, product.brand)
   if (product.type === 'lens') await lensCoating(dir)
   const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : []
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']

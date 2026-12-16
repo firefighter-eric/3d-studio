@@ -112,3 +112,31 @@ def optical_stack(cx,cz,front,width,height,finish='sensor'):
     panel('Filter edge',(0,-.33,0),width+.44,height+.44,.33,.27,m['edge'],.082,F)
     face('Optical filter',(0,-.49,0),width,height,.176,m[finish],F)
     end()
+
+
+def canon_mark(at,width,axis=F,roll=0,radius=0):
+    """Outline strokes, in the local tangent plane or on a round barrel."""
+    group('Canon',at,frame(axis,roll))
+    def pt(x,y):
+        u,v=(x-12.55)*width/25.1,y*width/25.1
+        if radius:
+            return (radius*sin(u/radius),v,radius*(cos(u/radius)-1)+.037)
+        return (u,v,.033)
+    def swash(x,y,rx,ry,a,b,ix,iy,shift=0,slant=0):
+        rows=[]
+        for t in steps(radians(a),radians(b),65):
+            rows.append([pt(x+rx*cos(t),y+ry*sin(t)),pt(x+shift+ix*cos(t)+slant*sin(t),y+iy*sin(t))])
+        quad('Stroke',rows,m['ink'],T)
+    def slab(verts):
+        mesh('Stem',[Vector(pt(x,y))+Vector((0,0,.017)) for x,y in verts],[tuple(range(len(verts)))],m['ink'],False)
+    swash(3.04,0,3.04,2.42,42,337,1.84,2,.51)
+    slab([(3.23,.12),(5.83,.97),(5.29,1.68),(4.79,1.41)])
+    swash(8.46,-.33,2.02,1.67,-8,148,1.29,1.34,-.48)
+    swash(8.04,-1.13,1.85,1.27,36,323,.79,1.01,.41,.22)
+    slab([(9.04,-2.31),(10.51,-2.31),(10.51,-.21),(9.01,-.11)])
+    for x in [10.92,20.67]:
+        slab([(x,-2.3),(x+1.54,-2.3),(x+1.54,1.28),(x-.32,.83),(x,.51)])
+        swash(x+2.75,-.2,1.66,1.49,0,164,.79,.89,-.64)
+        slab([(x+2.89,-2.3),(x+4.41,-2.3),(x+4.41,-.18),(x+2.89,-.18)])
+    swash(18.01,-.53,2.31,1.91,0,360,.82,1.59,0,-.57)
+    end()
