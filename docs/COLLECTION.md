@@ -12,6 +12,12 @@
 4. 用 `blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- <id> '[["front",0,0],["side",90,0],["clay",145,12,null,true],["angle",46,15]]'` 从网页文件检查光照、轮廓和接缝。每个机位依次填写文件名、方位角、仰角、可选的毫米裁切框 `[x,y,z,宽]`、灰模开关、可选的透视相机距离（毫米）和图宽（像素）。方位角从正面朝右递增，裁切坐标采用 Blender 的 Z 向上坐标。
 5. 运行 `npm run check`、`npm test` 和 `npm run build`。在 Chrome 打开详情页检查交互和特写，发布后再核对生产域名上的 GLB 和缩略图哈希。本地参考照片、工作工程和对照渲染留在 Git 忽略的输出目录。
 
+## 机身和镜头
+
+在兼容机身的详情页选择「镜头试装」，可切换镜头，也可以点「仅机身」查看卡口。机身和镜头各有独立模型与下载链接。「加入发射基地」放置当前页面的单件产品。
+
+[试装坐标](../src/collection/optics.ts) 使用交付模型坐标系和毫米单位。镜头标称长度从前端量至接合面，伸入机身的卡爪另计。相机和镜头共用一个缩放系数，视图根据组合后的外形重新取景。光学表面和光圈用于外观展示，内部配合尺寸按照片估算。
+
 ## 已收录产品
 
 | 产品 | 版本 | 规格 | 三角面 | 参考 |
@@ -21,3 +27,4 @@
 | [Mercedes-Benz AMG G 63](https://3d-studio-hazel.vercel.app/#models/mercedes-amg-g63) | G-Class · 2027 美规 | 4,874 × 1,984 × 1,966 mm | 1,359,643 | [规格](https://www.mbusa.com/en/vehicles/model/g-class/suv/g63w4) · [图片](https://www.mbusa.com/en/vehicles/model/g-class/suv/g63w4) |
 | [Tesla Cybertruck](https://3d-studio-hazel.vercel.app/#models/tesla-cybertruck) | Premium AWD · 中位空悬 | 5,682.9 × 2,031.6 × 1,793.8 mm | 1,225,210 | [规格](https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html) · [图片](https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-E051122B-2E44-444A-9E48-4F180882D05D.html) |
 | [Sony α1 II](https://3d-studio-hazel.vercel.app/#models/sony-alpha-1-ii) | ILCE-1M2 · E 卡口 | 136.1 × 96.9 × 82.9 mm | 594,863 | [规格](https://www.sony.com/electronics/support/e-mount-body-ilce-1-series/ilce-1m2/specifications) · [图片](https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce1m2b) |
+| [Sony FE 50mm F1.4 GM](https://3d-studio-hazel.vercel.app/#models/sony-fe-50mm-gm) | SEL50F14GM · Sony E | 80.6 × 96 mm | 710,042 | [规格](https://www.sony.com/electronics/support/e-mount-lenses-full-frame-lenses/sel50f14gm/specifications) · [图片](https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel50f14gm) |

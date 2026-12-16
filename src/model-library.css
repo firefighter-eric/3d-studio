@@ -356,3 +356,20 @@
 @media (prefers-reduced-motion: reduce) {
   .model-card, .model-card-preview img { transition: none; }
 }
+
+.lens-picker { display: grid; gap: 6px; }
+.lens-picker > span { font-size: 12px; font-weight: 500; color: var(--subtle); margin-bottom: 2px; }
+.lens-picker > button {
+  display: flex; align-items: center; gap: 10px; min-height: 38px; text-align: left;
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px;
+}
+.lens-picker > button::before {
+  content: ''; border: 1px solid var(--subtle); width: 10px; height: 10px;
+  border-radius: 50%; flex-shrink: 0;
+}
+.lens-picker > button:hover, .lens-picker > button[aria-pressed=true] { border-color: var(--text); }
+.lens-picker > button[aria-pressed=true]::before { border-color: var(--text); background: var(--text); box-shadow: inset 0 0 0 2px white; }
+.lens-picker > a {
+  display: inline-flex; align-items: center; gap: 4px; justify-self: start;
+  color: var(--text); font-size: 12px; text-underline-offset: 3px; padding-block: 4px;
+}

@@ -1,0 +1,263 @@
+"""Interchangeable photography lenses. Work along +Y from the filter rim
+towards the flange. Angle zero is the index at the top, +90 the G side.
+All glass is an exterior optical approximation, without a ray prescription.
+"""
+
+
+def lens_finishes():
+    m.update({
+        'tube':paint('Barrel enamel','1f1e21',.375,.27,.36),
+        'trim':paint('Smooth anodising','17181b',.298,.547,.071,coat=.123),
+        'focus':paint('Focus rubber','232326',.533,.017,.34),
+        'zoom':paint('Zoom rubber','1d1d1f',.546,.019,.29),
+        'pad':paint('Grip pad','1c1d1f',.44,.118,.25),
+        'hard':paint('Control ring','1d1e21',.327,.185,.18),
+        'click':paint('Switch cap','29282c',.417,.182,.25),
+        'face':paint('Name ring','212023',.398,.319,.23),
+        'baffle':paint('Light trap','101014',.483,.196,.11),
+        'mount':paint('Bayonet','c5c5c7',.243,.825,.064),
+        'dot':paint('Index mark','ed4012',.317,.136),
+        'ink':paint('White fill','e7e7e8',.482,.018),
+        'leaf':paint('Aperture leaf','554951',.386,.516,.23,glow=.292),
+        'blade':paint('Blade edge','15131b',.337,.368),
+        'amber':paint('Amber reflection','a97848',.119,.634,glow=.39,coat=.82),
+        'indigo':paint('Fluoride reflection','4a3873',.105,.663,glow=.49,coat=.8),
+        'rear':tinted('Rear coating','27465a',.29,.086,.53),
+        'front':paint('Front coating','ffffff',.087,.448,display='coating',glow=.581,coat=.34),
+        'optical':tinted('Low dispersion','244344',.175,.122,.377),
+        'inner':paint('Rear glass','182428',.104,.343,glow=.31,coat=.76),
+    })
+    for key,alpha,tone in [('front',.323,None),('rear',.217,'406885'),('optical',.179,'476050')]:
+        mat=m[key]
+        bsdf=next(n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+        bsdf.inputs['Alpha'].default_value=alpha
+        mat.diffuse_color=(*mat.diffuse_color[:3],alpha)
+        mat.use_backface_culling=True
+        if tone:
+            bsdf.inputs['Emission Color'].default_value=srgb(tone)
+            bsdf.inputs['Emission Strength'].default_value=.515
+
+
+def around(label,y,r,angle):
+    a=radians(angle)
+    n=Vector((sin(a),0,cos(a)))
+    u=Vector(B)
+    group(label,Vector((0,y,0))+r*n,Matrix((u,n.cross(u),n)).transposed())
+
+
+def shell(name,y0,y1,r,inside,finish='tube',edge=.26,segments=192):
+    return ring(name,(0,(y0+y1)/2,0),r,inside,y1-y0,m[finish],B,edge,segments)
+
+
+def barrel(name,points,inner,finish='tube'):
+    # Keep the bore open right through the stepped or conical outer tube.
+    section=[(r,y) for y,r in points]+[(inner,points[-1][0]),(inner,points[0][0])]
+    return lathe(name,zero,section,m[finish],B,256)
+
+
+def fluted(y0,y1,r,count,finish='focus',depth=.67):
+    # Rounded crowns, steep walls and shallow troughs. Rounded lead-in
+    # at each end, with relief dying away at the edge of the moulding.
+    rows=[]
+    for t,k in [(0,-.18),(.19,0),(.42,.68),(.62,.98),(.73,1),(.84,1)]:
+        rows.append((y0+t,k))
+    rows.extend([(y1-(t-y0),k) for t,k in reversed(rows)])
+    strips=[]
+    for y,progress in rows:
+        row=[]
+        for i in range(count):
+            for phase,v in [(0,0),(.12,.05),(.215,.72),(.28,.94),(.36,1),(.66,1),(.73,.93),(.8,.68),(.9,.05)]:
+                a=tau*(i+phase)/count
+                rho=r-depth*(1-v*progress)
+                row.append((rho*cos(a),y,-rho*sin(a)))
+        strips.append(row)
+    sections('Flutes',strips,m[finish],False)
+    shell('Sleeve',y0-.051,y1+.051,r-depth+.026,r-depth-1.55,finish,.183,244)
+
+
+def legend(text,y,r,angle,w,h,roll=90,finish='ink'):
+    around('Engraving',y,r+.031,angle)
+    lettering(text,zero,w,h,m[finish],T,roll)
+    end()
+
+
+def barrel_tick(y,r,angle,w=1.69,h=.36,finish='ink'):
+    around('Index',y,r+.023,angle)
+    panel('Stroke',zero,w,h,h*.32,.065,m[finish],.016,T,steps=5,bevel=2)
+    end()
+
+
+def acoating(at,r,sag,finish,axis=F,curvature=1.):
+    # Shallow convex surface with a well-defined normal at the optical axis.
+    profile=[]
+    for i in range(37,-1,-1):
+        t=max(.0001,i/37)
+        profile.append((r*t,sag*(1-t*t*(1+.23*curvature*(t*t-1)))))
+    basis=frame(axis)
+    rings=[[Vector(at)+basis@Vector((rad*cos(a),rad*sin(a),z)) for a in steps(0,tau,232)[:-1]] for rad,z in profile]
+    uv=[(.5+.5*rad/r*cos(a),.5+.5*rad/r*sin(a)) for rad,z in profile for a in steps(0,tau,232)[:-1]]
+    mesh('Crown',sum(rings,[]),strips(len(rings),232),m[finish],uv=uv)
+
+
+def iris(y,r,opening,n):
+    group('Diaphragm',(0,y,0))
+    for i in range(n):
+        a=tau*i/n
+        # Overlapping cambered petals with a trailing polished seam. Use
+        # a shallow pitch to keep neighbours optically separate.
+        rows=[]
+        for t in steps(0,1,22):
+            row=[]
+            for u in steps(0,1,11):
+                v=a+tau/n*1.079*u-.77*t+.132*t*t
+                radius=mix(opening,r,t)-.13*sin(pi*u)*(1-t)
+                row.append((radius*cos(v),.073*u,radius*sin(v)))
+            rows.append(row)
+        quad('Petal',rows,m['leaf'],F)
+        cord('Blade seam',[row[0] for row in rows],.057,m['blade'],7)
+    shell('Retaining ring',-.55,.44,r+.67,r-.59,'baffle',.145)
+    end()
+
+
+def rear_seat(y,r,bore,ears,pads,protrusion,glass,angles,socket=None):
+    group('Lens interface',(0,y,0))
+    gasket=shell('Gasket',-1.05,-.19,r+.634,r-1.1,'pad',.17)
+    flange=shell('Face',-1.61,0,r,bore-1.26,'mount',.19,232)
+    shell('Back shoulder',-.22,protrusion-.43,bore,glass+.69,'mount',.23)
+    shell('Rear bezel',protrusion-.47,protrusion,bore-.3,bore-1.31,'trim',.149)
+    shell('Light seal',-2.79,protrusion-.69,bore-1.05,glass,'baffle',.14)
+    for a0,a1 in angles:
+        arc_band('Locking ear',(0,protrusion-.95,0),B,ears,bore-.354,1.48,a0,a1,m['mount'],.16)
+    for i,a in enumerate(steps(16,376,5)[:-1]):
+        rr=(r+bore)*.5
+        screw((rr*cos(radians(a)),-.103,rr*sin(radians(a))),B,.99,True,23*i)
+    if socket is not None:
+        u,v,outer,seal=socket
+        # The bore intersects a planar machined face. Keep the cut from
+        # smoothing the neighbouring coplanar triangles into a depression.
+        for poly in flange.data.polygons:
+            if abs(poly.normal.y)>.9999:
+                poly.use_smooth=False
+        ring('Socket bevel',(u,-.062,v),1.483,1.127,.19,m['mount'],B,.094,84)
+        cutter=disc('Lock pin relief',(u,-.47,v),1.23,2.04,m['gap'],B,.081,68)
+        for obj in [outer,seal,gasket,flange]:
+            recess(obj,cutter)
+        disc('Socket floor',(u,-1.36,v),1.21,.171,m['gap'],B,.05)
+    else:
+        disc('Index hole',(r-1.98,-.06,0),1.02,.23,m['black'],B,.066)
+    arc_band('Terminal rail',(0,protrusion-.8,0),B,bore-.26,glass,1.36,231,316,m['hard'],.135)
+    for a in steps(244,311,pads-1):
+        rad=.56*bore+.44*glass
+        x,z=-rad*cos(radians(a)),rad*sin(radians(a))
+        panel('Spring pad',(x,protrusion-.09,z),1.32,min(3.54,bore-glass-.71),.32,.171,m['gold'],.061,B,a-90,6)
+    for j in range(5):
+        shell('Rear light trap',-2.15+j*.76,-1.59+j*.76,glass+.12,glass-.49,'trim',.126,136)
+    acoating((0,-3.92,0),glass+.05,1.79,'rear',B)
+    shell('Inner air gap',-9.5,-3.87,glass+.04,glass-1.07,'baffle',.177)
+    acoating((0,-9.44,0),glass-.7,1.63,'optical',B,-1)
+    end()
+
+
+def front_cell(r,filter_radius,optical_radius,depth,label,filter_mark,shade=0):
+    # The threaded filter bore sits forward of the first optical surface.
+    shell('Rolled lip',0,5.1,r,filter_radius,'trim',.29,296)
+    for i in range(6):
+        shell('Thread',.47+i*.72,.945+i*.72,filter_radius+.09,filter_radius-.36,'hard',.112,198)
+    if shade:
+        for a in range(0,360,90):
+            arc_band('Hood mount',(0,2.83,0),F,r+shade,r-.12,2.69,a+7,a+71,m['trim'],.22)
+    shell('Engraved face',4.99,7.42,filter_radius+.41,optical_radius+1.28,'face',.23,222)
+    shell('Name rim',4.91,5.33,filter_radius-.21,filter_radius-.64,'black',.12)
+    shell('Inner rim',4.91,5.33,optical_radius+1.98,optical_radius+1.29,'trim',.12)
+    ink_radius=(filter_radius+optical_radius+1.4)*.5
+    arc_print(label,(0,4.962,0),ink_radius,90,111/ink_radius,2.25,m['ink'])
+    arc_print(filter_mark,(0,4.962,0),ink_radius,201,90/ink_radius,1.91,m['ink'])
+    shell('Taper seat',6.37,depth+1,optical_radius+1.67,optical_radius-.08,'baffle',.32)
+    for i in range(4):
+        shell('Stray light groove',6.29+.53*i,6.67+.53*i,optical_radius+.88,optical_radius-.54,'trim',.116)
+    acoating((0,depth,0),optical_radius,depth*.422,'front')
+    acoating((0,depth+4,0),optical_radius,depth*.31,'optical',F,-.66)
+
+
+def optical_train(front,back,r,rear,blades,stop):
+    # A multi-stage conical baffle leads to the diaphragm. Wall reflections
+    # get progressively cooler as they approach the recessed pupil.
+    y=mix(front,back,.534)
+    shell('Interior',front,y,r+1.19,r,'baffle',.122)
+    lathe('Optical well',zero,[(r+.64,front),(r+.64,y),(r*.78,y-.75),(r*.85,front+10),(r,front)],m['baffle'],B,244)
+    for i in range(11):
+        v=front+1.05+i*.96
+        rad=r*(.988-i*.014)
+        shell('Rib',v,v+.619,rad+.57,rad-.26,'trim' if i%4 else 'indigo',.13)
+    acoating((0,front+12,0),r*.86,3.71,'rear')
+    for i in range(3):
+        shell('Reflection rim',front+12+i*1.5,front+12.72+i*1.5,r*.856-i*.24,r*.812-i*.23,['amber','indigo','lens'][i],.272)
+    iris(y,r*.88,stop,blades)
+    shell('Cell',y+.15,back,r*.89,rear-.64,'baffle',.151)
+    for i in range(4):
+        for axis in [F,B]:
+            j=y+2.28+i*.96 if axis==F else back-.7-i*.79
+            shell('Stop',j,j+.54,rear-.51,rear-1.52,['trim','lens','indigo','trim'][i],.136)
+    disc('Pupil',(0,mix(y,back,.55),0),rear-.54,.43,m['inner'],F,.16,232)
+    acoating((0,mix(y,back,.51),0),rear-1.31,2.26,'optical')
+    acoating((0,mix(y,back,.594),0),rear-1.31,1.96,'front',B)
+
+
+def hold_button(y,r,angle):
+    around('Focus hold',y,r,angle)
+    disc('Base',(0,0,-.47),7.25,1.69,m['trim'],T,.51,117)
+    disc('Recess',(0,0,.32),6.19,.24,m['gap'],T,.076,103)
+    ring('Rim',(0,0,.397),5.72,4.88,.36,m['hard'],T,.138,109)
+    disc('Centre',(0,0,.518),4.76,.54,m['pad'],T,.263,99)
+    end()
+
+
+def slider(y,r,angle,w,h,caption,rot=0,grooves=True):
+    around('Selector',y,r-.32,angle)
+    group(caption,zero,Matrix.Rotation(radians(rot),3,'Z'))
+    panel('Surround',zero,w+1.24,h+1.98,1.29,1.11,m['hard'],.36,T)
+    panel('Channel',(0,0,.567),w,h+.35,.98,.31,m['gap'],.141,T)
+    panel('Switch',(-w*.075,0,.703),w*.783,h-.38,1.01,.92,m['click'],.335,T)
+    if grooves:
+        for x in steps(-.39*w,.235*w,9):
+            panel('Rib',(x,0,1.161),.415,h-.79,.195,.23,m['pad'],.099,T)
+    panel('Needle',(-w*.075,0,1.31),.49,h-.74,.166,.144,m['ink'],.067,T)
+    if caption:
+        lettering(caption,(0,h/2+2.08,.203),w*.88,1.83,m['ink'],T)
+    end()
+    end()
+
+
+def g_master(y,r,badge=64.5):
+    m['badge']=paint('G Master','df3a10',.302,.24,coat=.359)
+    around('G badge',y,r,badge)
+    panel('Cutout',zero,9.86,6.89,1.24,.369,m['gap'],.18,T)
+    panel('Enamel',(0,0,.14),9.39,6.41,1.09,.286,m['badge'],.139,T)
+    lettering('G',(0,0,.309),5.78,4.65,m['ink'],T,bold=True)
+    panel('Bar',(2.16,-.29,.323),1.844,.77,.035,.05,m['ink'],.016,T)
+    end()
+    for angle in [0,90]:
+        hold_button(y,r,angle)
+    slider(y,r,116.5,14.7,5.29,'AF     MF',grooves=False)
+    for i in [-1,1]:
+        barrel_tick(y+.9*i,r,109.83,.59,1.3)
+
+
+def sony_aperture(y,r,values,text):
+    # The engraved f-numbers wrap about the barrel. View vertically from
+    # above with the white witness at the largest opening.
+    for i,t in enumerate(values):
+        phi=i*11.69
+        legend(t,y,r,phi,1.46*len(t)+.39,2.12,90,'ink' if t!='A' else 'dot')
+        barrel_tick(y+2.24,r,phi,1.54,.26)
+        if i<len(values)-2:
+            for k in [1,2]:
+                barrel_tick(y+2.48,r,phi+k*11.69/3,1.01,.2)
+    barrel_tick(y+4.94,r+.27,0,1.93,.72)
+    # Lay out each character individually to follow the curved plaque.
+    for rise,width,mat in [(0,5.21,'gap'),(.152,4.85,'hard')]:
+        arc_band('Plaque',(0,y+9.99,0),F,r+.444+rise,r-.11,width,67.1,112.9,m[mat],.11)
+    for j,char in enumerate(text):
+        if char!=' ':
+            legend(char,y+9.99,r+.598,(len(text)*.5-j-.5)*37/len(text),.44 if char in '1.' else 1.4,
+                   .41 if char=='.' else 2.38)

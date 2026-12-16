@@ -63,5 +63,18 @@
     "textures": 3,
     "sha256": "16fcbd6b790b48b45c91c0ab52f9ce4f702569a8426de095412b8bc3d2a180f6",
     "previewSha256": "facf9e9bbfd67e56af0e298502f42dc36934818e009ea93f6123e972f10ba7c9"
+  },
+  "sony-fe-50mm-gm": {
+    "bytes": 2654680,
+    "dimensions": [
+      0.0805937871336937,
+      0.08059378504731285,
+      0.10060000419616699
+    ],
+    "triangles": 710042,
+    "draws": 29,
+    "textures": 2,
+    "sha256": "c2d06a9e048a3cb367225d3eaefc4d8cfe3e879b38b2c29d7e98623e8c1cfb6a",
+    "previewSha256": "36288644fea96a69662d978440da466a95f1e6e7820d0d887b9483a5726f7968"
   }
 }

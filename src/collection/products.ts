@@ -75,6 +75,20 @@ export const products = [
     boundsMm: [136.1, 96.9, 82.9],
     landmarks: ['Hammered magnesium', 'Grip rubber', 'Mount ring', 'Exmor coating', 'Viewfinder glass', 'LCD panel'],
   },
+  {
+    id: 'sony-fe-50mm-gm', brand: 'sony', type: 'lens', name: 'FE 50mm F1.4 GM',
+    edition: 'SEL50F14GM · Sony E',
+    description: '定焦镜头保留两枚对焦保持键、手动光圈环与橙色 G 标。打开的光圈和后组镀膜可从两端观察。',
+    features: ['50 mm 定焦', '11 片光圈叶片', '67 mm 滤镜口径'],
+    aliases: ['索尼镜头', 'Sony G Master', 'SEL50F14GM', 'E-mount', 'E卡口', '人像镜头', '标准镜头', '50 1.4', '大师镜头', '定焦'],
+    dimension: '80.6 × 96 mm',
+    dimensionLabel: '最大直径 × 长度',
+    note: '按厂商尺寸从前端量至卡口接合面，模型另含伸出的卡爪。未装遮光罩与镜头盖。光学曲率、叶片、刻度与卡爪为外观近似。',
+    source: 'https://www.sony.com/electronics/support/e-mount-lenses-full-frame-lenses/sel50f14gm/specifications',
+    photos: 'https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel50f14gm',
+    boundsMm: [80.6, 80.6, 100.6],
+    landmarks: ['G Master', 'Focus rubber', 'Front coating', 'Bayonet', 'Aperture leaf'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

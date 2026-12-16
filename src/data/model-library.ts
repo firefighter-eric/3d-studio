@@ -45,6 +45,7 @@ const typeAliases: Record<ModelType, string> = {
   stabilizer: 'gimbal 云台', microphone: 'microphone mic 收音', headphones: 'headphones earbuds', watch: 'watch 可穿戴',
   headset: 'headset VR AR 空间计算', rack: 'rack NV72 NVL72 液冷', server: 'server 算力', gpu: 'GPU 显卡 芯片',
   console: 'console gaming 游戏机 游戏主机 家用游戏机 电玩',
+  lens: 'lens optics 镜头',
   car: 'car vehicle 汽车 车辆', facility: 'facility 建筑 基地', nature: 'nature rock 岩石',
 }
 
