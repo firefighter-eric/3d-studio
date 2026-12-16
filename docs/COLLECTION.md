@@ -9,7 +9,7 @@
 1. 在产品页和多角度参考里确定版本、实际尺寸和配色。用毫米编写 [Blender 几何脚本](../scripts/collection/models/)，各物件保留可编辑的部件、材质和标记。使用 [公共曲面工具](../scripts/collection/forms.py) 和 [Blender 工具库](../scripts/dji/workshop.py)。
 2. 运行 `node scripts/collection/prepare.mjs <id>`，用 Blender MCP 执行 `output/collection/<id>/<id>.py`。它在独立场景中创建模型并导出米制 GLB。运行 `node scripts/collection/prepare.mjs <id> archive` 在干净的后台进程中用同一脚本保存可编辑的 .blend。
 3. 运行 `npm run models:collection -- <id>`。检查原始场景、按材质合批、生成切线和 Draco 文件，重新解码测量并渲染透明缩略图。macOS 以外可用 `BLENDER_PATH` 指定 Blender。
-4. 用 `blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- <id> '[["front",0,0],["side",90,0],["clay",145,12,null,true],["angle",46,15]]'` 从网页文件检查光照、轮廓和接缝。每个机位依次填写文件名、方位角、仰角、可选的毫米裁切框 `[x,y,z,宽]`、灰模开关、可选的透视相机距离（毫米）、图宽（像素）和相机绕视轴的旋转角（度）。方位角从正面朝右递增，裁切坐标采用 Blender 的 Z 向上坐标。
+4. 用 `blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- <id> '[["front",0,0],["side",90,0],["clay",145,12,null,true],["angle",46,15]]'` 从网页文件检查光照、轮廓和接缝。每个机位依次填写文件名、方位角、仰角、可选的毫米裁切框 `[x,y,z,宽]`、灰模开关、可选的透视相机距离（毫米）、图宽（像素）、相机绕视轴的旋转角（度）和可选图高（默认图宽的 80%）。方位角从正面朝右递增，裁切坐标采用 Blender 的 Z 向上坐标。
 5. 运行 `npm run check`、`npm test` 和 `npm run build`。在 Chrome 打开详情页检查交互和特写，发布后再核对生产域名上的 GLB 和缩略图哈希。本地参考照片、工作工程和对照渲染留在 Git 忽略的输出目录。
 
 ## 机身和镜头
@@ -29,6 +29,19 @@ Optimus 采用 [Tesla 官网](https://www.tesla.com/SI) 白色 Gen 2 的轮廓�
 复现时将 `UNITREE_ROS_PATH` 指向上述提交的仓库根目录，默认读取 `output/collection/sources/unitree`。准备阶段使用 Python 3 标准库，校验许可证、装配文件和可见网格的原始字节，按米制转换坐标。无需运行 ROS。仅处理 `visual`，不包含控制器、碰撞或仿真功能。按前文步骤经 Blender MCP 制作、保存及导出。
 
 - [G1 23 DOF Rev 1.0](https://github.com/unitreerobotics/unitree_ros/blob/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description/g1_23dof_rev_1_0.urdf) 保留 27 个可见网格的原始形体、胸标及固定橡胶手。采用膝部微屈、双脚平放的站姿，约高 1,320、宽 451、厚 218 mm。官网不同版本的胸标、手腕和姿势有所差异，面罩透光、灯带、镜头、腰部护盖与接缝细节按照片近似。
+- [Go2](https://github.com/unitreerobotics/unitree_ros/blob/42af0795621533717003885bdcbe1c88266a1ce4/robots/go2_description/urdf/go2_description.urdf) 以 7 个 COLLADA 文件装配，保留各自坐标变换与材质分区。站姿按商城正侧斜俯、前侧俯视和低机位参考拟合，外廓约长 654、宽 324、高 434 mm。小腿内的简化脚垫与独立足端重叠，工程中隐藏简化层，网页保留四个独立足端。另制作相机、灯杯、标牌、舱盖和可见紧固件。镜头周围的小字用弧形短线近似。
+
+Go2 的整机和方形特写可用以下命令复查。相机根据商城图估算，使用项目灯光。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.py -- unitree-go2 '[
+  ["angle",38,25.25,null,false,3255,1620,0.55],
+  ["angle2",-26,-6.51,null,false,2115,1620,0.712],
+  ["pose",88.14,24.8,null,false,1852,1660,0.438],
+  ["muzzle",0,-9.848,[0.443,-245.418,359.208,309.756],false,670.8,1300,0,1300],
+  ["lidar",29.627,-12.522,[5.254,-236.715,326.839,307.628],false,1344.7,1300,0.308,1300]
+]'
+```
 
 ## 已收录产品
 
@@ -53,3 +66,4 @@ Optimus 采用 [Tesla 官网](https://www.tesla.com/SI) 白色 Gen 2 的轮廓�
 | [Apple AirPods Max 2](https://3d-studio-hazel.vercel.app/#models/apple-airpods-max) | 午夜色 · USB-C | 168.6 × 187.3 × 83.4 mm | 1,100,544 | [规格](https://www.apple.com/airpods-max/specs/) · [图片](https://www.apple.com/airpods-max/) |
 | [Tesla Optimus](https://3d-studio-hazel.vercel.app/#models/tesla-optimus) | Gen 2 · 白色展示原型 | 约 1,730 mm | 1,619,064 | [规格](https://www.tesla.com/SI) · [图片](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg) |
 | [Unitree G1](https://3d-studio-hazel.vercel.app/#models/unitree-g1) | 23 自由度 · Rev 1.0 · 固定橡胶手 | 1,320 × 450 × 200 mm | 769,622 | [规格](https://www.unitree.com/g1) · [图片](https://shop.unitree.com/products/unitree-g1) |
+| [Unitree Go2](https://3d-studio-hazel.vercel.app/#models/unitree-go2) | 四足标准机身 · 银灰色 · 站姿 | 700 × 310 × 400 mm | 664,928 | [规格](https://www.unitree.com/go2) · [图片](https://shop.unitree.com/products/unitree-go2) |

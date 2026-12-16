@@ -272,6 +272,21 @@ export const products = [
     boundsMm: [450.57, 1319.98, 218.41],
     landmarks: ['Satin alloy', 'Visor perimeter', 'Rubber hand', 'Knee drive', 'Battery indicator', 'Depth camera'],
   },
+  {
+    id: 'unitree-go2', brand: 'unitree', type: 'robot', name: 'Go2',
+    edition: '四足标准机身 · 银灰色 · 站姿',
+    description: '基于宇树 Go2 官方网格制作，保留弧形小腿和底部护架。按商城图还原前置相机、照明灯、侧面标牌和电池舱。',
+    features: ['前置相机', '环形护架', '弧形小腿'],
+    aliases: ['Unitree Go2', 'Unitree Go 2', '宇树 Go2', '宇树科技', '机器狗', '四足机器人', '机器人狗', 'Quadruped', 'Robot Dog', '仿生机器人'],
+    dimension: '700 × 310 × 400 mm',
+    dimensionLabel: '标称长 × 宽 × 高',
+    note: '按商城图片调整静态站姿，实测外廓约长 654、宽 324、高 434 mm。镜头小字、标识和局部装配按照片近似，未附控制器。',
+    source: 'https://www.unitree.com/go2',
+    photos: 'https://shop.unitree.com/products/unitree-go2',
+    meshSource: 'https://github.com/unitreerobotics/unitree_ros/blob/42af0795621533717003885bdcbe1c88266a1ce4/robots/go2_description/urdf/go2_description.urdf',
+    boundsMm: [323.61, 433.82, 654.18],
+    landmarks: ['Pale grey shell', 'Satin aluminium', 'Forehead camera', 'Floodlight', 'Sensor cage', 'Rubber sole', 'Battery charge', 'Unitree graphics'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

@@ -5,7 +5,7 @@ loaded. Input lengths and angles retain URDF's metre/radian conventions.
 """
 from hashlib import sha256
 import json
-from math import cos, sin
+from math import cos, radians, sin
 from pathlib import Path
 import os
 import struct
@@ -26,6 +26,14 @@ def checked(path, digest):
 def pose(key):
     # Indicative display pose with level soles and arms clear of the pelvis.
     values = {}
+    if key == 'unitree-go2':
+        for leg in ('FL','FR','RL','RR'):
+            # Pose fitted to three full-body views on the Unitree store.
+            values[leg + '_thigh_joint'] = radians(30)
+            values[leg + '_calf_joint'] = radians(-80)
+        return values
+    if key != 'unitree-g1':
+        raise ValueError('Unknown display pose')
     for side, sign in [('left', 1), ('right', -1)]:
         for joint, value in [('hip_pitch', -.095), ('knee', .190), ('ankle_pitch', -.095),
                              ('shoulder_pitch', .159), ('shoulder_roll', sign * .13475),
@@ -107,6 +115,50 @@ def stl(data):
     return [('visual', list(vertices), indices)]
 
 
+def collada(data):
+    # Only the single, static mesh nodes in this pinned Go2 revision. Read
+    # positions, faces and material boundaries, ignoring cameras and shaders.
+    root = XML.fromstring(data)
+    for node in root.iter():
+        node.tag = node.tag.split('}')[-1]
+    if root.findtext('asset/up_axis') != 'Z_UP' or float(root.find('asset/unit').get('meter')) != 1:
+        raise ValueError('Unexpected Go2 units or up axis')
+    geometry, = root.findall('library_geometries/geometry')
+    node, = root.findall('library_visual_scenes/visual_scene/node')
+    instance = node.find('instance_geometry')
+    if instance.get('url') != '#' + geometry.get('id'):
+        raise ValueError('Unexpected geometry instance')
+    # Preserve the DAE's own basis and local offsets, including the soles.
+    flat = tuple(map(float, node.findtext('matrix').split()))
+    if len(flat) != 16 or flat[12:] != (0,0,0,1):
+        raise ValueError('Unexpected DAE node transform')
+    matrix = tuple(zip(*[iter(flat)]*4))
+    mesh = geometry.find('mesh')
+    positions = mesh.find("vertices/input[@semantic='POSITION']").get('source')[1:]
+    source = next(s for s in mesh.findall('source') if s.get('id') == positions)
+    accessor = source.find('technique_common/accessor')
+    if accessor.get('stride') != '3':
+        raise ValueError('Expected 3D positions')
+    array = map(float, source.findtext('float_array').split())
+    vertices = [transform(matrix, v) for v in zip(*[array]*3)]
+    if len(vertices) != int(accessor.get('count')):
+        raise ValueError('Inconsistent DAE position count')
+    labels = {'深色橡胶':'shell', '白色logo':'mark', '黑色贴纸':'decal',
+              '黑色金属':'metal', '黑色塑料':'polymer', '黑色足端':'sole', 'Material':'silver'}
+    groups = []
+    for triangles in mesh.findall('triangles'):
+        name = triangles.get('material').split('-')[0].split('_')[0]
+        stride = 1 + max(int(i.get('offset')) for i in triangles.findall('input'))
+        i = int(triangles.find("input[@semantic='VERTEX']").get('offset'))
+        ids = list(map(int, triangles.findtext('p').split()))[i::stride]
+        if len(ids) != 3 * int(triangles.get('count')) or min(ids) < 0 or max(ids) >= len(vertices):
+            raise ValueError('Inconsistent DAE faces')
+        local = {}
+        indices = [local.setdefault(j, len(local)) for j in ids]
+        groups.append((labels[name], [vertices[j] for j in local], indices))
+    return groups
+
+
 def transform(mat, vertex):
     x,y,z = vertex
     return tuple(a*x+b*y+c*z+d for a,b,c,d in mat[:3])
@@ -159,16 +211,18 @@ def stage(key):
     if Path('public/models/collection/unitree-LICENSE.txt').read_bytes() != notice:
         raise ValueError('Published license differs from source')
     robot = XML.fromstring(checked(spec['urdf'], spec['sha256']))
-    parts, used, frames = [], set(), {}
+    parts, assets, frames = [], {}, {}
     angles = pose(key)
     for link, mesh, matrix in links(robot, angles):
-        path = (Path(spec['urdf']).parent / mesh).as_posix()
-        data = checked(path, spec['meshes'][path])
-        used.add(path)
+        path = ('robots/' + mesh[len('package://'):] if mesh.startswith('package://')
+                else (Path(spec['urdf']).parent / mesh).as_posix())
+        if path not in assets:
+            data = checked(path, spec['meshes'][path])
+            assets[path] = collada(data) if path.endswith('.dae') else stl(data)
         frames[link] = matrix
-        for label,positions,indices in stl(data):
+        for label,positions,indices in assets[path]:
             parts.append((link+'__'+label, [transform(matrix,v) for v in positions], indices))
-    if used != spec['meshes'].keys():
+    if assets.keys() != spec['meshes'].keys():
         raise ValueError('Unexpected visual input set')
     target = Path('output/collection') / key
     target.mkdir(exist_ok=True, parents=True)
