@@ -204,7 +204,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
     <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
       {product?.type === 'car' && <CarShadows floor={floorY} id={product.id} />}
-      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple} />}
+      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole || tesla || product ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}><AssetModel id={id} separated={separated} /></group>
       {!compact && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={floorY} />}
       <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} tesla={!!tesla} productId={product?.id} productView={productView} highland={id === 'tesla-model-3' ? highlandView : undefined} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />

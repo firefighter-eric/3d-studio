@@ -82,7 +82,16 @@ export function readAdditions(): SceneInstance[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(ADDITIONS_KEY) || '[]')
     if (!Array.isArray(value)) return []
-    return value.filter((item): item is SceneInstance => Boolean(item && typeof item.id === 'string' && item.id.startsWith('added-') && item.assetId in assetById && [item.position, item.rotation].every(v => Array.isArray(v) && v.length === 3 && v.every(n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 100)) && typeof item.scale === 'number' && item.scale > 0 && item.scale <= 3)).slice(0, MAX_ADDITIONS)
+    return value.filter((item): item is SceneInstance => {
+      if (!item || typeof item.id !== 'string' || !item.id.startsWith('added-') ||
+          typeof item.assetId !== 'string' || !Object.hasOwn(assetById, item.assetId)) return false
+      const transform = [item.position, item.rotation].every(v => Array.isArray(v) && v.length === 3 &&
+        v.every(n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 100))
+      // Metre-scale miniatures need their catalogue multiplier to fill an exhibit.
+      // Keep the existing custom range and accept only the item's exact preset above it.
+      return transform && typeof item.scale === 'number' && item.scale > 0 &&
+        (item.scale <= 3 || item.scale === assetById[item.assetId as AssetId].sceneScale)
+    }).slice(0, MAX_ADDITIONS)
   } catch { return [] }
 }
 

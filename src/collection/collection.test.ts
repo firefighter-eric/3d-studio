@@ -8,7 +8,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { getBounds } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { assetById, createInstances } from '../data/catalog'
+import { assetById, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 import { DEFAULT_MODEL_FILTERS, filterModels } from '../data/model-library'
 import { products, modelPath } from './products'
 import { frameProduct, productViews, type ProductView } from './views'
@@ -31,6 +31,27 @@ test('each reconstruction has a unique delivery, searchable card and grounded sc
     assert.equal(instance.position[1], 0)
     assert.ok(Math.abs(instance.scale * Math.max(...p.boundsMm) - 2500) < .01)
     assert.ok(p.source.startsWith('https://') && p.photos.startsWith('https://'))
+  }
+})
+
+test('small camera and lens exhibits survive reload without admitting arbitrary scales', () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const values = new Map<string,string>()
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    setItem: (key: string, value: string) => values.set(key,value),
+    getItem: (key: string) => values.get(key) ?? null,
+  } })
+  try {
+    for (const p of products) {
+      const [instance] = createInstances([p.id], [])
+      const bad = { ...instance, scale: Math.max(3, instance.scale)+1 }
+      saveAdditions([instance, bad, { ...instance, scale: 0 }, { ...instance, assetId: 'constructor' as typeof instance.assetId }])
+      assert.deepEqual(readAdditions(), [instance])
+    }
+    assert.ok(assetById['sony-alpha-1-ii'].sceneScale > 3)
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original)
+    else Reflect.deleteProperty(globalThis, 'localStorage')
   }
 })
 

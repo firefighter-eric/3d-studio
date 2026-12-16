@@ -50,5 +50,18 @@
     "textures": 2,
     "sha256": "9be78d075e5269266fcc730436c09ece03cada23e9646cb00d398d277cea52da",
     "previewSha256": "f8885a54f5055c08ee40fceb3b96799a71e9aea664dad6b0b41ede4992aaf9e4"
+  },
+  "sony-alpha-1-ii": {
+    "bytes": 2595740,
+    "dimensions": [
+      0.13610000908374786,
+      0.09690060466527939,
+      0.08290000259876251
+    ],
+    "triangles": 594863,
+    "draws": 28,
+    "textures": 3,
+    "sha256": "16fcbd6b790b48b45c91c0ab52f9ce4f702569a8426de095412b8bc3d2a180f6",
+    "previewSha256": "facf9e9bbfd67e56af0e298502f42dc36934818e009ea93f6123e972f10ba7c9"
   }
 }
