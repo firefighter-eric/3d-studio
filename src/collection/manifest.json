@@ -37,5 +37,18 @@
     "textures": 1,
     "sha256": "e6b9803028f1e95b91fe9bf40522d35cecf25a8c1a34ec7c288621b07e2c470d",
     "previewSha256": "786036791b8ecce7bd0ca704a7ca89ce0b08779b10c4227cf5532e0979ec7a3d"
+  },
+  "tesla-cybertruck": {
+    "bytes": 3880956,
+    "dimensions": [
+      2.4133265018463135,
+      1.7937583923339844,
+      5.6828999519348145
+    ],
+    "triangles": 1225210,
+    "draws": 40,
+    "textures": 2,
+    "sha256": "9be78d075e5269266fcc730436c09ece03cada23e9646cb00d398d277cea52da",
+    "previewSha256": "f8885a54f5055c08ee40fceb3b96799a71e9aea664dad6b0b41ede4992aaf9e4"
   }
 }

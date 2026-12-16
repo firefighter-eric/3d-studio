@@ -29,6 +29,25 @@ if (action === 'archive') {
     pixels[i+2]=Math.round(127.5+Math.sqrt(127.5**2-45**2*(a*a+b*b)))
   }
   await sharp(pixels,{raw:{width:256,height:256,channels:3}}).png().toFile(dir+'/grain.png')
+  if (id === 'tesla-cybertruck') {
+    // Directional micro-scratches. Pack the tangent-space normal rather
+    // than painting the highlights into the stainless steel base colour.
+    const steel = Buffer.alloc(512 * 512 * 3)
+    for (let y = 0; y < 512; y++) {
+      const seedPhase = random()*Math.PI*2
+      const bias = 46*(random()-.5)
+      const cycles = 1+Math.floor(random()*6)
+      for (let x = 0; x < 512; x++) {
+        const idx = 3*(512*y+x)
+        const nx = 11*(random()-.5)
+        const ny = bias + 19*Math.sin(seedPhase + cycles*x*Math.PI/256) + 14*(random()-.5)
+        steel[idx] = Math.round(127.5 + nx)
+        steel[idx+1] = Math.round(127.5 + ny)
+        steel[idx+2] = Math.round(127.5 + Math.sqrt(127.5**2 - nx**2 - ny**2))
+      }
+    }
+    await sharp(steel,{raw:{width:512,height:512,channels:3}}).png().toFile(dir+'/brush.png')
+  }
   if (id === 'bmw-m4-competition') {
     // Two yarns over, two under, 3 mm repeats on the physical UV grid.
     const cloth=Buffer.alloc(256 * 256 * 3)
@@ -49,6 +68,9 @@ if (action === 'archive') {
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
   // Car assemblies do not use DJI logo, small connector or gimbal tooling.
   if (product.type === 'car') parts[0]=parts[0].split('def arc_print(')[0]
+  // The Cybertruck has its own tyre block pattern, wheel covers and
+  // steer-by-wire interior. Only the brake pack and finishes are shared.
+  if (id === 'tesla-cybertruck') parts[2]=parts[2].split('def rolling_stock(')[0]
   const script=parts.join('\n')
   const args=JSON.stringify([product.name,product.source,id,dir,target])
   await writeFile(target+'.py',script+'\nbuild(*'+args+')\n')
