@@ -4,7 +4,7 @@ import json
 import sys
 import math
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from pathlib import Path
 
 key, shots = sys.argv[sys.argv.index('--')+1:]
@@ -66,11 +66,14 @@ span=float(np.ptp(cloud,axis=0).max())
 print('Imported span in mm',np.ptp(cloud,axis=0)*1000)
 
 
-def shot(label,az,el,crop=None,flat=False,distance=None,width=1050):
+def shot(label,az,el,crop=None,flat=False,distance=None,width=1050,roll=0):
     az,el=math.radians(az),math.radians(el)
     toward=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))
     right=Vector((math.cos(az),math.sin(az),0))
     up=toward.cross(right)
+    if roll:
+        c,s=math.cos(math.radians(roll)),math.sin(math.radians(roll))
+        right,up=c*right+s*up,c*up-s*right
     axes=np.array([right,up,toward])
     coords=cloud@axes.T
     size=np.ptp(coords,axis=0)
@@ -80,7 +83,7 @@ def shot(label,az,el,crop=None,flat=False,distance=None,width=1050):
         centre,frame=Vector(crop[:3])*.001,crop[3]*.001
     dist=distance*.001 if distance else span*3
     camera.location=centre+toward*dist
-    camera.rotation_euler=(-toward).to_track_quat('-Z','Y').to_euler()
+    camera.rotation_euler=Matrix((right,up,toward)).transposed().to_euler()
     cam.type='PERSP' if distance else 'ORTHO'
     cam.lens=cam.sensor_width*dist/frame
     cam.ortho_scale=frame

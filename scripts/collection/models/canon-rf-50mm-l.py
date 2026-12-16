@@ -1,0 +1,32 @@
+"""RF 50mm F1.2 L USM, no hood or caps. Length to the RF seat 108 mm."""
+def model(variant):
+    rf_finishes()
+    group('RF 50mm F1.2 L USM',(0,0,44.9))
+    group('Hood and filter mount')
+    front_cell(39.07,38.5,28.97,10.88,'CANON LENS RF50mm F1.2 L USM','Ø77',.571)
+    shell('Front hub',4.87,12.1,42.21,38.29,'hard')
+    barrel('Collar',[(5.12,43.63),(5.26,44.03),(5.51,44.24),(6,44.49),
+                     (9.54,44.49),(9.97,44.38),(10.28,44.32)],38.23)
+    shell('Red inlay',10.17,11.33,44.39,41.31,'stripe',.115,296)
+    end()
+    group('Control and focus')
+    shell('Control hub',11.1,29.81,44.02,35.71,'gap',.14)
+    diamonds(11.57,22.3,44.9,166,5,.47)
+    shell('Barrel',22.37,27.64,44.47,37.77,'tube',.224)
+    shell('Lip',27.83,28.71,44.44,39.12,'trim',.18)
+    shell('Focus hub',28.41,56.77,43.21,36.01,'hard')
+    fluted(28.66,55.34,44.9,199,'focus',.66)
+    shell('Guard',55.21,56.16,44.34,37.44,'hard',.16)
+    shell('Separation',56.13,56.81,43.31,38.12,'gap',.19)
+    end()
+    group('Fixed barrel')
+    barrel('Main tube',[(56.61,43.42),(56.79,43.66),(57.27,43.73),(76.57,43.73),
+                        (77.39,43.59),(78,43.4),(82.01,41.61),(83.69,40.98),(85.03,40.87),
+                        (95.17,40.87),(95.97,40.67),(99.48,37.43),(99.96,36.57),(100.06,34.33)],27.29)
+    rf_mark(63.66,43.74,'50')
+    rf_switches(65.81,43.74)
+    rf_skirt(108)
+    end()
+    rf_bayonet(108)
+    optical_train(10.84,98.51,28.96,18.62,10,12.37)
+    end()

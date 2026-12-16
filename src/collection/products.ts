@@ -117,6 +117,20 @@ export const products = [
     boundsMm: [138.5, 101.2, 93.5],
     landmarks: ['Hammered magnesium', 'Grip rubber', 'Mount ring', 'CMOS coating', 'Shoulder display', 'LCD panel'],
   },
+  {
+    id: 'canon-rf-50mm-l', brand: 'canon', type: 'lens', name: 'RF 50mm F1.2 L USM',
+    edition: 'Canon RF · L 系列定焦',
+    description: '大光圈定焦镜头，前端是红圈和菱形纹控制环，后部保留对焦距离限位与手动切换开关。',
+    features: ['50 mm 定焦', '10 片光圈叶片', '77 mm 滤镜口径'],
+    aliases: ['RF50mm', 'RF50 F1.2L', 'Canon EOS R 镜头', '佳能', '红圈', 'USM', '人像定焦', '50mm 1.2', 'RF50mm F1.2L USM'],
+    dimension: '89.8 × 108 mm',
+    dimensionLabel: '最大直径 × 长度',
+    note: '外形按厂商标称长度量到接合面，模型另含卡爪和后端触点。不含遮光罩和镜头盖。叶片位置、镜片曲率、内部配合与文字按外观近似。',
+    source: 'https://sg.canon/en/consumer/rf50mm-f-1-2l-usm/main/product',
+    photos: 'https://shop.sg.canon/products/rf50mm-f-1-2l-usm',
+    boundsMm: [89.8, 89.8, 112.8],
+    landmarks: ['L red band', 'Control diamonds', 'Front coating', 'Bayonet', 'Aperture leaf'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

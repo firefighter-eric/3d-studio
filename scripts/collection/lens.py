@@ -138,7 +138,7 @@ def rear_seat(y,r,bore,ears,pads,protrusion,glass,angles,socket=None):
         for poly in flange.data.polygons:
             if abs(poly.normal.y)>.9999:
                 poly.use_smooth=False
-        ring('Socket bevel',(u,-.062,v),1.483,1.127,.19,m['mount'],B,.094,84)
+        ring('Socket bevel',(u,-.062,v),1.483,1.204 if pads==12 else 1.127,.19,m['mount'],B,.094,84)
         cutter=disc('Lock pin relief',(u,-.47,v),1.23,2.04,m['gap'],B,.081,68)
         for obj in [outer,seal,gasket,flange]:
             recess(obj,cutter)
@@ -261,3 +261,82 @@ def sony_aperture(y,r,values,text):
         if char!=' ':
             legend(char,y+9.99,r+.598,(len(text)*.5-j-.5)*37/len(text),.44 if char in '1.' else 1.4,
                    .41 if char=='.' else 2.38)
+
+
+def rf_finishes():
+    lens_finishes()
+    m['control']=paint('Control diamonds','242426',.381,.284,.087)
+    m['stripe']=paint('L red band','e81520',.262,.28,coat=.173)
+    m['satin']=paint('RF collar','bebcba',.336,.702,.132)
+
+
+def diamonds(y0,y1,r,count,n,relief=.38):
+    """A hollow control ring with intersecting diagonal grooves.
+    The short facets break the reflection individually on each pyramid.
+    """
+    group('Knurled control ring')
+    shell('Core',y0,y1,r-relief+.004,r-relief-1.48,'control',.151)
+    verts=[]
+    faces=[]
+    for i in range(2*n-1):
+        for j in range(count):
+            k=len(verts)
+            for u,v,t in [(0,0,0),(.5,.5,0),(0,1,0),(-.5,.5,0),
+                          (0,.065,.21),(.435,.5,.21),(0,.935,.21),(-.435,.5,.21),
+                          (0,.404,.97),(.096,.5,.97),(0,.596,.97),(-.096,.5,.97),(0,.5,1)]:
+                a=(j+u+.5*(i%2))*tau/count
+                rho=r-relief*1.06*(1-t)
+                verts.append((rho*cos(a),mix(y0,y1,(.5*i+v)/n),-rho*sin(a)))
+            for h in range(4):
+                v=(h+1)%4
+                faces.extend([(k+h,k+v,k+4+v,k+4+h),(k+4+h,k+4+v,k+8+v,k+8+h),(k+8+h,k+8+v,k+12)])
+    mesh('Crosscut knurl',verts,faces,m['control'],False)
+    end()
+
+
+def rf_mark(y,r,label):
+    around('Brand mark',y,r,0)
+    canon_mark(zero,17.27,T,90,r)
+    end()
+    for i,char in enumerate(label):
+        legend(char,y+7.41,r,(len(label)*.5-i-.5)*3.09,2.28 if char!='-' else 1.71,3.54 if char!='-' else .31)
+
+
+def rf_bayonet(length):
+    """Satin collar, registration pin recess and three separate ears."""
+    group('RF mount')
+    y=length
+    shoulder=barrel('Mount collar',[(y-12.39,33),(y-10.27,33.57),(y-9.89,33.68),
+                         (y-2.31,33.68),(y-1.97,33.38),(y-1.34,32.69),(y-1.3,31.98)],24.83,'satin')
+    barrel_tick(y-4.59,33.69,59,2.97,.83,'stripe')
+    seal=shell('Dust skirt',y-1.41,y-.16,32.71,24.81,'pad',.21)
+    rear_seat(y,31.66,24.91,26.58,12,4.8,18.62,[(8,62),(104,160),(225,288)],
+              (-28.95,0,shoulder,seal))
+    end()
+
+
+def rf_switches(y,r,zoom=False):
+    group('Side controls')
+    # Raised arc gives the switch faces their own pad without filling
+    # the bore or making the full setting collar wider.
+    arc_band('Control pad',(0,y,0),B,r+.87,r-.41,16.73,150.1,209.9,m['tube'],.52)
+    for a,cap in [(70.02,'AF      MF'),(109.98,'ON     OFF' if zoom else 'FULL    0.8m')]:
+        slider(y+1.27,r+.87,a,12.31,4.23,'',90,False)
+        legend(cap,y-2.91,r+.88,a,11.96,1.66)
+        if zoom and a>90:
+            legend('STABILIZER',y-5.21,r+.88,a,13.03,1.63)
+    end()
+
+
+def rf_skirt(length):
+    """Variable-length cutback on the collar exposes the red witness line."""
+    rows=[]
+    for k,e,rad in [(0,0,34.08),(0,.29,34.57),(1,-.33,34.57),(1,-.11,34.47),
+                     (1,0,34.19),(1,0,33.39),(1,-.24,33.26),(0,.11,33.26),(0,0,34.08)]:
+        row=[]
+        for a in steps(0,tau,288)[:-1]:
+            shoulder=3.98*soft((abs(sin(a))-.59)/.272)
+            y=length-10.92+k*(2.69+shoulder)+e
+            row.append((rad*cos(a),y,-rad*sin(a)))
+        rows.append(row)
+    sections('Cutaway collar',rows,m['trim'],False)
