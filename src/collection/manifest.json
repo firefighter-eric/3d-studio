@@ -11,5 +11,18 @@
     "textures": 1,
     "sha256": "28da736e24da8fff37f59545ac221351375ec69d9c972294618a5cb3bc8811e1",
     "previewSha256": "4b155fd354282a0a153e24d72995d8c4558a9aec76dbcf34e6e0e2f73171d615"
+  },
+  "bmw-m4-competition": {
+    "bytes": 2796032,
+    "dimensions": [
+      2.0809755325317383,
+      1.397938289641388,
+      4.801008224487305
+    ],
+    "triangles": 1263870,
+    "draws": 40,
+    "textures": 2,
+    "sha256": "ebc97c5de3701a0185eb17d4443fe61612718dab7ed0991acad64cb42cfae818",
+    "previewSha256": "4ecf205727fad1a5e651b851b3e1af77e679f6c695045eeafa237a2da8671299"
   }
 }

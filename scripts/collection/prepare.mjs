@@ -29,9 +29,27 @@ if (action === 'archive') {
     pixels[i+2]=Math.round(127.5+Math.sqrt(127.5**2-45**2*(a*a+b*b)))
   }
   await sharp(pixels,{raw:{width:256,height:256,channels:3}}).png().toFile(dir+'/grain.png')
+  if (id === 'bmw-m4-competition') {
+    // Two yarns over, two under, 3 mm repeats on the physical UV grid.
+    const cloth=Buffer.alloc(256 * 256 * 3)
+    for(let y=0;y<256;y++) for(let x=0;x<256;x++) {
+      const a=(x+y)/32, b=(x-y)/32
+      const warp=((Math.floor(a)-Math.floor(b)+16)%4)<2
+      const t=warp ? a : b
+      const luma=Math.round(15+(warp ? 18 : 30)*Math.abs(Math.sin(Math.PI*t))+4*Math.cos(16*Math.PI*t))
+      const n=3*(256*y+x)
+      cloth[n]=luma
+      cloth[n+1]=luma+1
+      cloth[n+2]=luma+4
+    }
+    await sharp(cloth,{raw:{width:256,height:256,channels:3}}).png().toFile(dir+'/carbon.png')
+  }
   const shared = product.type === 'car' ? ['automotive'] : []
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
-  const script=(await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))).join('\n')
+  const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
+  // Car assemblies do not use DJI logo, small connector or gimbal tooling.
+  if (product.type === 'car') parts[0]=parts[0].split('def arc_print(')[0]
+  const script=parts.join('\n')
   const args=JSON.stringify([product.name,product.source,id,dir,target])
   await writeFile(target+'.py',script+'\nbuild(*'+args+')\n')
 }

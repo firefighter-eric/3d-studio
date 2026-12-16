@@ -17,3 +17,4 @@
 | 产品 | 版本 | 规格 | 三角面 | 参考 |
 | --- | --- | --- | ---: | --- |
 | [Porsche 911 Carrera](https://3d-studio-hazel.vercel.app/#models/porsche-911-carrera) | 992.2 · Coupé | 4,542 × 1,852 × 1,302 mm | 1,013,597 | [规格](https://www.porsche.com/uk/models/911/carrera-models/911-carrera/) · [图片](https://configurator.porsche.com/en-GB/mode/model/9921B2) |
+| [BMW M4 Competition M xDrive](https://3d-studio-hazel.vercel.app/#models/bmw-m4-competition) | G82 LCI · Coupé | 4,801 × 1,887 × 1,398 mm | 1,263,870 | [规格](https://www.bmw.co.uk/en_GB/all-models/m-series/m4-series/m4-series-coupe-2024-g82-technical-data.html/bmw-m4-competition-m-xdrive-coup%C3%A9.bmw) · [图片](https://www.bmw.co.uk/en/all-models/m-models/bmw-4-series-m-models/bmw-m4-coupe.html) |
