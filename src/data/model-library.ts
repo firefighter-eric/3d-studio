@@ -40,6 +40,7 @@ const brandAliases: Record<ModelBrand, string> = {
   canon: 'Canon 佳能 EOS',
   hasselblad: 'Hasselblad 哈苏 XCD',
   nintendo: 'Nintendo 任天堂',
+  valve: 'Valve Steam V社',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {

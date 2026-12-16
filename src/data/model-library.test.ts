@@ -64,8 +64,11 @@ test('Console and camera search by brand, console type and precise model variant
   for (const [query, id] of [['Xbox Series X', 'microsoft-xbox-series-x'], ['Xbox Series S', 'microsoft-xbox-series-s'], ['Series X', 'microsoft-xbox-series-x'], ['XSS', 'microsoft-xbox-series-s'], ['PS5 Slim', 'sony-ps5-slim'], ['PS5 Pro', 'sony-ps5-pro']]) assert.deepEqual(search(query).map(model => model.id), [id])
   const consoles = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'console' })
   assert.deepEqual(consoles.map(m => m.id).sort(), [
-    'microsoft-xbox-series-s', 'microsoft-xbox-series-x', 'nintendo-switch-2', 'sony-ps5-pro', 'sony-ps5-slim',
+    'microsoft-xbox-series-s', 'microsoft-xbox-series-x', 'nintendo-switch-2', 'sony-ps5-pro', 'sony-ps5-slim', 'valve-steam-deck-oled',
   ])
+  for (const query of ['Steam Deck', 'SteamDeck', 'V社', 'Valve']) {
+    assert.deepEqual(search(query).map(model => model.id), ['valve-steam-deck-oled'])
+  }
   for (const query of ['任天堂', 'Nintendo Switch 2', 'Switch2', 'Joy-Con 2']) {
     assert.deepEqual(search(query).map(model => model.id), ['nintendo-switch-2'])
   }

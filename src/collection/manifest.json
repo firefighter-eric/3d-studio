@@ -180,5 +180,18 @@
     "textures": 1,
     "sha256": "4ca5110314571923209ff2af9ee9f7f696aaeeeb74653e674069dad34cf64542",
     "previewSha256": "d1449637b90f0b0cb6b4df7323865e0113095d9d588abfdff9586676c3993763"
+  },
+  "valve-steam-deck-oled": {
+    "bytes": 2716460,
+    "dimensions": [
+      0.2980455756187439,
+      0.11709075421094894,
+      0.049044882878661156
+    ],
+    "triangles": 740060,
+    "draws": 31,
+    "textures": 1,
+    "sha256": "8bef5b0af204ff5d5b78b2e0c231da0a68c47e6e4badce17092462f1f074ffee",
+    "previewSha256": "cb6e5e6baca33ea7bbf6eb95db7c27a59d503e705914df1f89657af9303ea26d"
   }
 }
