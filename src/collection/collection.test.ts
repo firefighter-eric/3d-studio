@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
+import { readFile } from 'node:fs/promises'
+import { NodeIO } from '@gltf-transform/core'
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { getBounds } from '@gltf-transform/functions'
+import sharp from 'sharp'
+import { PerspectiveCamera, Vector3 } from 'three'
+import { assetById, createInstances } from '../data/catalog'
+import { DEFAULT_MODEL_FILTERS, filterModels } from '../data/model-library'
+import { products, modelPath } from './products'
+import { frameProduct, productViews, type ProductView } from './views'
+import manifest from './manifest.json'
+
+const decoder = await createRequire(import.meta.url)('draco3dgltf').createDecoderModule()
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'draco3d.decoder': decoder})
+const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
+
+test('each reconstruction has a unique delivery, searchable card and grounded scene instance', () => {
+  assert.deepEqual(Object.keys(manifest).sort(), products.map(p => p.id).sort())
+  assert.equal(new Set(Object.values(manifest).map(m => m.sha256)).size, products.length)
+  for (const p of products) {
+    const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, brand: p.brand, type: p.type,
+      source: 'reconstructed', query: p.name })
+    const item = matches.find(m => m.id === p.id)
+    assert.equal(item?.download, modelPath(p.id) + '.glb')
+    assert.equal(item?.preview, modelPath(p.id) + '.webp')
+    const [instance] = createInstances([p.id], [])
+    assert.equal(instance.position[1], 0)
+    assert.ok(Math.abs(instance.scale * Math.max(...p.boundsMm) - 2500) < .01)
+    assert.ok(p.source.startsWith('https://') && p.photos.startsWith('https://'))
+  }
+})
+
+test('presets fit the whole product on landscape and portrait screens', () => {
+  for (const p of products) for (const aspect of [.61, 1.65]) {
+    const scale = assetById[p.id].viewScale / 2000
+    const [w,h,d] = p.boundsMm.map(v => v * scale)
+    for (const view of Object.keys(productViews) as ProductView[]) {
+      const camera = new PerspectiveCamera(35, aspect, .1, 1000)
+      frameProduct(camera, p.id, view, aspect)
+      camera.lookAt(0,0,0)
+      camera.updateMatrixWorld()
+      assert.ok(camera.position.length() < 104)
+      for (const x of [-w,w]) for (const y of [-h,h]) for (const z of [-d,d]) {
+        const projected = new Vector3(x,y,z).project(camera)
+        assert.ok(Math.abs(projected.x) <= .9 && Math.abs(projected.y) <= .7 && Math.abs(projected.z) < 1, p.id + ' / ' + view)
+      }
+    }
+  }
+})
+
+for (const p of products) test(p.id + ' preserves scale, material landmarks and provenance after compression', async () => {
+  const summary = manifest[p.id]
+  const prefix = 'public' + modelPath(p.id)
+  const bytes = await readFile(prefix + '.glb')
+  assert.equal(bytes.length, summary.bytes)
+  assert.equal(digest(bytes), summary.sha256)
+  const preview = await readFile(prefix + '.webp')
+  assert.equal(digest(preview), summary.previewSha256)
+  const { width, height, hasAlpha } = await sharp(preview).metadata()
+  assert.deepEqual([width,height,hasAlpha], [900,600,true])
+  const root = (await io.readBinary(bytes)).getRoot()
+  const [scene] = root.listScenes()
+  assert.equal(root.listScenes().length, 1)
+  assert.equal(scene.getName(), p.name)
+  const [origin] = scene.listChildren()
+  assert.equal(origin.getName(), p.id)
+  assert.deepEqual(origin.getExtras(), {product: p.name, provenance: 'reconstructed', source: p.source,
+    photos: p.photos, engineeringAccuracy: false, authoring: 'Blender MCP'})
+  const { min, max } = getBounds(scene)
+  assert.ok(Math.abs(min[1]) < .0001)
+  for (const i of [0,2]) assert.ok(Math.abs(min[i] + max[i]) < .0002)
+  for (const [i,mm] of p.boundsMm.entries()) {
+    const actual = max[i] - min[i]
+    assert.ok(Math.abs(actual - summary.dimensions[i]) < .00001)
+    assert.ok(Math.abs(actual * 1000 - mm) < Math.max(.32, mm * .001), p.id + ' axis ' + i + ' measured ' + actual * 1000)
+  }
+  const draws = root.listNodes().flatMap(n => n.getMesh()?.listPrimitives() ?? [])
+  assert.equal(draws.length, summary.draws)
+  assert.equal(root.listTextures().length, summary.textures)
+  assert.equal(draws.reduce((n, mesh) => n + mesh.getIndices()!.getCount()/3, 0), summary.triangles)
+  assert.ok(summary.triangles > 50000 && draws.length <= 96 && bytes.length < 10 * 1048576)
+  for (const name of p.landmarks) assert.ok(draws.some(m => m.getMaterial()?.getName() === name), name)
+  for (const mesh of draws) {
+    assert.ok(mesh.getAttribute('NORMAL'))
+    if (mesh.getMaterial()?.getNormalTexture()) assert.ok(mesh.getAttribute('TANGENT'))
+  }
+})

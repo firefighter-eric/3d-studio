@@ -1,0 +1,34 @@
+import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
+import { findProduct, type ProductId } from './products'
+
+export const productViews = {
+  hero: '前侧', front: '正面', side: '正侧', rear: '后侧', back: '正后',
+} as const
+export type ProductView = keyof typeof productViews
+
+// Fit the perspective projection of the display envelope in the free area
+// between the view selector and toolbar, even on narrow portrait screens.
+export function frameProduct(camera: PerspectiveCamera, id: ProductId, view: ProductView, aspect: number) {
+  const item = findProduct(id)
+  const car = item.type === 'car'
+  const [yaw, pitch] = {
+    hero: car ? [49, 11] : [32, 16], front: [0, car ? 2.6 : 0], side: [90, car ? 1.75 : 0],
+    rear: car ? [149, 6] : [146, 14], back: [180, car ? 4.9 : 0],
+  }[view]
+  const toward = new Vector3().setFromSphericalCoords(1, MathUtils.degToRad(90 - pitch), MathUtils.degToRad(yaw))
+  const right = new Vector3().crossVectors(camera.up, toward).normalize()
+  const up = new Vector3().crossVectors(toward, right)
+  const scale = 3.5 / Math.max(...item.boundsMm)
+  const [w, h, d] = item.boundsMm.map(mm => mm * scale)
+  camera.fov = car ? (view === 'front' || view === 'back' ? 10 : 16) : 26
+  const half = Math.tan(MathUtils.degToRad(camera.fov / 2))
+  let distance = 0
+  for (const x of [-w, w]) for (const y of [-h, h]) for (const z of [-d, d]) {
+    const p = new Vector3(x, y, z)
+    distance = Math.max(distance, p.dot(toward) + Math.max(
+      Math.abs(p.dot(right)) / (.895 * aspect), Math.abs(p.dot(up)) / .695,
+    ) / half)
+  }
+  camera.position.copy(toward).multiplyScalar(distance)
+  camera.updateProjectionMatrix()
+}

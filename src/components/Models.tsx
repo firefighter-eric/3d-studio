@@ -12,6 +12,8 @@ import { AppleModel } from '../apple/AppleModel'
 import { isDjiId } from '../dji/specs'
 import { DjiModel } from '../dji/DjiModel'
 import { isNvidiaProductId } from '../nvidia/specs'
+import { isProduct } from '../collection/products'
+import { ProductModel } from '../collection/Collection'
 import { isTesla } from '../tesla/products'
 import { TeslaModel } from '../tesla/Tesla'
 import { NvidiaModel } from '../nvidia/NvidiaModel'
@@ -216,6 +218,7 @@ export function Antenna() {
 
 export function AssetModel({ id, separated = false }: { id: AssetId; separated?: boolean }) {
   if (isConsoleProductId(id)) return <ConsoleModel id={id} />
+  if (isProduct(id)) return <ProductModel id={id} />
   if (isTesla(id)) return <TeslaModel id={id} />
   if (isNvidiaProductId(id)) return <NvidiaModel id={id} />
   if (isDjiId(id)) return <DjiModel id={id} />
