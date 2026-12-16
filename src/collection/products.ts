@@ -215,6 +215,20 @@ export const products = [
     boundsMm: [298, 117, 49],
     landmarks: ['Graphite body', 'Display glass', 'OLED power button', 'Haptic pad', 'Stick rubber', 'Grip paddle'],
   },
+  {
+    id: 'meta-quest-3', brand: 'meta', type: 'headset', name: 'Quest 3',
+    edition: '白色 · 512 GB · 标准软头带',
+    description: '弧形前盖上排列三组竖向窗口，面罩内有两片 Pancake 镜片和织物衬垫。标准软头带展开，保留两侧扬声器、顶部搭扣和后部调节环。',
+    features: ['Pancake 光学', '深度感测窗口', '标准软头带'],
+    aliases: ['Meta Quest 3', 'MetaQuest3', 'Quest3', 'Oculus', '脸书', '元宇宙', 'VR', 'MR', '混合现实', '虚拟现实', '头戴显示器', '512GB'],
+    dimension: '约 184 × 151 × 245 mm',
+    dimensionLabel: '含展开头带的宽 × 高 × 深',
+    note: '按 Meta 产品图还原白色头显，镜片中心距取 64 mm。外廓为含软头带的展示姿态估值，接触脸部的曲线、织带松紧和镜片反射为近似。未含手柄。',
+    source: 'https://www.meta.com/quest/quest-3/',
+    photos: 'https://www.meta.com/jp/quest/quest-3/buy-now/',
+    boundsMm: [184, 151, 245],
+    landmarks: ['Porcelain shell', 'Sensor glass', 'Speaker textile', 'Facial foam', 'Pancake lens', 'IPD wheel'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

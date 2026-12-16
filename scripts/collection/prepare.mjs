@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
-import { cameraFinishes, lensCoating } from './surfaces.mjs'
+import { cameraFinishes, lensCoating, pancakeCoating, textileFinishes } from './surfaces.mjs'
 import { products } from '../../src/collection/products.ts'
 
 const [id, action] = process.argv.slice(2)
@@ -63,6 +63,10 @@ if (action === 'archive') {
       cloth[n+2]=luma+4
     }
     await sharp(cloth,{raw:{width:256,height:256,channels:3}}).png().toFile(dir+'/carbon.png')
+  }
+  if (id === 'meta-quest-3') {
+    await textileFinishes(dir,random,['twill','knit'])
+    await pancakeCoating(dir)
   }
   const optics = product.type === 'camera' || product.type === 'lens'
   if (product.type === 'camera') await cameraFinishes(dir, random, product.brand)

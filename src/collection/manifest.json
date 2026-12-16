@@ -193,5 +193,18 @@
     "textures": 1,
     "sha256": "8bef5b0af204ff5d5b78b2e0c231da0a68c47e6e4badce17092462f1f074ffee",
     "previewSha256": "cb6e5e6baca33ea7bbf6eb95db7c27a59d503e705914df1f89657af9303ea26d"
+  },
+  "meta-quest-3": {
+    "bytes": 3071308,
+    "dimensions": [
+      0.183958001434803,
+      0.15089620208891574,
+      0.24503036588430405
+    ],
+    "triangles": 872594,
+    "draws": 33,
+    "textures": 4,
+    "sha256": "71a6a2ef0fbc20f16a74ac8ccef8d890b852debcebc6093237b1e1f2fddab1d9",
+    "previewSha256": "b666c083fff80cd105e3eff5e9937397844e6c95856e549b403b0f9254b041fe"
   }
 }
