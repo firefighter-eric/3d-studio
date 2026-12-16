@@ -9,7 +9,7 @@ type Position = [number, number, number]
 // machined seat. Its locking lugs extend farther into the camera.
 const mounts: Partial<Record<BodyId, { seat: Position, lenses: Partial<Record<LensId, number>> }>> = {
   'canon-eos-r5-ii': { seat: [18.14, 44.5, 27.99], lenses: { 'canon-rf-50mm-l': 108, 'canon-rf-24-70mm-l': 125.7 } },
-  'hasselblad-x2d-ii': { seat: [21.48, 45.84, 25.37], lenses: { 'hasselblad-xcd-55v': 72 } },
+  'hasselblad-x2d-ii': { seat: [21.48, 45.84, 25.37], lenses: { 'hasselblad-xcd-55v': 72, 'hasselblad-xcd-35-100e': 138 } },
   'sony-alpha-1-ii': { seat: [12.95, 40.8, 19.59], lenses: { 'sony-fe-50mm-gm': 96, 'sony-fe-24-70mm-gm-ii': 119.9 } },
 }
 

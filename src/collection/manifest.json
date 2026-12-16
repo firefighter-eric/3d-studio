@@ -154,5 +154,18 @@
     "textures": 2,
     "sha256": "56f8a97c58333e3954e75732080dd2495bbdf98f0c37de2c2958d005d75c08ec",
     "previewSha256": "99c35f2341070198179583d0bec2c7a0e420a5ba3412e4446105200cc0615718"
+  },
+  "hasselblad-xcd-35-100e": {
+    "bytes": 5012940,
+    "dimensions": [
+      0.09000062197446823,
+      0.09000062197446823,
+      0.1428000032901764
+    ],
+    "triangles": 1361152,
+    "draws": 30,
+    "textures": 2,
+    "sha256": "87a9e2d6be8ca3f86f26c1c462d54182919aade2450c420daab084947c3c8f3e",
+    "previewSha256": "6b268e1b4d7d6e14b8d5f93af42efb57ba20e0ce914a4f2a79711e7a8eaaecfc"
   }
 }
