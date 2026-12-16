@@ -228,6 +228,7 @@
   white-space: nowrap;
 }
 .model-source.official { color: #1d4e7a; background: #eef5fc; border-color: #d7e7f7; }
+.model-source.derived { color: #305d66; background: #ebf6f7; border-color: #cfe9ed; }
 .model-source.reconstructed { color: #6d5432; background: #f8f3eb; border-color: #ece1cf; }
 .model-source.original { color: #1d6346; background: #ecf7f1; border-color: #d2ebde; }
 

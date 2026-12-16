@@ -232,5 +232,18 @@
     "textures": 3,
     "sha256": "53492b17c22faf098dacb73df04d0d5c3c744b1700c7d912e7b78b3bd6e29dac",
     "previewSha256": "95599f6e2b7fff0519c71d8a607cfb8df337bcee6a611a9a18412b074b2d59e9"
+  },
+  "unitree-g1": {
+    "bytes": 3747292,
+    "dimensions": [
+      0.45057177543640137,
+      1.3199751377105713,
+      0.21840763837099075
+    ],
+    "triangles": 769622,
+    "draws": 25,
+    "textures": 1,
+    "sha256": "13544fd4391620588e8d0e6de50d2f53082e0ed2a539ff05ee9c66e32760f16f",
+    "previewSha256": "db16804fe9b0056f30d116487c01c22b4f5bb00daa0521f635671d49128067c4"
   }
 }

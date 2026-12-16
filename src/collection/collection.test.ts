@@ -18,12 +18,12 @@ const decoder = await createRequire(import.meta.url)('draco3dgltf').createDecode
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'draco3d.decoder': decoder})
 const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
 
-test('each reconstruction has a unique delivery, searchable card and grounded scene instance', () => {
+test('each exhibit has a unique delivery, searchable card and grounded scene instance', () => {
   assert.deepEqual(Object.keys(manifest).sort(), products.map(p => p.id).sort())
   assert.equal(new Set(Object.values(manifest).map(m => m.sha256)).size, products.length)
   for (const p of products) {
     const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, brand: p.brand, type: p.type,
-      source: 'reconstructed', query: p.name })
+      source: 'meshSource' in p ? 'derived' : 'reconstructed', query: p.name })
     const item = matches.find(m => m.id === p.id)
     assert.equal(item?.download, modelPath(p.id) + '.glb')
     assert.equal(item?.preview, modelPath(p.id) + '.webp')
@@ -89,8 +89,19 @@ for (const p of products) test(p.id + ' preserves scale, material landmarks and 
   assert.equal(scene.getName(), p.name)
   const [origin] = scene.listChildren()
   assert.equal(origin.getName(), p.id)
-  assert.deepEqual(origin.getExtras(), {product: p.name, provenance: 'reconstructed', source: p.source,
-    photos: p.photos, engineeringAccuracy: false, authoring: 'Blender MCP'})
+  const details = {product: p.name, source: p.source, photos: p.photos, engineeringAccuracy: false, authoring: 'Blender MCP'}
+  if ('meshSource' in p) {
+    const lock = JSON.parse(await readFile('scripts/collection/unitree-lock.json', 'utf8'))
+    const notice = await readFile('public/models/collection/unitree-LICENSE.txt')
+    assert.equal(digest(notice), '84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d')
+    assert.equal(lock.notice, digest(notice))
+    assert.equal(root.getAsset().copyright, notice.toString('utf8'))
+    assert.equal(p.meshSource, lock.source + '/blob/' + lock.revision + '/' + lock.models[p.id].urdf)
+    assert.deepEqual(origin.getExtras(), {...details, provenance: 'derived', meshSource: p.meshSource,
+      license: 'BSD-3-Clause', modifications: 'Static display pose, shading, materials and additional visible details.'})
+  } else {
+    assert.deepEqual(origin.getExtras(), {...details, provenance: 'reconstructed'})
+  }
   const { min, max } = getBounds(scene)
   assert.ok(Math.abs(min[1]) < .0001)
   for (const i of [0,2]) assert.ok(Math.abs(min[i] + max[i]) < .0002)

@@ -52,6 +52,17 @@ test('GeForce model aliases combine with NVIDIA, GPU and provenance filters', ()
   assert.deepEqual(search('SXM').map(model => model.id), ['nvidia-b300-sxm'])
 })
 
+test('Unitree derivatives have distinct provenance, names and working filters', () => {
+  const filters = { ...DEFAULT_MODEL_FILTERS, brand: 'unitree', type: 'robot', source: 'derived' } as const
+  for (const query of ['G1', '宇树 G1', 'Unitree G1', '固定橡胶手']) {
+    assert.deepEqual(filterModels({ ...filters, query }).map(m => m.id), ['unitree-g1'])
+  }
+  assert.deepEqual(readModelFilters('#models?brand=unitree&type=robot&source=derived'), filters)
+  for (const source of ['official', 'reconstructed'] as const) {
+    assert.equal(filterModels({ ...filters, source }).length, 0)
+  }
+})
+
 test('Optimus is a robot and Tesla vehicle queries stay limited to cars', () => {
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'tesla', query })
   for (const query of ['Tesla Bot', 'Optimus', '特斯拉机器人', '擎天柱', 'Gen 2']) {

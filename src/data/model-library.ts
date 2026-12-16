@@ -11,7 +11,7 @@ import { isSpacecraftId } from '../spacecraft/specs'
 import { isCarId } from '../racing/cars'
 
 export { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
-export const MODEL_SOURCES = { official: '官网展示', reconstructed: '外观重建', original: '原创设计' } as const
+export const MODEL_SOURCES = { official: '官网展示', derived: '官方网格改编', reconstructed: '外观重建', original: '原创设计' } as const
 export const MODEL_SORTS = { recommended: '推荐顺序', name: '名称 A–Z', brand: '按品牌' } as const
 export type ModelBrand = keyof typeof MODEL_BRANDS
 export type ModelType = keyof typeof MODEL_TYPES
@@ -42,6 +42,7 @@ const brandAliases: Record<ModelBrand, string> = {
   nintendo: 'Nintendo 任天堂',
   valve: 'Valve Steam V社',
   meta: 'Meta Oculus 脸书',
+  unitree: 'Unitree 宇树 宇树科技',
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
@@ -58,7 +59,7 @@ const typeAliases: Record<ModelType, string> = {
 function describeModel(asset: ModelAsset): LibraryModel {
   if (isProduct(asset.id)) {
     const item = findProduct(asset.id)
-    return { ...asset, brand: item.brand, type: item.type, source: 'reconstructed',
+    return { ...asset, brand: item.brand, type: item.type, source: 'meshSource' in item ? 'derived' : 'reconstructed',
       aliases: [item.edition, ...item.aliases, ...item.features],
       preview: modelPath(item.id) + '.webp', download: modelPath(item.id) + '.glb' }
   }

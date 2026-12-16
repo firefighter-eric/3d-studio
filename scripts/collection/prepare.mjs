@@ -78,6 +78,10 @@ if (action === 'archive') {
   if (product.type === 'lens') await lensCoating(dir, product.brand)
   const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : product.type === 'console' ? ['handheld'] : []
   if (product.type === 'robot') shared.push('robot')
+  if ('meshSource' in product) {
+    execFileSync('python3',['scripts/collection/unitree-source.py', id], {stdio:['ignore', 'ignore', 'inherit']})
+    shared.push('unitree')
+  }
   const files=['../dji/workshop','forms',...shared,'models/'+id,'../dji/master']
   const parts=await Promise.all(files.map(f=>readFile('scripts/collection/'+f+'.py','utf8')))
   // Car assemblies do not use DJI logo, small connector or gimbal tooling.
@@ -95,6 +99,11 @@ if (action === 'archive') {
       parts[2] = camera.split('def hotshoe(')[0]
       parts[3] = lens.split('def front_cell(')[0] + 'def xcd_finishes(' + lens.split('def xcd_finishes(')[1]
     } else parts[3] = lens.split('def xcd_finishes(')[0]
+  }
+  if ('meshSource' in product) {
+    const notice=await readFile('public/models/collection/unitree-LICENSE.txt','utf8')
+    const frames=await readFile(dir+'/frames.json','utf8')
+    parts.unshift('UNITREE_FRAMES='+frames+'\nMESH_ORIGIN='+JSON.stringify(product.meshSource)+'\nUNITREE_NOTICE='+JSON.stringify(notice))
   }
   const script=parts.join('\n')
   const args=JSON.stringify([product.name,product.source,id,dir,target])

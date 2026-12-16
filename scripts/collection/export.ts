@@ -45,8 +45,20 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   scene.setName(name)
   const initial = getBounds(scene)
   origin.setTranslation([-(initial.min[0] + initial.max[0]) / 2, -initial.min[1], -(initial.min[2] + initial.max[2]) / 2])
-  origin.setExtras({product: name, provenance: 'reconstructed', source, photos, engineeringAccuracy: false, authoring: 'Blender MCP'})
-  root.getAsset().copyright = '3D Studio exterior reconstruction. Product designs and marks belong to their respective owners.'
+  const details = {product: name, source, photos, engineeringAccuracy: false, authoring: 'Blender MCP'}
+  if ('meshSource' in item) {
+    const lock = JSON.parse(await readFile('scripts/collection/unitree-lock.json', 'utf8'))
+    const notice = await readFile('public/models/collection/unitree-LICENSE.txt')
+    if (digest(notice) !== lock.notice || item.meshSource !== lock.source + '/blob/' + lock.revision + '/' + lock.models[id].urdf) {
+      throw Error('Inconsistent Unitree source or notice')
+    }
+    origin.setExtras({...details, provenance: 'derived', meshSource: item.meshSource, license: 'BSD-3-Clause',
+      modifications: 'Static display pose, shading, materials and additional visible details.'})
+    root.getAsset().copyright = notice.toString('utf8')
+  } else {
+    origin.setExtras({product: name, provenance: 'reconstructed', source, photos, engineeringAccuracy: false, authoring: 'Blender MCP'})
+    root.getAsset().copyright = '3D Studio exterior reconstruction. Product designs and marks belong to their respective owners.'
+  }
   await document.transform(dedup(), prune({ keepLeaves: true }),
     textureCompress({encoder: sharp, targetFormat: 'webp', resize: [4096,4096], quality: 96}),
     draco({quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14, encodeSpeed: 4, decodeSpeed: 4}))
