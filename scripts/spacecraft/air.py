@@ -410,3 +410,91 @@ def air_cargo(root):
         for d in (-1, 1):
             hatch(s, a + d * 1.123, 26.759, 0.221, 0.317, 2.221, "gloss-white")
         finish(s, "air-shell-trim", parent)
+
+
+# Five-engine animation mock-up with the early Dragon option, December 2011.
+
+
+def winged_dragon(root):
+    upper = air_frame(root, five=True)
+    # Continue the smooth upper cylinder to the base of the mock-up.
+    s = skin()
+    turn(
+        s,
+        "ceramic-white",
+        [
+            (1.676, 24.55),
+            (1.804, 24.551),
+            (1.83, 24.639),
+            (1.83, 28.774),
+            (1.814, 28.803),
+            (1.576, 28.803),
+            (1.071, 28.609),
+            (0.613, 28.554),
+            (0, 28.554),
+        ],
+        176,
+    )
+    for z in (24.63, 27.995, 28.754):
+        band(s, "ivory", 1.833, z, 0.029, 176)
+    ring(s, "steel", 1.611, 28.779, 0.028, 112)
+    for i in range(32):
+        a = tau * i / 32
+        plate(s, "titanium", a, 1.503, 28.753, 0.083, 0.109, 0.186, 0.021)
+        if i % 4 == 1:
+            hatch(s, a, 28.116, 0.348, 0.294, 1.832, "ceramic-white")
+    finish(s, "dragon-adapter", upper)
+    vehicle = node("dragon", root, (0, 0, 28.805))
+    trunk = node("unpressurized-trunk", vehicle)
+    s = skin()
+    turn(
+        s,
+        "gloss-white",
+        [(1.711, 0.01), (1.807, 0.01), (1.831, 0.029), (1.831, 3.356), (1.81, 3.438), (1.726, 3.483)],
+        184,
+    )
+    turn(s, "insulation", [(1.726, 3.483), (1.751, 3.407), (1.751, 0.056), (1.716, 0.01)], 152)
+    for z in (0.057, 1.471, 2.95, 3.369):
+        ring(s, "brushed-aluminium", 1.75, z, 0.022, 144)
+    for i in range(32):
+        a = tau * i / 32
+        plate(s, "titanium", a, 1.744, 1.721, 0.04, 3.309, 0.037, 0.011)
+        for z in (0.09, 3.337):
+            bolt(s, "ivory", a, 1.827, z, 0.016, 0.015)
+        if i % 4 == 0:
+            plate(s, "gasket", a, 1.713, 3.417, 0.144, 0.077, 0.142, 0.018)
+            rod(s, "brushed-aluminium", radial(a, 1.712, 0.074), radial(a + 0.196, 1.723, 0.628), 0.018, 12)
+    for a in (pi, 0):
+        hatch(s, a, 0.694, 0.529, 0.393, 1.83, "gloss-white")
+        hatch(s, a, 2.919, 0.622, 0.498, 1.83, "gloss-white")
+        for d in (-1, 1):
+            plate(s, "ivory", a + d * 0.331, 1.829, 1.872, 0.038, 2.803, 0.028, 0.009)
+    finish(s, "smooth-demonstrator-trunk", trunk)
+    for a in (pi / 2, -pi / 2):
+        strata_ink(trunk, a, 1.831, 1.747, 0.663)
+    capsule = cots_capsule(vehicle, 3.395, show_jets=False)
+    cots_nose(vehicle, 6.405, logo=False)
+    # Dark ovals stand out in the publicity stills. Scale the visual
+    # recesses to the larger, more widely spaced marks of the mock-up.
+    s = skin()
+    for i in range(4):
+        a = pi / 4 + i * pi / 2
+        ovals = [
+            (-0.263, 0.578, 0.082, 0.117),
+            (-0.125, 0.643, 0.077, 0.157),
+            (0.125, 0.613, 0.079, 0.149),
+            (0.264, 0.583, 0.082, 0.116),
+            (0, 0.94, 0.105, 0.198),
+        ]
+        for da, z, w, h in ovals[: 4 + i % 2]:
+            az = a + da
+            pts = [(w * cos(t), h * sin(t)) for t in circle(0, tau, 40)[:-1]]
+            wall = [
+                [radial(az + u * f / 1.5, r, z + v * f) for u, v in pts]
+                for f, r in [(1.09, 1.497), (1.025, 1.512), (0.932, 1.517), (0.83, 1.51)]
+            ]
+            loft(s, "titanium", wall)
+            decal(s, "draco", az, 1.509, z, pts, True)
+            decal(s, "ceramic-black", az, 1.515, z, [(u * 0.774, v * 0.774) for u, v in pts], True)
+    conform(s, [(1.83, 0.44), (1.815, 0.547), (1.765, 0.758), (1.598, 1.316)])
+    finish(s, "concept-port-surrounds", capsule)

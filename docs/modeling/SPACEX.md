@@ -128,3 +128,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 Stratolaunch 发布资料第 3 页给出全长约 120 英尺，按 36.6 米展示。第 4 页的载机腹部视图用于核对扩径整流罩、深色环带、纵向盖板与白色后掠翼。字标用曲面矢量重新绘制，随各自罩瓣分离。2012 年 1 月 5 日访谈中称 Falcon 4。作者在 1 月 7 日经 Gary Wentz 确认后，将文中的发动机型号更正为 Merlin 1D，本模型采用该版四机配置。
 
 这是未投入飞行的外观重建，只展示火箭。箭体直径 3.66 米沿用同代猎鹰的公称外径。翼型、翼展、挂点、二级与喷口排布无法从原图精确测量。横置侧视和斜下视比对发布图，再以灰模、挂点和喷口特写检查曲面及分离间隙。
+
+## 空射龙飞船 · 2011 年演示构型
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9-air-dragon) · [Stratolaunch 发布图第 8–9 页](https://nss.org/wp-content/uploads/Stratolaunch-PressKit-FAQ.pdf#page=8) · [Spaceflight Now · 挂载与释放示意图](https://www.spaceflightnow.com/news/n1112/13stratolaunch/) · [2012 年 1 月访谈及 7 日更正](https://web.archive.org/web/20120111122910/http://michaelbelfiore.com/2012/01/stratolaunch-worlds-biggest-airplane-to-launch-spaceships.html#comment-3370)
+
+第 8 页有机腹下的龙飞船，第 9 页展示入轨时的分离。按当时演示影片的五机外形重建箭底，保留白色尾舱和舱侧标识、深色椭圆开口、顶部鼻罩及其下方的舱口。对照侧面、斜下方和箭底图，再在分离视角检查舱段及一级、二级相互留空。
+
+此方案未飞行。火箭总长采用发布资料的约 120 英尺，尾舱长度与二级分界按比例估计。五机外观借用梅林家族零件，飞船的舱口与面板参照同代 Dragon，发布图未明确给出设备版本或舱内细节。2012 年公布的四机方案单独展示。

@@ -194,5 +194,19 @@
     "units": "metres",
     "sha256": "46639e7b632e3a7be39a952b52601b7989314c153abf0d1ccfd82e1268a71353",
     "builder": "Blender MCP"
+  },
+  "falcon-9-air-dragon": {
+    "bytes": 10761980,
+    "triangles": 416333,
+    "meshes": 205,
+    "hullTiles": 0,
+    "dimensions": [
+      12.915252685546875,
+      36.59999907016754,
+      4.2285977602005005
+    ],
+    "units": "metres",
+    "sha256": "309994097b020448a7042f29c91ece2b44eee436a3b1e58b55945bf062b7c060",
+    "builder": "Blender MCP"
   }
 }

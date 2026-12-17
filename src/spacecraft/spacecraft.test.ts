@@ -146,20 +146,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
     const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
     assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
-  } else if (spec.id === 'falcon-9-air') {
+  } else if (spec.id === 'falcon-9-air' || spec.id === 'falcon-9-air-dragon') {
+    const dragon = spec.id === 'falcon-9-air-dragon'
     const first = scene.getObjectByName('first-stage')!
     const upper = scene.getObjectByName('second-stage')!
     const array = first.getObjectByName('merlin-1d')!
-    assert.equal(array.children.length, 4)
-    assert.ok(array.children.every(e => e.position.length() > .9))
+    assert.equal(array.children.length, dragon ? 5 : 4)
+    assert.equal(array.children.filter(e => e.position.length() < .02).length, dragon ? 1 : 0)
+    assert.equal(array.children.filter(e => e.position.length() > .9).length, 4)
     const wings = ['port-wing', 'starboard-wing'].map(n => new Box3().setFromObject(first.getObjectByName(n)!, true))
     assert.ok(wings[0].max.x < 0 && wings[1].min.x > 0)
     assert.ok(Math.abs(wings[0].min.x + wings[1].max.x) < .001 && wings[1].max.x > 6)
     assert.ok(first.getObjectByName('carrier-casing-and-contact-pads'))
-    assert.ok(upper.getObjectByName('dark-payload-band'))
+    assert.ok(upper.getObjectByName(dragon ? 'dragon-adapter' : 'dark-payload-band'))
     const nozzle = new Box3().setFromObject(upper.getObjectByName('air-vacuum')!, true)
     assert.ok(nozzle.min.y + 5.4 > new Box3().setFromObject(first, true).max.y)
-    for (const side of ['left', 'right']) {
+    if (dragon) {
+      const vehicle = scene.getObjectByName('dragon')!
+      for (const piece of ['nose-cover', 'dragon-capsule', 'smooth-demonstrator-trunk', 'stratolaunch-lettering', 'concept-port-surrounds']) {
+        assert.ok(vehicle.getObjectByName(piece))
+      }
+      assert.ok(!scene.getObjectByName('fairing-left') && !vehicle.getObjectByName('array-shroud-port'))
+      const adapter = new Box3().setFromObject(upper, true), craft = new Box3().setFromObject(vehicle, true)
+      assert.ok(craft.min.y >= adapter.max.y && craft.min.y - adapter.max.y < .02)
+    } else for (const side of ['left', 'right']) {
       assert.ok(scene.getObjectByName('fairing-' + side)!.children.some(o => o.name.startsWith('stratolaunch-lettering')))
     }
   } else if (spec.id === 'falcon-9-s5' || spec.id === 'falcon-9-s9') {

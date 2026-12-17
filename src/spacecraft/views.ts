@@ -4,6 +4,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
   if (id === 'falcon-9-air') return [...standard, ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
   if (id === 'falcon-9-v1-0') return [['full','全貌'], ['upper','龙飞船'], ['engines','发动机'], ['coupling','二级喷口']]
   if (id === 'falcon-9-v1-1') return [...standard, ['coupling', '二级喷口']]
@@ -21,7 +22,8 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
-  if (id === 'falcon-9-air') {
+  const air = id === 'falcon-9-air' || id === 'falcon-9-air-dragon'
+  if (air) {
     const u = 5.8 / 36.6
     if (view === 'engines') {
       const d = Math.max(narrow ? 1.99 : 1.46, 1.39 * height / width)
@@ -36,6 +38,10 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       return { target: [0, -8.03*u, 0], offset: [.687*d, -.201*d, -.699*d] }
     }
     if (view === 'upper') {
+      if (id === 'falcon-9-air-dragon') {
+        const d = (separated ? 4.96 : 3.51) * fit * (narrow ? 1.25 : 1)
+        return { target: [0, (14.16 + (separated ? 8.43 : 0))*u, 0], offset: [.826*d, .162*d, .538*d] }
+      }
       const d = (separated ? 5.67 : 4.27)*fit*(narrow ? 1.22 : 1)
       if (separated) return { target: [0, 20.45*u, 0], offset: [-.224*d, .128*d, .966*d] }
       return { target: [0, 12.3*u, 0], offset: [.802*d, .141*d, .58*d] }
@@ -156,10 +162,10 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     return { target: [0, y, 0], offset: [2.2*factor, 2.7*factor-y, 4.5*factor] }
   }
   const centered = width < 650
-  const d = (separated ? id === 'falcon-9-air' ? 12.53 : id === 'falcon-9-v1-0' ? 12.02 : 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
+  const d = (separated ? air ? 12.53 : id === 'falcon-9-v1-0' ? 12.02 : 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
   return {
-    target: [0, (separated ? ship ? .304 : id === 'falcon-9-air' ? .696 : id === 'falcon-9-v1-0' ? .55 : .414 : 0) - (centered ? -.125 : .41), 0],
-    offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-9-air'
+    target: [0, (separated ? ship ? .304 : air ? .696 : id === 'falcon-9-v1-0' ? .55 : .414 : 0) - (centered ? -.125 : .41), 0],
+    offset: ship ? [.927*d, .059*d, -.37*d] : air
       ? [-.343*d, -.122*d, -.931*d] : id === 'falcon-heavy' || proposal
       ? [-.307*d, .068*d, .949*d] : [.22*d, .063*d, .976*d],
   }

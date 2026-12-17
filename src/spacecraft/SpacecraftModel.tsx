@@ -13,8 +13,8 @@ export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; s
       if (id === 'starship') {
         clone.getObjectByName('hotstage')!.position.y += 5
         clone.getObjectByName('ship')!.position.y += 13
-      } else if (id === 'falcon-9-v1-0') {
-        clone.getObjectByName('second-stage')!.position.y += 5.3
+      } else if (id === 'falcon-9-v1-0' || id === 'falcon-9-air-dragon') {
+        clone.getObjectByName('second-stage')!.position.y += id === 'falcon-9-air-dragon' ? 5.4 : 5.3
         clone.getObjectByName('dragon')!.position.y += 7.05
         clone.getObjectByName('dragon-capsule')!.position.y += 1.08
         clone.getObjectByName('nose-cover')!.position.y += 2.16
