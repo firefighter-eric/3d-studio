@@ -7,7 +7,7 @@ import { appleProduct, applePreviewUrl, appleModelUrl, isAppleProductId } from '
 import { djiProduct, djiFile, isDjiId } from '../dji/specs'
 import { nvidiaProduct, nvidiaPreviewUrl, nvidiaModelUrl, isGeForceProductId, isNvidiaProductId } from '../nvidia/specs'
 import { consoleProduct, consolePreviewUrl, consoleModelUrl, isConsoleProductId } from '../consoles/specs'
-import { isSpacecraftId } from '../spacecraft/specs'
+import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
 import { isCarId } from '../racing/cars'
 
 export { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
@@ -92,7 +92,8 @@ function describeModel(asset: ModelAsset): LibraryModel {
       aliases: [...product.features, ...(isGeForceProductId(asset.id) ? ['GeForce', 'FE', '创始版', '公版显卡'] : []), ...(asset.id === 'nvidia-dgx-station' ? ['NV Studio', 'NVIDIA Studio'] : [])],
       preview: nvidiaPreviewUrl(asset.id), download: nvidiaModelUrl(asset.id) }
   }
-  if (isSpacecraftId(asset.id)) return { ...asset, brand: 'spacex', type: 'rocket', source: 'reconstructed', aliases: asset.id === 'starship' ? ['星舰 超级重型 Starship Super Heavy'] : asset.id === 'falcon-heavy' ? ['重型猎鹰 猎鹰重型 Falcon Heavy FH 双助推器 双芯回收'] : ['猎鹰9号 Falcon 9'], preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
+  if (isSpacecraftId(asset.id)) return { ...asset, brand: 'spacex', type: 'rocket', source: 'reconstructed', aliases: spacecraftSpec(asset.id).aliases,
+    preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
   if (isCarId(asset.id)) return { ...asset, brand: 'original', type: 'car', source: 'original', aliases: ['方程式赛车', 'racing', 'F1'], preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
   const types = { rocket: 'rocket', basalt: 'nature', launchpad: 'facility', antenna: 'facility' } as const
   return { ...asset, brand: 'original', type: types[asset.id as keyof typeof types], source: 'original', aliases: [], preview: `/models/thumbnails/${asset.id}.webp` }

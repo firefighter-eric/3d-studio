@@ -283,7 +283,9 @@ def payload_shell(parent, profile, thickness, split=0):
         r0, z0 = profile[0]
         r1, z1 = profile[1]
         dz = thickness * 0.58
-        rib_path = [(r0 + dz * (r1 - r0) / (z1 - z0), z0 + dz)] + profile[1:-4]
+        rib_path = [(r0 + dz * (r1 - r0) / (z1 - z0), z0 + dz)] + [
+            point for point in profile[1:-4] if point[1] < profile[-1][1] - thickness * 0.66
+        ]
         for a, sign in zip(arc, (1, -1)):
             tube(
                 s,

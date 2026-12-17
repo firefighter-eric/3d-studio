@@ -40,3 +40,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 保留 52 米飞船、72 米助推器的展示组合，包含独立通风环、四片栅格翼和两个捕获支点。前襟翼较小，向背风面偏移约 20°。参考背风面、迎风面、正侧面与喷口方向的对照，制作鼻锥曲面、襟翼前缘和环焊钢板。飞船下方有三台海平面型和三台真空型发动机。助推器按外圈 20 台、中圈 10 台、内圈 3 台排列。
 
 15,049 片六边形瓦覆盖机身及鼻锥，计数不含襟翼面板。直筒段复用整组瓦片网格，收尖部分按纬度调整每圈瓦片数。测试由三角面反算瓦片数，另检验喷口顺序、通风孔和动画支点。瓦片的精确分块、格栅铸件、发动机护套与捕获点外形按可见结构估算。网页回收演示沿用[动画指南](../ANIMATIONS.md)约定的分段缩放和时间线，模型未绑定某次试飞的全部硬件细节。
+
+## 猎鹰 1 号 · 2008 年第四次飞行
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-1) · [NASA 尺寸记录](https://www.nasa.gov/wp-content/uploads/2025/04/expansion-wff-launch-range-final-ea-fonsi.pdf#page=71) · [小型整流罩对照](https://selenianboondocks.com/wp-content/uploads/2008/11/s12-11.pdf#page=3) · [第四次飞行照片](https://commons.wikimedia.org/wiki/File:Falcon_1_Flight_4_liftoff.jpg) · [早期箭体和裸露安装架](https://commons.wikimedia.org/wiki/File:SpaceX_falcon_in_warehouse.jpg)
+
+按 21.3 米整箭、直径 1.68 米的版本制作。以入轨飞行正侧影像为主，对照仓库中的早期实物确定银色筒段、喷口与开放式支架的大致比例。早期照片的发动机与第四次飞行配置有别，未将旧照片当作后期的具体装配图。
+
+一级为一台 Merlin 1C，二级为一台 Kestrel。展开后保留两级分界、二级底部支撑、独立整流罩内筋和载荷适配器。小型铝制整流罩取约 1.52 米直径和 3.5 米长度。弧形标记、结霜范围、管线、舱盖、双锥过渡与黑色裙段分界均为外观近似。

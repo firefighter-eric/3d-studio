@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useManagedGLTF } from '../components/useManagedGLTF'
-import type { SpacecraftId } from './specs'
+import { spacecraftSpec, type SpacecraftId } from './specs'
 import { refineSpacecraftSurfaces } from './surfaces'
 import { instanceEngines } from './instances'
 
@@ -18,10 +18,12 @@ export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; s
           clone.getObjectByName('side-booster-left')!.position.x -= 6
           clone.getObjectByName('side-booster-right')!.position.x += 6
         }
-        clone.getObjectByName('second-stage')!.position.y += 6
+        const scale = spacecraftSpec(id).height / 70
+        clone.getObjectByName('second-stage')!.position.y += 6 * scale
         for (const [name, x] of [['fairing-left', 4.5], ['fairing-right', -4.5]] as const) {
           const fairing = clone.getObjectByName(name)!
-          fairing.position.x += x; fairing.position.y += 10
+          fairing.position.x += x * scale
+          fairing.position.y += 10 * scale
         }
       }
     }

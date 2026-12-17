@@ -10,6 +10,7 @@ export const recipes = {
   'falcon-heavy': ['falcon', 'heavy', 'falcon_heavy'],
   'starship': ['raptor', 'starship', 'starship'],
   'falcon-9': ['falcon', 'falcon9'],
+  'falcon-1': ['falcon', 'pioneer', 'falcon_one'],
 }
 
 export async function prepare(id, action = 'prepare') {

@@ -7,6 +7,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
   if (id === 'starship') return [...standard, ['tiles', '隔热瓦'], ['ring', '热分级']]
+  if (id === 'falcon-1') return [...standard, ['coupling', '二级喷口']]
   return standard
 }
 
@@ -16,6 +17,10 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
   if (view === 'engines') {
+    if (id === 'falcon-1') {
+      const d = Math.max(narrow ? 1.44 : 1, .97 * height / width)
+      return { target: [0, narrow ? -2.60 : -2.63, 0], offset: [.46*d, -.54*d, 1.57*d] }
+    }
     if (id === 'falcon-9') {
       const d = Math.max(narrow ? 1.28 : 1, .95 * height / width)
       return { target: [0, -2.848, 0], offset: [.19*d, -.81*d, .3*d] }
@@ -26,6 +31,10 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     }
     const d = Math.max(narrow ? 1.38 : 1, .97 * height / width)
     return { target: [0, -2.84, 0], offset: [.126*d, -.949*d, .33*d] }
+  }
+  if (view === 'coupling') {
+    const d = narrow ? 1.62 : 1.25
+    return { target: [0, separated ? 1.48 : 1.09, 0], offset: [.19*d, -.17*d, .966*d] }
   }
   if (view === 'tiles') {
     const a = .43, r = 4.54 * 5.8 / 124
