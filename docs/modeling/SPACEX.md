@@ -176,3 +176,11 @@ GeekWire 将组装实拍和早期效果图并列。取左侧实物的轮廓、�
 按 SpaceX 2019 年 9 月发布会的实物外观重建。Spaceflight Now 相册给出 50 米高、9 米直径，可见多层焊缝、顶部鸭翼、尾翼根部的长整流罩和前方一对深色圆孔。第一代全尺寸原型保留浅色裸钢蒙皮。发动机仰视图按 9 月 26 日公开影像还原三角排布，裙舱内壁做出有真实开孔的肋板和环形桁架。分别对照正面、侧面、仰视、翼根及前部开孔。
 
 喷管外形沿用早期猛禽的近似。各段板材曲率、铰链五金、外罩背后、管线与内壁孔数为公开照片估计。未加入展示地台、吊车、地面接管。网页为七个观察位置保留独立按钮，并以导出模型的顶点投影核对试验箭的全貌能避开上下工具条。
+
+## Starship SN5 · 低空跳跃
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn5) · [SpaceX · 150 米试飞](https://www.youtube.com/watch?v=s1HA9LlFNM0) · [试飞报道与高度](https://www.smithsonianmag.com/air-space-magazine/prototype-starship-hops-little-closer-moon-180975501/) · [发动机和试飞记录](https://nextspaceflight.com/starship/hardware/1/) · [上端配重外形](https://starship.substack.com/p/starship-sn5-mass-simulator-in-place) · [SpaceX 试飞记录](https://new.spacex.com/content/starship-flight-tests/sn5)
+
+SpaceX 的 2020 年 8 月试飞影像中，约 17 秒有侧面亮色环段与顶部配重，42 和 54 秒可见单台偏心发动机和着陆腿。对照装配照片还原方形配重、圆形支座、下端深色瓶组和外露管线。按史密森尼杂志的报道将总高设为约 30 米，直径沿用星舰原型的 9 米。与无鼻锥飞行状态相符。
+
+默认六脚接地。在网页里切换到收起位置后，六个脚垫收回到尾舱内侧，偏心发动机保持原位。收放只展示两种观察状态。实际连杆、伸缩行程、配重基座、气瓶走线及箭底设备均为近似。

@@ -5,6 +5,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if ('foldingLegs' in spacecraftSpec(id)) return { open: '收起支腿', close: '展开支腿', view: 'legs' }
   if (id === 'f9r-dev1') return { open: '展开栅格翼', close: '收起栅格翼', view: 'fins' }
   return { open: '分级展开', close: '合拢级段', view: 'full' }
 }
@@ -12,6 +13,10 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if ('foldingLegs' in spacecraftSpec(id)) {
+    for (let i = 1; i <= 6; i++) clone.getObjectByName('landing-strut-' + i)!.rotateX(Math.PI)
+    return
+  }
   if (id === 'f9r-dev1') {
     for (let i = 1; i <= 4; i++) clone.getObjectByName('grid-fin-' + i)!.rotateX(-Math.PI / 2)
     return

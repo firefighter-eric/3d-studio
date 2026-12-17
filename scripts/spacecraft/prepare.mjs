@@ -27,6 +27,7 @@ export const recipes = {
   'starhopper': ['raptor', 'struts', 'hopper', 'starhopper'],
   'starhopper-nose': ['raptor', 'struts', 'hopper', 'long_nose', 'january_hopper'],
   'starship-mk1': ['raptor', 'struts', 'bare', 'mk1', 'mark_one'],
+  'starship-sn5': ['raptor', 'struts', 'bare', 'hop_legs', 'sn5', 'silo'],
 }
 
 export async function prepare(id, action = 'prepare') {
