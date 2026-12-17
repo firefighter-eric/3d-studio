@@ -211,6 +211,16 @@ export const SPACECRAFT = [
     aliases: ['星舰 SN 5 Starship SN5 试验箭 粮仓 低空跳跃 Raptor SN27 2020'],
     source: 'https://www.youtube.com/watch?v=s1HA9LlFNM0', sourceLabel: 'SpaceX · SN5 150 米试飞',
   },
+  {
+    id: 'starship-sn8', name: '星舰 SN8', english: 'STARSHIP SN8',
+    configuration: '2020 年 12 月 · 高空飞行试验', height: 50, diameter: 9, foldingFlaps: true,
+    engines: '3 × Raptor',
+    description: '首次进行高空试飞的星舰原型，可以切换前后四片襟翼的姿态。',
+    detail: '2020 年 12 月 9 日，SN8 完成高空试飞和水平下降，着陆时损毁。模型选取飞行中的外形，六条短腿收入裙舱。可从翼根和尾部观察四片襟翼折转前后的投影。偏转角、鼻锥背面、短腿和表面色差按公开影像估算。',
+    features: ['四个独立转轴', '三台猛禽', '罐段亮色环带', '收起的内置短腿'],
+    aliases: ['星舰 SN8 Starship SN8 2020 12.5km 水平下降 高空飞行 Boca Chica'],
+    source: 'https://www.youtube.com/watch?v=_qwLHlVjRyw', sourceLabel: 'SpaceX · SN8 高空试飞回顾',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
