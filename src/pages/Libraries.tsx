@@ -1,14 +1,13 @@
 import { ArrowRight, ArrowUpRight, Gamepad2, Layers } from 'lucide-react'
-import { assetById, baseInstances, games, scenes } from '../data/catalog'
+import { assetById, baseInstances, scenes } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { WorldCanvas } from '../components/StudioCanvas'
-import { ModelLink, PageHeading } from '../components/Interface'
+import { ModelLink } from '../components/Interface'
 import { libraryModelById } from '../data/model-library'
 
 export function SceneLibrary({ additions, enter, goModels }: { additions: SceneInstance[]; enter: () => void; goModels: () => void }) {
   const scene = scenes[0]
   return <>
-    <PageHeading title="场景" subtitle="把独立的灵感，放进同一个世界。" count="01 处空间" />
     <section className="hero-showcase scene-hero">
       <div className="hero-visual scene-visual"><WorldCanvas preview instances={[...baseInstances, ...additions]} /></div>
       <div className="hero-copy"><span className="catalog-id">TRANQUILITY BASE</span><h2>静海<br />发射基地</h2><p>在月色与群山之间，<br />为下一次出发做好准备。</p><div className="category-line">月面基地<span>·</span>{baseInstances.length + additions.length} 个模型实例</div><button className="button primary" onClick={enter}>进入场景<ArrowUpRight size={20} /></button></div>
@@ -22,7 +21,6 @@ export function SceneLibrary({ additions, enter, goModels }: { additions: SceneI
 
 export function GameLibrary({ playGame, playRace, viewModel }: { playGame: () => void; playRace: () => void; viewModel: (id: AssetId) => void }) {
   return <>
-    <PageHeading title="游戏" subtitle="让你的模型，拥有下一场冒险。" count={`${games.length} 款游戏`} />
     <div className="game-library-grid">
       <article className="game-library-card">
         <div className="game-card-visual race-card-visual"><img src={libraryModelById['formula-r1'].preview} alt="赤焰 R1 赛车三维预览" width="600" height="450" /></div>

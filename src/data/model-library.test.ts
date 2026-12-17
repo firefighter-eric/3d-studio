@@ -2,7 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { assets } from './catalog'
-import { DEFAULT_MODEL_FILTERS, filterModels, libraryModels, MODEL_BRANDS, MODEL_TYPES, MODEL_SOURCES, modelLibraryHash, readModelFilters } from './model-library'
+import { pageTitle, readRoute, sections, tabLabels } from './navigation'
+import type { Tab } from './navigation'
+import { DEFAULT_MODEL_FILTERS, filterModels, libraryModels, modelFilterOptions, MODEL_BRANDS, MODEL_TYPES, MODEL_SOURCES, modelLibraryHash, readModelFilters } from './model-library'
 
 test('the unified library includes each registered model once with a valid classification and local assets', () => {
   assert.deepEqual(new Set(libraryModels.map(model => model.id)), new Set(assets.map(model => model.id)))
@@ -134,4 +136,31 @@ test('library URLs round-trip combined filters and reject invalid parameters', (
   assert.equal(modelLibraryHash(DEFAULT_MODEL_FILTERS), '#models')
   assert.deepEqual(readModelFilters('#models?brand=__proto__&type=nope&sort=missing&source=unknown'), DEFAULT_MODEL_FILTERS)
   assert.deepEqual(readModelFilters('#models/starship'), DEFAULT_MODEL_FILTERS)
+})
+
+test('sidebar totals preview a change in one dimension while keeping the remaining criteria', () => {
+  const combined = { ...DEFAULT_MODEL_FILTERS, query: '无人机', brand: 'dji', type: 'drone', source: 'official', sort: 'brand' } as const
+  for (const state of [DEFAULT_MODEL_FILTERS, combined, { ...combined, brand: 'bmw' } as const]) {
+    for (const group of ['brand', 'type'] as const) {
+      const [all, ...options] = modelFilterOptions(state, group)
+      assert.equal(all.value, 'all')
+      assert.equal(options.reduce((total, option) => total + option.count, 0), all.count)
+      for (const option of [all, ...options]) {
+        assert.equal(option.count, filterModels({ ...state, [group]: option.value }).length, option.label)
+      }
+    }
+  }
+})
+
+test('navigation labels, shortcuts and model links resolve to their own section and title', () => {
+  for (const tab of Object.keys(tabLabels) as Tab[]) {
+    assert.deepEqual(readRoute(`#${tab}/__proto__`), { tab, detail: undefined })
+    for (const item of sections[tab]) {
+      const route = readRoute(`#${tab}/${item.id}`)
+      assert.deepEqual(route, { tab, detail: item.id })
+      assert.equal(pageTitle(route), `${item.name} · ${tabLabels[tab]} · 3D Studio`)
+    }
+  }
+  assert.deepEqual(readRoute('#models?brand=bmw&type=car'), { tab: 'models', detail: undefined })
+  assert.equal(pageTitle(readRoute('#__proto__')), '模型 · 3D Studio')
 })

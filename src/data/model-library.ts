@@ -98,7 +98,13 @@ function describeModel(asset: ModelAsset): LibraryModel {
   return { ...asset, brand: 'original', type: types[asset.id as keyof typeof types], source: 'original', aliases: [], preview: `/models/thumbnails/${asset.id}.webp` }
 }
 
-const featured: AssetId[] = ['falcon-heavy', 'starship', 'apple-iphone-17-pro', 'dji-osmo-pocket-4p', 'nvidia-gb300-nvl72', 'nvidia-rtx-5090', 'microsoft-xbox-series-x', 'sony-ps5-pro', 'apple-macbook-pro', 'nvidia-dgx-spark', 'dji-mavic-4-pro', 'falcon-9']
+const featured: AssetId[] = [
+  'bmw-m4-competition', 'dji-mavic-4-pro', 'apple-iphone-17-pro', 'nvidia-rtx-5090',
+  'sony-alpha-1-ii', 'porsche-911-carrera', 'unitree-go2', 'sony-ps5-pro',
+  'falcon-heavy', 'apple-airpods-max', 'tesla-cybertruck', 'nintendo-switch-2',
+  'starship', 'dji-osmo-pocket-4p', 'nvidia-gb300-nvl72', 'microsoft-xbox-series-x',
+  'apple-macbook-pro', 'nvidia-dgx-spark', 'falcon-9',
+]
 export const libraryModels = assets.map(describeModel).sort((a, b) => {
   const rank = (id: AssetId) => featured.includes(id) ? featured.indexOf(id) : featured.length
   return rank(a.id) - rank(b.id)
@@ -125,6 +131,18 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   if (state.sort === 'name') result.sort((a, b) => collator.compare(a.name, b.name))
   if (state.sort === 'brand') result.sort((a, b) => collator.compare(MODEL_BRANDS[a.brand], MODEL_BRANDS[b.brand]) || collator.compare(a.name, b.name))
   return result
+}
+
+// Each count previews the result of changing only this group of filters.
+export function modelFilterOptions(state: ModelLibraryState, group: 'brand' | 'type') {
+  const labels = group === 'brand' ? MODEL_BRANDS : MODEL_TYPES
+  const matches = filterModels({ ...state, [group]: 'all', sort: 'recommended' })
+  const counts = new Map<string, number>()
+  for (const model of matches) counts.set(model[group], (counts.get(model[group]) ?? 0) + 1)
+  return [
+    { value: 'all', label: group === 'brand' ? '全部品牌' : '全部类型', count: matches.length },
+    ...Object.entries(labels).map(([value, label]) => ({ value, label, count: counts.get(value) ?? 0 })),
+  ]
 }
 
 export function readModelFilters(hash: string): ModelLibraryState {

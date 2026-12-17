@@ -36,10 +36,10 @@
 .fh-model-link:hover { background: var(--surface); }
 .fh-export { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1000; background: #75a4bc; }
 body:has(.fh-export) { overflow: hidden; }
-@media (max-width: 800px) {
+@container studio (max-width: 800px) {
   .fh-model-link { grid-column: 1 / -1; border-top: 1px solid #efefef; }
 }
-@media (max-width: 600px) {
+@container studio (max-width: 600px) {
   .fh-viewport .mission-overlay-title strong { font-size: 18px; }
   .fh-landing-status { left: 16px; right: 16px; bottom: 32px; gap: 8px; }
   .fh-preview-link { min-height: 260px; }

@@ -191,7 +191,7 @@
   z-index: 2;
 }
 
-.mission-controls { padding: 12px 18px 12px; background: #ffffff; border-top: 1px solid var(--line); }
+.mission-controls { container: playback / inline-size; padding: 12px 18px; background: #ffffff; border-top: 1px solid var(--line); }
 .mission-time-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .mission-time-row > strong { font-size: 14px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .mission-time-row > span { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
@@ -348,21 +348,16 @@
 .mission-player:fullscreen .mission-viewport { height: auto; flex: 1; min-height: 0; }
 .mission-player:fullscreen .mission-controls { flex: 0 0 auto; padding-inline: max(24px, calc((100vw - 1100px) / 2)); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.animation-library .page-heading { gap: 18px; }
-.animation-library .collection-count { white-space: nowrap; flex-shrink: 0; }
-.animation-library .page-heading > div { min-width: 0; }
 
 @media (min-width: 1500px) {
   .mission-layout { grid-template-columns: minmax(0, 1fr) 316px; }
 }
 @media (max-width: 1050px) {
   .mission-layout { grid-template-columns: minmax(0, 1fr) 268px; gap: 14px; }
-  .mission-control-row { grid-template-columns: 1fr auto; }
-  .mission-camera-switch { grid-column: 1 / -1; justify-self: start; }
   .animation-feature-copy { padding: 30px 26px; }
   .animation-feature-copy h2 { font-size: 32px; }
 }
-@media (max-width: 800px) {
+@container studio (max-width: 800px) {
   .mission-layout { grid-template-columns: minmax(0, 1fr); }
   .mission-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
   .mission-sidebar-title { grid-column: 1 / -1; }
@@ -372,7 +367,7 @@
   .animation-feature { grid-template-columns: 1fr 1.05fr; }
   .animation-library-notes { gap: 20px; }
 }
-@media (max-width: 600px) {
+@container studio (max-width: 600px) {
   .animation-feature { grid-template-columns: 1fr; border-radius: 18px; }
   .animation-feature-copy { padding: 26px; }
   .animation-feature-copy h2 { font-size: 30px; }
@@ -383,8 +378,6 @@
   .mission-heading h1 { font-size: 24px; }
   .mission-viewport { height: clamp(290px, 43svh, 390px); }
   .mission-controls { padding-inline: 12px; }
-  .mission-camera-switch { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mission-camera-switch button { min-height: 44px; padding-inline: 2px; }
   .mission-transport, .mission-extra-controls { gap: 5px; }
   .mission-transport button, .mission-extra-controls button { width: 42px; min-height: 44px; }
   .mission-start { bottom: 105px; }
@@ -396,4 +389,22 @@
   .mission-map { display: none; }
   .mission-help > span { display: none; }
   .mission-help a { margin-left: auto; }
+}
+
+/* The available width also depends on the navigation and phase panels. */
+@container playback (max-width: 630px) {
+  .mission-control-row { grid-template-columns: 1fr auto; }
+  .mission-camera-switch {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mission-camera-switch button { min-height: 44px; padding-inline: 2px; }
+}
+@container playback (max-width: 335px) {
+  .mission-control-row { column-gap: 4px; }
+  .mission-transport, .mission-extra-controls { gap: 3px; }
+  .mission-extra-controls small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mission-speed select { padding-inline: 8px 22px; }
 }

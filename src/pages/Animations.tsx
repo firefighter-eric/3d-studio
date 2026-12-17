@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Expand, Film, Gauge, Pause, Play, RotateCcw, VolumeX } from 'lucide-react'
-import { BackButton, PageHeading } from '../components/Interface'
+import { BackButton } from '../components/Interface'
 import { RecoveryCanvas } from '../animation/RecoveryScene'
 import { CATCH, directorRate, END, formatTime, MissionPlayer, phases, references, sampleMission, START } from '../animation/mission'
 import type { CameraMode, MissionSample, PlaybackSpeed } from '../animation/mission'
@@ -20,7 +20,6 @@ function Preview() {
 }
 function AnimationLibrary({ enter }: { enter: (id: string) => void }) {
   return <div className="animation-library">
-    <PageHeading title="让时间，进入三维世界。" subtitle="沿着时间线，观察一场完整的飞行。" count="02 个过程" />
     <section className="animation-feature">
       <div className="animation-feature-copy"><span className="catalog-id">飞行档案 002 / CAPE CANAVERAL</span><h2>一同出发，<br />各自落地。</h2><p>猎鹰重型，两枚侧助推器。<br />一起飞过海岸，分别回到各自的着陆区。</p><div className="animation-tags"><span>实时 3D</span><span>双芯回收</span><span>四种镜头</span></div><button className="button primary" onClick={() => enter('falcon-heavy-recovery')}><Play size={18} fill="currentColor" />打开双芯回收<ArrowRight size={18} /></button><small>复用猎鹰建模 · 56 秒回收短片<br />支持阶段跳转、特写镜头与慢速回放。</small></div>
       <a className="fh-preview-link" href="#animations/falcon-heavy-recovery" aria-label="观看猎鹰重型双芯归来"><img className="fh-library-preview" src="/videos/falcon-heavy-dual-landing.jpg" alt="两枚猎鹰重型侧助推器展开着陆腿，降落至海边两个着陆区" /><div className="preview-caption"><span className="status-dot" />FALCON HEAVY · DUAL RETURN<span>00:56</span></div></a>
