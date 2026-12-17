@@ -43,7 +43,7 @@ flowchart TD
 | [components/VisiblePreview.tsx](../src/components/VisiblePreview.tsx) | 对无静态缩略图的卡片限流渲染（最多 2 路并发），抓帧缓存为图片后立即卸载画布 |
 | [components/useManagedGLTF.ts](../src/components/useManagedGLTF.ts) | GLB 共享引用计数、延迟 GPU 资源释放与 `webglcontextlost` 监听 |
 | `src/apple/`、`dji/`、`nvidia/`、`consoles/` | 品牌规格、来源、模型加载、详情、建模源与资产检查 |
-| [spacecraft/build.ts](../src/spacecraft/build.ts)、[SpacecraftModel.tsx](../src/spacecraft/SpacecraftModel.tsx) | 航天几何生成及运行时级段、发动机、关节处理 |
+| [SpaceX Blender 脚本](../scripts/spacecraft/)、[SpacecraftModel.tsx](../src/spacecraft/SpacecraftModel.tsx) | 航天几何生成及运行时级段、发动机、关节处理 |
 | [pages/Animations.tsx](../src/pages/Animations.tsx)、`src/animation/` | 两套回收的动画库、播放器、采样、镜头与场地 |
 | [game/simulation.ts](../src/game/simulation.ts)、[FlightGame.tsx](../src/pages/FlightGame.tsx) | 射击模拟、React 菜单 / HUD / 输入；三维场景和 Web Audio 分在同目录 |
 | [racing/race.ts](../src/racing/race.ts)、[RacingGame.tsx](../src/pages/RacingGame.tsx) | 赛车物理、AI、圈数；输入 / HUD / 成绩；赛道、碰撞、音频与车辆分文件 |

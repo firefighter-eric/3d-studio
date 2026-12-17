@@ -110,10 +110,32 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   } else {
     for (const name of ['booster', 'hotstage', 'ship', 'heat-shield']) assert.ok(scene.getObjectByName(name), name)
-    assert.equal(scene.getObjectByName('raptor-booster')!.children.length, 33)
+    const engines = scene.getObjectByName('raptor-booster')!.children
+    assert.equal(engines.length, 33)
+    engines.forEach((engine, index) => {
+      assert.equal(engine.name, 'raptor-booster-' + String(index + 1).padStart(2, '0'))
+      const { x, z } = engine.position
+      assert.ok(Math.abs(Math.hypot(x,z) - (index < 20 ? 3.78 : index < 30 ? 2.22 : .76)) < .001)
+    })
     assert.equal(scene.getObjectByName('raptor-ship')!.children.length, 3)
     assert.equal(scene.getObjectByName('rvac-ship')!.children.length, 3)
-    assert.ok(scene.getObjectByName('heat-shield')!.userData.tileCount > 9000)
+    const shield = scene.getObjectByName('heat-shield')!
+    assert.ok(shield.userData.tileCount > 9000)
+    let faces = 0
+    shield.traverse(child => {
+      if (child instanceof Mesh && /^tile-[0-3]$/.test(child.material.name) &&
+          !child.parent?.name.startsWith('thermal-blanket')) faces += child.geometry.index.count / 3
+    })
+    assert.equal(faces, shield.userData.tileCount * 4, 'Each six-sided tile has four triangles on its top face')
+    assert.equal(manifest[spec.id].hullTiles, shield.userData.tileCount)
+    const ship = scene.getObjectByName('ship')!
+    assert.equal(ship.position.y, 72)
+    const ring = scene.getObjectByName('hotstage')!
+    assert.equal(ring.children.filter(o => o.name.startsWith('vent-pier-')).length, ring.userData.ventCount)
+    for (const pin of ['catch-pin-port', 'catch-pin-starboard']) {
+      const contact = new Box3().setFromObject(scene.getObjectByName(pin)!, true)
+      assert.ok(contact.min.y < 62 * 69/68 && contact.max.y > 62 * 69/68)
+    }
     for (const name of ['forward-flap-left', 'forward-flap-right', 'aft-flap-left', 'aft-flap-right']) assert.ok(scene.getObjectByName(name))
     for (const name of ['catch-pin-port','catch-pin-starboard','booster-grid-fin-1','booster-grid-fin-2','booster-grid-fin-3','booster-grid-fin-4']) assert.ok(scene.getObjectByName(name),name)
   }

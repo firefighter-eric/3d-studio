@@ -438,6 +438,7 @@
   }
   .model-view-options { left: 16px; max-width: calc(100% - 32px); }
   .model-view-options button { padding-inline: 10px; min-height: 38px; }
+  .model-view-options:has(button:nth-child(5)) button { padding-inline: clamp(5px, 4cqi - 7px, 10px); }
   .model-workspace .canvas-label { left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

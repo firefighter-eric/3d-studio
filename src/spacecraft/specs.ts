@@ -22,8 +22,8 @@ export const SPACECRAFT = [
     id: 'starship', name: '星舰', english: 'STARSHIP / SUPER HEAVY',
     configuration: '52 m 星舰 + 72 m 超级重型', height: 124, diameter: 9,
     engines: '33 × Raptor + 3 × Raptor / 3 × RVac',
-    description: '让更远的世界，成为下一站。',
-    detail: '不锈钢环焊箭体与逐片建模的六边形隔热瓦。完整组合体包含超级重型助推器、通风热分级环及星舰；四片气动襟翼和 33 + 6 台发动机均为真实三维结构。',
+    description: '四片助推器栅格翼，独立热分级环。',
+    detail: '按 52 米星舰和 72 米超级重型的组合重建。迎风面铺设六边形隔热瓦，背风面可见不锈钢环缝、推进剂管线和前襟翼护罩。展开后可观察热分级环的通风孔及飞船下方两种尺寸的喷口。',
     features: ['逐片隔热瓦与拉丝钢面', '33 + 6 台发动机与独立摆动支点', '通风热分级环与捕获支点', '栅格翼执行机构与襟翼铰链'],
     source: 'https://www.spacex.com/vehicles/starship/',
     sourceLabel: 'SpaceX · Starship',
@@ -31,7 +31,7 @@ export const SPACECRAFT = [
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
-export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts'
+export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
 // GLBs retain metres. The studio uses a shared scale for both scene instances.

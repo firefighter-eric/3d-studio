@@ -71,7 +71,7 @@
 | DJI | [products.json](../src/dji/products.json)、[专项说明](DJI_MODELS.md) | [manifest.json](../src/dji/manifest.json)：来源类别、各构型文件及统计 |
 | NVIDIA | [products.ts](../src/nvidia/products.ts)、[模块说明](../src/nvidia/README.md) | [manifest.json](../src/nvidia/manifest.json) |
 | Xbox / PS5 | [products.ts](../src/consoles/products.ts)、[模块说明](../src/consoles/README.md) | [manifest.json](../src/consoles/manifest.json) |
-| SpaceX | [specs.ts](../src/spacecraft/specs.ts)、[build.ts](../src/spacecraft/build.ts) | [manifest.json](../src/spacecraft/manifest.json)：字节数、几何统计、尺寸、瓦片数和单位 |
+| SpaceX | [specs.ts](../src/spacecraft/specs.ts)、[建模脚本](../scripts/spacecraft/) | [manifest.json](../src/spacecraft/manifest.json)：字节数、几何统计、尺寸、瓦片数和单位 |
 | Tesla | [车型与尺寸出处](../src/tesla/products.ts) | [清单](../src/tesla/manifest.json) 与 [解码测试](../src/tesla/tesla.test.ts) |
 | 原创赛车 | [cars.ts](../src/racing/cars.ts)、[赛车设计](design/racing.md) | [实际 GLB 测试](../src/racing/race.test.ts)，当前没有独立 manifest |
 
@@ -95,14 +95,14 @@ Apple 与部分 DJI 模型来自品牌公开展示资源，版权及商标归各
 
 ### SpaceX
 
-猎鹰 9 号与猎鹰重型采用 [Blender MCP](../scripts/spacecraft/) 制作，保留独立的两级、整流罩、活动部件支点与共享发动机网格。星舰仍使用 [Three.js 生成器](../src/spacecraft/build.ts)。制作步骤、构型和局部近似范围见 [SpaceX 建模记录](modeling/SPACEX.md)。
+SpaceX 模型通过 [Blender MCP](../scripts/spacecraft/) 制作。独立级段、活动部件支点与共享发动机网格随 GLB 导出。制作步骤、构型和局部近似范围见 [SpaceX 建模记录](modeling/SPACEX.md)。
 
 下表为本次清单快照，精确数值以后续生成结果为准：
 
 | 模型 | 参考组合 | 三角面 | 文件大小约值 |
 | --- | --- | ---: | ---: |
 | Falcon 9 Block 5 | 70 m；9 台 Merlin 1D + 1 台 MVac | 421,460 | 5.34 MiB |
-| Starship / Super Heavy | 52 m + 72 m；33 台助推器发动机 + 6 台上面级发动机 | 1,155,288 | 8.70 MiB |
+| Starship / Super Heavy | 52 m + 72 m，33 台助推器发动机与 6 台上面级发动机 | 1,737,172 | 9.90 MiB |
 | Falcon Heavy | 70 m 三芯组合；27 台 Merlin 1D + 1 台 MVac | 1,057,984 | 7.05 MiB |
 
 猎鹰重型在侧芯上配备了白色鼻锥和分离耳座，在中芯上保留两组连接支架，共 12 片栅格翼和 12 条可展开着陆腿。星舰包含逐片隔热瓦、焊缝、襟翼和捕获支点。发动机泵体、管路、螺栓等是公开参考基础上的视觉近似，非特定飞行器的工程 CAD。

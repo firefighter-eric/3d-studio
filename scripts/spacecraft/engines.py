@@ -114,13 +114,17 @@ def merlin(parent, vacuum=False):
     finish(s, "feed-and-jacket", g)
 
 
-def motors(parent, name, layout):
+def motors(parent, name, layout, master=None):
     array = node(name, parent, engineCount=len(layout))
     for i, (location, az) in enumerate(layout):
         label = name + "-" + str(i + 1).zfill(2)
         if not i:
-            master = node(label, array)
-            merlin(master)
+            if master is None:
+                master = node(label, array)
+                merlin(master)
+            else:
+                master.parent = array
+                master["part"] = label
             engine = master
         else:
             engine = linked(master, array, label)

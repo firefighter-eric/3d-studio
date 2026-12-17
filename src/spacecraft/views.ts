@@ -6,6 +6,7 @@ const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发�
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
+  if (id === 'starship') return [...standard, ['tiles', '隔热瓦'], ['ring', '热分级']]
   return standard
 }
 
@@ -23,7 +24,18 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       const d = (separated ? 3.56 : 1.92) * Math.max(.8, 1.06 * height / width)
       return { target: [0, -2.84, 0], offset: [-.122*d, -.963*d, .25*d] }
     }
-    return { target: [0, -2.82, 0], offset: [.85, -1.38, 1.3] }
+    const d = Math.max(narrow ? 1.38 : 1, .97 * height / width)
+    return { target: [0, -2.84, 0], offset: [.126*d, -.949*d, .33*d] }
+  }
+  if (view === 'tiles') {
+    const a = .43, r = 4.54 * 5.8 / 124
+    const d = narrow ? .65 : .48
+    return { target: [Math.sin(a)*r, (47 + (separated ? 13 : 0))*5.8/124, Math.cos(a)*r],
+      offset: [Math.sin(a+.47)*d, .16*d, Math.cos(a+.47)*d] }
+  }
+  if (view === 'ring') {
+    const d = Math.max(1, 1.1 * height / width)
+    return { target: [0, (separated ? 13 : 7.5)*5.8/124, 0], offset: [.27*d, .31*d, 1.06*d] }
   }
   if (view === 'mounts') {
     const x = (2.125 + (separated ? 6 : 0)) * 5.8 / 70
@@ -41,17 +53,20 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   }
   const ship = id === 'starship'
   if (view === 'upper') {
+    if (ship) {
+      const d = narrow ? 6.81 * fit : 5.19
+      return { target: [0, (separated ? 2.29 : 1.68) - (narrow ? -.075 : .126), 0],
+        offset: [.915*d, .108*d, -.392*d] }
+    }
     const y = separated ? 2.35 : 1.75
-    const factor = fit * (!ship && separated ? narrow ? 1.48 : 1.16 : 1)
-    return { target: [0, y, 0], offset: [(ship ? 3.2 : 2.2)*factor, 2.7*factor-y, (ship ? 3.9 : 4.5)*factor] }
+    const factor = fit * (separated ? narrow ? 1.48 : 1.16 : 1)
+    return { target: [0, y, 0], offset: [2.2*factor, 2.7*factor-y, 4.5*factor] }
   }
-  const y = narrow ? separated ? .42 : .05 : separated ? -.2 : -.55
-  const factor = fit * (separated ? narrow ? 1.6 : 1.4 : narrow ? 1.43 : 1.22)
-  if (!ship) {
-    const centered = width < 650
-    const d = (separated ? 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
-    return { target: [0, (separated ? .414 : 0) - (centered ? -.125 : .41), 0],
-      offset: id === 'falcon-heavy' ? [-.307*d, .068*d, .949*d] : [.22*d, .063*d, .976*d] }
+  const centered = width < 650
+  const d = (separated ? 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
+  return {
+    target: [0, (separated ? ship ? .304 : .414 : 0) - (centered ? -.125 : .41), 0],
+    offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-heavy'
+      ? [-.307*d, .068*d, .949*d] : [.22*d, .063*d, .976*d],
   }
-  return { target: [0, y, 0], offset: [6.8*factor, factor-y, 8.6*factor] }
 }

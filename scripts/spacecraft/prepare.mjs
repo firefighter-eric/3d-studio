@@ -8,6 +8,7 @@ import { SPACECRAFT } from '../../src/spacecraft/specs.ts'
 
 export const recipes = {
   'falcon-heavy': ['falcon', 'heavy', 'falcon_heavy'],
+  'starship': ['raptor', 'starship', 'starship'],
   'falcon-9': ['falcon', 'falcon9'],
 }
 
