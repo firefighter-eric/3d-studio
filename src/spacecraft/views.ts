@@ -4,6 +4,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  if (id === 'starhopper') return [['full','全貌'], ['upper','圆顶'], ['mounts','侧舱盖'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'f9r-dev1') return [['full','全貌'], ['legs','着陆腿'], ['fins','栅格翼'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'grasshopper') return [['full','全貌'], ['legs','固定腿'], ['mounts','气瓶架'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
@@ -19,11 +20,35 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   return standard
 }
 
+// Express close-ups in the same metre-based, Z-up coordinates used in Blender.
+// Frame the subject by distance, with an independent minimum for narrow screens.
+function camera(heightMetres: number, aspect: number, displayHeight = 5.8) {
+  const unit = displayHeight / heightMetres
+  const yaw = -.45
+  return ([x, y, z]: Shot['target'], azimuth: number, elevation: number, distance: number, across = distance): Shot => {
+    const a = azimuth * Math.PI / 180 + yaw, e = elevation * Math.PI / 180
+    const radius = unit * Math.max(distance, across / aspect)
+    return {
+      target: [(x * Math.cos(yaw) - y * Math.sin(yaw)) * unit, (z - heightMetres / 2) * unit,
+        (-x * Math.sin(yaw) - y * Math.cos(yaw)) * unit],
+      offset: [radius * Math.sin(a) * Math.cos(e), radius * Math.sin(e), radius * Math.cos(a) * Math.cos(e)],
+    }
+  }
+}
+
 // All stacks are displayed 5.8 units tall, rotated -0.45 radians in the gallery.
 export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated: boolean,
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'starhopper') {
+    const frame = camera(18.3, width / height)
+    if (view === 'upper') return frame([0, 0, 16.5], -19, 39, 16.68, 18.68)
+    if (view === 'mounts') return frame([1.49, -4.07, 11.13], 19, 7, 10.44)
+    if (view === 'legs') return frame([5.64, -3.21, 4.32], 9, 8, 19.74, 17.85)
+    if (view === 'engines') return frame([0, 0, 3.26], -16, -66, 13.28)
+    return frame([0, 0, 8.21], -8, 5, narrow ? 45.6 : 41.44, 40.9)
+  }
   if (id === 'f9r-dev1') {
     const u = 5.8/48.8
     if (view === 'fins') {
