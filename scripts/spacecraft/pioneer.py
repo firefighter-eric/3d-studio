@@ -202,19 +202,20 @@ def early_interstage(parent, r, lo, hi):
     finish(s, "composite-interstage", parent)
 
 
-def small_tank(first, top):
+def small_tank(first, top, extended=False):
     s = skin()
+    course = 9.51 if extended else 6.43
     turn(
         s,
         "brushed-aluminium",
-        [(0, 2.096), (0.318, 2.136), (0.582, 2.232), (0.78, 2.346), (0.84, 2.42), (0.84, top - 6.43)],
+        [(0, 2.096), (0.318, 2.136), (0.582, 2.232), (0.78, 2.346), (0.84, 2.42), (0.84, top - course)],
         160,
     )
     turn(
         s,
-        "frosted-aluminium",
+        "satin-tank" if extended else "frosted-aluminium",
         [
-            (0.84, top - 6.43),
+            (0.84, top - course),
             (0.84, top),
             (0.774, top + 0.06),
             (0.633, top + 0.15),
@@ -229,8 +230,11 @@ def small_tank(first, top):
             2.413,
             2.532,
             3.95,
-            top - 6.49,
-            top - 6.43,
+            *(
+                (5.404, 6.858, top - course - 0.06, top - course, top - 7.98, top - 6.43)
+                if extended
+                else (top - 6.49, top - 6.43)
+            ),
             top - 4.96,
             top - 3.28,
             top - 1.654,
@@ -245,7 +249,7 @@ def small_tank(first, top):
         bolt(s, "seam", a, 0.84, top - 0.098, 0.009, 0.005)
     for a in (pi * 0.495, pi * 1.495):
         plate(s, "brushed-aluminium", a, 0.85, (2.52 + top) / 2, 0.092, top - 2.52, 0.058, 0.021)
-        for z in circle(2.71, top - 0.19, 13):
+        for z in circle(2.71, top - 0.19, 19 if extended else 13):
             plate(s, "ivory", a, 0.873, z, 0.128, 0.039, 0.041, 0.012)
             for d in (-1, 1):
                 bolt(s, "titanium", a, 0.894, z, 0.008, 0.006, 0.042 * d)
@@ -264,6 +268,8 @@ def small_tank(first, top):
             0.018,
         )
     finish(s, "rolled-first-stage", first)
+    if extended:
+        return
     ink = skin()
     for a in (0, pi):
         spacex(ink, a, 0.843, 5.25, 0.193, vertical=False, color="navy", base="brushed-aluminium")
@@ -334,6 +340,7 @@ def small_upper(parent, station, shoulder):
     drum(s, "brass", 0.514, shoulder + 0.075, shoulder + 0.256, 96, bevel=0.017)
     ring(s, "steel", 0.505, shoulder + 0.25, 0.024, 88)
     finish(s, "upper-tank-and-separation-band", second)
+    return second
 
 
 def falcon_one(root):
@@ -355,3 +362,84 @@ def falcon_one(root):
     for a in circle(0.409, pi / 2, 16):
         profile.append((0.196 * cos(a), 21.104 + 0.196 * sin(a)))
     payload_shell(root, profile, 0.026)
+
+
+def falcon_one_e(root):
+    from math import acos
+
+    # The plan view in Fig. 1 shows no flown RatSat markings or black interstage.
+    finishes.update(
+        {
+            "satin-tank": ("c6c7c8", 0.7, 0.36),
+            "brushed-aluminium": ("b1b6bb", 0.66, 0.32),
+            "carbon": ("a9aeb3", 0.56, 0.39),
+            "carbon-satin": ("989da1", 0.62, 0.41),
+            "ceramic-white": ("ccd0d3", 0.54, 0.35),
+            "composite-silver": ("e4e5e6", 0.39, 0.301),
+        }
+    )
+    first = node("first-stage", root)
+    motor = node("merlin-1c", first)
+    early_merlin(motor)
+    s = skin()
+    # Inclined outboard supports and mounting collars, Fig. 4, right.
+    for a in (pi / 2, 3 * pi / 2):
+        for d in (-1, 1):
+            bottom = radial(a, 0.224, 1.398, d * 0.105)
+            head = radial(a, 0.632, 2.318, d * 0.275)
+            rod(s, "steel", bottom, head, 0.036, 16)
+            for t in (0.062, 0.095, 0.44, 0.723, 0.77, 0.933):
+                rod(
+                    s,
+                    "titanium",
+                    Vector(bottom).lerp(Vector(head), t),
+                    Vector(bottom).lerp(Vector(head), t + 0.027),
+                    0.046,
+                    16,
+                )
+            rod(s, "engine-alloy", head, radial(a, 0.696, 2.369, d * 0.276), 0.064, 18)
+            pipe(
+                s,
+                "steel",
+                [
+                    radial(a, 0.163, 0.984, d * 0.1),
+                    radial(a, 0.382, 1.26, d * 0.173),
+                    radial(a, 0.367, 1.482, d * 0.179),
+                    radial(a, 0.601, 2.145, d * 0.289),
+                    head,
+                ],
+                0.014,
+                12,
+            )
+    finish(s, "splayed-mounts", motor)
+    small_tank(first, 17.811, extended=True)
+    early_interstage(first, 0.84, 17.79, 20.321)
+    second = small_upper(root, 20.324, 23.0)
+    collar = skin()
+    turn(
+        collar,
+        "satin-tank",
+        [
+            (0.836, 22.848),
+            (0.842, 22.863),
+            (0.842, 22.982),
+            (0.835, 22.996),
+            (0.779, 22.996),
+            (0.779, 22.848),
+        ],
+        160,
+    )
+    ring(collar, "steel", 0.842, 22.944, 0.005, 144)
+    for j in range(48):
+        bolt(collar, "titanium", tau * (j + 0.5) / 48, 0.842, 22.904, 0.007, 0.006)
+    finish(collar, "composite-base-collar", second)
+    # Fig. 5, dimensions in metres. Tangent circular arcs meet a rounded cap.
+    R, radius, nose = 4.1, 0.85, 0.18
+    end = acos((R - radius) / (R - nose))
+    base = 27.4 - nose - (R - nose) * sin(end)
+    profile = [(0.839, 23.0), (0.85, 23.05)]
+    for a in circle(0, end, 40):
+        profile.append((radius - R * (1 - cos(a)), base + R * sin(a)))
+    for a in circle(end, pi / 2, 20)[1:]:
+        profile.append((nose * cos(a), 27.4 - nose + nose * sin(a)))
+    payload_shell(root, profile, 0.028, paint="composite-silver")
