@@ -1,0 +1,26 @@
+# SpaceX 外观重建记录
+
+[资产清单](../ASSETS.md) · [网页交付统计](../../src/spacecraft/manifest.json) · [模型详情和来源](../../src/spacecraft/specs.ts)
+
+公开照片和尺寸用于校准外形。没有将厂商的整张产品图贴到模型上。内侧构件、背面连接、线缆和发动机管路依可见形态近似。可动结构用于展示，不能用于工程量测或飞行计算。
+
+## 制作与复核
+
+1. 使用 Node 24 执行 `node scripts/spacecraft/prepare.mjs falcon-9`。请将示例中的型号替换成要制作的模型 ID。
+2. 在 Blender MCP 中运行生成的 `output/spacecraft/falcon-9/falcon-9.py`。脚本在独立场景建模，导出该场景的 GLB。它保留米制尺寸、独立支点与链接网格。
+3. 用 `node scripts/spacecraft/prepare.mjs falcon-9 archive` 在干净的后台 Blender 中从同一脚本保存可编辑工程。文件位于同一输出目录。可通过 `BLENDER_PATH` 指定 Blender。
+4. 执行 `npm run models:spacecraft -- falcon-9` 打包，检查尺寸并记录 SHA-256。没有本地中间文件时，可使用 `npm run models:spacecraft -- --rebuild falcon-9` 从随版本保存的脚本重放制作。
+5. 由实际交付的 GLB 渲染预览和同机位灰模。下例视角依次为名称、方位角、仰角、取景参数、灰模开关、画面转角、宽和高。取景参数为 Blender 坐标系中的中心点与正交视野跨度，单位为米。卡片也可通过名为 `card` 的机位单独指定。
+6. 执行 `npm run check`、`npm test`、`npm run build`，在已登录的 Chrome 检查缩放、特写、展开状态与场景放置。涉及动画时另查关节与回收姿态。猎鹰重型须同步刷新本地短片及其线上海报与校验记录。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P scripts/spacecraft/review.py -- falcon-9 \
+  '[["card",16,-9,null,false,54,1200,900],["front",0,0,null,false,0,340,1400],["clay",0,0,null,true,0,340,1400],["base",20,-67,[0,0,0.86,6.5]],["hinge",18,7,[0.97,-1.38,41.65,4.2]]]'
+node scripts/spacecraft/thumbnail.mjs falcon-9
+```
+
+## 猎鹰 9 号 Block 5
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9) · [SpaceX 分段图与尺寸](https://www.spacex.com/vehicles/falcon-9/) · [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf)
+
+选取白色、未明显熏黑的标准整流罩构型。整箭高 70 米，箭体直径 3.7 米，双瓣整流罩长 13.1 米、直径 5.2 米。按官方一级、级间段、二级与整流罩视图对照黑色涂层边界、收拢腿轮廓、整流罩肩线和侧向走线。涂装按圆柱面构造。一级喷口按中心一台、周边八台排列，可独立摆动。整流罩加强筋、铰链、阀门和支撑件按照片估计。

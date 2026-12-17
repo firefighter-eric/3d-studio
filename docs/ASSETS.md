@@ -75,7 +75,7 @@
 | Tesla | [车型与尺寸出处](../src/tesla/products.ts) | [清单](../src/tesla/manifest.json) 与 [解码测试](../src/tesla/tesla.test.ts) |
 | 原创赛车 | [cars.ts](../src/racing/cars.ts)、[赛车设计](design/racing.md) | [实际 GLB 测试](../src/racing/race.test.ts)，当前没有独立 manifest |
 
-这些 manifest 当前不是一个统一 schema。SpaceX 清单没有资产 SHA-256 字段；其结构与尺寸由实际 GLB 测试核对，Falcon Heavy 视频清单另外记录所用模型指纹。不要声称所有家族都有相同的溯源字段或检查能力。
+这些 manifest 当前不是一个统一 schema。SpaceX 的 Blender 交付记录含 SHA-256，模型测试解码核对结构和尺寸。Falcon Heavy 视频清单另记使用的模型指纹。不要声称所有家族都有相同的溯源字段或检查能力。
 
 宇树展品基于官方 ROS 可见网格改编，保留 [BSD-3-Clause 声明](../public/models/collection/unitree-LICENSE.txt)。[固定版本及改编内容](COLLECTION.md#宇树官方网格) 随产品记录。
 
@@ -95,23 +95,17 @@ Apple 与部分 DJI 模型来自品牌公开展示资源，版权及商标归各
 
 ### SpaceX
 
-[build.ts](../src/spacecraft/build.ts) 使用 Three.js 程序化几何与材质生成模型；[export-spacecraft.ts](../scripts/export-spacecraft.ts) 导出、去重、焊接与清理后写入 `public/models/` 和清单。
-
-```sh
-npm run models:spacecraft                 # 重建 Falcon 9、Starship、Falcon Heavy 三款
-npm run models:spacecraft -- falcon-heavy  # 只更新指定模型及其清单记录
-node_modules/.bin/tsx --test src/spacecraft/spacecraft.test.ts
-```
+猎鹰 9 号采用 [Blender MCP](../scripts/spacecraft/) 制作，保留独立的两级、整流罩、活动部件支点与共享发动机网格。猎鹰重型和星舰仍使用 [Three.js 生成器](../src/spacecraft/build.ts)。制作步骤、构型和局部近似范围见 [SpaceX 建模记录](modeling/SPACEX.md)。
 
 下表为本次清单快照，精确数值以后续生成结果为准：
 
 | 模型 | 参考组合 | 三角面 | 文件大小约值 |
 | --- | --- | ---: | ---: |
-| Falcon 9 Block 5 | 70 m；9 台 Merlin 1D + 1 台 MVac | 283,184 | 2.20 MiB |
+| Falcon 9 Block 5 | 70 m；9 台 Merlin 1D + 1 台 MVac | 421,460 | 5.34 MiB |
 | Starship / Super Heavy | 52 m + 72 m；33 台助推器发动机 + 6 台上面级发动机 | 1,155,288 | 8.70 MiB |
 | Falcon Heavy | 70 m 三芯组合；27 台 Merlin 1D + 1 台 MVac | 733,214 | 2.80 MiB |
 
-猎鹰重型复用猎鹰 9 号细化箭体和发动机，新增侧芯鼻锥、连接支架、独立分离结构，共 12 片栅格翼和 12 条可展开着陆腿。星舰包含逐片隔热瓦、焊缝、襟翼和捕获支点。发动机泵体、管路、螺栓等是公开参考基础上的视觉近似，非特定飞行器的工程 CAD。
+猎鹰重型在原版猎鹰 9 号箭体和发动机基础上，新增侧芯鼻锥、连接支架、独立分离结构，共 12 片栅格翼和 12 条可展开着陆腿。星舰包含逐片隔热瓦、焊缝、襟翼和捕获支点。发动机泵体、管路、螺栓等是公开参考基础上的视觉近似，非特定飞行器的工程 CAD。
 
 参考记录：[Falcon 9](https://www.spacex.com/vehicles/falcon-9/)、[Falcon Heavy](https://www.spacex.com/vehicles/falcon-heavy/)、[Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf)、[Starship](https://www.spacex.com/vehicles/starship/)。模型范围和采用构型由本项目规格固定，不随网页更新自动变化。修改 `falcon-heavy.glb` 后须按 [动画指南](ANIMATIONS.md) 重建相关短片。
 

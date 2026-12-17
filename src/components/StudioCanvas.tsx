@@ -10,7 +10,8 @@ import { assetById } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { isCarId } from '../racing/cars'
 import { isSpacecraftId } from '../spacecraft/specs'
-import type { SpacecraftView } from '../spacecraft/specs'
+import type { SpacecraftId, SpacecraftView } from '../spacecraft/specs'
+import { spacecraftShot } from '../spacecraft/views'
 import { isAppleProductId, appleDisplayHeight } from '../apple/specs'
 import { isGeForceProductId, isNvidiaProductId, nvidiaDisplayHeight } from '../nvidia/specs'
 import type { NvidiaProductId } from '../nvidia/specs'
@@ -109,29 +110,26 @@ const consoleViews: Record<ConsoleProductId, [number, number, number]> = {
 }
 const phoneCameraTarget = new THREE.Vector3(0.45, 1.36, 0.18)
 
-const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; tesla?: boolean; productId?: ProductId; productView?: ProductView; lens?: LensId; highland?: HighlandView; spacecraft?: boolean; starship?: boolean; falconHeavy?: boolean; view?: SpacecraftView; phoneView?: PhoneView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, tesla = false, productId, productView, lens, highland, spacecraft = false, starship = false, falconHeavy = false, view = 'full', phoneView, separated = false, nvidiaId, consoleId }, ref) {
+const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; tesla?: boolean; productId?: ProductId; productView?: ProductView; lens?: LensId; highland?: HighlandView; spacecraft?: SpacecraftId; view?: SpacecraftView; phoneView?: PhoneView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, tesla = false, productId, productView, lens, highland, spacecraft, view = 'full', phoneView, separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
   const inspect = tesla || !!productId || !!consoleId || !!nvidiaId
-  const maxDistance = scene ? 90 : productId ? 104 : highland ? 48 : 20
+  const maxDistance = scene ? 90 : productId ? 104 : highland || spacecraft ? 48 : 20
   const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect || phoneView ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {
     if (!scene && !interactive) return
-    const fit = Math.max(1, (scene ? 1.08 : tesla ? 1.13 : spacecraft ? 0.52 : nvidiaId ? isGeForceProductId(nvidiaId) ? 1.26 : 1.04 : consoleId ? .72 : 0.9) / (size.width / size.height))
-    const narrow = size.width < 500
+    const fit = Math.max(1, (scene ? 1.08 : tesla ? 1.13 : nvidiaId ? isGeForceProductId(nvidiaId) ? 1.26 : 1.04 : consoleId ? .72 : 0.9) / (size.width / size.height))
+    const shot = spacecraft && spacecraftShot(spacecraft, view, separated, size.width, size.height)
     if (scene) camera.position.set(25, 23, 31).multiplyScalar(fit)
-    else if (spacecraft) {
-      if (view === 'engines') camera.position.set(...(falconHeavy ? [0, separated ? -6.8 : -5.3, 1.6] : [0.85, -4.2, 1.3]) as [number, number, number])
-      else if (view === 'upper') camera.position.set(starship ? 3.2 : 2.2, 2.7, starship ? 3.9 : 4.5).multiplyScalar(fit)
-      else camera.position.set(starship ? 6.8 : 4.8, 1.0, starship ? 8.6 : 10).multiplyScalar(fit * (separated ? narrow ? 1.6 : 1.4 : narrow ? 1.43 : 1.22))
-    }
+    else if (shot) camera.position.set(...shot.target).add(new THREE.Vector3(...shot.offset))
     else if (tesla) camera.position.set(8.65, 2.45, 7.6).multiplyScalar(fit)
     else if (nvidiaId) camera.position.set(...(isGeForceProductId(nvidiaId) ? [4.3, 3.2, 10] : nvidiaId === 'nvidia-b300-sxm' ? [4.8, 8, 9] : nvidiaId === 'nvidia-dgx-spark' ? [5.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-b300' ? [4.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-station' ? [-4.2, 1.35, 13.55] : [4.4, 1.6, 14.5]) as [number, number, number]).multiplyScalar(fit)
     else if (consoleId) camera.position.set(...consoleViews[consoleId]).multiplyScalar(fit)
     else if (phoneView === 'reverse') camera.position.set(-4.8, 1.9, -10).multiplyScalar(fit)
     else if (phoneView === 'camera') camera.position.set(1.7, 0.35, 3.55).multiplyScalar(fit).add(phoneCameraTarget)
     else camera.position.set(...(car ? [6.5, 3.7, 9] : [4.8, 1.9, 10]) as [number, number, number]).multiplyScalar(fit)
-    controls.current?.target.set(0, scene ? 0.7 : spacecraft && view === 'engines' ? -2.82 : spacecraft && view === 'upper' ? 1.75 + (separated ? 0.6 : 0) : spacecraft ? narrow ? separated ? 0.42 : 0.05 : separated ? -0.2 : -0.55 : 0, 0)
+    if (shot) controls.current?.target.set(...shot.target)
+    else controls.current?.target.set(0, scene ? .7 : 0, 0)
     // Leave room for the floating controls below each console.
     if (consoleId && controls.current) controls.current.target.y = -.55
     if (controls.current && (nvidiaId === 'nvidia-dgx-station' || nvidiaId?.endsWith('nvl72'))) {
@@ -145,7 +143,7 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
       controls.current.target.copy(frameHighland(camera, highland, size.width / size.height))
     }
     controls.current?.update(); controls.current?.saveState(); invalidate()
-  }, [camera, invalidate, interactive, scene, car, tesla, productId, productView, lens, highland, spacecraft, starship, falconHeavy, view, phoneView, separated, nvidiaId, consoleId, size.width, size.height])
+  }, [camera, invalidate, interactive, scene, car, tesla, productId, productView, lens, highland, spacecraft, view, phoneView, separated, nvidiaId, consoleId, size.width, size.height])
   useImperativeHandle(ref, () => ({
     reset() { controls.current?.reset(); invalidate() },
     zoom(direction) {
@@ -160,7 +158,7 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
       camera.position.copy(target).add(offset); controls.current?.update(); invalidate()
     },
   }), [camera, invalidate, maxDistance, minDistance])
-  return <OrbitControls ref={controls} makeDefault enabled={interactive} autoRotate={autoRotate} autoRotateSpeed={0.6} enablePan={scene || spacecraft || inspect} enableDamping dampingFactor={0.08} minDistance={minDistance} maxDistance={maxDistance} minPolarAngle={0.15} maxPolarAngle={scene ? Math.PI / 2.1 : Math.PI * 0.96} />
+  return <OrbitControls ref={controls} makeDefault enabled={interactive} autoRotate={autoRotate} autoRotateSpeed={0.6} enablePan={scene || !!spacecraft || inspect} enableDamping dampingFactor={0.08} minDistance={minDistance} maxDistance={maxDistance} minPolarAngle={0.15} maxPolarAngle={scene ? Math.PI / 2.1 : Math.PI * 0.96} />
 })
 
 function OrbitFloor({ y = -2.7 }: { y?: number }) {
@@ -216,7 +214,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
         </group>
       </group>
       {!compact && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={floorY} />}
-      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} tesla={!!tesla} productId={product?.id} productView={productView} lens={kit?.lens} highland={id === 'tesla-model-3' ? highlandView : undefined} spacecraft={spacecraft} starship={id === 'starship'} falconHeavy={id === 'falcon-heavy'} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
+      <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} tesla={!!tesla} productId={product?.id} productView={productView} lens={kit?.lens} highland={id === 'tesla-model-3' ? highlandView : undefined} spacecraft={spacecraft ? id : undefined} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady key={viewKey} onReady={() => setDisplayed(viewKey)} onSnapshot={onSnapshot} />
     </Suspense>
   </Canvas>{!ready && !contextLost && <div className="canvas-loading" role="status"><span />准备三维视图…</div>}{contextLost && <div className="render-fallback" role="alert"><strong>图形上下文已中断</strong><p>浏览器暂时回收了 WebGL 资源，正在等待恢复或可刷新重试。</p><button className="button secondary" onClick={() => location.reload()}>重新加载</button></div>}</div></CanvasBoundary>

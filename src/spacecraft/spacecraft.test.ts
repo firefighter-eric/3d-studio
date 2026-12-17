@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three'
@@ -6,6 +8,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
+import { inspectionViews, spacecraftShot } from './views'
 import { instanceEngines } from './instances'
 
 for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
@@ -32,7 +35,34 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(geometry.attributes.normal, 'Exported surfaces need normals for PBR lighting')
   })
   assert.equal(triangles, manifest[spec.id].triangles)
+  const record = manifest[spec.id]
+  if ('sha256' in record) {
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), record.sha256)
+    assert.equal(scene.getObjectByName(spec.id)?.userData.reference, spec.source)
+    const card = await sharp(new URL(`../../public/models/thumbnails/${spec.id}.webp`, import.meta.url).pathname).metadata()
+    assert.deepEqual([card.width, card.height, card.hasAlpha], [600, 450, true])
+    for (const [view] of inspectionViews(spec.id)) for (const separated of [false, true]) {
+      for (const [w,h] of [[330, 500], [775, 610]]) {
+        const { target, offset } = spacecraftShot(spec.id, view, separated, w, h)
+        assert.ok([...target, ...offset].every(Number.isFinite))
+        const distance = new Vector3(...offset).length()
+        assert.ok(distance >= .45 && distance <= 48)
+      }
+    }
+  }
   if (spec.id === 'falcon-9') {
+    assert.ok(Math.abs(bounds.getSize(new Vector3()).x - 5.2) < .01, 'Standard payload shell diameter')
+    const fairing = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)
+    assert.ok(Math.abs(fairing.max.y - fairing.min.y - 13.1) < .01)
+    for (const name of ['block-5-tanks-and-skirt','conformal-flight-markings','octaweb','vacuum-suspension']) {
+      assert.ok(scene.getObjectByName(name), name)
+    }
+    const motors = scene.getObjectByName('merlin-1d')!.children
+    const centers = motors.map(m => m.getWorldPosition(new Vector3()))
+    assert.equal(centers.filter(p => p.length() < .01).length, 1)
+    for (const [i,a] of centers.entries()) for (const b of centers.slice(i+1)) {
+      assert.ok(a.distanceTo(b) > .894, 'Adjacent sea-level nozzle lips cannot overlap')
+    }
     for (const name of ['first-stage', 'second-stage', 'fairing-left', 'fairing-right', 'merlin-vacuum']) assert.ok(scene.getObjectByName(name), name)
     assert.equal(scene.getObjectByName('merlin-1d')!.children.length, 9)
     for (let i = 1; i <= 4; i++) {

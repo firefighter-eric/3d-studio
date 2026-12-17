@@ -433,6 +433,9 @@
 }
 @container studio (max-width: 600px) {
   .model-workspace .workspace-canvas { height: clamp(320px, 47svh, 410px); min-height: 0; }
+  .model-workspace .workspace-canvas:has([aria-label="航天模型观察位置"]) {
+    height: clamp(468px, 66svh, 600px);
+  }
   .model-view-options { left: 16px; max-width: calc(100% - 32px); }
   .model-view-options button { padding-inline: 10px; min-height: 38px; }
   .model-workspace .canvas-label { left: 16px; }
