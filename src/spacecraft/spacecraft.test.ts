@@ -146,9 +146,10 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
     const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
     assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
-  } else if (spec.id === 'falcon-5' || spec.id === 'falcon-9-2005') {
+  } else if (spec.id === 'falcon-5' || spec.id === 'falcon-9-2005' || spec.id === 'falcon-9-2005-wide') {
     const cluster = scene.getObjectByName('merlin-1b')!
-    const nine = spec.id === 'falcon-9-2005'
+    const nine = spec.id !== 'falcon-5'
+    const wide = spec.id === 'falcon-9-2005-wide'
     assert.equal(cluster.children.length, nine ? 9 : 5)
     if (nine) {
       assert.ok(scene.getObjectByName('nine-engine-rail'))
@@ -159,7 +160,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(scene.getObjectByName('second-stage')!.getObjectByName('merlin-1b-vacuum'))
     assert.ok(scene.getObjectByName('composite-interstage'))
     const petal = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)
-    assert.ok(Math.abs(petal.max.y - 47) < .001 && Math.abs(petal.max.x - 1.8) < .02)
+    assert.equal(Boolean(scene.getObjectByName('black-payload-collar')), wide)
+    assert.ok(Math.abs(petal.max.y - (wide ? 53 : 47)) < .001)
+    assert.ok(Math.abs(petal.max.x - (wide ? 2.6 : 1.8)) < .02)
   } else if (spec.id === 'falcon-heavy') {
     const cores = ['center-core', 'side-booster-left', 'side-booster-right'].map(name => scene.getObjectByName(name)!)
     assert.ok(cores.every(Boolean), 'Three independently articulated cores must be exported')
