@@ -132,7 +132,7 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
     && (state.source === 'all' || model.source === state.source)
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
-    && terms.every(term => /^(?:[a-z]|ft|s5)$/.test(term) ? searchIndex.get(model.id)!.words.has(term) : searchIndex.get(model.id)!.compact.some(field => field.includes(term))))
+    && terms.every(term => /^(?:[a-z]|ft|s[59])$/.test(term) ? searchIndex.get(model.id)!.words.has(term) : searchIndex.get(model.id)!.compact.some(field => field.includes(term))))
   if (state.sort === 'name') result.sort((a, b) => collator.compare(a.name, b.name))
   if (state.sort === 'brand') result.sort((a, b) => collator.compare(MODEL_BRANDS[a.brand], MODEL_BRANDS[b.brand]) || collator.compare(a.name, b.name))
   return result

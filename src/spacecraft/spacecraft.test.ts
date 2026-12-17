@@ -146,13 +146,19 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
     const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
     assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
-  } else if (spec.id === 'falcon-9-s5') {
+  } else if (spec.id === 'falcon-9-s5' || spec.id === 'falcon-9-s9') {
+    const outboard = spec.id === 'falcon-9-s5' ? 5 : 9
     const cores = ['first-stage', 'side-booster-left', 'side-booster-right'].map(name => scene.getObjectByName(name)!)
-    assert.deepEqual(cores.map(o => o.children.find(c => c.userData.engineCount)!.children.length), [9, 5, 5])
+    assert.deepEqual(cores.map(o => o.children.find(c => c.userData.engineCount)!.children.length), [9, outboard, outboard])
     const [main, left, right] = cores.map(o => new Box3().setFromObject(o, true))
     assert.ok(left.max.x < main.min.x && right.min.x > main.max.x, 'Separate couplers must clear each other')
     for (const cap of [left, right]) assert.ok(Math.abs(cap.max.y - 33) < .01)
     for (const side of cores.slice(1)) {
+      assert.equal(side.children.some(o => o.name.startsWith('nine-engine-rail')), outboard === 9)
+      const engines = side.children.find(c => c.userData.engineCount)!
+      const grid = engines.children.map(e => [e.position.x, e.position.z].map(v => Math.round(v)).join(','))
+      assert.equal(new Set(grid).size, outboard)
+      for (const pos of ['1,0', '-1,0', '0,1', '0,-1']) assert.equal(grid.includes(pos), outboard === 9)
       assert.ok(side.children.some(o => o.name.startsWith('outboard-receiver')))
       assert.ok(side.children.some(o => o.name.startsWith('spun-auxiliary-nose')))
     }

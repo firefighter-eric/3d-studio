@@ -51,7 +51,7 @@ def archive_link(part, side, inboard):
     finish(s, "center-attachment" if inboard else "outboard-receiver", part)
 
 
-def legacy_straps(root):
+def legacy_straps(root, nine=False):
     first = nine_wide(root)
     donor = next(n for n in first.children if n["part"] == "cobalt-tank-and-skirt")
     five = None
@@ -61,6 +61,13 @@ def legacy_straps(root):
         auxiliary_cap(auxiliary)
         archive_link(first, direction, True)
         archive_link(auxiliary, direction, False)
+        if nine:
+            # Every side core carries its own square frame, including the
+            # corner rails. Linked parts keep the three engine sets editable.
+            for name in ("merlin-1b", "nine-engine-rail"):
+                part = next(n for n in first.children if n["part"] == name)
+                linked(part, auxiliary, name)
+            continue
         layout = [(origin, 0)] + [
             (radial(a, 1.292, 0), a + pi) for a in [pi / 4 + i * pi / 2 for i in range(4)]
         ]
@@ -81,3 +88,7 @@ def legacy_straps(root):
 
 def nine_s5(root):
     legacy_straps(root)
+
+
+def nine_s9(root):
+    legacy_straps(root, nine=True)
