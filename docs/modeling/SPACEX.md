@@ -152,3 +152,11 @@ Stratolaunch 发布资料第 3 页给出全长约 120 英尺，按 36.6 米展�
 以 6 月发布的试飞影像为准。1 分 09 秒和 1 分 34 秒的机载视角可见翼根与网格，2 分 40 秒可对照侧向轮廓，4 分 20 至 25 秒能看到栅格翼在接地前收回。4 月首飞照片只用于比对尖顶、主筒和黑白相间的着陆腿。模型中的四个转轴独立于着陆腿，切换翼面时四脚仍着地。
 
 主筒直径取约 3.66 米，含尖顶和展开的腿架按公开汇编的约 160 英尺（48.8 米）估算。下方三台 Merlin 的排列、管线、网格密度、外罩连接件和翼面展开角度为外观近似，发动机数量不代表试飞时的点火状态。
+
+## Starhopper · 150 米试飞
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starhopper) · [SpaceX · 150 米试飞](https://www.youtube.com/watch?v=bYb3bfA6_sQ) · [同期着陆照片](https://www.space.com/spacex-starhopper-final-landing-photo.html) · [60 英尺高的试验箭](https://time.com/5663339/starhopper-spacex-flight/) · [主筒与支架细节](https://commons.wikimedia.org/wiki/File:SpaceX_Starhopper.jpg) · [9 米筒径](https://nss.org/wp-content/uploads/2019/07/New-Rides-to-the-Moon-July-2019.pdf#page=24)
+
+选取从博卡奇卡起飞并横移着陆的 2019 年 8 月 27 日构型。主筒直径 9 米，总高按同期《时代》报道的约 60 英尺折合 18.3 米。用着陆前的近照和 SpaceX 试飞视频中三腿落地、单台喷管和俯视圆顶的角度核对轮廓。以早期工地照片补足腿侧蒙皮和钢筒拼接的反光细节。圆顶气瓶按飞行照片保留浅色外罩。
+
+按独立面板做轻微形变，并建出拼接线、圆形检查盖、侧置管夹、支腿横筋和底部斜撑。三条斜管的最下缘切在同一平面。钢板形变、顶端气瓶数量及走线、发动机外观和筒内可见支架为近似。省略地面工装与退役后加装的传感器。

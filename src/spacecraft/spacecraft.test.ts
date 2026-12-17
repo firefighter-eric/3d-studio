@@ -56,6 +56,26 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const opened = scene.clone(true)
   applyInspectionPose(opened, spec.id)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
+  if (spec.id === 'starhopper') {
+    assert.equal(control, null)
+    const root = scene.getObjectByName('starhopper')!
+    const legs = root.children.filter(n => n.userData.articulation === 'fixed-leg')
+    assert.equal(legs.length, 3)
+    for (const leg of legs) {
+      const pad = new Box3().setFromObject(leg, true)
+      assert.ok(Math.abs(pad.min.y) < .001 && pad.max.y > 14)
+    }
+    const motor = root.getObjectByName('raptor-hopper')!
+    assert.equal(motor.userData.engineCount, 1)
+    assert.ok(new Box3().setFromObject(motor, true).min.y > 3.3)
+    const shell = new Box3().setFromObject(root.getObjectByName('rolled-sheet-jacket')!, true)
+    const { x, z } = shell.getSize(new Vector3())
+    for (const diameter of [x, z]) assert.ok(Math.abs(diameter - 9) < .07)
+    for (const part of ['fluted-dome','crown-bottles','access-cover-and-riser','hopper-thrust-frame']) {
+      assert.ok(root.getObjectByName(part), part)
+    }
+    return
+  }
   if (spec.id === 'f9r-dev1') {
     assert.equal(control?.view, 'fins')
     assert.ok(!scene.getObjectByName('second-stage'))

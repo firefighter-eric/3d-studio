@@ -171,6 +171,16 @@ export const SPACECRAFT = [
     aliases: ['F9R Dev 1 Falcon 9 Reusable 猎鹰可回收试验箭 麦格雷戈二代 千米试飞 2014 试验火箭'],
     source: 'https://www.youtube.com/watch?v=DgLBIdVg3EM', sourceLabel: 'SpaceX · F9R 千米试飞',
   },
+  {
+    id: 'starhopper', name: '星虫试验箭', english: 'STARHOPPER',
+    configuration: '2019 年 8 月 · 150 米跳跃', height: 18.3, diameter: 9, fixed: true,
+    engines: '1 × Raptor',
+    description: '最早离地的星舰试验原型，圆顶钢筒下有三条外张的支腿。',
+    detail: '2019 年 8 月，Starhopper 从博卡奇卡的试验台飞到另一块着陆坪。圆顶两侧有成组的浅色气瓶，薄钢板的焊缝附近有不规则的反光。总高按同期报道的 60 英尺折合约 18.3 米。气瓶位置、箭底管线和早期猛禽发动机外形为近似。',
+    features: ['三点支撑和腿侧蒙皮', '起伏钢板与焊缝', '圆顶外置气瓶', '单台猛禽喷管'],
+    aliases: ['Starhopper Star Hopper 星虫 星跳者 星舰原型 150米试飞 Boca Chica 2019'],
+    source: 'https://www.youtube.com/watch?v=bYb3bfA6_sQ', sourceLabel: 'SpaceX · 150 米试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
