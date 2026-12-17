@@ -184,3 +184,11 @@ GeekWire 将组装实拍和早期效果图并列。取左侧实物的轮廓、�
 SpaceX 的 2020 年 8 月试飞影像中，约 17 秒有侧面亮色环段与顶部配重，42 和 54 秒可见单台偏心发动机和着陆腿。对照装配照片还原方形配重、圆形支座、下端深色瓶组和外露管线。按史密森尼杂志的报道将总高设为约 30 米，直径沿用星舰原型的 9 米。与无鼻锥飞行状态相符。
 
 默认六脚接地。在网页里切换到收起位置后，六个脚垫收回到尾舱内侧，偏心发动机保持原位。收放只展示两种观察状态。实际连杆、伸缩行程、配重基座、气瓶走线及箭底设备均为近似。
+
+## Starship SN8 · 高空飞行试验
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn8) · [SpaceX 高空试飞回顾](https://www.youtube.com/watch?v=_qwLHlVjRyw) · [SpaceX 起飞照片](https://www.flickr.com/photos/spacex/50703878421) · [发射前的多机位照片](https://spaceflightnow.com/2020/12/08/photos-spacexs-stainless-steel-starship-sn8-test-vehicle/) · [飞行结果](https://www.space.com/spacex-starship-sn8-test-launch-landing-explosion)
+
+以 2020 年 12 月 9 日飞行中的 SN8 为参照，采用约 50 米高、9 米筒径。地面相册用于校对鼻锥、翼根和钢板拼接。SpaceX 视频第 28 秒能看清尾舱和三台发动机，约 70、98 及 103 秒有不同飞行姿态的轮廓。六条腿保持收入裙舱的状态，省略地面设备和羽流。
+
+前翼沿鼻锥侧面的斜轴折转，尾翼绕筒侧的竖轴折转。网页上的两个姿态用于展示铰链方向及翼展变化，未复现控制时序。精确偏角、鼻锥背部接缝、局部开孔、舱内支架、飞行时的表面结霜和色差为近似。SN8 在着陆尝试时损毁。

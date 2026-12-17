@@ -56,7 +56,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const opened = scene.clone(true)
   applyInspectionPose(opened, spec.id)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
-  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5'].includes(spec.id)) {
+  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8'].includes(spec.id)) {
     // Project the exported GLB, including the front feet, through the actual gallery camera.
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
@@ -164,6 +164,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
           assert.ok(Math.hypot(vertex.x, vertex.z) < 4.18, 'The pad must clear the innermost stiffener')
         }
       })
+    }
+    return
+  }
+  if (spec.id === 'starship-sn8') {
+    assert.equal(control?.view, 'legs')
+    for (const [mode] of inspectionViews(spec.id)) {
+      assert.deepEqual(spacecraftShot(spec.id, mode, false, 785, 625), spacecraftShot(spec.id, mode, true, 785, 625))
+    }
+    const engines = scene.getObjectByName('raptor-ship')!
+    assert.equal(engines.children.length, 3)
+    assert.ok(new Box3().setFromObject(engines, true).equals(new Box3().setFromObject(opened.getObjectByName('raptor-ship')!, true)))
+    for (let i = 1; i <= 6; i++) {
+      const leg = new Box3().setFromObject(scene.getObjectByName('landing-strut-' + i)!, true)
+      assert.ok(leg.min.y > .55 && leg.max.y < 2.45)
+    }
+    for (const side of ['left', 'right']) for (const end of ['forward','rear']) {
+      const part = end + '-flap-' + side
+      const before = scene.getObjectByName(part)!, after = opened.getObjectByName(part)!
+      const extent = (n: typeof before) => new Box3().setFromObject(n, true).getSize(new Vector3())
+      const v = new Vector3(0, 1, 0).applyQuaternion(before.quaternion)
+      assert.ok((Math.abs(v.x) > .15) === (end === 'forward'))
+      assert.ok(v.distanceTo(new Vector3(0, 1, 0).applyQuaternion(after.quaternion)) < .00001)
+      assert.ok(before.position.distanceTo(after.position) < .00001)
+      assert.ok(extent(after).x < extent(before).x - .35 && extent(after).z > 1.3)
     }
     return
   }
