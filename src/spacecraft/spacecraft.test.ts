@@ -146,9 +146,15 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
     const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
     assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
-  } else if (spec.id === 'falcon-5') {
+  } else if (spec.id === 'falcon-5' || spec.id === 'falcon-9-2005') {
     const cluster = scene.getObjectByName('merlin-1b')!
-    assert.equal(cluster.children.length, 5)
+    const nine = spec.id === 'falcon-9-2005'
+    assert.equal(cluster.children.length, nine ? 9 : 5)
+    if (nine) {
+      assert.ok(scene.getObjectByName('nine-engine-rail'))
+      const distinct = new Set(cluster.children.map(e => [e.position.x, e.position.z].map(v => Math.round(v)).join(',')))
+      for (const x of [-1,0,1]) for (const z of [-1,0,1]) assert.ok(distinct.has(x + ',' + z))
+    }
     assert.equal(cluster.children.filter(m => m.position.length() < .01).length, 1)
     assert.ok(scene.getObjectByName('second-stage')!.getObjectByName('merlin-1b-vacuum'))
     assert.ok(scene.getObjectByName('composite-interstage'))
@@ -230,7 +236,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(visible.length < originalMeshes.length*.65, 'instancing should reduce the draw calls of repeated engines')
   const renderedTriangles=visible.reduce((sum,mesh)=>sum+(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh instanceof InstancedMesh ? mesh.count : 1),0)
   assert.equal(renderedTriangles,triangles,'batching must preserve every visible surface')
-  const family = spec.id==='starship' ? 'raptor-booster' : spec.id==='falcon-5' ? 'merlin-1b' : spec.id==='falcon-9-v1-0' ? 'merlin-1c' : 'merlin-1d'
+  const family = spec.id==='starship' ? 'raptor-booster' : scene.getObjectByName('merlin-1b') ? 'merlin-1b' : spec.id==='falcon-9-v1-0' ? 'merlin-1c' : 'merlin-1d'
   const engine=scene.getObjectByName(family + (spec.id==='starship' ? '-31' : '-01'))!
   const pivot=engine.children.find(child=>child.name.startsWith('engine-gimbal'))!
   assert.ok(pivot,'engine gimbal remains articulated after export')

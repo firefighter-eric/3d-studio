@@ -12,7 +12,7 @@ finishes.update(
 )
 
 
-def merlin_b(first):
+def merlin_b(first, narrow_mount=False):
     engine = node("merlin-1b-prototype", first)
     pivot = bell(engine, 0.442, 1.009, lining="oxide-brown")
     s = skin()
@@ -118,7 +118,11 @@ def merlin_b(first):
     )
     for d in (-1, 1):
         rod(s, "engine-alloy", (d * 0.141, -0.135, 0.09), (d * 0.282, -0.267, 0.726), 0.031, 18)
-        rod(s, "steel", (d * 0.282, -0.267, 0.726), (d * 0.328, -0.316, 1.039), 0.021, 14)
+        pin = (d * 0.166, -0.166, 1.039) if narrow_mount else (d * 0.328, -0.316, 1.039)
+        rod(s, "steel", (d * 0.282, -0.267, 0.726), pin, 0.021, 14)
+        if narrow_mount:
+            rod(s, "titanium", (d * 0.137, -0.137, 1.039), (d * 0.195, -0.195, 1.039), 0.042, 16)
+            rod(s, "brass", (d * 0.195, -0.195, 1.039), (d * 0.201, -0.201, 1.039), 0.023, 8)
     finish(s, "merlin-b-feed", pivot)
     truss = skin()
     for i in range(4):
@@ -128,6 +132,14 @@ def merlin_b(first):
         plate(truss, "titanium", a, 0.546, 2.781, 0.213, 0.171, 0.152, 0.036)
     ring(truss, "engine-alloy", 0.155, 1.776, 0.041)
     drum(truss, "carbon", 0.536, 2.638, 2.78, 72, bevel=0.036)
+    if narrow_mount:
+        # The corner cradles of the nine-engine square must fit inside
+        # the same 12 ft skirt. Taper the upper rails into smaller sockets.
+        truss["v"] = [
+            (x * k, y * k, z)
+            for x, y, z in truss["v"]
+            for k in [1 - 0.497 * min(1, max(0, (z - 1.81) / 0.81))]
+        ]
     finish(truss, "engine-cradle", engine)
     return engine
 
@@ -218,4 +230,32 @@ def falcon_five(root):
     early_interstage(first, 1.831, 27.966, 33.568)
     layout = [(origin, 0)] + [(radial(a, 1.292, 0), a + pi) for a in [pi / 4 + i * pi / 2 for i in range(4)]]
     motors(first, "merlin-1b", layout, merlin_b(first))
+    proposal_upper(root)
+
+
+def archive_nine(first):
+    # The elevation shows three bells abreast. A 3x3 layout fills the other
+    # four positions around the old five-engine pattern without widening it.
+    layout = [((x * 1.051, y * 1.051, 0), 0 if y <= 0 else pi) for y in (-1, 0, 1) for x in (-1, 0, 1)]
+    motors(first, "merlin-1b", layout, merlin_b(first, narrow_mount=True))
+    s = skin()
+    # Open rails visible between the skirt and the nine linked thrust frames.
+    for a in (0, pi / 2, pi, 3 * pi / 2):
+        for d in (-1, 1):
+            p = radial(a, 1.041, 2.681, d * 1.051)
+            q = radial(a, 1.051, 2.642, 0)
+            rod(s, "titanium", p, q, 0.045, 12)
+            rod(s, "steel", p, radial(a, 1.636, 2.821, d * 0.537), 0.042, 16)
+            plate(s, "engine-alloy", a, 1.096, 2.688, 0.318, 0.109, 0.374, 0.021, d * 1.051)
+            for dx in (-0.115, 0.115):
+                x, y, z = radial(a, 1.201, 2.589, d * 1.051 + dx)
+                drum(s, "brass", 0.022, 0, 0.094, 6, (x, y, z))
+    finish(s, "nine-engine-rail", first)
+
+
+def nine_narrow(root):
+    first = node("first-stage", root)
+    archive_lower(first)
+    early_interstage(first, 1.831, 27.966, 33.568)
+    archive_nine(first)
     proposal_upper(root)

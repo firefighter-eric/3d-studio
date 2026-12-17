@@ -16,6 +16,7 @@ export const recipes = {
   'falcon-9-v1-0': ['falcon', 'pioneer', 'dragon_one', 'block_one', 'falcon_cots'],
   'falcon-9-v1-1': ['falcon', 'legacy', 'cassiope'],
   'falcon-9-ft': ['falcon', 'legacy', 'full_thrust', 'orbcomm'],
+  'falcon-9-2005': ['falcon', 'pioneer', 'proposal', 'nine_narrow'],
 }
 
 export async function prepare(id, action = 'prepare') {
