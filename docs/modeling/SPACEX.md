@@ -193,6 +193,8 @@ SpaceX 的 2020 年 8 月试飞影像中，约 17 秒有侧面亮色环段与顶
 
 前翼沿鼻锥侧面的斜轴折转，尾翼绕筒侧的竖轴折转。网页上的两个姿态用于展示铰链方向及翼展变化，未复现控制时序。精确偏角、鼻锥背部接缝、局部开孔、舱内支架、飞行时的表面结霜和色差为近似。SN8 在着陆尝试时损毁。
 
+[五艘试验船的照片对照](https://www.reddit.com/r/SpaceXLounge/comments/mnbayt/tps_tiles_quick_comparison/)中可见 SN8 下部的一簇深色试样。按照片标注的估计制作了 11 片独立六边形试验瓦。具体排列、角位置、厚度与单片边缘以视觉近似表达。
+
 ## Starship SN10 · 2021 年 3 月试飞
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn10) · [SpaceX · 试飞回顾](https://www.youtube.com/watch?v=gA6ppby3JC8) · [SpaceX · 航摄](https://www.flickr.com/photos/spacex/51007202541) · [试飞直播](https://www.youtube.com/watch?v=ODY6JWzS8WU) · [试飞结果](https://spaceflightnow.com/2021/03/03/starship-sn10-test-flight/)
