@@ -51,6 +51,16 @@ export const SPACECRAFT = [
     aliases: ['Falcon V 猎鹰五号 猎鹰5号 Falcon5 2005 方案'],
     source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年 9 月方案存档',
   },
+  {
+    id: 'falcon-1e', name: '猎鹰 1e', english: 'FALCON 1e / ENHANCED',
+    configuration: '加长方案 · 未飞行', height: 27.4, diameter: 1.68,
+    engines: '1 × Merlin 1C + 1 × Kestrel',
+    description: '加长的银灰色一级，搭配弧面复合材料整流罩。',
+    detail: '以 SpaceX 在 2008 年公布的插画重建。与猎鹰 1 号第四次飞行相比，一级更长，整流罩也从双锥面改为平滑的弧面。分级展开可看到罩内加强筋与 Kestrel 喷口。涂装和级间段位置依据方案图估计。',
+    features: ['历史方案 · 未飞行', '加长银色一级', '4.4 米复合材料整流罩', '外露斜撑与单台梅林'],
+    aliases: ['Falcon 1e Falcon1e 猎鹰一号增强型 猎鹰1号增强型 猎鹰一号E'],
+    source: 'https://selenianboondocks.com/wp-content/uploads/2008/11/s12-11.pdf#page=3', sourceLabel: 'SpaceX · 2008 年亚洲航天会议论文',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

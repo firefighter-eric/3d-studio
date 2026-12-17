@@ -51,15 +51,21 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       }
     }
   }
-  if (spec.id === 'falcon-1') {
+  if (spec.id === 'falcon-1' || spec.id === 'falcon-1e') {
+    const extended = spec.id === 'falcon-1e'
     const first = scene.getObjectByName('first-stage')!
     const upper = scene.getObjectByName('second-stage')!
     assert.ok(first.getObjectByName('merlin-1c') && upper.getObjectByName('kestrel'))
     assert.ok(first.getObjectByName('composite-interstage'))
     assert.ok(!first.getObjectByName('landing-leg-1'))
     for (const petal of ['fairing-left','fairing-right']) assert.ok(scene.getObjectByName(petal))
-    assert.ok(new Box3().setFromObject(first, true).max.y < 16.2)
-    assert.ok(Math.abs(new Box3().setFromObject(scene, true).max.y - 21.3) < .001)
+    const shell = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)
+    assert.ok(Math.abs(shell.max.y - shell.min.y - (extended ? 4.4 : 3.5)) < .01)
+    assert.ok(Math.abs(shell.max.z - shell.min.z - (extended ? 1.7 : 1.52)) < .02)
+    assert.ok(Math.abs(new Box3().setFromObject(first, true).max.y - (extended ? 20.321 : 15.121)) < .03)
+    assert.equal(Boolean(first.getObjectByName('splayed-mounts')), extended)
+    assert.equal(Boolean(first.getObjectByName('early-horizontal-wordmark')), !extended)
+    assert.ok(Math.abs(new Box3().setFromObject(scene, true).max.y - (extended ? 27.4 : 21.3)) < .001)
     return
   }
   if (spec.id === 'falcon-9') {

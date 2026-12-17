@@ -56,3 +56,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 采用 2005 年秋与同期猎鹰 9 号共用贮箱结构的提案。整箭 47 米、整流罩直径 3.6 米，按项目插图对齐黑色裙部、蓝色筒身、级间段及整流罩的肩线。图面颜色作为方案标识保留。一级五台 Merlin 1B，二级单台真空型。未使用现役猎鹰的回收腿和栅格翼。
 
 该方案没有飞行实物可供比对。箭体直径取约 3.66 米，发动机按中央一台与四角四台布置。连接座、支撑、管路、面板与标称外形未给出的细部依同年代资料推定。
+
+## Falcon 1e · 增强型方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-1e) · [SpaceX 在 2008 年亚洲航天会议发布的图 1、4、5](https://selenianboondocks.com/wp-content/uploads/2008/11/s12-11.pdf#page=3) · [NASA Wallops 环评附录](https://www.nasa.gov/wp-content/uploads/2025/04/expansion-wff-launch-range-final-ea-fonsi.pdf#page=237)
+
+采用公开的 90 英尺（约 27.4 米）总长，箭体沿用 1.68 米直径。整流罩按图 5 的 1.7 米外径、4.4 米高度和 R4.1 弧线重画，端部用相切的圆头收尾。对照图 1 的侧影保留银灰色壳体，省去第四次飞行的任务涂装。一级延长段、梅林斜撑和底座环可单独查看。
+
+这是未飞行的外观方案。公开示意图没有提供完整装配图，发动机安装架、分段位置、鼻尖钝度、壳体反射和内部加强筋为近似。
