@@ -221,6 +221,16 @@ export const SPACECRAFT = [
     aliases: ['星舰 SN8 Starship SN8 2020 12.5km 水平下降 高空飞行 Boca Chica'],
     source: 'https://www.youtube.com/watch?v=_qwLHlVjRyw', sourceLabel: 'SpaceX · SN8 高空试飞回顾',
   },
+  {
+    id: 'starship-sn10', name: '星舰 SN10', english: 'STARSHIP SN10',
+    configuration: '2021 年 3 月 · 局部隔热瓦试验', height: 50, diameter: 9, foldingFlaps: true,
+    engines: '3 × Raptor',
+    description: '钢筒上有一大三小四处深色试验区，近看可见隔热瓦间的细缝。',
+    detail: 'SN10 在 2021 年 3 月 3 日完成高空试飞，着陆后不久损毁。这里展示的是飞行外观，支腿收在尾舱。通过「隔热瓦」近看早期的试铺区域，再切换襟翼姿态查看外形变化。试验区范围依据影片和照片估算，单片瓦的数量和裁切为近似。',
+    features: ['局部六边形瓦阵', '弧形底衬与周边紧固件', '前后翼面可偏转', '三台猛禽与内置支腿'],
+    aliases: ['星舰 SN10 Starship SN10 2021 博卡奇卡 高空试飞 隔热瓦试铺'],
+    source: 'https://www.youtube.com/watch?v=gA6ppby3JC8', sourceLabel: 'SpaceX · SN10 高空试飞回顾',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
