@@ -271,6 +271,16 @@ export const SPACECRAFT = [
     aliases: ['星舰 SN 6 Starship SN6 低空试验箭 Raptor SN29 150m'],
     source: 'https://www.youtube.com/watch?v=MdAKrzOLQTg', sourceLabel: 'SpaceX · SN6 150 米试飞',
   },
+  {
+    id: 'starship-420', name: '星舰 S20 / B4', english: 'STARSHIP 20 / SUPER HEAVY 4',
+    configuration: '2021 年 8 月 · 首次全箭合体试装', height: 119, diameter: 9,
+    engines: '29 + 6 × Raptor',
+    description: '早期全尺寸星舰组合。船身两道浅色环带下方，是带竖向加强筋的级间接口。',
+    detail: '2021 年 8 月 6 日，20 号星舰与 4 号助推器在发射台上试装。按约 119 米总高制作。分开展示后可以查看三大三小的船底喷口、顶部竖筋与四片栅格翼。助推器底部有 29 台猛禽。环带、未铺瓦处、管路和支架按当日照片估计。这一组合没有飞行。',
+    features: ['20 号星舰与 4 号助推器', '早期筒形级间接口', '浅色环带与外露翼根', '助推器 29 台与飞船 6 台猛禽'],
+    aliases: ['Starship 20 Ship 20 SN20 Super Heavy B4 Booster 4 B4 S20 420 星舰 20号 助推器 4号 2021 首次合体 全箭试装'],
+    source: 'https://www.flickr.com/photos/spacex/51370391011/', sourceLabel: 'SpaceX · 首次合体试装',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
