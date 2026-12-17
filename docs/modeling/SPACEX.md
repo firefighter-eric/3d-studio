@@ -64,3 +64,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 采用公开的 90 英尺（约 27.4 米）总长，箭体沿用 1.68 米直径。整流罩按图 5 的 1.7 米外径、4.4 米高度和 R4.1 弧线重画，端部用相切的圆头收尾。对照图 1 的侧影保留银灰色壳体，省去第四次飞行的任务涂装。一级延长段、梅林斜撑和底座环可单独查看。
 
 这是未飞行的外观方案。公开示意图没有提供完整装配图，发动机安装架、分段位置、鼻尖钝度、壳体反射和内部加强筋为近似。
+
+## Falcon 9 v1.0 · COTS 2
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9-v1-0) · [SpaceX 任务手册第 29 至 31 页](https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf#page=29) · [2012 年 5 月整箭与舱体多角度照片](https://commons.wikimedia.org/wiki/Category:Falcon_9_Flight_3) · [NASA 摄影师 Jack Pfaller 的九机尾视图](https://commons.wikimedia.org/wiki/File:Nine_Merlin_1C_engines_of_a_Falcon_9.jpg)
+
+采用 48.1 米的带船状态。返回舱含鼻锥按 4.4 米、非加压货舱按 2.8 米、直径按 3.66 米布置。参照整箭竖立照片定位白色级间段、猎鹰图案、国旗与纵排字标，按水平转运照检查四角凸起和两侧太阳翼保护罩。底视图检查九台 Merlin 1C 的方阵和细排气管的相对间隙。网页可依次分开一级、二级、货舱、返回舱和鼻锥。
+
+仅还原发射时的外观。箭体各段分界、锥面弧线、罩内连接环、喷口朝向、标识细节和被遮挡的支撑结构按照片近似。太阳翼位于保护罩内，此构型不显示展开的翼板。

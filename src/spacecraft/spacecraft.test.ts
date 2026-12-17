@@ -87,6 +87,24 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(scene.getObjectByName(`grid-fin-${i}`))
       assert.ok(scene.getObjectByName(`landing-leg-${i}`))
     }
+  } else if (spec.id === 'falcon-9-v1-0') {
+    const engines = scene.getObjectByName('merlin-1c')!.children
+    assert.equal(engines.length, 9)
+    const footprint = new Set(engines.map(e => [e.position.x, e.position.z].map(t => t.toFixed(3)).join(',')))
+    for (const x of [-1.077, 0, 1.077]) for (const z of [-1.077, 0, 1.077]) {
+      assert.ok(footprint.has(x.toFixed(3) + ',' + z.toFixed(3)), 'Square nine-engine arrangement')
+    }
+    // A front elevation hid an overlap between adjacent exhaust lips. Compare
+    // their transformed centres at the small pipe outlets, not the main bells.
+    const outlets = engines.map(e => e.localToWorld(new Vector3(.533, .553, .04)))
+    for (const [i, point] of outlets.entries()) {
+      assert.ok(outlets.slice(i + 1).every(other => other.distanceTo(point) > .16))
+    }
+    for (const part of ['white-interstage','square-thrust-fairings','merlin-vacuum','array-shroud-port',
+      'array-shroud-starboard','dragon-capsule','unpressurized-trunk','nose-cover']) assert.ok(scene.getObjectByName(part),part)
+    assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
+    const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
+    assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
   } else if (spec.id === 'falcon-5') {
     const cluster = scene.getObjectByName('merlin-1b')!
     assert.equal(cluster.children.length, 5)
@@ -171,7 +189,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(visible.length < originalMeshes.length*.65, 'instancing should reduce the draw calls of repeated engines')
   const renderedTriangles=visible.reduce((sum,mesh)=>sum+(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh instanceof InstancedMesh ? mesh.count : 1),0)
   assert.equal(renderedTriangles,triangles,'batching must preserve every visible surface')
-  const family = spec.id==='starship' ? 'raptor-booster' : spec.id==='falcon-5' ? 'merlin-1b' : 'merlin-1d'
+  const family = spec.id==='starship' ? 'raptor-booster' : spec.id==='falcon-5' ? 'merlin-1b' : spec.id==='falcon-9-v1-0' ? 'merlin-1c' : 'merlin-1d'
   const engine=scene.getObjectByName(family + (spec.id==='starship' ? '-31' : '-01'))!
   const pivot=engine.children.find(child=>child.name.startsWith('engine-gimbal'))!
   assert.ok(pivot,'engine gimbal remains articulated after export')

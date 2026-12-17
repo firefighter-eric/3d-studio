@@ -61,6 +61,16 @@ export const SPACECRAFT = [
     aliases: ['Falcon 1e Falcon1e 猎鹰一号增强型 猎鹰1号增强型 猎鹰一号E'],
     source: 'https://selenianboondocks.com/wp-content/uploads/2008/11/s12-11.pdf#page=3', sourceLabel: 'SpaceX · 2008 年亚洲航天会议论文',
   },
+  {
+    id: 'falcon-9-v1-0', name: '猎鹰 9 号 v1.0', english: 'FALCON 9 v1.0 / COTS 2',
+    configuration: '2012 · COTS 2 任务', height: 48.1, diameter: 3.66,
+    engines: '9 × Merlin 1C + 1 × Merlin Vacuum',
+    description: '九台梅林排成方阵，顶部搭载第一代龙飞船。',
+    detail: '以 2012 年 5 月升空的第三枚猎鹰 9 号为参考。早期一级有四个向外凸出的尾部整流包，白色级间段上印着红色猎鹰图案。切换到龙飞船可查看鼻锥、舱门和太阳翼保护罩，展开后可看见货舱底部及二级喷管。',
+    features: ['3 × 3 方形九机布局', '白色级间段与红色猎鹰标记', '第一代龙飞船发射构型', '独立鼻锥与货舱'],
+    aliases: ['猎鹰九号初代 Falcon 9 v1.0 F9 v1.0 COTS 2 C2+ Dragon 1 龙飞船'],
+    source: 'https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf', sourceLabel: 'SpaceX · NASA 收录 COTS 2 任务手册',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

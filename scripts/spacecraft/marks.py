@@ -137,13 +137,13 @@ def decal(s, key, az, r, z, points):
         patch(*(loop[i] for i in indices))
 
 
-def spacex(s, az, r, z, w, vertical=True, color="navy", base="ceramic-white"):
+def spacex(s, az, r, z, w, vertical=True, color="navy", base="ceramic-white", swoosh="seam"):
     for i, ch in enumerate("SPACEX"):
         x0 = (0 if vertical else (i - 2.5) * 1.24) * w
         h = w * (0.66 if vertical else 0.60)
         y0 = (2.5 - i) * w * 1.29 if vertical else 0
         for j, path in enumerate(glyphs[ch]):
-            ink = base if ch == "P" and j else "seam" if ch == "X" and j == 2 else color
+            ink = base if ch == "P" and j else swoosh if ch == "X" and j == 2 else color
             decal(s, ink, az, r + j * 0.0015, z, [(x0 + (x - 0.5) * w, y0 + (y - 0.5) * h) for x, y in path])
 
 
