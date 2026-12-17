@@ -161,12 +161,21 @@ export const SPACECRAFT = [
     aliases: ['草蜢 蚱蜢 蚱蜢一号 Grasshopper 2013 McGregor VTVL 试验火箭 固定腿'],
     source: 'https://www.youtube.com/watch?v=orUjSkc2pG0', sourceLabel: 'SpaceX · 2013 年 3 月多机位试飞',
   },
+  {
+    id: 'f9r-dev1', name: 'F9R Dev1 试验箭', english: 'F9R DEV1',
+    configuration: '2014 年 6 月 · 栅格翼试飞', height: 48.8, diameter: 3.66,
+    engines: '3 × Merlin 1D（试验构型）',
+    description: '千米试飞时的可回收试验箭，四片早期栅格翼可切换收放。',
+    detail: '2014 年 6 月，SpaceX 在得州试飞时首次测试可转动的栅格翼。试飞时四条着陆腿保持伸展，接近地面前栅格翼重新收起。可对照两种状态下的铰链与网格。高度取约 160 英尺，箭底设备和三台发动机的排列为近似。',
+    features: ['栅格翼可展开', '黑白双色着陆腿', '尖顶试验箭体', '三机试验布局'],
+    aliases: ['F9R Dev 1 Falcon 9 Reusable 猎鹰可回收试验箭 麦格雷戈二代 千米试飞 2014 试验火箭'],
+    source: 'https://www.youtube.com/watch?v=DgLBIdVg3EM', sourceLabel: 'SpaceX · F9R 千米试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
 export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
-export const canSeparate = (id: SpacecraftId) => !('fixed' in spacecraftSpec(id))
 // GLBs retain metres. The studio uses a shared scale for the launch vehicles.
 export const SPACECRAFT_SCENE_SCALE = 0.08

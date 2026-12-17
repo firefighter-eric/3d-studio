@@ -222,5 +222,19 @@
     "units": "metres",
     "sha256": "4b6e56b37d357b8b2fe45d9ab1df63e3854fa2b23db6fbf441d56c19e56f3d10",
     "builder": "Blender MCP"
+  },
+  "f9r-dev1": {
+    "bytes": 3590720,
+    "triangles": 212692,
+    "meshes": 141,
+    "hullTiles": 0,
+    "dimensions": [
+      14.546556598491163,
+      48.79999923706055,
+      14.546555971792667
+    ],
+    "units": "metres",
+    "sha256": "27b51b21f5696718946dd54af1a14095d923e15a60b357a8328845e5ceb03aa6",
+    "builder": "Blender MCP"
   }
 }

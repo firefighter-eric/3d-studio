@@ -5,7 +5,8 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { canSeparate, SPACECRAFT } from './specs'
+import { applyInspectionPose, inspectionControl } from './assemblies'
+import { SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftShot } from './views'
@@ -51,8 +52,29 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       }
     }
   }
+  const control = inspectionControl(spec.id)
+  const opened = scene.clone(true)
+  applyInspectionPose(opened, spec.id)
+  if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
+  if (spec.id === 'f9r-dev1') {
+    assert.equal(control?.view, 'fins')
+    assert.ok(!scene.getObjectByName('second-stage'))
+    assert.equal(scene.getObjectByName('merlin-1d')!.children.length, 3)
+    for (let i=1; i<=4; i++) {
+      const leg = 'test-leg-' + i, fin = 'grid-fin-' + i
+      const box = new Box3().setFromObject(opened.getObjectByName(leg)!, true)
+      assert.ok(Math.abs(box.min.y) < .001)
+      assert.ok(box.equals(new Box3().setFromObject(scene.getObjectByName(leg)!, true)))
+      const stowed = new Box3().setFromObject(scene.getObjectByName(fin)!, true)
+      const deployed = new Box3().setFromObject(opened.getObjectByName(fin)!, true)
+      assert.ok(stowed.min.y < 41 && deployed.min.y > 42 && deployed.max.y < 42.9)
+      const center = deployed.getCenter(new Vector3())
+      assert.ok(Math.hypot(center.x, center.z) > 2.86)
+    }
+    return
+  }
   if (spec.id === 'grasshopper') {
-    assert.ok(!canSeparate(spec.id) && !scene.getObjectByName('second-stage'))
+    assert.ok(!inspectionControl(spec.id) && !scene.getObjectByName('second-stage'))
     const legs = scene.getObjectByName('test-article')!.children.filter(o => o.userData.articulation === 'fixed-leg')
     assert.equal(legs.length, 4)
     const pads = legs.map(leg => new Box3().setFromObject(leg, true))
