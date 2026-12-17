@@ -168,3 +168,11 @@ Stratolaunch 发布资料第 3 页给出全长约 120 英尺，按 36.6 米展�
 GeekWire 将组装实拍和早期效果图并列。取左侧实物的轮廓、国旗高度、支腿包板和三个外露喷口，用后续照片核对不锈钢的局部起伏。总高沿用 Space 报道的 128 英尺（约 39 米）。1 月的报道亦有粗估为 120 英尺的描述。与试飞构型共用下筒蒙皮和裙部的生成方法，重新制作尖顶、纵缝、全长腿侧蒙皮和三处发动机支架。
 
 这组历史外形没有以照片中的装配状态飞行。照片可见三个喷口，并不能证明当时装有三台工作状态的发动机。背面、喷管深度、管路、支点及整流外壳的内部为近似。
+
+## Starship Mk1 · 2019 年发布会
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-mk1) · [SpaceX 汇报视频](https://www.youtube.com/watch?v=sOpMrVnjYeY) · [2019 年 9 月全尺寸展示](https://spaceflightnow.com/2019/09/30/photos-spacexs-first-full-size-starship-prototype/) · [三台发动机仰拍](https://www.inverse.com/article/59637-spacex-starship-elon-musk-shares-dramatic-raptor-engine-photos) · [发布会报道](https://www.space.com/elon-musk-unveils-spacex-starship-2019-update.html)
+
+按 SpaceX 2019 年 9 月发布会的实物外观重建。Spaceflight Now 相册给出 50 米高、9 米直径，可见多层焊缝、顶部鸭翼、尾翼根部的长整流罩和前方一对深色圆孔。第一代全尺寸原型保留浅色裸钢蒙皮。发动机仰视图按 9 月 26 日公开影像还原三角排布，裙舱内壁做出有真实开孔的肋板和环形桁架。分别对照正面、侧面、仰视、翼根及前部开孔。
+
+喷管外形沿用早期猛禽的近似。各段板材曲率、铰链五金、外罩背后、管线与内壁孔数为公开照片估计。未加入展示地台、吊车、地面接管。网页为七个观察位置保留独立按钮，并以导出模型的顶点投影核对试验箭的全貌能避开上下工具条。

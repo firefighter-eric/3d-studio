@@ -6,6 +6,7 @@ const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发�
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
   if (id === 'starhopper') return [['full','全貌'], ['upper','圆顶'], ['mounts','侧舱盖'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starhopper-nose') return [['full','全貌'], ['upper','鼻锥'], ['mounts','旗标'], ['legs','支腿'], ['engines','发动机']]
+  if (id === 'starship-mk1') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['mounts','舱盖'], ['ring','内壁'], ['engines','喷口']]
   if (id === 'f9r-dev1') return [['full','全貌'], ['legs','着陆腿'], ['fins','栅格翼'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'grasshopper') return [['full','全貌'], ['legs','固定腿'], ['mounts','气瓶架'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
@@ -37,18 +38,35 @@ function camera(heightMetres: number, aspect: number, displayHeight = 5.8) {
   }
 }
 
+// Leave the photo area between the inspection buttons and the orbit toolbar.
+// A 35-degree field of view needs 1.586 heights of distance at zero elevation.
+// Include a little extra for perspective on splayed legs and tilted surfaces.
+function fullDistance(metres: number, canvasHeight: number, depthAllowance = 1.705) {
+  return metres * depthAllowance * canvasHeight / Math.max(180, canvasHeight - 220)
+}
+
 // All stacks are displayed 5.8 units tall, rotated -0.45 radians in the gallery.
 export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated: boolean,
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'starship-mk1') {
+    const frame = camera(50, width / height)
+    if (view === 'upper') return frame([0, 0, 43.75], 6, -7, 30.54, 34.85)
+    if (view === 'mounts') return frame([1.25, -4.33, 32.32], 32, 8, 6.57)
+    if (view === 'legs') return frame([4.87, -.19, 13.68], 39, -12, 9.38)
+    if (view === 'fins') return frame([4.36, -.21, 38.77], 33, -6, 9.45)
+    if (view === 'ring') return frame([0, 4.16, 2.23], 0, -41, 6.25)
+    if (view === 'engines') return frame([0, 0, 1.4], 8, -81, 11.66)
+    return frame([0, 0, 25.44], 7, 2, fullDistance(50, height), 44.52)
+  }
   if (id === 'starhopper-nose') {
     const frame = camera(39, width / height)
     if (view === 'upper') return frame([0, 0, 32.38], 9, 5, 28.81, 21.5)
     if (view === 'mounts') return frame([-.25, -4.45, 21.93], -14, 7, 8.17, 8.56)
     if (view === 'legs') return frame([0, 0, 6.58], 0, 3, 33.43, 41.15)
     if (view === 'engines') return frame([0, 0, 4.221], 7, -55, 15.31, 16.25)
-    return frame([0, 0, 18.69], 2, 2, narrow ? 88.37 : 81.8, 45.67)
+    return frame([0, 0, 19.76], 2, 2, fullDistance(39, height, 1.766), 45.67)
   }
   if (id === 'starhopper') {
     const frame = camera(18.3, width / height)
@@ -56,7 +74,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'mounts') return frame([1.49, -4.07, 11.13], 19, 7, 10.44)
     if (view === 'legs') return frame([5.64, -3.21, 4.32], 9, 8, 19.74, 17.85)
     if (view === 'engines') return frame([0, 0, 3.26], -16, -66, 13.28)
-    return frame([0, 0, 8.21], -8, 5, narrow ? 45.6 : 41.44, 40.9)
+    return frame([0, 0, 8.715], -8, 5, fullDistance(18.3, height, 1.931), 40.9)
   }
   if (id === 'f9r-dev1') {
     const u = 5.8/48.8
@@ -78,8 +96,8 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       const d = 2.27 * Math.max(1, .96*height/width)
       return { target: [0, 20.516*u, 0], offset: [-.27*d, .153*d, .951*d] }
     }
-    const d = Math.max(12.13, 4.85*height/width) * (narrow ? 1.07 : 1)
-    return { target: [0, narrow ? .08 : -.329, 0], offset: [-.376*d, .077*d, .924*d] }
+    const d = Math.max(fullDistance(5.8, height, 1.768), 4.85*height/width)
+    return { target: [0, .035, 0], offset: [-.376*d, .077*d, .924*d] }
   }
   if (id === 'grasshopper') {
     const u = 5.8/33.5
@@ -100,8 +118,8 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       const d = Math.max(1.83, 1.54 * height / width)
       return { target: [0, (31.747-16.75)*u, 0], offset: [.206*d, .32*d, .921*d] }
     }
-    const d = Math.max(12.18, 5.19 * height / width) * (narrow ? 1.11 : 1)
-    return { target: [0, narrow ? .08 : -.31, 0], offset: [-.321*d, .048*d, .945*d] }
+    const d = Math.max(fullDistance(5.8, height, 1.821), 5.19 * height / width)
+    return { target: [0, .025, 0], offset: [-.321*d, .048*d, .945*d] }
   }
   const air = id === 'falcon-9-air' || id === 'falcon-9-air-dragon'
   if (air) {

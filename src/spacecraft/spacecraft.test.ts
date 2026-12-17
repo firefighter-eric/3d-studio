@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three'
+import { Box3, InstancedMesh, Matrix4, Mesh, PerspectiveCamera, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl } from './assemblies'
 import { SPACECRAFT } from './specs'
@@ -93,6 +93,48 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const nose = new Box3().setFromObject(root.getObjectByName('tall-rolled-nose')!, true)
     assert.ok(nose.min.y < 15.56 && Math.abs(nose.max.y - 39) < .001)
     assert.ok(new Box3().setFromObject(root.getObjectByName('hopper-us-flag')!, true).min.y > 20.8)
+    return
+  }
+  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1'].includes(spec.id)) {
+    // Project the exported GLB, including the front feet, through the actual gallery camera.
+    const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
+    model.setPosition(0, -2.9, 0)
+    const vertex = new Vector3()
+    for (const [w, h] of [[288, 468], [358, 557], [552, 520], [980, 850]]) {
+      const camera = new PerspectiveCamera(35, w / h, .1, 150)
+      const shot = spacecraftShot(spec.id, 'full', false, w, h)
+      camera.position.set(...shot.target).add(new Vector3(...shot.offset))
+      camera.lookAt(...shot.target)
+      camera.updateMatrixWorld()
+      const projection = camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).multiply(model)
+      let top = h, bottom = h, edge = 0
+      scene.traverse(object => {
+        if (!(object instanceof Mesh)) return
+        const transform = projection.clone().multiply(object.matrixWorld)
+        const points = object.geometry.attributes.position
+        for (let i = 0; i < points.count; i++) {
+          vertex.fromBufferAttribute(points, i).applyMatrix4(transform)
+          top = Math.min(top, h * (1 - vertex.y) / 2)
+          bottom = Math.min(bottom, h * (1 + vertex.y) / 2)
+          edge = Math.max(edge, Math.abs(vertex.x))
+        }
+      })
+      assert.ok(top > 108 && bottom > 94 && edge < .975, JSON.stringify({ id: spec.id, w, h, top, bottom, edge }))
+    }
+  }
+  if (spec.id === 'starship-mk1') {
+    assert.equal(control, null)
+    assert.equal(record.hullTiles, 0)
+    const bay = scene.getObjectByName('prototype-bay')!
+    assert.equal(bay.getObjectByName('raptor-ship')!.children.length, 3)
+    assert.equal(bay.children.filter(n => n.name.startsWith('skirt-web-')).length, 12)
+    const aft = ['aft-left', 'aft-right'].map(name => new Box3().setFromObject(scene.getObjectByName(name)!, true))
+    assert.ok(aft[0].min.x < -8.8 && aft[1].max.x > 8.8 && Math.abs(aft[0].min.x + aft[1].max.x) < .02)
+    for (const side of ['left','right']) {
+      const fore = new Box3().setFromObject(scene.getObjectByName('canard-' + side)!, true)
+      assert.ok(fore.min.y > 36 && fore.max.y < 49)
+    }
+    assert.ok(scene.getObjectByName('two-port-cover'))
     return
   }
   if (spec.id === 'f9r-dev1') {
