@@ -191,6 +191,16 @@ export const SPACECRAFT = [
     aliases: ['尖顶星虫 星跳者 早期星舰原型 Starhopper January 2019 Starship Hopper Boca Chica 原型鼻锥'],
     source: 'https://www.geekwire.com/2019/Elon-musk-says-spacex-assembled-starship-test-rocket-shiny-retro-look/', sourceLabel: 'GeekWire · 2019 年 1 月组装照片',
   },
+  {
+    id: 'starship-mk1', name: '星舰 Mk1', english: 'STARSHIP MK1',
+    configuration: '2019 年 9 月 · 全尺寸原型', height: 50, diameter: 9, fixed: true,
+    engines: '3 × Raptor',
+    description: '博卡奇卡展示的全尺寸钢制原型，带两片鸭翼和两片大型尾翼。',
+    detail: '对应 2019 年 9 月发布会上立在台前的 Mk1。沿箭身能看到不锈钢板拼缝、外露的翼面铰链、侧面双孔盖与底部的外凸整流罩。三台发动机按当时公布的仰拍照片排列，翼根作动件、罩内和背面管路按公开视角近似。',
+    features: ['薄板纵缝和环焊缝', '三角排布的早期猛禽', '两片鸭翼与两片尾翼', '双孔盖与外露铰链'],
+    aliases: ['Starship Mk 1 星舰马克一号 星舰 MK1 全尺寸原型 Boca Chica September 2019'],
+    source: 'https://www.youtube.com/watch?v=sOpMrVnjYeY', sourceLabel: 'SpaceX · 2019 星舰发布会',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
