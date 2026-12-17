@@ -7,6 +7,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'starhopper') return [['full','全貌'], ['upper','圆顶'], ['mounts','侧舱盖'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starhopper-nose') return [['full','全貌'], ['upper','鼻锥'], ['mounts','旗标'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starship-mk1') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['mounts','舱盖'], ['ring','内壁'], ['engines','喷口']]
+  if (id === 'starship-sn6') return [['full','全貌'], ['upper','配重'], ['mounts','瓶架'], ['fins','蓝标'], ['ring','舱盖'], ['legs','支腿'], ['engines','喷口']]
   if (id === 'starship-sn5') return [['full','全貌'], ['upper','配重'], ['mounts','气瓶'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starship-sn11') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','试样'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
   if (id === 'starship-sn9') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','卡扣'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
@@ -83,8 +84,14 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'engines') return frame([0, 0, 1.48], -5, -69, 16.4, 18.74)
     return frame([0, 0, 25.345], 11, 3, fullDistance(50, height, 1.724), 45.18)
   }
-  if (id === 'starship-sn5') {
+  if (id === 'starship-sn5' || id === 'starship-sn6') {
     const frame = camera(30, width / height)
+    if (id === 'starship-sn6') {
+      if (view === 'full') return frame([0, 0, 15.23], 17, 7, fullDistance(30, height, 1.76), 21.73)
+      if (view === 'fins') return frame([.765, -4.419, 23.75], 25, 4, 4.84, 4.94)
+      if (view === 'ring') return frame([.845, -4.431, 9.147], 32, 9, 4.91, 4.13)
+      if (view === 'mounts') return frame([4.146, -1.885, 3.945], 48, 5, fullDistance(6.15,height,1.8), 7.82)
+    }
     if (view === 'upper') return frame([0, 0, 28.1], 21, 32, 13.65, 18.21)
     if (view === 'mounts') return frame([4.726, -.87, 3.83], 52, 5, 11.32, 8.82)
     if (view === 'legs') return frame([0, -3.72, separated ? 2.04 : .638], 176, separated ? -42 : -9, 6.46, 6.61)
