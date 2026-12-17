@@ -56,7 +56,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const opened = scene.clone(true)
   applyInspectionPose(opened, spec.id)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
-  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8'].includes(spec.id)) {
+  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10'].includes(spec.id)) {
     // Project the exported GLB, including the front feet, through the actual gallery camera.
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
@@ -167,7 +167,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
-  if (spec.id === 'starship-sn8') {
+  if (spec.id === 'starship-sn10') {
+    const patches = ['sn10-main-patch', 'sn10-lower-coupon', 'sn10-skirt-upper', 'sn10-skirt-lower']
+    let count = 0
+    for (const name of patches) {
+      const patch = scene.getObjectByName(name)!
+      count += patch.userData.tileCount
+      let tileVertices = 0
+      const vertex = new Vector3()
+      patch.traverse(part => {
+        if (!(part instanceof Mesh) || !/^test-/.test(part.material.name)) return
+        const points = part.geometry.attributes.position
+        tileVertices += points.count
+        for (let k = 0; k < points.count; k++) {
+          vertex.fromBufferAttribute(points,k).applyMatrix4(part.matrixWorld)
+          const radius = Math.hypot(vertex.x, vertex.z)
+          assert.ok(radius > 4.54 && radius < 4.6, 'The tile faces should follow the cylindrical substrate')
+        }
+      })
+      assert.ok(tileVertices >= 6 * patch.userData.tileCount, 'Verify actual tile vertices on each test patch')
+    }
+    assert.equal(count, 238)
+    assert.equal(record.hullTiles, count)
+  }
+  if (spec.id === 'starship-sn8' || spec.id === 'starship-sn10') {
     assert.equal(control?.view, 'legs')
     for (const [mode] of inspectionViews(spec.id)) {
       assert.deepEqual(spacecraftShot(spec.id, mode, false, 785, 625), spacecraftShot(spec.id, mode, true, 785, 625))

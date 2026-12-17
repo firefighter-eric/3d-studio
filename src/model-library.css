@@ -441,12 +441,13 @@
   .model-view-options:has(button:nth-child(5)) button { padding-inline: clamp(5px, 4cqi - 7px, 10px); }
   .model-workspace .canvas-label { left: 16px; }
 }
-.model-view-options:has(button:nth-child(7)) {
-  width: 420px;
+.model-view-options:has(button:nth-child(6)) {
+  width: 360px;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
-.model-view-options:has(button:nth-child(7)) > button { flex: 1; padding-inline: 2px; }
+.model-view-options:has(button:nth-child(7)) { width: 420px; }
+.model-view-options:has(button:nth-child(6)) > button { flex: 1; padding-inline: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .model-card, .model-card-preview img { transition: none; }
 }
