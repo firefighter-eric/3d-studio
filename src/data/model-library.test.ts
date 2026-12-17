@@ -21,6 +21,9 @@ test('Chinese, English, spelling variants and model aliases search across collec
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
   assert.ok(search('苹果').length > 0)
   assert.ok(search('苹果').every(model => model.brand === 'apple'))
+  for (const query of ['Grasshopper','蚱蜢','草蜢','固定腿']) {
+    assert.deepEqual(search(query).map(model => model.id), ['grasshopper'])
+  }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])

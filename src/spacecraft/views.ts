@@ -4,6 +4,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  if (id === 'grasshopper') return [['full','全貌'], ['legs','固定腿'], ['mounts','气瓶架'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
   if (id === 'falcon-9-air') return [...standard, ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
   if (id === 'falcon-9-v1-0') return [['full','全貌'], ['upper','龙飞船'], ['engines','发动机'], ['coupling','二级喷口']]
@@ -22,6 +23,28 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'grasshopper') {
+    const u = 5.8/33.5
+    if (view === 'mounts') {
+      const r = 2.28*u, d = Math.max(1.23, 1.28 * height / width)
+      return { target: [Math.sin(-.45)*r, (5.18-16.75)*u, Math.cos(-.45)*r],
+        offset: [-.662*d, .088*d, .74*d] }
+    }
+    if (view === 'legs') {
+      const d = Math.max(4.44, 4.21 * height / width) * (narrow ? 1.09 : 1)
+      return { target: [0, (3.54-16.75)*u, 0], offset: [-.451*d, .109*d, .887*d] }
+    }
+    if (view === 'engines') {
+      const d = Math.max(1.62, 1.32 * height / width)
+      return { target: [0, (2.284-16.75)*u, 0], offset: [-.346*d, -.718*d, .604*d] }
+    }
+    if (view === 'upper') {
+      const d = Math.max(1.83, 1.54 * height / width)
+      return { target: [0, (31.747-16.75)*u, 0], offset: [.206*d, .32*d, .921*d] }
+    }
+    const d = Math.max(12.18, 5.19 * height / width) * (narrow ? 1.11 : 1)
+    return { target: [0, narrow ? .08 : -.31, 0], offset: [-.321*d, .048*d, .945*d] }
+  }
   const air = id === 'falcon-9-air' || id === 'falcon-9-air-dragon'
   if (air) {
     const u = 5.8 / 36.6

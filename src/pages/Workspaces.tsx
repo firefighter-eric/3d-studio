@@ -6,7 +6,7 @@ import { ModelCanvas, WorldCanvas } from '../components/StudioCanvas'
 import type { PhoneView, ViewActions } from '../components/StudioCanvas'
 import { BackButton, InteractionHint, ModelSearch, SelectionButton, ViewToolbar } from '../components/Interface'
 import { isCarId,carSpec } from '../racing/cars'
-import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
+import { canSeparate, isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
 import { inspectionViews } from '../spacecraft/views'
 import type { SpacecraftView } from '../spacecraft/specs'
 import spacecraftManifest from '../spacecraft/manifest.json'
@@ -106,7 +106,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
             <div><dt>发动机</dt><dd>{spacecraft.engines}</dd></div>
             <div><dt>模型文件</dt><dd>GLB · {(modelInfo!.bytes / 1048576).toFixed(1)} MB · 米制</dd></div>
           </dl>
-          <button className="button secondary full-width separation-button" aria-pressed={separated} onClick={() => { setSeparated(!separated); setView('full'); setAutoRotate(false) }}><Layers size={17} />{separated ? '合拢级段' : '分级展开'}<span>{separated ? 'ON' : 'OFF'}</span></button>
+          {canSeparate(spacecraft.id) && <button className="button secondary full-width separation-button" aria-pressed={separated} onClick={() => { setSeparated(!separated); setView('full'); setAutoRotate(false) }}><Layers size={17} />{separated ? '合拢级段' : '分级展开'}<span>{separated ? 'ON' : 'OFF'}</span></button>}
         </> : dji ? <>
           <div className="spacecraft-features">{dji.features.map(feature => <span key={feature}>{feature}</span>)}</div>
           <dl className="model-details"><div><dt>当前构型</dt><dd>{dji.variants.find(item => item.key === variant)?.label}</dd></div><div><dt>三角面</dt><dd>{Math.round(djiInfo!.triangles).toLocaleString()}</dd></div><div><dt>模型文件</dt><dd>GLB · {(djiInfo!.bytes / 1048576).toFixed(2)} MB</dd></div><div><dt>使用方式</dt><dd>环绕查看 · 场景组合</dd></div></dl>

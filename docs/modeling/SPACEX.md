@@ -136,3 +136,11 @@ Stratolaunch 发布资料第 3 页给出全长约 120 英尺，按 36.6 米展�
 第 8 页有机腹下的龙飞船，第 9 页展示入轨时的分离。按当时演示影片的五机外形重建箭底，保留白色尾舱和舱侧标识、深色椭圆开口、顶部鼻罩及其下方的舱口。对照侧面、斜下方和箭底图，再在分离视角检查舱段及一级、二级相互留空。
 
 此方案未飞行。火箭总长采用发布资料的约 120 英尺，尾舱长度与二级分界按比例估计。五机外观借用梅林家族零件，飞船的舱口与面板参照同代 Dragon，发布图未明确给出设备版本或舱内细节。2012 年公布的四机方案单独展示。
+
+## Grasshopper · 蚱蜢垂直起降试验箭
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/grasshopper) · [SpaceX 试飞说明](https://www.youtube.com/watch?v=orUjSkc2pG0) · [同期飞行报道](https://spaceflightnow.com/news/n1303/11grasshopper/) · [麦格雷戈正面](https://commons.wikimedia.org/wiki/File:Grasshopper_test_vehicle_in_McGregor,_TX.jpg) · [蓝色下框架](https://commons.wikimedia.org/wiki/File:SpaceX_Grasshopper_(7971310054).jpg) · [固定腿与管线](https://commons.wikimedia.org/wiki/File:Spx_Grasshopper_02.jpg)
+
+2013 年 3 月 SpaceX 发布的多机位视频说明写明总高 33.5 米（110 英尺）。同期报道也有 106 英尺的描述，模型采用前者。主筒直径按同代猎鹰一级约 3.66 米。对照麦格雷戈正面照及仰视图，按蓝色桁架、白色筒身、纵向低位字标、短锥顶与四条外张固定腿分件重建。只保留随箭装置，省去地面检修梯、支撑和用于比照尺度的人偶。
+
+近看部分有横置气瓶、镂空底板、斜撑、活动销外形、单台发动机和沿箭体背面的管夹。气瓶与线束布置、关节、色泽和脚垫尺寸为照片估计。四个脚垫共面接地，喷口留空，单级试验箭没有整流罩分离操作。
