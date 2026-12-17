@@ -4,6 +4,8 @@
 def sn_eight(parent):
     flapped_vehicle(parent, 50)
     short_legs(parent, skirt=0, stowed=True)
+    # Compact coupon visible just above the first group of skirt fittings.
+    trial_tiles(parent, "sn8-test-coupon", 0, 5.677, [4, 3, 4], lined=False)
     s = skin()
     # Brightened skin at the frost line in the launch imagery.
     band(s, "white-weld", 4.518, 17.816, 1.663, 180)

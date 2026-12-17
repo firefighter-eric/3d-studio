@@ -122,7 +122,7 @@ SpaceX 模型通过 [Blender MCP](../scripts/spacecraft/) 制作。独立级段�
 | Starhopper 尖顶版 | 约 39 m，2019 年 1 月组装 | 401,838 | 9.70 MiB |
 | Starship Mk1 | 50 m，全尺寸原型 | 509,460 | 7.20 MiB |
 | Starship SN5 | 约 30 m，配重和六条短腿 | 415,428 | 5.22 MiB |
-| Starship SN8 | 50 m，四片可偏转襟翼 | 554,872 | 7.04 MiB |
+| Starship SN8 | 50 m，四片可偏转襟翼和小簇试验瓦 | 555,444 | 7.07 MiB |
 | Starship SN10 | 50 m，四处隔热瓦试验区 | 571,086 | 7.81 MiB |
 | Starship SN15 | 50 m，接地支腿与翼面样片 | 605,582 | 9.52 MiB |
 

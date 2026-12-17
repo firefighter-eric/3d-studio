@@ -168,8 +168,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
-  if (spec.id === 'starship-sn10') {
-    const patches = ['sn10-main-patch', 'sn10-lower-coupon', 'sn10-skirt-upper', 'sn10-skirt-lower']
+  if (spec.id === 'starship-sn10' || spec.id === 'starship-sn8') {
+    const patches = spec.id === 'starship-sn8' ? ['sn8-test-coupon'] : ['sn10-main-patch', 'sn10-lower-coupon', 'sn10-skirt-upper', 'sn10-skirt-lower']
     let count = 0
     for (const name of patches) {
       const patch = scene.getObjectByName(name)!
@@ -188,7 +188,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       })
       assert.ok(tileVertices >= 6 * patch.userData.tileCount, 'Verify actual tile vertices on each test patch')
     }
-    assert.equal(count, 238)
+    assert.equal(count, spec.id === 'starship-sn8' ? 11 : 238)
     assert.equal(record.hullTiles, count)
   }
   if (spec.id === 'starship-sn15') {

@@ -9,8 +9,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'starship-mk1') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['mounts','舱盖'], ['ring','内壁'], ['engines','喷口']]
   if (id === 'starship-sn5') return [['full','全貌'], ['upper','配重'], ['mounts','气瓶'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starship-sn15') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','天线'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
-  if (id === 'starship-sn10') return [['full','全貌'], ['upper','鼻锥'], ['tiles','隔热瓦'], ['fins','前翼'], ['legs','尾翼'], ['engines','发动机']]
-  if (id === 'starship-sn8') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['engines','发动机']]
+  if (id === 'starship-sn10' || id === 'starship-sn8') return [['full','全貌'], ['upper','鼻锥'], ['tiles','隔热瓦'], ['fins','前翼'], ['legs','尾翼'], ['engines','发动机']]
   if (id === 'f9r-dev1') return [['full','全貌'], ['legs','着陆腿'], ['fins','栅格翼'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'grasshopper') return [['full','全貌'], ['legs','固定腿'], ['mounts','气瓶架'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
@@ -62,6 +61,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       if (view === 'fins') return frame([6.14, 0, 40.45], 169, 4, 11.64, 10.81)
       if (view === 'legs') return frame([6.51, 0, 5.17], 172, 6, 16.82, 14.59)
     }
+    if (view === 'tiles' && id === 'starship-sn8') return frame([0, -4.51, 5.677], 19, 8, 4.52, 3.93)
     if (view === 'tiles') return frame([0, -4.32, 19.34], 21, 6, 12.82, 10.43)
     if (view === 'upper') return frame([0, 0, 43.26], 17, -7, 30.94, 34.98)
     if (view === 'fins') return frame([5.12, 0, 41.33], -9, -12, 17.74)

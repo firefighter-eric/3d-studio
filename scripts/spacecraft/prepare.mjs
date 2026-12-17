@@ -28,7 +28,7 @@ export const recipes = {
   'starhopper-nose': ['raptor', 'struts', 'hopper', 'long_nose', 'january_hopper'],
   'starship-mk1': ['raptor', 'struts', 'bare', 'mk1', 'mark_one'],
   'starship-sn5': ['raptor', 'struts', 'bare', 'hop_legs', 'sn5', 'silo'],
-  'starship-sn8': ['raptor', 'struts', 'bare', 'hop_legs', 'suborbital', 'sn8', 'sn_eight'],
+  'starship-sn8': ['raptor', 'struts', 'bare', 'hop_legs', 'suborbital', 'patches', 'sn8', 'sn_eight'],
   'starship-sn10': ['raptor', 'struts', 'bare', 'hop_legs', 'suborbital', 'patches', 'sn10', 'sn_ten'],
   'starship-sn15': ['raptor', 'struts', 'bare', 'hop_legs', 'suborbital', 'patches', 'sn15', 'sn_fifteen'],
 }
