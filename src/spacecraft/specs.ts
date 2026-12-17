@@ -12,8 +12,8 @@ export const SPACECRAFT = [
     id: 'falcon-9', name: '猎鹰 9 号', english: 'FALCON 9 / BLOCK 5',
     configuration: 'Block 5 · 标准整流罩', height: 70, diameter: 3.7,
     engines: '9 × Merlin 1D + 1 × MVac',
-    description: '一次出发，无数次归来。',
-    detail: '70 米修长箭体、黑色级间段与双瓣整流罩。九台 Merlin 发动机、四片钛合金栅格翼、收拢着陆腿和外部管线，逐一构成可近距离探索的猎鹰 9 号。',
+    description: 'Block 5 可回收一级，搭载标准双瓣整流罩。',
+    detail: '整箭高 70 米。展开级段可以看到直径 5.2 米的整流罩内侧、载荷适配器和真空发动机。黑色级间段下方是四片可回收一级使用的栅格翼。',
     features: ['Octaweb 九机布局与泵体管线', '镂空栅格翼与铰链', '着陆腿伸缩支柱', '双瓣整流罩与内部加强筋'],
     source: 'https://www.spacex.com/vehicles/falcon-9/',
     sourceLabel: 'SpaceX · Falcon 9',
@@ -31,7 +31,7 @@ export const SPACECRAFT = [
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
-export type SpacecraftView = 'full' | 'upper' | 'engines'
+export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
 // GLBs retain metres. The studio uses a shared scale for both scene instances.

@@ -1,3 +1,5 @@
+import { recipes } from './spacecraft/prepare.mjs'
+import { pack } from './spacecraft/pack.ts'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { Mesh, Box3, Vector3 } from 'three'
@@ -14,10 +16,15 @@ class NodeFileReader {
 }
 Object.defineProperty(globalThis, 'FileReader', { value: NodeFileReader, configurable: true })
 await mkdir('public/models', { recursive: true })
-const requested = process.argv.slice(2)
+const replay = process.argv.includes('--rebuild')
+const requested = process.argv.slice(2).filter(id => id !== '--rebuild')
 if (requested.some(id => !SPACECRAFT.some(spec => spec.id === id))) throw new Error('Unknown spacecraft ID')
 const manifest: Record<string, unknown> = requested.length ? JSON.parse(await readFile('src/spacecraft/manifest.json', 'utf8')) : {}
 for (const spec of SPACECRAFT.filter(spec => !requested.length || requested.includes(spec.id))) {
+  if (Object.hasOwn(recipes, spec.id)) {
+    manifest[spec.id] = await pack(spec, replay)
+    continue
+  }
   const model = buildSpacecraft(spec.id)
   let triangles = 0, meshes = 0, tiles = 0
   model.traverse(object => {

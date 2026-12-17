@@ -7,6 +7,7 @@ import type { PhoneView, ViewActions } from '../components/StudioCanvas'
 import { BackButton, InteractionHint, ModelSearch, SelectionButton, ViewToolbar } from '../components/Interface'
 import { isCarId,carSpec } from '../racing/cars'
 import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
+import { inspectionViews } from '../spacecraft/views'
 import type { SpacecraftView } from '../spacecraft/specs'
 import spacecraftManifest from '../spacecraft/manifest.json'
 import { isAppleProductId, appleProduct } from '../apple/specs'
@@ -70,7 +71,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
               else setHighlandView(key)
             }}>{highlandViews[key].label}</button>)}
         </div>}
-        {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{([['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => { setAutoRotate(false); setView(value) }}>{label}</button>)}</div>}
+        {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{inspectionViews(spacecraft.id).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => { setAutoRotate(false); setView(value) }}>{label}</button>)}</div>}
         {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}
         {dji && dji.variants.length > 1 && <div className="model-view-options" role="group" aria-label="产品模型构型">{dji.variants.map(item => <button key={item.key} aria-pressed={item.key === variant} onClick={() => { setVariant(item.key); setAutoRotate(false) }}>{item.label}</button>)}</div>}
         <ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} />

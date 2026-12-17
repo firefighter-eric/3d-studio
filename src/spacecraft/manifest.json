@@ -12,16 +12,18 @@
     "units": "metres"
   },
   "falcon-9": {
-    "bytes": 2308572,
-    "triangles": 283184,
-    "meshes": 123,
+    "bytes": 5598244,
+    "triangles": 421460,
+    "meshes": 246,
     "hullTiles": 0,
     "dimensions": [
-      5.23429536819458,
-      69.99498413085938,
-      5.230000019073486
+      5.199999809265137,
+      70,
+      5.246988296508789
     ],
-    "units": "metres"
+    "units": "metres",
+    "sha256": "8eab5f2f29dcdbb0703aa2a3e74daa2b6bfaefa9f77f024664720c9bc67dc3b0",
+    "builder": "Blender MCP"
   },
   "starship": {
     "bytes": 9127452,

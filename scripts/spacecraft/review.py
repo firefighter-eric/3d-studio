@@ -1,0 +1,108 @@
+"""Inspect the shipped GLB in Cycles, with optional matched orthographic crops in metres."""
+
+import json
+import math
+import sys
+from pathlib import Path
+import bpy
+from mathutils import Vector, Matrix
+import numpy as np
+
+key, *extra = sys.argv[sys.argv.index("--") + 1 :]
+out = Path("output/spacecraft") / key
+out.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=str((Path("public/models") / (key + ".glb")).resolve()))
+scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.cycles.max_bounces = 4
+scene.cycles.use_denoising = True
+try:
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type = "METAL"
+    prefs.get_devices()
+    for d in prefs.devices:
+        d.use = d.type == "METAL"
+    if any(d.use for d in prefs.devices):
+        scene.cycles.device = "GPU"
+except (TypeError, RuntimeError, KeyError):
+    pass
+scene.view_settings.view_transform = "AgX"
+scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.exposure = 0.46
+scene.render.resolution_percentage = 100
+scene.render.film_transparent = True
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
+scene.world = bpy.data.worlds.new("Fill")
+scene.world.color = (0.4, 0.435, 0.49)
+camera = bpy.data.objects.new("Inspection", bpy.data.cameras.new("Review"))
+scene.collection.objects.link(camera)
+scene.camera = camera
+camera.data.type = "ORTHO"
+camera.data.clip_end = 1200
+camera.data.clip_start = 0.001
+clay = bpy.data.materials.new("Slip")
+clay.diffuse_color = (0.32, 0.345, 0.375, 1)
+clay.roughness = 0.4
+cloud = []
+for obj in scene.objects:
+    if obj.type == "MESH":
+        v = np.empty(len(obj.data.vertices) * 3, dtype=np.float32)
+        obj.data.vertices.foreach_get("co", v)
+        m = np.array(obj.matrix_world)
+        cloud.append(v.reshape((-1, 3)) @ m[:3, :3].T + m[:3, 3])
+cloud = np.vstack(cloud)
+size = np.ptp(cloud, axis=0)
+span = float(size.max())
+lights = []
+for w, h, p, x, y, z in [
+    (1.5, 0.75, 19, 1, 1.7, 1.5),
+    (0.22, 2, 8, -1.4, 0.9, 0.2),
+    (2, 0.5, 33, 0, 1.45, -1.2),
+    (2.8, 0.22, 5, -0.3, 0.4, 1.8),
+]:
+    lamp = bpy.data.lights.new("Strip", "AREA")
+    lamp.shape = "RECTANGLE"
+    obj = bpy.data.objects.new("Panel", lamp)
+    scene.collection.objects.link(obj)
+    lights.append((obj, w, h, p, x, y, z))
+
+
+def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720):
+    az, el, roll = map(math.radians, (az, el, roll))
+    eye = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
+    right = Vector((math.cos(az), math.sin(az), 0))
+    up = eye.cross(right)
+    c, s = math.cos(roll), math.sin(roll)
+    right, up = c * right + s * up, c * up - s * right
+    basis = (right, up, eye)
+    camera.rotation_euler = Matrix(basis).transposed().to_euler()
+    projected = cloud @ np.array(basis).T
+    mid = Vector(((projected.min(0) + projected.max(0)) / 2) @ np.array(basis))
+    ext = np.ptp(projected, axis=0)
+    frame = max(ext[0] / width, ext[1] / height) * max(width, height)
+    frame *= 1.11 if label == "card" else 1.05
+    if crop:
+        mid, frame = Vector(crop[:3]), crop[3]
+    camera.location = mid + eye * span * 2.15
+    camera.data.ortho_scale = frame
+    for light, w, h, p, x, y, z in lights:
+        light.location = mid + span * (right * x + up * y + eye * z)
+        light.rotation_euler = (mid - light.location).to_track_quat("-Z", "Y").to_euler()
+        light.data.size, light.data.size_y = w * span, h * span
+        light.data.energy = p * span**2
+    scene.render.resolution_x = width
+    scene.render.resolution_y = height
+    scene.cycles.samples = 16 if label == "card" else 8
+    scene.view_layers[0].material_override = clay if flat else None
+    scene.render.filepath = str((out / (label + ".png")).resolve())
+    bpy.ops.render.render(write_still=True)
+
+
+shots = json.loads(extra[0]) if extra else []
+if not any(s[0] == "card" for s in shots):
+    shots.insert(0, ["card", 20, -12, None, False, 54, 1200, 900])
+for shot in shots:
+    render(*shot)
+print(key, "delivered size", size, "views", len(shots))

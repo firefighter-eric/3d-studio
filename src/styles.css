@@ -728,7 +728,7 @@ kbd {
 .spacecraft-details dd { max-width: 185px; }
 .separation-button { justify-content: flex-start; font-size: 13px; min-height: 42px; }
 .separation-button span { margin-left: auto; font-size: 11px; color: var(--subtle); font-weight: 550; }
-.separation-button[aria-pressed=true] { border-color: #0d0d0d; background: #0d0d0d; color: #ffffff; }
+.button.separation-button[aria-pressed=true] { border-color: #0d0d0d; background: #0d0d0d; color: #ffffff; }
 .separation-button[aria-pressed=true] span { color: rgba(255, 255, 255, 0.75); }
 
 @media (min-width: 1500px) {

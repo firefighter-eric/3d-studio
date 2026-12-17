@@ -1,0 +1,41 @@
+// Assemble a self-contained script for Blender MCP safe mode. Never read or
+// modify unrelated scenes. The editable copy is saved by a clean background run.
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { SPACECRAFT } from '../../src/spacecraft/specs.ts'
+
+export const recipes = {
+  'falcon-9': ['falcon', 'falcon9'],
+}
+
+export async function prepare(id, action = 'prepare') {
+  const spec = SPACECRAFT.find(s => s.id === id)
+  const recipe = Object.hasOwn(recipes, id) && recipes[id]
+  if (!spec || !recipe) throw new Error('Missing Blender recipe for ' + id)
+  const dir = resolve('output/spacecraft', id)
+  await mkdir(dir, { recursive: true })
+  const target = resolve(dir, id)
+  const sources = ['workshop', 'marks', 'engines', ...recipe.slice(0, -1), 'deliver']
+  const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
+  const literal = value => JSON.stringify(value)
+  const args = [id, spec.source, spec.height, spec.diameter].map(literal).join(', ')
+  const code = [
+    action === 'archive' ? 'ARCHIVE_ONLY = True' : 'ARCHIVE_ONLY = False',
+    ...scripts,
+    recipe.at(-1) + '(start_scene(' + args + '))',
+    'deliver(' + literal(id) + ', ' + literal(target) + ')',
+  ].join('\n\n')
+  await writeFile(target + '.py', code + '\n')
+  if (action !== 'prepare') {
+    if (!['archive', 'build'].includes(action)) throw Error('Use archive or build')
+    const app = '/Applications/Blender.app/Contents/MacOS/Blender'
+    execFileSync(process.env.BLENDER_PATH || (existsSync(app) ? app : 'blender'),
+      ['-b', '--factory-startup', '--python-exit-code', '1', '-P', target + '.py', '--', action],
+      { stdio: 'inherit' })
+  }
+  return code
+}
+
+if (import.meta.main) await prepare(process.argv[2], process.argv[3])
