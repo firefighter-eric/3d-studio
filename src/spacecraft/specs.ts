@@ -231,6 +231,16 @@ export const SPACECRAFT = [
     aliases: ['星舰 SN10 Starship SN10 2021 博卡奇卡 高空试飞 隔热瓦试铺'],
     source: 'https://www.youtube.com/watch?v=gA6ppby3JC8', sourceLabel: 'SpaceX · SN10 高空试飞回顾',
   },
+  {
+    id: 'starship-sn15', name: '星舰 SN15', english: 'STARSHIP SN15',
+    configuration: '2021 年 5 月 · 高空试飞着陆', height: 50, diameter: 9, foldingFlaps: true,
+    engines: '3 × Raptor',
+    description: '展开六条短支腿，查看阶梯形隔热瓦试验区、翼面样片和圆形星链天线。',
+    detail: '以 2021 年 5 月 5 日高空试飞成功着陆的 SN15 为参照。六个脚垫接地，机身与一侧前后襟翼都铺有试验瓦。切换翼面姿态可观察小片瓦阵随铰链转动。瓦片数量参考公开照片的民间估算，翼角、腿长和天线支架均为外观近似。',
+    features: ['阶梯形六边形瓦阵', '前后翼面随动试验瓦', '圆形星链天线与整流罩', '六条短支腿接地'],
+    aliases: ['星舰 SN15 Starship SN15 高空试飞着陆 阶梯形试验区 圆形星链天线'],
+    source: 'https://www.youtube.com/watch?v=7CZTLogln34', sourceLabel: 'SpaceX · SN15 高空试飞回顾',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
