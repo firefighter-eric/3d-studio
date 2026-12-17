@@ -5,6 +5,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
   if (id === 'starhopper') return [['full','全貌'], ['upper','圆顶'], ['mounts','侧舱盖'], ['legs','支腿'], ['engines','发动机']]
+  if (id === 'starhopper-nose') return [['full','全貌'], ['upper','鼻锥'], ['mounts','旗标'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'f9r-dev1') return [['full','全貌'], ['legs','着陆腿'], ['fins','栅格翼'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'grasshopper') return [['full','全貌'], ['legs','固定腿'], ['mounts','气瓶架'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
@@ -41,6 +42,14 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'starhopper-nose') {
+    const frame = camera(39, width / height)
+    if (view === 'upper') return frame([0, 0, 32.38], 9, 5, 28.81, 21.5)
+    if (view === 'mounts') return frame([-.25, -4.45, 21.93], -14, 7, 8.17, 8.56)
+    if (view === 'legs') return frame([0, 0, 6.58], 0, 3, 33.43, 41.15)
+    if (view === 'engines') return frame([0, 0, 4.221], 7, -55, 15.31, 16.25)
+    return frame([0, 0, 18.69], 2, 2, narrow ? 88.37 : 81.8, 45.67)
+  }
   if (id === 'starhopper') {
     const frame = camera(18.3, width / height)
     if (view === 'upper') return frame([0, 0, 16.5], -19, 39, 16.68, 18.68)

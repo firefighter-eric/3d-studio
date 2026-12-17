@@ -178,8 +178,18 @@ export const SPACECRAFT = [
     description: '最早离地的星舰试验原型，圆顶钢筒下有三条外张的支腿。',
     detail: '2019 年 8 月，Starhopper 从博卡奇卡的试验台飞到另一块着陆坪。圆顶两侧有成组的浅色气瓶，薄钢板的焊缝附近有不规则的反光。总高按同期报道的 60 英尺折合约 18.3 米。气瓶位置、箭底管线和早期猛禽发动机外形为近似。',
     features: ['三点支撑和腿侧蒙皮', '起伏钢板与焊缝', '圆顶外置气瓶', '单台猛禽喷管'],
-    aliases: ['Starhopper Star Hopper 星虫 星跳者 星舰原型 150米试飞 Boca Chica 2019'],
+    aliases: ['Starhopper Star Hopper Starship Hopper 星虫 星跳者 星舰原型 150米试飞 Boca Chica 2019'],
     source: 'https://www.youtube.com/watch?v=bYb3bfA6_sQ', sourceLabel: 'SpaceX · 150 米试飞',
+  },
+  {
+    id: 'starhopper-nose', name: '星虫试验箭 · 尖顶版', english: 'STARHOPPER / JAN 2019',
+    configuration: '2019 年 1 月 · 地面组装', height: 39, diameter: 9, fixed: true,
+    engines: '3 个早期猛禽喷口外形',
+    description: '拍摄于博卡奇卡的高鼻锥组装构型，后来没有以此状态试飞。',
+    detail: '2019 年 1 月公布的实物照片里，圆筒上方是分片焊接的长鼻锥，正面高处有一面美国国旗，三个喷口露在底缘下方。鼻锥在强风中受损，8 月试飞时改为圆顶和单台发动机。原型高度约 39 米，喷口间距和内部支撑按公开照片推测。',
+    features: ['长鼻锥分片钢壳', '弧面国旗标识', '三喷口外形', '全包式腿侧蒙皮'],
+    aliases: ['尖顶星虫 星跳者 早期星舰原型 Starhopper January 2019 Starship Hopper Boca Chica 原型鼻锥'],
+    source: 'https://www.geekwire.com/2019/Elon-musk-says-spacex-assembled-starship-test-rocket-shiny-retro-look/', sourceLabel: 'GeekWire · 2019 年 1 月组装照片',
   },
 ] as const
 

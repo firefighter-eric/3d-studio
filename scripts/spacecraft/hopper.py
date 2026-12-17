@@ -244,8 +244,9 @@ def fittings(parent):
     finish(s, "access-cover-and-riser", parent)
 
 
-def hopper_skirt(parent):
-    motors(parent, "raptor-hopper", [((0, 0, 3.749), 0)], raptor(parent))
+def hopper_skirt(parent, flight=True):
+    if flight:
+        motors(parent, "raptor-hopper", [((0, 0, 3.749), 0)], raptor(parent))
     s = skin()
     turn(
         s,
@@ -258,7 +259,7 @@ def hopper_skirt(parent):
     for i in range(18):
         a = tau * i / 18
         brace(s, "engine-alloy", radial(a, 4.314, 4.401), radial(a, 4.314, 7.285), 0.16, 0.183, a)
-        if i % 3 == 1:
+        if flight and i % 3 == 1:
             pipe(
                 s,
                 "steel",
