@@ -201,6 +201,16 @@ export const SPACECRAFT = [
     aliases: ['Starship Mk 1 星舰马克一号 星舰 MK1 全尺寸原型 Boca Chica September 2019'],
     source: 'https://www.youtube.com/watch?v=sOpMrVnjYeY', sourceLabel: 'SpaceX · 2019 星舰发布会',
   },
+  {
+    id: 'starship-sn5', name: '星舰 SN5', english: 'STARSHIP SN5',
+    configuration: '2020 年 8 月 · 低空飞行', height: 30, diameter: 9, foldingLegs: true,
+    engines: '1 × Raptor（SN27）',
+    description: '没有鼻锥与襟翼的低空试验箭，配有顶部配重和六条可收起的短腿。',
+    detail: '2020 年 8 月 4 日，SN5 在博卡奇卡完成 150 米试飞。单台猛禽位于中轴一侧，顶部支架上有一块浅色配重。切换着陆腿可以检查脚垫怎样收入尾舱。总高约 30 米，配重支架、铰链和外露设备按影像重建。',
+    features: ['六条可收放支腿', '单台偏心猛禽', '方形配重与弧顶', '侧置气瓶组与浅色筒段'],
+    aliases: ['星舰 SN 5 Starship SN5 试验箭 粮仓 低空跳跃 Raptor SN27 2020'],
+    source: 'https://www.youtube.com/watch?v=s1HA9LlFNM0', sourceLabel: 'SpaceX · SN5 150 米试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

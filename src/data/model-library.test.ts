@@ -36,7 +36,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['MK1','星舰马克一号','Starship MK 1']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-mk1'])
   }
-  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1'])
+  for (const query of ['SN5','星舰 SN5','Raptor SN27']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starship-sn5'])
+  }
+  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])
   for (const query of ['猎鹰一号', '猎鹰 1 号', 'Falcon 1', 'RatSat']) {

@@ -56,6 +56,33 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const opened = scene.clone(true)
   applyInspectionPose(opened, spec.id)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
+  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5'].includes(spec.id)) {
+    // Project the exported GLB, including the front feet, through the actual gallery camera.
+    const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
+    model.setPosition(0, -2.9, 0)
+    const vertex = new Vector3()
+    for (const [w, h] of [[288, 468], [358, 557], [552, 520], [980, 850]]) {
+      const camera = new PerspectiveCamera(35, w / h, .1, 150)
+      const shot = spacecraftShot(spec.id, 'full', false, w, h)
+      camera.position.set(...shot.target).add(new Vector3(...shot.offset))
+      camera.lookAt(...shot.target)
+      camera.updateMatrixWorld()
+      const projection = camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).multiply(model)
+      let top = h, bottom = h, edge = 0
+      scene.traverse(object => {
+        if (!(object instanceof Mesh)) return
+        const transform = projection.clone().multiply(object.matrixWorld)
+        const points = object.geometry.attributes.position
+        for (let i = 0; i < points.count; i++) {
+          vertex.fromBufferAttribute(points, i).applyMatrix4(transform)
+          top = Math.min(top, h * (1 - vertex.y) / 2)
+          bottom = Math.min(bottom, h * (1 + vertex.y) / 2)
+          edge = Math.max(edge, Math.abs(vertex.x))
+        }
+      })
+      assert.ok(top > 108 && bottom > 94 && edge < .975, JSON.stringify({ id: spec.id, w, h, top, bottom, edge }))
+    }
+  }
   if (spec.id === 'starhopper') {
     assert.equal(control, null)
     const root = scene.getObjectByName('starhopper')!
@@ -95,33 +122,6 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(new Box3().setFromObject(root.getObjectByName('hopper-us-flag')!, true).min.y > 20.8)
     return
   }
-  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1'].includes(spec.id)) {
-    // Project the exported GLB, including the front feet, through the actual gallery camera.
-    const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
-    model.setPosition(0, -2.9, 0)
-    const vertex = new Vector3()
-    for (const [w, h] of [[288, 468], [358, 557], [552, 520], [980, 850]]) {
-      const camera = new PerspectiveCamera(35, w / h, .1, 150)
-      const shot = spacecraftShot(spec.id, 'full', false, w, h)
-      camera.position.set(...shot.target).add(new Vector3(...shot.offset))
-      camera.lookAt(...shot.target)
-      camera.updateMatrixWorld()
-      const projection = camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).multiply(model)
-      let top = h, bottom = h, edge = 0
-      scene.traverse(object => {
-        if (!(object instanceof Mesh)) return
-        const transform = projection.clone().multiply(object.matrixWorld)
-        const points = object.geometry.attributes.position
-        for (let i = 0; i < points.count; i++) {
-          vertex.fromBufferAttribute(points, i).applyMatrix4(transform)
-          top = Math.min(top, h * (1 - vertex.y) / 2)
-          bottom = Math.min(bottom, h * (1 + vertex.y) / 2)
-          edge = Math.max(edge, Math.abs(vertex.x))
-        }
-      })
-      assert.ok(top > 108 && bottom > 94 && edge < .975, JSON.stringify({ id: spec.id, w, h, top, bottom, edge }))
-    }
-  }
   if (spec.id === 'starship-mk1') {
     assert.equal(control, null)
     assert.equal(record.hullTiles, 0)
@@ -135,6 +135,36 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(fore.min.y > 36 && fore.max.y < 49)
     }
     assert.ok(scene.getObjectByName('two-port-cover'))
+    return
+  }
+  if (spec.id === 'starship-sn5') {
+    assert.equal(control?.view, 'legs')
+    const engine = scene.getObjectByName('sn5-raptor')!
+    assert.equal(engine.children.length, 1)
+    const motor = new Box3().setFromObject(engine, true)
+    assert.ok(motor.min.y > .72 && motor.getCenter(new Vector3()).x > .85)
+    assert.ok(motor.equals(new Box3().setFromObject(opened.getObjectByName('sn5-raptor')!, true)))
+    const block = new Box3().setFromObject(scene.getObjectByName('mass-simulator')!, true)
+    assert.ok(block.min.y > 28.5 && Math.abs(block.max.y - 30) < .001)
+    for (let index = 1; index <= 6; index++) {
+      const name = 'landing-strut-' + index
+      const before = new Box3().setFromObject(scene.getObjectByName(name)!, true)
+      const after = new Box3().setFromObject(opened.getObjectByName(name)!, true)
+      assert.ok(Math.abs(before.min.y) < .0001)
+      assert.ok(after.min.y > .715 && after.max.y < 3.47)
+      const centre = after.getCenter(new Vector3())
+      assert.ok(Math.hypot(centre.x, centre.z) < 4)
+      const leg = opened.getObjectByName(name)!
+      const vertex = new Vector3()
+      leg.traverse(part => {
+        if (!(part instanceof Mesh)) return
+        const points = part.geometry.attributes.position
+        for (let k = 0; k < points.count; k++) {
+          vertex.fromBufferAttribute(points,k).applyMatrix4(part.matrixWorld)
+          assert.ok(Math.hypot(vertex.x, vertex.z) < 4.18, 'The pad must clear the innermost stiffener')
+        }
+      })
+    }
     return
   }
   if (spec.id === 'f9r-dev1') {
