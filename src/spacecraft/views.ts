@@ -4,6 +4,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  if (id === 'falcon-9-v1-0') return [['full','全貌'], ['upper','龙飞船'], ['engines','发动机'], ['coupling','二级喷口']]
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
   if (id === 'starship') return [...standard, ['tiles', '隔热瓦'], ['ring', '热分级']]
@@ -16,6 +17,21 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'falcon-9-v1-0') {
+    const u = 5.8 / 48.1
+    if (view === 'engines') {
+      const d = Math.max(narrow ? 1.56 : 1.15, 1.11 * height / width)
+      return { target: [0, -2.814, 0], offset: [-.409*d, -.949*d, .134*d] }
+    }
+    if (view === 'coupling') {
+      const d = narrow ? 1.68 : 1.29
+      return { target: [0, (9.61 + (separated ? 5.3 : 0))*u, 0], offset: [.316*d,-.17*d,.927*d] }
+    }
+    if (view === 'upper') {
+      const d = (separated ? 2.98 : 2.43)*fit*(narrow ? 1.33 : 1)
+      return { target: [0, (20.45 + (separated ? 8.13 : 0))*u, 0], offset: [.095*d,.166*d,.982*d] }
+    }
+  }
   if (view === 'engines') {
     if (id === 'falcon-1' || id === 'falcon-1e') {
       const ratio = id === 'falcon-1' ? 1 : 21.3/27.4
@@ -85,9 +101,9 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     return { target: [0, y, 0], offset: [2.2*factor, 2.7*factor-y, 4.5*factor] }
   }
   const centered = width < 650
-  const d = (separated ? 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
+  const d = (separated ? id === 'falcon-9-v1-0' ? 12.02 : 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
   return {
-    target: [0, (separated ? ship ? .304 : .414 : 0) - (centered ? -.125 : .41), 0],
+    target: [0, (separated ? ship ? .304 : id === 'falcon-9-v1-0' ? .55 : .414 : 0) - (centered ? -.125 : .41), 0],
     offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-heavy'
       ? [-.307*d, .068*d, .949*d] : [.22*d, .063*d, .976*d],
   }

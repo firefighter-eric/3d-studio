@@ -12,7 +12,7 @@ finishes.update(
 )
 
 
-def early_merlin(motor):
+def early_merlin(motor, open_frame=True):
     # Early open mounting frame. Keep the pump, downturned exhaust and supports visible.
     pivot = bell(motor, 0.469, 1.039, lining="oxide-brown")
     s = skin()
@@ -124,7 +124,15 @@ def early_merlin(motor):
         rod(s, "engine-alloy", (0.39, -0.055, z), (0.51, -0.055, z), 0.022)
         rod(s, "steel", (0.215, 0.035, z), (0.399, -0.055, z), 0.016)
     ring(s, "titanium", 0.239, -0.354, 0.014, 80)
+    if not open_frame:
+        # The single-engine frame flares into an entire tank. On the 3 x 3
+        # stage its upper mounting struts must stay inside one bay instead.
+        s["v"] = [
+            (x * k, y * k, z) for x, y, z in s["v"] for k in [1 - 0.62 * min(1, max(0, (z - 0.504) / 0.632))]
+        ]
     finish(s, "merlin-pump-and-exhaust", pivot)
+    if not open_frame:
+        return
     truss = skin()
     for i in range(4):
         a = pi / 4 + i * pi / 2
