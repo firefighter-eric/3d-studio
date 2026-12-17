@@ -91,6 +91,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号全推力 Falcon 9 Full Thrust v1.2 F9 FT B1019 ORBCOMM-2 OG2 首次陆地回收'],
     source: 'https://www.spacex.com/mission/', sourceLabel: 'SpaceX · 首次陆地回收记录',
   },
+  {
+    id: 'falcon-9-2005', name: '猎鹰 9 号 · 3.6 米罩', english: 'FALCON 9 / 2005 · 3.6 M',
+    configuration: '2005 年方案 · 未飞行', height: 47, diameter: 3.66,
+    engines: '9 × Merlin 1B + 1 × 真空型 Merlin',
+    description: '窄整流罩方案，九台早期梅林布置在蓝色箭体下方。',
+    detail: '按 2005 年 9 月家族图重建。直径 3.6 米的银色整流罩与箭体接近等宽，一级由九台梅林组成。打开底部视角可对照猎鹰 5 号的五机方案。发动机间距和支架依照图中可见的三列喷口近似。',
+    features: ['历史方案 · 未飞行', '银色窄罩', '方形九机阵列', '黑色尾裙与开放式支架'],
+    aliases: ['猎鹰九号早期版 Falcon 9 2005 3.6m 窄罩 早期九机 蓝箭'],
+    source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年猎鹰家族图存档',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
