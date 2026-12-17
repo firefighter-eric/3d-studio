@@ -81,10 +81,20 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号升级型 Falcon 9 v1.1 F9 v1.1 CASSIOPE Octaweb 范登堡'],
     source: 'https://spacex.com.pl/files/2017-10/cassiope.pdf#page=8', sourceLabel: 'SpaceX · 2013 年升级型首飞手册',
   },
+  {
+    id: 'falcon-9-ft', name: '猎鹰 9 号 FT', english: 'FALCON 9 FULL THRUST / ORBCOMM-2',
+    configuration: '2015 · B1019 首次陆地回收', height: 69.8, diameter: 3.66,
+    engines: '9 × Merlin 1D + 1 × Merlin Vacuum',
+    description: '首枚成功陆地回收的猎鹰 9 号一级，展示发射前状态。',
+    detail: '2015 年 12 月，猎鹰 9 号将 11 颗通信卫星送入轨道，一级 B1019 返回着陆区。这里展示整箭发射前的样子。四片浅色栅格翼沿箭身收起，金属环带位于白色级间段顶部。放大可查看着陆腿支架和纵向任务字标。',
+    features: ['白色级间段与抛光连接环', '早期浅色栅格翼', '折叠着陆腿与伸缩杆', 'ORBCOMM 任务整流罩'],
+    aliases: ['猎鹰九号全推力 Falcon 9 Full Thrust v1.2 F9 FT B1019 ORBCOMM-2 OG2 首次陆地回收'],
+    source: 'https://www.spacex.com/mission/', sourceLabel: 'SpaceX · 首次陆地回收记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
-export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling'
+export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
 // GLBs retain metres. The studio uses a shared scale for the launch vehicles.

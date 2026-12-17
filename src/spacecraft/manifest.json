@@ -110,5 +110,19 @@
     "units": "metres",
     "sha256": "1e39b2c6725332744d175dd5d4eb05a9e67339d912886f081e3ab03c6fef796a",
     "builder": "Blender MCP"
+  },
+  "falcon-9-ft": {
+    "bytes": 8174900,
+    "triangles": 494612,
+    "meshes": 277,
+    "hullTiles": 0,
+    "dimensions": [
+      5.229733467102051,
+      69.79999999701977,
+      5.246988296508789
+    ],
+    "units": "metres",
+    "sha256": "87bbbcd374e5d4c9fb54abcccd0a0fb0c857a97ce5ff477668fa56cbfa834647",
+    "builder": "Blender MCP"
   }
 }

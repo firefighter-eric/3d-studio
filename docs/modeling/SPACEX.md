@@ -80,3 +80,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 按首飞带罩全长 68.4 米、箭体 12 英尺和整流罩直径 17 英尺重建，米制圆整值为 3.66 和 5.2 米。对照 2013 年 9 月 29 日首飞时的低位字标、白色尾裙、白色级间段和 CASSIOPE 侧面标志。发动机机架为八台环绕一台，未装着陆腿和栅格翼。沿罩体纵向接缝排布 14 处锁扣，字标、锁扣和侧检修口随对应半罩分离。
 
 外部接缝和附件会使包围盒略宽于罩体。程序单独校验罩体外径、含扣件的跨度和两片罩的高度。锁扣间距、内侧结构和纵缝方位依据照片近似。任务标志下的细小图文只表现可辨认的色块和占位范围。
+
+## Falcon 9 FT · ORBCOMM-2 与 B1019
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9-ft) · [SpaceX 回收任务年表](https://www.spacex.com/mission/) · [2015 年 12 月 21 日飞行记录与高度](https://spaceflightnow.com/2015/12/21/falcon-9-launch-timeline-with-orbcomm-satellites/) · [发射前、发射场与回收后摄影](https://commons.wikimedia.org/wiki/Category:Falcon_9_Flight_20) · [B1019 着陆腿与支柱特写](https://commons.wikimedia.org/wiki/File:SpaceX_Landing_Leg_%2829255027104%29.jpg)
+
+按首飞任务报道的 229 英尺高整箭、156 英尺一级配置，整体约 69.8 米。以发射前状态呈现，保留早期白色级间段、抛光夹环、浅色削角铝栅格翼和箭体下方的蓝色纵排字标。根据机库近景重建栅格翼下折方向和耳轴位置，整流罩的任务标志沿弧线收口。
+
+回收后展示的支柱用于估计关节轮廓。收拢腿壳背面、紧固件与被遮挡的伸缩杆、铝栅格翼格数、细小图案与级间接头做了近似处理。本模型不含飞行后熏黑的涂层。

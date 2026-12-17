@@ -130,9 +130,9 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
     && (state.type === 'all' || model.type === state.type)
     && (state.source === 'all' || model.source === state.source)
-    // Single-letter variants (Series X / S) must match a word,
-    // otherwise the X in "Xbox" makes both Series consoles match Series X.
-    && terms.every(term => /^[a-z]$/.test(term) ? searchIndex.get(model.id)!.words.has(term) : searchIndex.get(model.id)!.compact.some(field => field.includes(term))))
+    // Match standalone variants as words. Xbox contains X, while both
+    // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
+    && terms.every(term => /^(?:[a-z]|ft)$/.test(term) ? searchIndex.get(model.id)!.words.has(term) : searchIndex.get(model.id)!.compact.some(field => field.includes(term))))
   if (state.sort === 'name') result.sort((a, b) => collator.compare(a.name, b.name))
   if (state.sort === 'brand') result.sort((a, b) => collator.compare(MODEL_BRANDS[a.brand], MODEL_BRANDS[b.brand]) || collator.compare(a.name, b.name))
   return result
