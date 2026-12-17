@@ -58,7 +58,7 @@ def cargo_tunnel(s):
             plate(s, "steel", a + 0.196, 0.71, 3.09, 0.061, 0.046, 0.191, 0.011)
 
 
-def cots_capsule(parent, datum):
+def cots_capsule(parent, datum, show_jets=True):
     capsule = node("dragon-capsule", parent, (0, 0, datum))
     s = skin()
     turn(
@@ -119,6 +119,8 @@ def cots_capsule(parent, datum):
         rounded_panel(panels, a, 2.627, 0.922, 0.563, 0.092, "tps-tiles", 0.015, 0.005, "seam")
     conform(panels, profile)
     finish(panels, "curved-access-doors", capsule)
+    if not show_jets:
+        return capsule
     jets = skin()
     for k in range(4):
         a = pi / 4 + k * pi / 2
@@ -136,7 +138,7 @@ def cots_capsule(parent, datum):
     return capsule
 
 
-def cots_nose(parent, datum):
+def cots_nose(parent, datum, logo=True):
     part = node("nose-cover", parent, (0, 0, datum))
     s = skin()
     cap = [(1.092, 0), (1.095, 0.032), (1.022, 0.282)]
@@ -156,6 +158,8 @@ def cots_nose(parent, datum):
         for dx in (-0.041, 0.041):
             bolt(s, "steel", a, 1.108, 0.043, 0.008, 0.003, dx)
     finish(s, "ascent-cap", part)
+    if not logo:
+        return
     ink = skin()
     for a in (0, pi):
         spacex(ink, a, 1.506, 0.227, 0.231, False, "navy", "enamel")

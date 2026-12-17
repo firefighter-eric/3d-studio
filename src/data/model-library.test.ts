@@ -33,8 +33,14 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['猎鹰五号', 'Falcon V', 'Falcon 5', '猎鹰 5', 'Falcon-5']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-5'])
   }
-  assert.deepEqual(search('猎鹰 9').map(model => model.id), ['falcon-9', 'falcon-9-v1-0', 'falcon-9-v1-1', 'falcon-9-ft', 'falcon-9-2005', 'falcon-9-2005-wide', 'falcon-9-s5', 'falcon-9-s9', 'falcon-9-air'])
-  for (const query of ['Falcon 9 Air','猎鹰 4','Falcon 4','空射型','F9A']) {
+  assert.deepEqual(search('猎鹰 9').map(model => model.id), ['falcon-9', 'falcon-9-v1-0', 'falcon-9-v1-1', 'falcon-9-ft', 'falcon-9-2005', 'falcon-9-2005-wide', 'falcon-9-s5', 'falcon-9-s9', 'falcon-9-air', 'falcon-9-air-dragon'])
+  for (const query of ['Falcon 9 Air Dragon','空射龙飞船','五机演示','Stratolaunch 2011']) {
+    assert.deepEqual(search(query).map(model => model.id), ['falcon-9-air-dragon'])
+  }
+  for (const query of ['Stratolaunch', 'Falcon 9 Air', '空射']) {
+    assert.deepEqual(search(query).map(model => model.id), ['falcon-9-air', 'falcon-9-air-dragon'])
+  }
+  for (const query of ['四机方案', '猎鹰 4','Falcon 4','空射型','F9A']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-9-air'])
   }
   for (const query of ['S9', 'Falcon 9 S9','猎鹰 9 S9','S9 方案','九机侧芯']) {

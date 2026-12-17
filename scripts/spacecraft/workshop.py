@@ -6,6 +6,7 @@ import bpy
 
 # Base colours are display sRGB. Store linear reflectance on the shader.
 finishes = {
+    "brushed-aluminium": ("d1d3d6", 0.64, 0.344),
     "ceramic-white": ("f2f2f0", 0.14, 0.34),
     "enamel": ("fafaf9", 0.07, 0.26),
     "ivory": ("d7d9d8", 0.24, 0.42),

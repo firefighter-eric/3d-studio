@@ -21,6 +21,7 @@ export const recipes = {
   'falcon-9-s5': ['falcon', 'pioneer', 'proposal', 'twin', 'nine_s5'],
   'falcon-9-s9': ['falcon', 'pioneer', 'proposal', 'twin', 'nine_s9'],
   'falcon-9-air': ['falcon', 'legacy', 'air', 'air_cargo'],
+  'falcon-9-air-dragon': ['falcon', 'legacy', 'dragon_one', 'air', 'winged_dragon'],
 }
 
 export async function prepare(id, action = 'prepare') {

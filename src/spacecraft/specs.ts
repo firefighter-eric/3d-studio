@@ -141,6 +141,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号空射 空射型 四机方案 猎鹰四号 猎鹰 4 Falcon 4 Falcon 9 Air F9A Stratolaunch 分层发射'],
     source: 'https://nss.org/wp-content/uploads/Stratolaunch-PressKit-FAQ.pdf#page=4', sourceLabel: 'Stratolaunch · 原始挂载示意图',
   },
+  {
+    id: 'falcon-9-air-dragon', name: '猎鹰 9 号 · 空射龙飞船', english: 'FALCON 9 AIR / DRAGON',
+    configuration: '2011 年五机演示方案 · 未飞行', height: 36.6, diameter: 3.66,
+    engines: '5 × Merlin（演示布局）+ 1 × 真空型 Merlin',
+    description: 'Stratolaunch 早期演示中的五机火箭，顶部搭载龙飞船概念舱。',
+    detail: '2011 年底的发布动画展示过一枚五机空射火箭。图中的龙飞船带白色圆筒尾舱和深色姿控开口，飞船上方有独立鼻罩。分级可查看二级、尾舱、返回舱和舱顶接口。总长沿用当时约 120 英尺的估值，内部结构参考同代龙飞船。',
+    features: ['历史演示 · 未飞行', '五机与后掠翼', '带字标的光滑尾舱', '可分离的返回舱和鼻罩'],
+    aliases: ['猎鹰九号空射龙飞船 Falcon 9 Air Dragon 空射龙飞船 五机演示 Stratolaunch 2011 空射演示'],
+    source: 'https://nss.org/wp-content/uploads/Stratolaunch-PressKit-FAQ.pdf#page=8', sourceLabel: 'Stratolaunch · 2011 年飞船概念图',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

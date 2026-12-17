@@ -2,7 +2,6 @@
 
 finishes.update(
     {
-        "brushed-aluminium": ("d1d3d6", 0.64, 0.344),
         "frosted-aluminium": ("e5e6e7", 0.29, 0.365),
         "tarnished-silver": ("9b9390", 0.78, 0.41),
         "niobium": ("827e79", 0.78, 0.36),
