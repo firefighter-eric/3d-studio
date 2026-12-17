@@ -77,7 +77,7 @@ def side_banks(parent):
     finish(s, "sn5-side-bottles-and-rails", parent)
 
 
-def sn5_dome(parent):
+def hop_dome(parent, name):
     s = skin()
     # The shoulder and support pedestal are separate from the box visible in July photographs.
     turn(
@@ -136,7 +136,10 @@ def sn5_dome(parent):
             bolt(s, "steel", a, 4.22, 27.356, 0.035, 0.048, d * 0.229)
     for i in range(64):
         drum(s, "rim", 0.026, 27.213, 27.291, 8, radial(i * tau / 64, 4.302, 0))
-    finish(s, "sn5-dome", parent)
+    finish(s, name, parent)
+
+
+def sn5_ballast(parent):
     s = skin()
     box(s, "engine-alloy", (0, 0, 28.632), (2.785, 2.372, 0.106), 0.129, 0.032)
     box(s, "ivory", (0, 0, 29.331), (2.761, 2.354, 1.338), 0.129, 0.042)
@@ -180,6 +183,7 @@ def silo(parent):
                 bolt(s, "titanium", a, 4.52, z - 0.447 + k * 0.177, 0.016, 0.031, 0.314 * d)
     finish(s, "sn5-welded-silo", barrel)
     side_banks(barrel)
-    sn5_dome(parent)
+    hop_dome(parent, "sn5-dome")
+    sn5_ballast(parent)
     test_bay(barrel, [(pi / 2, 0.946)], "sn5-raptor")
     short_legs(parent)

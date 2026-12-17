@@ -261,6 +261,16 @@ export const SPACECRAFT = [
     aliases: ['星舰 SN11 Starship SN11 高空试飞 博卡奇卡'],
     source: 'https://www.youtube.com/watch?v=gjCSJIAKEPM', sourceLabel: 'SpaceX · SN11 高空试飞',
   },
+  {
+    id: 'starship-sn6', name: '星舰 SN6', english: 'STARSHIP SN6',
+    configuration: '2020 年 9 月 · 低空飞行', height: 30, diameter: 9, foldingLegs: true,
+    engines: '1 × Raptor（SN29）',
+    description: '第二次 150 米低空试飞用的星舰原型，保留外露瓶架、角形蓝标和顶部配重。',
+    detail: 'SN6 于 2020 年 9 月 3 日完成 150 米试飞。沿接缝观察方形舱盖、外置瓶架与短管，转到上方能看到浅色配重的支座。下方的单台猛禽偏离中轴，六条支腿可收入尾舱。按同代试验箭约 30 米总高制作，未公开的背部细节、蓝标位置和设备尺寸依照片估计。',
+    features: ['方形配重与支座', '亮色瓶架和外置管线', '蓝色角标与检修口', '单台偏置猛禽与六条短腿'],
+    aliases: ['星舰 SN 6 Starship SN6 低空试验箭 Raptor SN29 150m'],
+    source: 'https://www.youtube.com/watch?v=MdAKrzOLQTg', sourceLabel: 'SpaceX · SN6 150 米试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

@@ -57,7 +57,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   applyInspectionPose(opened, spec.id)
   opened.updateMatrixWorld(true)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
-  if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5'].includes(spec.id)) {
+  if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn6'].includes(spec.id)) {
     // Project the exported GLB, including the front feet, through the actual gallery camera.
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
@@ -138,13 +138,25 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(scene.getObjectByName('two-port-cover'))
     return
   }
-  if (spec.id === 'starship-sn5') {
+  if (spec.id === 'starship-sn6') {
+    const marks = new Box3().setFromObject(scene.getObjectByName('blue-corner-marks')!, true)
+    assert.ok(marks.min.y > 23.39 && marks.max.y < 24.1)
+    const bottles = new Box3().setFromObject(scene.getObjectByName('sn6-external-racks')!, true)
+    assert.ok(bottles.min.x < -4.99 && bottles.max.x > 4.53)
+    assert.ok(scene.getObjectByName('sn6-dome') && !scene.getObjectByName('sn5-barrel'))
+    const bounds = (name: string) => new Box3().setFromObject(scene.getObjectByName(name)!, true)
+    assert.ok(bounds('sn6-shoulder-equipment').max.y < bounds('sn6-plinth').min.y)
+    assert.ok(bounds('sn6-plinth').intersectsBox(bounds('mass-simulator')))
+    assert.ok(bounds('mass-simulator').getSize(new Vector3()).x < 2.6)
+  }
+  if (spec.id === 'starship-sn5' || spec.id === 'starship-sn6') {
+    const engineName = spec.id === 'starship-sn5' ? 'sn5-raptor' : 'sn6-raptor'
     assert.equal(control?.view, 'legs')
-    const engine = scene.getObjectByName('sn5-raptor')!
+    const engine = scene.getObjectByName(engineName)!
     assert.equal(engine.children.length, 1)
     const motor = new Box3().setFromObject(engine, true)
     assert.ok(motor.min.y > .72 && motor.getCenter(new Vector3()).x > .85)
-    assert.ok(motor.equals(new Box3().setFromObject(opened.getObjectByName('sn5-raptor')!, true)))
+    assert.ok(motor.equals(new Box3().setFromObject(opened.getObjectByName(engineName)!, true)))
     const block = new Box3().setFromObject(scene.getObjectByName('mass-simulator')!, true)
     assert.ok(block.min.y > 28.5 && Math.abs(block.max.y - 30) < .001)
     for (let index = 1; index <= 6; index++) {
