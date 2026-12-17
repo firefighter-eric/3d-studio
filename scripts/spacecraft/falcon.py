@@ -270,13 +270,13 @@ def booster(parent, side=False, heavy=False):
     return first
 
 
-def payload_shell(parent, profile, thickness, split=0):
+def payload_shell(parent, profile, thickness, split=0, paint="enamel"):
     """Split at X=0. Skin normals and circumferential stiffeners face the open side too."""
     for i, part in enumerate(("left", "right")):
         s = skin()
         arc = (split + i * pi + 0.002, split + (i + 1) * pi - 0.002)
         inner = [(max(0.001, r - thickness), z) for r, z in profile[:-1]] + [(0, profile[-1][1])]
-        turn(s, "enamel", profile, 112, arc=arc)
+        turn(s, paint, profile, 112, arc=arc)
         turn(s, "ivory", inner[::-1], 96, arc=arc)
         turn(s, "titanium", [inner[0], profile[0]], 96, arc=arc)
         # A rib cut on an inclined surface needs clearance above the separation rim.

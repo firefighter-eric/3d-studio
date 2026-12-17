@@ -1,0 +1,221 @@
+"""Early launch family, September 2005 artwork. Reconstructed display colours and envelopes."""
+
+finishes.update(
+    {
+        "cobalt": ("3655c6", 0.33, 0.319),
+        "blue-collar": ("273f97", 0.38, 0.361),
+        "blue-rim": ("5976d9", 0.35, 0.33),
+        "blue-panel": ("3d5ac3", 0.32, 0.357),
+        "aluminium": ("d6d9df", 0.65, 0.275),
+        "spun-copper": ("bd7b4d", 0.63, 0.355),
+    }
+)
+
+
+def merlin_b(first):
+    engine = node("merlin-1b-prototype", first)
+    pivot = bell(engine, 0.442, 1.009, lining="oxide-brown")
+    s = skin()
+    # Warm-coloured bell ends as depicted on the launch-family illustration.
+    turn(
+        s,
+        "spun-copper",
+        [(0.444 * (1 - 0.33 * t - 0.87 * t * t + 0.46 * t**4), 1.009 * (t - 1)) for t in circle(0, 0.61, 22)],
+        80,
+    )
+    ring(s, "tarnished-silver", 0.44, -0.983, 0.014, 72)
+    turn(
+        s,
+        "engine-alloy",
+        [
+            (0.143, -0.159),
+            (0.156, -0.093),
+            (0.178, 0.085),
+            (0.202, 0.132),
+            (0.198, 0.395),
+            (0.149, 0.446),
+            (0.146, 0.641),
+            (0.193, 0.719),
+            (0.124, 0.82),
+            (0.131, 1.05),
+        ],
+        56,
+    )
+    for j, z in enumerate((0.115, 0.147, 0.311, 0.362, 0.411, 0.613, 0.667, 0.735, 0.784)):
+        ring(s, "titanium" if j % 2 else "rim", 0.207 if z < 0.5 else 0.165, z, 0.022, 40)
+    for a in (1.82, 4.93):
+        at = radial(a, 0.29, 0.55)
+        turn(
+            s,
+            "titanium",
+            [
+                (0.011, -0.296),
+                (0.092, -0.212),
+                (0.109, -0.105),
+                (0.156, -0.063),
+                (0.149, 0.109),
+                (0.109, 0.151),
+                (0.097, 0.247),
+                (0.065, 0.276),
+            ],
+            32,
+            at,
+        )
+        for z, r in ((-0.123, 0.11), (-0.022, 0.155), (0.127, 0.139), (0.227, 0.098)):
+            ring(s, "rim", r, z, 0.01, 32, 6, at)
+        pipe(
+            s,
+            "steel",
+            [radial(a, 0.287, 0.792), radial(a, 0.29, 1.151), radial(a, 0.22, 1.29), radial(a, 0.175, 1.62)],
+            0.072,
+            14,
+        )
+        pipe(
+            s,
+            "bell-steel",
+            [
+                radial(a, 0.292, 0.398),
+                radial(a, 0.331, 0.208),
+                radial(a, 0.306, 0.112),
+                radial(a, 0.149, -0.083),
+            ],
+            0.061,
+            14,
+        )
+        for i in range(4):
+            u = a - 0.242 - i * 0.06
+            pipe(
+                s,
+                "copper" if i == 0 else "steel",
+                [
+                    radial(a, 0.338, 0.51),
+                    radial(u, 0.406, 0.486),
+                    radial(u, 0.367, 0.254),
+                    radial(u, 0.143, -0.09),
+                ],
+                0.008,
+                8,
+            )
+    pipe(
+        s,
+        "titanium",
+        [
+            (0.289, 0.064, 0.613),
+            (0.297, 0.245, 0.495),
+            (0.039, 0.324, 0.452),
+            (0, 0.341, 0.24),
+            (0, 0.346, -0.492),
+        ],
+        0.061,
+        18,
+    )
+    turn(
+        s,
+        "bell-steel",
+        [(0.055, -0.458), (0.055, -0.547), (0.069, -0.547), (0.069, -0.47)],
+        28,
+        (0, 0.346, 0),
+    )
+    for d in (-1, 1):
+        rod(s, "engine-alloy", (d * 0.141, -0.135, 0.09), (d * 0.282, -0.267, 0.726), 0.031, 18)
+        rod(s, "steel", (d * 0.282, -0.267, 0.726), (d * 0.328, -0.316, 1.039), 0.021, 14)
+    finish(s, "merlin-b-feed", pivot)
+    truss = skin()
+    for i in range(4):
+        a = pi / 4 + i * tau / 4
+        rod(truss, "engine-alloy", radial(a, 0.171, 1.786), radial(a, 0.556, 2.778), 0.044, 16)
+        rod(truss, "steel", radial(a, 0.427, 2.429), radial(a + pi / 2, 0.556, 2.78), 0.021, 12)
+        plate(truss, "titanium", a, 0.546, 2.781, 0.213, 0.171, 0.152, 0.036)
+    ring(truss, "engine-alloy", 0.155, 1.776, 0.041)
+    drum(truss, "carbon", 0.536, 2.638, 2.78, 72, bevel=0.036)
+    finish(truss, "engine-cradle", engine)
+    return engine
+
+
+def archive_lower(parent):
+    s = skin()
+    drum(s, "carbon", 1.828, 2.792, 4.751, 160, bevel=0.061)
+    turn(
+        s, "carbon-satin", [(1.724, 3.08), (1.713, 2.741), (1.755, 2.689), (1.821, 2.708), (1.83, 2.844)], 144
+    )
+    for i in range(16):
+        a = i * tau / 16
+        plate(s, "carbon-satin", a, 1.82, 3.683, 0.114, 1.846, 0.059, 0.019)
+        rod(s, "titanium", radial(a, 1.75, 2.769), radial(a, 0.589, 2.753), 0.059)
+        for z in (2.797, 4.636):
+            bolt(s, "titanium", a, 1.85, z, 0.026, 0.012)
+    turn(
+        s,
+        "cobalt",
+        [
+            (1.789, 4.702),
+            (1.831, 4.813),
+            (1.831, 27.98),
+            (1.606, 28.121),
+            (0.916, 28.354),
+            (0.482, 28.469),
+            (0, 28.509),
+        ],
+        176,
+    )
+    for z in (4.884, 6.37, 9.216, 11.77, 14.274, 16.83, 19.262, 21.974, 24.648, 27.797):
+        band(s, "blue-collar", 1.834, z, 0.023, 176)
+        band(s, "blue-rim", 1.835, z + 0.02, 0.01, 176)
+    for a in (pi / 2 + 0.17, pi * 1.5 + 0.17):
+        plate(s, "blue-panel", a, 1.84, 16.317, 0.168, 22.951, 0.125, 0.049)
+        for j in range(15):
+            z = 5.041 + j * 1.581
+            plate(s, "blue-collar", a, 1.887, z, 0.206, 0.044, 0.076, 0.011)
+        for z in (5.651, 14.97, 27.321):
+            hatch(s, a + 0.256, z, 0.382, 0.415, 1.831, "blue-panel")
+    finish(s, "cobalt-tank-and-skirt", parent)
+
+
+def proposal_upper(root):
+    upper = node("second-stage", root)
+    s = skin()
+    turn(s, "aluminium", [(0.26, 33.631), (0.968, 33.692), (1.514, 33.999), (1.734, 34.137)], 128)
+    turn(
+        s,
+        "cobalt",
+        [
+            (1.765, 34.233),
+            (1.765, 33.605),
+            (1.784, 33.581),
+            (1.819, 33.581),
+            (1.831, 33.602),
+            (1.831, 33.634),
+            (1.831, 36.032),
+            (1.799, 36.091),
+            (1.668, 36.142),
+            (0.843, 36.434),
+            (0, 36.514),
+        ],
+        176,
+    )
+    for z in (33.633, 34.17, 35.78, 35.989):
+        band(s, "blue-collar", 1.834, z, 0.03, 176)
+    for i in range(16):
+        a = i * tau / 16
+        rod(s, "titanium", radial(a, 0.461, 33.68), radial(a, 1.761, 34.166), 0.032)
+        if i % 4 == 0:
+            hatch(s, a - 0.251, 35.431, 0.339, 0.406, 1.831, "blue-panel")
+        bolt(s, "steel", a, 1.832, 33.697, 0.019, 0.013)
+    turn(s, "carbon-satin", [(1.421, 36.23), (0.739, 36.899), (0.657, 36.899), (1.312, 36.227)], 112)
+    ring(s, "brass", 0.705, 36.899, 0.037, 96)
+    finish(s, "blue-upper-stage", upper)
+    merlin(node("merlin-1b-vacuum", upper, (0, 0, 30.063)), vacuum=True)
+    # Silver 3.6 m fairing, with the tangent shoulder at the 43 m station.
+    profile = [(1.799, 36.086), (1.811, 36.131), (1.807, 36.191), (1.8, 36.232), (1.8, 42.804)]
+    for a in circle(0, pi / 2, 54)[1:]:
+        profile.append((1.8 * cos(a) * (1 - 0.268 * sin(a) ** 2), 42.804 + 4.196 * sin(a)))
+    payload_shell(root, profile, 0.046, paint="aluminium")
+
+
+def falcon_five(root):
+    first = node("first-stage", root)
+    archive_lower(first)
+    early_interstage(first, 1.831, 27.966, 33.568)
+    layout = [(origin, 0)] + [(radial(a, 1.292, 0), a + pi) for a in [pi / 4 + i * pi / 2 for i in range(4)]]
+    motors(first, "merlin-1b", layout, merlin_b(first))
+    proposal_upper(root)

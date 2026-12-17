@@ -122,7 +122,11 @@ const searchIndex = new Map(libraryModels.map(model => {
 const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' })
 
 export function filterModels(state: ModelLibraryState): LibraryModel[] {
-  const terms = state.query.trim().split(/\s+/u).map(normalize).filter(Boolean)
+  // Keep the vehicle number attached. A free-standing 5 also matches
+  // Block 5 in the names of both Falcon 9 and Falcon Heavy.
+  const compact = normalize(state.query)
+  const terms = /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact) ? [compact]
+    : state.query.trim().split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
     && (state.type === 'all' || model.type === state.type)
     && (state.source === 'all' || model.source === state.source)

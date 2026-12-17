@@ -41,6 +41,16 @@ export const SPACECRAFT = [
     aliases: ['Falcon I 猎鹰一号 猎鹰1号 猎鹰一 RatSat Omelek'],
     source: 'https://www.nasa.gov/wp-content/uploads/2025/04/expansion-wff-launch-range-final-ea-fonsi.pdf#page=71', sourceLabel: 'NASA · Wallops 公开资料',
   },
+  {
+    id: 'falcon-5', name: '猎鹰 5 号', english: 'FALCON 5 / 2005 PROPOSAL',
+    configuration: '2005 年方案 · 未飞行', height: 47, diameter: 3.66,
+    engines: '5 × Merlin 1B + 1 × 真空型 Merlin 1B',
+    description: '按 2005 年方案图还原蓝色箭体与五机布局。',
+    detail: '这款提案采用蓝色贮箱、黑色级间段和直径 3.6 米的银色整流罩。一级在中央发动机周围布置四台梅林。展开可观察二级的长喷口及整流罩内侧。箭体直径、喷口位置和内部支架参考同年代插画估算。',
+    features: ['历史方案 · 未飞行', '五台梅林与独立支点', '开放式尾部支架', '3.6 米双瓣整流罩'],
+    aliases: ['Falcon V 猎鹰五号 猎鹰5号 Falcon5 2005 方案'],
+    source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年 9 月方案存档',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

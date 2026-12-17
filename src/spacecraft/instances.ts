@@ -5,7 +5,7 @@ export function instanceEngines(root: THREE.Object3D) {
   const batches: { array: THREE.Object3D; sources: THREE.Mesh[]; mesh: THREE.InstancedMesh }[] = []
   const arrays: THREE.Object3D[] = []
   root.traverse(object => {
-    if (object.userData.engineCount && /^(merlin-1d|raptor-booster|raptor-ship|rvac-ship)(?:_\d+)?$/.test(object.name)) arrays.push(object)
+    if (object.userData.engineCount && /^(merlin-1[bd]|raptor-booster|raptor-ship|rvac-ship)(?:_\d+)?$/.test(object.name)) arrays.push(object)
   })
   for (const array of arrays) {
     const name = array.name

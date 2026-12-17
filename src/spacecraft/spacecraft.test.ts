@@ -81,6 +81,14 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(scene.getObjectByName(`grid-fin-${i}`))
       assert.ok(scene.getObjectByName(`landing-leg-${i}`))
     }
+  } else if (spec.id === 'falcon-5') {
+    const cluster = scene.getObjectByName('merlin-1b')!
+    assert.equal(cluster.children.length, 5)
+    assert.equal(cluster.children.filter(m => m.position.length() < .01).length, 1)
+    assert.ok(scene.getObjectByName('second-stage')!.getObjectByName('merlin-1b-vacuum'))
+    assert.ok(scene.getObjectByName('composite-interstage'))
+    const petal = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)
+    assert.ok(Math.abs(petal.max.y - 47) < .001 && Math.abs(petal.max.x - 1.8) < .02)
   } else if (spec.id === 'falcon-heavy') {
     const cores = ['center-core', 'side-booster-left', 'side-booster-right'].map(name => scene.getObjectByName(name)!)
     assert.ok(cores.every(Boolean), 'Three independently articulated cores must be exported')
@@ -157,10 +165,19 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(visible.length < originalMeshes.length*.65, 'instancing should reduce the draw calls of repeated engines')
   const renderedTriangles=visible.reduce((sum,mesh)=>sum+(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh instanceof InstancedMesh ? mesh.count : 1),0)
   assert.equal(renderedTriangles,triangles,'batching must preserve every visible surface')
-  const engine=scene.getObjectByName(spec.id==='starship' ? 'raptor-booster-31' : 'merlin-1d-01')!
+  const family = spec.id==='starship' ? 'raptor-booster' : spec.id==='falcon-5' ? 'merlin-1b' : 'merlin-1d'
+  const engine=scene.getObjectByName(family + (spec.id==='starship' ? '-31' : '-01'))!
   const pivot=engine.children.find(child=>child.name.startsWith('engine-gimbal'))!
   assert.ok(pivot,'engine gimbal remains articulated after export')
-  const batch=visible.find(mesh=>mesh instanceof InstancedMesh && mesh.name.startsWith(spec.id==='starship' ? 'raptor-booster-batch' : 'merlin-1d-batch')) as InstancedMesh
+  // An open engine mount also has fixed braces. Only match a batch that
+  // actually uses geometry from the nozzle under the movable pivot.
+  const nozzle = pivot.children.find(child => child.name.includes('nozzle'))!
+  assert.ok(nozzle, 'The nozzle belongs to the gimbal')
+  const bells: Mesh[] = []
+  nozzle.traverse(child => { if (child instanceof Mesh) bells.push(child) })
+  const batch=visible.find(mesh => mesh instanceof InstancedMesh && mesh.name.startsWith(family + '-batch') &&
+    bells.some(bell => mesh.geometry === bell.geometry)) as InstancedMesh
+  assert.ok(batch, 'The gimbaled nozzle is instanced')
   const before=new Matrix4(), after=new Matrix4(), index=spec.id==='starship'?30:0
   batch.getMatrixAt(index,before);pivot.rotation.z=.06;engines.update();batch.getMatrixAt(index,after)
   assert.notDeepEqual(before.elements,after.elements,'batched bell should follow the animated pivot')
