@@ -160,3 +160,11 @@ Stratolaunch 发布资料第 3 页给出全长约 120 英尺，按 36.6 米展�
 选取从博卡奇卡起飞并横移着陆的 2019 年 8 月 27 日构型。主筒直径 9 米，总高按同期《时代》报道的约 60 英尺折合 18.3 米。用着陆前的近照和 SpaceX 试飞视频中三腿落地、单台喷管和俯视圆顶的角度核对轮廓。以早期工地照片补足腿侧蒙皮和钢筒拼接的反光细节。圆顶气瓶按飞行照片保留浅色外罩。
 
 按独立面板做轻微形变，并建出拼接线、圆形检查盖、侧置管夹、支腿横筋和底部斜撑。三条斜管的最下缘切在同一平面。钢板形变、顶端气瓶数量及走线、发动机外观和筒内可见支架为近似。省略地面工装与退役后加装的传感器。
+
+## Starhopper · 2019 年 1 月尖顶组装版
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starhopper-nose) · [1 月实物与效果图对照](https://www.geekwire.com/2019/Elon-musk-says-spacex-assembled-starship-test-rocket-shiny-retro-look/) · [原高度与鼻锥改动](https://www.space.com/spacex-starhopper-prototype-first-hop.html) · [同期工地照片](https://www.teslarati.com/spacex-starship-prototype-assembly-continues-despite-nosecone-setback/)
+
+GeekWire 将组装实拍和早期效果图并列。取左侧实物的轮廓、国旗高度、支腿包板和三个外露喷口，用后续照片核对不锈钢的局部起伏。总高沿用 Space 报道的 128 英尺（约 39 米）。1 月的报道亦有粗估为 120 英尺的描述。与试飞构型共用下筒蒙皮和裙部的生成方法，重新制作尖顶、纵缝、全长腿侧蒙皮和三处发动机支架。
+
+这组历史外形没有以照片中的装配状态飞行。照片可见三个喷口，并不能证明当时装有三台工作状态的发动机。背面、喷管深度、管路、支点及整流外壳的内部为近似。

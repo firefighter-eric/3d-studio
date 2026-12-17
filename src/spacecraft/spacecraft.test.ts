@@ -76,6 +76,25 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starhopper-nose') {
+    assert.equal(control, null)
+    assert.ok(!scene.getObjectByName('crown-bottles'))
+    const root = scene.getObjectByName('starhopper-nose')!
+    const legs = root.children.filter(n => n.userData.articulation === 'fixed-leg')
+    assert.equal(legs.length, 3)
+    for (const leg of legs) {
+      const b = new Box3().setFromObject(leg, true)
+      assert.ok(Math.abs(b.min.y) < .001 && b.max.y > 17)
+    }
+    const motors = root.getObjectByName('ground-raptors')!.children
+    assert.equal(motors.length, 3)
+    const offsets = motors.map(m => new Box3().setFromObject(m, true).getCenter(new Vector3()).x).sort((a,b) => a-b)
+    assert.ok(offsets[0] < -1.6 && Math.abs(offsets[1]) < .1 && offsets[2] > 1.6)
+    const nose = new Box3().setFromObject(root.getObjectByName('tall-rolled-nose')!, true)
+    assert.ok(nose.min.y < 15.56 && Math.abs(nose.max.y - 39) < .001)
+    assert.ok(new Box3().setFromObject(root.getObjectByName('hopper-us-flag')!, true).min.y > 20.8)
+    return
+  }
   if (spec.id === 'f9r-dev1') {
     assert.equal(control?.view, 'fins')
     assert.ok(!scene.getObjectByName('second-stage'))
