@@ -4,6 +4,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  if (id === 'f9r-dev1') return [['full','全貌'], ['legs','着陆腿'], ['fins','栅格翼'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'grasshopper') return [['full','全貌'], ['legs','固定腿'], ['mounts','气瓶架'], ['engines','发动机'], ['upper','顶部']]
   if (id === 'falcon-9-air-dragon') return [['full', '全貌'], ['upper', '龙飞船'], ['engines', '发动机'], ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
   if (id === 'falcon-9-air') return [...standard, ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
@@ -23,6 +24,29 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'f9r-dev1') {
+    const u = 5.8/48.8
+    if (view === 'fins') {
+      const a = Math.PI/4-.45, r = (separated ? 3.08 : 2.11)*u
+      const d = Math.max(narrow ? .814 : .653, .644*height/width)
+      return { target: [Math.sin(a)*r, ((separated ? 42.574 : 41.64)-24.4)*u, Math.cos(a)*r],
+        offset: separated ? [.474*d, .854*d, .268*d] : [.598*d, .147*d, .782*d] }
+    }
+    if (view === 'legs') {
+      const d = Math.max(3.76, 3.28 * height / width) * (narrow ? 1.12 : 1)
+      return { target: [0, (5.38-24.4)*u, 0], offset: [-.473*d, .243*d, .846*d] }
+    }
+    if (view === 'engines') {
+      const d = Math.max(1.14, 1.08*height/width)
+      return { target: [0, (2.449-24.4)*u, 0], offset: [-.217*d, -.918*d, .333*d] }
+    }
+    if (view === 'upper') {
+      const d = 2.27 * Math.max(1, .96*height/width)
+      return { target: [0, 20.516*u, 0], offset: [-.27*d, .153*d, .951*d] }
+    }
+    const d = Math.max(12.13, 4.85*height/width) * (narrow ? 1.07 : 1)
+    return { target: [0, narrow ? .08 : -.329, 0], offset: [-.376*d, .077*d, .924*d] }
+  }
   if (id === 'grasshopper') {
     const u = 5.8/33.5
     if (view === 'mounts') {

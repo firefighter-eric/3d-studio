@@ -1,0 +1,41 @@
+import type { Object3D } from 'three'
+import { spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
+
+type Control = { open: string; close: string; view: SpacecraftView }
+
+export function inspectionControl(id: SpacecraftId): Control | null {
+  if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'f9r-dev1') return { open: '展开栅格翼', close: '收起栅格翼', view: 'fins' }
+  return { open: '分级展开', close: '合拢级段', view: 'full' }
+}
+
+/** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
+export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
+  if (!inspectionControl(id)) return
+  if (id === 'f9r-dev1') {
+    for (let i = 1; i <= 4; i++) clone.getObjectByName('grid-fin-' + i)!.rotateX(-Math.PI / 2)
+    return
+  }
+  if (id === 'starship') {
+    clone.getObjectByName('hotstage')!.position.y += 5
+    clone.getObjectByName('ship')!.position.y += 13
+  } else if (id === 'falcon-9-v1-0' || id === 'falcon-9-air-dragon') {
+    clone.getObjectByName('second-stage')!.position.y += id === 'falcon-9-air-dragon' ? 5.4 : 5.3
+    clone.getObjectByName('dragon')!.position.y += 7.05
+    clone.getObjectByName('dragon-capsule')!.position.y += 1.08
+    clone.getObjectByName('nose-cover')!.position.y += 2.16
+  } else {
+    if (id === 'falcon-heavy' || id === 'falcon-9-s5' || id === 'falcon-9-s9') {
+      clone.getObjectByName('side-booster-left')!.position.x -= 6
+      clone.getObjectByName('side-booster-right')!.position.x += 6
+    }
+    // Give the short air-launch vehicle's upper bell enough clearance.
+    const scale = id === 'falcon-9-air' ? .9 : spacecraftSpec(id).height / 70
+    clone.getObjectByName('second-stage')!.position.y += 6 * scale
+    for (const [name, x] of [['fairing-left', 4.5], ['fairing-right', -4.5]] as const) {
+      const fairing = clone.getObjectByName(name)!
+      fairing.position.x += x * scale
+      fairing.position.y += 10 * scale
+    }
+  }
+}
