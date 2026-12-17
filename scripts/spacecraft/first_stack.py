@@ -1,53 +1,6 @@
 """The August 6, 2021 fit check. No vented hot-stage adapter or catch lugs."""
 
 
-def serrated_grid(parent):
-    # The first fit check shows a square outer frame with scalloped lower
-    # edges, visible even looking straight across from the other grid fin.
-    s = skin()
-    mid = 2.336
-    half = 1.795
-    pitch = half / 3
-    corners = [(-half, half), (half, half), (half, -half), (-half, -half)]
-    for p, q in zip(corners, corners[1:] + corners[:1]):
-        rows = []
-        for j in range(49):
-            t = j / 48
-            x, y = (p[0] * (1 - t) + q[0] * t, p[1] * (1 - t) + q[1] * t)
-            bottom = -0.591 + 0.193 * sqrt(max(0, 1 - ((j % 8) / 4 - 1) ** 2))
-            rows.append(
-                [
-                    (x * m, y * m - mid, z)
-                    for m, z in (
-                        (1, bottom + 0.014),
-                        (1, 0.078),
-                        (0.996, 0.092),
-                        (0.976, 0.092),
-                        (0.974, 0.071),
-                        (0.974, bottom + 0.014),
-                        (0.986, bottom),
-                    )
-                ]
-            )
-        loft(s, "carbon-satin", rows, smooth=False)
-    for d in (-1, 1):
-        for k in range(-5, 6):
-            offset = pitch * k
-            x1, x2 = max(-half, -half - offset), min(half, half - offset)
-            rows = []
-            for z, r in ((-0.391, 0.009), (-0.292, 0.017), (0.079, 0.017), (0.09, 0.008)):
-                rows.append(
-                    [
-                        (x, d * (x + offset) - mid + b * r, z)
-                        for x, b in ((x1, -1), (x2, -1), (x2, 1), (x1, 1))
-                    ]
-                )
-            loft(s, "engine-alloy", rows, caps=True, smooth=False)
-    for d in (-1, 1):
-        rod(s, "titanium", (d * 0.172, -0.393, 0), (d * 0.987, -0.741, -0.092), 0.119, 12)
-    finish(s, "scalloped-b4-grid", parent, edgeBays=6)
-
-
 def booster_four(parent):
     booster = node("booster", parent)
     body = skin()

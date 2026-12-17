@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Vector3 } from 'three'
+import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl } from './assemblies'
 import { SPACECRAFT } from './specs'
@@ -85,7 +85,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   }
   if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn6'].includes(spec.id)) assertFramed('full', false, scene)
-  if (spec.id === 'starship-420') {
+  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1') {
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
     assertFramed('engines', false, scene.getObjectByName('raptor-booster')!)
@@ -565,6 +565,32 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       for (const seam of [2996, 3736]) {
         assert.ok(![...y].some(height => Math.abs(height - seam) < 16))
         assert.ok([...y].some(height => Math.abs(height - seam) < 60))
+      }
+    } else if (spec.id === 'starship-flight-1') {
+      assert.equal(ship.position.y, 70)
+      assert.equal(opened.getObjectByName('ship')!.position.y, 94)
+      const booster = scene.getObjectByName('booster')!
+      const collar = new Box3().setFromObject(booster.getObjectByName('orbital-ribbed-collar')!, true)
+      assert.ok(Math.abs(collar.max.y - ship.position.y) < .001)
+      assert.ok(!scene.getObjectByName('hotstage') && !scene.getObjectByName('catch-pin-port'))
+      assert.equal(ship.getObjectByName('leeward-emblem')!.userData.roundPatches, 6)
+      assert.equal(ship.getObjectByName('sealed-payload-hatch')!.userData.sideStiffeners, true)
+      assert.ok(ship.getObjectByName('s24-serials') && booster.getObjectByName('b7-low-housings'))
+      // The longitudinal covers must stop short of the slot and both serials.
+      const outerSurface = (az: number, z: number) => {
+        const radial = new Vector3(-Math.sin(az), 0, -Math.cos(az))
+        const ray = new Raycaster(radial.clone().multiplyScalar(6).setY(ship.position.y + z), radial.negate(), 0, 2)
+        return ray.intersectObject(ship, true)[0].object
+      }
+      for (const az of [-.263, 0, .263]) assert.equal(outerSurface(az, 28.02).parent?.name, 'sealed-payload-hatch')
+      for (const az of [-1.036, 1.036]) assert.equal(outerSurface(az, 33.45).name, 's24-serials')
+      const chines = booster.children.filter(part => part.name.startsWith('booster-chine-'))
+      assert.equal(chines.length, 4)
+      assert.equal(chines.filter(part => part.userData.smallChine).length, 2)
+      for (let i = 1; i <= 4; i++) {
+        const fin = booster.getObjectByName('booster-grid-fin-' + i)!
+        assert.equal(fin.children.find(part => part.name.startsWith('orbital-grid'))?.userData.edgeBays, 7)
+        assert.ok(new Box3().setFromObject(fin, true).max.y < ship.position.y)
       }
     } else {
       assert.equal(ship.position.y, 72)

@@ -242,3 +242,11 @@ SpaceX 短片 11 秒左右可见配重和侧面，约 17 秒有沿筒身拍摄�
 采用 2021 年 8 月 6 日 SpaceX 相册的试装外形。按约 119 米总高分配为 69 米的 4 号助推器和 50 米的 20 号飞船。官方图可以比对正面两道浅色环带、部分裸露的翼根、背面钢板、船底三大三小喷口和助推器顶部的竖筋。助推器用四片带弧形下缘的早期栅格翼，尾端按照片分为外圈 20 台、内圈 8 台和中心 1 台。无独立热分级环和后期捕获销。
 
 此组合用于地面试装，没有执行飞行任务。网页上点「船底」会分开两级，留出观察上面级的空间，点「箭底」能看助推器喷口。两级间距仅供观察。相册中的起重机、吊索和人员不在模型范围内。隔热瓦缺口与覆盖范围、连接座和翼面角度、加强筋数量、管线和发动机细节为近似。
+
+## 星舰首飞 S24 / B7
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-flight-1) · [SpaceX · 合体正面](https://www.flickr.com/photos/spacex/52822624215/) · [背面 X 标与船首](https://www.flickr.com/photos/spacex/52807865630/) · [发射台侧面](https://www.flickr.com/photos/spacex/52822396149/) · [助推器下段](https://www.flickr.com/photos/spacex/52822653368/) · [S24、B7 与次飞硬件对照](https://ringwatchers.com/article/s25-b9-updates) · [尺寸与两级发动机](https://www.space.com/spacex-starship-first-orbital-launch-explainer) · [发射实况](https://spaceflightnow.com/2023/04/20/spacex-launches-largest-rocket-ever-built-but-test-flight-ends-in-explosion/)
+
+本款选用 2023 年 4 月 20 日首次一体化飞行的 S24 和 B7，按同期报道的约 120 米总高和 9 米筒径制作。两级分配约 70 和 50 米，合拢时没有镂空热分级环。助推器有 33 台发动机、两宽两窄的长整流罩、带加强筋的上部筒段和四片带弧形缺口的栅格翼。飞船船底另有六个喷口。
+
+参考发射前几日的照片，保留裸钢背面的黑色 X、下方六处蓝色圆形饰面、两侧 S24 编号、封闭载荷口及两侧竖筋。网页的「背标」对准 X 和圆形饰面，「船底」可展开两级。飞船本体有 14,444 片独立几何瓦，数量是模型统计。两级分界高度、翼面折角、瓦片细缝、颈部加强筋、点焊轨迹、舱盖和管线分布均为外观估计。未还原发射台、结霜或飞行损伤。
