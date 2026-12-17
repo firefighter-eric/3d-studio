@@ -200,3 +200,11 @@ SpaceX 的 2020 年 8 月试飞影像中，约 17 秒有侧面亮色环段与顶
 按试飞回顾起始画面和 SpaceX 斜下方照片对照四块深色区域。采用同代星舰约 50 米高、9 米筒径、三台发动机的外形。保留飞行中收在裙舱的六条腿和可观察偏转的前后翼。另做了浅色环线、棱边、检修面板和侧面开孔。与 SN8 共享钢板筒段、襟翼轴与尾舱的生成方法。
 
 大块试铺区跨过一处圆周焊缝，两端随筒身弯曲，三处较小区域位于其下。为展示拼接方式，用 238 片独立六边形单元模拟四处试验区。该数值只描述本模型的几何，公开照片无法确认每片瓦的数量、材质组合与边缘裁切。厚度、周边附件和背侧走线同样为估计。SN10 在此次飞行着陆后不久损毁。
+
+## Starship SN15 · 高空试飞着陆
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn15) · [SpaceX · 试飞回顾](https://www.youtube.com/watch?v=7CZTLogln34) · [SpaceX · 试飞照片](https://www.flickr.com/photos/spacex/51169562702) · [试飞和着陆记录](https://spaceflightnow.com/2021/05/05/starship-sn15-test-flight/) · [圆形天线](https://www.teslarati.com/spacex-starship-sn15-starlink-dish-installed/) · [试铺面积对照](https://www.teslaoracle.com/2021/04/14/starship-sn15-goes-through-the-cryogenic-proof-test/) · [观察者估算](https://www.reddit.com/r/SpaceXLounge/comments/mnbayt/tps_tiles_quick_comparison/)
+
+按约 50 米总高和 9 米钢筒制作 SN15 接地外观。试飞回顾开头可见同一侧的前、后襟翼试样，约 13 秒可见尾舱，约 52 秒可见伸出舱口的支腿。以 4 月的现场照片校对机身上的阶梯形主区、三个小簇、一片独立试样和另一侧椭圆整流罩内的圆形天线。机身铺瓦沿弧面排布，翼上两组样片随铰链偏转，六个脚垫落在同一平面。
+
+采用观察者对照片的估计，模型共做 853 片，其中筒身 829 片、前后翼各 12 片。这个数字仅作为外观重建依据。单元排布、边缘裁切、天线固定件、翼面姿态与支腿伸出量均为近似。按试飞时的洁净表面表现，不复现落地后的烟火和灼痕。

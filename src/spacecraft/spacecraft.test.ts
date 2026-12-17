@@ -55,8 +55,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const control = inspectionControl(spec.id)
   const opened = scene.clone(true)
   applyInspectionPose(opened, spec.id)
+  opened.updateMatrixWorld(true)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
-  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10'].includes(spec.id)) {
+  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15'].includes(spec.id)) {
     // Project the exported GLB, including the front feet, through the actual gallery camera.
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
@@ -190,7 +191,37 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(count, 238)
     assert.equal(record.hullTiles, count)
   }
-  if (spec.id === 'starship-sn8' || spec.id === 'starship-sn10') {
+  if (spec.id === 'starship-sn15') {
+    assert.equal(record.hullTiles, 853)
+    const field = (name: string) => scene.getObjectByName('sn15-' + name)!
+    assert.equal(field('upper-field').userData.tileCount, 333)
+    assert.equal(field('lower-field').userData.tileCount, 465)
+    const upper = new Box3().setFromObject(field('upper-field'), true)
+    const lower = new Box3().setFromObject(field('lower-field'), true)
+    assert.ok(upper.max.x < lower.max.x - 2 && Math.abs(upper.min.x - lower.min.x) < .1)
+    // Adjacent staggered rows interlock by half a hexagon radius. Exclude
+    // the fasteners and the wider backing strip from this measurement.
+    const faces = (name: string) => {
+      const faces = new Box3()
+      field(name).traverse(child => {
+        if (child instanceof Mesh && /^test-/.test(child.material.name)) faces.expandByObject(child, true)
+      })
+      return faces
+    }
+    const overlap = faces('lower-field').max.y - faces('upper-field').min.y
+    assert.ok(Math.abs(overlap - .25 / Math.sqrt(3) * (2 * .979 - 1.5)) < .001)
+    assert.ok(scene.getObjectByName('starlink-antenna-and-stiffeners'))
+    for (const [label, side] of [['fore', 'forward'], ['aft', 'rear']]) {
+      const name = label + '-tile-sample'
+      const sample = scene.getObjectByName(name)!, folded = opened.getObjectByName(name)!
+      assert.equal(sample.userData.tileCount, 12)
+      assert.equal(sample.parent?.name, side + '-flap-right')
+      assert.deepEqual(sample.position.toArray(), folded.position.toArray())
+      const center = (object: typeof sample) => new Box3().setFromObject(object,true).getCenter(new Vector3())
+      assert.ok(center(sample).distanceTo(center(folded)) > .9)
+    }
+  }
+  if ('foldingFlaps' in spec) {
     assert.equal(control?.view, 'legs')
     for (const [mode] of inspectionViews(spec.id)) {
       assert.deepEqual(spacecraftShot(spec.id, mode, false, 785, 625), spacecraftShot(spec.id, mode, true, 785, 625))
@@ -200,7 +231,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(new Box3().setFromObject(engines, true).equals(new Box3().setFromObject(opened.getObjectByName('raptor-ship')!, true)))
     for (let i = 1; i <= 6; i++) {
       const leg = new Box3().setFromObject(scene.getObjectByName('landing-strut-' + i)!, true)
-      assert.ok(leg.min.y > .55 && leg.max.y < 2.45)
+      if (spec.id === 'starship-sn15') assert.ok(Math.abs(leg.min.y) < .001 && leg.max.y < 1.65)
+      else assert.ok(leg.min.y > .55 && leg.max.y < 2.45)
     }
     for (const side of ['left', 'right']) for (const end of ['forward','rear']) {
       const part = end + '-flap-' + side
