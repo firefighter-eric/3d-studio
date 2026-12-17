@@ -241,6 +241,16 @@ export const SPACECRAFT = [
     aliases: ['星舰 SN15 Starship SN15 高空试飞着陆 阶梯形试验区 圆形星链天线'],
     source: 'https://www.youtube.com/watch?v=7CZTLogln34', sourceLabel: 'SpaceX · SN15 高空试飞回顾',
   },
+  {
+    id: 'starship-sn9', name: '星舰 SN9', english: 'STARSHIP SN9',
+    configuration: '2021 年 2 月 · 高空试飞', height: 50, diameter: 9, foldingFlaps: true,
+    engines: '3 × Raptor',
+    description: '沿钢筒可见七排交错的试验瓦。上方一圈裸露的金属固定件也能放大查看。',
+    detail: '2021 年 2 月 2 日试飞的 SN9 继承了四片襟翼和三台猛禽，着陆尝试时损毁。参照发射前的照片，重建了腰部窄瓦阵、固定点、管线和圆形接口。「地面姿态」还原照片里单侧尾翼展开的样子。铺瓦行数参考公开观察，边缘裁切、固定件数量与翼面偏角均为估计。',
+    features: ['七排试验瓦', '裸露金属固定点', '背部检修口和纵向管路', '单侧尾翼展开的地面姿态'],
+    aliases: ['星舰 SN9 Starship SN9 2021 高空试飞 博卡奇卡'],
+    source: 'https://www.youtube.com/watch?v=_zZ7fIkpBgs', sourceLabel: 'SpaceX · SN9 高空试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

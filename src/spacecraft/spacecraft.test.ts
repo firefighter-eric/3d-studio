@@ -57,7 +57,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   applyInspectionPose(opened, spec.id)
   opened.updateMatrixWorld(true)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
-  if (['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15'].includes(spec.id)) {
+  if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5'].includes(spec.id)) {
     // Project the exported GLB, including the front feet, through the actual gallery camera.
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
@@ -168,8 +168,21 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
-  if (spec.id === 'starship-sn10' || spec.id === 'starship-sn8') {
-    const patches = spec.id === 'starship-sn8' ? ['sn8-test-coupon'] : ['sn10-main-patch', 'sn10-lower-coupon', 'sn10-skirt-upper', 'sn10-skirt-lower']
+  if (spec.id === 'starship-sn9') {
+    const mounts = scene.getObjectByName('bare-retainers')!
+    assert.equal(mounts.userData.mountCount, 1078)
+    const pins = new Box3().setFromObject(mounts, true)
+    const sample = new Box3().setFromObject(scene.getObjectByName('sn9-belt')!, true)
+    assert.ok(pins.min.y > sample.max.y + 2.8 && pins.max.y < 24.6)
+    const size = sample.getSize(new Vector3())
+    assert.ok(size.x > 2.52 && size.y < 1.65)
+  }
+  if ('foldingFlaps' in spec && spec.id !== 'starship-sn15') {
+    const { patches, expected } = {
+      'starship-sn8': { patches: ['sn8-test-coupon'], expected: 11 },
+      'starship-sn9': { patches: ['sn9-belt'], expected: 73 },
+      'starship-sn10': { patches: ['sn10-main-patch', 'sn10-lower-coupon', 'sn10-skirt-upper', 'sn10-skirt-lower'], expected: 238 },
+    }[spec.id]
     let count = 0
     for (const name of patches) {
       const patch = scene.getObjectByName(name)!
@@ -188,7 +201,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       })
       assert.ok(tileVertices >= 6 * patch.userData.tileCount, 'Verify actual tile vertices on each test patch')
     }
-    assert.equal(count, spec.id === 'starship-sn8' ? 11 : 238)
+    assert.equal(count, expected)
     assert.equal(record.hullTiles, count)
   }
   if (spec.id === 'starship-sn15') {
@@ -222,8 +235,13 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   }
   if ('foldingFlaps' in spec) {
-    assert.equal(control?.view, 'legs')
+    assert.equal(control?.view, spec.id === 'starship-sn9' ? 'full' : 'legs')
     for (const [mode] of inspectionViews(spec.id)) {
+      if (spec.id === 'starship-sn9' && ['full', 'fins', 'legs'].includes(mode)) {
+        const shot = spacecraftShot(spec.id, mode, true, 785, 625)
+        assert.ok(mode === 'full' ? shot.offset[2] < 0 : shot.offset[0] > 1)
+        continue
+      }
       assert.deepEqual(spacecraftShot(spec.id, mode, false, 785, 625), spacecraftShot(spec.id, mode, true, 785, 625))
     }
     const engines = scene.getObjectByName('raptor-ship')!
@@ -242,7 +260,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok((Math.abs(v.x) > .15) === (end === 'forward'))
       assert.ok(v.distanceTo(new Vector3(0, 1, 0).applyQuaternion(after.quaternion)) < .00001)
       assert.ok(before.position.distanceTo(after.position) < .00001)
-      assert.ok(extent(after).x < extent(before).x - .35 && extent(after).z > 1.3)
+      if (spec.id === 'starship-sn9' && part === 'rear-flap-left') assert.ok(before.matrixWorld.equals(after.matrixWorld))
+      else assert.ok(extent(after).x < extent(before).x - .35 && extent(after).z > 1.3)
     }
     return
   }
