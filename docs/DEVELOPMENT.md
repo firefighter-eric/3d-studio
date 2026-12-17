@@ -57,7 +57,7 @@ curl -i -H 'Accept: text/x-vite-ping' http://127.0.0.1:5180/
 | 对象 | 命令 / 脚本 |
 | --- | --- |
 | 三款原创赛车 | `npm run models:export` |
-| 三款 SpaceX 模型 | `npm run models:spacecraft`；单款如 `npm run models:spacecraft -- falcon-heavy` |
+| [SpaceX 建模与导出](modeling/SPACEX.md) | 已经由 Blender MCP 导出的单款执行 `npm run models:spacecraft -- falcon-heavy`。从脚本重建使用 `npm run models:spacecraft -- --rebuild falcon-heavy`，省略型号时处理全系列 |
 | Apple | Python 下载 → Blender 转换 → `npm run models:apple` |
 | DJI | `npm run models:dji` → `node scripts/render-dji-previews.mjs` |
 | NVIDIA | `npm run models:nvidia` → `npm run models:nvidia:previews`；两者支持型号参数 |

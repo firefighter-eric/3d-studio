@@ -27,6 +27,15 @@ export async function pack(spec: typeof SPACECRAFT[number], replay: boolean) {
     object.setName(part).setExtras(props)
     object.getMesh()?.setName(part + '-mesh')
   }
+  // A linked Blender master may be emitted after its copies. Flight rigs use
+  // the physical order of the numbered pivots, including the outer twenty.
+  for (const assembly of root.listNodes()) {
+    if (!assembly.getExtras().engineCount) continue
+    const engines = assembly.listChildren().sort((a,b) => a.getName().localeCompare(b.getName()))
+    if (engines.length !== assembly.getExtras().engineCount) throw Error('Engine array size changed')
+    for (const engine of engines) assembly.removeChild(engine)
+    for (const engine of engines) assembly.addChild(engine)
+  }
   const vehicle = scene.listChildren()[0]
   vehicle.setExtras({...vehicle.getExtras(), title: spec.name, configuration: spec.configuration,
     authoring: 'Blender MCP', engineeringAccuracy: false})
