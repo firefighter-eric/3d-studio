@@ -19,7 +19,7 @@ export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; s
         clone.getObjectByName('dragon-capsule')!.position.y += 1.08
         clone.getObjectByName('nose-cover')!.position.y += 2.16
       } else {
-        if (id === 'falcon-heavy' || id === 'falcon-9-s5') {
+        if (id === 'falcon-heavy' || id === 'falcon-9-s5' || id === 'falcon-9-s9') {
           clone.getObjectByName('side-booster-left')!.position.x -= 6
           clone.getObjectByName('side-booster-right')!.position.x += 6
         }

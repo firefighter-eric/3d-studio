@@ -121,6 +121,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号S5 猎鹰 9 S5 Falcon 9 S5 9-S5 S5 方案 五机侧芯'],
     source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年猎鹰家族图存档',
   },
+  {
+    id: 'falcon-9-s9', name: '猎鹰 9 号 · S9', english: 'FALCON 9 / S9',
+    configuration: '2005 年三芯方案 · 未飞行', height: 53, diameter: 3.66,
+    engines: '27 × Merlin 1B + 1 × 真空型 Merlin',
+    description: '三组方形九机阵列并排，保留蓝色箭体和银色侧芯鼻锥。',
+    detail: '2005 年 9 月公布的三芯系列中，S9 将两枚侧芯也换成九机布局。与 S5 外形接近，从箭底看，每组都有三行三列喷口。展开后可分别检查三组发动机和连接座。支架与管路为外观推测。',
+    features: ['历史方案 · 未飞行', '两枚 33 米侧芯', '中央九机与两组九机', '分体式连接座与宽罩'],
+    aliases: ['猎鹰九号S9 猎鹰 9 S9 Falcon 9 S9 9-S9 S9 方案 九机侧芯'],
+    source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年猎鹰家族图存档',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

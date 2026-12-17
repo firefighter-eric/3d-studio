@@ -8,7 +8,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'falcon-9-v1-1') return [...standard, ['coupling', '二级喷口']]
   if (id === 'falcon-9-ft') return [...standard, ['fins', '栅格翼'], ['legs', '着陆腿']]
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
-  if (id === 'falcon-9-s5') return [...standard, ['mounts', '侧芯连接'], ['coupling', '二级喷口']]
+  if (id === 'falcon-9-s5' || id === 'falcon-9-s9') return [...standard, ['mounts', '侧芯连接'], ['coupling', '二级喷口']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
   if (id === 'starship') return [...standard, ['tiles', '隔热瓦'], ['ring', '热分级']]
   if (id === 'falcon-1' || id === 'falcon-1e' || id === 'falcon-5' || id === 'falcon-9-2005' || id === 'falcon-9-2005-wide') return [...standard, ['coupling', '二级喷口']]
@@ -20,7 +20,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
-  const proposal = id === 'falcon-9-s5'
+  const proposal = id === 'falcon-9-s5' || id === 'falcon-9-s9'
   if (proposal && view === 'engines') {
     const d = (separated ? 3.78 : 2.08) * Math.max(.82, 1.14 * height / width)
     return { target: [0, -2.813, 0], offset: [-.116*d, -.962*d, .241*d] }
