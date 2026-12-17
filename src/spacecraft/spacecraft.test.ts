@@ -168,6 +168,14 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starship-sn11') {
+    const tall = new Box3().setFromObject(scene.getObjectByName('sn11-tall-field')!, true)
+    const size = tall.getSize(new Vector3())
+    assert.ok(size.y > 4.41 && size.x < 3.87 && size.x > 3.6)
+    const trial = new Box3().setFromObject(scene.getObjectByName('sn11-shoulder')!, true)
+    assert.ok(trial.min.y > 33.8 && trial.max.y < 35)
+    assert.ok(scene.getObjectByName('sn11-crown-and-access-covers'))
+  }
   if (spec.id === 'starship-sn9') {
     const mounts = scene.getObjectByName('bare-retainers')!
     assert.equal(mounts.userData.mountCount, 1078)
@@ -181,6 +189,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const { patches, expected } = {
       'starship-sn8': { patches: ['sn8-test-coupon'], expected: 11 },
       'starship-sn9': { patches: ['sn9-belt'], expected: 73 },
+      'starship-sn11': { patches: ['sn11-tall-field','sn11-shoulder','sn11-tank','sn11-aft','sn11-lip'], expected: 384 },
       'starship-sn10': { patches: ['sn10-main-patch', 'sn10-lower-coupon', 'sn10-skirt-upper', 'sn10-skirt-lower'], expected: 238 },
     }[spec.id]
     let count = 0

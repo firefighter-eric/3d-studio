@@ -8,6 +8,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'starhopper-nose') return [['full','全貌'], ['upper','鼻锥'], ['mounts','旗标'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starship-mk1') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['mounts','舱盖'], ['ring','内壁'], ['engines','喷口']]
   if (id === 'starship-sn5') return [['full','全貌'], ['upper','配重'], ['mounts','气瓶'], ['legs','支腿'], ['engines','发动机']]
+  if (id === 'starship-sn11') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','试样'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
   if (id === 'starship-sn9') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','卡扣'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
   if (id === 'starship-sn15') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','天线'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
   if (id === 'starship-sn10' || id === 'starship-sn8') return [['full','全貌'], ['upper','鼻锥'], ['tiles','隔热瓦'], ['fins','前翼'], ['legs','尾翼'], ['engines','发动机']]
@@ -56,6 +57,11 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   const narrow = width < 590
   if ('foldingFlaps' in spacecraftSpec(id)) {
     const frame = camera(50, width / height)
+    if (id === 'starship-sn11') {
+      if (view === 'tiles') return frame([0, -4.21, 18.89], 14, 4, fullDistance(6.92, height, 1.81), 9.88)
+      if (view === 'mounts') return frame([0, -4.47, 34.37], 19, -9, 4.98, 4.57)
+      if (view === 'upper') return frame([.21, -1.04, 46.093], 17, 4, fullDistance(8.8, height), 15.34)
+    }
     if (id === 'starship-sn9') {
       if (view === 'full' && separated) return frame([0, 0, 25.345], 182, -3, fullDistance(50, height, 1.724), 45.18)
       if (separated && view === 'fins') return frame([4.82, 1.58, 41.39], 68, -9, 16.48)
