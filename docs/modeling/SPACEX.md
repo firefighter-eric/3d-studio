@@ -48,3 +48,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 按 21.3 米整箭、直径 1.68 米的版本制作。以入轨飞行正侧影像为主，对照仓库中的早期实物确定银色筒段、喷口与开放式支架的大致比例。早期照片的发动机与第四次飞行配置有别，未将旧照片当作后期的具体装配图。
 
 一级为一台 Merlin 1C，二级为一台 Kestrel。展开后保留两级分界、二级底部支撑、独立整流罩内筋和载荷适配器。小型铝制整流罩取约 1.52 米直径和 3.5 米长度。弧形标记、结霜范围、管线、舱盖、双锥过渡与黑色裙段分界均为外观近似。
+
+## 猎鹰 5 号 · 2005 年 9 月未飞方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-5) · [SpaceX 项目通告及系列图](https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update) · [NASA 存档的型号演化表](https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-data-sheet.pdf#page=9) · [NASA 技术文献库图 2.4](https://ntrs.nasa.gov/api/citations/20110004181/downloads/20110004181.pdf#page=16)
+
+采用 2005 年秋与同期猎鹰 9 号共用贮箱结构的提案。整箭 47 米、整流罩直径 3.6 米，按项目插图对齐黑色裙部、蓝色筒身、级间段及整流罩的肩线。图面颜色作为方案标识保留。一级五台 Merlin 1B，二级单台真空型。未使用现役猎鹰的回收腿和栅格翼。
+
+该方案没有飞行实物可供比对。箭体直径取约 3.66 米，发动机按中央一台与四角四台布置。连接座、支撑、管路、面板与标称外形未给出的细部依同年代资料推定。

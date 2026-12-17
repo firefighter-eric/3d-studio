@@ -11,6 +11,7 @@ export const recipes = {
   'starship': ['raptor', 'starship', 'starship'],
   'falcon-9': ['falcon', 'falcon9'],
   'falcon-1': ['falcon', 'pioneer', 'falcon_one'],
+  'falcon-5': ['falcon', 'pioneer', 'proposal', 'falcon_five'],
 }
 
 export async function prepare(id, action = 'prepare') {
