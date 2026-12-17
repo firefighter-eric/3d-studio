@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { SPACECRAFT } from './specs'
+import { canSeparate, SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftShot } from './views'
@@ -26,7 +26,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const { scene } = await new GLTFLoader().parseAsync(buffer, '')
   const bounds = new Box3().setFromObject(scene)
   assert.ok(Math.abs(bounds.getSize(new Vector3()).y - spec.height) < 0.1)
-  assert.ok(bounds.min.y >= -0.05, 'Engine exit plane should rest on the scene ground')
+  assert.ok(bounds.min.y >= -0.05, 'The assembly should clear the scene ground')
   let triangles = 0
   scene.traverse(object => {
     if (!(object instanceof Mesh)) return
@@ -50,6 +50,18 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         assert.ok(distance >= .45 && distance <= 48)
       }
     }
+  }
+  if (spec.id === 'grasshopper') {
+    assert.ok(!canSeparate(spec.id) && !scene.getObjectByName('second-stage'))
+    const legs = scene.getObjectByName('test-article')!.children.filter(o => o.userData.articulation === 'fixed-leg')
+    assert.equal(legs.length, 4)
+    const pads = legs.map(leg => new Box3().setFromObject(leg, true))
+    assert.ok(pads.every(b => Math.abs(b.min.y) < .0001))
+    assert.ok(pads.every(b => Math.max(Math.abs(b.max.x),Math.abs(b.min.x)) > 6))
+    const engine = scene.getObjectByName('hopper-merlin')!
+    assert.ok(new Box3().setFromObject(engine, true).min.y > 1.24)
+    for (const name of ['hopper-tank','hopper-wordmark','double-bottle-rack','blue-support-cage','dark-nozzle-jacket','exposed-vertical-line']) assert.ok(scene.getObjectByName(name),name)
+    return
   }
   if (spec.id === 'falcon-1' || spec.id === 'falcon-1e') {
     const extended = spec.id === 'falcon-1e'

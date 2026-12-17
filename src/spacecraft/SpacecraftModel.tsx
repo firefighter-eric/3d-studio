@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useManagedGLTF } from '../components/useManagedGLTF'
-import { spacecraftSpec, type SpacecraftId } from './specs'
+import { canSeparate, spacecraftSpec, type SpacecraftId } from './specs'
 import { refineSpacecraftSurfaces } from './surfaces'
 import { instanceEngines } from './instances'
 
@@ -9,7 +9,7 @@ export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; s
   const model = useMemo(() => {
     const clone = scene.clone(true)
     clone.traverse(object => { if ('isMesh' in object) { object.castShadow = true; object.receiveShadow = true } })
-    if (separated) {
+    if (separated && canSeparate(id)) {
       if (id === 'starship') {
         clone.getObjectByName('hotstage')!.position.y += 5
         clone.getObjectByName('ship')!.position.y += 13

@@ -208,5 +208,19 @@
     "units": "metres",
     "sha256": "309994097b020448a7042f29c91ece2b44eee436a3b1e58b55945bf062b7c060",
     "builder": "Blender MCP"
+  },
+  "grasshopper": {
+    "bytes": 6166636,
+    "triangles": 258952,
+    "meshes": 130,
+    "hullTiles": 0,
+    "dimensions": [
+      12.62485151920917,
+      33.5,
+      12.624850981868613
+    ],
+    "units": "metres",
+    "sha256": "4b6e56b37d357b8b2fe45d9ab1df63e3854fa2b23db6fbf441d56c19e56f3d10",
+    "builder": "Blender MCP"
   }
 }

@@ -151,11 +151,22 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号空射龙飞船 Falcon 9 Air Dragon 空射龙飞船 五机演示 Stratolaunch 2011 空射演示'],
     source: 'https://nss.org/wp-content/uploads/Stratolaunch-PressKit-FAQ.pdf#page=8', sourceLabel: 'Stratolaunch · 2011 年飞船概念图',
   },
+  {
+    id: 'grasshopper', name: '蚱蜢试验箭', english: 'GRASSHOPPER',
+    configuration: '麦格雷戈 · 固定腿试验箭', height: 33.5, diameter: 3.66, fixed: true,
+    engines: '1 × Merlin 1D',
+    description: 'SpaceX 早期垂直起降试验箭，四条银色长腿连接蓝色开放桁架。',
+    detail: '由猎鹰一级改造，采用一台发动机。沿箭身下部的蓝色字标向下看，可以找到成对的深色气瓶、斜撑和阻尼筒。高度采用 SpaceX 2013 年 3 月试飞说明中的 33.5 米。腿架和外露管路按试验照片近似，未包含地面维护设施。',
+    features: ['固定式四腿支架', '蓝色桁架与双层气瓶', '单台梅林与深色喷管', '外露管线与顶部短杆'],
+    aliases: ['草蜢 蚱蜢 蚱蜢一号 Grasshopper 2013 McGregor VTVL 试验火箭 固定腿'],
+    source: 'https://www.youtube.com/watch?v=orUjSkc2pG0', sourceLabel: 'SpaceX · 2013 年 3 月多机位试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
 export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
+export const canSeparate = (id: SpacecraftId) => !('fixed' in spacecraftSpec(id))
 // GLBs retain metres. The studio uses a shared scale for the launch vehicles.
 export const SPACECRAFT_SCENE_SCALE = 0.08
