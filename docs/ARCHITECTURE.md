@@ -31,6 +31,7 @@ flowchart TD
 | 模块 | 责任与入口 |
 | --- | --- |
 | [src/main.tsx](../src/main.tsx)、[App.tsx](../src/App.tsx) | 挂载、导航、模型筛选、选择集合、场景新增实例、提示与页面标题 |
+| [data/navigation.ts](../src/data/navigation.ts)、[StudioNavigation.tsx](../src/components/StudioNavigation.tsx) | 栏目与详情路由、侧栏、快捷入口与窄屏抽屉 |
 | [data/catalog.ts](../src/data/catalog.ts) | `AssetId`、`ModelAsset`、基础场景、游戏引用、实例创建与保存 |
 | [data/model-library.ts](../src/data/model-library.ts) | 品牌 / 类型 / 来源、别名搜索、推荐顺序、筛选地址序列化 |
 | [pages/ModelLibrary.tsx](../src/pages/ModelLibrary.tsx) | 统一模型库、结果、卡片、多选与返回焦点 |
@@ -89,6 +90,7 @@ interface SceneInstance {
 | 状态 | 所属位置 | 生命周期 |
 | --- | --- | --- |
 | 当前页面、模型筛选 / 排序 | 地址 + App 状态 | 地址可刷新、复制和分享 |
+| 桌面侧栏和模型视图 | 组件状态 + localStorage | 浏览器偏好，独立于筛选地址 |
 | 模型选择、列表滚动与上次卡片 | App 状态 / ref | 当前页面会话；不跨刷新保存 |
 | 自动旋转、分级、详情构型 | 详情组件 | 退出详情后不作为作品设置保存 |
 | 已加入场景的实例 | App 状态 + localStorage | 同一浏览器、同一站点来源 |
@@ -100,6 +102,8 @@ interface SceneInstance {
 | 键 | 内容 |
 | --- | --- |
 | `form-space.scene-additions.v1` | 发射基地新增实例 |
+| `3d-studio:sidebar-collapsed:v1` | 桌面端是否折叠侧栏 |
+| `3d-studio:model-list:v1` | 是否使用模型列表视图 |
 | `form-space.starflight.records.v2` | 射击前五条记录 |
 | `form-space.starflight.preferences.v2` | 射击难度、声音、音乐和自动射击 |
 | `form-space.racing-settings.v1` | 赛车、难度、声音和自动油门 |
