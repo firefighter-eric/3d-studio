@@ -180,5 +180,19 @@
     "units": "metres",
     "sha256": "0fa0f64a6ec16b139d6790bd841404dcdedf300fa1681adb76b5927381f62759",
     "builder": "Blender MCP"
+  },
+  "falcon-9-air": {
+    "bytes": 6079508,
+    "triangles": 334902,
+    "meshes": 166,
+    "hullTiles": 0,
+    "dimensions": [
+      12.915252685546875,
+      36.599998474121094,
+      4.566833734512329
+    ],
+    "units": "metres",
+    "sha256": "46639e7b632e3a7be39a952b52601b7989314c153abf0d1ccfd82e1268a71353",
+    "builder": "Blender MCP"
   }
 }

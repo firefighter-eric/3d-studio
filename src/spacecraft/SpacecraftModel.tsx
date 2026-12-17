@@ -23,7 +23,8 @@ export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; s
           clone.getObjectByName('side-booster-left')!.position.x -= 6
           clone.getObjectByName('side-booster-right')!.position.x += 6
         }
-        const scale = spacecraftSpec(id).height / 70
+        // Give the short air-launch vehicle's upper bell enough clearance.
+        const scale = id === 'falcon-9-air' ? .9 : spacecraftSpec(id).height / 70
         clone.getObjectByName('second-stage')!.position.y += 6 * scale
         for (const [name, x] of [['fairing-left', 4.5], ['fairing-right', -4.5]] as const) {
           const fairing = clone.getObjectByName(name)!
