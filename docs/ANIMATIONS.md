@@ -61,20 +61,14 @@
 
 ### 重新渲染 MP4
 
-先按 [开发指南](DEVELOPMENT.md) 准备 Chrome、Playwright 与 ffmpeg。只改镜头 / 轨迹时无需重新导出模型；修改了航天几何才先重建对应 GLB。
+先按 [开发指南](DEVELOPMENT.md) 准备 Chrome 与 ffmpeg。只改镜头 / 轨迹时无需重新导出模型；修改了航天几何才先重建对应 GLB。
 
 ```sh
 npm run models:spacecraft -- falcon-heavy
-npm run dev
-```
-
-在另一个终端执行：
-
-```sh
 npm run film:falcon-heavy
 ```
 
-脚本访问开发服务 `/?render=falcon-heavy#animations/falcon-heavy-recovery`，等待模型与字体就绪，按 `frame / 30` 采样 1,680 帧，将 PNG 流交给 ffmpeg，以 H.264 / yuv420p 编码并启用 faststart。视频先写临时 `.partial.mp4`，编码结束后替换最终文件。该接口受 `import.meta.env.DEV` 限制，不在生产网页开放。
+在本机已登录的 Google Chrome 中打开终端显示的本地地址，点击「开始渲染」，输出完成前保留此页。脚本通过仅绑定回环地址的 Vite 启动页访问开发服务 `/?render=falcon-heavy#animations/falcon-heavy-recovery`，等待模型与字体就绪，按 `frame / 30` 采样 1,680 帧，将 PNG 流交给 ffmpeg，以 H.264 / yuv420p 编码并启用 faststart。视频先写临时 `.partial.mp4`，编码结束后替换最终文件。该接口受 `import.meta.env.DEV` 限制，不在生产网页开放。
 
 MP4 输出到本地 `output/videos/`；海报与制作清单保留在 [public/videos](../public/videos)：
 
@@ -84,7 +78,7 @@ MP4 输出到本地 `output/videos/`；海报与制作清单保留在 [public/vi
 | [falcon-heavy-dual-landing.jpg](../public/videos/falcon-heavy-dual-landing.jpg) | 45.2 秒画面，去除字幕的海报 |
 | [falcon-heavy-dual-landing.json](../public/videos/falcon-heavy-dual-landing.json) | 本地成片路径、`local-only` 分发标记、时长、分辨率、帧数、来源、字节数及视频 / 模型 / 渲染源指纹 |
 
-`PLAYWRIGHT_MODULE` 可指定模块入口；`FALCON_FILM_ORIGIN` 覆盖开发地址；`FFMPEG_PATH` 指定编码器。不要把生产预览地址作为导出服务，也不要在渲染过程中修改相应源码触发热更新。
+渲染工具独占本地端口 5194，编码器可通过 `FFMPEG_PATH` 指定。录制前后会核对模型与渲染源码指纹。
 
 MP4 与临时 `.partial.mp4` 都保存在 `output/videos/`，不会复制到 `dist/`。`.gitignore` 和 `.vercelignore` 同时忽略 `output/` 与 `*.mp4`；网页不显示 MP4 播放或下载入口。清单记录的 `file` 是仓库根目录下的本地路径，不是网站 URL。
 

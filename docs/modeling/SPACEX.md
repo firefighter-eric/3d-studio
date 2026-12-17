@@ -24,3 +24,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 [查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9) · [SpaceX 分段图与尺寸](https://www.spacex.com/vehicles/falcon-9/) · [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf)
 
 选取白色、未明显熏黑的标准整流罩构型。整箭高 70 米，箭体直径 3.7 米，双瓣整流罩长 13.1 米、直径 5.2 米。按官方一级、级间段、二级与整流罩视图对照黑色涂层边界、收拢腿轮廓、整流罩肩线和侧向走线。涂装按圆柱面构造。一级喷口按中心一台、周边八台排列，可独立摆动。整流罩加强筋、铰链、阀门和支撑件按照片估计。
+
+## 猎鹰重型 Block 5
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-heavy) · [SpaceX 一级、级间和整流罩参考](https://www.spacex.com/vehicles/falcon-heavy/) · [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf) · [双芯回收短片](../ANIMATIONS.md)
+
+采用 70 米标准整流罩构型。三根直径 3.7 米的芯级相距 4.25 米，对应 12.2 米的公称箭体总宽。含收拢机构的模型包围盒约 12.67 米。侧芯的白色鼻锥与中芯黑色级间段分开制作。按一级正面、级间近景与底视对照 27 台发动机、栅格翼和连接处。两个上连接点靠近鼻锥底座，底部双耳座位于发动机承力结构上。侧芯顶点高度沿用回收场景的 47.8 米，鼻锥曲率、卡销尺寸、连杆和标识取自可见轮廓估算。
+
+同机位灰模检查收拢间隙，另用交付模型逐个转动 12 条着陆腿，核对脚垫展开后与动画停机坪对齐。外观按回收演示配置，实际飞行的着陆装备及涂装有所不同。

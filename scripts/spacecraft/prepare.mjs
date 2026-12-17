@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import { SPACECRAFT } from '../../src/spacecraft/specs.ts'
 
 export const recipes = {
+  'falcon-heavy': ['falcon', 'heavy', 'falcon_heavy'],
   'falcon-9': ['falcon', 'falcon9'],
 }
 

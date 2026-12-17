@@ -3,8 +3,8 @@ export const SPACECRAFT = [
     id: 'falcon-heavy', name: '猎鹰重型', english: 'FALCON HEAVY / BLOCK 5',
     configuration: '三芯组合 · 双侧助推器', height: 70, diameter: 3.7,
     engines: '27 × Merlin 1D + 1 × MVac',
-    description: '三芯并肩，两枚归来。',
-    detail: '复用猎鹰 9 号的箭体与 Merlin 发动机建模，组合中央芯级和两枚带整流鼻锥的侧助推器。保留双瓣整流罩、27 台一级发动机、12 片栅格翼、12 条可展开着陆腿，以及侧芯连接和分离机构。',
+    description: '三芯并联，两枚侧助推器可独立分离。',
+    detail: '三根直径 3.7 米的芯级并排安装。侧芯顶部是白色鼻锥，中央芯级上方为黑色级间段、二级和标准整流罩。分级展开后可查看上下连接座，每枚一级均有四片栅格翼和四条可展开着陆腿。',
     features: ['三芯与侧助推器独立分离', '27 台 Merlin 1D 与真空发动机', '侧芯鼻锥与连接支架', '铰接栅格翼与着陆腿'],
     source: 'https://www.spacex.com/vehicles/falcon-heavy/', sourceLabel: 'SpaceX · Falcon Heavy',
   },
@@ -31,7 +31,7 @@ export const SPACECRAFT = [
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
-export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins'
+export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
 // GLBs retain metres. The studio uses a shared scale for both scene instances.
