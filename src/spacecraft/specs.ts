@@ -71,6 +71,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号初代 Falcon 9 v1.0 F9 v1.0 COTS 2 C2+ Dragon 1 龙飞船'],
     source: 'https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf', sourceLabel: 'SpaceX · NASA 收录 COTS 2 任务手册',
   },
+  {
+    id: 'falcon-9-v1-1', name: '猎鹰 9 号 v1.1', english: 'FALCON 9 v1.1 / CASSIOPE',
+    configuration: '2013 · CASSIOPE 首飞', height: 68.4, diameter: 3.66,
+    engines: '9 × Merlin 1D + 1 × Merlin Vacuum',
+    description: '加长箭体与环形九机布局，配首飞任务整流罩。',
+    detail: '2013 年 9 月，升级型猎鹰 9 号从范登堡升空。一级的八台外围发动机环绕一台中央发动机，取代上一版的方阵。首飞时没有安装着陆腿和栅格翼。上面级可见白色级间段、任务标识和两瓣整流罩。',
+    features: ['Octaweb 环形机架', '早期尾裙与圆角检修盖', 'CASSIOPE 任务图案', '双瓣整流罩与分离锁扣'],
+    aliases: ['猎鹰九号升级型 Falcon 9 v1.1 F9 v1.1 CASSIOPE Octaweb 范登堡'],
+    source: 'https://spacex.com.pl/files/2017-10/cassiope.pdf#page=8', sourceLabel: 'SpaceX · 2013 年升级型首飞手册',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

@@ -270,7 +270,7 @@ def booster(parent, side=False, heavy=False):
     return first
 
 
-def payload_shell(parent, profile, thickness, split=0, paint="enamel"):
+def payload_shell(parent, profile, thickness, split=0, paint="enamel", locks=18):
     """Split at X=0. Skin normals and circumferential stiffeners face the open side too."""
     for i, part in enumerate(("left", "right")):
         s = skin()
@@ -308,19 +308,20 @@ def payload_shell(parent, profile, thickness, split=0, paint="enamel"):
             tube(s, "ivory", [radial(a, r - thickness, z) for r, z in rib_path], thickness * 0.52, 6)
         scale = (top - lo) / 13.1
         for a in (arc[0] + 0.023, arc[1] - 0.023):
-            for j in range(18):
-                z = lo + scale * (0.18 + j * 0.67)
+            for j in range(locks):
+                z = lo + scale * (0.18 + j * (0.67 * 17 / (locks - 1)))
                 for (r1, z1), (r2, z2) in zip(profile, profile[1:]):
                     if z1 <= z < z2:
                         r = r1 + (z - z1) / (z2 - z1) * (r2 - r1)
                         plate(s, "ivory", a, r, z, 0.06 * scale, 0.14 * scale, 0.038 * scale, 0.008 * scale)
                         bolt(s, "titanium", a, r + 0.018 * scale, z, 0.013 * scale, 0.006 * scale)
                         break
-        finish(s, "fairing-" + part, parent)
+        finish(s, "fairing-" + part, parent, seamStations=locks)
 
 
-def upper_stage(parent):
-    upper = node("second-stage", parent)
+def upper_stage(parent, offset=0, radius=1.85, locks=18):
+    upper = node("second-stage", parent, (0, 0, offset))
+    upper.scale.x = upper.scale.y = radius / 1.85
     s = skin()
     turn(s, "ivory", [(0.43, 47.16), (0.87, 47.235), (1.38, 47.42), (1.83, 47.7)], 144)
     drum(s, "ceramic-white", 1.85, 47.395, 56.83, 192, bevel=0.03)
@@ -342,13 +343,21 @@ def upper_stage(parent):
     finish(s, "upper-tank-and-payload-adapter", upper)
     merlin(node("merlin-vacuum", upper, (0, 0, 43.78)), vacuum=True)
     # 13.1 m standard fairing. Tangent shoulder, constant barrel, rounded ogive.
-    profile = [(1.85, 56.9), (1.889, 56.95), (2.571, 58.12), (2.595, 58.176), (2.6, 58.238), (2.6, 64.85)]
+    profile = [
+        (radius, 56.9),
+        (radius + 0.039, 56.95),
+        (2.571, 58.12),
+        (2.595, 58.176),
+        (2.6, 58.238),
+        (2.6, 64.85),
+    ]
     for t in circle(0, pi / 2, 48)[1:]:
         profile.append((2.6 * cos(t) * (1 - 0.21 * sin(t) ** 2), 64.85 + 5.15 * sin(t)))
-    payload_shell(parent, profile, 0.058)
+    payload_shell(parent, profile, 0.058, locks=locks)
     # Keep the service ports attached to each petal during inspection.
     for obj in parent.children:
         if obj["part"].startswith("fairing-"):
+            obj.location.z = offset
             ports = skin()
             sign = 1 if obj["part"] == "fairing-left" else -1
             for a in (0.41 * sign, pi - 0.41 * sign):

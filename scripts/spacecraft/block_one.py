@@ -1,14 +1,5 @@
 """COTS 2 stack. Match the photographed fairings, stage breaks and 2012 paint."""
 
-finishes.update(
-    {
-        "blizzard": ("f5f6f6", 0.12, 0.62),
-        "early-blue": ("265c9a", 0.18, 0.33),
-        "falcon-red": ("982e2b", 0.22, 0.39),
-        "nozzle-cloth": ("666567", 0.52, 0.57),
-    }
-)
-
 
 def cots_engines(parent):
     master = node("square-merlin", parent)
@@ -74,85 +65,6 @@ def cots_engines(parent):
     for j in range(60):
         bolt(s, "titanium", tau * j / 60, 1.834, 3.922, 0.011, 0.006)
     finish(s, "square-thrust-fairings", parent)
-
-
-def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red"):
-    # Outlines of the early FALCON stencil and its stylised swept bird.
-    glyphs.update(
-        {
-            "L": [[(0, 1), (0.199, 1), (0.199, 0.2), (1, 0.2), (1, 0), (0, 0)]],
-            "O": [
-                [((1 + cos(t)) / 2, (1 + sin(t)) / 2) for t in circle(0, tau, 32)[:-1]],
-                [(0.5 + 0.311 * cos(t), 0.5 + 0.335 * sin(t)) for t in circle(0, tau, 24)[:-1]],
-            ],
-            "N": [
-                [
-                    (0, 0),
-                    (0, 1),
-                    (0.215, 1),
-                    (0.803, 0.326),
-                    (0.803, 1),
-                    (1, 1),
-                    (1, 0),
-                    (0.787, 0),
-                    (0.193, 0.68),
-                    (0.193, 0),
-                ]
-            ],
-        }
-    )
-    decal(
-        ink,
-        colour,
-        a,
-        r,
-        z,
-        [
-            (-1.154, 0.884),
-            (-0.519, 0.537),
-            (-0.05, 0.421),
-            (0.39, 0.449),
-            (0.834, 0.327),
-            (0.994, 0.177),
-            (0.83, 0.236),
-            (0.59, 0.236),
-            (0.515, 0.181),
-            (0.548, 0.288),
-            (0.26, 0.334),
-            (-0.004, 0.323),
-            (-0.31, 0.39),
-            (-0.064, 0.26),
-            (-0.473, 0.358),
-            (-0.806, 0.565),
-            (-0.54, 0.562),
-            (-0.901, 0.71),
-        ],
-    )
-    # Early vehicle stencil has a complete left diagonal, unlike the SpaceX A.
-    letter_a = [
-        [(0, 0), (0.392, 1), (0.608, 1), (1, 0), (0.782, 0), (0.5, 0.747), (0.218, 0)],
-        [(0.205, 0.24), (0.795, 0.24), (0.728, 0.409), (0.272, 0.409)],
-    ]
-    for i, ch in enumerate("FALCON"):
-        for j, path in enumerate(letter_a if ch == "A" else glyphs[ch]):
-            decal(
-                ink,
-                ink_base if ch == "O" and j else "carbon",
-                a,
-                r + 0.003 * j,
-                z - 0.254,
-                [((x - 0.5) * 0.239 + (i - 2.5) * 0.404, y * 0.208) for x, y in path],
-            )
-    for j, path in enumerate(glyphs["9"]):
-        decal(
-            ink,
-            ink_base if j else "navy",
-            a,
-            r + 0.003 * j,
-            z - 1.007,
-            [((x - 0.5) * 0.506, y * 0.535) for x, y in path],
-        )
-    flag(ink, a, r, z - 1.811, 1.564)
 
 
 def cots_booster(root):
