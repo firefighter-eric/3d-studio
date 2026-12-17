@@ -51,6 +51,17 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       }
     }
   }
+  if (spec.id === 'falcon-1') {
+    const first = scene.getObjectByName('first-stage')!
+    const upper = scene.getObjectByName('second-stage')!
+    assert.ok(first.getObjectByName('merlin-1c') && upper.getObjectByName('kestrel'))
+    assert.ok(first.getObjectByName('composite-interstage'))
+    assert.ok(!first.getObjectByName('landing-leg-1'))
+    for (const petal of ['fairing-left','fairing-right']) assert.ok(scene.getObjectByName(petal))
+    assert.ok(new Box3().setFromObject(first, true).max.y < 16.2)
+    assert.ok(Math.abs(new Box3().setFromObject(scene, true).max.y - 21.3) < .001)
+    return
+  }
   if (spec.id === 'falcon-9') {
     assert.ok(Math.abs(bounds.getSize(new Vector3()).x - 5.2) < .01, 'Standard payload shell diameter')
     const fairing = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)

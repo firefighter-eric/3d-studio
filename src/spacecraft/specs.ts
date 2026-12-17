@@ -6,6 +6,7 @@ export const SPACECRAFT = [
     description: '三芯并联，两枚侧助推器可独立分离。',
     detail: '三根直径 3.7 米的芯级并排安装。侧芯顶部是白色鼻锥，中央芯级上方为黑色级间段、二级和标准整流罩。分级展开后可查看上下连接座，每枚一级均有四片栅格翼和四条可展开着陆腿。',
     features: ['三芯与侧助推器独立分离', '27 台 Merlin 1D 与真空发动机', '侧芯鼻锥与连接支架', '铰接栅格翼与着陆腿'],
+    aliases: ['重型猎鹰 猎鹰重型 Falcon Heavy FH 双助推器 双芯回收'],
     source: 'https://www.spacex.com/vehicles/falcon-heavy/', sourceLabel: 'SpaceX · Falcon Heavy',
   },
   {
@@ -15,6 +16,7 @@ export const SPACECRAFT = [
     description: 'Block 5 可回收一级，搭载标准双瓣整流罩。',
     detail: '整箭高 70 米。展开级段可以看到直径 5.2 米的整流罩内侧、载荷适配器和真空发动机。黑色级间段下方是四片可回收一级使用的栅格翼。',
     features: ['Octaweb 九机布局与泵体管线', '镂空栅格翼与铰链', '着陆腿伸缩支柱', '双瓣整流罩与内部加强筋'],
+    aliases: ['猎鹰9号 Falcon 9'],
     source: 'https://www.spacex.com/vehicles/falcon-9/',
     sourceLabel: 'SpaceX · Falcon 9',
   },
@@ -25,14 +27,25 @@ export const SPACECRAFT = [
     description: '四片助推器栅格翼，独立热分级环。',
     detail: '按 52 米星舰和 72 米超级重型的组合重建。迎风面铺设六边形隔热瓦，背风面可见不锈钢环缝、推进剂管线和前襟翼护罩。展开后可观察热分级环的通风孔及飞船下方两种尺寸的喷口。',
     features: ['逐片隔热瓦与拉丝钢面', '33 + 6 台发动机与独立摆动支点', '通风热分级环与捕获支点', '栅格翼执行机构与襟翼铰链'],
+    aliases: ['星舰 超级重型 Starship Super Heavy'],
     source: 'https://www.spacex.com/vehicles/starship/',
     sourceLabel: 'SpaceX · Starship',
+  },
+  {
+    id: 'falcon-1', name: '猎鹰 1 号', english: 'FALCON 1 / FLIGHT 4',
+    configuration: '2008 · 第四次飞行', height: 21.3, diameter: 1.68,
+    engines: '1 × Merlin 1C + 1 × Kestrel',
+    description: '单台梅林发动机与黑色级间段。',
+    detail: '参考第四次飞行的外观，一级下方露出单台梅林发动机。展开后可看到黑色级间段内的穹顶、二级 Kestrel 喷口与载荷适配器。箭体颜色随地面准备和飞行时的结霜状态而变化。',
+    features: ['单台 Merlin 1C 与外露管线', '复合材料级间段', 'Kestrel 二级喷口', '双瓣小型整流罩'],
+    aliases: ['Falcon I 猎鹰一号 猎鹰1号 猎鹰一 RatSat Omelek'],
+    source: 'https://www.nasa.gov/wp-content/uploads/2025/04/expansion-wff-launch-range-final-ea-fonsi.pdf#page=71', sourceLabel: 'NASA · Wallops 公开资料',
   },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
-export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring'
+export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
-// GLBs retain metres. The studio uses a shared scale for both scene instances.
+// GLBs retain metres. The studio uses a shared scale for the launch vehicles.
 export const SPACECRAFT_SCENE_SCALE = 0.08
