@@ -14,11 +14,14 @@ def hatch(s, a, z, w, h, radius=1.85, paint="ivory"):
     plate(s, "seam", a, radius + 0.013, z, w * 0.28, 0.036, 0.012)
 
 
-def landing(parent, i, a):
+def landing(parent, i, a, heavy=False):
     leg = node(
         "landing-leg-" + str(i), parent, radial(a, 1.84, 3.4), a, articulation="landing-leg", azimuth=a
     )
     s = skin()
+    if heavy:
+        # Leave clearance between adjacent folded hinge barrels on the three-core stack.
+        leg.scale.x = 0.81
     # Twin convex cheeks fold onto a cylindrical tank. The top is a rounded shoe.
     sections = [
         (-0.43, 0.85, 0.19),
@@ -64,6 +67,21 @@ def landing(parent, i, a):
     tube(s, "carbon-satin", [(0, -0.031 - d, z) for z, w, d in sections], 0.035, 12)
     box(s, "carbon-satin", (0, -0.24, 7.48), (0.48, 0.29, 0.31), bevel=0.11)
     box(s, "ceramic-black", (0, -0.28, 7.63), (0.36, 0.27, 0.22), bevel=0.078)
+    if heavy:
+        # The deployed shoe is horizontal at the film's 2.22 radian stop.
+        stop = 2.22
+        for height, thickness, width, paint in (
+            (0.088, 0.10, 0.60, "carbon-satin"),
+            (0.019, 0.038, 0.56, "ceramic-black"),
+        ):
+            box(
+                s,
+                paint,
+                (0, -0.415 + height * sin(stop), 7.74 + height * cos(stop)),
+                (width, 0.39, thickness),
+                bevel=0.015,
+                tilt=pi - stop,
+            )
     finish(s, "folded-carbon-shell", leg)
     brace = node("leg-brace-" + str(i), parent, radial(a, 2.02, 7.5), a, articulation="leg-brace", azimuth=a)
     brace.scale.z = 2.1
@@ -163,7 +181,7 @@ def booster(parent, side=False, heavy=False):
     end = 42.64 if side else 47.38
     turn(
         s,
-        "carbon",
+        "enamel" if side else "carbon",
         [
             (1.855, 40.644),
             (1.855, end - 0.018),
@@ -176,14 +194,15 @@ def booster(parent, side=False, heavy=False):
     )
     turn(s, "ivory", [(0, 41.84), (0.58, 41.8), (1.17, 41.57), (1.52, 41.19), (1.774, 40.7)][::-1], 112)
     ring(s, "carbon-satin", 1.85, 40.66, 0.033, 144)
-    band(s, "carbon-satin", 1.857, end - 0.094, 0.18, 160)
+    band(s, "ivory" if side else "carbon-satin", 1.857, end - 0.094, 0.18, 160)
     for i in range(24):
         a = tau * i / 24
         plate(s, "ceramic-black", a, 1.776, (end + 40.75) / 2, 0.05, end - 40.84, 0.04)
         if not side:
             plate(s, "carbon-satin", a, 1.858, end - 0.19, 0.061, 0.34, 0.026, 0.009)
             bolt(s, "titanium", a, 1.86, end - 0.069, 0.019, 0.023)
-    for a in (pi * 0.5, pi * 1.5):
+    spines = (0, pi) if side else (pi * 0.5, pi * 1.5)
+    for a in spines:
         # Conduit spine and scalloped run-outs over the tank.
         rows = []
         for z, w, d in (
@@ -214,11 +233,13 @@ def booster(parent, side=False, heavy=False):
         plate(s, "carbon", a, 1.887, 40.69, 0.47, 0.86, 0.201, 0.062)
         plate(s, "carbon-satin", a, 1.884, 3.42, 1.01, 0.89, 0.24, 0.085)
         grid(first, i + 1, a, 40.88 if not side else 40.5)
-        landing(first, i + 1, a)
+        landing(first, i + 1, a, heavy)
     finish(s, "block-5-tanks-and-skirt", first)
     ink = skin()
-    for a in (0, pi):
+    for a in (parent["side"] * pi / 2,) if side else (0, pi):
         spacex(ink, a, 1.857, 25.01, 1.168)
+        if side:
+            continue
         flag(ink, a, 1.858, 36.72, 1.97)
         # Red swept crest above the small flight-family stencil.
         decal(

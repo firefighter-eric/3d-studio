@@ -95,7 +95,7 @@ Apple 与部分 DJI 模型来自品牌公开展示资源，版权及商标归各
 
 ### SpaceX
 
-猎鹰 9 号采用 [Blender MCP](../scripts/spacecraft/) 制作，保留独立的两级、整流罩、活动部件支点与共享发动机网格。猎鹰重型和星舰仍使用 [Three.js 生成器](../src/spacecraft/build.ts)。制作步骤、构型和局部近似范围见 [SpaceX 建模记录](modeling/SPACEX.md)。
+猎鹰 9 号与猎鹰重型采用 [Blender MCP](../scripts/spacecraft/) 制作，保留独立的两级、整流罩、活动部件支点与共享发动机网格。星舰仍使用 [Three.js 生成器](../src/spacecraft/build.ts)。制作步骤、构型和局部近似范围见 [SpaceX 建模记录](modeling/SPACEX.md)。
 
 下表为本次清单快照，精确数值以后续生成结果为准：
 
@@ -103,9 +103,9 @@ Apple 与部分 DJI 模型来自品牌公开展示资源，版权及商标归各
 | --- | --- | ---: | ---: |
 | Falcon 9 Block 5 | 70 m；9 台 Merlin 1D + 1 台 MVac | 421,460 | 5.34 MiB |
 | Starship / Super Heavy | 52 m + 72 m；33 台助推器发动机 + 6 台上面级发动机 | 1,155,288 | 8.70 MiB |
-| Falcon Heavy | 70 m 三芯组合；27 台 Merlin 1D + 1 台 MVac | 733,214 | 2.80 MiB |
+| Falcon Heavy | 70 m 三芯组合；27 台 Merlin 1D + 1 台 MVac | 1,057,984 | 7.05 MiB |
 
-猎鹰重型在原版猎鹰 9 号箭体和发动机基础上，新增侧芯鼻锥、连接支架、独立分离结构，共 12 片栅格翼和 12 条可展开着陆腿。星舰包含逐片隔热瓦、焊缝、襟翼和捕获支点。发动机泵体、管路、螺栓等是公开参考基础上的视觉近似，非特定飞行器的工程 CAD。
+猎鹰重型在侧芯上配备了白色鼻锥和分离耳座，在中芯上保留两组连接支架，共 12 片栅格翼和 12 条可展开着陆腿。星舰包含逐片隔热瓦、焊缝、襟翼和捕获支点。发动机泵体、管路、螺栓等是公开参考基础上的视觉近似，非特定飞行器的工程 CAD。
 
 参考记录：[Falcon 9](https://www.spacex.com/vehicles/falcon-9/)、[Falcon Heavy](https://www.spacex.com/vehicles/falcon-heavy/)、[Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf)、[Starship](https://www.spacex.com/vehicles/starship/)。模型范围和采用构型由本项目规格固定，不随网页更新自动变化。修改 `falcon-heavy.glb` 后须按 [动画指南](ANIMATIONS.md) 重建相关短片。
 

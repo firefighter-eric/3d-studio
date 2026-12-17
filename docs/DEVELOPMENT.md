@@ -68,16 +68,18 @@ curl -i -H 'Accept: text/x-vite-ping' http://127.0.0.1:5180/
 
 ### Chrome 与 Playwright
 
-预览 / 视频脚本需要本机 Google Chrome，以及可导入的 Playwright 模块；Playwright 当前不是仓库 npm 依赖。已有环境可以设置 `PLAYWRIGHT_MODULE` 为模块入口绝对路径。若需独立工具目录，可在仓库外安装：
+旧版产品缩略图脚本需要本机 Google Chrome，以及可导入的 Playwright 模块；Playwright 当前不是仓库 npm 依赖。已有环境可以设置 `PLAYWRIGHT_MODULE` 为模块入口绝对路径。若需独立工具目录，可在仓库外安装：
 
 ```sh
 npm install --prefix /tmp/3d-studio-tools playwright
 export PLAYWRIGHT_MODULE=/tmp/3d-studio-tools/node_modules/playwright/index.mjs
 ```
 
-安装 Playwright 不等于安装 Google Chrome；这些脚本用 `channel: 'chrome'`。NVIDIA、主机和视频脚本当前带 macOS Metal / ANGLE 启动参数，跨平台制作需先调整并验证浏览器启动配置，不能宣称在所有操作系统已验证。
+安装 Playwright 不等于安装 Google Chrome；这些脚本用 `channel: 'chrome'`。NVIDIA 和主机预览脚本当前带 macOS Metal / ANGLE 启动参数，跨平台制作需先调整并验证浏览器启动配置，不能宣称在所有操作系统已验证。
 
-先在一个终端启动 `npm run dev`，另一个终端运行预览或视频命令。导出过程中不要修改对应渲染源文件，以免 Vite 热更新造成前后帧不一致。仅视频脚本还支持自动查找宿主机 Codex 的 Playwright；其他预览脚本需要模块可导入或显式指定。
+先在一个终端启动 `npm run dev`，另一个终端运行预览命令。
+
+[猎鹰重型短片](ANIMATIONS.md)单独启动本地服务，在本机已登录的 Chrome 中打开终端给出的页面并点击开始渲染。此命令只需 Node、项目依赖、Chrome 和 ffmpeg。
 
 ### 制作期环境变量
 
@@ -85,12 +87,11 @@ export PLAYWRIGHT_MODULE=/tmp/3d-studio-tools/node_modules/playwright/index.mjs
 
 | 变量 | 用途 / 默认值 |
 | --- | --- |
-| `PLAYWRIGHT_MODULE` | 预览 / 视频脚本所用 Playwright 模块入口 |
+| `PLAYWRIGHT_MODULE` | 产品预览脚本所用 Playwright 模块入口 |
 | `DJI_SOURCE_CACHE` | DJI 原始文件缓存；默认系统临时目录下 `3d-studio-dji-sources` |
 | `DJI_PREVIEW_ORIGIN` | DJI 渲染服务，默认 `http://localhost:5180` |
 | `NVIDIA_PREVIEW_ORIGIN` | NVIDIA 渲染服务，同上 |
 | `CONSOLE_PREVIEW_ORIGIN` | 主机渲染服务，同上，变量名是单数 `CONSOLE` |
-| `FALCON_FILM_ORIGIN` | 视频渲染的开发服务，同上；预览生产包没有导出接口 |
 | `FFMPEG_PATH` | 视频编码器，默认从 PATH 查找 `ffmpeg` |
 
 ## 常见问题

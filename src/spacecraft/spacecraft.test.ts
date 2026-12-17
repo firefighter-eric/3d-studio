@@ -9,6 +9,7 @@ import { SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftShot } from './views'
+import { LEG_ANGLE, PAD_TOP, REST_HEIGHT } from '../animation/falcon-heavy/mission'
 import { instanceEngines } from './instances'
 
 for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
@@ -83,11 +84,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.equal(articulations['landing-leg'], 4)
       assert.equal(articulations['grid-fin'], 4)
       assert.equal(articulations['leg-brace'], 4)
+      core.traverse(leg => {
+        if (leg.userData.articulation !== 'landing-leg') return
+        const folded = new Box3().setFromObject(leg, true)
+        assert.ok(Math.max(core.position.x - folded.min.x, folded.max.x - core.position.x) < 2.11,
+          'Folded hardware needs clearance between adjacent cores')
+        const rotation = leg.quaternion.clone()
+        leg.rotation.set(LEG_ANGLE, leg.userData.azimuth, 0, 'YXZ')
+        const deployed = new Box3().setFromObject(leg, true)
+        assert.ok(Math.abs(deployed.min.y + REST_HEIGHT - PAD_TOP) < .001, 'Each landing shoe meets the pad')
+        leg.quaternion.copy(rotation)
+      })
     }
     assert.ok(cores[0].getObjectByName('merlin-vacuum'))
     assert.ok(!cores[1].getObjectByName('merlin-vacuum'), 'Side boosters carry nosecones, not an upper stage')
     assert.equal(cores[1].userData.heightMetres, 47.8)
     assert.equal(cores[1].position.x, -cores[2].position.x)
+    assert.ok(Math.abs(cores[2].position.x - cores[1].position.x + spec.diameter - 12.2) < .001)
+    for (const [index, label] of ['left','right'].entries()) {
+      const side = cores[index + 1]
+      const bounds = new Box3().setFromObject(side, true)
+      assert.ok(Math.abs(bounds.max.y - side.userData.heightMetres) < .001)
+      for (const part of ['nosecone', 'release-lug']) assert.ok(side.getObjectByName(part + '-' + label))
+      assert.ok(cores[0].getObjectByName('side-attachments-' + label))
+    }
   } else {
     for (const name of ['booster', 'hotstage', 'ship', 'heat-shield']) assert.ok(scene.getObjectByName(name), name)
     assert.equal(scene.getObjectByName('raptor-booster')!.children.length, 33)
