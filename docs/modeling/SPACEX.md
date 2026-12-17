@@ -120,3 +120,11 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 按 2005 年图最右列建模，和 S5 共用 53 米主芯、33 米侧芯鼻锥高度及 5.2 米罩径。两枚侧芯都带独立的方形承力架与四个角部托座。比较同角度的正投影、金属反射与底部近景，侧芯的四个空位在 S9 上各增加喷口，三组共 27 台。分级后可以从两端检查接合面。
 
 原图记录的是未飞行方案。喷管外观、方阵间距、铰接细部、侧向连接件、内部加强件和色泽均为推测。它与后来的可回收猎鹰重型是两个单独的模型。
+
+## 猎鹰 9 号空射型 · 2012 年四机方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9-air) · [Stratolaunch 2011 年发布说明第 3–4 页](https://nss.org/wp-content/uploads/Stratolaunch-PressKit-FAQ.pdf#page=3) · [2012 年 1 月访谈及 7 日更正](https://web.archive.org/web/20120111122910/http://michaelbelfiore.com/2012/01/stratolaunch-worlds-biggest-airplane-to-launch-spaceships.html#comment-3370) · [Spaceflight Now · 挂载与释放示意图](https://www.spaceflightnow.com/news/n1112/13stratolaunch/)
+
+Stratolaunch 发布资料第 3 页给出全长约 120 英尺，按 36.6 米展示。第 4 页的载机腹部视图用于核对扩径整流罩、深色环带、纵向盖板与白色后掠翼。字标用曲面矢量重新绘制，随各自罩瓣分离。2012 年 1 月 5 日访谈中称 Falcon 4。作者在 1 月 7 日经 Gary Wentz 确认后，将文中的发动机型号更正为 Merlin 1D，本模型采用该版四机配置。
+
+这是未投入飞行的外观重建，只展示火箭。箭体直径 3.66 米沿用同代猎鹰的公称外径。翼型、翼展、挂点、二级与喷口排布无法从原图精确测量。横置侧视和斜下视比对发布图，再以灰模、挂点和喷口特写检查曲面及分离间隙。

@@ -131,6 +131,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号S9 猎鹰 9 S9 Falcon 9 S9 9-S9 S9 方案 九机侧芯'],
     source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年猎鹰家族图存档',
   },
+  {
+    id: 'falcon-9-air', name: '猎鹰 9 号 · 空射型', english: 'FALCON 9 AIR / FALCON 4',
+    configuration: '2012 年四机方案 · 未飞行', height: 36.6, diameter: 3.66,
+    engines: '4 × Merlin 1D + 1 × 真空型 Merlin',
+    description: '为 Stratolaunch 载机设计的空射方案，采用后掠翼与四机布局。',
+    detail: '2012 年初，团队将空射火箭的一级改为四台梅林。这里以当时的访谈和早期发布图为依据，保留翼面、深色纵向走线罩和带旧标识的双瓣整流罩。全长按约 120 英尺换算。翼展、挂点和二级内部为外观推测，仅展示火箭本体。',
+    features: ['历史方案 · 未飞行', '后掠翼与背部挂点', '四台梅林与独立支架', 'Stratolaunch 早期标识'],
+    aliases: ['猎鹰九号空射 空射型 四机方案 猎鹰四号 猎鹰 4 Falcon 4 Falcon 9 Air F9A Stratolaunch 分层发射'],
+    source: 'https://nss.org/wp-content/uploads/Stratolaunch-PressKit-FAQ.pdf#page=4', sourceLabel: 'Stratolaunch · 原始挂载示意图',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

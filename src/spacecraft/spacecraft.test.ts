@@ -146,6 +146,22 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
     const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
     assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
+  } else if (spec.id === 'falcon-9-air') {
+    const first = scene.getObjectByName('first-stage')!
+    const upper = scene.getObjectByName('second-stage')!
+    const array = first.getObjectByName('merlin-1d')!
+    assert.equal(array.children.length, 4)
+    assert.ok(array.children.every(e => e.position.length() > .9))
+    const wings = ['port-wing', 'starboard-wing'].map(n => new Box3().setFromObject(first.getObjectByName(n)!, true))
+    assert.ok(wings[0].max.x < 0 && wings[1].min.x > 0)
+    assert.ok(Math.abs(wings[0].min.x + wings[1].max.x) < .001 && wings[1].max.x > 6)
+    assert.ok(first.getObjectByName('carrier-casing-and-contact-pads'))
+    assert.ok(upper.getObjectByName('dark-payload-band'))
+    const nozzle = new Box3().setFromObject(upper.getObjectByName('air-vacuum')!, true)
+    assert.ok(nozzle.min.y + 5.4 > new Box3().setFromObject(first, true).max.y)
+    for (const side of ['left', 'right']) {
+      assert.ok(scene.getObjectByName('fairing-' + side)!.children.some(o => o.name.startsWith('stratolaunch-lettering')))
+    }
   } else if (spec.id === 'falcon-9-s5' || spec.id === 'falcon-9-s9') {
     const outboard = spec.id === 'falcon-9-s5' ? 5 : 9
     const cores = ['first-stage', 'side-booster-left', 'side-booster-right'].map(name => scene.getObjectByName(name)!)

@@ -4,6 +4,7 @@ type Shot = { target: [number, number, number]; offset: [number, number, number]
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  if (id === 'falcon-9-air') return [...standard, ['mounts', '翼面挂点'], ['coupling', '二级喷口']]
   if (id === 'falcon-9-v1-0') return [['full','全貌'], ['upper','龙飞船'], ['engines','发动机'], ['coupling','二级喷口']]
   if (id === 'falcon-9-v1-1') return [...standard, ['coupling', '二级喷口']]
   if (id === 'falcon-9-ft') return [...standard, ['fins', '栅格翼'], ['legs', '着陆腿']]
@@ -20,6 +21,26 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'falcon-9-air') {
+    const u = 5.8 / 36.6
+    if (view === 'engines') {
+      const d = Math.max(narrow ? 1.99 : 1.46, 1.39 * height / width)
+      return { target: [0, -2.738, 0], offset: [-.246*d, -.958*d, .313*d] }
+    }
+    if (view === 'coupling') {
+      const d = narrow ? 1.89 : 1.51
+      return { target: [0, (separated ? 4.77 : 1.41)*u, 0], offset: [.141*d, -.179*d, .975*d] }
+    }
+    if (view === 'mounts') {
+      const d = Math.max(4.34, 4.19*height/width)
+      return { target: [0, -8.03*u, 0], offset: [.687*d, -.201*d, -.699*d] }
+    }
+    if (view === 'upper') {
+      const d = (separated ? 5.67 : 4.27)*fit*(narrow ? 1.22 : 1)
+      if (separated) return { target: [0, 20.45*u, 0], offset: [-.224*d, .128*d, .966*d] }
+      return { target: [0, 12.3*u, 0], offset: [.802*d, .141*d, .58*d] }
+    }
+  }
   const proposal = id === 'falcon-9-s5' || id === 'falcon-9-s9'
   if (proposal && view === 'engines') {
     const d = (separated ? 3.78 : 2.08) * Math.max(.82, 1.14 * height / width)
@@ -135,10 +156,11 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     return { target: [0, y, 0], offset: [2.2*factor, 2.7*factor-y, 4.5*factor] }
   }
   const centered = width < 650
-  const d = (separated ? id === 'falcon-9-v1-0' ? 12.02 : 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
+  const d = (separated ? id === 'falcon-9-air' ? 12.53 : id === 'falcon-9-v1-0' ? 12.02 : 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
   return {
-    target: [0, (separated ? ship ? .304 : id === 'falcon-9-v1-0' ? .55 : .414 : 0) - (centered ? -.125 : .41), 0],
-    offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-heavy' || proposal
+    target: [0, (separated ? ship ? .304 : id === 'falcon-9-air' ? .696 : id === 'falcon-9-v1-0' ? .55 : .414 : 0) - (centered ? -.125 : .41), 0],
+    offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-9-air'
+      ? [-.343*d, -.122*d, -.931*d] : id === 'falcon-heavy' || proposal
       ? [-.307*d, .068*d, .949*d] : [.22*d, .063*d, .976*d],
   }
 }
