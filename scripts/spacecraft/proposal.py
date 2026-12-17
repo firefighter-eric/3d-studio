@@ -183,7 +183,7 @@ def archive_lower(parent):
     finish(s, "cobalt-tank-and-skirt", parent)
 
 
-def proposal_upper(root):
+def proposal_upper(root, wide=False):
     upper = node("second-stage", root)
     s = skin()
     turn(s, "aluminium", [(0.26, 33.631), (0.968, 33.692), (1.514, 33.999), (1.734, 34.137)], 128)
@@ -217,6 +217,10 @@ def proposal_upper(root):
     ring(s, "brass", 0.705, 36.899, 0.037, 96)
     finish(s, "blue-upper-stage", upper)
     merlin(node("merlin-1b-vacuum", upper, (0, 0, 30.063)), vacuum=True)
+    if wide:
+        wide_transition(upper)
+        wide_silver_shell(root)
+        return
     # Silver 3.6 m fairing, with the tangent shoulder at the 43 m station.
     profile = [(1.799, 36.086), (1.811, 36.131), (1.807, 36.191), (1.8, 36.232), (1.8, 42.804)]
     for a in circle(0, pi / 2, 54)[1:]:
@@ -259,3 +263,67 @@ def nine_narrow(root):
     early_interstage(first, 1.831, 27.966, 33.568)
     archive_nine(first)
     proposal_upper(root)
+
+
+def wide_transition(upper):
+    s = skin()
+    turn(
+        s,
+        "carbon",
+        [
+            (1.762, 36.062),
+            (1.826, 36.062),
+            (1.863, 36.142),
+            (1.863, 36.746),
+            (1.827, 36.816),
+            (1.724, 36.816),
+            (1.709, 36.116),
+            (1.762, 36.062),
+        ],
+        176,
+    )
+    for z in (36.185, 36.327, 36.695):
+        band(s, "carbon-satin", 1.867, z, 0.035, 160)
+    for j in range(32):
+        a = j * tau / 32
+        plate(s, "carbon-satin", a, 1.723, 36.433, 0.086, 0.631, 0.052)
+        bolt(s, "titanium", a, 1.863, 36.606, 0.014, 0.011)
+        if j % 4 == 0:
+            plate(s, "engine-alloy", a, 1.877, 36.391, 0.111, 0.386, 0.071, 0.023)
+            for z in (36.29, 36.49):
+                bolt(s, "steel", a, 1.914, z, 0.021, 0.016)
+            rod(s, "titanium", radial(a, 1.691, 36.763), radial(a, 0.894, 36.374), 0.032, 16)
+    finish(s, "black-payload-collar", upper)
+
+
+def wide_silver_shell(root):
+    profile = [
+        (1.824, 36.806),
+        (1.884, 36.89),
+        (2.547, 38.066),
+        (2.583, 38.153),
+        (2.6, 38.259),
+        (2.6, 47.383),
+    ]
+    for a in circle(0, pi / 2, 61)[1:]:
+        profile.append((2.6 * cos(a) * (1 - 0.212 * sin(a) ** 2), 47.383 + 5.617 * sin(a)))
+    payload_shell(root, profile, 0.056, paint="aluminium")
+    for part in root.children:
+        if not part["part"].startswith("fairing-"):
+            continue
+        s = skin()
+        a = 0 if part["part"] == "fairing-left" else pi
+        for z in (38.4, 46.182, 47.375):
+            band(s, "rim", 2.604, z, 0.021, 96, (a + 0.003, a + pi - 0.003))
+        for t in (a + 0.468, a + pi - 0.468):
+            hatch(s, t, 38.949, 0.234, 0.243, 2.6, "aluminium")
+        finish(s, "early-shell-trim", part)
+
+
+def nine_wide(root):
+    first = node("first-stage", root)
+    archive_lower(first)
+    early_interstage(first, 1.831, 27.966, 33.568)
+    archive_nine(first)
+    proposal_upper(root, wide=True)
+    return first

@@ -101,6 +101,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号早期版 Falcon 9 2005 3.6m 窄罩 早期九机 蓝箭'],
     source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年猎鹰家族图存档',
   },
+  {
+    id: 'falcon-9-2005-wide', name: '猎鹰 9 号 · 5.2 米罩', english: 'FALCON 9 / 2005 · 5.2 M',
+    configuration: '2005 年宽罩方案 · 未飞行', height: 53, diameter: 3.66,
+    engines: '9 × Merlin 1B + 1 × 真空型 Merlin',
+    description: '早期蓝色猎鹰 9 号搭载宽体整流罩的单芯方案。',
+    detail: '在同年的窄罩构型上方加装扩径段和直径 5.2 米的银色整流罩。箭体高度从 47 米增至 53 米。分级展开能看到扩径段内侧、罩体加强筋和二级真空喷口。上部构件的具体位置按原图估计。',
+    features: ['历史方案 · 未飞行', '银色宽体整流罩', '黑色过渡环与扩径肩部', '方形九机阵列'],
+    aliases: ['猎鹰九号宽体 Falcon 9 2005 5.2m 宽体单芯 宽罩 2005 单芯'],
+    source: 'https://spacex.explorist.io/documents/2005-09-30-june-september-2005-update', sourceLabel: 'SpaceX · 2005 年猎鹰家族图存档',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
