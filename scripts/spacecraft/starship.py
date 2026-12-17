@@ -129,7 +129,7 @@ def hot_ring(parent, base=69, depth=3):
     return ring_root
 
 
-def grid_super(parent, index, a, z, scale=1.0):
+def grid_super(parent, index, a, z, scale=1.0, custom=False):
     # Rotation about local +Z in the viewer is the radial steering axis.
     pivot = node("grid-fin-hinge-" + str(index), parent, radial(a, 4.54, z), a)
     s = skin()
@@ -153,6 +153,8 @@ def grid_super(parent, index, a, z, scale=1.0):
     finish(s, "fin-actuator", pivot)
     fin = node("booster-grid-fin-" + str(index), pivot, articulation="grid-fin")
     fin.scale = (scale, scale, 1)
+    if custom:
+        return fin
     lattice = skin()
     # Outline has clipped corners, looped leading lip and diagonal internal ribs.
     path = [
@@ -288,7 +290,7 @@ def ceramic_row(s, index, z, height):
     return cells
 
 
-def shield(ship, height=52):
+def shield(ship, height=52, fit_check=False):
     # A linked course on the straight barrel keeps individual tile edges at web resolution.
     shield_root = node("heat-shield", ship)
     s = skin()
@@ -299,6 +301,10 @@ def shield(ship, height=52):
         count = ceramic_row(s, i, start + i * step, height)
     panel = finish(s, "ceramic-course", shield_root)
     repeats = int((height - 15.7) / (step * group_size))
+    # In August 2021 the last straight course was interrupted by a
+    # light band. Stop using complete repeated courses before the gap.
+    if fit_check:
+        repeats = 12
     total = 0
     for i in range(repeats):
         section = panel if i == 0 else linked(panel, shield_root, "ceramic-course-" + str(i + 1))
@@ -307,11 +313,20 @@ def shield(ship, height=52):
     s = skin()
     row = repeats * group_size
     while start + row * step < height - 0.41:
-        total += ceramic_row(s, row, start + row * step, height)
+        z = start + row * step
+        if not fit_check or not (29.62 < z < 30.20 or 37.09 < z < 37.68):
+            total += ceramic_row(s, row, z, height)
         row += 1
     finish(s, "variable-pitch-nose-tiles", shield_root)
     shield_root["tileCount"] = total
     base = skin()
+    if fit_check:
+        for mid in (29.957, 37.356):
+            strip = []
+            for z in circle(mid - 0.352, mid + 0.352, 9):
+                half = pi / 2 + max(0, (z - height + 16) * 0.057)
+                strip.append([radial(a, ship_radius(z, height) + 0.022, z) for a in circle(-half, half, 132)])
+            loft(base, "insulation", strip, closed=False)
     # The backing runs behind the actual gaps without obscuring the metal on the lee side.
     rows = []
     for i in range(114):
@@ -330,11 +345,11 @@ def shield(ship, height=52):
     finish(base, "thermal-blanket-and-tip", shield_root)
 
 
-def ship_flap(parent, fore, side, height=52):
+def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
     # On this generation the smaller forward roots follow the nose on the lee side.
     label = ("forward" if fore else "aft") + "-flap-" + ("left" if side < 0 else "right")
     delta = height - 52
-    az = 20 * pi / 180 if fore else 0
+    az = 20 * pi / 180 if fore and not first_gen else 0
     sections = (
         [
             (40.58, 0.308),
@@ -361,6 +376,18 @@ def ship_flap(parent, fore, side, height=52):
             (14.11, 0.158),
         ]
     )
+    if first_gen and fore:
+        # The early forward flaps sat further out on the sides of the nose.
+        sections = [
+            (40.08, 0.32),
+            (40.17, 3.57),
+            (40.25, 3.87),
+            (42.886, 4.317),
+            (43.04, 4.21),
+            (44.48, 3.36),
+            (46.95, 1.49),
+            (47.913, 0.303),
+        ]
     stations = []
     for z, w in sections:
         z += delta if fore else 0
@@ -439,6 +466,16 @@ def ship_flap(parent, fore, side, height=52):
             0.017,
             8,
         )
+    if fold:
+        # Stowed skin follows the hinge line station by station. The line
+        # curves with the cone, so a rotation around the root alone leaves a gap.
+        points = []
+        for x, y, z in s["v"]:
+            px, py, _ = edge_at(min(stations[-1][0], max(z0, z0 + z)))
+            dx, dy = side * (px - x0), py - y0
+            c, sn = cos(fold), side * sin(fold)
+            points.append((dx + (x - dx) * c - (y - dy) * sn, dy + (x - dx) * sn + (y - dy) * c, z))
+        s["v"] = points
     finish(s, "flap-skin", pivot)
     # The fairing and hinge bosses stay on the fuselage when the flap swings.
     pivot_path = []
@@ -456,7 +493,7 @@ def ship_flap(parent, fore, side, height=52):
     finish(fixed, label + "-hinge", parent)
 
 
-def starship_hull(parent, height=52):
+def starship_hull(parent, height=52, door=True):
     s = skin()
     shoulder = height - 15.65
     rolled_bands(s, 0.012, shoulder, round(shoulder / 1.833), arc=(pi * 0.491, pi * 1.509))
@@ -485,6 +522,9 @@ def starship_hull(parent, height=52):
     for a in (pi - 0.85, pi + 0.85):
         for z in (2.65, height - 15.113):
             service_cover(s, a, z, 0.618, 0.53, ship_radius(z, height))
+    if not door:
+        finish(s, "stainless-ship", parent)
+        return
     # Shallow rectangular payload door frame on the leeward skin.
     for material_name, r, half, h in (("weld", 4.513, 0.496, 1.02), ("steel-B", 4.523, 0.486, 0.941)):
         band(s, material_name, r, height - 18.24, h, 56, (pi - half, pi + half))

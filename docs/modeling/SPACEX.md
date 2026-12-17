@@ -234,3 +234,11 @@ SpaceX 的 2020 年 8 月试飞影像中，约 17 秒有侧面亮色环段与顶
 选取 2020 年 9 月 3 日试飞的 SN6。与 SN5 同属无鼻锥的 150 米试飞原型，沿用同代约 30 米总高、9 米筒径及偏心单台发动机。网页在六脚接地和收入尾舱之间切换。与 SN5 共享弧顶、短支腿和尾舱的建模方法。
 
 SpaceX 短片 11 秒左右可见配重和侧面，约 17 秒有沿筒身拍摄的蓝色标记和裸露设备，约 22 秒可见发动机。地面影像 4 分 31 秒可见深色瓶组与方形检修盖，约 6 分钟能看清浅色配重、接缝和支座。另做了分段立架、金属束带、固定件和侧面管线。部分被遮挡的瓶架、压条、背侧走线、配重尺寸和蓝标位置均为估计。
+
+## 星舰 S20 / B4 · 首次全箭试装
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-420) · [SpaceX · 级间试装](https://www.flickr.com/photos/spacex/51370391011/) · [背侧及船底](https://www.flickr.com/photos/spacex/51371124479/) · [正面全貌](https://www.flickr.com/photos/spacex/51371398440/) · [船身与瓦缝](https://www.flickr.com/photos/spacex/51370391101/) · [栅格翼与接口](https://www.flickr.com/photos/spacex/51369631902/) · [助推器与喷口排布](https://www.teslaoracle.com/2021/08/03/starship-orbital-flight-super-heavy-booster-4-has-29-engines-spacex-moves-it-to-the-launch-pad/) · [组合高度](https://www.teslarati.com/spacex-destacks-starship-super-heavy-next-steps/) · [首次合体](https://spaceexplored.com/2021/08/06/spacex-stacks-first-full-starship-launch-vehicle-on-orbital-pad/)
+
+采用 2021 年 8 月 6 日 SpaceX 相册的试装外形。按约 119 米总高分配为 69 米的 4 号助推器和 50 米的 20 号飞船。官方图可以比对正面两道浅色环带、部分裸露的翼根、背面钢板、船底三大三小喷口和助推器顶部的竖筋。助推器用四片带弧形下缘的早期栅格翼，尾端按照片分为外圈 20 台、内圈 8 台和中心 1 台。无独立热分级环和后期捕获销。
+
+此组合用于地面试装，没有执行飞行任务。网页上点「船底」会分开两级，留出观察上面级的空间，点「箭底」能看助推器喷口。两级间距仅供观察。相册中的起重机、吊索和人员不在模型范围内。隔热瓦缺口与覆盖范围、连接座和翼面角度、加强筋数量、管线和发动机细节为近似。

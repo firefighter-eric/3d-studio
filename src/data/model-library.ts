@@ -125,14 +125,21 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   // Keep the vehicle number attached. A free-standing 5 also matches
   // Block 5 in the names of both Falcon 9 and Falcon Heavy.
   const compact = normalize(state.query)
-  const terms = /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact) ? [compact]
+  // Serial numbers are separate words. "Starship 20" should not match
+  // every prototype whose description includes the year 2020.
+  const serial = /^(starship|ship|星舰|booster|助推器)(\d{1,3})(?:号)?$/.exec(compact)
+  const terms = serial ? [serial[1]] : /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact) ? [compact]
     : state.query.trim().split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
     && (state.type === 'all' || model.type === state.type)
     && (state.source === 'all' || model.source === state.source)
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
-    && terms.every(term => /^(?:[a-z]|ft|s[59])$/.test(term) ? searchIndex.get(model.id)!.words.has(term) : searchIndex.get(model.id)!.compact.some(field => field.includes(term))))
+    && terms.every(term => /^(?:[a-z]|ft|s\d+)$/.test(term)
+      ? searchIndex.get(model.id)!.words.has(term)
+      : searchIndex.get(model.id)!.compact.some(field => field.includes(term)))
+    && (!serial || (/^(booster|助推器)$/.test(serial[1]) ? ['b'] : ['s', 'sn'])
+      .some(prefix => searchIndex.get(model.id)!.words.has(prefix + serial[2]))))
   if (state.sort === 'name') result.sort((a, b) => collator.compare(a.name, b.name))
   if (state.sort === 'brand') result.sort((a, b) => collator.compare(MODEL_BRANDS[a.brand], MODEL_BRANDS[b.brand]) || collator.compare(a.name, b.name))
   return result

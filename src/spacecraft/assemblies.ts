@@ -34,7 +34,9 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
     for (let i = 1; i <= 4; i++) clone.getObjectByName('grid-fin-' + i)!.rotateX(-Math.PI / 2)
     return
   }
-  if (id === 'starship') {
+  if (id === 'starship-420') {
+    clone.getObjectByName('ship')!.position.y += 24
+  } else if (id === 'starship') {
     clone.getObjectByName('hotstage')!.position.y += 5
     clone.getObjectByName('ship')!.position.y += 13
   } else if (id === 'falcon-9-v1-0' || id === 'falcon-9-air-dragon') {
