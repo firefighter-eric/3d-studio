@@ -8,6 +8,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'falcon-9-v1-1') return [...standard, ['coupling', '二级喷口']]
   if (id === 'falcon-9-ft') return [...standard, ['fins', '栅格翼'], ['legs', '着陆腿']]
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
+  if (id === 'falcon-9-s5') return [...standard, ['mounts', '侧芯连接'], ['coupling', '二级喷口']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
   if (id === 'starship') return [...standard, ['tiles', '隔热瓦'], ['ring', '热分级']]
   if (id === 'falcon-1' || id === 'falcon-1e' || id === 'falcon-5' || id === 'falcon-9-2005' || id === 'falcon-9-2005-wide') return [...standard, ['coupling', '二级喷口']]
@@ -19,6 +20,18 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  const proposal = id === 'falcon-9-s5'
+  if (proposal && view === 'engines') {
+    const d = (separated ? 3.78 : 2.08) * Math.max(.82, 1.14 * height / width)
+    return { target: [0, -2.813, 0], offset: [-.116*d, -.962*d, .241*d] }
+  }
+  if (proposal && view === 'mounts') {
+    const u = 5.8 / 53, x = (2.08 + (separated ? 6 : 0)) * u
+    const d = (separated ? .738 : .503) * (narrow ? 1.28 : 1)
+    const az = separated ? -1.45 : -.376
+    return { target: [Math.cos(.45)*x, .602*u, Math.sin(.45)*x],
+      offset: [Math.sin(az)*d, .123*d, Math.cos(az)*d] }
+  }
   if (id === 'falcon-9-v1-0') {
     const u = 5.8 / 48.1
     if (view === 'engines') {
@@ -60,7 +73,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       const d = narrow ? 1.14 : .918
       return { target: [0, separated ? 1.30 : .837, 0], offset: [.34*d, -.175*d, .934*d] }
     }
-    if (id === 'falcon-9-2005-wide') {
+    if (id === 'falcon-9-2005-wide' || proposal) {
       const d = narrow ? 1.40 : 1.08
       return { target: [0, separated ? 1.085 : .608, 0], offset: [.46*d, -.19*d, .867*d] }
     }
@@ -125,7 +138,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   const d = (separated ? id === 'falcon-9-v1-0' ? 12.02 : 11.45 : 9.95) * (centered ? Math.max(1.24, height / Math.max(150, height-220)) : 1.21)
   return {
     target: [0, (separated ? ship ? .304 : id === 'falcon-9-v1-0' ? .55 : .414 : 0) - (centered ? -.125 : .41), 0],
-    offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-heavy'
+    offset: ship ? [.927*d, .059*d, -.37*d] : id === 'falcon-heavy' || proposal
       ? [-.307*d, .068*d, .949*d] : [.22*d, .063*d, .976*d],
   }
 }

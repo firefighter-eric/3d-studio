@@ -146,6 +146,18 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('fairing-left') && !scene.getObjectByName('landing-leg-1'))
     const vehicle = new Box3().setFromObject(scene.getObjectByName('dragon')!, true)
     assert.ok(Math.abs(vehicle.max.y - vehicle.min.y - 7.2) < .02)
+  } else if (spec.id === 'falcon-9-s5') {
+    const cores = ['first-stage', 'side-booster-left', 'side-booster-right'].map(name => scene.getObjectByName(name)!)
+    assert.deepEqual(cores.map(o => o.children.find(c => c.userData.engineCount)!.children.length), [9, 5, 5])
+    const [main, left, right] = cores.map(o => new Box3().setFromObject(o, true))
+    assert.ok(left.max.x < main.min.x && right.min.x > main.max.x, 'Separate couplers must clear each other')
+    for (const cap of [left, right]) assert.ok(Math.abs(cap.max.y - 33) < .01)
+    for (const side of cores.slice(1)) {
+      assert.ok(side.children.some(o => o.name.startsWith('outboard-receiver')))
+      assert.ok(side.children.some(o => o.name.startsWith('spun-auxiliary-nose')))
+    }
+    assert.ok(scene.getObjectByName('black-payload-collar'))
+    assert.ok(scene.getObjectByName('second-stage')!.getObjectByName('merlin-1b-vacuum'))
   } else if (spec.id === 'falcon-5' || spec.id === 'falcon-9-2005' || spec.id === 'falcon-9-2005-wide') {
     const cluster = scene.getObjectByName('merlin-1b')!
     const nine = spec.id !== 'falcon-5'
