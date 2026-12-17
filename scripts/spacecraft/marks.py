@@ -115,7 +115,7 @@ glyphs = {
 }
 
 
-def decal(s, key, az, r, z, points):
+def decal(s, key, az, r, z, points, curved=False):
     # Triangulate first, then subdivide the longer edges. Otherwise the chords
     # of a wide letter cut through the paint under it.
     from mathutils.geometry import tessellate_polygon
@@ -123,7 +123,9 @@ def decal(s, key, az, r, z, points):
     loop = [Vector((x, y, 0)) for x, y in points]
 
     def patch(a, b, c):
-        if max(abs(a.x - b.x), abs(b.x - c.x), abs(c.x - a.x)) > 0.085 * r:
+        if max(abs(a.x - b.x), abs(b.x - c.x), abs(c.x - a.x)) > 0.085 * r or (
+            curved and max(a.y, b.y, c.y) - min(a.y, b.y, c.y) > 0.178
+        ):
             ab, bc, ca = (a + b) / 2, (b + c) / 2, (c + a) / 2
             for tri in ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)):
                 patch(*tri)
@@ -178,7 +180,7 @@ finishes.update(
 )
 
 
-def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red"):
+def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red", round_nine=False):
     # Outlines of the early FALCON stencil and its stylised swept bird.
     glyphs.update(
         {
@@ -245,6 +247,41 @@ def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red"):
                 z - 0.254,
                 [((x - 0.5) * 0.239 + (i - 2.5) * 0.404, y * 0.208) for x, y in path],
             )
+    if round_nine:
+        for m, dx, rx, ry, offset in (
+            ("carbon", 0, 0.285, 0.211, 0),
+            (ink_base, -0.016, 0.158, 0.158, 0.003),
+        ):
+            decal(
+                ink,
+                m,
+                a,
+                r + offset,
+                z - 0.64,
+                [(dx + rx * cos(t), ry * sin(t)) for t in circle(0, tau, 36)[:-1]],
+            )
+        decal(
+            ink,
+            "carbon",
+            a,
+            r + 0.001,
+            z - 0.64,
+            [
+                (0.282, 0),
+                (0.246, -0.159),
+                (0.176, -0.277),
+                (0.064, -0.354),
+                (-0.065, -0.398),
+                (-0.247, -0.42),
+                (-0.093, -0.362),
+                (0.014, -0.278),
+                (0.081, -0.166),
+                (0.114, -0.095),
+                (0.129, -0.058),
+            ],
+        )
+        flag(ink, a, r, z - 1.861, 1.899)
+        return
     for j, path in enumerate(glyphs["9"]):
         decal(
             ink,

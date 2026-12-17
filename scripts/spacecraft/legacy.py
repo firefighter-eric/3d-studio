@@ -1,7 +1,7 @@
 """Early Octaweb generation. The first Vandenberg flight predates the legs and fins."""
 
 
-def vintage_interstage(first, r, lo, hi):
+def vintage_interstage(first, r, lo, hi, polished=False):
     s = skin()
     turn(
         s,
@@ -15,7 +15,7 @@ def vintage_interstage(first, r, lo, hi):
         plate(s, "carbon-satin", a, r - 0.056, (hi + lo) / 2, 0.056, hi - lo - 0.083, 0.048)
         for z in (lo + 0.066, hi - 0.185):
             bolt(s, "steel", a, r + 0.003, z, 0.016, 0.009)
-        if j % 5 == 0:
+        if j % 5 == 0 and not polished:
             plate(s, "ivory", a, r + 0.022, hi - 0.228, 0.258, 0.455, 0.129, 0.032)
             plate(s, "ceramic-white", a, r + 0.097, hi - 0.161, 0.153, 0.319, 0.068, 0.024)
             plate(s, "titanium", a, r + 0.103, hi - 0.35, 0.077, 0.115, 0.057, 0.019)
@@ -26,6 +26,8 @@ def vintage_interstage(first, r, lo, hi):
     for z in (hi - 0.365, hi - 0.046, lo + 0.129):
         band(s, "ivory", r + 0.004, z, 0.018, 176)
     finish(s, "early-octaweb-interstage", first)
+    if polished:
+        return
     ink = skin()
     for a in (0, pi):
         falcon_crest(ink, a, r + 0.008, lo + 3.029)
@@ -128,8 +130,7 @@ def first_octaweb(parent):
     return first
 
 
-def cassiope_markings(root):
-    # Surface marks travel with their two host petals, even when spread apart.
+def mission_letters():
     glyphs["I"] = [[(0.37, 0), (0.63, 0), (0.63, 1), (0.37, 1)]]
     glyphs["M"] = [
         [
@@ -152,6 +153,11 @@ def cassiope_markings(root):
         [(0, 0), (0.691, 0), (1, 0.234), (1, 0.755), (0.691, 1), (0, 1)],
         [(0.231, 0.208), (0.605, 0.208), (0.772, 0.325), (0.772, 0.677), (0.605, 0.792), (0.231, 0.792)],
     ]
+
+
+def cassiope_markings(root):
+    # Surface marks travel with their two host petals, even when spread apart.
+    mission_letters()
     for part in root.children:
         if not part["part"].startswith("fairing-"):
             continue

@@ -87,6 +87,24 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(scene.getObjectByName(`grid-fin-${i}`))
       assert.ok(scene.getObjectByName(`landing-leg-${i}`))
     }
+  } else if (spec.id === 'falcon-9-ft') {
+    const first = scene.getObjectByName('first-stage')!
+    assert.equal(first.getObjectByName('merlin-1d')!.children.length, 9)
+    assert.ok(first.getObjectByName('polished-b1019-clamp'))
+    assert.ok(Math.abs(new Box3().setFromObject(first, true).max.y - 47.48) < .05)
+    for (let i=1; i<=4; i++) {
+      const fin = first.getObjectByName('grid-fin-' + i)!
+      const limit = new Box3().setFromObject(fin, true)
+      assert.equal(fin.userData.articulation, 'grid-fin')
+      assert.ok(limit.min.y < fin.position.y - 1.48 && limit.max.y < fin.position.y + .22)
+      assert.equal(first.getObjectByName('landing-leg-' + i)!.userData.articulation, 'landing-leg')
+      assert.equal(first.getObjectByName('leg-brace-' + i)!.userData.articulation, 'leg-brace')
+    }
+    for (const side of ['left','right']) {
+      const cover = scene.getObjectByName('fairing-' + side)!
+      assert.ok(cover.children.some(child => child.name.startsWith('orbcomm-og2')))
+      assert.ok(Math.abs(new Box3().setFromObject(cover, true).max.y - 69.8) < .002)
+    }
   } else if (spec.id === 'falcon-9-v1-1') {
     const array = scene.getObjectByName('merlin-1d')!
     assert.equal(array.children.length, 9)
