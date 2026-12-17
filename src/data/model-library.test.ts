@@ -33,7 +33,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['猎鹰五号', 'Falcon V', 'Falcon 5', '猎鹰 5', 'Falcon-5']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-5'])
   }
-  assert.deepEqual(search('猎鹰 9').map(model => model.id), ['falcon-9', 'falcon-9-v1-0'])
+  assert.deepEqual(search('猎鹰 9').map(model => model.id), ['falcon-9', 'falcon-9-v1-0', 'falcon-9-v1-1'])
+  for (const query of ['CASSIOPE', 'Falcon 9 v1.1', '猎鹰 9 号 v1.1']) {
+    assert.deepEqual(search(query).map(model => model.id), ['falcon-9-v1-1'])
+  }
   for (const query of ['COTS 2', 'Falcon 9 v1.0', '猎鹰 9 号 v1.0']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-9-v1-0'])
   }

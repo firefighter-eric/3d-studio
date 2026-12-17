@@ -87,6 +87,29 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(scene.getObjectByName(`grid-fin-${i}`))
       assert.ok(scene.getObjectByName(`landing-leg-${i}`))
     }
+  } else if (spec.id === 'falcon-9-v1-1') {
+    const array = scene.getObjectByName('merlin-1d')!
+    assert.equal(array.children.length, 9)
+    assert.equal(array.children.filter(m => m.position.length() < .01).length, 1)
+    assert.equal(array.children.filter(m => Math.abs(m.position.length() - 1.197) < .01).length, 8)
+    const first = scene.getObjectByName('first-stage')!
+    assert.ok(first.getObjectByName('pale-octaweb-skirt') && first.getObjectByName('early-octaweb-interstage'))
+    assert.ok(!first.getObjectByName('grid-fin-1') && !first.getObjectByName('landing-leg-1'))
+    for (const side of ['left','right']) {
+      const cover = scene.getObjectByName('fairing-' + side)!
+      const limits = new Box3().setFromObject(cover, true)
+      assert.equal(cover.userData.seamStations, 14)
+      assert.ok(Math.abs(limits.max.y - 68.4) < .001 && Math.abs(limits.min.y - 55.3) < .01)
+      // Measure the nominal shell diameter separately from the proud latches.
+      const barrel = new Box3()
+      cover.traverse(part => {
+        if (part instanceof Mesh && part.material.name === 'enamel') barrel.expandByObject(part, true)
+      })
+      assert.ok(Math.abs(barrel.max.z - barrel.min.z - 5.2) < .001)
+      const latchSpan = limits.max.z - limits.min.z
+      assert.ok(latchSpan > 5.2 && latchSpan < 5.25)
+      assert.ok(cover.children.some(child => child.name.startsWith('cassiope-graphics')))
+    }
   } else if (spec.id === 'falcon-9-v1-0') {
     const engines = scene.getObjectByName('merlin-1c')!.children
     assert.equal(engines.length, 9)
