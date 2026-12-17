@@ -210,3 +210,11 @@ SpaceX 的 2020 年 8 月试飞影像中，约 17 秒有侧面亮色环段与顶
 按约 50 米总高和 9 米钢筒制作 SN15 接地外观。试飞回顾开头可见同一侧的前、后襟翼试样，约 13 秒可见尾舱，约 52 秒可见伸出舱口的支腿。以 4 月的现场照片校对机身上的阶梯形主区、三个小簇、一片独立试样和另一侧椭圆整流罩内的圆形天线。机身铺瓦沿弧面排布，翼上两组样片随铰链偏转，六个脚垫落在同一平面。
 
 采用观察者对照片的估计，模型共做 853 片，其中筒身 829 片、前后翼各 12 片。这个数字仅作为外观重建依据。单元排布、边缘裁切、天线固定件、翼面姿态与支腿伸出量均为近似。按试飞时的洁净表面表现，不复现落地后的烟火和灼痕。
+
+## Starship SN9 · 发射台与试飞外形
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn9) · [SpaceX · 试飞直播](https://www.youtube.com/watch?v=_zZ7fIkpBgs) · [背侧翼面](https://commons.wikimedia.org/wiki/File:Starship_SN9_Open_Rear_Flap.jpg) · [正面试铺区](https://commons.wikimedia.org/wiki/File:Starship_SN9_Launch_Pad_2.jpg) · [侧视图](https://commons.wikimedia.org/wiki/File:Starship_SN9_Evening_Rays.jpg) · [罐段固定点](https://commons.wikimedia.org/wiki/File:Starship_Heat_Tile_Attach_Points_(50712412137).jpg) · [发射前侧后视角](https://commons.wikimedia.org/wiki/File:Starship_SN9_Launch_Pad.jpg) · [表面开孔](https://commons.wikimedia.org/wiki/File:Starship_Reflections_(50712326371).jpg) · [公开照片对比](https://www.reddit.com/r/SpaceXLounge/comments/mnbayt/tps_tiles_quick_comparison/) · [观察者对行数的估计](https://www.reddit.com/r/spacex/comments/lis4us/)
+
+采用星舰高空试验船约 50 米高、9 米筒径和三台猛禽的基本轮廓。以发射台照片校对细长侧影、深色腰部样片、纵向管路和背部圆形舱口。参考背侧照片，在网页内选择「地面姿态」可转到背后，查看单侧尾翼展开时的轮廓。正常显示保留四翼展开和尾舱收腿，用于和其他原型对照。SN9 于 2021 年 2 月 2 日试飞，着陆时损毁。
+
+根据照片和同期观察者的估计，模型用七排共 73 片六边形单元表示深色样片。上方另外制作了可放大观察的成对金属卡扣。卡扣数量和密度、试验瓦裁边、检修口细节和地面翼面角度按图估计，没有采用精密测绘数据。

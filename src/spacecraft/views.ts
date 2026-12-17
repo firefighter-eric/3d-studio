@@ -1,4 +1,4 @@
-import type { SpacecraftId, SpacecraftView } from './specs'
+import { spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
 
 type Shot = { target: [number, number, number]; offset: [number, number, number] }
 
@@ -8,6 +8,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'starhopper-nose') return [['full','全貌'], ['upper','鼻锥'], ['mounts','旗标'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starship-mk1') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['mounts','舱盖'], ['ring','内壁'], ['engines','喷口']]
   if (id === 'starship-sn5') return [['full','全貌'], ['upper','配重'], ['mounts','气瓶'], ['legs','支腿'], ['engines','发动机']]
+  if (id === 'starship-sn9') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','卡扣'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
   if (id === 'starship-sn15') return [['full','全貌'], ['upper','鼻锥'], ['tiles','瓦阵'], ['mounts','天线'], ['fins','前翼'], ['legs','尾翼'], ['engines','喷口']]
   if (id === 'starship-sn10' || id === 'starship-sn8') return [['full','全貌'], ['upper','鼻锥'], ['tiles','隔热瓦'], ['fins','前翼'], ['legs','尾翼'], ['engines','发动机']]
   if (id === 'f9r-dev1') return [['full','全貌'], ['legs','着陆腿'], ['fins','栅格翼'], ['engines','发动机'], ['upper','顶部']]
@@ -53,8 +54,15 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
-  if (id === 'starship-sn8' || id === 'starship-sn10' || id === 'starship-sn15') {
+  if ('foldingFlaps' in spacecraftSpec(id)) {
     const frame = camera(50, width / height)
+    if (id === 'starship-sn9') {
+      if (view === 'full' && separated) return frame([0, 0, 25.345], 182, -3, fullDistance(50, height, 1.724), 45.18)
+      if (separated && view === 'fins') return frame([4.82, 1.58, 41.39], 68, -9, 16.48)
+      if (separated && view === 'legs') return frame([5.21, 1.81, 7.83], 74, 8, fullDistance(15.5, height), 18.79)
+      if (view === 'tiles') return frame([0, -4.36, 17.49], 16, 3, 6.86, 6.15)
+      if (view === 'mounts') return frame([0, -4.49, 22.93], 55, -9, 4.02, 3.1)
+    }
     if (id === 'starship-sn15') {
       if (view === 'tiles') return frame([0, -2.95, 20.1], 5, 1, 16.38, 19.85)
       if (view === 'mounts') return frame([2.83, 3.58, 27.86], 153, 6, 4.65, 4.03)
