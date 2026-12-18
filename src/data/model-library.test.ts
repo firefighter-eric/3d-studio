@@ -66,11 +66,17 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['S25','B9','Booster 9','Starship 25','IFT-2','星舰次飞','星舰 25号']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-flight-2'])
   }
-  for (const query of ['S30','B12','Booster 12','Starship 30','IFT-5','星舰五飞','星舰 30号']) {
+  for (const query of ['S30','Starship 30','IFT-5','星舰五飞','星舰 30号']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-v1'])
   }
   for (const query of ['S39','B19','星舰三代','IFT-12','IFT 12','IFT12','星舰 IFT 12','Starship 39','Booster 19']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-v3'])
+  }
+  for (const query of ['B12','Booster 12','助推器12号']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starship-v1', 'super-heavy'])
+  }
+  for (const query of ['回收后','超级重型 B12','回收助推器']) {
+    assert.deepEqual(search(query).map(model => model.id), ['super-heavy'])
   }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))

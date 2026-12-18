@@ -516,6 +516,50 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       for (const part of ['nosecone', 'release-lug']) assert.ok(side.getObjectByName(part + '-' + label))
       assert.ok(cores[0].getObjectByName('side-attachments-' + label))
     }
+  } else if (spec.id === 'super-heavy') {
+    assert.equal(control?.view, 'fins')
+    assert.ok(!scene.getObjectByName('ship') && !scene.getObjectByName('hotstage'))
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const array = scene.getObjectByName('raptor-booster')!
+    assertFramed('engines', false, array)
+    assert.equal(array.children.length, 33)
+    const oval = array.children.filter(engine => {
+      const part = engine.children[0].children.find(mesh => mesh.name.startsWith('sea-level-nozzle'))!
+      assert.equal(Boolean(part.userData.ovalLip), part.scale.x / part.scale.z > 1.09)
+      return part.userData.ovalLip
+    })
+    assert.equal(oval.length, 3)
+    assert.ok(oval.every(o => Math.hypot(o.position.x, o.position.z) > 3.7))
+    const body = scene.getObjectByName('streaked-steel-rings') as Mesh
+    const color = body.geometry.getAttribute('color')
+    assert.equal(color.count, body.geometry.attributes.position.count)
+    const meanTint = (lo: number, hi: number) => {
+      let tone = 0, samples = 0
+      for (let i = 0; i < color.count; i++) {
+        const y = body.geometry.attributes.position.getY(i)
+        if (y >= lo && y < hi) {
+          tone += color.getX(i)
+          samples++
+        }
+      }
+      return tone / samples
+    }
+    assert.ok(meanTint(8, 60) - meanTint(0, 8) > .14)
+    for (const number of ['340', '321']) assert.ok(scene.getObjectByName('skirt-stencil-' + number))
+    const booster = scene.getObjectByName('booster')!
+    assert.ok(booster.getObjectByName('exposed-upper-dome'))
+    assert.equal(booster.children.filter(piece => piece.name.startsWith('skirt-fairing-')).length, 20)
+    assert.equal(booster.children.filter(piece => piece.userData.openedSkin).length, 1)
+    for (let i = 1; i <= 4; i++) {
+      const name = 'booster-grid-fin-' + i
+      const a = scene.getObjectByName(name)!, b = opened.getObjectByName(name)!
+      assert.ok(!a.matrixWorld.equals(b.matrixWorld))
+      assert.ok(a.getWorldPosition(new Vector3()).distanceTo(b.getWorldPosition(new Vector3())) < 1e-6)
+    }
+    for (const name of ['catch-pin-port','catch-pin-starboard','exposed-upper-dome']) {
+      assert.ok(scene.getObjectByName(name)!.matrixWorld.equals(opened.getObjectByName(name)!.matrixWorld))
+    }
   } else {
     const fitCheck = spec.id === 'starship-420'
     const v3 = spec.id === 'starship-v3'

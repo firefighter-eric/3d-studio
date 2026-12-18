@@ -96,11 +96,12 @@ def external_chine(parent, i, a, top, small=False, dish=False):
     finish(s, "booster-chine-" + str(i), parent, smallChine=small, antennaPad=dish)
 
 
-def orbital_booster(parent, top, first=False):
+def orbital_booster(parent, top, first=False, recovered=False):
     booster = node("booster", parent)
     s = skin()
     start = top - 3.832
-    rolled_bands(s, 2.382, start, 35)
+    if not recovered:
+        rolled_bands(s, 2.382, start, 35)
     turn(
         s,
         "steel-C",
@@ -113,10 +114,12 @@ def orbital_booster(parent, top, first=False):
         a = tau * (j + 0.5) / 20
         rod(detail, "engine-alloy", radial(a, 2.83, 2.779), radial(a, 4.323, 2.779), 0.071, 8)
         rod(detail, "titanium", radial(a, 4.319, 1.651), radial(a, 3.402, 2.834), 0.053, 8)
+        if recovered:
+            continue
         plate(detail, "steel-B", a, 4.513, 1.689, 0.334, 0.325, 0.118, 0.033)
         for k in (-1, 1):
             bolt(detail, "titanium", a, 4.549, 1.681, 0.034, 0.04, 0.092 * k)
-    for k in range(20):
+    for k in range(0 if recovered else 20):
         plate(detail, "steel-C", k * tau / 80, 4.503, 2.227, 0.061, 1.399, 0.071, 0.011)
     segment = finish(detail, "orbital-shields-0", booster)
     for j in range(1, 4):
@@ -185,7 +188,8 @@ def orbital_booster(parent, top, first=False):
     finish(s, "orbital-ribbed-collar", booster)
     for i in range(4):
         a = tau * (i + 0.5) / 4
-        external_chine(booster, i + 1, a, 25.548 if first else 26.727, first and i % 2 == 1, not first)
+        if not recovered:
+            external_chine(booster, i + 1, a, 25.548 if first else 26.727, first and i % 2 == 1, not first)
         fin = grid_super(booster, i + 1, a, top - 1.212, 0.963, custom=True)
         serrated_grid(fin, 7, "orbital-grid")
     super_heavy_engines(booster)
