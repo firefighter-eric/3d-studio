@@ -349,7 +349,7 @@ def test_markings(body, hover):
                     plate(s, "flight-tape", a, r + 0.011, h, 0.106, 0.064, 0.067, 0.015)
                     bolt(s, "cool-nickel", a, r + 0.041, h, 0.013, 0.01, n=9)
         for a, z in ((c, 2.741), (c + 0.512, 3.31)):
-            if i == 0 and a == 0 or i == 1 and a > c:
+            if (i == 0 and a == 0) or (i == 1 and a > c):
                 continue
             for k, w, depth in [
                 ("ivory", 0.07, 0.009),
@@ -367,7 +367,7 @@ def test_markings(body, hover):
         capsule_lid(s, FLIGHT_PROFILE, a, 0.528, 0.292, 0.267, 0.035, "flight-tape", "baked-ceramic")
         capsule_lid(s, FLIGHT_PROFILE, a - 0.308, 2.636, 0.226, 0.186, 0.035, "flight-tape", "baked-ceramic")
     # Covers and metrology fittings on the face visible from the crane side.
-    for a in (-0.324, 0.324):
+    for a in (-0.324, 0.324) if hover else ():
         capsule_lid(s, FLIGHT_PROFILE, a, 0.482, 0.211, 0.248, 0.041, "flight-tape", "baked-ceramic")
         for i in range(2):
             for j in range(3):
@@ -385,7 +385,7 @@ def test_markings(body, hover):
 def test_article(root, lift, hover):
     body = node("test-capsule", root, (0, 0, lift))
     # Match the height from the shield edge to the shoulder in the two hover views.
-    body.scale.z = 1.08
+    body.scale.z = 1.08 if hover else 1.0
     flight_skin(body, hover)
     test_markings(body, hover)
     twin_mouths(body)

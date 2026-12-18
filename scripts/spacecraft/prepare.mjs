@@ -52,6 +52,7 @@ export const recipes = {
   'dragon-xl': ['capsule_finish', 'd1_solar', 'docking', 'logistics', 'gateway', 'near_moon'],
   'dragon-v2': ['capsule_finish', 'early_dragon', 'cabin', 'hawthorne', 'show_dragon'],
   'dragonfly': ['capsule_finish', 'early_dragon', 'dragonfly', 'hover_test'],
+  'dragon-pad-abort': ['capsule_finish', 'early_dragon', 'dragonfly', 'pad_abort', 'escape_test'],
 }
 
 export async function prepare(id, action = 'prepare') {
