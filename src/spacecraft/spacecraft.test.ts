@@ -1013,6 +1013,37 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'falcon-x') {
+    const motors = scene.getObjectByName('merlin-2')!
+    assert.equal(motors.children.length, 3)
+    assert.equal(motors.userData.engineCount, 3)
+    assert.equal(motors.parent?.name, 'first-stage')
+    const plate = new Box3().setFromObject(scene.getObjectByName('pearl-barrel')!, true)
+    assert.ok(Math.abs(plate.max.x - 3) < .05 && Math.abs(plate.max.y - 39.386) < .01)
+    const tips = motors.children.map(o => new Box3().setFromObject(o, true))
+    for (let i = 0; i < 3; ++i) {
+      const center = motors.children[i].position
+      const radius = tips[i].getSize(new Vector3()).x / 2
+      assert.ok(Math.abs(tips[i].min.y) < .001 && center.length() + radius < 3)
+      assert.ok(center.distanceTo(motors.children[(i + 1) % 3].position) > 2 * radius)
+      const hit = new Raycaster(center.clone().setY(-1), new Vector3(0, 1, 0)).intersectObject(scene)[0]
+      assert.ok(hit.point.y > 2, 'Open bell past the lip')
+    }
+    for (let i = 1; i <= 4; ++i) assert.ok(scene.getObjectByName('skirt-blister-' + i))
+    const shell = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)
+    assert.ok(Math.abs(shell.min.y - 65.99) < .01 && Math.abs(shell.max.x - 5) < .06)
+    const chamber = opened.getObjectByName('display-vacuum')!
+    const top = new Box3().setFromObject(opened.getObjectByName('first-stage')!, true).max.y
+    assert.ok(new Box3().setFromObject(chamber, true).min.y > top)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, motors)
+    assertFramed('coupling', true, chamber)
+    const instanced = instanceEngines(scene)
+    assert.ok(motors.children.some(o => o instanceof InstancedMesh && o.count === 3))
+    instanced.dispose()
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
