@@ -108,6 +108,7 @@ def future_upper(root, r, split, vent, start, emblem, flange, exitr, exith):
     )
     ring(s, "brass", r * 0.428, start + 1.028, 0.049, 112)
     finish(s, "flag-and-adapter", upper)
+    return upper
 
 
 def tapered_shell(root):

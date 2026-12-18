@@ -1077,6 +1077,33 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     instanced.dispose()
     return
   }
+  if (spec.id === 'falcon-xx') {
+    const motors = scene.getObjectByName('merlin-2')!
+    assert.equal(motors.children.length, 6)
+    assert.equal(motors.userData.engineCount, 6)
+    for (const [i, bell] of motors.children.entries()) {
+      const center = bell.position
+      const rim = new Box3().setFromObject(bell, true).getSize(new Vector3()).x / 2
+      assert.ok(Math.abs(center.length() - 3.281) < .001 && center.length() + rim < 5)
+      assert.ok(center.distanceTo(motors.children[(i + 1) % 6].position) > 2 * rim)
+      const hit = new Raycaster(center.clone().setY(-1), new Vector3(0, 1, 0)).intersectObject(scene)[0]
+      assert.ok(hit.point.y > 2, 'Open bell interior beyond lip')
+    }
+    const first = scene.getObjectByName('first-stage')!
+    assert.ok(first.getObjectByName('centre-belly'))
+    assert.equal(first.children.filter(child => child.name.startsWith('skirt-blister-')).length, 8)
+    const shell = scene.getObjectByName('fairing-left')!
+    const cover = new Box3().setFromObject(shell, true)
+    const barrel = new Box3().setFromObject(first.getObjectByName('pearl-barrel')!, true)
+    assert.ok(Math.abs(cover.min.y - 79.144) < .01)
+    assert.ok(Math.abs(cover.max.x - barrel.max.x) < .06)
+    assert.ok(shell.getObjectByName('falcon-crest-2'))
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, motors)
+    assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

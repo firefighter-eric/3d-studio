@@ -624,6 +624,16 @@ export const SPACECRAFT = [
     aliases: ['Falcon X Heavy FXH 2010 猎鹰X重型 梅林二号 Merlin 2 Markusic'],
     source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
   },
+  {
+    id: 'falcon-xx', name: '猎鹰 XX', english: 'FALCON XX / 2010',
+    configuration: '2010 年超重型方案 · 未飞行', height: 105.5, diameter: 10,
+    engines: '一级 6 × Merlin 2',
+    description: '单根 10 米直径的芯级直接延续到整流罩，弧形罩顶下方是红色鹰徽和双字母标志。',
+    detail: '按 SpaceX 2010 年对比图估算，全高约 106 米。一级有六台 Merlin 2，底视图采用六边形排列。尾罩数量、喷口方位、隐藏结构和二级细节均为外观推测。',
+    features: ['10 米单芯', '六台梅林二号', '等径整流罩', '双字母鹰徽'],
+    aliases: ['Falcon XX FalconXX FXX 猎鹰XX 2010 Markusic Merlin 2 梅林二号'],
+    source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
