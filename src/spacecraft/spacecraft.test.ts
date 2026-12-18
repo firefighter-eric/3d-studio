@@ -85,7 +85,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   }
   if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn6'].includes(spec.id)) assertFramed('full', false, scene)
-  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1' || spec.id === 'starship-flight-2' || spec.id === 'starship-v1') {
+  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1' || spec.id === 'starship-flight-2' || spec.id === 'starship-v1' || spec.id === 'starship-v3') {
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
     assertFramed('engines', false, scene.getObjectByName('raptor-booster')!)
@@ -518,17 +518,25 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   } else {
     const fitCheck = spec.id === 'starship-420'
+    const v3 = spec.id === 'starship-v3'
     for (const name of ['booster', 'ship', 'heat-shield']) assert.ok(scene.getObjectByName(name), name)
     const engines = scene.getObjectByName('raptor-booster')!.children
     assert.equal(engines.length, fitCheck ? 29 : 33)
     engines.forEach((engine, index) => {
       assert.equal(engine.name, 'raptor-booster-' + String(index + 1).padStart(2, '0'))
       const { x, z } = engine.position
-      const radius = fitCheck
+      const radius = v3
+        ? index < 20 ? 4.369 : index < 30 ? 2.541 : .926
+        : fitCheck
         ? index < 20 ? 3.84 : index < 28 ? 1.91 : 0
         : index < 20 ? 3.78 : index < 30 ? 2.22 : .76
       assert.ok(Math.abs(Math.hypot(x,z) - radius) < .001)
-      for (const other of engines.slice(index + 1)) assert.ok(engine.position.distanceTo(other.position) > 1.11)
+      if (v3) {
+        assert.equal(engine.userData.outerFixed, index < 20)
+        assert.equal(engine.userData.generation, 3)
+        assert.ok(Math.abs(engine.position.y - (index < 20 ? .247 : index < 30 ? .068 : 0)) < .001)
+      }
+      for (const other of engines.slice(index + 1)) assert.ok(engine.position.distanceTo(other.position) > (v3 ? 1.19 : 1.11))
     })
     assert.equal(scene.getObjectByName('raptor-ship')!.children.length, 3)
     assert.equal(scene.getObjectByName('rvac-ship')!.children.length, 3)
@@ -542,7 +550,40 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(faces, shield.userData.tileCount * 4, 'Each six-sided tile has four triangles on its top face')
     assert.equal(manifest[spec.id].hullTiles, shield.userData.tileCount)
     const ship = scene.getObjectByName('ship')!
-    if (fitCheck) {
+    if (v3) {
+      assert.ok(Math.abs(ship.position.y - 72.3) < .001)
+      assert.ok(Math.abs(opened.getObjectByName('ship')!.position.y - 96.3) < .001)
+      const booster = scene.getObjectByName('booster')!
+      const crown = booster.getObjectByName('integral-interstage')!
+      assert.ok(!scene.getObjectByName('hotstage') && !scene.getObjectByName('catch-pin-port'))
+      assert.equal(crown.children.reduce((n, c) => n + (c.userData.braces ?? 0), 0), 40)
+      const limits = new Box3().setFromObject(crown, true)
+      assert.ok(Math.abs(limits.max.y - ship.position.y) < .001)
+      assert.ok(limits.equals(new Box3().setFromObject(opened.getObjectByName('integral-interstage')!, true)))
+      // Pass through the actual open V, then meet the dome below the rim.
+      for (let j = 0; j < 20; j++) {
+        const a = Math.PI * j / 10
+        const n = new Vector3(Math.sin(a), 0, Math.cos(a))
+        const ray = new Raycaster(n.clone().multiplyScalar(5.2).setY(70.51), n.negate(), 0, 3)
+        const hit = ray.intersectObject(crown, true)[0]
+        assert.ok(hit && hit.distance > 1.12 && hit.object.parent?.name === 'crown-rim-and-dome')
+      }
+      const bearings = booster.children.filter(o => o.name.startsWith('grid-fin-hinge-'))
+      assert.equal(bearings.length, 3)
+      assert.equal(bearings.filter(b => b.userData.catchFin).length, 2)
+      for (const bearing of bearings) {
+        assert.ok(bearing.position.y < limits.min.y - 2)
+        if (bearing.userData.catchFin) assert.ok(Math.abs(bearing.position.x) > 4.4)
+        else assert.ok(bearing.position.z > 4.4)
+      }
+      assert.equal(booster.children.filter(o => o.userData.longChine).length, 2)
+      assert.equal(ship.children.filter(o => o.userData.patch).length, 4)
+      assert.equal(ship.children.filter(o => o.name.startsWith('drogue-')).length, 4)
+      assert.ok(ship.getObjectByName('payload-slot-and-risers'))
+      for (const side of ['left', 'right']) {
+        assert.ok(ship.getObjectByName('forward-flap-' + side)!.position.z < -.9)
+      }
+    } else if (fitCheck) {
       assert.equal(ship.position.y, 69)
       assert.equal(opened.getObjectByName('ship')!.position.y, 93)
       const booster = scene.getObjectByName('booster')!
@@ -650,7 +691,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       }
     }
     for (const name of ['forward-flap-left', 'forward-flap-right', 'aft-flap-left', 'aft-flap-right']) assert.ok(scene.getObjectByName(name))
-    for (const name of ['booster-grid-fin-1','booster-grid-fin-2','booster-grid-fin-3','booster-grid-fin-4']) assert.ok(scene.getObjectByName(name),name)
+    for (let i = 1; i <= (v3 ? 3 : 4); i++) assert.ok(scene.getObjectByName('booster-grid-fin-' + i))
   }
   const originalMeshes: Mesh[]=[]
   scene.traverseVisible(object=>{if(object instanceof Mesh)originalMeshes.push(object)})
@@ -660,7 +701,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const renderedTriangles=visible.reduce((sum,mesh)=>sum+(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh instanceof InstancedMesh ? mesh.count : 1),0)
   assert.equal(renderedTriangles,triangles,'batching must preserve every visible surface')
   const family = scene.getObjectByName('raptor-booster') ? 'raptor-booster' : scene.getObjectByName('merlin-1b') ? 'merlin-1b' : spec.id==='falcon-9-v1-0' ? 'merlin-1c' : 'merlin-1d'
-  const engine=scene.getObjectByName(family + (spec.id==='starship' ? '-31' : '-01'))!
+  const inner = spec.id === 'starship' || spec.id === 'starship-v3'
+  const engine=scene.getObjectByName(family + (inner ? '-31' : '-01'))!
   const pivot=engine.children.find(child=>child.name.startsWith('engine-gimbal'))!
   assert.ok(pivot,'engine gimbal remains articulated after export')
   // An open engine mount also has fixed braces. Only match a batch that
@@ -672,7 +714,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const batch=visible.find(mesh => mesh instanceof InstancedMesh && mesh.name.startsWith(family + '-batch') &&
     bells.some(bell => mesh.geometry === bell.geometry)) as InstancedMesh
   assert.ok(batch, 'The gimbaled nozzle is instanced')
-  const before=new Matrix4(), after=new Matrix4(), index=spec.id==='starship'?30:0
+  const before=new Matrix4(), after=new Matrix4(), index=inner?30:0
   batch.getMatrixAt(index,before);pivot.rotation.z=.06;engines.update();batch.getMatrixAt(index,after)
   assert.notDeepEqual(before.elements,after.elements,'batched bell should follow the animated pivot')
   assert.ok(after.elements.every(Number.isFinite))

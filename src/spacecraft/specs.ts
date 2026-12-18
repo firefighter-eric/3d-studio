@@ -311,6 +311,16 @@ export const SPACECRAFT = [
     aliases: ['Starship 30 Ship 30 S30 B12 Booster 12 Super Heavy 12 V1 IFT-5 Flight 5 星舰五飞 第五次飞行试验 星舰 30号 助推器 12号 首次塔架捕获 筷子夹火箭'],
     source: 'https://www.spacex.com/launches/starship-flight-5', sourceLabel: 'SpaceX · 第五次飞行试验',
   },
+  {
+    id: 'starship-v3', name: '星舰 V3 · S39 / B19', english: 'STARSHIP V3 / FLIGHT 12',
+    configuration: '2026 年 5 月 · V3 首飞', height: 124.4, diameter: 9,
+    engines: '33 + 6 × Raptor 3',
+    description: 'B19 采用三片大栅格翼，顶部的开放式桁架与助推器连成一体。',
+    detail: '依据 2026 年 5 月 22 日第十二次飞行试验重建。选择「桁架」可查看三角形开口和下方的穹顶。「栅翼」对准侧翼与捕获接口。点「船底」分开两级，桁架仍留在助推器顶部。B19 的尾段采用外露的发动机与环形管线，S39 可从背面查看载荷舱口。',
+    features: ['三片栅格翼与两侧捕获接口', '一体式热分级桁架', '外露的猛禽 3 发动机', '前翼移向背风面'],
+    aliases: ['星舰三代 星舰 V3 星舰第三代 星舰十二飞 第十二次飞行试验 39号星舰 19号助推器 S39 B19 Starship 39 Ship 39 Super Heavy Booster 19 Super Heavy V3 IFT-12 Flight 12 Block 3 Raptor 3'],
+    source: 'https://www.spacex.com/launches/starship-flight-12/', sourceLabel: 'SpaceX · 第十二次飞行试验',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
