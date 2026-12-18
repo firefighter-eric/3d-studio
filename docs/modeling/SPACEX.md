@@ -258,3 +258,11 @@ SpaceX 短片 11 秒左右可见配重和侧面，约 17 秒有沿筒身拍摄�
 选用 2023 年 11 月 18 日的第二次综合试飞。按同代硬件对照资料采用约 121 米的组合高度，分配为约 69.2 米的 B9、1.8 米的热分级环和 50 米的 S25。助推器使用四条宽整流罩，船身保留两侧 S25 编号、封闭载荷口及尾裙上的 15 个小开口。小开口用深色嵌件表示，沿圆周的遮蔽部分按能看到的分布估计。两级发动机分别为 33 和 6 台。
 
 按 SpaceX 发布的吊装、安装照片绘制上下两排独立的圆角通孔和内部锥形挡板。模型每排有 65 个开口，开孔总数、间距、挡板背部的筋条、翼面角度及焊缝均为图像估计。网页「热分级」可近看开口，展开后能看到中间环的顶部和内侧。分开展示的间距仅供检查，各组件的位移不代表真实飞行过程。
+
+## 星舰五飞 S30 / B12
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-v1) · [SpaceX · 第五次飞行与塔架回收](https://www.spacex.com/launches/starship-flight-5) · [S30 隔热瓦和前翼变化](https://ringwatchers.com/article/s30-tps) · [组合高度与直径](https://arstechnica.com/space/2024/10/starship-is-about-to-launch-on-its-fifth-flight-and-this-time-theres-a-catch/) · [上升侧视](https://commons.wikimedia.org/wiki/File:Liftoff_of_SpaceX_IFT-5_(54064037095).jpg) · [返场](https://commons.wikimedia.org/wiki/File:Starship_Booster_Return_on_Final_Approach_(54063904149).jpg) · [捕获支点与热分级环抛离](https://www.adastraspace.com/p/spacex-super-heavy-catch) · [SpaceX · S30 铭号与标记实拍](https://shop.spacex.com/products/spacex-mechazilla-wall-decal)
+
+对应 2024 年 10 月 13 日塔架首次成功接回助推器的发射构型。按当时公开的约 121 米总高度，取助推器主体 69.2 米、可抛式热分级环 1.8 米、飞船 50 米。保留两级的 33 台与 6 台发动机。网页的「支点」对准 B12 栅格翼下方的小型捕获支座。点「船底」自动展开级段，同时保留环体供观察。模型未包含发射塔和返场时的烧蚀痕迹。
+
+依据 SpaceX 商店中实拍的 S30 船首侧面修正了编号的阅读方向、前翼背面分片、标记和楔形瓦区，标记采用简化矢量轮廓。依据隔热层特写为四条转轴补做隔热罩、浅色填缝和边瓦。船体有 15,460 片几何瓦，四个铰链罩另有 1,000 片小瓦，均为模型统计。支座的高度与突出距离、外围紧固件、遮挡侧细节、隔热瓦尺寸、翼面折角及小标记位置为图片推估。

@@ -8,7 +8,7 @@ import { SPACECRAFT } from '../../src/spacecraft/specs.ts'
 
 export const recipes = {
   'falcon-heavy': ['falcon', 'heavy', 'falcon_heavy'],
-  'starship': ['raptor', 'starship', 'starship'],
+  'starship': ['raptor', 'starship', 'reference_stack', 'starship'],
   'falcon-9': ['falcon', 'falcon9'],
   'falcon-1': ['falcon', 'pioneer', 'falcon_one'],
   'falcon-5': ['falcon', 'pioneer', 'proposal', 'falcon_five'],
@@ -37,6 +37,7 @@ export const recipes = {
   'starship-420': ['raptor', 'starship', 'orbital', 'first_stack', 'first_stack'],
   'starship-flight-1': ['raptor', 'starship', 'orbital', 'flight_one', 'first_flight'],
   'starship-flight-2': ['raptor', 'starship', 'orbital', 'vented', 'flight_two', 'second_flight'],
+  'starship-v1': ['raptor', 'starship', 'orbital', 'vented', 'flight_five', 'fifth_flight'],
 }
 
 export async function prepare(id, action = 'prepare') {

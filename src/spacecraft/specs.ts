@@ -301,6 +301,16 @@ export const SPACECRAFT = [
     aliases: ['Starship 25 Ship 25 S25 Booster 9 B9 IFT-2 Integrated Flight Test 2 星舰 25号 助推器 9号 星舰次飞 第二次飞行试验 首次热分级'],
     source: 'https://www.youtube.com/watch?v=C3iHAgwIYtI', sourceLabel: 'SpaceX · 第二次飞行试验',
   },
+  {
+    id: 'starship-v1', name: '星舰五飞 S30 / B12', english: 'STARSHIP V1 / FLIGHT 5',
+    configuration: '2024 年 10 月 · 首次塔架捕获助推器', height: 121, diameter: 9,
+    engines: '33 + 6 × Raptor',
+    description: 'B12 在两侧留有捕获支点，S30 的前翼转轴外侧包覆隔热瓦。',
+    detail: '2024 年 10 月 13 日，第五次综合试飞的超级重型助推器首次被塔架接住。按约 121 米高的发射前组合重建。点「支点」可查看栅格翼下方的承力支座，点「翼根」可看到铰链外罩和隔热瓦接缝。展开时保留可抛式热分级环，便于观察。接点轮廓、翼根瓦缝及管线为外观估计。',
+    features: ['首次塔架捕获构型', '成对捕获支座', '可抛式热分级环', '前翼罩与尾翼边缘隔热层'],
+    aliases: ['Starship 30 Ship 30 S30 B12 Booster 12 Super Heavy 12 V1 IFT-5 Flight 5 星舰五飞 第五次飞行试验 星舰 30号 助推器 12号 首次塔架捕获 筷子夹火箭'],
+    source: 'https://www.spacex.com/launches/starship-flight-5', sourceLabel: 'SpaceX · 第五次飞行试验',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
