@@ -644,6 +644,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号单机 猎鹰9单机 Falcon 9 single Merlin 2 F9 M2 2010 单发梅林二号 单机版'],
     source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
   },
+  {
+    id: 'falcon-9-heavy-merlin-2', name: '猎鹰 9 号重型 · 三机方案', english: 'FALCON 9 HEAVY / MERLIN 2',
+    configuration: '2010 年三芯三机方案 · 未飞行', height: 55.6, diameter: 3.6,
+    engines: '一级 3 组，每组 1 × Merlin 2',
+    description: '主芯和两枚白色侧芯各配一只大型喷口，三只尾裙并排。',
+    detail: '按 2010 年 SpaceX 方案图估算，总高约 56 米，侧芯鼻锥略低于主芯的黑色级间段上沿。点「分级展开」可看连接座的两半。喷口、支座和背面均为外观推测。',
+    features: ['三芯三机', '短弧形鼻锥', '上下连接座', '短金属尾裙'],
+    aliases: ['猎鹰九号重型三机 猎鹰9重型M2 Falcon 9 Heavy M2 F9H M2 2010 三枚梅林二号'],
+    source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
