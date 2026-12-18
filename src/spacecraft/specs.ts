@@ -443,6 +443,17 @@ export const SPACECRAFT = [
     aliases: ['Dragon V2 2014 Hawthorne DragonV2 七座展示舱 霍桑发布会 载人龙原型 龙飞船展示舱'],
     source: 'https://www.flickr.com/photos/nasakennedy/14369943206/', sourceLabel: 'NASA Kennedy · Dragon V2',
   },
+  {
+    id: 'dragonfly', name: 'DragonFly 悬停试验舱', english: 'DRAGONFLY / HOVER TEST',
+    configuration: '2015 年 11 月 · 麦格雷戈', height: 4.34, diameter: 3.7,
+    kind: 'spacecraft', fixed: true, sizeLabel: '估计含吊点高度 / 参照直径', sizeText: '4.34 m / 3.7 m',
+    engines: '8 × SuperDraco',
+    description: '按德州悬停试验照片还原，四组双喷口露在白色舱壳下方。转到仰视角度，可以看到浅弧形黑色舱底。',
+    detail: '此处展示悬挂试验中的独立舱体，省略起重机、吊索和尾焰。参照 Dragon 的直径估算高度。四扇舷窗以暖金色表现点火反光。中央窗面按照片模拟为金色褶面，顶部包覆、吊点、背面分缝和舱底接头为近似外形。',
+    features: ['四个内凹喷口舱', '短顶盖与吊点', '五扇椭圆舷窗', '黑色舱底与金色接头'],
+    aliases: ['DragonFly hover test 悬停试验舱 Dragon 2 麦格雷戈悬停 龙飞船悬停 McGregor'],
+    source: 'https://www.youtube.com/watch?v=07Pm8ZY0XJI', sourceLabel: 'SpaceX · Dragon 2 悬停试验',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
