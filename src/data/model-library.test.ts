@@ -165,11 +165,17 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['F9-2','迷你星链']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-v2-mini'])
   }
-  for (const query of ['Starlink Direct to Cell','手机直连卫星','DTC','Starlink 7-9','Starlink Mobile V1']) {
+  for (const query of ['Starlink Direct to Cell','手机直连卫星','DTC','Starlink Mobile']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starlink-direct','starlink-mobile-2'])
+  }
+  for (const query of ['Starlink 7-9','Starlink Mobile V1','手机直连一代']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-direct'])
   }
   for (const query of ['Starlink V3','第三代星链','Starlink 3.0','星链3.0']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-v3'])
+  }
+  for (const query of ['Starlink Mobile V2','Starlink Direct to Cell V2','DTC V2','Mobile Gen2','星链直连二代']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starlink-mobile-2'])
   }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))

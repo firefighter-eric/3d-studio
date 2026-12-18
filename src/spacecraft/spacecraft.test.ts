@@ -929,6 +929,45 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-mobile-2') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const hull = new Box3().setFromObject(scene.getObjectByName('mobile-hull')!, true)
+    const antenna = new Box3().setFromObject(scene.getObjectByName('outboard-frame')!, true)
+    assert.ok(Math.abs(hull.getSize(new Vector3()).x - 2.7) < .001)
+    assert.ok(Math.abs(hull.getSize(new Vector3()).y - 4.1) < .001)
+    assert.ok(antenna.max.y < hull.min.y - 1.3)
+    assert.ok(Math.abs(antenna.getSize(new Vector3()).y - 2.7) < .002)
+    assert.equal(scene.getObjectByName('mast-pair')!.children.length, 2)
+    const cells = scene.getObjectByName('phone-subpanels')!
+    assert.equal(cells.children.length, 25)
+    assert.equal(cells.children.reduce((n, part) => n + part.userData.patches, 0), 1600)
+    const sample = (x: number, y: number, side: number) =>
+      new Raycaster(new Vector3(x, y, side), new Vector3(0, 0, -side)).intersectObject(scene)[0]
+    assert.equal(sample(-2.1, 3.96, 1).object.parent?.name, 'shallow-bowl')
+    assert.equal(sample(.731, 8.38, 1).object.parent?.name, 'ribbed-box')
+    assert.equal(sample(.5845, 1.3853, -1).object.parent?.parent, cells)
+    assert.equal(sample(.5845, 1.3853, 1).object.parent?.parent, cells)
+    assert.equal(sample(1.8, 6.1, 1), undefined, 'The center of the diamond yoke should be open.')
+    assert.ok(Math.abs(bounds.getSize(new Vector3()).x - 29.2) < .005)
+    for (const id of ['west-array', 'east-array']) {
+      const before = scene.getObjectByName(id)!
+      const after = opened.getObjectByName(id)!
+      const course = before.children.find(c => c.userData.rows === 15)!
+      assert.equal(course.children.length, 60)
+      assert.equal(course.children.reduce((n, p) => n + p.userData.cells, 0), 1800)
+      const size = new Box3().setFromObject(course, true).getSize(new Vector3())
+      assert.ok(Math.abs(size.x - 10.9) < .005 && Math.abs(size.y - 3.25) < .005)
+      assert.ok(Math.abs(before.quaternion.angleTo(after.quaternion) - .799) < .00001)
+      assert.ok(before.getWorldPosition(new Vector3()).distanceTo(after.getWorldPosition(new Vector3())) < .00001)
+      assert.ok(new Box3().setFromObject(after, true).getSize(new Vector3()).z > 2.31)
+    }
+    for (const id of ['outboard-frame', 'mast-pair', 'mobile-hull', 'single-reflector']) {
+      assert.ok(scene.getObjectByName(id)!.matrixWorld.equals(opened.getObjectByName(id)!.matrixWorld))
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
