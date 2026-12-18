@@ -129,7 +129,13 @@ for shot in shots:
         if pose.get("pad"):
             capsule = scene.objects["test-capsule"]
             capsule.location.z += 6.35
+        if pose.get("nose"):
+            pivot = scene.objects["nose-pivot"]
+            closed = pivot.matrix_basis.copy()
+            pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("nose"):
+            pivot.matrix_basis = closed
         if pose.get("pad"):
             capsule.location.z -= 6.35
         if pose.get("hatch"):
