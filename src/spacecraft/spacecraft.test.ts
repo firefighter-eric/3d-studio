@@ -1489,6 +1489,28 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, lower.getObjectByName('sn72-cone')!)
     return
   }
+  if (spec.id === 'starship-test-tank-1') {
+    assert.equal(control?.view, 'full')
+    const crown = new Box3().setFromObject(scene.getObjectByName('jan-upper')!)
+    const base = new Box3().setFromObject(scene.getObjectByName('jan-lower')!)
+    const hoisted = new Box3().setFromObject(opened.getObjectByName('jan-upper')!)
+    assert.ok(Math.abs(crown.min.y - base.max.y) < .052)
+    assert.ok(Math.abs(hoisted.min.y - crown.min.y - spec.lidRise) < .001)
+    assert.equal(scene.getObjectByName('jan-lugs')!.children.length, 6)
+    assert.equal(scene.getObjectByName('jan-ports')!.children.length, 8)
+    assert.equal(scene.getObjectByName('jan-flats')!.children.length, 60)
+    assert.ok(scene.getObjectByName('jan-chains')!.children.length > 100)
+    for (const hole of scene.getObjectByName('jan-ports')!.children) {
+      const axis = new Vector3(0, 0, 1).transformDirection(hole.matrixWorld)
+      const eye = axis.clone().multiplyScalar(5.3).setY(5.183)
+      const hit = new Raycaster(eye, axis.negate()).intersectObject(scene)[0]
+      assert.ok(hit && hit.distance > .755)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, scene.getObjectByName('jan-belly')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

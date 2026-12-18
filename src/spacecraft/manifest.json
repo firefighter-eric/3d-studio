@@ -1104,5 +1104,19 @@
     "units": "metres",
     "sha256": "7c148f876645badf7ff562ddc58cbc78754a837dba4eb028290d378ceb6993a3",
     "builder": "Blender MCP"
+  },
+  "starship-test-tank-1": {
+    "bytes": 3591256,
+    "triangles": 443684,
+    "meshes": 960,
+    "hullTiles": 0,
+    "dimensions": [
+      9.396806972104077,
+      10.991999626159668,
+      9.509024143218994
+    ],
+    "units": "metres",
+    "sha256": "586775e90acdeea99ba9b2778d666950a31bdbf70e1391ccf4ef6d9f73707911",
+    "builder": "Blender MCP"
   }
 }

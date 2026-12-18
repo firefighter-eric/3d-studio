@@ -146,7 +146,7 @@ for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
         if pose.get("lidLift"):
-            dome = scene.objects["sn72-upper"]
+            dome = scene.objects[pose.get("lidPart", "sn72-upper")]
             base_z = dome.location.z
             dome.location.z += pose["lidLift"]
         if pose.get("releasePlate"):
@@ -261,14 +261,14 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
-        if pose.get("lidLift"):
-            dome.location.z = base_z
         if pose.get("releasePlate"):
             gate.location, plate.location = door_start,cargo_start
         if pose.get("land2011") or pose.get("exclude"):
             for obj, matrix, hidden in recovery:
                 obj.matrix_basis = matrix
                 obj.hide_render = hidden
+        if pose.get("lidLift"):
+            dome.location.z = base_z
         if pose.get("stowPanel"):
             antenna.location.y = extended_y
             for part in links:

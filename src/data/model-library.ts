@@ -146,6 +146,8 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
       .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
       // The first Mobile satellite also carries a V2 Mini platform alias.
       .replace(/\b(mobile|d[2t]c|direct[\s-]*to[\s-]*cell)[\s-]+(?=v[12]\b)/giu, '$1')
+      // A free-standing tank number also matches the suffix of SN7.1 or SN7.2.
+      .replace(/\btank[\s#-]+(?=[12]\b)/giu, 'tank')
       // Keep the Dragon generation attached so years like 2011 do not match.
       .replace(/\bdragon[\s-]+(?=v?[12]\b)/giu, 'dragon').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
