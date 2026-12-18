@@ -184,7 +184,11 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
   } else if (id === 'starship') {
     clone.getObjectByName('hotstage')!.position.y += 5
     clone.getObjectByName('ship')!.position.y += 13
-  } else if (id === 'falcon-x') {
+  } else if (id === 'falcon-x' || id === 'falcon-x-heavy') {
+    if (id === 'falcon-x-heavy') {
+      clone.getObjectByName('side-booster-left')!.position.x -= 8.4
+      clone.getObjectByName('side-booster-right')!.position.x += 8.4
+    }
     // Leave room to orbit below the enlarged upper bell on narrow screens.
     clone.getObjectByName('second-stage')!.position.y += 32
     for (const [name, x] of [['fairing-left', 6.38], ['fairing-right', -6.38]] as const) {
