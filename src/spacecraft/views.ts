@@ -185,6 +185,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['mounts', '气瓶组'], ['ring', '侧面'], ['upper', '穹顶'],
     ['tiles', '裙段开口'], ['fins', '线束'], ['engines', '舱底'],
   ]
+  if (id === 'starship-sn2') return [
+    ['full', '全貌'], ['mounts', '顶阀'], ['ring', '侧面'], ['upper', '穹顶'],
+    ['tiles', '裙段焊点'], ['fins', '检修盖'], ['engines', '推力座'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -747,6 +751,18 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'fins') return frame([-3.346, -3.174, 7.798], -41, 7, fullDistance(4.205, height), 8.176)
     const side = view === 'ring'
     return frame([0, 0, 13.865], side ? 105 : -17, side ? -5 : -8, fullDistance(27.73, height, 1.837), 21.872)
+  }
+  if (id === 'starship-sn2') {
+    const frame = camera(14.94, width / height)
+    if (view === 'upper') return frame([0, 0, 12.42], 22, 31, fullDistance(7.742, height, 1.876), 16.872)
+    if (view === 'mounts') return frame([-.391, 0, 14.39], -27, 15, fullDistance(1.854, height), 3.842)
+    if (view === 'tiles') return frame([.514, -4.485, 6.11], 29, -4, fullDistance(3.992, height), 7.3)
+    if (view === 'fins') return frame([-3.256, -3.102, 8.617], -46, 6, fullDistance(2.41, height), 4.623)
+    if (view === 'engines' && separated) return frame([0, 0, 3.655], 138, -57, fullDistance(4.397, height, 1.852), 7.941)
+    if (view === 'engines') return frame([0, 0, 3.674], -19, -72, fullDistance(8.159, height, 1.817), 14.8)
+    const side = view === 'ring'
+    return frame([0, 0, separated ? 9.212 : 7.231], side ? 95 : -24, side ? -4 : 6,
+      fullDistance(separated ? 11.657 : 15.44, height, 1.896), 19.09)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

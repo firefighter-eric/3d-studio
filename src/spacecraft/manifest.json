@@ -1048,5 +1048,19 @@
     "units": "metres",
     "sha256": "e7e0482112cc39a08e74c351079514642efe3d91b1a8914f12a92e7e4a3380c9",
     "builder": "Blender MCP"
+  },
+  "starship-sn2": {
+    "bytes": 3965648,
+    "triangles": 318562,
+    "meshes": 127,
+    "hullTiles": 0,
+    "dimensions": [
+      9.397956191578555,
+      14.940000116825104,
+      9.397956191578555
+    ],
+    "units": "metres",
+    "sha256": "fe2e588fd2e9fd2dbf90b1649dbb5e1e48fd592c2ec914d0091dff34e8b35dfc",
+    "builder": "Blender MCP"
   }
 }
