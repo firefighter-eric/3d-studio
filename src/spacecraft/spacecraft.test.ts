@@ -268,6 +268,43 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'dragon-xl') {
+    assert.equal(control?.view, 'fins')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assert.ok(Math.abs(new Box3().setFromObject(scene, true).getSize(new Vector3()).x - 16.8) < .006)
+    const hull = scene.getObjectByName('xl-pressure-shell')!
+    assert.ok(hull.matrixWorld.equals(opened.getObjectByName(hull.name)!.matrixWorld))
+    assert.ok(Math.abs(new Box3().setFromObject(hull, true).getSize(new Vector3()).x - 3.65) < .01)
+    assert.equal(scene.getObjectByName('soft-capture-ring')!.userData.petals, 3)
+    assert.equal(scene.getObjectByName('xl-pallets')!.children.length, 3)
+    assert.equal(scene.getObjectByName('xl-side-pods')!.children.length, 4)
+    assert.ok(!scene.getObjectByName('nose-cover'))
+    // The annulus has four holes. Probe their floors and the adjacent face.
+    const faceAt = (x: number, z: number) => {
+      const start = scene.getObjectByName('xl-forward')!.localToWorld(new Vector3(x, 10, z))
+      const ray = new Raycaster(start, new Vector3(0, -1, 0))
+      return ray.intersectObject(scene, true)[0].point.y
+    }
+    for (const x of [-.921, .921]) for (const z of [-.279, .279]) {
+      assert.ok(faceAt(x, z) < faceAt(x, z * 1.85) - .18)
+    }
+    for (const side of ['port', 'starboard']) {
+      const key = 'solar-pivot-' + side
+      const flat = scene.getObjectByName(key)!, rotated = opened.getObjectByName(key)!
+      assert.ok(flat.getWorldPosition(new Vector3()).distanceTo(rotated.getWorldPosition(new Vector3())) < 1e-5)
+      assert.ok(Math.abs(flat.quaternion.angleTo(rotated.quaternion) - .3 * Math.PI) < .001)
+      let cells = 0
+      flat.traverse(p => { if (p.userData.cells) cells += p.userData.cells })
+      assert.equal(cells, 4 * 16 * 24)
+      for (const wing of [flat, rotated]) {
+        const box = new Box3().setFromObject(wing, true)
+        assert.ok(box.min.y > .85)
+        assert.ok(Math.min(Math.abs(box.min.x), Math.abs(box.max.x)) > 1.93)
+      }
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
