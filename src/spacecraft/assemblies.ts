@@ -184,7 +184,7 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
   } else if (id === 'starship') {
     clone.getObjectByName('hotstage')!.position.y += 5
     clone.getObjectByName('ship')!.position.y += 13
-  } else if (id === 'falcon-9-merlin-2' || id === 'falcon-9-heavy-merlin-2') {
+  } else if (id === 'falcon-9-merlin-2' || id === 'falcon-9-heavy-merlin-2' || id === 'falcon-9-2010-study') {
     if (id === 'falcon-9-heavy-merlin-2') {
       clone.getObjectByName('side-booster-left')!.position.x -= 4.9
       clone.getObjectByName('side-booster-right')!.position.x += 4.9

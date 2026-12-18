@@ -654,6 +654,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号重型三机 猎鹰9重型M2 Falcon 9 Heavy M2 F9H M2 2010 三枚梅林二号'],
     source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
   },
+  {
+    id: 'falcon-9-2010-study', name: '猎鹰 9 号 · 黑裙九机方案', english: 'FALCON 9 / 2010 MERLIN 1D',
+    configuration: '2010 年单芯方案 · 未飞行', height: 55.6, diameter: 3.6,
+    engines: '一级 9 × Merlin 1D',
+    description: '黑色尾裙向四角外扩，裙边开口下方是九个小喷口。',
+    detail: '按 SpaceX 2010 年对比图中的短箭体方案重建。全高约 56 米，芯级直径 3.6 米。底部方阵借鉴同期手册，尾裙开口、内部结构和管路均为示意。',
+    features: ['单芯九机', '圆角方形尾裙', '银色整流罩', '黑色级间段'],
+    aliases: ['猎鹰九号2010九机 黑裙九机 Falcon 9 study M1D 2010 F9 1D 方案'],
+    source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

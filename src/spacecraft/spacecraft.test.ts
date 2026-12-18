@@ -1155,6 +1155,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     for (const core of cores) assert.ok(core.children.some(o => o.name.startsWith('short-metal-cuff')))
     return
   }
+  if (spec.id === 'falcon-9-2010-study') {
+    const first = scene.getObjectByName('first-stage')!
+    const cluster = first.getObjectByName('merlin-1d')!
+    assert.equal(cluster.userData.engineCount, 9)
+    assert.equal(cluster.children.length, 9)
+    assert.ok(first.getObjectByName('black-square-apron'))
+    assert.ok(!first.getObjectByName('short-metal-cuff'))
+    const positions = cluster.children.map(m => m.position)
+    assert.equal(new Set(positions.map(p => p.x)).size, 3)
+    assert.equal(new Set(positions.map(p => p.z)).size, 3)
+    for (const p of positions) {
+      const hit = new Raycaster(p.clone().setY(-1), new Vector3(0, 1, 0)).intersectObject(scene)[0]
+      assert.ok(hit.point.y > .97)
+    }
+    assert.ok(scene.getObjectByName('second-stage')!.getObjectByName('small-falcon-nine'))
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, cluster)
+    assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
+    const batch = instanceEngines(scene)
+    assert.ok(cluster.children.some(c => c instanceof InstancedMesh && c.count === 9))
+    batch.dispose()
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
