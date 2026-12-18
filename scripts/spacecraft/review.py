@@ -69,7 +69,7 @@ for w, h, p, x, y, z in [
     lights.append((obj, w, h, p, x, y, z))
 
 
-def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720):
+def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, distance=None):
     az, el, roll = map(math.radians, (az, el, roll))
     eye = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     right = Vector((math.cos(az), math.sin(az), 0))
@@ -85,7 +85,11 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720):
     frame *= 1.11 if label == "card" else 1.05
     if crop:
         mid, frame = Vector(crop[:3]), crop[3]
-    camera.location = mid + eye * span * 2.15
+    # A perspective crop gives its frame span at the subject centre, in metres.
+    camera.data.type = "PERSP" if distance else "ORTHO"
+    if distance:
+        camera.data.lens = distance * camera.data.sensor_width / frame
+    camera.location = mid + eye * (distance or span * 2.15)
     camera.data.ortho_scale = frame
     for light, w, h, p, x, y, z in lights:
         light.location = mid + span * (right * x + up * y + eye * z)
@@ -104,7 +108,9 @@ shots = json.loads(extra[0]) if extra else []
 if not any(s[0] == "card" for s in shots):
     shots.insert(0, ["card", 20, -12, None, False, 54, 1200, 900])
 for shot in shots:
-    if len(shot) == 9 and shot[8] == "stowed":
+    if len(shot) == 9 and isinstance(shot[8], dict):
+        render(*shot[:8], distance=shot[8]["distance"])
+    elif len(shot) == 9 and shot[8] == "stowed":
         feet = scene.objects["landing-feet"]
         deployed = feet.matrix_basis.copy()
         feet.matrix_basis = deployed @ Matrix.Translation((0, 0, 0.344))

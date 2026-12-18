@@ -423,6 +423,16 @@ export const SPACECRAFT = [
     aliases: ['Red Dragon Dragon to Mars 红龙 火星龙 火星着陆器 火星探测器 Mars 2015 2016'],
     source: 'https://www.flickr.com/photos/spacex/21236949258/', sourceLabel: 'SpaceX · Dragon to Mars',
   },
+  {
+    id: 'dragon-xl', name: 'Dragon XL 近月货船', english: 'DRAGON XL / GATEWAY',
+    kind: 'spacecraft', configuration: 'Gateway · 2020 概念图', height: 8.4, diameter: 3.65,
+    sizeLabel: '估计船长 / 翼展', sizeText: '8.4 m / 16.8 m', engines: '分组姿控与尾部喷口（示意）',
+    description: '为月球门户空间站设计的补给船方案，带外置货架、圆柱形加压舱和两翼共八块太阳能板。',
+    detail: '按 SpaceX 分离效果图和 NASA 的交会视图重建。以对接环作比例参考，估计舱身直径为 3.65 m。可旋转太阳翼，查看电池片、翼根转轴和尾部隔热毯。尺寸、喷口、货物和分缝均为估计。',
+    features: ['三瓣对接环与四个凹口', '双翼八板', '银色隔热毯', '后部外挂货箱'],
+    aliases: ['Dragon XL DragonXL 龙飞船 XL 近月货船 月球门户 Gateway Logistics Services GLS Artemis 补给船'],
+    source: 'https://www.nasa.gov/news-release/nasa-awards-artemis-contract-for-gateway-logistics-services/', sourceLabel: 'NASA · Dragon XL 概念图',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

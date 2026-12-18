@@ -10,7 +10,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
   if (id === 'red-dragon') return { open: '收起支腿', close: '放下支腿', view: 'legs' }
   if (id === 'crew-dragon' || id === 'cargo-dragon') return { open: '打开鼻罩', close: '关闭鼻罩', view: 'coupling' }
-  if (id === 'dragon-1') return { open: '旋转太阳翼', close: '还原太阳翼', view: 'fins' }
+  if (id === 'dragon-1' || id === 'dragon-xl') return { open: '旋转太阳翼', close: '还原太阳翼', view: 'fins' }
   if (id === 'starship-hls') return { open: '升起平台', close: '降下平台', view: 'tiles' }
   if (id === 'super-heavy') return { open: '偏转栅翼', close: '复位栅翼', view: 'fins' }
   if (id === 'starship-sn9') return { open: '地面姿态', close: '复位襟翼', view: 'full' }
@@ -31,7 +31,7 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
     clone.getObjectByName('nose-pivot')!.rotateX(-118 * Math.PI / 180)
     return
   }
-  if (id === 'dragon-1') {
+  if (id === 'dragon-1' || id === 'dragon-xl') {
     for (const side of ['port', 'starboard']) clone.getObjectByName('solar-pivot-' + side)!.rotateX(-.3 * Math.PI)
     return
   }
