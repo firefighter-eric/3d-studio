@@ -152,13 +152,15 @@ for shot in shots:
             gate.location.z += 1.153
             gate.location.y -= .36
             plate.location.y += 4.973
-        if pose.get("land2011"):
+        if pose.get("land2011") or pose.get("exclude"):
             recovery = [(obj, obj.matrix_basis.copy(), obj.hide_render) for obj in scene.objects]
             for obj, _, _ in recovery:
-                if obj.get("jettison") or obj.name in pose.get("exclude", []):
+                if (pose.get("land2011") and obj.get("jettison")) or obj.name in pose.get("exclude", []):
                     obj.hide_render = True
                     for child in obj.children_recursive:
                         child.hide_render = True
+                if not pose.get("land2011"):
+                    continue
                 if "landQuat" in obj:
                     x, y, z, w = obj["landQuat"]
                     obj.rotation_mode = "QUATERNION"
@@ -257,7 +259,7 @@ for shot in shots:
         render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
         if pose.get("releasePlate"):
             gate.location, plate.location = door_start,cargo_start
-        if pose.get("land2011"):
+        if pose.get("land2011") or pose.get("exclude"):
             for obj, matrix, hidden in recovery:
                 obj.matrix_basis = matrix
                 obj.hide_render = hidden
