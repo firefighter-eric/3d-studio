@@ -462,3 +462,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 以四块白色天线的边界、星体缺口和外露接口为依据，对齐 SpaceX 示意图检查灰模、铝合金反光和设备盖板。三块相控阵偏向一端，余下一块靠近双光学头。分离实拍中可见的端部碟面也保留在模型上。碟面指向、光学器件的用途、设备面布线和铰链按照片与同代产品推定，电池间的浅色衬底参考 SpaceX 的减光说明。
 
 默认竖翼对应工作姿态，切换「平展」可观察升轨时的轮廓，90° 仅为示意角度。测试测量两种姿态下的翼面和转轴，从下方投射检测线核对四块白色天线，并检查支撑杆未穿出碟面。
+
+## 星链 DarkSat 减光试验星 · STARLINK-1130
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-darksat) · [SpaceX 图 6 转载](https://iopscience.iop.org/article/10.1088/1538-3873/acf40c/pdf#page=10) · [与白色版本同机位的图示](https://skyandtelescope.org/astronomy-news/details-spacex-starlink-visorsat/) · [DARKSAT 观测论文](https://www.aanda.org/articles/aa/pdf/2021/03/aa39364-20.pdf) · [2020 年 1 月任务](https://spaceflightnow.com/2020/01/07/spacex-launches-more-starlink-satellites-tests-design-change-for-astronomers/) · [母型尺寸估计](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27)
+
+2020 年 1 月飞行的 STARLINK-1130 是 v1.0 的减光试件。沿用母型 2.8 × 1.3 × 0.22 m 的估计包络和 8.1 × 2.8 m 的太阳翼。本版在相同星体上增加八组可独立编辑的表层，四块对地面相控阵和两端的抛物面采用偏光滑的深色材料，部分设备罩和支架附近使用较哑的贴层，银色金属、太阳翼和铜色接口仍可见。
+
+按 SpaceX 对照图配准同机位灰模与两种表面状态，另看碟面曲率、边框和紧固件的局部反射。贴层范围、边缘封装、颜色及粗糙度为外观推定，显示厚度为避免表面重叠而略加大。该对照不能还原轨道日照或预测观测星等。
+
+「深色原版」与「白色对照」保持同一取景。切换时隐藏额外表层，查看下方的天线，下载和场景放置始终保留深色版本。测试在每块对地天线选三处采样，另查两副碟面，验证最先可见的材质随状态切换。

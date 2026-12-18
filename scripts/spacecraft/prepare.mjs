@@ -59,6 +59,7 @@ export const recipes = {
   'starlink-tintin': ['microsat', 'tintin', 'microsat_two'],
   'starlink-v0-9': ['solar_blanket', 'flat_bus', 'starlink_zero', 'batch_zero'],
   'starlink-v1': ['solar_blanket', 'flat_bus', 'starlink_one', 'commercial_link'],
+  'starlink-darksat': ['solar_blanket', 'flat_bus', 'starlink_one', 'darksat', 'dark_trial'],
 }
 
 export async function prepare(id, action = 'prepare') {

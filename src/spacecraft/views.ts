@@ -101,6 +101,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['ring', '对地面'], ['upper', '设备面'], ['engines', '推进器'],
     ['mounts', '碟面'], ['legs', '星敏感器'], ['fins', '翼根'], ['tiles', '电池片'], ['coupling', '平展'],
   ]
+  if (id === 'starlink-darksat') return [
+    ['full', '全貌'], ['ring', '深色原版'], ['coupling', '白色对照'], ['mounts', '碟面'],
+    ['upper', '设备面'], ['fins', '贴层'], ['engines', '推进器'], ['tiles', '电池片'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -383,6 +387,16 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'tiles') return frame([.637, .586, 4.337], 24, 16, 1.437, 1.511)
     if (separated) return frame([0, 3.864, .168], 25, 58, fullDistance(9.537, height, 1.91), 11.865)
     return frame([0, .287, 4.368], -33, 16, fullDistance(8.85, height, 1.771), 6.895)
+  }
+  if (id === 'starlink-darksat') {
+    const frame = camera(8.38, width / height)
+    if (view === 'ring' || view === 'coupling') return frame([.092, -.019, .076], 11, -67, fullDistance(2.132, height, 1.93), 5.807)
+    if (view === 'mounts') return frame([-1.48, -.001, .142], -99, 23, .87, .917)
+    if (view === 'upper') return frame([.04, -.022, .154], 17, 41, fullDistance(2.057, height, 1.914), 5.956)
+    if (view === 'fins') return frame([-.625, .283, .021], -25, -47, 1.46, 1.55)
+    if (view === 'engines') return frame([-.476, -.621, .121], 13, 17, .742, .86)
+    if (view === 'tiles') return frame([.637, .586, 4.337], 24, 16, 1.437, 1.511)
+    return frame([0, .267, 4.246], 33, -20, fullDistance(8.79, height, 1.874), 6.928)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

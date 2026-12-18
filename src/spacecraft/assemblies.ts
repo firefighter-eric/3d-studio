@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'starlink-darksat') return { open: '对照白色天线', close: '恢复深色天线', view: 'ring' }
   if (id === 'starlink-v1') return { open: '平放太阳翼', close: '立起太阳翼', view: 'full' }
   if (id === 'starlink-v0-9') return { open: '折叠太阳翼', close: '展开太阳翼', view: 'full' }
   if (id === 'starlink-tintin') return { open: '展开太阳翼', close: '收拢太阳翼', view: 'full' }
@@ -29,6 +30,11 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if (id === 'starlink-darksat') {
+    // Only hide the independent coating meshes. Shared materials and the download stay intact.
+    clone.traverse(part => { if (part.userData.darkTrial) part.visible = false })
+    return
+  }
   if (id === 'starlink-v1') {
     clone.getObjectByName('array-bearing')!.rotateX(-Math.PI / 2)
     return
