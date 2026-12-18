@@ -56,11 +56,14 @@ cloud = np.vstack(cloud)
 size = np.ptp(cloud, axis=0)
 span = float(size.max())
 lights = []
+# A low strip on the camera side lights the broad nadir face in grazing views.
+nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key == "starlink-v2-mini" else []
 for w, h, p, x, y, z in [
     (1.5, 0.75, 19, 1, 1.7, 1.5),
     (0.22, 2, 8, -1.4, 0.9, 0.2),
     (2, 0.5, 33, 0, 1.45, -1.2),
     (2.8, 0.22, 5, -0.3, 0.4, 1.8),
+    *nadir_fill,
 ]:
     lamp = bpy.data.lights.new("Strip", "AREA")
     lamp.shape = "RECTANGLE"
@@ -128,6 +131,11 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("turnSolar"):
+            roots = [ob for ob in scene.objects if "solarTurn" in ob]
+            aligned = [arm.matrix_basis.copy() for arm in roots]
+            for arm, rest in zip(roots, aligned):
+                arm.matrix_basis = rest @ Matrix.Rotation(arm["solarTurn"], 4, "X")
         if pose.get("aimLaser"):
             heads = [ob for ob in scene.objects if "tiltAngle" in ob or "scanAngle" in ob]
             stowed = [head.matrix_basis.copy() for head in heads]
@@ -183,6 +191,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("turnSolar"):
+            for arm, rest in zip(roots, aligned):
+                arm.matrix_basis = rest
         if pose.get("aimLaser"):
             for head, rest in zip(heads, stowed):
                 head.matrix_basis = rest

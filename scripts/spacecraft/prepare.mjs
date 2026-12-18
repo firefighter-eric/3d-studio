@@ -62,6 +62,7 @@ export const recipes = {
   'starlink-darksat': ['solar_blanket', 'flat_bus', 'starlink_one', 'darksat', 'dark_trial'],
   'starlink-visorsat': ['solar_blanket', 'flat_bus', 'starlink_visor', 'sunshade', 'visor_trial'],
   'starlink-v1-5': ['solar_blanket', 'flat_bus', 'laser_terminal', 'starlink_laser', 'laser_link'],
+  'starlink-v2-mini': ['solar_blanket', 'flat_bus', 'constellation_bus', 'mini_energy', 'mini_instruments', 'mini_surfaces', 'mini_broadband'],
 }
 
 export async function prepare(id, action = 'prepare') {
