@@ -3,7 +3,7 @@ import { useManagedGLTF } from '../components/useManagedGLTF'
 import { spacecraftSpec, type SpacecraftId } from './specs'
 import { applyInspectionPose } from './assemblies'
 import { refineSpacecraftSurfaces } from './surfaces'
-import { instanceEngines, instanceSatelliteParts } from './instances'
+import { instanceEngines, instanceRigidParts } from './instances'
 
 export function SpacecraftModel({ id, separated = false, stowed = false }: { id: SpacecraftId; separated?: boolean; stowed?: boolean }) {
   const { scene } = useManagedGLTF(`/models/${id}.glb`, undefined, { clone: false })
@@ -13,15 +13,15 @@ export function SpacecraftModel({ id, separated = false, stowed = false }: { id:
     if (separated || stowed) applyInspectionPose(clone, id, stowed)
     const dispose = refineSpacecraftSurfaces(clone)
     const spec = spacecraftSpec(id)
-    // The eight payloads share their mesh families in the ship as well as in the satellite viewer.
-    if (id === 'starship-flight-10' || ('kind' in spec && spec.kind === 'satellite')) {
+    // These models reuse more than engine meshes, including B3's skirt and weld strips.
+    if (id === 'super-heavy-b3' || id === 'starship-flight-10' || ('kind' in spec && spec.kind === 'satellite')) {
       return { clone, dispose, batchRigid: true }
     }
     const engines = instanceEngines(clone)
     return { clone, dispose: () => { engines.dispose(); dispose() }, batchRigid: false }
   }, [scene, id, separated, stowed])
   useLayoutEffect(() => {
-    if (model.batchRigid) return instanceSatelliteParts(model.clone)
+    if (model.batchRigid) return instanceRigidParts(model.clone)
   }, [model])
   useEffect(() => model.dispose, [model])
   return <primitive object={model.clone} dispose={null} />

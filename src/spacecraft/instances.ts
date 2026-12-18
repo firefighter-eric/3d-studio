@@ -37,7 +37,7 @@ export function instanceEngines(root: THREE.Object3D) {
 }
 
 /** Batch the rigid copies after posing the satellite. Changing pose creates a fresh clone. */
-export function instanceSatelliteParts(root: THREE.Object3D) {
+export function instanceRigidParts(root: THREE.Object3D) {
   const groups = new Map<string, THREE.Mesh[]>()
   root.updateWorldMatrix(true, true)
   root.traverseVisible(part => {

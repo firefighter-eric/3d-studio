@@ -714,6 +714,16 @@ export const SPACECRAFT = [
     aliases: ['S37 Ship 37 Starship 37 星舰 37号 星舰十飞 星舰二代 IFT-10 Flight 10 PEZ dispenser 货舱门'],
     source: 'https://www.spacex.com/launches/starship-flight-10', sourceLabel: 'SpaceX · 星舰第十次试飞',
   },
+  {
+    id: 'super-heavy-b3', name: '超级重型 B3 · 首次点火', english: 'SUPER HEAVY B3 / STATIC FIRE',
+    configuration: '地面试验助推器 · 2021 年 7 月', height: 68.6, diameter: 9, fixed: true,
+    engines: '3 × Raptor',
+    description: '2021 年 7 月 19 日，超级重型助推器首次静态点火。B3 没装栅格翼，顶部留下开口，裙段外侧能看到成组的黑色气瓶。',
+    detail: '采用点火当天的外观，未包含地面试验台。筒身按 36 道钢环重建，含喷管总高约 68.6 米。箭底保留早期布局的 29 个机位，其中只装三台发动机。发动机具体位置、穹顶和遮蔽部分按公开照片估算。',
+    features: ['36 道钢环', '顶部开口与支架', '气瓶架与加强带', '三台猛禽发动机'],
+    aliases: ['BN3 B3 Booster 3 Starship Super Heavy Booster 3 超级重型试验箭 助推器3号 首次静态点火'],
+    source: 'https://spaceexplored.com/2021/07/19/spacex-starship-super-heavy-booster-3-breathes-to-life-for-the-first-time-with-static-fire/', sourceLabel: 'Space Explored · B3 静态点火',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

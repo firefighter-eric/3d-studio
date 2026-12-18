@@ -78,6 +78,7 @@ export const recipes = {
   'falcon-reusable-2011': ['falcon', 'dragon_one', 'return_booster', 'return_upper', 'return_dragon', 'reusable_2011'],
   'dragon-inflight-abort': ['octaweb', 'capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'abort_carrier', 'inflight_abort'],
   'starship-flight-10': ['raptor', 'starship', 'flat_bus', 'simulator', 'tenth_hull', 'payload_slot', 'flight_ten', 'tenth_flight'],
+  'super-heavy-b3': ['raptor', 'struts', 'bare', 'barrel_windows', 'booster_three', 'booster_three'],
 }
 
 export async function prepare(id, action = 'prepare') {

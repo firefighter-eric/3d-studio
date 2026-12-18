@@ -11,7 +11,7 @@ import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftMaxDistance, spacecraftShot } from './views'
 import { LEG_ANGLE, PAD_TOP, REST_HEIGHT } from '../animation/falcon-heavy/mission'
-import { instanceEngines, instanceSatelliteParts } from './instances'
+import { instanceEngines, instanceRigidParts } from './instances'
 
 // Inspect the exported openings. An uncut shell can otherwise cover the glazing
 // or the dark interiors even with all of the expected child nodes present.
@@ -547,7 +547,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       pose.traverseVisible(part => {
         if (part instanceof Mesh) shared.add(part.geometry.uuid + '/' + part.material.uuid)
       })
-      const dispose = instanceSatelliteParts(pose)
+      const dispose = instanceRigidParts(pose)
       let calls = 0, count = 0
       const matrix = new Matrix4()
       pose.traverseVisible(part => {
@@ -1221,7 +1221,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', false, unit)
     assertFramed('full', true, opened)
     assertFramed('engines', true, opened)
-    const dispose = instanceSatelliteParts(opened)
+    const dispose = instanceRigidParts(opened)
     assert.ok(opened.children.some(o => o instanceof InstancedMesh && o.count === 8 * 32))
     dispose()
     assert.equal(unit.parent!.children.filter(o => o.name.startsWith('mass-article')).length, 1)
@@ -1345,6 +1345,45 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
     assertFramed('engines', false, scene.getObjectByName('rvac-ship')!, scene.getObjectByName('raptor-ship')!)
+    return
+  }
+  if (spec.id === 'super-heavy-b3') {
+    assert.equal(control, null)
+    const engineArray = scene.getObjectByName('raptor-booster')!
+    assert.equal(engineArray.children.length, 3)
+    const sectors = scene.getObjectByName('skirt-sectors')!
+    assert.equal(sectors.children.length, 20)
+    const lift = new Raycaster()
+    for (const sector of sectors.children) {
+      for (const direction of [-1, 1]) {
+        const normal = new Vector3(Math.sin(direction * Math.PI/40), 0, Math.cos(Math.PI/40))
+        const eye = sector.localToWorld(normal.clone().multiplyScalar(5).setY(3.617))
+        lift.set(eye, normal.negate().transformDirection(sector.matrixWorld))
+        lift.far = .6
+        assert.equal(lift.intersectObject(sector).length, 0)
+        lift.ray.origin.y += .21
+        assert.ok(lift.intersectObject(sector).length)
+      }
+    }
+    const dispose = instanceRigidParts(opened)
+    for (const count of [20, 16, 12, 3]) {
+      assert.ok(opened.children.some(o => o instanceof InstancedMesh && o.count === count))
+    }
+    dispose()
+    assert.equal(scene.getObjectByName('bare-mounts')!.userData.unoccupied, 26)
+    const crown = scene.getObjectByName('b3-crown')!
+    assert.equal(crown.userData.openings, 4)
+    for (let i = 0; i < 4; i++) {
+      const a = Math.floor(i / 2) * Math.PI - .209 - i % 2 * Math.PI / 3
+      const eye = new Vector3(Math.sin(a) * 6, 67.844, Math.cos(a) * 6)
+      const hit = new Raycaster(eye, new Vector3(-Math.sin(a), 0, -Math.cos(a)), 0, 3)
+      assert.equal(hit.intersectObject(crown).length, 0)
+      hit.ray.origin.y += .69
+      assert.ok(hit.intersectObject(crown).length)
+    }
+    assert.ok(!scene.getObjectByName('hotstage') && !scene.getObjectByName('ship'))
+    assertFramed('full', false, scene)
+    assertFramed('engines', false, engineArray)
     return
   }
   if (spec.id === 'starship-hls') {
