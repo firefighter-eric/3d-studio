@@ -114,7 +114,8 @@ export const libraryModelById = Object.fromEntries(libraryModels.map(model => [m
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '')
 const searchIndex = new Map(libraryModels.map(model => {
   const fields = [model.name, model.id, model.english, model.description, brandAliases[model.brand], MODEL_TYPES[model.type], typeAliases[model.type], ...model.aliases]
-  const text = fields.join(' ').normalize('NFKC').toLocaleLowerCase()
+  // A flight number is a single key. IFT-1 must stay distinct from IFT-12.
+  const text = fields.join(' ').normalize('NFKC').toLocaleLowerCase().replace(/\bift[\s-]+(?=\d)/gu, 'ift')
   // Preserve field boundaries so "Series X" followed by "Microsoft" cannot
   // produce the unrelated GPU search term "SXM" when whitespace is removed.
   return [model.id, { compact: fields.map(normalize), words: new Set(text.match(/[\p{L}\p{N}]+/gu) || []) }]
@@ -129,13 +130,13 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   // every prototype whose description includes the year 2020.
   const serial = /^(starship|ship|星舰|booster|助推器)(\d{1,3})(?:号)?$/.exec(compact)
   const terms = serial ? [serial[1]] : /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact) ? [compact]
-    : state.query.trim().split(/\s+/u).map(normalize).filter(Boolean)
+    : state.query.trim().replace(/\bift\s+(?=\d)/giu, 'ift').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
     && (state.type === 'all' || model.type === state.type)
     && (state.source === 'all' || model.source === state.source)
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
-    && terms.every(term => /^(?:[a-z]|ft|s\d+)$/.test(term)
+    && terms.every(term => /^(?:[a-z]|ft|(?:s|ift)\d+)$/.test(term)
       ? searchIndex.get(model.id)!.words.has(term)
       : searchIndex.get(model.id)!.compact.some(field => field.includes(term)))
     && (!serial || (/^(booster|助推器)$/.test(serial[1]) ? ['b'] : ['s', 'sn'])

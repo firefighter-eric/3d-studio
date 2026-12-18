@@ -166,6 +166,10 @@ def grid_super(parent, index, a, z, scale=1.0, custom=False):
 
 
 def blanket_width(z, height):
+    if workshop.get("s39"):
+        return (
+            pi / 2 + 0.063 + min(0.498, max(0, (z - 36.14) * 0.395)) - min(0.267, max(0, (z - 40.63) * 0.331))
+        )
     if workshop.get("s30"):
         # Stepped return over the nose and a shorter triangular patch at the stern.
         stations = [
@@ -227,7 +231,7 @@ def shield(ship, height=52, fit_check=False):
     s = skin()
     step = 0.2055
     start = 0.16
-    group_size = 6 if workshop.get("s30") else 12
+    group_size = 6 if workshop.get("s30") or workshop.get("s39") else 12
     for i in range(group_size):
         count = ceramic_row(s, i, start + i * step, height)
     panel = finish(s, "ceramic-course", shield_root)
@@ -311,6 +315,19 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
             (14.11, 0.158),
         ]
     )
+    if workshop.get("s39") and fore:
+        az = 0.246
+        sections = [
+            (43.13, 0.304),
+            (43.192, 3.963),
+            (43.228, 4.162),
+            (43.326, 4.237),
+            (44.737, 4.296),
+            (44.846, 4.22),
+            (45.956, 3.339),
+            (47.517, 1.513),
+            (48.511, 0.139),
+        ]
     if first_gen and fore:
         # The early forward flaps sat further out on the sides of the nose.
         sections = [
@@ -401,7 +418,7 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
             0.017,
             8,
         )
-    if workshop.get("s30"):
+    if workshop.get("s30") or workshop.get("s39"):
         for z in circle(z0 + 0.219, stations[-1][0] - 0.225, 10 if fore else 16):
             x, y, w = edge_at(z)
             path = [
@@ -419,6 +436,9 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
             c, sn = cos(fold), side * sin(fold)
             points.append((dx + (x - dx) * c - (y - dy) * sn, dy + (x - dx) * sn + (y - dy) * c, z))
         s["v"] = points
+    if workshop.get("s39") and fore:
+        # The tip of each forward wing drops below the end of the hinge.
+        s["v"] = [(x, y, z - 0.225 * max(0, side * x) * max(0, 1 - z / 5.55)) for x, y, z in s["v"]]
     finish(s, "flap-skin", pivot)
     # The fairing and hinge bosses stay on the fuselage when the flap swings.
     pivot_path = []
@@ -459,6 +479,9 @@ def starship_hull(parent, height=52, door=True, conduit_top=None):
         plate(s, "titanium", a, 4.353, 1.52, 0.098, 2.98, 0.148, 0.029)
         rod(s, "titanium", radial(a, 4.362, 2.38), radial(a, 2.17, 3.08), 0.063)
         bolt(s, "steel", a, 4.494, 0.171, 0.033, 0.026)
+    if workshop.get("s39"):
+        finish(s, "stainless-ship", parent)
+        return
     for a in (pi - 0.263, pi + 0.263):
         raceway(s, a, 3.744, conduit_top or height - 17.84, 0.322, 0.139)
         service_cover(s, a, 2.57, 0.508, 0.70)

@@ -266,3 +266,13 @@ SpaceX 短片 11 秒左右可见配重和侧面，约 17 秒有沿筒身拍摄�
 对应 2024 年 10 月 13 日塔架首次成功接回助推器的发射构型。按当时公开的约 121 米总高度，取助推器主体 69.2 米、可抛式热分级环 1.8 米、飞船 50 米。保留两级的 33 台与 6 台发动机。网页的「支点」对准 B12 栅格翼下方的小型捕获支座。点「船底」自动展开级段，同时保留环体供观察。模型未包含发射塔和返场时的烧蚀痕迹。
 
 依据 SpaceX 商店中实拍的 S30 船首侧面修正了编号的阅读方向、前翼背面分片、标记和楔形瓦区，标记采用简化矢量轮廓。依据隔热层特写为四条转轴补做隔热罩、浅色填缝和边瓦。船体有 15,460 片几何瓦，四个铰链罩另有 1,000 片小瓦，均为模型统计。支座的高度与突出距离、外围紧固件、遮挡侧细节、隔热瓦尺寸、翼面折角及小标记位置为图片推估。
+
+## 星舰 V3 · S39 / B19
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-v3) · [SpaceX · V3 首飞](https://www.spacex.com/launches/starship-flight-12/) · [NASA · 组合高度和正面图](https://www.nas.nasa.gov/assets/nas/pdf/ams/2026/AMS_20261203_Vicker.pdf#page=3) · [S39 与 B19](https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-v3-megarocket-first-test-flight) · [飞船正侧面和桁架近照](https://www.nasaspaceflight.com/2026/05/fligth12-debut-spacex-ship-evolution/) · [栅格翼、外露发动机与尾段](https://www.nasaspaceflight.com/2026/05/super-heavy-block-3-booster-future/) · [二级高度、助推器高度与照片比例估计](https://github.com/spacecraft-models/starship/blob/main/dimensions.md) · [SpaceX · V3 与猛禽外观](https://www.spacex.com/vehicles/starship/)
+
+选定 2026 年 5 月 22 日的第十二次试飞，按 NASA 资料所列总高 124.4 米、筒径 9 米制作。组合取 B19 约 72.3 米，S39 约 52.1 米。通过 SpaceX 的旋转展示和当次发射前的实拍核对剪影、鼻锥、翼面和助推器下缘，另参考公开的照片量测记录。模型各部件在 Blender 中重新绘制。
+
+B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。环形桁架留在助推器上，透过 20 组开口可见穹顶。尾段下方露出深色发动机和连接环。外圈 20 台、内侧 13 台，S39 另有三大三小六个喷口。对照船首背面低角度照片，下调了前翼外缘，补做了两条长管罩、载荷舱口、四个锥形接口及四块深色瓦区。船身迎风面和锥顶共 16,120 片几何瓦，未计翼面和背面瓦片。
+
+桁架分段、罩体截面、支座比例、喷口外形、侧面开口、焊点、瓦片数量与翼根位置为照片估计。模型表现试飞前外观，分级展开的间距仅供查看。

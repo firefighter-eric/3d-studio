@@ -23,6 +23,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
   if (id === 'falcon-9-s5' || id === 'falcon-9-s9') return [...standard, ['mounts', '侧芯连接'], ['coupling', '二级喷口']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
+  if (id === 'starship-v3') return [
+    ['full', '全貌'], ['upper', '船身'], ['mounts', '舱口'], ['ring', '桁架'],
+    ['fins', '栅翼'], ['legs', '尾段'], ['coupling', '船底'], ['engines', '箭底'],
+  ]
   if (id === 'starship-v1') return [
     ['full', '全貌'], ['upper', '船身'], ['tiles', '编号'], ['mounts', '翼根'], ['ring', '热分级'],
     ['fins', '支点'], ['coupling', '船底'], ['engines', '箭底'],
@@ -66,6 +70,19 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'starship-v3') {
+    const frame = camera(124.4, width / height)
+    const base = 72.3 + (separated ? 24 : 0)
+    if (view === 'upper') return frame([0, 0, base + 26.05], 184, -5, fullDistance(52.1, height), 45.66)
+    if (view === 'mounts') return frame([0, 3.712, base + 33.83], 184, 7, 14.48, 16.571)
+    if (view === 'ring') return frame([0, 0, 70.662], 41, separated ? 32 : 5, 19.7, 19.13)
+    if (view === 'fins') return frame([6.56, 0, 65.21], 132, -22, 11.49, 11.371)
+    if (view === 'legs') return frame([.629, -4.147, 2.22], 16, -4, Math.max(11.72, fullDistance(4.74, height)), 9.14)
+    const axial = fullDistance(9.6, height, 1.694)
+    if (view === 'coupling') return frame([0, 0, base + .66], 24, -72, axial, 18.63)
+    if (view === 'engines') return frame([0, 0, 1.374], 15, -76, fullDistance(10.41, height, 1.76), 19.86)
+    return frame([0, 0, (base + 52.1) / 2], 148, 2, fullDistance(base + 52.1, height, 1.666), 48.91)
+  }
   if (id === 'starship-420' || id === 'starship-flight-1' || id === 'starship-flight-2' || id === 'starship-v1') {
     const seam = spacecraftSpec(id).height - 50
     const frame = camera(seam + 50, width / height)
