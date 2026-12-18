@@ -774,6 +774,16 @@ export const SPACECRAFT = [
     aliases: ['SN7 Starship SN7 Starship 7 星舰7号 原型机 SN 7 贮箱 测试罐 试验罐 低温试验'],
     source: 'https://nextspaceflight.com/starship/hardware/3/', sourceLabel: 'Next Spaceflight · SN7 试验实拍',
   },
+  {
+    id: 'starship-sn7-1', name: '星舰 SN7.1 · 加长试验罐', english: 'STARSHIP SN7.1 / TALL TEST TANK',
+    configuration: '博卡奇卡 · 2020 年 9 月', height: 19.84, diameter: 9, removableStand: true,
+    sizeLabel: '含架总高 / 罐径', sizeText: '约 19.8 m / 9 m', engines: '未装发动机',
+    description: '加长的钢筒立在黑色支架上。两只蓝色阀件分列顶部，电缆沿穹顶引下，侧面一排圆形接口周围可见成列焊点和粉色标记。',
+    detail: '参考 9 月转运到试验区时的录像。筒段下缘至上封头约 13.6 米，含转运支架和阀组约 19.8 米。隐藏支架可以检查罐底。背侧线束、底部接口和局部焊缝按照片估算，未包含转运车辆。',
+    features: ['双阀顶架', '成对斜支片', '检修接口与标记', '可隐藏的转运支架'],
+    aliases: ['SN7.1 Starship SN7.1 星舰7.1号 SN 7.1 贮箱 测试罐 试验罐 低温试验'],
+    source: 'https://www.youtube.com/watch?v=FEfsdwt9p90', sourceLabel: 'NASASpaceflight · SN7.1 转运与局部实拍',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
