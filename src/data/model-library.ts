@@ -121,6 +121,8 @@ const searchIndex = new Map(libraryModels.map(model => {
   // Keep IFT-1 distinct from IFT-12, and SN1 from SN10 and SN11.
   const text = fields.join(' ').normalize('NFKC').toLocaleLowerCase()
     .replace(/\b(ift|sn)[\s-]+(?=\d)/gu, '$1')
+    // SN7, SN7.1 and SN7.2 are distinct test articles. Index the decimal and the ID as one word.
+    .replace(/\b(sn\d+)[.-](\d+)\b/gu, '$1$2')
     .replace(/\bdragon[\s-]+(?=v?[12]\b)/gu, 'dragon')
   // Preserve field boundaries so "Series X" followed by "Microsoft" cannot
   // produce the unrelated GPU search term "SXM" when whitespace is removed.
