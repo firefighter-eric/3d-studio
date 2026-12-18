@@ -153,7 +153,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(sleeve.matrixWorld.equals(opened.getObjectByName('trunk-shell')!.matrixWorld))
     return
   }
-  if (spec.id === 'crew-dragon') {
+  if (spec.id === 'crew-dragon' || spec.id === 'cargo-dragon') {
     assert.equal(control?.view, 'coupling')
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
@@ -181,15 +181,59 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       }
       assert.ok(radius(.579, 4.676) < 1.72 && radius(.501, 4.987) < 1.69 && radius(.49, 5.244) < 1.62)
       assert.ok(radius(1.064, 5.44) > radius(1.57, 5.44) + .12)
-      assert.ok(radius(1.064, 4.989) < 1.78)
+      assert.ok(spec.id === 'crew-dragon' ? radius(1.064, 4.989) < 1.78 : radius(1.064, 4.989) > 1.92)
     }
     assert.equal(scene.getObjectByName('capsule-skin')!.userData.draco, 12)
-    assert.equal(scene.getObjectByName('capsule-skin')!.userData.escapePairs, 4)
-    assert.equal(scene.getObjectByName('viewports')!.userData.panes, 2)
-    assert.equal(scene.getObjectByName('trunk-fins')!.children.length, 4)
     const trunk = scene.getObjectByName('unpressurized-trunk')!
     assert.ok(Math.abs(new Box3().setFromObject(trunk, true).getSize(new Vector3()).x - 4.94) < .01)
     for (const name of ['solar-half', 'radiator-half']) assert.ok(trunk.getObjectByName(name))
+    if (spec.id === 'crew-dragon') {
+      assert.equal(scene.getObjectByName('capsule-skin')!.userData.escapePairs, 4)
+      assert.equal(scene.getObjectByName('viewports')!.userData.panes, 2)
+      assert.equal(scene.getObjectByName('trunk-fins')!.children.length, 4)
+      return
+    }
+    assert.ok(!scene.getObjectByName('viewports'))
+    assert.ok(!scene.getObjectByName('escape-fairings'))
+    assert.ok(scene.getObjectByName('cargo-side-cheeks'))
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.escapePairs, 0)
+    assert.equal(scene.getObjectByName('trunk-fins')!.children.length, 2)
+    // Sampling the front silhouette catches the outward kink that a
+    // constant-width channel used to make just above the heat shield.
+    const widths = Array<number>(17).fill(0)
+    const vertex = new Vector3()
+    scene.getObjectByName('dragon-capsule')!.traverse(part => {
+      if (!(part instanceof Mesh)) return
+      const points = part.geometry.attributes.position
+      for (let i = 0; i < points.count; i++) {
+        vertex.fromBufferAttribute(points, i).applyMatrix4(part.matrixWorld)
+        const k = Math.round((vertex.y - 4.2) * 10)
+        if (k >= 0 && k < widths.length) widths[k] = Math.max(widths[k], Math.abs(vertex.x))
+      }
+    })
+    assert.ok(widths.every((w, i) => w > 1.5 && (i === 0 || w <= widths[i - 1] + .003)))
+    const bay = scene.getObjectByName('irosa-carrier')!
+    assertFramed('engines', false, bay)
+    assert.equal(bay.userData.arrays, 2)
+    assert.ok(bay.getObjectByName('flight-grapple'))
+    assert.ok(bay.matrixWorld.equals(opened.getObjectByName('irosa-carrier')!.matrixWorld))
+    const limits = new Box3().setFromObject(bay, true)
+    assert.ok(limits.min.y > .015 && limits.max.y < 3.108)
+    for (const name of ['array-1', 'array-2']) {
+      const folded = bay.getObjectByName(name)!
+      assert.equal(folded.userData.halves, 2)
+      assert.equal(folded.children.length, 2)
+      const p = new Vector3()
+      folded.traverse(part => {
+        if (!(part instanceof Mesh)) return
+        const positions = part.geometry.attributes.position
+        for (let i = 0; i < positions.count; i++) {
+          p.fromBufferAttribute(positions, i).applyMatrix4(part.matrixWorld)
+          assert.ok(Math.hypot(p.x, p.z) < 1.64, 'Folded rolls must fit inside the blankets')
+        }
+      })
+      for (const spool of folded.children) assert.equal(spool.userData.restraints, 18)
+    }
     return
   }
   if (spec.id === 'starship-hls') {
