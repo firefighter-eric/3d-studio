@@ -964,5 +964,19 @@
     "units": "metres",
     "sha256": "d98c72764c1c39b6e00908e22cff9f1ec77187dc30964499c905ada3b68ade86",
     "builder": "Blender MCP"
+  },
+  "dragon-inflight-abort": {
+    "bytes": 12201080,
+    "triangles": 717936,
+    "meshes": 339,
+    "hullTiles": 0,
+    "dimensions": [
+      4.940000059605352,
+      65.49999904632568,
+      4.940000059605352
+    ],
+    "units": "metres",
+    "sha256": "6038f2ee4afa9f82faaa523aa0efd873ea91bb618bd5c6e75a70c514e9fd324b",
+    "builder": "Blender MCP"
   }
 }

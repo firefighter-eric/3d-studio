@@ -99,6 +99,7 @@ def pod_depth(u, z):
 
 def escape_fairings(capsule, crew):
     cover = skin()
+    plugs = skin() if capsule.get("abortTest") else None
     for c in (0, pi):
         for d in (-1, 1):
 
@@ -106,17 +107,34 @@ def escape_fairings(capsule, crew):
                 depth = pod_depth(u, z) if crew else 0
                 return radial(c + d * u, radius_at(D2_PROFILE, z) - depth + lip, z)
 
-            rows = []
-            for z in circle(3.942, 5.439, 99):
-                rows.append([skin_point(u, z) for u in circle(0.714, pi / 2, 92)][::d])
-            loft(cover, "ceramic-white", rows, False)
-            if crew:
+            if plugs is not None:
+                # End the ceramic at the rectangular boundary around each
+                # pair. The aperture loft below continues all the way inside.
+                for x0, x1, n in (
+                    (0.714, 0.928, 24),
+                    (0.928, 1.064, 18),
+                    (1.064, 1.2, 18),
+                    (1.2, pi / 2, 40),
+                ):
+                    for z0, z1, m in ((3.942, 4.879, 58), (4.879, 5.099, 18), (5.099, 5.439, 24)):
+                        if 0.928 <= x0 < 1.2 and z0 == 4.879:
+                            aperture(cover, c, d, z0, z1, (x0 + x1) / 2, 4.989, 0.102, 0.071, 0, plugs=plugs)
+                            continue
+                        rows = [[skin_point(u, z) for u in circle(x0, x1, n)][::d] for z in circle(z0, z1, m)]
+                        loft(cover, "ceramic-white", rows, False)
+            else:
+                rows = []
+                for z in circle(3.942, 5.439, 99):
+                    rows.append([skin_point(u, z) for u in circle(0.714, pi / 2, 92)][::d])
+                loft(cover, "ceramic-white", rows, False)
+            if crew and plugs is None:
                 for q in (-1, 1):
                     path = [
                         skin_point(1.064 + q * 0.068 + 0.058 * cos(t), 4.989 + 0.071 * sin(t), 0.002)
                         for t in circle(0, tau, 40)
                     ]
                     tube(cover, "ivory", path, 0.004, 6)
+            if crew:
                 path = []
                 for q in (-1, 1):
                     path.extend(
@@ -133,10 +151,12 @@ def escape_fairings(capsule, crew):
                             ]
                         )
                 tube(cover, "ivory", path, 0.0034, 6)
+    if plugs is not None:
+        finish_capsule(plugs, "escape-covers", capsule, coverCount=8)
     finish_capsule(cover, "escape-fairings" if crew else "cargo-side-cheeks", capsule)
 
 
-def aperture(s, a, d, bottom, top, u, z, w, h, tilt, glass=False):
+def aperture(s, a, d, bottom, top, u, z, w, h, tilt, glass=False, plugs=None):
     # Sample the ceramic down to a swept ellipse. The first loop is
     # rectangular to join its neighbours. No unbroken skin crosses the port.
     points = []
@@ -147,17 +167,21 @@ def aperture(s, a, d, bottom, top, u, z, w, h, tilt, glass=False):
             t = (i + j / 18) * pi / 2 - pi / 4
             dx = (w * cos(t) * cos(tilt) - h * sin(t) * sin(tilt)) / radius_at(D2_PROFILE, z)
             dz = w * cos(t) * sin(tilt) + h * sin(t) * cos(tilt)
-            points.append((0.531 + 0.183 * x, (bottom + top + (top - bottom) * y) * 0.5, dx, dz))
+            edge = u + 0.068 * x if plugs is not None else 0.531 + 0.183 * x
+            points.append((edge, (bottom + top + (top - bottom) * y) * 0.5, dx, dz))
 
     def rim(f, size=1, depth=0, drift=0):
         row = []
         for x0, z0, dx, dz in points[::d]:
             q = x0 * (1 - f) + f * (u + size * dx + drift)
             v = z0 * (1 - f) + f * (z + size * dz)
-            row.append(radial(a + d * q, radius_at(D2_PROFILE, v) + depth, v))
+            inset = pod_depth(q, v) if plugs is not None else 0
+            row.append(radial(a + d * q, radius_at(D2_PROFILE, v) + depth - inset, v))
         return row
 
-    loft(s, "ceramic-white", [rim(t) for t in circle(0, 1, 11)])
+    loft(s, "ceramic-white", [rim(t) for t in circle(0, 1, 4 if plugs is not None else 11)])
+    if plugs is not None:
+        loft(plugs, "ceramic-white", [rim(1, 0.951, 0.005), rim(1, 0.591, 0.007), rim(1, 0, 0.009)[:1]])
     last = rim(1)
     for k, f, r in (
         ("ivory", 0.986, 0.003),
@@ -189,7 +213,8 @@ def aperture(s, a, d, bottom, top, u, z, w, h, tilt, glass=False):
         row = rim(1, f, depth, depth * 0.072)
         loft(s, k, [last, row])
         last = row
-    loft(s, "shadow", [last, [radial(a + d * u, radius_at(D2_PROFILE, z) - 0.244, z)]])
+    inset = pod_depth(u, z) if plugs is not None else 0
+    loft(s, "shadow", [last, [radial(a + d * u, radius_at(D2_PROFILE, z) - 0.244 - inset, z)]])
 
 
 def d2_hull(capsule, crew):
@@ -305,19 +330,21 @@ def dragon_badge(ink, a):
     capsule_stencil(ink, 1.522, a, 4.119, "DRAGON", 0.048, 0.049, 0.072, "carbon")
 
 
-def d2_markings(capsule, crew=True):
+def d2_markings(capsule, crew=True, abort=False):
     ink = skin()
     for a in (0, pi):
         flag(ink, a - 1.058, 1.508, 5.754, 0.451)
         meatball(ink, a + 1.058, 1.507, 5.754)
-    spacex(ink, 0, 1.509, 6.658, 0.194, False, "navy", "ceramic-white")
-    dragon_badge(ink, 0)
+    if not abort:
+        spacex(ink, 0, 1.509, 6.658, 0.194, False, "navy", "ceramic-white")
+        dragon_badge(ink, 0)
     ink["v"] = [
         (x * k, y * k, z)
         for x, y, z in ink["v"]
         for k in [1 + (radius_at(D2_PROFILE, z) - 1.5) / sqrt(x * x + y * y)]
     ]
-    finish_capsule(ink, "endeavour-markings" if crew else "cargo-markings", capsule)
+    name = "c205-markings" if abort else "endeavour-markings" if crew else "cargo-markings"
+    finish_capsule(ink, name, capsule)
 
 
 def panel_line(s, key, a, outline, r, width):
