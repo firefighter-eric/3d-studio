@@ -1306,6 +1306,47 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, stage.getObjectByName('trunk-adapter')!)
     return
   }
+  if (spec.id === 'starship-flight-10') {
+    const rack = scene.getObjectByName('test-payloads')!
+    const door = scene.getObjectByName('sliding-payload-door')!
+    const raised = opened.getObjectByName('sliding-payload-door')!
+    assert.ok(raised.position.y - door.position.y > 1)
+    assert.equal(rack.children.length, 8)
+    assert.equal(scene.getObjectByName('roller-tracks')!.userData.rollerCount, 24)
+    assert.equal(scene.getObjectByName('raptor-ship')!.children.length, 3)
+    assert.equal(scene.getObjectByName('rvac-ship')!.children.length, 3)
+    assert.equal(record.hullTiles, 15855)
+    assert.ok(Math.abs(bounds.min.y) < .0001)
+    // Count the exposed hexagonal pads in the actual exported geometry.
+    let hull = 0, flap = 0
+    scene.traverse(o => {
+      if (!(o instanceof Mesh) || o.material.name !== 'silica-felt') return
+      const count = (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 12
+      if (o.parent?.name.startsWith('flap-skin')) flap += count
+      else hull += count
+    })
+    assert.deepEqual([hull, flap], [69, 20])
+    // Test the centre and both radiused ends just above the ejected payload.
+    for (const x of [-3.679, -2.333, 0, 2.333, 3.679]) {
+      const ray = new Raycaster(new Vector3(x, 34.835, -8), new Vector3(0, 0, 1))
+      assert.equal(ray.intersectObject(scene)[0].object.parent, door)
+      assert.ok(ray.intersectObject(opened)[0].point.z > -1.7)
+    }
+    for (let i = 1; i <= 8; i++) {
+      const name = 'flight-article-' + i
+      const panel = rack.getObjectByName(name)!
+      const after = opened.getObjectByName(name)!
+      let holes = 0
+      panel.traverse(o => { holes += o.userData.apertureCount ?? 0 })
+      assert.equal(holes, 160)
+      if (i === 1) assert.ok(after.position.z < -4.9)
+      else assert.ok(after.matrix.equals(panel.matrix))
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, scene.getObjectByName('rvac-ship')!, scene.getObjectByName('raptor-ship')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

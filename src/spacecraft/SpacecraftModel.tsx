@@ -13,12 +13,15 @@ export function SpacecraftModel({ id, separated = false, stowed = false }: { id:
     if (separated || stowed) applyInspectionPose(clone, id, stowed)
     const dispose = refineSpacecraftSurfaces(clone)
     const spec = spacecraftSpec(id)
-    if ('kind' in spec && spec.kind === 'satellite') return { clone, dispose, satellite: true }
+    // The eight payloads share their mesh families in the ship as well as in the satellite viewer.
+    if (id === 'starship-flight-10' || ('kind' in spec && spec.kind === 'satellite')) {
+      return { clone, dispose, batchRigid: true }
+    }
     const engines = instanceEngines(clone)
-    return { clone, dispose: () => { engines.dispose(); dispose() }, satellite: false }
+    return { clone, dispose: () => { engines.dispose(); dispose() }, batchRigid: false }
   }, [scene, id, separated, stowed])
   useLayoutEffect(() => {
-    if (model.satellite) return instanceSatelliteParts(model.clone)
+    if (model.batchRigid) return instanceSatelliteParts(model.clone)
   }, [model])
   useEffect(() => model.dispose, [model])
   return <primitive object={model.clone} dispose={null} />
