@@ -7,15 +7,15 @@ import { resolve } from 'node:path'
 import { SPACECRAFT } from '../../src/spacecraft/specs.ts'
 
 export const recipes = {
-  'falcon-heavy': ['falcon', 'heavy', 'falcon_heavy'],
+  'falcon-heavy': ['octaweb', 'falcon', 'heavy', 'falcon_heavy'],
   'starship': ['raptor', 'starship', 'reference_stack', 'starship'],
-  'falcon-9': ['falcon', 'falcon9'],
+  'falcon-9': ['octaweb', 'falcon', 'falcon9'],
   'falcon-1': ['falcon', 'pioneer', 'falcon_one'],
   'falcon-5': ['falcon', 'pioneer', 'proposal', 'falcon_five'],
   'falcon-1e': ['falcon', 'pioneer', 'falcon_one_e'],
   'falcon-9-v1-0': ['falcon', 'pioneer', 'dragon_one', 'block_one', 'falcon_cots'],
-  'falcon-9-v1-1': ['falcon', 'legacy', 'cassiope'],
-  'falcon-9-ft': ['falcon', 'legacy', 'full_thrust', 'orbcomm'],
+  'falcon-9-v1-1': ['octaweb', 'falcon', 'legacy', 'cassiope'],
+  'falcon-9-ft': ['octaweb', 'falcon', 'legacy', 'full_thrust', 'orbcomm'],
   'falcon-9-2005': ['falcon', 'pioneer', 'proposal', 'nine_narrow'],
   'falcon-9-2005-wide': ['falcon', 'pioneer', 'proposal', 'nine_wide'],
   'falcon-9-s5': ['falcon', 'pioneer', 'proposal', 'twin', 'nine_s5'],
@@ -76,6 +76,7 @@ export const recipes = {
   'falcon-9-heavy-2010-study': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'future_twin', 'future_nine', 'future_short_twin', 'future_square', 'future_nine_heavy', 'study_1d_triple'],
   'starlink-simulator': ['flat_bus', 'simulator', 'mass_simulator'],
   'falcon-reusable-2011': ['falcon', 'dragon_one', 'return_booster', 'return_upper', 'return_dragon', 'reusable_2011'],
+  'dragon-inflight-abort': ['octaweb', 'capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'abort_carrier', 'inflight_abort'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -85,8 +86,13 @@ export async function prepare(id, action = 'prepare') {
   const dir = resolve('output/spacecraft', id)
   await mkdir(dir, { recursive: true })
   const target = resolve(dir, id)
-  // Keep the self-contained satellite script within Blender MCP's safe parser budget.
-  const launchParts = spec.kind === 'satellite' ? [] : ['marks', 'engines']
+  // Ship only the shared helpers used by the recipe to Blender MCP.
+  // Standalone Dragon models have their own jets. Only the abort stack
+  // includes a Falcon carrier and requires the shared engine array.
+  const launchParts = spec.kind === 'satellite' ? [] : ['marks']
+  if (spec.kind !== 'satellite' && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {
+    launchParts.push('engines')
+  }
   const sources = ['workshop', ...launchParts, ...recipe.slice(0, -1), 'deliver']
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)

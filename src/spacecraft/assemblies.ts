@@ -21,6 +21,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
   if (id === 'starlink-v0-9') return { open: '折叠太阳翼', close: '展开太阳翼', view: 'full' }
   if (id === 'starlink-tintin') return { open: '展开太阳翼', close: '收拢太阳翼', view: 'full' }
   if (id === 'dragon-polaris') return { open: '打开出舱口', close: '关闭出舱口', view: 'coupling' }
+  if (id === 'dragon-inflight-abort') return { open: '模拟逃逸', close: '复位飞船', view: 'full' }
   if (id === 'dragon-pad-abort') return { open: '分离尾舱', close: '合拢尾舱', view: 'full' }
   if (id === 'dragon-v2') return { open: '抬起舱门', close: '关闭舱门', view: 'upper' }
   if (id === 'red-dragon') return { open: '收起支腿', close: '放下支腿', view: 'legs' }
@@ -140,6 +141,15 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
   if (id === 'dragon-polaris') {
     clone.getObjectByName('nose-pivot')!.rotateX(-118 * Math.PI / 180)
     clone.getObjectByName('eva-hatch-pivot')!.rotateZ(107 * Math.PI / 180)
+    return
+  }
+  if (id === 'dragon-inflight-abort') {
+    // At the onset of escape the four-fin trunk is still attached.
+    const craft = clone.getObjectByName('escape-vehicle')!
+    craft.position.x += 1.85
+    craft.position.y += 11
+    craft.rotateZ(-.10472)
+    craft.getObjectByName('escape-covers')!.visible = false
     return
   }
   if (id === 'dragon-pad-abort') {

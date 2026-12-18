@@ -612,3 +612,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 参考 2011 年 9 月的演示动画，还原两级火箭与龙飞船先后动力返回的设想。发射时能看到黑色级间段和龙飞船两侧的护罩。展示着陆时隐藏已抛弃的鼻罩和货舱，一级、二级和返回舱共用一条地线。一级展开四组叉形支腿，二级的金褐色隔热罩在一侧延伸到箭身中段，返回舱由四只短脚支撑。
 
 用同期 COTS 2 火箭的 48.1 米总高和 3.66 米直径确定量级。对照演示片里的发射、一级着陆、二级侧视和返回舱落地画面，检查脚垫触地和伸缩杆的端点。各级长度、支腿折叠方式、隔热罩边界、返回舱开口和背面配色按画面推测。并排陈列仅用于比较外形，这套全回收构型没有按片中方式飞行。
+
+## 龙飞船 · 空中逃逸试验
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/dragon-inflight-abort) · [NASA · 发射照片](https://www.nasa.gov/image-article/liftoff-of-spacexs-flight-abort-test/) · [NASA · 任务回顾第 8 页](https://www.nasa.gov/wp-content/uploads/2016/05/ccp_status_to_nac_-_may_2020_1.pdf#page=8) · [NASA · 升空原图](https://commons.wikimedia.org/wiki/File:KSC-20200119-PH-GEB01_0011.jpg) · [Spaceflight Now · 整箭高度及分离连续照片](https://spaceflightnow.com/2020/01/19/photos-spacex-purposely-fails-rocket-to-test-crew-capsule-safety-system/) · [Gunter’s Space Page · 试验火箭构型](https://space.skyrocket.de/doc_lau_det/falcon-9_v1-2_b5_ifa.htm) · [Space UpClose · 一级与尾舱](https://www.spaceupclose.com/2020/01/spacex-nasa-give-go-for-in-flight-abort-demonstration-test/) · [Space.com · 近看返回舱和尾舱](https://www.space.com/spacex-crew-dragon-in-flight-abort-test-photos.html)
+
+按 2020 年 1 月 19 日的无人试验重建约 65.5 米高的组合体。B1046 第四次飞行没有着陆腿与栅格舵。用肯尼迪航天中心原图对照箭底、级间段和飞船的灰模与反光渲染，将一级侧的浅色支腿印、下段积炭和上段霜线保留为可编辑顶点色。二级使用配重替代真空发动机，模型只呈现外部。飞船用同期载人龙飞船的曲面、四组逃逸喷口和四翼尾舱，按发射现场照片调整舷窗、舱体标记和太阳能板的方向。
+
+点「模拟逃逸」或「分离接口」查看返回舱带尾舱整体离箭。打开「逃逸喷口」特写，还可查看分离后八个盖板下的喷口。实际飞行中尾舱稍后才与返回舱分离。网页中的间距、倾角和分离环细节为观察示意。积炭纹理、背面接口、翼根与喷口内部依据可见部分估算。

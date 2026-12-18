@@ -694,6 +694,16 @@ export const SPACECRAFT = [
     aliases: ['2011 全回收猎鹰 Reusable Falcon 9 2011 Falcon flyback two stage reuse 猎鹰9号全回收 二级回收设想'],
     source: 'https://spaceflightnow.com/news/n1109/30spacexflyback/', sourceLabel: 'Spaceflight Now · 2011 年回收方案',
   },
+  {
+    id: 'dragon-inflight-abort', name: '龙飞船 · 空中逃逸试验', english: 'CREW DRAGON / IN-FLIGHT ABORT',
+    configuration: '2020 年无人试验 · C205 / B1046.4', height: 65.5, diameter: 3.7,
+    engines: '一级 9 台 Merlin 1D，飞船 8 台 SuperDraco',
+    description: '一级箭体上还能看到往次飞行留下的支腿轮廓。点「模拟逃逸」可看龙飞船带着四翼尾舱脱离火箭，露出二级顶部的连接环和盖板下的八个逃逸喷口。',
+    detail: '按 2020 年 1 月 19 日升空照片重建。猎鹰 9 号这次拆去了栅格舵和着陆腿，二级用配重替代真空发动机。积炭、结霜范围、分离接口和背面标记为近似。两者的间距和倾角为观察而设。',
+    features: ['试验飞船 C205', '四组逃逸发动机', '四翼尾舱', 'B1046 第四次飞行'],
+    aliases: ['Dragon IFA Dragon In-flight Abort 空中逃逸试验 飞行中止试验 C205 B1046.4 Falcon 9 IFA 2020 猎鹰 9 号空中逃逸'],
+    source: 'https://www.nasa.gov/image-article/liftoff-of-spacexs-flight-abort-test/', sourceLabel: 'NASA · 空中逃逸试验发射照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

@@ -1267,6 +1267,45 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', true, opened.getObjectByName('merlin-1c')!)
     return
   }
+  if (spec.id === 'dragon-inflight-abort') {
+    const craft = scene.getObjectByName('escape-vehicle')!
+    const airborne = opened.getObjectByName('escape-vehicle')!
+    const stage = scene.getObjectByName('inert-upper')!
+    const base = scene.getObjectByName('first-stage')!
+    assert.equal(base.getObjectByName('merlin-1d')!.children.length, 9)
+    assert.ok(!scene.getObjectByName('merlin-vacuum'))
+    assert.ok(!scene.getObjectByName('landing-leg-1') && !scene.getObjectByName('grid-fin-1'))
+    const plume = base.getObjectByName('soot-and-frost')!
+    assert.equal(plume.userData.flightNumber, 4)
+    assert.ok(plume instanceof Mesh && plume.geometry.hasAttribute('color'))
+    assert.ok(Math.abs(new Box3().setFromObject(stage, true).max.y - craft.position.y) < .01)
+    assert.equal(craft.getObjectByName('trunk-fins')!.children.length, 4)
+    assert.equal(craft.getObjectByName('capsule-skin')!.userData.escapePairs, 4)
+    assert.ok(craft.getObjectByName('c205-markings') && !craft.getObjectByName('endeavour-markings'))
+    assert.equal(airborne.position.y - craft.position.y, 11)
+    const caps = craft.getObjectByName('escape-covers')!
+    assert.equal(caps.userData.coverCount, 8)
+    assert.equal(airborne.getObjectByName('escape-covers')!.visible, false)
+    const pods = craft.getObjectByName('escape-fairings')!
+    for (const a of [0, Math.PI]) for (const side of [-1, 1]) for (const pair of [-1, 1]) {
+      const angle = a + side * (1.064 + pair * .068)
+      const axis = new Vector3(Math.sin(angle), 0, Math.cos(angle))
+      const ray = new Raycaster(axis.clone().multiplyScalar(3).setY(craft.position.y + 4.989), axis.negate())
+      const cap = ray.intersectObject(craft)[0]
+      assert.equal(cap.object, caps)
+      assert.ok(ray.intersectObject(pods)[0].distance - cap.distance > .22)
+    }
+    for (const name of ['dragon-capsule', 'unpressurized-trunk']) {
+      assert.ok(airborne.getObjectByName(name)!.matrix.equals(craft.getObjectByName(name)!.matrix))
+      assert.ok(new Box3().setFromObject(airborne.getObjectByName(name)!, true).min.y > 68)
+    }
+    assert.ok(opened.getObjectByName('inert-upper')!.matrixWorld.equals(stage.matrixWorld))
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, base.getObjectByName('merlin-1d')!)
+    assertFramed('coupling', true, stage.getObjectByName('trunk-adapter')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
