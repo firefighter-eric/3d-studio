@@ -104,7 +104,13 @@ shots = json.loads(extra[0]) if extra else []
 if not any(s[0] == "card" for s in shots):
     shots.insert(0, ["card", 20, -12, None, False, 54, 1200, 900])
 for shot in shots:
-    if len(shot) == 9:
+    if len(shot) == 9 and shot[8] == "stowed":
+        feet = scene.objects["landing-feet"]
+        deployed = feet.matrix_basis.copy()
+        feet.matrix_basis = deployed @ Matrix.Translation((0, 0, 0.344))
+        render(*shot[:8])
+        feet.matrix_basis = deployed
+    elif len(shot) == 9:
         # Matched Dragon rendezvous crops use the same hinge as the viewer.
         pivot = scene.objects["nose-pivot"]
         closed = pivot.matrix_basis.copy()
