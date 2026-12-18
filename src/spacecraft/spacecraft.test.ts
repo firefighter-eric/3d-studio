@@ -9,7 +9,7 @@ import { applyInspectionPose, inspectionControl } from './assemblies'
 import { SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
-import { inspectionViews, spacecraftShot } from './views'
+import { inspectionViews, SPACECRAFT_MAX_DISTANCE, spacecraftShot } from './views'
 import { LEG_ANGLE, PAD_TOP, REST_HEIGHT } from '../animation/falcon-heavy/mission'
 import { instanceEngines } from './instances'
 
@@ -44,11 +44,11 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const card = await sharp(new URL(`../../public/models/thumbnails/${spec.id}.webp`, import.meta.url).pathname).metadata()
     assert.deepEqual([card.width, card.height, card.hasAlpha], [600, 450, true])
     for (const [view] of inspectionViews(spec.id)) for (const separated of [false, true]) {
-      for (const [w,h] of [[330, 500], [775, 610]]) {
+      for (const [w,h] of [[286, 600], [330, 500], [775, 610]]) {
         const { target, offset } = spacecraftShot(spec.id, view, separated, w, h)
         assert.ok([...target, ...offset].every(Number.isFinite))
         const distance = new Vector3(...offset).length()
-        assert.ok(distance >= .45 && distance <= 48)
+        assert.ok(distance >= .45 && distance <= SPACECRAFT_MAX_DISTANCE)
       }
     }
   }
@@ -62,7 +62,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
     const vertex = new Vector3()
-    for (const [w, h] of [[288, 468], [358, 557], [552, 520], [980, 850]]) {
+    for (const [w, h] of [[286, 600], [288, 468], [358, 557], [552, 520], [980, 850]]) {
       const camera = new PerspectiveCamera(35, w / h, .1, 150)
       const shot = spacecraftShot(spec.id, mode, expanded, w, h)
       camera.position.set(...shot.target).add(new Vector3(...shot.offset))
@@ -121,6 +121,36 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(scene.getObjectByName('rvac-ship')!.children.length, 6)
     assert.equal(assetById[spec.id].sceneScale, .034)
     assert.ok(bounds.getSize(new Vector3()).x * assetById[spec.id].sceneScale < 3)
+    return
+  }
+  if (spec.id === 'dragon-1') {
+    assert.equal(control?.view, 'fins')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assert.ok(Math.abs(new Box3().setFromObject(scene, true).getSize(new Vector3()).x - 16.5) < .005)
+    const capsule = scene.getObjectByName('dragon-capsule')!
+    assert.ok(Math.abs(capsule.position.y - 2.8) < .001)
+    assert.ok(!scene.getObjectByName('nose-cover'))
+    assert.ok(capsule.getObjectByName('grapple-fixture'))
+    assert.ok(capsule.getObjectByName('berthing-hatch-foil'))
+    assert.equal(capsule.getObjectByName('draco-recesses')!.userData.nozzles, 18)
+    assert.ok(Math.abs(new Box3().setFromObject(capsule, true).max.y - 6) < .065)
+    const trunk = scene.getObjectByName('unpressurized-trunk')!
+    const sleeve = trunk.getObjectByName('trunk-shell')!
+    assert.ok(Math.abs(new Box3().setFromObject(sleeve, true).getSize(new Vector3()).x - 3.66) < .01)
+    for (const side of ['port', 'starboard']) {
+      const name = 'solar-pivot-' + side
+      const before = trunk.getObjectByName(name)!, after = opened.getObjectByName(name)!
+      assert.ok(before.getWorldPosition(new Vector3()).distanceTo(after.getWorldPosition(new Vector3())) < 1e-5)
+      assert.ok(Math.abs(before.quaternion.angleTo(after.quaternion) - .3 * Math.PI) < .001)
+      let count = 0
+      before.traverse(part => { if (part.userData.cellRows === 20) count++ })
+      assert.equal(count, 4)
+      const flat = new Box3().setFromObject(before, true).getSize(new Vector3())
+      const tipped = new Box3().setFromObject(after, true).getSize(new Vector3())
+      assert.ok(Math.abs(flat.x - tipped.x) < .001 && flat.z < .5 && tipped.z > 1.45)
+    }
+    assert.ok(sleeve.matrixWorld.equals(opened.getObjectByName('trunk-shell')!.matrixWorld))
     return
   }
   if (spec.id === 'starship-hls') {

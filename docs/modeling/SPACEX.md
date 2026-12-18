@@ -324,3 +324,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 取 2018 年 9 月发布的绕月载人构型。整箭高 118 m，筒径 9 m，按飞船长 55 m 从着陆脚最低点量至鼻尖。与上年阿德莱德版分开建模。对照整箭侧视和绕月俯视图检查前翼、六排窄窗、带三角分格的观景窗和深灰腹面。背部固定支腿、两片活动尾翼均有圆形脚垫，尾舱图上七个等径喷口按一中六外布置。点「船底」分开查看，下载文件保留整箭姿态。
 
 此为未建成的历史方案。依据示意图将着陆脚和级间段的轴向重叠估作 4.6 m，一级含级间段约 67.6 m，脚垫中心距轴线约 10.2 m。图上可见的扇形盖板分作十二块，窗格、铰链和舱盖锁扣按图近似。一级沿用 31 台发动机的展示排布，前后翼按发布会姿态固定，不模拟飞行。
+
+## 第一代货运龙飞船 · COTS 2+ 在轨构型
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/dragon-1) · [SpaceX · NASA 收录的 COTS 2 手册，第 29–30 页](https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf#page=29) · [在轨全貌](https://commons.wikimedia.org/wiki/File:COTS2Dragon.6.jpg) · [ISS031-E-071140 · 抓取装置与太阳翼](https://commons.wikimedia.org/wiki/File:SpaceX_Dragon_C2%2B_vehicle_approaches_ISS_%28ISS031-E-071140%29.jpg) · [舱口隔热毯与停靠环](https://commons.wikimedia.org/wiki/File:COTS2Dragon_CBM.jpg) · [ISS 进近](https://commons.wikimedia.org/wiki/File:ISS-31_SpaceX_Dragon_commercial_cargo_craft_approaches_the_ISS.jpg) · [迎光侧面](https://commons.wikimedia.org/wiki/File:COTS2Dragon.2..jpg) · [ISS031-E-071199 · 抓取后](https://commons.wikimedia.org/wiki/File:SpaceX_Dragon_C2%2B_during_ISS_grapple_ops_%28ISS031-E-071199%29.jpg) · [停靠前](https://commons.wikimedia.org/wiki/File:ISS-31_SpaceX_Dragon_spacecraft_is_grappled_by_Canadarm2.jpg) · [maxon · 太阳翼与仪器舱门](https://maxonmotoraust.wordpress.com/2012/07/12/maxon-motors-fly-into-outer-space-on-board-the-dragon-spacecraft/)
+
+以 2012 年 5 月 25 日接近国际空间站时的 COTS 2+ 为准。发射阶段的整流鼻罩和两侧太阳翼护罩已脱落，舱顶外露的是被动式公共停靠机构，正面是给机械臂用的抓取装置。发射状态见[猎鹰 9 号 v1.0](https://3d-studio-hazel.vercel.app/#models/falcon-9-v1-0)。任务手册列出返回舱含鼻罩高 4.4 m，尾舱高 2.8 m，两段直径均为 3.66 m，翼展 16.5 m。去罩后的在轨总长按照片重建为约 6 m。
+
+对照空间站斜视、正面、停靠环和抓取照片检查轮廓、仪器舱开口、三爪式抓取点、四组共 18 个姿控喷口和八块光伏板。电池片、金色连接带、折叠铰链和隔热毯褶皱均为实际网格。查看器可沿翼根转轴将两翼转动 54°，仅供观察。板宽、栅格数量、蒙皮厚度、隔热毯纹路、边框与货舱内衬按照片估算，未建模加压舱内部或任务载荷。

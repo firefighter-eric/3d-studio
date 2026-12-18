@@ -382,6 +382,17 @@ export const SPACECRAFT = [
     aliases: ['BFR2018 BFR 2018 BFS 2018 Big Falcon Rocket dearMoon 2018 环月飞行 绕月旅客 霍桑发布会 大猎鹰火箭 2018'],
     source: 'https://spaceflightnow.com/2018/09/18/japanese-billionaire-reserves-moon-flight-with-spacex/', sourceLabel: 'Spaceflight Now · 2018 年绕月方案',
   },
+  {
+    id: 'dragon-1', name: '龙飞船一代', english: 'DRAGON 1 / COTS 2+',
+    kind: 'spacecraft', configuration: '2012 年 5 月 · 空间站进近',
+    height: 6, diameter: 3.66, sizeLabel: '翼展 / 舱径', sizeText: '16.5 m / 3.66 m',
+    engines: '18 × Draco',
+    description: '第一代货运龙飞船的在轨构型，两翼共八块太阳能板，舱顶露出金色隔热毯。',
+    detail: '按 2012 年 COTS 2+ 抵达国际空间站时的照片重建。鼻罩与太阳翼护罩已经抛离。点「停靠环」查看舱口，点「抓取点」查看机械臂抓手接口。翼展和舱径采用任务手册数值，展开后的舱高、隔热毯褶皱、接口及电池片分格按照片估算。',
+    features: ['双翼八块太阳能板', '金色隔热毯与停靠环', '机械臂抓取装置', '四组姿控喷口'],
+    aliases: ['龙飞船一代 第一代货运龙 一代货龙 龙飞船1号 龙飞船 1 Dragon 1 Dragon v1 Dragon C2+ Dragon COTS 2 COTS 2+ 2012 首次空间站进近 货运飞船 在轨货龙'],
+    source: 'https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf#page=29', sourceLabel: 'SpaceX · 2012 年 COTS 2 手册',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
