@@ -652,3 +652,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 按 3 月底转运至试验场时的外形重建。直径 9 米，筒身按 15 道钢环约 27.38 米，参照转运影片 1:10 与 2:21 可见的顶盖，计入穹顶总高估计 28.55 米。按正视图布置长、短、长三只黑色气瓶，对照 3:31 的反面、5:17 的裙段加强板和 5:32 的粉色 +Y 标记、黄色缆线与弯头。顶端有纵向色带和吊装位置的倒三角焊线。
 
 下部裙段后来用于 SN4。两款共用收起的早期短支腿和焊接骨架，SN3 保留未装机的三个接口，没有加上 SN4 的白色侧盒或试验瓦。舱内、背侧设备与连接板按照片估算，省略吊索、试验台和液压加载装置。
+
+## 星舰 SN1 · 2020 年 2 月 25 日转运
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn1) · [NASASpaceflight · 完整转运](https://www.youtube.com/watch?v=sYYbK__uTiI) · [Space.com · 日期与任务](https://www.space.com/spacex-starship-moves-launch-pad-video.html) · [Next Spaceflight · 侧视图](https://nextspaceflight.com/starship/hardware/7/) · [Teslarati · 试验台与残骸](https://www.teslarati.com/spacex-starship-prototype-liftoff-explosion/)
+
+按转运录像 03:05 到 04:38 的筒段接缝与两侧轮廓还原。以 9 米直径为标尺，14 圈钢筒约 25.55 米，另计露出的分瓣封头及顶端盖板约 2.18 米。约 27.73 米为外观估算。没有鼻锥、翼、着陆腿或发动机。
+
+12:21 一侧的设备特写用于校对长瓶黑色套、白色胶带、独立短瓶、两组悬臂接头、四处真正开孔的裙段及边缘补强。按全景及局部机位分别对照灰模与金属反射，另看穹顶、舱底和背面的走线。接口用途、短管走向、背侧点焊、端盖分缝和被转运架遮挡的内侧支撑为示意。吊车、试验台与地面管线不随模型导出。
