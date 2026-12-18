@@ -142,7 +142,7 @@ def foot_2020(s):
     return s
 
 
-def reclaimed_skirt(parent):
+def reclaimed_skirt(parent, refitted=True):
     legs = node("early-skirt", parent)
     leg = finish(foot_2020(skin()), "folded-foot-1", legs, az=0.143)
     for i in range(1, 6):
@@ -154,12 +154,14 @@ def reclaimed_skirt(parent):
         for base, n in ((0.124, 3), (1.412, 5), (2.921, 9), (5.826, 6)):
             for j in range(n):
                 bolt(s, "weld", a, 4.49, base + 0.074 * j, 0.011, 0.026)
-        if k % 4 == 0:
+        if refitted and k % 4 == 0:
             plate(s, "red", a, 4.514, 3.351, 0.092, 0.064, 0.006)
             plate(s, "enamel", a, 4.521, 3.351, 0.05, 0.037, 0.009)
     head = finish(s, "witness-line-1", edge)
     for j in range(1, 12):
         linked(head, edge, "witness-line-" + str(j + 1)).rotation_euler.z = j * tau / 12
+    if not refitted:
+        return
     s = skin()
     for a in (-1.459, 1.385):
         plate(s, "brushed-steel", a, 4.562, 2.562, 0.744, 1.333, 0.237, 0.047)

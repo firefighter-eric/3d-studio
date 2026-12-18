@@ -186,6 +186,8 @@ def test_bay(parent, positions, name="raptor-ship"):
     ribs = finish(openwork_panel(), "skirt-web-1", bay)
     for i in range(1, 12):
         linked(ribs, bay, "skirt-web-" + str(i + 1)).rotation_euler.z = tau * i / 12
+    if not positions:
+        return
     layout = []
     s = skin()
     for a, r in positions:
