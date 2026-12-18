@@ -341,6 +341,16 @@ export const SPACECRAFT = [
     aliases: ['Starship HLS Lunar Starship Artemis Human Landing System 月球星舰 登月星舰 载人登月系统 阿尔忒弥斯 月球着陆器 登月舱 星舰登月版'],
     source: 'https://www.nasa.gov/humans-in-space/nasa-spacex-illustrate-key-moments-of-artemis-lunar-lander-mission/', sourceLabel: 'NASA · 星舰 HLS 任务概念图',
   },
+  {
+    id: 'its-2016', name: 'ITS 行星际运输系统', english: 'INTERPLANETARY TRANSPORT SYSTEM / 2016',
+    configuration: '2016 年 IAC · 载人整箭方案', height: 122, diameter: 12,
+    engines: '42 × Raptor + 3 × Raptor / 6 × RVac',
+    description: '2016 年发布的两级火星运输方案，助推器有 42 个喷口，飞船最宽处为 17 米。',
+    detail: '采用 2016 年公布的 12 米级助推器和宽肩载人飞船组合。船首有三角形观景窗和四排舷窗。分级时栅格翼同时打开。点「船底」查看飞船的六大三小喷口，点「箭底」可见由外向内排列的 21、14、7 台发动机。该方案未建成，级间重叠量和表面细节按公开尺寸和演示片推估。',
+    features: ['三角形网格观景窗', '翼身融合的宽肩曲面', '折叠式菱形栅格翼', '42 台发动机与三处尾部凸罩'],
+    aliases: ['ITS 2016 ITS2016 行星际运输系统 2016年IAC 火星运输整箭 42台猛禽 12米级 星际运输系统 Interplanetary Transport System 2016 IAC'],
+    source: 'https://nalfl.com/wp-content/uploads/2017/06/Musk-space.2017.29009.emu_.pdf#page=7', sourceLabel: 'SpaceX · IAC 方案论文图 9–13',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

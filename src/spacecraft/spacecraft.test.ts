@@ -556,6 +556,44 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       for (const part of ['nosecone', 'release-lug']) assert.ok(side.getObjectByName(part + '-' + label))
       assert.ok(cores[0].getObjectByName('side-attachments-' + label))
     }
+  } else if (spec.id === 'its-2016') {
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const ring = scene.getObjectByName('raptor-booster')!
+    assertFramed('engines', false, ring)
+    assertFramed('coupling', true, opened.getObjectByName('raptor-ship')!, opened.getObjectByName('rvac-ship')!)
+    const booster = scene.getObjectByName('booster')!, ship = scene.getObjectByName('ship')!
+    const shell = new Box3().setFromObject(ship.getObjectByName('winged-composite-shell')!, true)
+    assert.ok(Math.abs(shell.getSize(new Vector3()).x - 17) < .01)
+    const top = new Box3().setFromObject(booster, true).max.y
+    const bells = new Box3().setFromObject(ship, true)
+    assert.ok(Math.abs(top - 77.5) < .01 && Math.abs(top - bells.min.y - 5) < .01)
+    assert.ok(Math.abs(bells.getSize(new Vector3()).y - 49.5) < .04)
+    assert.equal(ship.getObjectByName('passenger-windows')!.userData.rows, 4)
+    assert.ok(ship.getObjectByName('triangular-observation-deck'))
+    assert.equal(ship.getObjectByName('raptor-ship')!.children.length, 3)
+    assert.equal(ship.getObjectByName('rvac-ship')!.children.length, 6)
+    assert.equal(booster.children.filter(o => o.name.startsWith('base-fairing-')).length, 3)
+    assert.equal(booster.children.filter(o => o.userData.articulation === 'diamond-grid').length, 4)
+    for (let i = 1; i <= 4; i++) {
+      const part = 'return-fin-' + i
+      const before = scene.getObjectByName(part)!, after = opened.getObjectByName(part)!
+      assert.ok(before.position.equals(after.position))
+      assert.ok(new Box3().setFromObject(before, true).min.y < 60.2)
+      const deployed = new Box3().setFromObject(after, true)
+      assert.ok(deployed.min.y > 66.4 && deployed.max.y < 67.01)
+      assert.ok(deployed.getCenter(new Vector3()).setY(0).length() > 9.4)
+    }
+    assert.equal(ring.children.length, 42)
+    for (const [i, engine] of ring.children.entries()) {
+      const { x, z } = engine.position
+      const radius = i < 21 ? 5.112 : i < 35 ? 3.537 : i < 41 ? 1.523 : 0
+      assert.ok(Math.abs(Math.hypot(x, z) - radius) < .001)
+      // The three external covers must leave all the bell throats visible.
+      const hit = new Raycaster(new Vector3(x, -.5, z), new Vector3(0, 1, 0), 0, 3)
+        .intersectObject(booster)[0]
+      assert.ok(hit.distance > 2.4 && hit.object.parent?.name.startsWith('sea-level-nozzle'))
+    }
   } else if (spec.id === 'super-heavy') {
     assert.equal(control?.view, 'fins')
     assert.ok(!scene.getObjectByName('ship') && !scene.getObjectByName('hotstage'))
