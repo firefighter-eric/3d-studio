@@ -197,6 +197,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['mounts', '双阀'], ['ring', '侧面'], ['upper', '穹顶'],
     ['tiles', '接口'], ['fins', '斜支片'], ['legs', '下支座'], ['engines', '罐底'],
   ]
+  if (id === 'starship-sn7-2') return [
+    ['full', '全貌'], ['tiles', '检修口'], ['ring', '侧面'], ['upper', '穹顶'],
+    ['fins', '竖筋'], ['legs', '支架'], ['engines', '下封头'], ['coupling', '合缝'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -794,6 +798,21 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     const side = view === 'ring'
     return frame([0, 0, separated ? 12.1 : 9.732], side ? 77 : -8, side ? -4 : -6,
       fullDistance(separated ? 15.417 : 20.1, height, 1.86), 19.735)
+  }
+  if (id === 'starship-sn7-2') {
+    const spec = spacecraftSpec(id)
+    const size = spec.height
+    const frame = camera(size, width / height)
+    const lift = separated && 'lidRise' in spec ? spec.lidRise : 0
+    if (view === 'upper') return frame([0, 0, 10.891 + lift], 26, 27, fullDistance(8.15, height, 1.942), 17.246)
+    if (view === 'tiles') return frame([-2.648, -3.65, 6.896], 1, -4, fullDistance(2.536, height), 4.387)
+    if (view === 'fins') return frame([.584, -4.435, 4.92], -27, 8, fullDistance(2.581, height), 5.061)
+    if (view === 'legs') return frame([0, 0, 2.316], 5, -2, fullDistance(5.662, height, 2.08), 17.985)
+    if (view === 'engines') return frame([0, 0, 4.074], 26, -52, fullDistance(9.579, height, 1.91), 18.108)
+    if (view === 'coupling') return frame([0, -2.289, 7.86 + lift / 2], 3, 10, fullDistance(5.915, height, 1.82), 16.816)
+    const side = view === 'ring'
+    return frame([0, 0, 6.119 + lift / 2], side ? -90 : -6, side ? -4 : -5,
+      fullDistance(size + lift + .395, height, 1.934), 19.706)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

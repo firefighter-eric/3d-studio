@@ -85,6 +85,7 @@ export const recipes = {
   'starship-sn2': ['struts', 'proof_tank', 'sn2', 'second_tank'],
   'starship-sn7': ['struts', 'proof_tank', 'sn7', 'seventh_tank'],
   'starship-sn7-1': ['struts', 'proof_tank', 'sn71', 'seven_one'],
+  'starship-sn7-2': ['struts', 'proof_tank', 'sn72', 'seven_two'],
 }
 
 export async function prepare(id, action = 'prepare') {

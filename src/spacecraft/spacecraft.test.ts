@@ -1465,6 +1465,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', true, opened.getObjectByName('sn71-base')!)
     return
   }
+  if (spec.id === 'starship-sn7-2') {
+    assert.equal(control?.view, 'full')
+    assert.equal(scene.getObjectByName('sn72-flutes')!.children.length, 240)
+    assert.equal(scene.getObjectByName('sn72-radials')!.children.length, 24)
+    const lower = scene.getObjectByName('sn72-lower')!
+    const floor = new Box3().setFromObject(lower)
+    const lid = new Box3().setFromObject(scene.getObjectByName('sn72-upper')!)
+    const raised = new Box3().setFromObject(opened.getObjectByName('sn72-upper')!)
+    assert.ok(Math.abs(lid.min.y - floor.max.y) < .022)
+    assert.ok(Math.abs(raised.min.y - lid.min.y - spec.lidRise) < .001)
+    assert.ok(floor.equals(new Box3().setFromObject(opened.getObjectByName('sn72-lower')!)))
+    // A ray through the opening should reach the far side. Its two neighbours hit the rim.
+    const a = -.629
+    const direction = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+    for (const offset of [0, -.398, .398]) {
+      const start = direction.clone().multiplyScalar(-5.5).setY(6.895 + offset)
+      const hit = new Raycaster(start, direction).intersectObject(scene)[0]
+      assert.ok(hit && (offset ? hit.distance < 1.04 : hit.distance > 9.8))
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, lower.getObjectByName('sn72-cone')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
