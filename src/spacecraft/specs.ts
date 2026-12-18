@@ -794,6 +794,16 @@ export const SPACECRAFT = [
     aliases: ['SN7.2 Starship SN7.2 星舰7.2号 SN 7.2 贮箱 测试罐 试验罐 低温试验'],
     source: 'https://nextspaceflight.com/starship/hardware/13/', sourceLabel: 'Next Spaceflight · SN7.2 实拍',
   },
+  {
+    id: 'starship-test-tank-1', name: '星舰 · 1 月首个试验罐', english: 'STARSHIP / JANUARY TEST TANK 1',
+    configuration: '博卡奇卡 · 2020 年 1 月上旬', height: 10.99, diameter: 9, lidRise: 1.62, liftPart: 'jan-upper',
+    sizeLabel: '含架总高 / 罐径', sizeText: '约 11 m / 9 m', engines: '未装发动机',
+    description: '上封头由一圈窄钢片收成圆肩，顶端接一段锥面和浅圆盖。下方能看到深色竖板之间的小圆管和转运架的交叉链条。',
+    detail: '参考 1 月 7 日总装录像和转运照片。以 9 米罐径估算，高约 11 米。吊装视图放大上下两段的间隙，保留转运架和链条。底部、背侧、链节、固定点与热变色为外观近似，不含卡车和吊具。',
+    features: ['圆肩分瓣封头', '裙部圆管', '链条与收紧器', '上半罐吊装视图'],
+    aliases: ['2020年1月第一试验罐 一月首罐 1月上旬试验罐 January Tank 1 Starship Test Tank 1 试验贮箱'],
+    source: 'https://www.teslarati.com/spacex-new-starship-tank-explosive-test/', sourceLabel: 'Teslarati · 1 月首罐转运照',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
