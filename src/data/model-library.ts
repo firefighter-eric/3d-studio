@@ -137,6 +137,8 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   const serial = /^(starship|ship|星舰|booster|助推器)(\d{1,3})(?:号)?$/.exec(compact)
   const terms = serial ? [serial[1]] : /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact) ? [compact]
     : state.query.trim().replace(/\bift\s+(?=\d)/giu, 'ift')
+      // A decimal generation such as Starlink 3.0 would otherwise also match satellite 1130.
+      .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
       // Keep the Dragon generation attached so years like 2011 do not match.
       .replace(/\bdragon[\s-]+(?=v?[12]\b)/giu, 'dragon').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)

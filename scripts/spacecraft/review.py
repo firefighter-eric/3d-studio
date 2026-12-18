@@ -57,7 +57,7 @@ size = np.ptp(cloud, axis=0)
 span = float(size.max())
 lights = []
 # A low strip on the camera side lights the broad nadir face in grazing views.
-nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct") else []
+nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct", "starlink-v3") else []
 for w, h, p, x, y, z in [
     (1.5, 0.75, 19, 1, 1.7, 1.5),
     (0.22, 2, 8, -1.4, 0.9, 0.2),
@@ -109,6 +109,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # A perspective crop gives its frame span at the subject centre, in metres.
     camera.data.type = "PERSP" if distance else "ORTHO"
     if distance:
+        camera.data.clip_end = max(1200, distance + span)
         camera.data.lens = distance * camera.data.sensor_width / frame
     camera.location = mid + eye * (distance or span * 2.15)
     camera.data.ortho_scale = frame
@@ -131,6 +132,11 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("turnRF"):
+            axes = [ob for ob in scene.objects if "rfPitch" in ob]
+            normal = [axis.matrix_basis.copy() for axis in axes]
+            for axis, rest in zip(axes, normal):
+                axis.matrix_basis = rest @ Matrix.Rotation(axis["rfPitch"], 4, "X")
         if pose.get("liftPanel"):
             panel = scene.objects["cellular-face"]
             installed = panel.location.copy()
@@ -195,6 +201,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("turnRF"):
+            for axis, rest in zip(axes, normal):
+                axis.matrix_basis = rest
         if pose.get("liftPanel"):
             panel.location = installed
         if pose.get("turnSolar"):
