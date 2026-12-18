@@ -84,6 +84,17 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(top > 108 && bottom > 94 && edge < .975, JSON.stringify({ id: spec.id, mode, expanded, w, h, top, bottom, edge }))
     }
   }
+  if (spec.id === 'bfr-2017' || spec.id === 'bfr-2018') {
+    const lowerTop = new Box3().setFromObject(opened.getObjectByName('booster')!, true).max.y
+    const upper = opened.getObjectByName('ship')!
+    // The rear-facing camera must actually sit between the stages. Otherwise the booster
+    // can obscure the ship on a narrow viewport even when the landing shoes fit the frame.
+    for (const [w, h] of [[288, 468], [320, 640], [358, 557], [552, 520], [980, 850]]) {
+      const shot = spacecraftShot(spec.id, 'coupling', true, w, h)
+      const eyeY: number = (shot.target[1] + shot.offset[1] + 2.9) * spec.height / 5.8
+      assert.ok(eyeY > lowerTop && eyeY < upper.position.y)
+    }
+  }
   if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn6'].includes(spec.id)) assertFramed('full', false, scene)
   if (spec.id === 'starship-420' || spec.id === 'starship-flight-1' || spec.id === 'starship-flight-2' || spec.id === 'starship-v1' || spec.id === 'starship-v3') {
     assertFramed('full', false, scene)
@@ -577,6 +588,47 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       for (const part of ['nosecone', 'release-lug']) assert.ok(side.getObjectByName(part + '-' + label))
       assert.ok(cores[0].getObjectByName('side-attachments-' + label))
     }
+  } else if (spec.id === 'bfr-2018') {
+    const booster = scene.getObjectByName('booster')!, ship = scene.getObjectByName('ship')!
+    const first = booster.getObjectByName('raptor-booster')!
+    const legs = ship.children.filter(piece => piece.name.startsWith('aft-leg-'))
+    const upper = opened.getObjectByName('ship')!
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, first)
+    assertFramed('coupling', true, upper.getObjectByName('raptor-ship')!, upper.getObjectByName('aft-bay-ring')!,
+      ...upper.children.filter(piece => piece.name.startsWith('aft-leg-')))
+    const body = new Box3().setFromObject(ship, true)
+    assert.ok(Math.abs(body.getSize(new Vector3()).y - 55) < .035)
+    assert.ok(Math.abs(new Box3().setFromObject(booster, true).max.y - 67.6) < .01)
+    assert.equal(ship.position.y, 63)
+    assert.equal(upper.position.y, 145)
+    assert.equal(first.children.length, 31)
+    assert.equal(legs.length, 3)
+    assert.equal(legs.filter(leg => leg.userData.articulation === 'hinged').length, 2)
+    assert.equal(legs.filter(leg => leg.userData.articulation === 'fixed').length, 1)
+    const center = new Vector3()
+    for (const leg of legs) {
+      const shoe = leg.children.find(piece => piece.name.startsWith('landing-shoe'))!
+      const point = shoe.getWorldPosition(new Vector3())
+      assert.ok(Math.abs(Math.hypot(point.x, point.z) - 10.17) < .005)
+      assert.ok(Math.abs(new Box3().setFromObject(shoe, true).min.y - 63) < .002)
+      center.add(point)
+    }
+    assert.ok(center.setY(0).length() < .002)
+    assert.equal(ship.children.filter(o => o.name.startsWith('forward-fin-')).length, 2)
+    assert.equal(ship.children.filter(o => o.name.startsWith('aft-hatch-')).length, 12)
+    assert.equal(ship.getObjectByName('cabin-glazing')!.userData.rows, 6)
+    assert.equal(ship.getObjectByName('lunar-observation-canopy')!.userData.panels, 39)
+    const motors = ship.getObjectByName('raptor-ship')!.children
+    assert.equal(motors.length, 7)
+    assert.ok(!ship.getObjectByName('rvac-ship'))
+    for (const [i, bell] of motors.entries()) {
+      const { x, z } = bell.position
+      assert.ok(Math.abs(Math.hypot(x, z) - (i ? 1.781 : 0)) < .002)
+      const hit = new Raycaster(new Vector3(x, 62.9, z), new Vector3(0, 1, 0)).intersectObject(ship)[0]
+      assert.ok(hit.object.parent?.name.startsWith('sea-level-nozzle'))
+    }
   } else if (spec.id === 'bfr-2017') {
     const booster = scene.getObjectByName('booster')!, ship = scene.getObjectByName('ship')!
     const first = booster.getObjectByName('raptor-booster')!
@@ -593,7 +645,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     assert.equal(booster.children.filter(o => o.name.startsWith('aft-chine-')).length, 4)
     assert.equal(ship.position.y, 58)
-    assert.equal(opened.getObjectByName('ship')!.position.y, 86)
+    assert.equal(opened.getObjectByName('ship')!.position.y, 120)
     assert.equal(ship.getObjectByName('cabin-glazing')!.userData.rows, 5)
     const hull = ship.getObjectByName('continuous-delta-wing')!
     const size = new Box3().setFromObject(hull, true).getSize(new Vector3())

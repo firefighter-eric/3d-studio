@@ -316,3 +316,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 以 2017 年 9 月阿德莱德 IAC 发布会为时点。整箭 106 m，筒径 9 m，客运飞船长 48 m。一级和级间段共用约 58 m 的高度。船体从圆筒连续过渡到小三角翼，腹面两段后缘舵片各有独立边线与铰链。按整箭和客舱侧视图对照鼻锥偏移、五道舷窗的间距和翼根曲率，按第 5 页后视图定位四个大喷口和竖排的两个小喷口。「船底」会临时展开两级。
 
 这是未建成的历史方案。一级发动机数量取自演讲，具体装配图未公布，展示用的 31 个喷口按去掉外圈六个顶点的六角阵列排布。翼展约 13.8 m、侧门、153 块分格玻璃、灰色级间段与尾罩的紧固件、管线及反光按公开渲染图估算。仅重建可见外观，未模拟飞行或内部系统。
+
+## BFR · 2018 年绕月方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/bfr-2018) · [发布会节选 · 整箭与飞船侧视](https://www.youtube.com/watch?v=y6vYaBZB1u0&t=40s) · [发布会节选 · 船尾与活动翼](https://www.youtube.com/watch?v=y6vYaBZB1u0&t=65s) · [Spaceflight Now · SpaceX 绕月、分级与船底图](https://spaceflightnow.com/2018/09/18/japanese-billionaire-reserves-moon-flight-with-spacex/) · [TechCrunch · 尺寸与支腿](https://techcrunch.com/2018/09/19/18-new-details-about-elon-musks-redesigned-moon-bound-big-fing-rocket/) · [Space.com · 2017 与 2018 两版](https://www.space.com/41901-spacex-bfr-mars-spaceship-rocket-design-changes.html) · [Live Science · 当年各机位](https://www.livescience.com/63605-spacex-mars-colonization-architecture-bfr-images.html)
+
+取 2018 年 9 月发布的绕月载人构型。整箭高 118 m，筒径 9 m，按飞船长 55 m 从着陆脚最低点量至鼻尖。与上年阿德莱德版分开建模。对照整箭侧视和绕月俯视图检查前翼、六排窄窗、带三角分格的观景窗和深灰腹面。背部固定支腿、两片活动尾翼均有圆形脚垫，尾舱图上七个等径喷口按一中六外布置。点「船底」分开查看，下载文件保留整箭姿态。
+
+此为未建成的历史方案。依据示意图将着陆脚和级间段的轴向重叠估作 4.6 m，一级含级间段约 67.6 m，脚垫中心距轴线约 10.2 m。图上可见的扇形盖板分作十二块，窗格、铰链和舱盖锁扣按图近似。一级沿用 31 台发动机的展示排布，前后翼按发布会姿态固定，不模拟飞行。
