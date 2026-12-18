@@ -628,3 +628,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 单独重建 2025 年 8 月第十次试飞的 S37 上面级。采用 SpaceX 二代星舰公布的 52.1 米高度和 9 米筒径。用 Starship Gazer 的迎风面整船照片对齐同机位灰模与金属渲染，修正前翼下缘斜度和后翼前缘。参照试验记录，在机身留出 26、26、17 片三组空位，另将翼面与整流罩的 20 片空位近似分布在四翼上。分组有资料依据，单片位置、露底颜色和背面舱口按图估算。
 
 背风面为贯通长圆孔，门板是独立曲面。沿用十飞模拟载荷的单件源网格，八件水平叠放，每件有 160 个通孔。结合二代星舰的装配照片和 T+19:21、T+19:33 的舱内视频，近似还原四角立柱、交叉撑、双轨和滚轮。点「释放载荷」可查看门板内收上移后，最下方一件滑出舱口的状态。机位还可切换至舱内俯视和侧视。未公开的门板行程、导轨间距和内部遮挡区域属于展示性重建。下载文件保留关门状态和全部载荷。
+
+## 超级重型 B3 · 2021 年首次静态点火
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/super-heavy-b3) · [试验时间与装机数](https://spaceexplored.com/2021/07/19/spacex-starship-super-heavy-booster-3-breathes-to-life-for-the-first-time-with-static-fire/) · [点火录像 · 尾部 2:13、外形 3:19、顶部 7:46](https://www.youtube.com/watch?v=ENEPIkcexVg) · [钢环总装](https://www.teslarati.com/spacex-super-heavy-booster-b3-full-height/) · [吊装全貌](https://www.teslarati.com/spacex-worlds-largest-rocket-booster-pad-arrival/) · [箭底与气瓶托架](https://www.teslarati.com/spacex-super-heavy-booster-raptor-engine-installed/) · [早期机位布局](https://ringwatchers.com/article/prop-dist-29v33)
+
+采用 2021 年 7 月 19 日的地面试验状态。按总装照片与报道将筒体分为 36 道直径 9 米的钢环。筒身估计约 65.7 米，加上底部外露部分约 68.6 米。在同机位对照上量取顶部窗口、两道带有竖筋的环带和侧挂的黑色气瓶。吊装照片可看到气瓶下方三组倾斜支架，拍摄时间在发动机安装前。
+
+点火时仅搭载三台猛禽。早期 20 + 8 + 1 布局保留了其余机位，采用中心和一对相对内圈机位示意。三台的实际方位、内侧支撑、穹顶、保温包和软管走向均按可见特征近似。没有加上飞行构型的栅格翼、热分级环或地面设施。网页可以从上方透过四个开口观察钢制内圈，也可以从下方看外装设备和发动机。
