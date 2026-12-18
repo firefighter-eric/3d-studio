@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'dragon-v2') return { open: '抬起舱门', close: '关闭舱门', view: 'upper' }
   if (id === 'red-dragon') return { open: '收起支腿', close: '放下支腿', view: 'legs' }
   if (id === 'crew-dragon' || id === 'cargo-dragon') return { open: '打开鼻罩', close: '关闭鼻罩', view: 'coupling' }
   if (id === 'dragon-1' || id === 'dragon-xl') return { open: '旋转太阳翼', close: '还原太阳翼', view: 'fins' }
@@ -23,6 +24,12 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if (id === 'dragon-v2') {
+    const angle = -125 * Math.PI / 180
+    clone.getObjectByName('show-lift')!.rotateX(angle)
+    clone.getObjectByName('show-hatch')!.rotateX(-angle)
+    return
+  }
   if (id === 'red-dragon') {
     clone.getObjectByName('landing-feet')!.position.y += .344
     return

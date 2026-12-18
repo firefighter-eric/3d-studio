@@ -433,6 +433,16 @@ export const SPACECRAFT = [
     aliases: ['Dragon XL DragonXL 龙飞船 XL 近月货船 月球门户 Gateway Logistics Services GLS Artemis 补给船'],
     source: 'https://www.nasa.gov/news-release/nasa-awards-artemis-contract-for-gateway-logistics-services/', sourceLabel: 'NASA · Dragon XL 概念图',
   },
+  {
+    id: 'dragon-v2', name: 'Dragon V2 七座展示舱', english: 'DRAGON V2 / HAWTHORNE',
+    kind: 'spacecraft', configuration: '2014 · 霍桑发布会', height: 4.54, diameter: 3.7,
+    sizeLabel: '估计舱高 / 标称直径', sizeText: '4.54 m / 3.7 m', engines: '8 × SuperDraco（展示外形）',
+    description: '还原 2014 年发布现场的七座展示舱。抬起侧舱门，从入口看上下两排座椅和悬吊显示屏。',
+    detail: '采用 FAA 年鉴中的直径，按发布会实拍估计含支脚的舱高。选择「座舱」会抬起舱门并切换到广角机位。座椅靠背、支架、内衬纹路、舱门轨迹和显示内容为示意。下载时舱门关闭。',
+    features: ['抬升舱门', '上层四座与下层三座', '琥珀色舷窗', '悬吊显示屏与菱格内衬'],
+    aliases: ['Dragon V2 2014 Hawthorne DragonV2 七座展示舱 霍桑发布会 载人龙原型 龙飞船展示舱'],
+    source: 'https://www.flickr.com/photos/nasakennedy/14369943206/', sourceLabel: 'NASA Kennedy · Dragon V2',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

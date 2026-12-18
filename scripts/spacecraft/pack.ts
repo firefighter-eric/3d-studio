@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { NodeIO } from '@gltf-transform/core'
+import { KHRMaterialsEmissiveStrength } from '@gltf-transform/extensions'
 import { dedup, getBounds, prune, weld } from '@gltf-transform/functions'
 import { prepare } from './prepare.mjs'
 import type { SPACECRAFT } from '../../src/spacecraft/specs.ts'
@@ -11,7 +12,7 @@ export async function pack(spec: typeof SPACECRAFT[number], replay: boolean) {
   const { id } = spec
   if (replay) await prepare(id, 'build')
   const raw = 'output/spacecraft/' + id + '/' + id
-  const io = new NodeIO()
+  const io = new NodeIO().registerExtensions([KHRMaterialsEmissiveStrength])
   const document = await io.read(raw + '.glb')
   const root = document.getRoot(), [scene] = root.listScenes()
   if (root.listScenes().length !== 1 || scene.getName().replace(/\.\d+$/, '') !== 'Flight | ' + id ||

@@ -69,6 +69,17 @@ for w, h, p, x, y, z in [
     lights.append((obj, w, h, p, x, y, z))
 
 
+# Interior photographs and neutral clay inspections need fill inside the opaque shell.
+if key == "dragon-v2":
+    for x, y, z, p in ((0, -0.827, 2.542, 21), (0.437, 0.273, 2.837, 9), (-0.43, 0.194, 1.414, 4.6)):
+        lamp = bpy.data.lights.new("Cabin fill", "POINT")
+        lamp.shadow_soft_size = 0.292
+        lamp.energy = p
+        ob = bpy.data.objects.new("Cabin fill", lamp)
+        scene.collection.objects.link(ob)
+        ob.location = (x, y, z)
+
+
 def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, distance=None):
     az, el, roll = map(math.radians, (az, el, roll))
     eye = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
@@ -109,7 +120,15 @@ if not any(s[0] == "card" for s in shots):
     shots.insert(0, ["card", 20, -12, None, False, 54, 1200, 900])
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
-        render(*shot[:8], distance=shot[8]["distance"])
+        pose = shot[8]
+        if pose.get("hatch"):
+            lift, door = scene.objects["show-lift"], scene.objects["show-hatch"]
+            arms, skin = lift.matrix_basis.copy(), door.matrix_basis.copy()
+            lift.matrix_basis = arms @ Matrix.Rotation(math.radians(-125), 4, "X")
+            door.matrix_basis = skin @ Matrix.Rotation(math.radians(125), 4, "X")
+        render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("hatch"):
+            lift.matrix_basis, door.matrix_basis = arms, skin
     elif len(shot) == 9 and shot[8] == "stowed":
         feet = scene.objects["landing-feet"]
         deployed = feet.matrix_basis.copy()

@@ -63,8 +63,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     model.setPosition(0, -2.9, 0)
     const vertex = new Vector3()
     for (const [w, h] of [[286, 600], [288, 468], [358, 557], [552, 520], [980, 850]]) {
-      const camera = new PerspectiveCamera(35, w / h, .1, 150)
       const shot = spacecraftShot(spec.id, mode, expanded, w, h)
+      const camera = new PerspectiveCamera(shot.fov ?? 35, w / h, .1, 150)
       camera.position.set(...shot.target).add(new Vector3(...shot.offset))
       camera.lookAt(...shot.target)
       camera.updateMatrixWorld()
@@ -303,6 +303,40 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         assert.ok(Math.min(Math.abs(box.min.x), Math.abs(box.max.x)) > 1.93)
       }
     }
+    return
+  }
+  if (spec.id === 'dragon-v2') {
+    assert.equal(control?.view, 'upper')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const before = scene.getObjectByName('show-hatch')!, after = opened.getObjectByName('show-hatch')!
+    const lift = after.getWorldPosition(new Vector3()).sub(before.getWorldPosition(new Vector3()))
+    assert.ok(lift.y > .879 && lift.y < .993 && lift.z > .04)
+    assert.ok(after.getWorldQuaternion(after.quaternion.clone()).angleTo(before.getWorldQuaternion(before.quaternion.clone())) < .001)
+    const probe = new Raycaster(new Vector3(0, 2.35, 3), new Vector3(0, 0, -1))
+    assert.ok(probe.intersectObject(scene, true)[0].point.z > 1.45)
+    assert.ok(probe.intersectObject(opened, true)[0].point.z < 1.12)
+    assert.ok(json.extensionsUsed?.includes('KHR_materials_emissive_strength'))
+    let backlight = 0
+    const cabin = opened.getObjectByName('show-cabin')!
+    cabin.traverse(object => {
+      if (object instanceof Mesh && object.material.name === 'overhead-strip') {
+        backlight = object.material.emissiveIntensity
+      }
+    })
+    assert.ok(backlight > 2)
+    assert.equal(cabin.getObjectByName('crew-upper')!.children.length, 4)
+    assert.equal(cabin.getObjectByName('crew-lower')!.children.length, 3)
+    assert.equal(cabin.getObjectByName('show-displays')!.userData.screens, 5)
+    assert.equal(scene.getObjectByName('display-feet')!.children.length, 4)
+    assert.ok(cabin.matrixWorld.equals(scene.getObjectByName('show-cabin')!.matrixWorld))
+    const cushions: Mesh[] = []
+    cabin.traverse(o => {
+      if (o instanceof Mesh && o.material.name === 'honey') cushions.push(o)
+    })
+    assert.equal(cushions.length, 7)
+    assertFramed('coupling', true, cabin.getObjectByName('show-displays')!, ...cushions)
+    assert.equal(spacecraftShot(spec.id, 'coupling', false, 390, 530).fov, undefined)
     return
   }
   if (spec.id === 'starship-hls') {
