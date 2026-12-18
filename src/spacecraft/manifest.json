@@ -488,5 +488,19 @@
     "units": "metres",
     "sha256": "937cd0c90cea6993ecdc05a0d5922080c8ee23088fdb616b342021d696a68d2e",
     "builder": "Blender MCP"
+  },
+  "its-spaceship": {
+    "bytes": 4647888,
+    "triangles": 470538,
+    "meshes": 161,
+    "hullTiles": 0,
+    "dimensions": [
+      84.57269477844238,
+      37.6332965111005,
+      49.52098197925527
+    ],
+    "units": "metres",
+    "sha256": "46f577e61b3b7c77f37cf308ef62f5435654c8c06ccc2500e2af346d89bd2564",
+    "builder": "Blender MCP"
   }
 }

@@ -332,7 +332,7 @@ export const SPACECRAFT = [
     source: 'https://www.spacex.com/launches/starship-flight-5', sourceLabel: 'SpaceX · 五飞助推器回收',
   },
   {
-    id: 'starship-hls', name: '星舰 HLS 登月器', english: 'STARSHIP HLS / LUNAR LANDER',
+    id: 'starship-hls', kind: 'spacecraft', name: '星舰 HLS 登月器', english: 'STARSHIP HLS / LUNAR LANDER',
     configuration: 'NASA 与 SpaceX · 2024 年月面方案', height: 52, diameter: 9,
     engines: '3 × Raptor + 3 × RVac',
     description: '月面着陆姿态，带分格舷窗、高位侧喷口、外置升降平台和四条支腿。',
@@ -350,6 +350,17 @@ export const SPACECRAFT = [
     features: ['三角形网格观景窗', '翼身融合的宽肩曲面', '折叠式菱形栅格翼', '42 台发动机与三处尾部凸罩'],
     aliases: ['ITS 2016 ITS2016 行星际运输系统 2016年IAC 火星运输整箭 42台猛禽 12米级 星际运输系统 Interplanetary Transport System 2016 IAC'],
     source: 'https://nalfl.com/wp-content/uploads/2017/06/Musk-space.2017.29009.emu_.pdf#page=7', sourceLabel: 'SpaceX · IAC 方案论文图 9–13',
+  },
+  {
+    id: 'its-spaceship', name: 'ITS 行星际飞船', english: 'ITS SPACESHIP / INTERPLANETARY CRUISE',
+    configuration: '2016 年方案 · 太阳翼展开', height: 37.62, diameter: 17,
+    kind: 'spacecraft', fixed: true, sizeLabel: '船长 / 船宽', sizeText: '49.5 m / 17 m', sceneScale: .034,
+    engines: '3 × Raptor + 6 × RVac',
+    description: '深空巡航形态，船尾两侧展开深蓝色折扇状太阳翼。',
+    detail: '按 2016 年 SpaceX 发布的木星和土星概念图，重建脱离助推器后的载人飞船。船体长 49.5 米、最宽 17 米。选择「太阳翼」查看两翼张角，选择「折面」查看折线两侧的电池片和汇流带。太阳翼的展开尺寸、折数和根部机构来自图像估算。',
+    features: ['双扇形太阳翼', '分片电池与放射状支撑', '三角形观景窗', '六大三小喷口'],
+    aliases: ['ITS Interplanetary Spaceship 2016 ITS2016 行星际运输系统 行星际飞船 ITS深空巡航 木星飞船 双扇形太阳翼 Mars spaceship'],
+    source: 'https://www.flickr.com/photos/spacex/29343909374/', sourceLabel: 'SpaceX · ITS 木星概念图',
   },
 ] as const
 

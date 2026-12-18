@@ -17,6 +17,13 @@ test('the unified library includes each registered model once with a valid class
   }
 })
 
+test('standalone ships can be filtered independently from their assembled rockets', () => {
+  const ships = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'spacecraft' }).map(m => m.id)
+  assert.ok(ships.includes('starship-hls') && ships.includes('its-spaceship'))
+  assert.ok(!ships.includes('its-2016'))
+  assert.deepEqual(filterModels({ ...DEFAULT_MODEL_FILTERS, query: 'ITS', type: 'rocket' }).map(m => m.id), ['its-2016'])
+})
+
 test('Chinese, English, spelling variants and model aliases search across collections', () => {
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
   assert.ok(search('苹果').length > 0)
@@ -83,6 +90,9 @@ test('Chinese, English, spelling variants and model aliases search across collec
   }
   for (const query of ['火星运输整箭','42台猛禽','2016年IAC']) {
     assert.deepEqual(search(query).map(model => model.id), ['its-2016'])
+  }
+  for (const query of ['木星飞船','行星际飞船','双扇形太阳翼']) {
+    assert.deepEqual(search(query).map(model => model.id), ['its-spaceship'])
   }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
