@@ -744,6 +744,16 @@ export const SPACECRAFT = [
     aliases: ['SN3 Starship 3 Starship SN3 星舰3号 原型机 SN 3 早期裙段'],
     source: 'https://nextspaceflight.com/starship/hardware/5/', sourceLabel: 'Next Spaceflight · SN3 试验与实拍',
   },
+  {
+    id: 'starship-sn1', name: '星舰 SN1 · 早期试验箭', english: 'STARSHIP SN1 / TANK SECTION',
+    configuration: '博卡奇卡 · 2020 年 2 月转运', height: 27.73, diameter: 9, fixed: true,
+    engines: '未装发动机',
+    description: '上端露出高耸的分瓣穹顶，筒身留有环焊缝和一列外走线。下部的长瓶与两只短瓶分开安装，四个矩形开口排列在它们之间及左侧。',
+    detail: '按 2 月 25 日从装配区运往试验台的状态还原。以直径和画面中的十四圈筒段估算高度约 27.7 米。未装鼻锥、着陆腿或发动机。开口内侧、线束、包覆层和舱底为外观估计，未包含吊具和转运平台。',
+    features: ['十四圈钢筒', '分瓣上封头', '长短分置气瓶', '裙段矩形开口'],
+    aliases: ['SN1 Starship SN1 Starship 1 星舰1号 原型机 SN 1 博卡奇卡'],
+    source: 'https://www.youtube.com/watch?v=sYYbK__uTiI', sourceLabel: 'NASASpaceflight · SN1 转运实拍',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

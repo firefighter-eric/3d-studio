@@ -118,9 +118,9 @@ export const libraryModelById = Object.fromEntries(libraryModels.map(model => [m
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '')
 const searchIndex = new Map(libraryModels.map(model => {
   const fields = [model.name, model.id, model.english, model.description, brandAliases[model.brand], MODEL_TYPES[model.type], typeAliases[model.type], ...model.aliases]
-  // A flight number is a single key. IFT-1 must stay distinct from IFT-12.
+  // Keep IFT-1 distinct from IFT-12, and SN1 from SN10 and SN11.
   const text = fields.join(' ').normalize('NFKC').toLocaleLowerCase()
-    .replace(/\bift[\s-]+(?=\d)/gu, 'ift')
+    .replace(/\b(ift|sn)[\s-]+(?=\d)/gu, '$1')
     .replace(/\bdragon[\s-]+(?=v?[12]\b)/gu, 'dragon')
   // Preserve field boundaries so "Series X" followed by "Microsoft" cannot
   // produce the unrelated GPU search term "SXM" when whitespace is removed.
@@ -139,7 +139,7 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   const family = compact === 'falconheavy' || /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact)
   const falconX = /^(falcon|猎鹰)x$/.exec(compact)
   const terms = serial ? [serial[1]] : falconX ? [falconX[1], 'x'] : family ? [compact]
-    : state.query.trim().replace(/\bift\s+(?=\d)/giu, 'ift')
+    : state.query.trim().replace(/\b(ift|sn)[\s-]+(?=\d)/giu, '$1')
       // A decimal generation such as Starlink 3.0 would otherwise also match satellite 1130.
       .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
       // The first Mobile satellite also carries a V2 Mini platform alias.
@@ -151,7 +151,7 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
     && (state.source === 'all' || model.source === state.source)
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
-    && terms.every(term => /^(?:[a-z]|ft|dragonv?[12]|(?:s|ift)\d+)$/.test(term)
+    && terms.every(term => /^(?:[a-z]|ft|dragonv?[12]|(?:s|sn|ift)\d+)$/.test(term)
       ? searchIndex.get(model.id)!.words.has(term)
       : searchIndex.get(model.id)!.compact.some(field => field.includes(term)))
     && (!serial || (/^(booster|助推器)$/.test(serial[1]) ? ['b'] : ['s', 'sn'])
