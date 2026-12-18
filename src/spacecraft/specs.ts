@@ -413,6 +413,16 @@ export const SPACECRAFT = [
     aliases: ['货运龙飞船二代 货龙二代 Dragon 2 Cargo Dragon 2 Dragon V2 Cargo CRS-22 CRS22 SpX-22 C209 iROSA ISS 2021'],
     source: 'https://www.nasa.gov/wp-content/uploads/2021/05/spacex_crs-22_mision_overview_high_res.pdf', sourceLabel: 'NASA · CRS-22 任务图册',
   },
+  {
+    id: 'red-dragon', name: '红龙火星着陆器', english: 'RED DRAGON / MARS',
+    kind: 'spacecraft', configuration: '2015 概念图 · 未飞行', height: 4.62, diameter: 3.7,
+    sizeLabel: '估计高度 / 直径', sizeText: '4.62 m / 3.7 m', engines: '8 × SuperDraco（方案）',
+    description: '按 SpaceX 的火星概念图重建，保留三扇前窗、四处深色侧舱和短着陆支腿。',
+    detail: '以 2015 年公布的地面与下降视图表现这项历史方案。用同期 Dragon V2 的直径估算着陆器高度。切换「收起支腿」可对照巡航图查看隔热盾。色泽、分缝、侧舱深度、喷口和支腿行程为视觉估计。',
+    features: ['四个双喷口侧舱', '三扇前窗与侧舷窗', '可收起的短支腿', '隔热盾与表面熏痕'],
+    aliases: ['Red Dragon Dragon to Mars 红龙 火星龙 火星着陆器 火星探测器 Mars 2015 2016'],
+    source: 'https://www.flickr.com/photos/spacex/21236949258/', sourceLabel: 'SpaceX · Dragon to Mars',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

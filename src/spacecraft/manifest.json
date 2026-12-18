@@ -572,5 +572,19 @@
     "units": "metres",
     "sha256": "4b27d0e17628f83f6e7766323141a5b2304d9be044d134ed9531293a576383b0",
     "builder": "Blender MCP"
+  },
+  "red-dragon": {
+    "bytes": 9164572,
+    "triangles": 412449,
+    "meshes": 91,
+    "hullTiles": 0,
+    "dimensions": [
+      3.7034757137298584,
+      4.619999885559082,
+      3.712683916091919
+    ],
+    "units": "metres",
+    "sha256": "7e0677a0e69aedc8c7db8c22873bafc84657665ad3331aed8c5d663a08d4d501",
+    "builder": "Blender MCP"
   }
 }

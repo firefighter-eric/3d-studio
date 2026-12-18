@@ -352,3 +352,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 载荷按 KSC-20210520-PH-SPX01 0001 装舱照与 NASA 展示图制作。每副 iROSA 在中间折叠，共四段卷筒，上下叠放在同一托架上。根据照片表现绑带、白色端罩、支点、抓取靶和部分隔热毯。选择「舱内载荷」和「固定带」从尾舱开口观察。「对接环」打开鼻罩，下载与放入发射基地的版本仍为闭罩状态。
 
 用正视、侧视、尾舱、交会机位的材质图、灰模和局部图检查轮廓，修正舱底上方的外鼓。测试在 17 层高度采样外轮廓、检查 16 处喷口凹入、卷筒相对于内衬的位置以及开闭罩时载荷不动。任务搭载的卷筒直径、绑带数量、托架、内衬、开罩角度、接口与涂装均为外观估计。未建加压舱内部、展开机构或完整线束。
+
+## 红龙火星着陆器 · 2015 年火星概念图
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/red-dragon) · [SpaceX · 下降](https://www.flickr.com/photos/spacex/21424800115/) · [SpaceX · 落地](https://www.flickr.com/photos/spacex/21236949258/) · [SpaceX · 进入火星大气](https://www.flickr.com/photos/spacex/20802083424/) · [SpaceX · 巡航侧视](https://www.flickr.com/photos/spacex/21236738100/) · [FAA 2014 年鉴第 75 页](https://www.faa.gov/about/office_org/headquarters_offices/ast/media/faa_annual_compendium_2014.pdf#page=75) · [2016 年任务方案](https://spaceflightnow.com/2016/04/27/spacex-announces-plan-to-send-mission-to-mars-in-2018/) · [2017 年方案调整](https://spaceflightnow.com/2017/07/19/propulsive-landings-nixed-from-spacexs-dragon-spaceship/)
+
+以 SpaceX 于 2015 年发布的“Dragon to Mars”效果图为准，作为随后红龙火星任务的外观参考。历史方案未飞行。按 FAA 年鉴所载同时期 Dragon 的 3.7 m 直径定标，依据落地视图估计从圆形脚垫到鼻尖为 4.62 m。年鉴中的 6.1 m 长度包含尾舱，未用于着陆构型。以 35° 斜前方对照落地轮廓，从低角度对照下降图，再将收腿状态转到巡航图中的横向姿态。
+
+通过 Blender MCP 重建圆顶、收腰侧壁、四个深色梯形凹舱、八个大喷口、三扇前窗及两侧舷窗。短支腿分组可动，选择「支腿」或「热盾」后切换「收起支腿」可对比脚垫与底部凹座。下载和加入场景的版本为落地状态。灰模和高光特写用于调整窗框、弧形分缝与喷口边沿，测试核对着地点、收腿后的环口高度、独立舱体及不同视窗中的完整外形。
+
+原图未标注尺寸。侧舱深度、舷窗尺寸、小孔分布、熏痕、隔热盾分块及约 0.34 m 的支腿位移均为外观估计。无货舱内部、巡航段服务舱或可工作的着陆系统。

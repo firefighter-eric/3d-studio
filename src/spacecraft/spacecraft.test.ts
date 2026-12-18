@@ -236,6 +236,38 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'red-dragon') {
+    assert.equal(control?.view, 'legs')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const body = scene.getObjectByName('mars-capsule')!
+    assert.ok(body.matrixWorld.equals(opened.getObjectByName('mars-capsule')!.matrixWorld))
+    assert.equal(body.getObjectByName('mars-glazing')!.userData.front, 3)
+    assert.equal(body.getObjectByName('mars-glazing')!.userData.flank, 2)
+    const ports = body.getObjectByName('powered-landing-bays')!
+    assert.equal(ports.children.length, 4)
+    for (const pod of ports.children) assert.equal(pod.userData.nozzles, 2)
+    assert.ok(body.getObjectByName('mars-shell'))
+    assert.ok(!scene.getObjectByName('unpressurized-trunk'))
+    for (const panel of ['mars-shell', 'scorched-underside']) {
+      const surface = body.getObjectByName(panel)!
+      assert.ok(surface instanceof Mesh && surface.geometry.attributes.color.count > 1000)
+    }
+    const legs = scene.getObjectByName('landing-feet')!
+    assert.equal(legs.children.length, 4)
+    assert.ok(Math.abs(new Box3().setFromObject(body, true).getSize(new Vector3()).x - 3.7) < .036)
+    for (const foot of legs.children) {
+      const before = new Box3().setFromObject(foot, true)
+      const after = new Box3().setFromObject(opened.getObjectByName(foot.name)!, true)
+      assert.ok(Math.abs(before.min.y) < .001 && Math.abs(after.min.y - .344) < .001)
+      const seat = body.getObjectByName(foot.name.replace('telescoping-foot-', 'pad-recess-'))!
+      const rim = new Box3().setFromObject(seat, true)
+      assert.ok(Math.abs(after.min.y - rim.min.y) < .004)
+      const axis = after.getCenter(new Vector3()).setY(0)
+      assert.ok(axis.distanceTo(rim.getCenter(new Vector3()).setY(0)) < .001)
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
