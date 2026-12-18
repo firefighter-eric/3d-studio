@@ -656,5 +656,19 @@
     "units": "metres",
     "sha256": "fd061dc2e469ca7cacd99759372eef69338c934c1c4f422b23389e82d8faf1df",
     "builder": "Blender MCP"
+  },
+  "dragon-polaris": {
+    "bytes": 10241080,
+    "triangles": 459511,
+    "meshes": 235,
+    "hullTiles": 0,
+    "dimensions": [
+      4.940000057220459,
+      8.099999904632568,
+      4.940000057220459
+    ],
+    "units": "metres",
+    "sha256": "f568436b6a5803ac0b551aeb249d79668072216c975173c679097061d0191511",
+    "builder": "Blender MCP"
   }
 }

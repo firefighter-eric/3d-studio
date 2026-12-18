@@ -79,6 +79,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['coupling', '穹顶'], ['upper', '鼻罩'], ['mounts', '任务标志'],
     ['tiles', '舷窗'], ['legs', '逃逸口'], ['fins', '尾翼'], ['engines', '货舱'],
   ]
+  if (id === 'dragon-polaris') return [
+    ['full', '全貌'], ['coupling', '出舱口'], ['ring', '舱内'], ['upper', '鼻罩'],
+    ['mounts', '舷窗'], ['legs', '逃逸口'], ['fins', '尾翼'], ['engines', '舱底'], ['tiles', '终端'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -295,6 +299,23 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'fins') return frame([.12, 0, 1.724], 125, -6, fullDistance(4.458, height, 1.87), 9.24)
     if (view === 'engines') return frame([0, 0, .83], 23, -77, fullDistance(5.211, height, 1.826), 9.438)
     return frame([0, 0, separated ? 4.349 : 4.01], -49, 10, fullDistance(separated ? 9.597 : 8.781, height, 1.777), 10.22)
+  }
+  if (id === 'dragon-polaris') {
+    const frame = camera(8.1, width / height)
+    if (view === 'coupling' && separated) return frame([0, 0, 7.042], 48, 39, fullDistance(1.811, height, 1.925), 3.736)
+    if (view === 'ring' && separated) {
+      const shot = frame([.317, .012, 6.55], 2, -54, 1.172, 0)
+      const halfHeight = Math.max(1.018 * height / width, .711 * height / Math.max(180, height - 222))
+      return { ...shot, fov: 360 / Math.PI * Math.atan(halfHeight / 1.172) }
+    }
+    if (view === 'upper' && separated) return frame([0, 1.672, 8.051], 14, 28, fullDistance(2.747, height, 1.781), 4.726)
+    if (view === 'upper' || view === 'coupling' || view === 'ring') return frame([0, 0, 7.17], 37, 14, fullDistance(2.23, height, 1.85), 5.068)
+    if (view === 'mounts') return frame([.14, -1.395, 5.694], 12, 22, fullDistance(2.213, height, 1.74), 5.073)
+    if (view === 'legs') return frame([1.456, -.87, 4.691], 47, -9, fullDistance(2.074, height, 1.76), 3.848)
+    if (view === 'fins') return frame([.12, 0, 1.724], 125, -6, fullDistance(4.458, height, 1.87), 9.24)
+    if (view === 'tiles') return frame([.505, -1.16, .823], -156, -56, fullDistance(.875, height, 1.91), 1.589)
+    if (view === 'engines') return frame([0, 0, 1.28], -6, -77, fullDistance(4.774, height, 1.81), 8.57)
+    return frame([0, 0, separated ? 4.349 : 4.01], 34, 8, fullDistance(separated ? 9.597 : 8.781, height, 1.777), 10.22)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

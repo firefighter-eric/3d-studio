@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'dragon-polaris') return { open: '打开出舱口', close: '关闭出舱口', view: 'coupling' }
   if (id === 'dragon-pad-abort') return { open: '分离尾舱', close: '合拢尾舱', view: 'full' }
   if (id === 'dragon-v2') return { open: '抬起舱门', close: '关闭舱门', view: 'upper' }
   if (id === 'red-dragon') return { open: '收起支腿', close: '放下支腿', view: 'legs' }
@@ -25,6 +26,11 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if (id === 'dragon-polaris') {
+    clone.getObjectByName('nose-pivot')!.rotateX(-118 * Math.PI / 180)
+    clone.getObjectByName('eva-hatch-pivot')!.rotateZ(107 * Math.PI / 180)
+    return
+  }
   if (id === 'dragon-pad-abort') {
     clone.getObjectByName('test-capsule')!.position.y += 6.35
     return

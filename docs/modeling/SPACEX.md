@@ -412,3 +412,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 移除对接用的三片导向结构，按 Time 同期报道将透明穹顶定为直径 1.17 m、弧高 0.46 m 的球冠。用 SpaceX 在轨镜头核对压环外形，用训练图对照深色侧垫。压环、衬垫、下方舱盖与内部材料为外观估计。玻璃使用适于网页的透明材质，未模拟玻璃叠层和实际折射。
 
 用发射台侧视和开罩三分之四视角对比灰模与反射，再从鼻罩附近检查穹顶。网页点「穹顶」会翻开鼻罩，下载时鼻罩合拢。测试读取打包后的网格，检查窗宽、弧高、透明度和开闭遮挡。以球冠所在球面作保守检查，从 0° 到 118° 每隔 2° 测一次鼻罩三角面间隙。开度和间距均为展示设置。
+
+## 北极星黎明 · 坚韧号出舱构型
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/dragon-polaris) · [SpaceX · 北极星黎明](https://www.spacex.com/launches/polarisdawn) · [SpaceX · 出舱演示](https://www.youtube.com/watch?v=zgN373ZDtJg) · [实拍开舱镜头](https://www.youtube.com/watch?v=-TkUIlYIXyQ) · [Spaceflight Now · 两次出舱](https://spaceflightnow.com/2024/09/12/first-non-government-spacewalk-goes-off-without-a-hitch-for-polaris-dawn-crew/) · [Space.com · 改装说明及插图](https://www.space.com/spacex-crew-dragon-modified-polaris-dawn-spacewalk) · [SpaceX · 龙飞船](https://www.spacex.com/vehicles/dragon/) · [分离后的尾舱](https://www.youtube.com/watch?v=RbRpwhQxAl4#t=31s)
+
+按 2024 年 9 月北极星黎明任务复原坚韧号 C207。以 SpaceX 给出的 8.1 m 高和标称直径 4 m 定比例。保留舱体、四片尾翼和鼻罩，换成开放式舱口。按鼻罩机位的外部实拍核对 Skywalker 两侧扶手、回弯和前方跨桥。依据舱内开门镜头制作环形内衬、双侧踏板、内翻圆盖和后方手柄。只表现入口周围可见部分，舱内深处用暗面收口。
+
+「出舱口」和「舱内」会同时打开两个部件。鼻罩外翻 118°，圆盖绕独立转轴向舱内侧转 107°。下载文件保留关合位置。角度、扶手截面、踏板和舱内衬板尺寸按画面估算。资料确认激光通信设备装在尾舱中，分离视频不能确定其准确位置和外形。「终端」展示的是示意性光学头、壳体和支架。
+
+按公开斜俯视构图复核舱体比例，再以同机位灰模和反射检查舱口边缘，补查鼻罩附近、舱内仰视和舱底。对网页 GLB 从舱内中心及外围十二点投射射线，核对关盖时的遮挡和开盖后的视野。
