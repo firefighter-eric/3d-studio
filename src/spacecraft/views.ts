@@ -62,7 +62,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     const frame = camera(seam + 50, width / height)
     const base = seam + (separated ? 24 : 0)
     if (view === 'upper') return frame([0, 0, base + 25], 37, -4, fullDistance(50, height), 43.64)
-    if (view === 'mounts') return frame([0, 4.49, base + 32.55], 176, 21, 9.56, 6.42)
+    if (view === 'mounts') return frame([0, 4.376, base + 39.08], 175, 16, 9.56, 6.42)
     if (view === 'tiles') return frame([0, -4.47, base + 30.03], 31, -2, 10.18, 8.82)
     if (view === 'ring') return frame([0, 0, seam - .15], 44, separated ? 23 : 5, 29.64, 32.11)
     if (view === 'fins') return frame([4.39, -4.39, seam - 1.14], 97, 38, 12.19, 12.59)

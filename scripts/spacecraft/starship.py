@@ -18,7 +18,8 @@ finishes.update(
 
 def ship_radius(z, height):
     # Tangent shoulder blending into the ogive, tip capped by a separate dark heat shield.
-    t = max(0, min(1, (z - height + 15.65) / 15.65))
+    length = workshop.get("forebody", 15.65)
+    t = max(0, min(1, (z - height + length) / length))
     return 4.5 * max(0, 1 - t * t) ** 0.744
 
 
@@ -495,7 +496,7 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
 
 def starship_hull(parent, height=52, door=True, conduit_top=None):
     s = skin()
-    shoulder = height - 15.65
+    shoulder = height - workshop.get("forebody", 15.65)
     rolled_bands(s, 0.012, shoulder, round(shoulder / 1.833), arc=(pi * 0.491, pi * 1.509))
     turn(s, "steel-A", [(ship_radius(z, height), z) for z in circle(shoulder, height, 68)], 152)
     for z in circle(shoulder, height - 3.7, 7):

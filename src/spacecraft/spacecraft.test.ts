@@ -583,7 +583,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         return ray.intersectObject(ship, true)[0].object
       }
       for (const az of [-.263, 0, .263]) assert.equal(outerSurface(az, 28.02).parent?.name, 'sealed-payload-hatch')
-      for (const az of [-1.036, 1.036]) assert.equal(outerSurface(az, 33.45).name, 's24-serials')
+      assert.ok(ship.getObjectByName('s24-painted-shield-edges'))
+      for (const az of [-.868, .868]) assert.equal(outerSurface(az, 40.032).name, 's24-serials')
       const chines = booster.children.filter(part => part.name.startsWith('booster-chine-'))
       assert.equal(chines.length, 4)
       assert.equal(chines.filter(part => part.userData.smallChine).length, 2)

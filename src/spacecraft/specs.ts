@@ -285,7 +285,7 @@ export const SPACECRAFT = [
     id: 'starship-flight-1', name: '星舰首飞 S24 / B7', english: 'STARSHIP 24 / SUPER HEAVY 7',
     configuration: '2023 年 4 月 · 首次一体化飞行试验', height: 120, diameter: 9,
     engines: '33 + 6 × Raptor',
-    description: '背风面有黑色 X 标和六块蓝色饰面，助推器底部有四条宽窄不同的长整流罩。',
+    description: '背风面有黑色 X 标和六块深蓝色六边形饰面，助推器底部有四条宽窄不同的长整流罩。',
     detail: '2023 年 4 月 20 日，24 号星舰与 7 号助推器首次升空。按当时公布的约 120 米总高重建。船尾直接接在助推器顶部带竖筋的筒段上，接口处没有后来增加的热分级环。点「背标」观察钢板上的标记，点「船底」可分开展示两级。翼面角度、瓦片分布和外露管线按发射前照片估算。',
     features: ['首飞构型与无孔级间段', '封闭载荷口与船身标记', '两宽两窄的整流罩', '助推器 33 台与飞船 6 台猛禽'],
     aliases: ['Starship 24 Ship 24 S24 Booster 7 B7 IFT-1 Integrated Flight Test 1 星舰 24号 助推器 7号 星舰首飞 首次一体化飞行试验'],

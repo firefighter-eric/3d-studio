@@ -192,7 +192,83 @@ def orbital_booster(parent, top, first=False):
     return booster
 
 
-def aft_marking(ship, z=32.745):
+def project_marks(s):
+    # Bond ink and fittings to the compound curvature by retaining their
+    # original radial offset from a cylindrical 9 m body.
+    for i, (x, y, z) in enumerate(s["v"]):
+        scale = 1 + (ship_radius(z, 50) - 4.5) / sqrt(x * x + y * y)
+        s["v"][i] = (x * scale, y * scale, z)
+
+
+def flight_serial(ship, number):
+    s = skin()
+    two = [
+        [
+            (0, 0.826),
+            (0.156, 1),
+            (0.832, 1),
+            (1, 0.83),
+            (1, 0.564),
+            (0.858, 0.414),
+            (0.213, 0.217),
+            (0.213, 0.182),
+            (1, 0.182),
+            (1, 0),
+            (0, 0),
+            (0, 0.352),
+            (0.799, 0.59),
+            (0.799, 0.816),
+            (0.207, 0.816),
+            (0.207, 0.693),
+            (0, 0.693),
+        ]
+    ]
+    four = [
+        [(0.563, 1), (0.788, 1), (0.245, 0.371), (1, 0.371), (1, 0.2), (0, 0.2), (0, 0.364)],
+        [(0.628, 0.709), (0.821, 0.709), (0.821, 0), (0.628, 0)],
+    ]
+    numbers = {
+        "2": two,
+        "4": four,
+        "5": [
+            [
+                (0.025, 0.983),
+                (0.962, 0.983),
+                (0.962, 0.799),
+                (0.223, 0.799),
+                (0.223, 0.616),
+                (0.846, 0.616),
+                (1, 0.499),
+                (1, 0.128),
+                (0.836, 0),
+                (0.142, 0),
+                (0, 0.128),
+                (0, 0.293),
+                (0.213, 0.293),
+                (0.213, 0.183),
+                (0.789, 0.183),
+                (0.789, 0.427),
+                (0.025, 0.427),
+            ]
+        ],
+    }
+    for direction in (-1, 1):
+        a = pi + direction * 0.868
+        for j, paths in enumerate((glyphs["S"], numbers[number[0]], numbers[number[1]])):
+            for path in paths:
+                decal(
+                    s,
+                    "carbon",
+                    a,
+                    4.518,
+                    39.579,
+                    [((y - 0.5) * 0.48, (1.5 - j * 1.173 - x) * 0.346) for x, y in path],
+                )
+    project_marks(s)
+    finish(s, "s" + number + "-serials", ship)
+
+
+def aft_marking(ship, z=39.34):
     ink = skin()
     for k, outline in enumerate(glyphs["X"]):
         decal(ink, "carbon", pi, 4.519 + k * 0.001, z, [((x - 0.497) * 1.065, y * 0.629) for x, y in outline])
@@ -202,14 +278,16 @@ def aft_marking(ship, z=32.745):
             a = pi + dx / 4.5
             h = z - 0.253 - offset - (0.244 if dx == 0 else 0)
             for key, r, size in (("weld", 4.498, 0.183), ("steel-B", 4.518, 0.172), ("navy", 4.531, 0.149)):
-                bolt(ink, key, a, r, h, size, 0.021, 0, 24)
+                bolt(ink, key, a, r, h, size, 0.021, 0, 6)
     for d in (-1, 1):
         bolt(ink, "steel", pi + d * 0.164, 4.49, z + 0.544, 0.079, 0.052, 0, 12)
+    project_marks(ink)
     finish(ink, "leeward-emblem", ship, roundPatches=6)
 
 
 def flight_ship(root, base, fold, first=False):
     ship = node("ship", root, (0, 0, base))
+    workshop["forebody"] = 13.452
     starship_hull(ship, 50, door=False, conduit_top=23.725)
     shield(ship, 50)
     ship_engines(ship)

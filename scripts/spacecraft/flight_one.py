@@ -28,42 +28,21 @@ def first_flight(parent):
     finish(s, "b7-low-housings", booster)
     ship = flight_ship(parent, 70, 0.549, first=True)
     aft_marking(ship)
-    s = skin()
-    two = [
-        [
-            (0, 0.826),
-            (0.156, 1),
-            (0.832, 1),
-            (1, 0.83),
-            (1, 0.564),
-            (0.858, 0.414),
-            (0.213, 0.217),
-            (0.213, 0.182),
-            (1, 0.182),
-            (1, 0),
-            (0, 0),
-            (0, 0.352),
-            (0.799, 0.59),
-            (0.799, 0.816),
-            (0.207, 0.816),
-            (0.207, 0.693),
-            (0, 0.693),
-        ]
-    ]
-    four = [
-        [(0.563, 1), (0.788, 1), (0.245, 0.371), (1, 0.371), (1, 0.2), (0, 0.2), (0, 0.364)],
-        [(0.628, 0.709), (0.821, 0.709), (0.821, 0), (0.628, 0)],
-    ]
-    for direction in (-1, 1):
-        a = pi + direction * 1.036
-        for j, paths in enumerate((glyphs["S"], two, four)):
-            for path in paths:
-                decal(
-                    s,
-                    "carbon",
-                    a,
-                    4.518,
-                    32.997,
-                    [((y - 0.5) * 0.48, (1.5 - j * 1.173 - x) * 0.346) for x, y in path],
+    flight_serial(ship, "24")
+    # Dark paint carries the edges of the tiled skin further around the bare side.
+    trim = skin()
+    for d in (-1, 1):
+        for stations in (
+            [(12.64, 0.294), (14.294, 0.294), (16.482, 0.049), (17.166, 0.013)],
+            [(29.69, 0.036), (31.547, 0.058), (33.666, 0.695), (37.146, 0.772), (38.324, 0.728)],
+        ):
+            rows = []
+            for h, k in stations:
+                half = pi / 2
+                rows.append(
+                    [radial(a, ship_radius(h, 50) + 0.028, h) for a in circle(half, half + k, 22)]
+                    if d > 0
+                    else [radial(a, ship_radius(h, 50) + 0.028, h) for a in circle(-half - k, -half, 22)]
                 )
-    finish(s, "s24-serials", ship)
+            loft(trim, "tile-underlay", rows, closed=False)
+    finish(trim, "s24-painted-shield-edges", ship)
