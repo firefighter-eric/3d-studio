@@ -48,6 +48,10 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
     for (let i = 1; i <= 4; i++) clone.getObjectByName('grid-fin-' + i)!.rotateX(-Math.PI / 2)
     return
   }
+  if (id === 'bfr-2017') {
+    clone.getObjectByName('ship')!.position.y += 28
+    return
+  }
   if (id === 'its-2016') {
     for (let i = 1; i <= 4; i++) clone.getObjectByName('return-fin-' + i)!.rotateX(-Math.PI / 2)
     clone.getObjectByName('ship')!.position.y += 33

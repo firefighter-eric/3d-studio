@@ -43,6 +43,7 @@ export const recipes = {
   'starship-hls': ['raptor', 'struts', 'lunar', 'lunar_lander'],
   'its-2016': ['raptor', 'struts', 'transport', 'interplanetary'],
   'its-spaceship': ['raptor', 'struts', 'transport', 'cruise', 'cruise_ship'],
+  'bfr-2017': ['raptor', 'struts', 'bfr', 'adelaide', 'adelaide_stack'],
 }
 
 export async function prepare(id, action = 'prepare') {

@@ -577,6 +577,38 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       for (const part of ['nosecone', 'release-lug']) assert.ok(side.getObjectByName(part + '-' + label))
       assert.ok(cores[0].getObjectByName('side-attachments-' + label))
     }
+  } else if (spec.id === 'bfr-2017') {
+    const booster = scene.getObjectByName('booster')!, ship = scene.getObjectByName('ship')!
+    const first = booster.getObjectByName('raptor-booster')!
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, first)
+    assertFramed('coupling', true, opened.getObjectByName('raptor-ship')!, opened.getObjectByName('rvac-ship')!)
+    assert.ok(Math.abs(new Box3().setFromObject(booster, true).max.y - 58) < .01)
+    assert.equal(first.children.length, 31)
+    for (const motor of first.children) {
+      const { x, z } = motor.position
+      const hit = new Raycaster(new Vector3(x, -.5, z), new Vector3(0, 1, 0), 0, 3).intersectObject(booster)[0]
+      assert.ok(hit.distance > 2 && hit.object.parent?.name.startsWith('sea-level-nozzle'))
+    }
+    assert.equal(booster.children.filter(o => o.name.startsWith('aft-chine-')).length, 4)
+    assert.equal(ship.position.y, 58)
+    assert.equal(opened.getObjectByName('ship')!.position.y, 86)
+    assert.equal(ship.getObjectByName('cabin-glazing')!.userData.rows, 5)
+    const hull = ship.getObjectByName('continuous-delta-wing')!
+    const size = new Box3().setFromObject(hull, true).getSize(new Vector3())
+    assert.ok(Math.abs(size.y - 48) < .05 && Math.abs(size.z - 9) < .08 && size.x > 13.5 && size.x < 14.1)
+    const inner = ship.getObjectByName('raptor-ship')!.children
+    const outer = ship.getObjectByName('rvac-ship')!.children
+    assert.equal(inner.length, 2)
+    assert.equal(outer.length, 4)
+    for (const bell of inner) assert.ok(Math.abs(bell.position.x) < .001 && Math.abs(bell.position.z) > .7)
+    for (const bell of outer) assert.ok(Math.abs(bell.position.x) > 1.8 && Math.abs(bell.position.z) > 1.8)
+    for (const bell of [...inner, ...outer]) {
+      const { x, z } = bell.position
+      const hit = new Raycaster(new Vector3(x, 57.9, z), new Vector3(0, 1, 0)).intersectObject(ship)[0]
+      assert.ok(hit.object.parent?.name.includes('nozzle') || hit.object.parent?.name.includes('vacuum-extension'))
+    }
   } else if (spec.id === 'its-2016') {
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
