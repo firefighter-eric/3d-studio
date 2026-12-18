@@ -35,3 +35,42 @@ export function instanceEngines(root: THREE.Object3D) {
   update()
   return { update, dispose: () => batches.forEach(({mesh})=>mesh.dispose()) }
 }
+
+/** Batch the rigid copies after posing the satellite. Changing pose creates a fresh clone. */
+export function instanceSatelliteParts(root: THREE.Object3D) {
+  const groups = new Map<string, THREE.Mesh[]>()
+  root.updateWorldMatrix(true, true)
+  root.traverseVisible(part => {
+    if (!(part instanceof THREE.Mesh) || part instanceof THREE.InstancedMesh || part instanceof THREE.SkinnedMesh ||
+        part.morphTargetInfluences || Array.isArray(part.material) || part.material.transparent ||
+        part.matrixWorld.determinant() <= 0) return
+    const key = part.geometry.uuid + '/' + part.material.uuid
+    const list = groups.get(key) ?? []
+    list.push(part)
+    groups.set(key, list)
+  })
+  const inverse = root.matrixWorld.clone().invert()
+  const local = new THREE.Matrix4()
+  const batches: THREE.InstancedMesh[] = []
+  for (const parts of groups.values()) {
+    if (parts.length < 2) continue
+    const { geometry, material, castShadow, receiveShadow } = parts[0]
+    const batch = new THREE.InstancedMesh(geometry, material, parts.length)
+    batch.name = parts[0].name + '-copies'
+    batch.castShadow = castShadow
+    batch.receiveShadow = receiveShadow
+    parts.forEach((part, i) => {
+      batch.setMatrixAt(i, local.multiplyMatrices(inverse, part.matrixWorld))
+      part.visible = false
+    })
+    batches.push(batch)
+    root.add(batch)
+  }
+  return () => {
+    for (const batch of batches) {
+      batch.removeFromParent()
+      batch.dispose()
+    }
+    for (const parts of groups.values()) for (const part of parts) part.visible = true
+  }
+}

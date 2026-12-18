@@ -1,4 +1,4 @@
-def start_scene(key, reference, height, diameter):
+def start_scene(key, reference, height, diameter=None):
     scene = bpy.data.scenes.new("Flight | " + key)
     workshop["scene"] = scene
     root = node(
@@ -7,10 +7,11 @@ def start_scene(key, reference, height, diameter):
         reference=reference,
         units="metres",
         heightMetres=height,
-        diameterMetres=diameter,
         author="3D Studio",
         provenance="public-reference exterior",
     )
+    if diameter is not None:
+        root["diameterMetres"] = diameter
     return root
 
 

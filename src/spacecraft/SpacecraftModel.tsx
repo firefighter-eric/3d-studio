@@ -1,9 +1,9 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { useManagedGLTF } from '../components/useManagedGLTF'
-import type { SpacecraftId } from './specs'
+import { spacecraftSpec, type SpacecraftId } from './specs'
 import { applyInspectionPose } from './assemblies'
 import { refineSpacecraftSurfaces } from './surfaces'
-import { instanceEngines } from './instances'
+import { instanceEngines, instanceSatelliteParts } from './instances'
 
 export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; separated?: boolean }) {
   const { scene } = useManagedGLTF(`/models/${id}.glb`, undefined, { clone: false })
@@ -12,9 +12,14 @@ export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; s
     clone.traverse(object => { if ('isMesh' in object) { object.castShadow = true; object.receiveShadow = true } })
     if (separated) applyInspectionPose(clone, id)
     const dispose = refineSpacecraftSurfaces(clone)
+    const spec = spacecraftSpec(id)
+    if ('kind' in spec && spec.kind === 'satellite') return { clone, dispose, satellite: true }
     const engines = instanceEngines(clone)
-    return { clone, dispose: () => { engines.dispose(); dispose() } }
+    return { clone, dispose: () => { engines.dispose(); dispose() }, satellite: false }
   }, [scene, id, separated])
+  useLayoutEffect(() => {
+    if (model.satellite) return instanceSatelliteParts(model.clone)
+  }, [model])
   useEffect(() => model.dispose, [model])
   return <primitive object={model.clone} dispose={null} />
 }

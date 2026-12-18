@@ -24,6 +24,14 @@ test('standalone ships can be filtered independently from their assembled rocket
   assert.deepEqual(filterModels({ ...DEFAULT_MODEL_FILTERS, query: 'ITS', type: 'rocket' }).map(m => m.id), ['its-2016'])
 })
 
+test('satellites have a shareable filter distinct from spacecraft and launchers', () => {
+  const state = readModelFilters('#models?brand=spacex&type=satellite')
+  assert.equal(modelLibraryHash(state), '#models?brand=spacex&type=satellite')
+  const matches = filterModels(state)
+  assert.ok(matches.some(m => m.id === 'starlink-tintin'))
+  assert.ok(matches.every(m => m.type === 'satellite' && m.brand === 'spacex'))
+})
+
 test('Chinese, English, spelling variants and model aliases search across collections', () => {
   const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
   assert.ok(search('苹果').length > 0)
@@ -134,6 +142,9 @@ test('Chinese, English, spelling variants and model aliases search across collec
   }
   for (const query of ['USDV','离轨飞行器','空间站离轨']) {
     assert.deepEqual(search(query).map(model => model.id), ['dragon-usdv'])
+  }
+  for (const query of ['MicroSat-2a','Tintin A','Tintin B','丁丁试验星']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starlink-tintin'])
   }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))

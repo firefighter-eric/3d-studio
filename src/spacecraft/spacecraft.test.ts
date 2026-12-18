@@ -9,9 +9,9 @@ import { applyInspectionPose, inspectionControl } from './assemblies'
 import { SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
-import { inspectionViews, SPACECRAFT_MAX_DISTANCE, spacecraftShot } from './views'
+import { inspectionViews, spacecraftMaxDistance, spacecraftShot } from './views'
 import { LEG_ANGLE, PAD_TOP, REST_HEIGHT } from '../animation/falcon-heavy/mission'
-import { instanceEngines } from './instances'
+import { instanceEngines, instanceSatelliteParts } from './instances'
 
 // Inspect the exported openings. An uncut shell can otherwise cover the glazing
 // or the dark interiors even with all of the expected child nodes present.
@@ -75,7 +75,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         const { target, offset } = spacecraftShot(spec.id, view, separated, w, h)
         assert.ok([...target, ...offset].every(Number.isFinite))
         const distance = new Vector3(...offset).length()
-        assert.ok(distance >= .45 && distance <= SPACECRAFT_MAX_DISTANCE)
+        assert.ok(distance >= .45 && distance <= spacecraftMaxDistance(spec.id))
       }
     }
   }
@@ -91,7 +91,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const vertex = new Vector3()
     for (const [w, h] of [[286, 600], [288, 468], [358, 557], [552, 520], [980, 850]]) {
       const shot = spacecraftShot(spec.id, mode, expanded, w, h)
-      const camera = new PerspectiveCamera(shot.fov ?? 35, w / h, .1, 150)
+      const camera = new PerspectiveCamera(shot.fov ?? 35, w / h, .1, 1000)
       camera.position.set(...shot.target).add(new Vector3(...shot.offset))
       camera.lookAt(...shot.target)
       camera.updateMatrixWorld()
@@ -521,6 +521,79 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.equal(wing.userData.panels, 64)
       const edges = new Box3().setFromObject(rotated, true)
       assert.ok(side === 'port' ? edges.max.x < -1.94 : edges.min.x > 1.94)
+    }
+    return
+  }
+  if (spec.id === 'starlink-tintin') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const core = scene.getObjectByName('microsat-bus')!
+    const dims = new Box3().setFromObject(core, true).getSize(new Vector3())
+    assert.ok(dims.distanceTo(new Vector3(.7, 1.1, .7)) < .002)
+    assert.ok(core.matrixWorld.equals(opened.getObjectByName(core.name)!.matrixWorld))
+    assert.equal(scene.getObjectByName('broadband-panels')!.children.length, 2)
+    const unfolded = new Box3().setFromObject(opened, true)
+    assert.ok(Math.abs(unfolded.getSize(new Vector3()).z - 17.29) < .01)
+    const antennas = new Box3().setFromObject(scene.getObjectByName('broadband-panels')!, true)
+    assert.ok(Math.abs(antennas.getSize(new Vector3()).z - 1.777) < .003)
+    for (const pose of [scene, opened]) {
+      const matrices = new Set<string>()
+      const key = (matrix: Matrix4) => matrix.elements.map(n => Math.round(n * 100000)).join(',')
+      for (const side of ['fore', 'aft']) {
+        for (const leaf of pose.getObjectByName(side + '-leaves')!.children) matrices.add(key(leaf.matrixWorld))
+      }
+      const shared = new Set<string>()
+      pose.traverseVisible(part => {
+        if (part instanceof Mesh) shared.add(part.geometry.uuid + '/' + part.material.uuid)
+      })
+      const dispose = instanceSatelliteParts(pose)
+      let calls = 0, count = 0
+      const matrix = new Matrix4()
+      pose.traverseVisible(part => {
+        if (!(part instanceof Mesh)) return
+        calls++
+        const instances = part instanceof InstancedMesh ? part.count : 1
+        count += instances * (part.geometry.index?.count ?? part.geometry.attributes.position.count) / 3
+        if (part instanceof InstancedMesh && instances === 64) {
+          for (let i = 0; i < instances; i++) {
+            part.getMatrixAt(i, matrix)
+            matrices.delete(key(matrix))
+          }
+        }
+      })
+      assert.equal(count, triangles)
+      assert.equal(calls, shared.size)
+      assert.equal(matrices.size, 0)
+      dispose()
+      assert.ok(pose.getObjectByName('fore-leaf-01')!.children.every(part => part.visible))
+    }
+    for (const side of ['fore', 'aft']) {
+      const wing = opened.getObjectByName(side + '-leaves')!
+      const packed = scene.getObjectByName(wing.name)!
+      const span = new Box3().setFromObject(wing, true).getSize(new Vector3())
+      assert.ok(Math.abs(span.y - 2) < .004 && Math.abs(span.z - 8) < .004)
+      assert.equal(wing.children.length, 32)
+      assert.ok(new Box3().setFromObject(packed, true).getSize(new Vector3()).z < .205)
+      const truss = opened.getObjectByName(side + '-cross-arms')!
+      assert.equal(truss.children.length, 10)
+      for (const link of truss.children) {
+        const lo = link.localToWorld(new Vector3(0, 0, -.828))
+        const hi = link.localToWorld(new Vector3(0, 0, .828))
+        assert.ok(Math.abs(lo.distanceTo(hi) - 1.656) < .00001)
+        assert.ok(Math.abs(Math.abs(hi.z - lo.z) - 1.6) < .0001)
+      }
+      // Neighbouring fold axes stay together in both poses, without stretching the panels.
+      const d = side === 'fore' ? -1 : 1
+      for (const state of [wing, packed]) {
+        const ends = state.children.map(leaf => {
+          const a = leaf.localToWorld(new Vector3(0, 0, d * .125))
+          const b = leaf.localToWorld(new Vector3(0, 0, -d * .125))
+          assert.ok(Math.abs(a.distanceTo(b) - .25) < .00001)
+          return { a, b }
+        }).sort((a,b) => d * (b.a.z - a.a.z))
+        for (let j = 1; j < ends.length; j++) assert.ok(ends[j-1].b.distanceTo(ends[j].a) < .0001)
+      }
     }
     return
   }

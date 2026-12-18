@@ -494,6 +494,16 @@ export const SPACECRAFT = [
     aliases: ['USDV United States Deorbit Vehicle US Deorbit ISS DV 受控离轨 离轨飞行器 空间站离轨 服务舱 货运龙飞船 Dragon 2'],
     source: 'https://www.nasa.gov/wp-content/uploads/2025/06/usdv-vignette-op.pdf#page=1', sourceLabel: 'NASA · USDV 方案',
   },
+  {
+    id: 'starlink-tintin', name: '星链 Tintin A / B 试验星', english: 'STARLINK / MICROSAT-2A & 2B',
+    kind: 'satellite', configuration: '2018 · PAZ 搭载发射', height: 2.08,
+    sizeLabel: '主箱体', sizeText: '1.1 × 0.7 × 0.7 m', solar: '两翼各 2 × 8 m',
+    description: '星链首批两颗试验星的共用构型。两块多边形通信面板错开布置，太阳翼收在黑色交叉支架后方。',
+    detail: '主箱体和翼面尺寸来自 SpaceX 提交给 FCC 的试验文件。按 PAZ 任务画面重建单颗卫星的发射状态。选择「展开」可看两翼展开示意。桁架、光学头、翼面折法和活动机构按公开资料推定。',
+    features: ['双面板与背部放射筋', '双侧收拢框', '光学头与线缆', '双翼联动演示'],
+    aliases: ['Starlink 星链 丁丁试验星 MicroSat-2a MicroSat-2b Microsat 2A Microsat 2B Tintin A Tintin B Alice Bob PAZ 2018-020B 2018-020C'],
+    source: 'https://www.youtube.com/watch?v=-p-PToD2URA&t=790s', sourceLabel: 'SpaceX · PAZ 发射实拍',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

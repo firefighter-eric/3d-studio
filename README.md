@@ -42,12 +42,12 @@ npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 
 | 入口 | 已实现能力 |
 | --- | --- |
-| 模型 `/#models` | 123 个模型、17 个品牌。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
+| 模型 `/#models` | 124 个模型、17 个品牌。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
 | 场景 `/#scenes/moonbase` | 静海发射基地；16 个基础实例，最多新增 12 个；环绕查看、撤销、清空新增和本机保存 |
 | 动画 `/#animations` | 星舰发射与超级重型塔架捕获；猎鹰重型双侧助推器分别着陆；播放、暂停、时间线、阶段与镜头切换 |
 | 游戏 `/#games` | 《星际穿行》三维纵向射击；《湛蓝大奖赛》三圈海滨竞速；键盘 / 触屏、本地成绩和音效 |
 
-模型涵盖 SpaceX、Apple、DJI、NVIDIA、Microsoft、Sony 与原创作品。包括 [SpaceX 运载火箭系列](docs/modeling/SPACEX.md)，NVL72 / B300 / DGX Spark / DGX Station，GTX 1080 Ti 至 RTX 5090 的五代公版显卡，以及 Xbox 与 PS5。完整数量、型号范围与来源见 [资产指南](docs/ASSETS.md)。
+模型涵盖 SpaceX、Apple、DJI、NVIDIA、Microsoft、Sony 与原创作品。包括 [SpaceX 火箭、飞船和星链卫星](docs/modeling/SPACEX.md)，NVL72 / B300 / DGX Spark / DGX Station，GTX 1080 Ti 至 RTX 5090 的五代公版显卡，以及 Xbox 与 PS5。完整数量、型号范围与来源见 [资产指南](docs/ASSETS.md)。
 
 猎鹰重型「双芯归来」提供 **56 秒实时三维回收动画**，支持四种镜头、阶段跳转与慢速回放。同一套模型还能在本地导出 1080p、30 fps、无音轨 MP4；成片保存到被忽略的 `output/videos/`，不随 Git 或网站发布。参考、近似范围与导出命令见 [动画与视频](docs/ANIMATIONS.md)。
 
