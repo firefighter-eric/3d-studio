@@ -100,6 +100,9 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['BFR2018','绕月旅客','BFS 2018','dearMoon 2018']) {
     assert.deepEqual(search(query).map(model => model.id), ['bfr-2018'])
   }
+  for (const query of ['在轨货龙','龙飞船一代','Dragon v1']) {
+    assert.deepEqual(search(query).map(model => model.id), ['dragon-1'])
+  }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])
@@ -140,7 +143,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['CASSIOPE', 'Falcon 9 v1.1', '猎鹰 9 号 v1.1']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-9-v1-1'])
   }
-  for (const query of ['COTS 2', 'Falcon 9 v1.0', '猎鹰 9 号 v1.0']) {
+  for (const query of ['COTS 2', 'Dragon 1', 'Dragon-1', 'Dragon1']) {
+    assert.deepEqual(search(query).map(model => model.id), ['falcon-9-v1-0', 'dragon-1'])
+  }
+  for (const query of ['Falcon 9 v1.0', '猎鹰 9 号 v1.0']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-9-v1-0'])
   }
   for (const query of ['重型猎鹰', '猎鹰重型', 'Falcon Heavy', '双助推器']) assert.deepEqual(search(query).map(model => model.id), ['falcon-heavy'])

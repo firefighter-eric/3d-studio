@@ -11,7 +11,7 @@ import type { AssetId, SceneInstance } from '../data/catalog'
 import { isCarId } from '../racing/cars'
 import { isSpacecraftId } from '../spacecraft/specs'
 import type { SpacecraftId, SpacecraftView } from '../spacecraft/specs'
-import { spacecraftShot } from '../spacecraft/views'
+import { SPACECRAFT_MAX_DISTANCE, spacecraftShot } from '../spacecraft/views'
 import { isAppleProductId, appleDisplayHeight } from '../apple/specs'
 import { isGeForceProductId, isNvidiaProductId, nvidiaDisplayHeight } from '../nvidia/specs'
 import type { NvidiaProductId } from '../nvidia/specs'
@@ -113,7 +113,7 @@ const phoneCameraTarget = new THREE.Vector3(0.45, 1.36, 0.18)
 const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; tesla?: boolean; productId?: ProductId; productView?: ProductView; lens?: LensId; highland?: HighlandView; spacecraft?: SpacecraftId; view?: SpacecraftView; phoneView?: PhoneView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, tesla = false, productId, productView, lens, highland, spacecraft, view = 'full', phoneView, separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
   const inspect = tesla || !!productId || !!consoleId || !!nvidiaId
-  const maxDistance = scene ? 90 : productId ? 104 : highland || spacecraft ? 48 : 20
+  const maxDistance = scene ? 90 : productId ? 104 : spacecraft ? SPACECRAFT_MAX_DISTANCE : highland ? 48 : 20
   const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect || phoneView ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {
