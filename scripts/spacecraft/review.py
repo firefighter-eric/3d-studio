@@ -128,6 +128,12 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("extend"):
+            folded = [(ob, ob.matrix_basis.copy()) for ob in scene.objects if "extendedY" in ob]
+            for ob, original in folded:
+                ob.location.y = ob["extendedY"]
+                ob.rotation_mode = "XYZ"
+                ob.rotation_euler = (ob.get("extendedRoll", 0), 0, 0)
         if pose.get("wings"):
             panels = [scene.objects["solar-pivot-" + side] for side in ("port", "starboard")]
             flat = [part.matrix_basis.copy() for part in panels]
@@ -151,6 +157,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("extend"):
+            for ob, original in folded:
+                ob.matrix_basis = original
         if pose.get("wings"):
             for part, rest in zip(panels, flat):
                 part.matrix_basis = rest

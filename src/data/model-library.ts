@@ -46,7 +46,7 @@ const brandAliases: Record<ModelBrand, string> = {
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
-  rocket: 'rocket spacecraft 航天 太空', spacecraft: 'spacecraft spaceship 航天 太空 飞船',
+  rocket: 'rocket spacecraft 航天 太空', spacecraft: 'spacecraft spaceship 航天 太空 飞船', satellite: 'satellite 卫星 航天 太空',
   computer: 'computer desktop laptop 计算机 笔记本 台式机 工作站',
   phone: 'phone smartphone 智能手机', tablet: 'tablet', drone: 'drone UAV 飞行器', camera: 'camera 摄影 摄像机',
   stabilizer: 'gimbal 云台', microphone: 'microphone mic 收音', headphones: 'headphones earbuds', watch: 'watch 可穿戴',

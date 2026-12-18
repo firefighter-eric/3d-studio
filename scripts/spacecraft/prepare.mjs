@@ -56,6 +56,7 @@ export const recipes = {
   'dragon-cupola': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'c207', 'cupola', 'inspiration_four'],
   'dragon-polaris': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'c207', 'polaris', 'polaris_dawn'],
   'dragon-usdv': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'deorbit', 'us_deorbit'],
+  'starlink-tintin': ['microsat', 'tintin', 'microsat_two'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -68,7 +69,7 @@ export async function prepare(id, action = 'prepare') {
   const sources = ['workshop', 'marks', 'engines', ...recipe.slice(0, -1), 'deliver']
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
-  const args = [id, spec.source, spec.height, spec.diameter].map(literal).join(', ')
+  const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
   const code = [
     action === 'archive' ? 'ARCHIVE_ONLY = True' : 'ARCHIVE_ONLY = False',
     ...scripts,
