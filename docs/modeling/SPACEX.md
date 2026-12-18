@@ -572,3 +572,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 参照 2010 年《Future Vehicles》中第二列。表中芯级直径 3.6 米，一级发动机为一台 Merlin 2。按标尺估算整箭高约 55.6 米。黑色级间段从约 30.9 米延伸到 37 米，下方是旗标和蓝色纵排字标。按两版转引图的旗标颜色中心校准高度。上面级保留早期红色鹰徽，整流罩借用 2009 年用户手册图 5-1 的 5.2 米直径与 13.9 米长度辅助定形。
 
 图中方案未飞行。手册所列 Block 2 与本图一级构型不同，不能将二者等同。银色短裙的开口、喷口一侧的阶梯形附件、背面布置、二级与罩内结构均为推测。回读 GLB 验证正视图、喷口通视、外侧附件、两片罩壳与分级间隙。
+
+## 猎鹰 9 号重型 · 2010 年三芯三机方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9-heavy-merlin-2) · [2010 年原图 · The Register 转载 SpaceX 图表](https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/) · [会议背景 · NASA Watch](https://nasawatch.com/2010/08/06/spacex-gives-a-preview-of-falcon-x-and-xx/) · [家族图及发动机外形示意转引](https://space.stackexchange.com/questions/35474/what-is-known-about-these-early-falcon-xx-concepts/35478) · [SpaceX 2009 年用户手册 · 同时代整流罩图 5-1](https://spaceflightnow.com/falcon9/001/f9guide.pdf#page=30)
+
+取《Future Vehicles》对比图中第二枚标注 Falcon 9 Heavy 的方案。三个芯级直径均为 3.6 米，各有一台 Merlin 2。对齐主芯地线和径向中心后，按图中约 14 像素的芯级间距估成 4.01 米。两侧白色鼻锥从主芯黑色级间段的下缘开始，总高约 36.5 米。主芯保留单机版的银色整流罩和短尾裙。
+
+没有建造飞行实物。喷口旁的附件、背面线槽、鼻锥接缝和上下连接座按外观估计，分离距离为检查而放大。分别核对侧芯鼻锥、连接座、三个独立喷口及总装和分级时的外形。

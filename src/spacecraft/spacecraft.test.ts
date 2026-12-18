@@ -1125,6 +1125,36 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
     return
   }
+  if (spec.id === 'falcon-9-heavy-merlin-2') {
+    const names = ['first-stage', 'side-booster-left', 'side-booster-right']
+    const cores = names.map(k => scene.getObjectByName(k)!)
+    const spread = names.map(k => opened.getObjectByName(k)!)
+    const arrays = (items: Object3D[]) => items.map(core => core.children.find(child => child.userData.engineCount === 1)!)
+    const main = new Box3().setFromObject(cores[0], true)
+    for (const [i, core] of cores.entries()) {
+      const array = arrays(cores)[i]
+      assert.equal(array.children.length, 1)
+      for (const motor of array.children) {
+        const origin = motor.getWorldPosition(new Vector3()).setY(-1)
+        const hit = new Raycaster(origin, new Vector3(0, 1, 0)).intersectObject(scene)[0]
+        assert.ok(hit.point.y > 2)
+      }
+      if (!i) continue
+      const b = new Box3().setFromObject(core, true)
+      assert.ok(!b.intersectsBox(main), 'Side skins and two halves of each saddle must clear the central core')
+      assert.ok(Math.abs(b.max.y - 36.534) < .01)
+      assert.equal(core.children.filter(child => child.name.includes('saddle')).length, 2)
+      assert.ok(Math.abs(spread[i].position.x) - Math.abs(core.position.x) > 4)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, ...arrays(cores))
+    assertFramed('engines', true, ...arrays(spread))
+    assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
+    assert.equal(cores.filter(core => core.getObjectByName('lower-flag')).length, 1)
+    for (const core of cores) assert.ok(core.children.some(o => o.name.startsWith('short-metal-cuff')))
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

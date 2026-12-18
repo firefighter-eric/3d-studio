@@ -22,7 +22,7 @@ def study_saddle(parent, a, r, mid, z, lower):
                 "steel",
                 radial(a, start + 0.036, z + sign * h * 0.243, offset),
                 radial(a, face_x - 0.033, z + sign * 0.062, offset),
-                0.082,
+                min(0.082, (mid - r) * 0.36),  # Fit the short web on the narrower study.
                 16,
             )
         plate(s, "smoke-metal", a, face_x - 0.046, z, 0.368, 0.482, 0.098, 0.032, offset)
