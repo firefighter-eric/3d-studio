@@ -829,6 +829,37 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-direct') {
+    assert.equal(control?.view, 'coupling')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const plate = scene.getObjectByName('cellular-face')!
+    const separated = opened.getObjectByName('cellular-face')!
+    assertFramed('coupling', true, separated)
+    const radiators = plate.getObjectByName('cellular-pairs')!
+    for (const [w, h] of [[286, 600], [390, 557], [980, 850]]) {
+      const shot = spacecraftShot(spec.id, 'fins', true, w, h)
+      const removeYaw = new Matrix4().makeRotationY(.45)
+      const origin = new Vector3(...shot.target).add(new Vector3(...shot.offset))
+        .add(new Vector3(0, 2.9, 0)).applyMatrix4(removeYaw).multiplyScalar(spec.height / 5.8)
+      const direction = new Vector3(...shot.offset).negate().transformDirection(removeYaw)
+      const hit = new Raycaster(origin, direction).intersectObject(opened)[0]
+      assert.ok(hit && hit.distance > .88 && hit.distance < 1.12)
+      assert.equal(hit.object.parent?.name, 'rear-rails')
+    }
+    const size = new Box3().setFromObject(plate.getObjectByName('cellular-deck')!, true).getSize(new Vector3())
+    assert.ok(Math.abs(size.x - 2.7) < .001 && Math.abs(size.y - 2.3) < .001)
+    assert.equal(radiators.children.length, 20)
+    assert.equal(radiators.children.reduce((sum, p) => sum + p.userData.patches, 0), 1660)
+    const displacement = separated.getWorldPosition(new Vector3()).sub(plate.getWorldPosition(new Vector3()))
+    assert.ok(displacement.distanceTo(new Vector3(0, 0, 1.72)) < .00001)
+    assert.equal(new Box3().setFromObject(separated, true).intersectsBox(
+      new Box3().setFromObject(opened.getObjectByName('central-body')!, true)), false)
+    for (const name of ['solar-pair', 'central-body', 'argon-head', 'forward-wheels', 'forward-laser-1']) {
+      assert.ok(scene.getObjectByName(name)!.matrixWorld.equals(opened.getObjectByName(name)!.matrixWorld))
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

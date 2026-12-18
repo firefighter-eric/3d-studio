@@ -564,6 +564,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink V2 Mini V2Mini F9-2 第二代星链 迷你星链 Starlink 6-1 氩离子霍尔推进器'],
     source: 'https://starlink.com/technology', sourceLabel: 'Starlink · 卫星技术',
   },
+  {
+    id: 'starlink-direct', name: '星链手机直连卫星', english: 'STARLINK / DIRECT TO CELL',
+    kind: 'satellite', configuration: 'V2 Mini · 2024 年首批直连版', height: 5.23,
+    sizeLabel: '直连天线', sizeText: '2.7 × 2.3 m', solar: '双翼各 12.8 × 4.1 m',
+    description: '推进器旁的大面板是为普通手机提供通信的相控阵。点「阵元」可放大交错排列的金属圆片，点「拆开查看」可看面板背后。',
+    detail: '依据 SpaceX 首批六星照片和天线尺寸重建，太阳翼按展开状态展示。阵元数量、背板、固定件与线束为目测近似。拆分仅用于观察内部接合面。',
+    features: ['手机直连相控阵', '双太阳翼', '三组光学终端', '氩离子推进器'],
+    aliases: ['Starlink Direct to Cell DTC D2C V2 Mini V2Mini 手机直连星链 星链直连 手机直连卫星 Starlink 7-9'],
+    source: 'https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf', sourceLabel: 'SpaceX · 首次直连短信测试',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

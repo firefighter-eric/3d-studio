@@ -63,6 +63,7 @@ export const recipes = {
   'starlink-visorsat': ['solar_blanket', 'flat_bus', 'starlink_visor', 'sunshade', 'visor_trial'],
   'starlink-v1-5': ['solar_blanket', 'flat_bus', 'laser_terminal', 'starlink_laser', 'laser_link'],
   'starlink-v2-mini': ['solar_blanket', 'flat_bus', 'constellation_bus', 'mini_energy', 'mini_instruments', 'mini_surfaces', 'mini_broadband'],
+  'starlink-direct': ['solar_blanket', 'flat_bus', 'constellation_bus', 'mini_energy', 'mini_instruments', 'mini_surfaces', 'direct_cell', 'cellular_link'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -72,7 +73,9 @@ export async function prepare(id, action = 'prepare') {
   const dir = resolve('output/spacecraft', id)
   await mkdir(dir, { recursive: true })
   const target = resolve(dir, id)
-  const sources = ['workshop', 'marks', 'engines', ...recipe.slice(0, -1), 'deliver']
+  // Keep the self-contained satellite script within Blender MCP's safe parser budget.
+  const launchParts = spec.kind === 'satellite' ? [] : ['marks', 'engines']
+  const sources = ['workshop', ...launchParts, ...recipe.slice(0, -1), 'deliver']
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')

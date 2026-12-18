@@ -77,6 +77,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
           setAutoRotate(false)
           if (spacecraft.id === 'starlink-darksat' && value === 'ring') setSeparated(false)
           if (value === 'coupling' || (spacecraft.id === 'dragon-polaris' && value === 'ring')
+              || (spacecraft.id === 'starlink-direct' && value === 'fins')
               || (spacecraft.id === 'starlink-tintin' && value === 'tiles')) setSeparated(true)
           setView(value)
         }}>{label}</button>)}</div>}

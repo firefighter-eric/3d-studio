@@ -3,7 +3,7 @@ import { spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
 
 // At 286 × 600 a wide spacecraft needs the camera farther away to fit both arrays.
 export function spacecraftMaxDistance(id: SpacecraftId) {
-  return id === 'starlink-tintin' || id === 'starlink-v2-mini' ? 240 : 72
+  return id === 'starlink-tintin' || id === 'starlink-v2-mini' || id === 'starlink-direct' ? 240 : 72
 }
 
 type Shot = { fov?: number; target: [number, number, number]; offset: [number, number, number] }
@@ -116,6 +116,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'starlink-v2-mini') return [
     ['full', '全貌'], ['upper', '对地面'], ['mounts', '碟形天线'], ['ring', '激光终端'],
     ['engines', '推进器'], ['tiles', '背面'], ['legs', '翼根'], ['fins', '反作用轮'], ['coupling', '转动双翼'],
+  ]
+  if (id === 'starlink-direct') return [
+    ['full', '全貌'], ['upper', '直连天线'], ['ring', '阵元'], ['mounts', '支座'],
+    ['engines', '推进器'], ['legs', '激光终端'], ['tiles', '星体背面'], ['coupling', '拆开查看'], ['fins', '天线背板'],
   ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
@@ -444,6 +448,21 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'fins') return frame([.061, -.05, .228], 12, -47, fullDistance(1.097, height, 1.73), 2.616)
     if (width / height < .71) return frame([3.68, .304, 2.63], 114, 27, fullDistance(16.38, height, 1.8), 29.7)
     return frame([4.21, .304, 2.63], 130, 25, fullDistance(15.6, height, 1.8), 39.46)
+  }
+  if (id === 'starlink-direct') {
+    const frame = camera(5.23, width / height)
+    const lift = separated ? 1.72 : 0
+    if (view === 'upper') return frame([0, -.241 - lift, 3.446], -16, 26, fullDistance(2.744, height, 1.79), 5.7)
+    if (view === 'ring') return frame([.846, -.256 - lift, 3.04], 21, 38, .568, .71)
+    if (view === 'mounts') return frame([.481, -.225 - lift, 4.602], 23, 61, .645, .82)
+    if (view === 'engines') return frame([.019, -.047, 5.014], 16, 58, fullDistance(1.192, height, 1.77), 2.363)
+    if (view === 'legs') return frame([.915, -.032, 4.701], 13, 56, .927, 1.282)
+    if (view === 'tiles') return frame([-.094, .078, 2.607], 156, 18, fullDistance(6.035, height, 1.845), 11.877)
+    // Look at the rear connector from inside the gap, even on a portrait phone.
+    if (view === 'fins' && separated) return frame([.345, -.169 - lift, 3.6565], 198, 16, 1.04, 0)
+    if (view === 'coupling') return frame([0, -.233 - lift / 2, 3.45], 111, 32, fullDistance(4.367, height, 1.82), 6.54)
+    if (width / height < .71) return frame([3.68, .304, 2.63], 66, 27, fullDistance(16.38, height, 1.8), 29.7)
+    return frame([4.21, .304, 2.63], 50, 25, fullDistance(15.6, height, 1.8), 39.46)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

@@ -57,7 +57,7 @@ size = np.ptp(cloud, axis=0)
 span = float(size.max())
 lights = []
 # A low strip on the camera side lights the broad nadir face in grazing views.
-nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key == "starlink-v2-mini" else []
+nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct") else []
 for w, h, p, x, y, z in [
     (1.5, 0.75, 19, 1, 1.7, 1.5),
     (0.22, 2, 8, -1.4, 0.9, 0.2),
@@ -131,6 +131,10 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("liftPanel"):
+            panel = scene.objects["cellular-face"]
+            installed = panel.location.copy()
+            panel.location.z -= panel["inspectionLift"]
         if pose.get("turnSolar"):
             roots = [ob for ob in scene.objects if "solarTurn" in ob]
             aligned = [arm.matrix_basis.copy() for arm in roots]
@@ -191,6 +195,8 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("liftPanel"):
+            panel.location = installed
         if pose.get("turnSolar"):
             for arm, rest in zip(roots, aligned):
                 arm.matrix_basis = rest

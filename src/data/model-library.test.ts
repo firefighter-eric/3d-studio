@@ -161,8 +161,12 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['Starlink v1.5','LISL','激光星链']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-v1-5'])
   }
-  for (const query of ['Starlink V2 Mini','F9-2','迷你星链']) {
+  assert.deepEqual(search('Starlink V2 Mini').map(model => model.id).sort(), ['starlink-direct', 'starlink-v2-mini'])
+  for (const query of ['F9-2','迷你星链']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-v2-mini'])
+  }
+  for (const query of ['Starlink Direct to Cell','手机直连卫星','DTC','Starlink 7-9']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starlink-direct'])
   }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
