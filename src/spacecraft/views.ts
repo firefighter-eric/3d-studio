@@ -23,6 +23,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
   if (id === 'falcon-9-s5' || id === 'falcon-9-s9') return [...standard, ['mounts', '侧芯连接'], ['coupling', '二级喷口']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
+  if (id === 'its-2016') return [
+    ['full', '全貌'], ['upper', '飞船'], ['mounts', '观景窗'], ['tiles', '舷窗'],
+    ['ring', '翼身'], ['fins', '栅格翼'], ['coupling', '船底'], ['engines', '箭底'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -78,6 +82,19 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
+  if (id === 'its-2016') {
+    const frame = camera(122, width / height)
+    const base = 72.5 + (separated ? 33 : 0)
+    if (view === 'upper') return frame([0, 0, base + 24.95], 28, 4, fullDistance(49.5, height, 1.79), 38.716)
+    if (view === 'mounts') return frame([0, -1.47, base + 45.46], 15, 31, 14.04, 12.975)
+    if (view === 'tiles') return frame([0, -4.783, base + 37.833], 26, 12, 28.813, 25.188)
+    if (view === 'ring') return frame([3.591, 0, base + 13.44], 71, 6, 37.36, 34.29)
+    if (view === 'fins' && separated) return frame([0, -9.625, 66.715], 31, 48, 17.934, 15.549)
+    if (view === 'fins') return frame([0, -6.364, 63.539], 20, 4, 17.95, 13.61)
+    if (view === 'coupling') return frame([0, 0, base + 1.67], 23, -68, fullDistance(14.04, height), 23.046)
+    if (view === 'engines') return frame([0, 0, 1.03], 4, -83, fullDistance(14.78, height), 28.81)
+    return frame([0, 0, (base + 49.5) / 2], 19, -3, fullDistance(base + 49.5, height, 1.68), 49.52)
+  }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
     if (view === 'upper') return frame([0, -4.28, 41.155], 12, 6, 10.19, 12.42)
