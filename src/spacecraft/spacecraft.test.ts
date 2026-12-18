@@ -85,7 +85,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   }
   if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn6'].includes(spec.id)) assertFramed('full', false, scene)
-  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1' || spec.id === 'starship-flight-2') {
+  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1' || spec.id === 'starship-flight-2' || spec.id === 'starship-v1') {
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
     assertFramed('engines', false, scene.getObjectByName('raptor-booster')!)
@@ -593,7 +593,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         assert.equal(fin.children.find(part => part.name.startsWith('orbital-grid'))?.userData.edgeBays, 7)
         assert.ok(new Box3().setFromObject(fin, true).max.y < ship.position.y)
       }
-    } else if (spec.id === 'starship-flight-2') {
+    } else if (spec.id === 'starship-flight-2' || spec.id === 'starship-v1') {
       assert.equal(ship.position.y, 71)
       assert.equal(opened.getObjectByName('ship')!.position.y, 95)
       const booster = scene.getObjectByName('booster')!
@@ -617,11 +617,29 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       const separated = new Box3().setFromObject(opened.getObjectByName('hotstage')!, true)
       assert.ok(Math.abs(separated.min.y - bounds.min.y - 6) < .001)
       assert.ok(separated.max.y < opened.getObjectByName('ship')!.position.y)
-      assert.equal(ship.getObjectByName('s25-skirt-panels')!.userData.recesses, 15)
+      const caught = spec.id === 'starship-v1'
+      assert.equal(ring.userData.detachable, caught)
+      assert.equal(ship.getObjectByName(caught ? 's30-skirt-panels' : 's25-skirt-panels')!.userData.recesses, 15)
       assert.equal(ship.getObjectByName('sealed-payload-hatch')!.userData.sideStiffeners, false)
-      assert.ok(ship.getObjectByName('s25-serials') && !ship.getObjectByName('s24-painted-shield-edges'))
+      assert.equal(!!ship.getObjectByName('s25-serials'), !caught)
+      assert.ok(!ship.getObjectByName('s24-painted-shield-edges'))
       assert.equal(booster.children.filter(o => o.userData.antennaPad && !o.userData.smallChine).length, 4)
-      assert.ok(!booster.getObjectByName('b7-low-housings') && !scene.getObjectByName('catch-pin-port'))
+      assert.ok(!booster.getObjectByName('b7-low-housings'))
+      assert.equal(!!booster.getObjectByName('catch-pin-port'), caught)
+      if (caught) {
+        assert.ok(ship.getObjectByName('s30-markings'))
+        for (const side of ['port', 'starboard']) {
+          const pin = new Box3().setFromObject(booster.getObjectByName('catch-pin-' + side)!, true)
+          assert.ok(pin.min.y < 64.7 && pin.max.y > 64.7 && pin.max.y < 65.37)
+          assert.ok(side === 'port' ? pin.max.z > 5.1 : pin.min.z < -5.1)
+          for (const which of ['fore', 'aft']) {
+            const seal = ship.getObjectByName(which + '-seal-' + side)!
+            assert.ok(seal.userData.cells > 100)
+            const extent = new Box3().setFromObject(seal, true).getSize(new Vector3())
+            assert.ok(extent.y > (which === 'fore' ? 6 : 11))
+          }
+        }
+      }
     } else {
       assert.equal(ship.position.y, 72)
       const ring = scene.getObjectByName('hotstage')!

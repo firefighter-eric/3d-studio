@@ -23,6 +23,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
   if (id === 'falcon-9') return [...standard, ['fins', '栅格翼']]
   if (id === 'falcon-9-s5' || id === 'falcon-9-s9') return [...standard, ['mounts', '侧芯连接'], ['coupling', '二级喷口']]
   if (id === 'falcon-heavy') return [...standard, ['mounts', '侧芯连接']]
+  if (id === 'starship-v1') return [
+    ['full', '全貌'], ['upper', '船身'], ['tiles', '编号'], ['mounts', '翼根'], ['ring', '热分级'],
+    ['fins', '支点'], ['coupling', '船底'], ['engines', '箭底'],
+  ]
   if (id === 'starship-420' || id === 'starship-flight-1' || id === 'starship-flight-2') {
     return [
       ['full', '全貌'], ['upper', '船身'], id === 'starship-420' ? ['tiles', '瓦阵'] : ['mounts', '背标'],
@@ -62,14 +66,20 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
-  if (id === 'starship-420' || id === 'starship-flight-1' || id === 'starship-flight-2') {
+  if (id === 'starship-420' || id === 'starship-flight-1' || id === 'starship-flight-2' || id === 'starship-v1') {
     const seam = spacecraftSpec(id).height - 50
     const frame = camera(seam + 50, width / height)
     const base = seam + (separated ? 24 : 0)
+    if (id === 'starship-v1') {
+      if (view === 'tiles') return frame([-3.53, 2.261, base + 38.72], 227, 6, 9.56, 7.11)
+      if (view === 'mounts') return frame([4.273, -.33, base + 39.5], 56, 12, 9.91, 7.7)
+      if (view === 'fins') return frame([0, -4.84, 64.72], 31, 8, 9.82, 7.2)
+      if (view === 'upper') return frame([0, 0, base + 25], 197, 5, fullDistance(50, height), 43.64)
+    }
     if (view === 'upper') return frame([0, 0, base + 25], 37, -4, fullDistance(50, height), 43.64)
     if (view === 'mounts') return frame([0, 4.376, base + 39.08], 175, 16, 9.56, 6.42)
     if (view === 'tiles') return frame([0, -4.47, base + 30.03], 31, -2, 10.18, 8.82)
-    if (id === 'starship-flight-2') {
+    if (id === 'starship-flight-2' || id === 'starship-v1') {
       if (view === 'ring') return frame([0, 0, separated ? 76.1 : 70.1], 32, separated ? 31 : 6, 19.7, 18.32)
       if (view === 'fins') return frame([4.39, -4.39, 68], 97, 38, 12.19, 12.59)
     }
@@ -79,7 +89,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     const axial = fullDistance(9.42, height, 1.69)
     if (view === 'coupling') return frame([0, 0, base + .44], 14, -72, axial, 18.42)
     if (view === 'engines') return frame([0, 0, .62], 25, -73, axial, 18.92)
-    return frame([0, 0, (base + 50) / 2], id === 'starship-420' ? 31 : 155, 2, fullDistance(base + 50, height, 1.665), 46.17)
+    return frame([0, 0, (base + 50) / 2], id === 'starship-420' || id === 'starship-v1' ? 31 : 155, 2, fullDistance(base + 50, height, 1.665), 46.17)
   }
   if ('foldingFlaps' in spacecraftSpec(id)) {
     const frame = camera(50, width / height)
