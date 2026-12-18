@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'starship-sn7') return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('removableStand' in spacecraftSpec(id)) return { open: '隐藏支架', close: '显示支架', view: 'engines' }
   if (id === 'falcon-reusable-2011') return { open: '展示着陆', close: '返回发射构型', view: 'full' }
   if (id === 'starship-flight-10') return { open: '释放载荷', close: '收回载荷', view: 'upper' }
@@ -43,6 +44,10 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
   if (!inspectionControl(id)) return
   if ('removableStand' in spacecraftSpec(id)) {
     clone.getObjectByName('test-stand')!.visible = false
+    if (id === 'starship-sn7') {
+      clone.getObjectByName('sn7-ice')!.visible = false
+      clone.getObjectByName('proof-equipment')!.visible = false
+    }
     return
   }
   if (id === 'falcon-reusable-2011') {

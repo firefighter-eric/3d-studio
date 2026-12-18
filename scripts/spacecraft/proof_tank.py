@@ -129,7 +129,7 @@ def crown_valve(parent, prefix, at):
     finish(s, prefix + "-vent", parent, at, actuators=1)
 
 
-def proof_frame(root, offset=0):
+def proof_frame(root, offset=0, cleats=True):
     stand = node("test-stand", root, az=offset)
     s = skin()
     for low, high in ((0, 0.269), (4.029, 4.38)):
@@ -170,7 +170,7 @@ def proof_frame(root, offset=0):
     for i in range(1, 8):
         linked(leg, stand, "frame-post-" + str(i + 1)).rotation_euler.z = tau * i / 8
     s = skin()
-    for a in (0, pi / 8, pi / 4, pi, 9 * pi / 8, 5 * pi / 4):
+    for a in (0, pi / 8, pi / 4, pi, 9 * pi / 8, 5 * pi / 4) if cleats else ():
         for d in (-1, 1):
             brace(
                 s,
@@ -201,3 +201,4 @@ def proof_frame(root, offset=0):
             )
         plate(s, "stand-edge", a + pi / 8, 4.243, 0.303, 0.598, 0.183, 0.57, 0.022)
     finish(s, "frame-diagonals", stand)
+    return stand
