@@ -594,6 +594,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink Mobile V2 Starlink Mobile Gen2 Starlink Direct to Cell V2 DTC V2 D2C V2 星链直连二代 二代直连 5G 直连星链'],
     source: 'https://starlink.com/public-files/starlinkProgressReport_2025.pdf#page=73', sourceLabel: 'Starlink · 2025 年报第 73 页',
   },
+  {
+    id: 'starlink-v2', name: '星链 V2 全尺寸方案', english: 'STARLINK / V2 FULL SIZE',
+    kind: 'satellite', configuration: '2022 年 · 星舰发射方案', height: 7.12,
+    sizeLabel: '星体', sizeText: '6.4 × 2.7 m', solar: '双翼各 20.2 × 6.36 m',
+    description: '沿着中央纵梁可以看到两端的圆形支点和小型滚轮。点「展开双翼」查看两侧太阳翼，再点「电池片」近看拼接。',
+    detail: '依据 SpaceX 2022 年申报尺寸和 Starbase 实拍重建。尺寸表示星体和太阳翼的名义大小。端部、表面分区、翼根和折叠方式均为估算，展示两种静态构型。',
+    features: ['贯通纵梁', '端部支座', '斜置圆盘', '收纳与展开对照'],
+    aliases: ['Starlink Full Size V2 Starlink V2.0 Starlink V2 Full Size 星链二代全尺寸 星链 2.0 星舰版星链 SpaceX Gen2 2022 星链历史方案'],
+    source: 'https://planet4589.org/astro/starsim/papers/StarGen2.pdf#page=9', sourceLabel: 'SpaceX · Gen2 申报附件 B',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
