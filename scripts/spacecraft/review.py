@@ -128,6 +128,11 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("wings"):
+            panels = [scene.objects["solar-pivot-" + side] for side in ("port", "starboard")]
+            flat = [part.matrix_basis.copy() for part in panels]
+            for part, rest in zip(panels, flat):
+                part.matrix_basis = rest @ Matrix.Rotation(math.radians(-pose["wings"]), 4, "X")
         if pose.get("eva"):
             pose["nose"] = 118
             leaf = scene.objects["eva-hatch-pivot"]
@@ -146,6 +151,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("wings"):
+            for part, rest in zip(panels, flat):
+                part.matrix_basis = rest
         if pose.get("eva"):
             leaf.matrix_basis = latched
         if pose.get("nose"):

@@ -484,6 +484,16 @@ export const SPACECRAFT = [
     aliases: ['Polaris Dawn 北极星黎明 北极星曙光 EVA 太空行走 Skywalker C207 Resilience 坚韧号 载人龙飞船 Dragon 2'],
     source: 'https://www.spacex.com/launches/polarisdawn', sourceLabel: 'SpaceX · Polaris Dawn',
   },
+  {
+    id: 'dragon-usdv', name: '国际空间站离轨龙飞船', english: 'U.S. DEORBIT VEHICLE / USDV',
+    kind: 'spacecraft', configuration: '2024 年 7 月 · 对接概念图', height: 11.1, diameter: 4,
+    sizeLabel: '估计船长 / 翼展', sizeText: '11.1 m / 22.4 m', engines: '16 + 30 × Draco',
+    description: '以货运龙飞船为基础的美国离轨飞行器方案。加长的服务舱两侧伸出太阳翼，尾端另有 30 个喷口。',
+    detail: '按 NASA 公开的对接效果图重建。可转动两翼，查看背面折架和电池面。图中只显示部分翼面和尾端，翼展、支架、服务舱分缝和喷口排布均为估计。这里单独展示飞船，对接端敞开。',
+    features: ['三瓣对接环', '约两倍长的服务舱', '两翼四列电池板', '独立尾部喷口阵列'],
+    aliases: ['USDV United States Deorbit Vehicle US Deorbit ISS DV 受控离轨 离轨飞行器 空间站离轨 服务舱 货运龙飞船 Dragon 2'],
+    source: 'https://www.nasa.gov/wp-content/uploads/2025/06/usdv-vignette-op.pdf#page=1', sourceLabel: 'NASA · USDV 方案',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

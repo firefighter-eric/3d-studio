@@ -422,3 +422,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 「出舱口」和「舱内」会同时打开两个部件。鼻罩外翻 118°，圆盖绕独立转轴向舱内侧转 107°。下载文件保留关合位置。角度、扶手截面、踏板和舱内衬板尺寸按画面估算。资料确认激光通信设备装在尾舱中，分离视频不能确定其准确位置和外形。「终端」展示的是示意性光学头、壳体和支架。
 
 按公开斜俯视构图复核舱体比例，再以同机位灰模和反射检查舱口边缘，补查鼻罩附近、舱内仰视和舱底。对网页 GLB 从舱内中心及外围十二点投射射线，核对关盖时的遮挡和开盖后的视野。
+
+## 国际空间站离轨龙飞船 · USDV
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/dragon-usdv) · [NASA · 离轨飞行器概览](https://www.nasa.gov/wp-content/uploads/2025/06/usdv-vignette-op.pdf#page=1) · [Spaceflight Now · SpaceX 方案全图](https://spaceflightnow.com/2024/07/18/nasa-plans-for-space-stations-demise-with-new-spacex-deorbit-vehicle/) · [Space.com · 尾舱比例](https://www.space.com/spacex-dragon-iss-deorbit-vehicle-design-revealed) · [SpacePolicyOnline · 喷口数量](https://spacepolicyonline.com/news/nasa-iss-deorbit-vehicle-will-cost-1-5-billion-but-its-essential/) · [GAO · 项目进度](https://files.gao.gov/reports/GAO-26-108556/index.html)
+
+取 2024 年 7 月公布的对接方案。NASA 文件右侧插图与 Spaceflight Now 刊载的 SpaceX 图像为同一构图。以货运龙飞船的舱底、舷侧小孔、对接环、服务舱边界和翼根为定位点，匹配约 74° 方位、−4° 俯仰、−98° 画面转角的视图。采用发布会提到的约两倍尾舱尺度，把服务舱外壳估为 7.2 m，含喷口和对接环的总长约 11.1 m。只展示对接状态的飞船，省略空间站、鼻罩和尾焰。
+
+舱段保留四个前向和十二个侧向 Draco，在服务舱底部另建三十个喷口。公开图只能看清边缘的一部分，沿圆周重复的具体排布、底板、壳体分缝与支点均为推定。按背面可见的四列色块和交叉折架建两翼。近侧翼尖在画面外，以可见翼面宽度、远端投影和透视估算总翼展 22.4 m。两翼共 128 块分板、5,120 片带切角的电池属于外观细节。GAO 报告提及后续方案仍在评估太阳翼设计，不能把模型尺寸当作定型参数。
+
+对同一机位的灰模、材质和翼面背架做比对，近看接头、对接环与三十个开口。加载导出的 GLB 后，测试逐一比对喷口边缘和内腔的可视深度、两翼绕轴旋转 54° 后的支点和间隙，并检查移动端的翼尖与尾部构图。
