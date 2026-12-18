@@ -724,6 +724,16 @@ export const SPACECRAFT = [
     aliases: ['BN3 B3 Booster 3 Starship Super Heavy Booster 3 超级重型试验箭 助推器3号 首次静态点火'],
     source: 'https://spaceexplored.com/2021/07/19/spacex-starship-super-heavy-booster-3-breathes-to-life-for-the-first-time-with-static-fire/', sourceLabel: 'Space Explored · B3 静态点火',
   },
+  {
+    id: 'starship-sn4', name: '星舰 SN4 · 首次静态点火', english: 'STARSHIP SN4 / FIRST STATIC FIRE',
+    configuration: '无鼻锥原型 · 2020 年 5 月 5 日', height: 28.55, diameter: 9, fixed: true,
+    engines: '1 × Raptor',
+    description: '首艘通过低温验证并完成猛禽静态点火的全尺寸星舰原型。上端露出分瓣穹顶，裙段内只有一台偏心发动机。',
+    detail: '按五月初首次静态点火前的构型重建。可以从下方查看发动机舱的环形管束和镂空支架，或从侧面观察不对称的气瓶组。外壁可见三组深色试验瓦，顶部未安装当月下旬的配重。总高、设备位置和颜色按当时照片估算。',
+    features: ['分瓣穹顶', '偏心单台猛禽', '外露气瓶组', '镂空裙段与环形管束'],
+    aliases: ['SN4 Starship SN4 Starship 4 星舰4号 原型机 SN 4 Raptor SN18 猛禽18号'],
+    source: 'https://spaceflightnow.com/2020/05/06/spacex-test-fires-raptor-engine-on-starship-test-rocket/', sourceLabel: 'Spaceflight Now · SN4 首次点火与舱内照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
