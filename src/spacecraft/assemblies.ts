@@ -5,6 +5,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'super-heavy') return { open: '偏转栅翼', close: '复位栅翼', view: 'fins' }
   if (id === 'starship-sn9') return { open: '地面姿态', close: '复位襟翼', view: 'full' }
   if ('foldingFlaps' in spacecraftSpec(id)) return { open: '偏转襟翼', close: '复位襟翼', view: 'legs' }
   if ('foldingLegs' in spacecraftSpec(id)) return { open: '收起支腿', close: '展开支腿', view: 'legs' }
@@ -15,6 +16,10 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if (id === 'super-heavy') {
+    for (let i = 1; i <= 4; i++) clone.getObjectByName('booster-grid-fin-' + i)!.rotateZ(i % 2 ? .41 : -.41)
+    return
+  }
   if ('foldingFlaps' in spacecraftSpec(id)) {
     // Local +Y follows each hinge, including the two slanted axes on the nose.
     for (const side of ['left', 'right']) {

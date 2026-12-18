@@ -276,3 +276,11 @@ SpaceX 短片 11 秒左右可见配重和侧面，约 17 秒有沿筒身拍摄�
 B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。环形桁架留在助推器上，透过 20 组开口可见穹顶。尾段下方露出深色发动机和连接环。外圈 20 台、内侧 13 台，S39 另有三大三小六个喷口。对照船首背面低角度照片，下调了前翼外缘，补做了两条长管罩、载荷舱口、四个锥形接口及四块深色瓦区。船身迎风面和锥顶共 16,120 片几何瓦，未计翼面和背面瓦片。
 
 桁架分段、罩体截面、支座比例、喷口外形、侧面开口、焊点、瓦片数量与翼根位置为照片估计。模型表现试飞前外观，分级展开的间距仅供查看。
+
+## 超级重型 B12 · 回收后
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/super-heavy) · [SpaceX · 五飞](https://www.spacex.com/launches/starship-flight-5) · [接回时的状态](https://commons.wikimedia.org/wiki/File:SpaceX_Starship_Booster_Back_at_its_Perch_IFT-5.jpg) · [回收后近景](https://www.youtube.com/watch?v=Sfz6CNA5-7g) · [现场检查情况](https://aviationweek.com/sites/default/files/2024-10/AWST_2024_10-28.pdf#page=29) · [助推器上部与捕获支点](https://www.adastraspace.com/p/spacex-super-heavy-catch) · [SpaceX 直播回收全景](https://nasawatch.com/2024/10/spacex-catches-a-starship/)
+
+与五飞完整发射构型分开收录，按约 69.2 米的独立助推器制作。热分级环已抛离，俯视可以看到肋板、连接座和穹顶，靠近上沿的两侧保留捕获接点。四片栅格翼沿各自径向轴偏转，角度只用于展示。塔架和地面工装未纳入模型。
+
+以视频约 1 分 20 秒和 3 分 06 秒为主要局部参考。塔架下的近景可见外圈发动机上方的成排凸罩和整流罩缺口内的横肋。筒身采用金属材质和可编辑的顶点颜色表现纵向变化，尾段深浅、破损位置、外露构件与两处喷口数字均为画面估计。同期资料只提到少数外圈喷口有形变，模型用三处椭圆口示意，具体受损编号与变形程度无法从参考资料确认。

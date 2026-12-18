@@ -321,6 +321,16 @@ export const SPACECRAFT = [
     aliases: ['星舰三代 星舰 V3 星舰第三代 星舰十二飞 第十二次飞行试验 39号星舰 19号助推器 S39 B19 Starship 39 Ship 39 Super Heavy Booster 19 Super Heavy V3 IFT-12 Flight 12 Block 3 Raptor 3'],
     source: 'https://www.spacex.com/launches/starship-flight-12/', sourceLabel: 'SpaceX · 第十二次飞行试验',
   },
+  {
+    id: 'super-heavy', name: '超级重型 B12 · 回收后', english: 'SUPER HEAVY B12 / POST-FLIGHT',
+    configuration: '2024 年 10 月 · 塔架接回后的单独助推器', height: 69.2, diameter: 9,
+    engines: '33 × Raptor',
+    description: '五飞后单独展示的 B12，顶部已抛掉热分级环。一处外罩缺损，底部可见变色喷口。',
+    detail: '选取首次被塔架接回的超级重型助推器，去除飞船、已抛离的热分级环和地面设施。点「上沿」查看穹顶和连接部位，点「外罩」观察局部缺损处露出的横肋。「喷口」可对比外圈的轻微形变和热变色。变形程度、编号与受损位置均按可见画面近似。',
+    features: ['独立回收构型', '外圈喷口热变色', '破损整流罩和横肋', '四片可转动栅格翼'],
+    aliases: ['B12 Super Heavy Booster 12 SH Booster 12 回收后 首次回收 回收助推器 超级重型助推器 12号助推器 助推器12号 筷子夹火箭 返场 回收态'],
+    source: 'https://www.spacex.com/launches/starship-flight-5', sourceLabel: 'SpaceX · 五飞助推器回收',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
