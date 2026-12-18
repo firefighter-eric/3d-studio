@@ -1104,6 +1104,27 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
     return
   }
+  if (spec.id === 'falcon-9-merlin-2') {
+    const first = scene.getObjectByName('first-stage')!
+    const cluster = first.getObjectByName('merlin-2')!
+    assert.equal(cluster.userData.engineCount, 1)
+    assert.equal(cluster.children.length, 1)
+    assert.ok(cluster.children[0].position.length() < .001)
+    assert.ok(first.getObjectByName('short-metal-cuff'))
+    const lip = new Box3().setFromObject(cluster, true)
+    assert.ok(Math.abs(lip.min.y) < .001 && lip.max.x > 1.28 && lip.max.x < 1.32)
+    const contact = new Raycaster(new Vector3(0, -1, 0), new Vector3(0, 1, 0)).intersectObject(scene)[0]
+    assert.ok(contact.point.y > 2)
+    const upper = scene.getObjectByName('second-stage')!
+    assert.ok(upper.getObjectByName('small-falcon-nine'))
+    const cover = new Box3().setFromObject(scene.getObjectByName('fairing-left')!, true)
+    assert.ok(Math.abs(cover.max.x - 2.6) < .02 && Math.abs(cover.min.y - 41.7) < .01)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, cluster)
+    assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

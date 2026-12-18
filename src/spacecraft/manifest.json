@@ -880,5 +880,19 @@
     "units": "metres",
     "sha256": "6ebe7cc6109b3350cddfc2493b7a69d6646551e160e4fafffc81945721336314",
     "builder": "Blender MCP"
+  },
+  "falcon-9-merlin-2": {
+    "bytes": 8490308,
+    "triangles": 307728,
+    "meshes": 100,
+    "hullTiles": 0,
+    "dimensions": [
+      5.227119445800781,
+      55.599998474121094,
+      5.2499566078186035
+    ],
+    "units": "metres",
+    "sha256": "5855cea31a6381a9d481b80b10f5ee36d23d27218949eb25b4045f0db6337cc6",
+    "builder": "Blender MCP"
   }
 }
