@@ -664,11 +664,25 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号2010九机 黑裙九机 Falcon 9 study M1D 2010 F9 1D 方案'],
     source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
   },
+  {
+    id: 'falcon-9-heavy-2010-study', name: '猎鹰 9 号重型 · 黑裙 27 机方案', english: 'FALCON 9 HEAVY / 2010 MERLIN 1D',
+    configuration: '2010 年三芯 27 机方案 · 未飞行', height: 55.6, diameter: 3.6,
+    engines: '一级 3 组，每组 9 × Merlin 1D',
+    description: '三枚短芯级的底部各有一组方形排列的喷口，黑色裙罩向四个角展开。',
+    detail: '依据 SpaceX 2010 年方案图估计全高约 56 米，侧芯高约 36.5 米。展开后可对比三组尾裙和对应的上下连接座。喷口排布、裙罩开口和背面附件均为近似。',
+    features: ['三组九机方阵', '圆角方形尾裙', '短侧芯', '银色整流罩'],
+    aliases: ['猎鹰九号重型2010廿七机 猎鹰9重型27机 2010重型九机组 Falcon 9 Heavy 27 2010 F9H 1D 黑裙三芯'],
+    source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
 export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs' | 'stowed'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
+export const isHeavyFalconStudy = (id: SpacecraftId) =>
+  id === 'falcon-9-heavy-merlin-2' || id === 'falcon-9-heavy-2010-study'
+export const isSingleFalconStudy = (id: SpacecraftId) =>
+  id === 'falcon-9-merlin-2' || id === 'falcon-9-2010-study'
 // GLBs retain metres. The studio uses a shared scale for the launch vehicles.
 export const SPACECRAFT_SCENE_SCALE = 0.08

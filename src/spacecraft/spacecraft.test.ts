@@ -6,7 +6,7 @@ import test from 'node:test'
 import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl } from './assemblies'
-import { SPACECRAFT } from './specs'
+import { isHeavyFalconStudy, SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftMaxDistance, spacecraftShot } from './views'
@@ -1125,19 +1125,30 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
     return
   }
-  if (spec.id === 'falcon-9-heavy-merlin-2') {
+  if (isHeavyFalconStudy(spec.id)) {
+    const count = spec.id === 'falcon-9-heavy-2010-study' ? 9 : 1
+    const skirt = count === 9 ? 'black-square-apron' : 'short-metal-cuff'
     const names = ['first-stage', 'side-booster-left', 'side-booster-right']
     const cores = names.map(k => scene.getObjectByName(k)!)
     const spread = names.map(k => opened.getObjectByName(k)!)
-    const arrays = (items: Object3D[]) => items.map(core => core.children.find(child => child.userData.engineCount === 1)!)
+    const arrays = (items: Object3D[]) => items.map(core => core.children.find(child => child.userData.engineCount === count)!)
+    const motors = arrays(cores)
     const main = new Box3().setFromObject(cores[0], true)
     for (const [i, core] of cores.entries()) {
-      const array = arrays(cores)[i]
-      assert.equal(array.children.length, 1)
+      const array = motors[i]
+      assert.ok(core.children.some(o => o.name.startsWith(skirt)))
+      assert.equal(array.children.length, count)
+      if (count === 9) {
+        // The mirrored core picks up float32 transform roundoff in glTF.
+        for (const x of [-1.069, 0, 1.069]) for (const z of [-1.069, 0, 1.069]) {
+          const slot = new Vector3(x, 0, z)
+          assert.ok(array.children.some(m => m.position.distanceTo(slot) < 1e-6))
+        }
+      }
       for (const motor of array.children) {
         const origin = motor.getWorldPosition(new Vector3()).setY(-1)
         const hit = new Raycaster(origin, new Vector3(0, 1, 0)).intersectObject(scene)[0]
-        assert.ok(hit.point.y > 2)
+        assert.ok(hit.point.y > (count === 9 ? .97 : 2))
       }
       if (!i) continue
       const b = new Box3().setFromObject(core, true)
@@ -1148,11 +1159,15 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
-    assertFramed('engines', false, ...arrays(cores))
+    assertFramed('engines', false, ...motors)
     assertFramed('engines', true, ...arrays(spread))
     assertFramed('coupling', true, opened.getObjectByName('display-vacuum')!)
     assert.equal(cores.filter(core => core.getObjectByName('lower-flag')).length, 1)
-    for (const core of cores) assert.ok(core.children.some(o => o.name.startsWith('short-metal-cuff')))
+    const batch = instanceEngines(scene)
+    for (const cluster of motors) {
+      assert.ok(cluster.children.some(c => c instanceof InstancedMesh && c.count === count))
+    }
+    batch.dispose()
     return
   }
   if (spec.id === 'falcon-9-2010-study') {
