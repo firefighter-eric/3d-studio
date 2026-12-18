@@ -128,6 +128,12 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("aimLaser"):
+            heads = [ob for ob in scene.objects if "tiltAngle" in ob or "scanAngle" in ob]
+            stowed = [head.matrix_basis.copy() for head in heads]
+            for head, rest in zip(heads, stowed):
+                axis, angle = ("Y", -head["tiltAngle"]) if "tiltAngle" in head else ("Z", head["scanAngle"])
+                head.matrix_basis = rest @ Matrix.Rotation(angle, 4, axis)
         if pose.get("shadedFold"):
             shades = [scene.objects[label + "-shade"] for label in ("notched", "extended")]
             vertical_blades = [shade.matrix_basis.copy() for shade in shades]
@@ -177,6 +183,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("aimLaser"):
+            for head, rest in zip(heads, stowed):
+                head.matrix_basis = rest
         if pose.get("shadedFold"):
             for shade, rest in zip(shades, vertical_blades):
                 shade.matrix_basis = rest
