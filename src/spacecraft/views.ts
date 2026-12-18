@@ -149,7 +149,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '整流罩'], ['engines', '发动机'], ['fins', '侧芯'],
     ['mounts', '连接座'], ['coupling', '二级喷口'],
   ]
-  if (id === 'falcon-9-merlin-2') return [
+  if (id === 'falcon-9-merlin-2' || id === 'falcon-9-2010-study') return [
     ['full', '全貌'], ['upper', '整流罩'], ['engines', '发动机'], ['mounts', '尾裙'],
     ['ring', '鹰徽'], ['coupling', '二级喷口'],
   ]
@@ -571,7 +571,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'coupling') return frame([0, 0, 63.34 + gap], 24, -35, fullDistance(12.52, height, 1.916), 19.72)
     return frame([0, 0, (105.5 + lift) / 2], 12, -1, fullDistance(105.5 + lift, height, 1.696), 47.96)
   }
-  if (id === 'falcon-9-merlin-2' || id === 'falcon-9-heavy-merlin-2') {
+  if (id === 'falcon-9-merlin-2' || id === 'falcon-9-heavy-merlin-2' || id === 'falcon-9-2010-study') {
     const frame = camera(55.6, width / height)
     const gap = separated ? 18 : 0
     if (id === 'falcon-9-heavy-merlin-2') {
@@ -579,6 +579,9 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
       if (view === 'engines') return frame([0, 0, 1.58], 0, -75, fullDistance(7.66, height, 1.87), separated ? 39.4 : 22.71)
       if (view === 'fins') return frame([4.013 + shift, 0, 33.41], 14, 4, fullDistance(8.495, height, 1.827), 12.16)
       if (view === 'mounts') return frame([2.0065, -.157, 29.88], separated ? 48 : 0, 4, 5.97, 5.19)
+    }
+    if (id === 'falcon-9-2010-study' && view === 'engines') {
+      return frame([0, 0, .78], 1, -81, fullDistance(5.412, height, 1.82), 8.813)
     }
     if (view === 'engines') return frame([0, 0, 1.775], 2, -59, fullDistance(6.024, height, 1.896), 8.712)
     if (view === 'mounts') return frame([0, -.598, 3.334], 26, -14, fullDistance(7.15, height, 1.77), 8.49)
