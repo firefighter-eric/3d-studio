@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'starlink-v0-9') return { open: '折叠太阳翼', close: '展开太阳翼', view: 'full' }
   if (id === 'starlink-tintin') return { open: '展开太阳翼', close: '收拢太阳翼', view: 'full' }
   if (id === 'dragon-polaris') return { open: '打开出舱口', close: '关闭出舱口', view: 'coupling' }
   if (id === 'dragon-pad-abort') return { open: '分离尾舱', close: '合拢尾舱', view: 'full' }
@@ -27,6 +28,16 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if (id === 'starlink-v0-9') {
+    clone.traverse(part => {
+      const { halfY, halfZ, halfRoll } = part.userData
+      if (halfRoll === undefined) return
+      part.position.y = halfZ
+      part.position.z = -halfY
+      part.rotation.set(halfRoll, 0, 0)
+    })
+    return
+  }
   if (id === 'starlink-tintin') {
     // Blender +Y maps to glTF -Z. The deployed pose is stored per joint in metres.
     clone.traverse(part => {
