@@ -403,6 +403,16 @@ export const SPACECRAFT = [
     aliases: ['载人龙飞船 龙飞船二代 载人版 Crew Dragon Dragon 2 Dragon v2 Endeavour 奋进号 C206 Demo-2 DM2 SpaceX 2020 载人首航'],
     source: 'https://www.spacex.com/vehicles/dragon/', sourceLabel: 'SpaceX · Dragon 飞船',
   },
+  {
+    id: 'cargo-dragon', name: '货运龙飞船二代', english: 'CARGO DRAGON / CRS-22',
+    kind: 'spacecraft', configuration: 'CRS-22 · C209 首飞', height: 8.1, diameter: 4,
+    engines: '16 × Draco',
+    description: '2021 年 6 月，货运龙飞船携第一对 iROSA 卷展式太阳翼前往国际空间站。',
+    detail: '依据 NASA 的任务图、装舱照及交会影像重建。两片尾翼分隔散热面与太阳能板，返回舱侧面取消载人版舷窗和逃逸口。选择「舱内载荷」从下方查看成对折叠的太阳翼。「对接环」可打开鼻罩。载荷尺寸、支架和罩内细节按图估算。',
+    features: ['两片尾翼', '连续侧壁', '折叠的 iROSA 载荷', '可开启的鼻罩'],
+    aliases: ['货运龙飞船二代 货龙二代 Dragon 2 Cargo Dragon 2 Dragon V2 Cargo CRS-22 CRS22 SpX-22 C209 iROSA ISS 2021'],
+    source: 'https://www.nasa.gov/wp-content/uploads/2021/05/spacex_crs-22_mision_overview_high_res.pdf', sourceLabel: 'NASA · CRS-22 任务图册',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

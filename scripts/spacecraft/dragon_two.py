@@ -56,11 +56,21 @@ def ramp(t):
 def finish_capsule(s, name, capsule, **props):
     # Four shoulders are visible looking down the docking axis. Their ridges
     # die out near the cap and the splashdown belt. Keep the wraps registered.
+    resupply = capsule.get("resupply")
     for i, (x, y, z) in enumerate(s["v"]):
         r = sqrt(x * x + y * y)
         u = abs(y) / r
         height = ramp((z - 4.067) / 1.291) * ramp((6.91 - z) / 1.236)
         flare = ramp((u - 0.217) / 0.142) * ramp((0.754 - u) / 0.131)
+        if resupply:
+            # The CRS-22 side panels have a much longer concave channel
+            # under each light cluster, uninterrupted by escape covers.
+            height = ramp((z - 3.942) / 1.579) * ramp((6.89 - z) / 1.044)
+            # Widen the valley gradually towards the nose. A constant
+            # cross-section makes the shoulders wider than the belt below.
+            edge = 0.041 + 0.106 * ramp((z - 4.133) / 1.172)
+            flare = ramp((u - edge) / 0.194) * ramp((0.719 - u) / 0.202)
+            flare -= 0.58 * ramp((0.221 - u) / 0.21) * ramp((z - 4.338) / 0.845)
         scale = 1 + 0.139 * flare * height / r
         s["v"][i] = (x * scale, y * scale, z)
     return finish(s, name, capsule, **props)
@@ -380,7 +390,7 @@ def dragon_badge(ink, a):
     capsule_stencil(ink, 1.522, a, 4.119, "DRAGON", 0.048, 0.049, 0.072, "carbon")
 
 
-def d2_markings(capsule):
+def d2_markings(capsule, crew=True):
     ink = skin()
     for a in (0, pi):
         flag(ink, a - 1.058, 1.508, 5.754, 0.451)
@@ -392,7 +402,7 @@ def d2_markings(capsule):
         for x, y, z in ink["v"]
         for k in [1 + (radius_at(D2_PROFILE, z) - 1.5) / sqrt(x * x + y * y)]
     ]
-    finish_capsule(ink, "endeavour-markings", capsule)
+    finish_capsule(ink, "endeavour-markings" if crew else "cargo-markings", capsule)
 
 
 def panel_line(s, key, a, outline, r, width):
@@ -408,7 +418,7 @@ def panel_line(s, key, a, outline, r, width):
     tube(s, key, path + path[:1], width, 7)
 
 
-def d2_doors(capsule):
+def d2_doors(capsule, crew=True):
     s = skin()
     # Perimeter gaps and white ceramic plugs along each panel.
     for a, z, w, h, b in [(0, 5.812, 0.971, 1.09, 0.194), (0, 4.627, 1.102, 1.141, 0.139)]:
@@ -427,12 +437,13 @@ def d2_doors(capsule):
                 k = z + d * (h * 0.5 + 0.044)
                 bolt(s, "ivory", a + q, radius_at(D2_PROFILE, k) - 0.008, k, 0.009, 0.013, n=9)
     capsule_lid(s, D2_PROFILE, 0.174, 5.828, 0.197, 0.174, 0.04, "ivory", "ceramic-white", 0.003)
-    for d in (-1, 1):
-        for i in range(21):
-            t = tau * i / 21
-            a = d * (0.551 + 0.123 * cos(t))
-            z = 5.847 + 0.307 * sin(t)
-            bolt(s, "ivory", a, radius_at(D2_PROFILE, z) - 0.009, z, 0.011, 0.014, n=12)
+    if crew:
+        for d in (-1, 1):
+            for i in range(21):
+                t = tau * i / 21
+                a = d * (0.551 + 0.123 * cos(t))
+                z = 5.847 + 0.307 * sin(t)
+                bolt(s, "ivory", a, radius_at(D2_PROFILE, z) - 0.009, z, 0.011, 0.014, n=12)
     # Ceramic fasteners and removable cheek panels over each pod pair.
     for c in (0, pi):
         for d in (-1, 1):

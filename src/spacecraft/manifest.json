@@ -558,5 +558,19 @@
     "units": "metres",
     "sha256": "0bf332aa00687b99e265947512283722131b159e7dba62dd0e1b7fd732e20276",
     "builder": "Blender MCP"
+  },
+  "cargo-dragon": {
+    "bytes": 11274100,
+    "triangles": 681551,
+    "meshes": 301,
+    "hullTiles": 0,
+    "dimensions": [
+      4.940000057220459,
+      8.099999904632568,
+      3.8794443607330322
+    ],
+    "units": "metres",
+    "sha256": "4b27d0e17628f83f6e7766323141a5b2304d9be044d134ed9531293a576383b0",
+    "builder": "Blender MCP"
   }
 }

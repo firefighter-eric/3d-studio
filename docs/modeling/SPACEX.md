@@ -342,3 +342,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 在「对接环」机位会沿后侧铰链打开鼻罩，亦可用「关闭鼻罩」复位。红褐色密封圈内有三片导向板、舱盖及四处凹入的前向喷口。侧壁另有四组三孔，合计 16 处 Draco。用射线检查开口深度及肩线起伏，另外检查开闭时的铰链位置和五组视窗下的取景。可下载的 GLB 和加入场景的实例均保持闭罩。
 
 对照发射台侧照、官网正视图、ISS063-E-021563 近轴向交会照及同一飞船在 Crew-2 期间的对接近照，检查灰模高光和局部遮挡。修正逃逸口折线、曲面分缝中断及闭罩时的支架穿透。开罩角度约 118°，外罩、紧固件、标识、对接机构、翼根与非加压舱内部按照片示意。未包含任务货物、座舱内部或可工作的逃逸系统。由 Blender MCP 重建外观并以脚本复现。
+
+## 货运龙飞船二代 · CRS-22 与首对 iROSA
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/cargo-dragon) · [NASA · CRS-22 概览及正面图](https://www.nasa.gov/wp-content/uploads/2021/05/spacex_crs-22_mision_overview_high_res.pdf#page=2) · [SpaceX · 龙飞船](https://www.spacex.com/vehicles/dragon/) · [SpaceX · CRS-22](https://www.spacex.com/assets/images/vehicles/dragon/DRAGON_CRS-22_3840x2560_Desktop.jpg) · [NASA · ISS065-E-086819](https://www.nasa.gov/image-article/spacex-cargo-dragon-approaches-space-station-5/) · [发射台侧面](https://commons.wikimedia.org/wiki/File:SpaceX_CRS-22_Prepared_for_Launch_%28KSC-20210602-PH-SPX01_0006%29.jpg) · [NASA · iROSA 装舱照](https://commons.wikimedia.org/wiki/File:ISS_Roll-Out_Solar_Array_kit_1_in_CRS-22_trunk_%28KSC-20210520-PH-SPX01_0001%29.jpg) · [NASA · 取出载荷](https://www.nasa.gov/blogs/spacestation/2021/06/10/robotics-prepping-station-for-upcoming-solar-array-spacewalks/) · [C209 飞行记录](https://space.skyrocket.de/doc_sdat/dragon-v2c.htm) · [与载人版外观差异](https://everydayastronaut.com/crs-21/) · [NASA · 在轨展开示意第 7、8 页](https://ntrs.nasa.gov/api/citations/20190032191/downloads/20190032191.pdf#page=7)
+
+以 2021 年 6 月的 CRS-22 任务为准。NASA 任务概览给出整船高 8.1 m、标称直径 4 m，正视图标出非加压舱所载的空间站太阳翼。按 KSC-20210602-PH-SPX01 0006 的侧视轮廓重做长凹槽和两侧覆盖板，去掉载人版的逃逸口、侧舷窗和前后两片翼。尾舱保留两侧的翼、半周光伏板和白色散热面。两侧翼尖之间按照片估算为 4.94 m。对照 ISS065-E-086819 检查开罩后的尾翼方向、姿控喷口和对接端。
+
+载荷按 KSC-20210520-PH-SPX01 0001 装舱照与 NASA 展示图制作。每副 iROSA 在中间折叠，共四段卷筒，上下叠放在同一托架上。根据照片表现绑带、白色端罩、支点、抓取靶和部分隔热毯。选择「舱内载荷」和「固定带」从尾舱开口观察。「对接环」打开鼻罩，下载与放入发射基地的版本仍为闭罩状态。
+
+用正视、侧视、尾舱、交会机位的材质图、灰模和局部图检查轮廓，修正舱底上方的外鼓。测试在 17 层高度采样外轮廓、检查 16 处喷口凹入、卷筒相对于内衬的位置以及开闭罩时载荷不动。任务搭载的卷筒直径、绑带数量、托架、内衬、开罩角度、接口与涂装均为外观估计。未建加压舱内部、展开机构或完整线束。
