@@ -10,7 +10,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
   if (id === 'starlink-v3') return { open: '偏转天线', close: '复位天线', view: 'mounts' }
   if (id === 'starlink-direct') return { open: '拆开面板', close: '装回面板', view: 'coupling' }
-  if (id === 'starlink-v2-mini') return { open: '转动太阳翼', close: '复位太阳翼', view: 'full' }
+  if (id === 'starlink-v2-mini' || id === 'starlink-mobile-2') return { open: '转动太阳翼', close: '复位太阳翼', view: 'full' }
   if (id === 'starlink-v1-5') return { open: '偏转光学头', close: '复位光学头', view: 'ring' }
   if (id === 'starlink-visorsat') return { open: '收起遮阳板', close: '放下遮阳板', view: 'ring' }
   if (id === 'starlink-darksat') return { open: '对照白色天线', close: '恢复深色天线', view: 'ring' }
@@ -51,7 +51,7 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
     } else panel.position.y -= panel.userData.inspectionLift
     return
   }
-  if (id === 'starlink-v2-mini') {
+  if (id === 'starlink-v2-mini' || id === 'starlink-mobile-2') {
     clone.traverse(part => {
       if (part.userData.solarTurn !== undefined) part.rotateX(part.userData.solarTurn)
     })

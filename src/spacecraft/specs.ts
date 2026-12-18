@@ -584,6 +584,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink V3 Starlink V3.0 星链三代 第三代星链 V3 宽带星 1Tbps'],
     source: 'https://starlink.com/updates/starlink-version-3-satellites', sourceLabel: 'Starlink · 第三代卫星技术',
   },
+  {
+    id: 'starlink-mobile-2', name: '星链手机直连卫星 V2', english: 'STARLINK / MOBILE V2',
+    kind: 'satellite', configuration: 'Starlink Mobile V2 · 2025 年报方案', height: 8.78,
+    sizeLabel: '在轨翼展', sizeText: '约 29.2 m（估算）', solar: '双翼各约 10.9 × 3.25 m',
+    description: '双桁架将直连天线伸到星体外侧，另一端排列着一组设备。点「转动双翼」可观察两侧的菱形支臂和转轴。',
+    detail: '按 Starlink 2025 年报中的下一代直连卫星效果图重建。年报与官网对比图中的天线布局不同。这里采用年报的单碟外形，尺寸、背面、端部设备与转角为估算。',
+    features: ['独立直连天线', '双桁架', '菱形太阳翼支臂', '单侧碟形天线'],
+    aliases: ['Starlink Mobile V2 Starlink Mobile Gen2 Starlink Direct to Cell V2 DTC V2 D2C V2 星链直连二代 二代直连 5G 直连星链'],
+    source: 'https://starlink.com/public-files/starlinkProgressReport_2025.pdf#page=73', sourceLabel: 'Starlink · 2025 年报第 73 页',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

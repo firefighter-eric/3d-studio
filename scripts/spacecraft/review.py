@@ -57,7 +57,7 @@ size = np.ptp(cloud, axis=0)
 span = float(size.max())
 lights = []
 # A low strip on the camera side lights the broad nadir face in grazing views.
-nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct", "starlink-v3") else []
+nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct", "starlink-v3", "starlink-mobile-2") else []
 for w, h, p, x, y, z in [
     (1.5, 0.75, 19, 1, 1.7, 1.5),
     (0.22, 2, 8, -1.4, 0.9, 0.2),
@@ -90,7 +90,7 @@ for x, y, z, p in cabin_fill.get(key, ()):
     ob.location = (x, y, z)
 
 
-def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, distance=None):
+def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, distance=None, orbit_light=False):
     az, el, roll = map(math.radians, (az, el, roll))
     eye = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     right = Vector((math.cos(az), math.sin(az), 0))
@@ -113,7 +113,20 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
         camera.data.lens = distance * camera.data.sensor_width / frame
     camera.location = mid + eye * (distance or span * 2.15)
     camera.data.ortho_scale = frame
-    for light, w, h, p, x, y, z in lights:
+    # A harder key and a narrow reflected strip help check panel seams.
+    # These lights belong to the inspection scene only.
+    setup = lights
+    scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
+    if orbit_light:
+        setup = [
+            (lights[0][0], 0.27, 0.22, 25, -1.22, 1.62, 0.85),
+            (lights[1][0], 0.25, 1.33, 3.2, 0.93, 0.55, -0.5),
+            (lights[2][0], 0.52, 0.19, 0.81, -0.136, 1.45, -0.601),
+            (lights[3][0], 1.54, 0.72, 4.1, 0.2, -1, 0.88),
+        ]
+    for light, *_ in lights:
+        light.data.energy = 0
+    for light, w, h, p, x, y, z in setup:
         light.location = mid + span * (right * x + up * y + eye * z)
         light.rotation_euler = (mid - light.location).to_track_quat("-Z", "Y").to_euler()
         light.data.size, light.data.size_y = w * span, h * span
@@ -207,7 +220,7 @@ for shot in shots:
             pivot = scene.objects["nose-pivot"]
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
-        render(*shot[:8], distance=pose.get("distance"))
+        render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
         if pose.get("stowPanel"):
             antenna.location.y = extended_y
             for part in links:
