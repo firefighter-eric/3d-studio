@@ -574,6 +574,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink Direct to Cell DTC D2C V2 Mini V2Mini 手机直连星链 星链直连 手机直连卫星 Starlink 7-9'],
     source: 'https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf', sourceLabel: 'SpaceX · 首次直连短信测试',
   },
+  {
+    id: 'starlink-v3', name: '星链 V3 宽带卫星', english: 'STARLINK / VERSION 3',
+    kind: 'satellite', configuration: '第三代 · 星舰发射版', height: 6.32,
+    sizeLabel: '中央星体', sizeText: '约 5 × 2.6 m', solar: '双翼各由四条 19 m 长的柔性电池毯拼接',
+    description: '一根纵梁串起三组相控阵。星体四角各伸出一面碟形天线，两端各有三组星间激光终端。点「偏转天线」可查看碟面转动后的支架。',
+    detail: '根据 Starlink V3 技术页的多角度演示和年度报告重建。太阳翼分条长度及终端数量有官方说明，星体尺寸、翼宽、背面设备和转角为外观估算。',
+    features: ['三组相控阵', '六组星间激光终端', '四面四频段回传天线', '拼接式太阳翼'],
+    aliases: ['Starlink V3 Starlink V3.0 星链三代 第三代星链 V3 宽带星 1Tbps'],
+    source: 'https://starlink.com/updates/starlink-version-3-satellites', sourceLabel: 'Starlink · 第三代卫星技术',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

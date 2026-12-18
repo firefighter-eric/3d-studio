@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'starlink-v3') return { open: '偏转天线', close: '复位天线', view: 'mounts' }
   if (id === 'starlink-direct') return { open: '拆开面板', close: '装回面板', view: 'coupling' }
   if (id === 'starlink-v2-mini') return { open: '转动太阳翼', close: '复位太阳翼', view: 'full' }
   if (id === 'starlink-v1-5') return { open: '偏转光学头', close: '复位光学头', view: 'ring' }
@@ -34,6 +35,12 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
   if (!inspectionControl(id)) return
+  if (id === 'starlink-v3') {
+    clone.traverse(part => {
+      if (part.userData.rfPitch !== undefined) part.rotateX(part.userData.rfPitch)
+    })
+    return
+  }
   if (id === 'starlink-direct') {
     // Exploded inspection only. Blender's -Z points towards the Earth.
     const panel = clone.getObjectByName('cellular-face')!

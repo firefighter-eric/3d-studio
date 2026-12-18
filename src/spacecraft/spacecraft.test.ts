@@ -860,6 +860,48 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-v3') {
+    assert.equal(control?.view, 'mounts')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const bus = scene.getObjectByName('terabit-platform')!
+    const size = new Box3().setFromObject(bus.getObjectByName('terabit-hull')!, true).getSize(new Vector3())
+    assert.ok(Math.abs(size.x - 2.6) < .001 && Math.abs(size.y - 5) < .001)
+    assert.equal(bus.getObjectByName('three-apertures')!.children.length, 3)
+    const lasers = bus.getObjectByName('space-lasers')!
+    assert.equal(lasers.children.length, 6)
+    for (const bank of [-1, 1]) {
+      const trio = lasers.children.filter(p => Math.sign(p.position.z) === bank)
+      assert.equal(trio.length, 3)
+      for (const head of trio) {
+        assert.ok(head.matrixWorld.equals(opened.getObjectByName(head.name)!.matrixWorld))
+        const eye = head.localToWorld(new Vector3(0, .72, 0))
+        const axis = new Vector3(0, -1, 0).transformDirection(head.matrixWorld)
+        const hit = new Raycaster(eye, axis).intersectObject(scene)[0]
+        assert.ok(hit?.object instanceof Mesh && hit.object.material.name === 'laser-sapphire')
+      }
+    }
+    for (const side of ['left-blanket', 'right-blanket']) {
+      const array = bus.getObjectByName(side)!
+      assert.equal(array.children.length, 4)
+      for (const strip of array.children) {
+        const length = new Box3().setFromObject(strip, true).getSize(new Vector3()).x
+        assert.ok(Math.abs(length - 19) < .015)
+        assert.equal(strip.children.length, 32)
+      }
+    }
+    const pivots: Object3D[] = []
+    bus.traverse(p => { if (p.userData.rfPitch !== undefined) pivots.push(p) })
+    assert.equal(pivots.length, 4)
+    for (const pivot of pivots) {
+      const turned = opened.getObjectByName(pivot.name)!
+      assert.ok(Math.abs(turned.quaternion.angleTo(pivot.quaternion) - .502) < .00001)
+      assert.ok(turned.getWorldPosition(new Vector3()).distanceTo(pivot.getWorldPosition(new Vector3())) < .00001)
+      const center = new Vector3(0, .362, 0)
+      assert.ok(pivot.localToWorld(center.clone()).distanceTo(turned.localToWorld(center)) > .17)
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
