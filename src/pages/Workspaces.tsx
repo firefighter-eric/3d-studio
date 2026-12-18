@@ -75,7 +75,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
         </div>}
         {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{inspectionViews(spacecraft.id).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => {
           setAutoRotate(false)
-          if (value === 'coupling') setSeparated(true)
+          if (value === 'coupling' || (spacecraft.id === 'dragon-polaris' && value === 'ring')) setSeparated(true)
           setView(value)
         }}>{label}</button>)}</div>}
         {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}

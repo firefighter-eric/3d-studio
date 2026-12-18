@@ -474,6 +474,16 @@ export const SPACECRAFT = [
     aliases: ['Inspiration4 Inspiration 4 I4 C207 Resilience 坚韧号 观景龙飞船 灵感四号 观景穹顶 载人龙飞船 Dragon 2 Cupola'],
     source: 'https://www.spacex.com/launches/inspiration4/', sourceLabel: 'SpaceX · Inspiration4',
   },
+  {
+    id: 'dragon-polaris', name: '北极星黎明出舱龙飞船', english: 'RESILIENCE / POLARIS DAWN',
+    kind: 'spacecraft', configuration: '2024 年 9 月 · 坚韧号 C207', height: 8.1, diameter: 4,
+    engines: '16 × Draco + 8 × SuperDraco',
+    description: '坚韧号第三次飞行时的出舱构型。打开鼻罩，沿 Skywalker 扶手向内看舱口、脚踏和内翻舱盖。',
+    detail: '选「出舱口」会翻开外罩并向舱内打开圆形舱盖。「舱内」可以从入口向外看。「终端」查看尾舱中的激光通信设备。扶手、舱盖转轴、舱口内衬和终端外形按公开画面估计，仅展示入口附近的舱内结构。',
+    features: ['双侧弧形扶手', '独立内翻舱盖', '舱口踏板与环形内衬', '尾舱通信终端'],
+    aliases: ['Polaris Dawn 北极星黎明 北极星曙光 EVA 太空行走 Skywalker C207 Resilience 坚韧号 载人龙飞船 Dragon 2'],
+    source: 'https://www.spacex.com/launches/polarisdawn', sourceLabel: 'SpaceX · Polaris Dawn',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

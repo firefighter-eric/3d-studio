@@ -70,14 +70,21 @@ for w, h, p, x, y, z in [
 
 
 # Interior photographs and neutral clay inspections need fill inside the opaque shell.
-if key == "dragon-v2":
-    for x, y, z, p in ((0, -0.827, 2.542, 21), (0.437, 0.273, 2.837, 9), (-0.43, 0.194, 1.414, 4.6)):
-        lamp = bpy.data.lights.new("Cabin fill", "POINT")
-        lamp.shadow_soft_size = 0.292
-        lamp.energy = p
-        ob = bpy.data.objects.new("Cabin fill", lamp)
-        scene.collection.objects.link(ob)
-        ob.location = (x, y, z)
+cabin_fill = {
+    "dragon-v2": ((0, -0.827, 2.542, 21), (0.437, 0.273, 2.837, 9), (-0.43, 0.194, 1.414, 4.6)),
+    "dragon-polaris": (
+        (-0.17, 0.443, 5.925, 5.6),
+        (-0.329, -0.713, 5.394, 2.97),
+        (-0.273, 0.137, 0.286, 8.3),
+    ),
+}
+for x, y, z, p in cabin_fill.get(key, ()):
+    lamp = bpy.data.lights.new("Cabin fill", "POINT")
+    lamp.shadow_soft_size = 0.292
+    lamp.energy = p
+    ob = bpy.data.objects.new("Cabin fill", lamp)
+    scene.collection.objects.link(ob)
+    ob.location = (x, y, z)
 
 
 def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, distance=None):
@@ -121,6 +128,11 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("eva"):
+            pose["nose"] = 118
+            leaf = scene.objects["eva-hatch-pivot"]
+            latched = leaf.matrix_basis.copy()
+            leaf.matrix_basis = latched @ Matrix.Rotation(math.radians(-107), 4, "Y")
         if pose.get("hatch"):
             lift, door = scene.objects["show-lift"], scene.objects["show-hatch"]
             arms, skin = lift.matrix_basis.copy(), door.matrix_basis.copy()
@@ -134,6 +146,8 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("eva"):
+            leaf.matrix_basis = latched
         if pose.get("nose"):
             pivot.matrix_basis = closed
         if pose.get("pad"):
