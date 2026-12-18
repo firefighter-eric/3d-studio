@@ -482,3 +482,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 分别制作带台阶缺口和向外伸长的板面，保留四处铰接座、端部短挡板、碟面、光学头及金属包边。对照图核对背光轮廓、灰模、反光、收起后的侧视间隙与托架细节。天线表面、板材厚度、短挡板、设备背面和翼片底色有推定。没有复原射频透射或定量光学特性。
 
 「收起」让两片遮阳板绕各自长边旋转 90°，便于观察铰链。动作仅为示意。测试检查缺口处视线、两种姿态的支点位置和收起后的净空，同时验证端架顶点都在碟形反射面的后方。
+
+## 星链 v1.5 · 2021 年激光通信卫星
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-v1-5) · [SpaceX 2021 年 10 月插图](https://www.teslarati.com/spacex-back-to-back-starlink-astronaut-launches-crew-3/) · [星间链路特写](https://www.teslarati.com/wp-content/uploads/2021/11/Starlink-V1.5-renders-Oct-2021-SpaceX-lasers-1-c.jpg) · [SpaceX 减光说明第 3–4 页](https://www.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf#page=3) · [NASA 星体与翼面估算第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27) · [Starlink 2024 年报告第 32 页](https://starlink.com/public-files/starlinkProgressReport_2024.pdf#page=32)
+
+以 2021 年 SpaceX 发布的 v1.5 插图为主，单片太阳翼约 8.1 × 2.8 m，核心星体采用 NASA 估计的 2.8 × 1.3 × 0.26 m。两端的碟面、托架、相机与光学头均伸出星体轮廓。按三处堆叠接口、四块天线边角和翼端拟合公开图机位。逐一核对外形、灰模与反光，补出长短不同的转台、带四对铰接点的背面交叉支撑和镜面膜上的阶梯缺口。
+
+三个星间光学终端依据当年的位置和特写布置。2024 年报告只用于交叉核对数量。两道斜盖、转动支座与蓝色出光口分开制作。「偏转」旋转每组终端的两处关节，用来查看外壳与镜片。沿 19 个姿态各取三组、每组九道视线检查镜片遮挡，另检查三个堆叠接口的孔心与内缘。未模拟激光、镜面膜的光学性质或在轨跟踪。背面设备、支撑机构、终端行程与尺寸均为外观估算。

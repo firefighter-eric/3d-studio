@@ -544,6 +544,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink VisorSat Visor Sat 1436 STARLINK-1436 遮阳星 遮光板 遮阳板星链'],
     source: 'https://www.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf#page=3', sourceLabel: 'SpaceX · 减光技术说明',
   },
+  {
+    id: 'starlink-v1-5', name: '星链 v1.5 激光通信卫星', english: 'STARLINK / V1.5',
+    kind: 'satellite', configuration: '2021 · 星间激光链路', height: 8.37,
+    sizeLabel: '星体估算', sizeText: '2.8 × 1.3 × 0.26 m', solar: '单翼约 8.1 × 2.8 m',
+    description: '两面碟形天线位于星体的对角，三个光学终端伸出星体边缘。转到背面，可以看到太阳翼中央的交叉支撑杆。',
+    detail: '依据 SpaceX 2021 年公开插图重建。翼展与核心星体尺寸采用 NASA 估计值。光学终端和镜面膜为外观示意，选择「偏转」可查看转轴。',
+    features: ['三个星间激光终端', '对角双碟天线', '介质镜面膜', '单翼交叉支撑杆'],
+    aliases: ['Starlink v1.5 Starlink 1.5 Block v1.5 LISL 激光星链 第一代激光星链'],
+    source: 'https://www.teslarati.com/spacex-back-to-back-starlink-astronaut-launches-crew-3/', sourceLabel: 'SpaceX · 2021 年插图（Teslarati 转载）',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

@@ -755,6 +755,46 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-v1-5') {
+    assert.equal(control?.view, 'ring')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const deck = scene.getObjectByName('laser-platform')!
+    assert.equal(deck.getObjectByName('dielectric-panels')!.children.length, 4)
+    const wing = deck.getObjectByName('laser-sail')!
+    const extent = new Box3().setFromObject(wing, true).getSize(new Vector3())
+    assert.ok(Math.abs(extent.y - 8.1) < .035 && Math.abs(extent.x - 2.8) < .005)
+    assert.ok(wing.getObjectByName('scissor-spine'))
+    assert.ok(deck.getObjectByName('fore-dish')!.position.z < 0 && deck.getObjectByName('aft-dish')!.position.z > 0)
+    // A clear line through the centre alone missed a hinge cutting into the bore wall.
+    for (const spool of deck.getObjectByName('stack-interfaces')!.children) {
+      const base = spool.getWorldPosition(new Vector3())
+      for (let i = 0; i <= 24; i++) {
+        const a = i * Math.PI / 12, r = i ? .043 : 0
+        const origin = base.clone().add(new Vector3(r * Math.cos(a), -.15, r * Math.sin(a)))
+        const ray = new Raycaster(origin, new Vector3(0,1,0), 0, .41)
+        assert.equal(ray.intersectObject(scene).length, 0, spool.name)
+      }
+    }
+    for (const key of ['side', 'fore', 'aft']) {
+      const pivot = key + '-elbow'
+      const barrel = key + '-turret'
+      const arm = deck.getObjectByName(pivot)!
+      const head = deck.getObjectByName(barrel)!
+      const turned = opened.getObjectByName(barrel)!
+      assert.ok(arm.position.equals(opened.getObjectByName(pivot)!.position))
+      assert.ok(head.position.equals(turned.position))
+      assert.ok(Math.abs(head.quaternion.angleTo(turned.quaternion) - Math.abs(head.userData.scanAngle)) < .00001)
+      for (const [part, model] of [[head, scene], [turned, opened]]) {
+        const direction = new Vector3(0,0,1).transformDirection(part.matrixWorld)
+        const eye = part.getWorldPosition(new Vector3()).addScaledVector(direction,.92)
+        const hit = new Raycaster(eye,direction.negate()).intersectObject(model)[0]
+        assert.equal(hit.object.parent?.name, key + '-objective')
+        assert.ok(Math.abs(hit.distance - .857) < .001)
+      }
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
