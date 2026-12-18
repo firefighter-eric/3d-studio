@@ -9,7 +9,7 @@ import { bindContextLoss } from './useManagedGLTF'
 import { assetById } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { isCarId } from '../racing/cars'
-import { isSpacecraftId } from '../spacecraft/specs'
+import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
 import type { SpacecraftId, SpacecraftView } from '../spacecraft/specs'
 import { spacecraftMaxDistance, spacecraftShot } from '../spacecraft/views'
 import { isAppleProductId, appleDisplayHeight } from '../apple/specs'
@@ -75,7 +75,7 @@ function RenderReady({ onReady, onSnapshot }: { onReady: () => void; onSnapshot?
   return null
 }
 
-export function StudioLights({ shadows = false, product = false }: { shadows?: boolean; product?: boolean }) {
+export function StudioLights({ shadows = false, product = false, satellite = false }: { shadows?: boolean; product?: boolean; satellite?: boolean }) {
   if (product) return <>
     <ambientLight intensity={0.34} />
     <hemisphereLight args={['#e8eef8', '#39424a', 1.2]} />
@@ -93,7 +93,9 @@ export function StudioLights({ shadows = false, product = false }: { shadows?: b
     <hemisphereLight args={['#dce7e8', '#29252a', shadows ? 0.8 : 1.5]} />
     <directionalLight position={shadows ? [8, 16, 6] : [5, 8, 6]} intensity={shadows ? 2.5 : 3.3} color="#fff0d7" castShadow={shadows} shadow-mapSize={[2048, 2048]} shadow-camera-left={-23} shadow-camera-right={23} shadow-camera-top={23} shadow-camera-bottom={-23} shadow-camera-far={65} shadow-bias={-0.0002} shadow-normalBias={0.035} />
     <directionalLight position={[-6, 3, -4]} intensity={shadows ? 0.8 : 3.7} color="#a6bdc9" />
-    <directionalLight position={[4, -2, -3]} intensity={1.3} color="#e99859" />
+    {/* Neutral fill preserves the difference between white and dark nadir-facing antennas. */}
+    {satellite ? <directionalLight position={[-3.4, -7, 2.5]} intensity={3.24} color="#f3f7ff" />
+      : <directionalLight position={[4, -2, -3]} intensity={1.3} color="#e99859" />}
     <Environment resolution={64} frames={1}>
       <Lightformer form="rect" intensity={3.5} position={[-4, 3, 5]} scale={[3, 8, 1]} />
       <Lightformer form="rect" intensity={2} position={[5, 1, -3]} rotation={[0, Math.PI, 0]} scale={[3, 6, 1]} />
@@ -197,6 +199,8 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
   const [contextLost, setContextLost] = useState(false)
   const car = isCarId(id)
   const spacecraft = isSpacecraftId(id)
+  const craft = spacecraft ? spacecraftSpec(id) : null
+  const satellite = !!craft && 'kind' in craft && craft.kind === 'satellite'
   const apple = isAppleProductId(id)
   const nvidia = isNvidiaProductId(id)
   const gameConsole = isConsoleProductId(id)
@@ -211,14 +215,14 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
     <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
       {product?.type === 'car' && <CarShadows floor={floorY} id={product.id} />}
-      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} />}
+      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} satellite={satellite} />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole || tesla || product ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}>
         <group position={kit?.shift ?? [0, 0, 0]}>
           <AssetModel id={id} separated={separated} />
           {kit && <group position={kit.local}><AssetModel id={kit.lens} /></group>}
         </group>
       </group>
-      {!compact && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && <OrbitFloor y={floorY} />}
+      {!compact && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && (!satellite || view === 'full') && <OrbitFloor y={floorY} />}
       <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} tesla={!!tesla} productId={product?.id} productView={productView} lens={kit?.lens} highland={id === 'tesla-model-3' ? highlandView : undefined} spacecraft={spacecraft ? id : undefined} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady key={viewKey} onReady={() => setDisplayed(viewKey)} onSnapshot={onSnapshot} />
     </Suspense>

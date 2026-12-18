@@ -58,6 +58,7 @@ export const recipes = {
   'dragon-usdv': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'deorbit', 'us_deorbit'],
   'starlink-tintin': ['microsat', 'tintin', 'microsat_two'],
   'starlink-v0-9': ['solar_blanket', 'flat_bus', 'starlink_zero', 'batch_zero'],
+  'starlink-v1': ['solar_blanket', 'flat_bus', 'starlink_one', 'commercial_link'],
 }
 
 export async function prepare(id, action = 'prepare') {

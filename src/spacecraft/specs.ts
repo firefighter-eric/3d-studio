@@ -514,6 +514,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink v0.9 星链 0.9 Starlink 0 Starlink-0 Starlink L0 Starlink 2019-029 Starlink 60 Block v0.9'],
     source: 'https://www.youtube.com/watch?v=riBaVeDTEWI&t=456s', sourceLabel: 'SpaceX · 星链首发直播',
   },
+  {
+    id: 'starlink-v1', name: '星链 v1.0 量产星', english: 'STARLINK / V1.0',
+    kind: 'satellite', configuration: '2019.11 · 首批量产型', height: 8.38,
+    sizeLabel: '星体估算', sizeText: '2.8 × 1.3 × 0.22 m', solar: '单翼约 8.1 × 2.8 m',
+    description: '四块白色相控阵分布在对地面，星体侧边带有碟形天线。单片太阳翼沿长边立起。',
+    detail: '以 2019 年 11 月的任务录像和 SpaceX 公布的早期 v1.0 示意图复原。选择「平展」对照升轨时的外形。尺寸、光学头、翼根机构和天线支架按公开资料估算。',
+    features: ['三加一相控阵布局', '白色天线覆盖层', '端部碟面', '翼面姿态切换'],
+    aliases: ['Starlink v1.0 版本 1.0 Starlink L1 Starlink-1 Starlink 2019-074 第一代量产星 首批量产星'],
+    source: 'https://www.youtube.com/watch?v=pIDuv0Ta0XQ&t=4580s', sourceLabel: 'SpaceX · 量产星首发',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

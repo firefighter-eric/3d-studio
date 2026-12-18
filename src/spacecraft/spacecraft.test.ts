@@ -634,6 +634,44 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-v1') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const bus = scene.getObjectByName('network-platform')!
+    assert.ok(bus.matrixWorld.equals(opened.getObjectByName(bus.name)!.matrixWorld))
+    const pivot = scene.getObjectByName('array-bearing')!, rotated = opened.getObjectByName(pivot.name)!
+    assert.ok(pivot.position.distanceTo(rotated.position) < .00001)
+    assert.ok(Math.abs(pivot.quaternion.angleTo(rotated.quaternion) - Math.PI/2) < .00001)
+    const panels = pivot.getObjectByName('v1-blanket')!
+    assert.equal(panels.children.length, 12)
+    const width = new Box3().setFromObject(panels, true).getSize(new Vector3())
+    assert.ok(Math.abs(width.x - 2.8) < .003 && Math.abs(width.y - 8.1) < .013)
+    const raised = new Box3().setFromObject(rotated.getObjectByName(panels.name)!, true)
+    assert.ok(Math.abs(raised.getSize(new Vector3()).z - width.y) < .001)
+    assert.ok(raised.min.y > .245 && raised.max.y < .263)
+    assert.equal(bus.getObjectByName('stack-interfaces')!.children.length, 3)
+    assert.equal(bus.getObjectByName('gateway-dishes')!.children.filter(o => o.name.endsWith('-reflector')).length, 2)
+    for (const side of ['left', 'right']) {
+      const ribs = bus.getObjectByName(side + '-rear-ribs') as Mesh
+      const positions = ribs.geometry.attributes.position
+      for (let i = 0; i < positions.count; i++) {
+        const radius = Math.hypot(positions.getX(i), positions.getZ(i))
+        assert.ok(positions.getY(i) < .025 * (radius / .09) ** 2 - .0007)
+      }
+    }
+    for (const name of ['tracking-head', 'aft-tracking-head', 'krypton-hall']) assert.ok(bus.getObjectByName(name))
+    const faces = bus.getObjectByName('earth-antennas')!
+    assert.equal(faces.children.length, 4)
+    for (const patch of faces.children) {
+      const position = patch.getWorldPosition(new Vector3())
+      const hit = new Raycaster(position.setY(-.8), new Vector3(0, 1, 0)).intersectObject(bus)[0]
+      assert.equal(hit.object.parent, patch)
+      const mesh = hit.object as Mesh
+      assert.ok(!Array.isArray(mesh.material) && mesh.material.name === 'radome')
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
