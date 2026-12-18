@@ -13,6 +13,33 @@ import { inspectionViews, SPACECRAFT_MAX_DISTANCE, spacecraftShot } from './view
 import { LEG_ANGLE, PAD_TOP, REST_HEIGHT } from '../animation/falcon-heavy/mission'
 import { instanceEngines } from './instances'
 
+// Inspect the exported openings. An uncut shell can otherwise cover the glazing
+// or the dark interiors even with all of the expected child nodes present.
+function assertTestCapsule(body: Object3D) {
+  const cavities = body.getObjectByName('escape-pods')!
+  assert.equal(cavities.children.length, 4)
+  for (const pod of cavities.children) assert.equal(pod.userData.nozzles, 2)
+  const glasses = body.getObjectByName('flight-ports')!
+  assert.equal(glasses.userData.windows, 5)
+  assert.equal(glasses.userData.recesses, 12)
+  for (const a of [0, .444, -.444, Math.PI/2, -Math.PI/2]) {
+    const axis = new Vector3(Math.sin(a), 0, Math.cos(a))
+    const eye = body.localToWorld(axis.clone().multiplyScalar(3).setY(1.932))
+    const hit = new Raycaster(eye, axis.negate()).intersectObject(body)[0]
+    assert.equal(hit.object.parent, glasses)
+  }
+  for (const a of [.98, Math.PI-.98, Math.PI+.98, -.98]) for (const side of [-1, 1]) {
+    const axis = new Vector3(Math.sin(a), 0, Math.cos(a))
+    const rim = axis.clone().multiplyScalar(1.57).setY(1.159)
+    rim.addScaledVector(new Vector3(Math.cos(a), 0, -Math.sin(a)), .144 * side)
+    const normal = axis.multiplyScalar(.457).setY(-.889).transformDirection(body.matrixWorld)
+    const eye = body.localToWorld(rim).add(normal)
+    const hit = new Raycaster(eye, normal.negate()).intersectObject(body)[0]
+    assert.equal(hit.object.parent?.parent, cavities)
+    assert.ok(hit.distance > 1.10, 'The line of sight must continue past each lip')
+  }
+}
+
 for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
   const bytes = await readFile(new URL(`../../public/models/${spec.id}.glb`, import.meta.url))
   assert.equal(bytes.readUInt32LE(0), 0x46546c67)
@@ -337,6 +364,20 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(cushions.length, 7)
     assertFramed('coupling', true, cabin.getObjectByName('show-displays')!, ...cushions)
     assert.equal(spacecraftShot(spec.id, 'coupling', false, 390, 530).fov, undefined)
+    return
+  }
+  if (spec.id === 'dragonfly') {
+    assert.equal(control, null)
+    assertFramed('full', false, scene)
+    const body = scene.getObjectByName('test-capsule')!
+    const bodyBounds = new Box3().setFromObject(body, true)
+    assert.ok(Math.abs(bodyBounds.getSize(new Vector3()).x - 3.7) < .052)
+    assert.ok(bodyBounds.min.y > -.001 && Math.abs(bodyBounds.max.y - spec.height) < .005)
+    assertTestCapsule(body)
+    assert.ok(body.getObjectByName('tether-eye'))
+    assert.ok(body.getObjectByName('foil-bonnet'))
+    assert.ok(!scene.getObjectByName('test-trunk'))
+    assert.ok(!scene.getObjectByName('landing-feet'))
     return
   }
   if (spec.id === 'starship-hls') {

@@ -104,9 +104,13 @@ def panel_joint(s, a, z, w, h, b, weight=0.004, key="warm-seam"):
     tube(s, key, path + path[:1], weight, 7)
 
 
-def aperture_cell(s, glass, a0, a1, z0, z1, a, z, rx, ry, twist=0, window=True):
+def aperture_cell(s, glass, a0, a1, z0, z1, a, z, rx, ry, twist=0, window=True, surface=shoulder):
     # Walk all four edges of the cut-out in order to bridge the hull to
     # the elliptical seat without introducing an extra layer across the glass.
+    def radius(a, z):
+        x, y, _ = surface(a, z)
+        return sqrt(x * x + y * y)
+
     grid = []
     n = 22
     for k in range(4):
@@ -115,12 +119,12 @@ def aperture_cell(s, glass, a0, a1, z0, z1, a, z, rx, ry, twist=0, window=True):
             u, v = ((1, f), (1 - f, 1), (0, 1 - f), (f, 0))[k]
             t = (k + f - 0.5) * pi / 2
             x, h = rx * cos(t), ry * sin(t)
-            da = (x * cos(twist) - h * sin(twist)) / early_radius(a, z)
+            da = (x * cos(twist) - h * sin(twist)) / radius(a, z)
             grid.append((a0 + u * (a1 - a0), z0 + v * (z1 - z0), da, x * sin(twist) + h * cos(twist)))
 
     def row(amount, scale=1, dr=0):
         return [
-            shoulder(b + amount * (a + scale * x - b), w + amount * (z + scale * y - w), dr)
+            surface(b + amount * (a + scale * x - b), w + amount * (z + scale * y - w), dr)
             for b, w, x, y in grid
         ]
 
@@ -144,14 +148,14 @@ def aperture_cell(s, glass, a0, a1, z0, z1, a, z, rx, ry, twist=0, window=True):
                 row(1, 0.728, -0.009),
                 row(1, 0.512, -0.006),
                 row(1, 0.284, -0.004),
-                [shoulder(a, z, -0.003)],
+                [surface(a, z, -0.003)],
             ],
         )
         for i in range(22):
             t = tau * i / 22
-            angle = a + rx * 1.155 * cos(t) / early_radius(a, z)
+            angle = a + rx * 1.155 * cos(t) / radius(a, z)
             v = z + 1.108 * ry * sin(t)
-            bolt(glass, "warm-seam", angle, early_radius(angle, v) - 0.003, v, 0.005, 0.006, n=10)
+            bolt(glass, "warm-seam", angle, radius(angle, v) - 0.003, v, 0.005, 0.006, n=10)
         return
     for key, t, dr in [
         ("engine-alloy", 0.786, -0.043),
@@ -161,7 +165,7 @@ def aperture_cell(s, glass, a0, a1, z0, z1, a, z, rx, ry, twist=0, window=True):
         curr = row(1, t, dr)
         loft(glass, key, [last, curr])
         last = curr
-    loft(glass, "shadow", [last, [shoulder(a, z, -0.166)]])
+    loft(glass, "shadow", [last, [surface(a, z, -0.166)]])
 
 
 def bay_angle(z):
