@@ -836,6 +836,33 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const plate = scene.getObjectByName('cellular-face')!
     const separated = opened.getObjectByName('cellular-face')!
     assertFramed('coupling', true, separated)
+    const folded = scene.clone(true)
+    applyInspectionPose(folded, spec.id, true)
+    folded.updateMatrixWorld(true)
+    const carried = folded.getObjectByName('cellular-face')!
+    const body = new Box3().setFromObject(scene.getObjectByName('central-body')!, true)
+    const carriedFace = new Box3().setFromObject(carried.getObjectByName('cellular-deck')!, true)
+    const deployed = new Box3().setFromObject(plate, true)
+    assert.ok(deployed.max.y < body.min.y && Math.abs(deployed.min.y) < .003)
+    assert.ok(carriedFace.min.y > body.min.y && carriedFace.max.y <= body.max.y + .002)
+    assert.ok(carriedFace.min.z > body.max.z)
+    assert.ok(carried.getWorldPosition(new Vector3()).y - plate.getWorldPosition(new Vector3()).y > 4.8)
+    assert.equal(folded.getObjectByName('mobile-bridge')!.visible, false)
+    assert.equal(scene.getObjectByName('mobile-bridge')!.children.length, 2)
+    assert.equal(scene.getObjectByName('mobile-bridge')!.visible, true)
+    assert.ok(folded.getObjectByName('solar-pair')!.matrixWorld.equals(scene.getObjectByName('solar-pair')!.matrixWorld))
+    // Sample the narrow clearance between the two pairs of mating rings.
+    // The bridge lands behind the antenna foot and in front of the wheel pod.
+    const bridge = scene.getObjectByName('mobile-bridge')!
+    const wheels = scene.getObjectByName('rear-wheels')!
+    for (const x of [-.537, .537]) {
+      for (const [y, sign, seat] of [[2.447, -1, plate], [2.939, 1, wheels]] as const) {
+        const origin = new Vector3(x, y, .151005)
+        const onArm = new Raycaster(origin, new Vector3(0, 0, sign)).intersectObject(bridge)[0]
+        const onSeat = new Raycaster(origin, new Vector3(0, 0, -sign)).intersectObject(seat)[0]
+        assert.ok(onArm && onSeat && onArm.distance + onSeat.distance < .00003)
+      }
+    }
     const radiators = plate.getObjectByName('cellular-pairs')!
     for (const [w, h] of [[286, 600], [390, 557], [980, 850]]) {
       const shot = spacecraftShot(spec.id, 'fins', true, w, h)

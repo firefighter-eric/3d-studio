@@ -33,7 +33,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 }
 
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
-export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
+export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
   if (id === 'starlink-v3') {
     clone.traverse(part => {
@@ -42,9 +42,13 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
     return
   }
   if (id === 'starlink-direct') {
-    // Exploded inspection only. Blender's -Z points towards the Earth.
+    // Blender's -Z points towards Earth, and +Y runs along the bus.
     const panel = clone.getObjectByName('cellular-face')!
-    panel.position.y -= panel.userData.inspectionLift
+    if (stowed) {
+      // Plate-only comparison with the pre-launch photo. The other appendages stay out.
+      panel.position.z = -panel.userData.stowedY
+      clone.getObjectByName('mobile-bridge')!.visible = false
+    } else panel.position.y -= panel.userData.inspectionLift
     return
   }
   if (id === 'starlink-v2-mini') {

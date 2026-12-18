@@ -137,6 +137,13 @@ for shot in shots:
             normal = [axis.matrix_basis.copy() for axis in axes]
             for axis, rest in zip(axes, normal):
                 axis.matrix_basis = rest @ Matrix.Rotation(axis["rfPitch"], 4, "X")
+        if pose.get("stowPanel"):
+            antenna = scene.objects["cellular-face"]
+            extended_y = antenna.location.y
+            antenna.location.y = antenna["stowedY"]
+            links = list(scene.objects["mobile-bridge"].children_recursive)
+            for part in links:
+                part.hide_render = True
         if pose.get("liftPanel"):
             panel = scene.objects["cellular-face"]
             installed = panel.location.copy()
@@ -201,6 +208,10 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("stowPanel"):
+            antenna.location.y = extended_y
+            for part in links:
+                part.hide_render = False
         if pose.get("turnRF"):
             for axis, rest in zip(axes, normal):
                 axis.matrix_basis = rest

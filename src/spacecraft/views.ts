@@ -118,7 +118,7 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['engines', '推进器'], ['tiles', '背面'], ['legs', '翼根'], ['fins', '反作用轮'], ['coupling', '转动双翼'],
   ]
   if (id === 'starlink-direct') return [
-    ['full', '全貌'], ['upper', '直连天线'], ['ring', '阵元'], ['mounts', '支座'],
+    ['full', '全貌'], ['stowed', '收纳位置'], ['upper', '直连天线'], ['ring', '阵元'], ['mounts', '支座'],
     ['engines', '推进器'], ['legs', '激光终端'], ['tiles', '星体背面'], ['coupling', '拆开查看'], ['fins', '天线背板'],
   ]
   if (id === 'starlink-v3') return [
@@ -454,19 +454,19 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     return frame([4.21, .304, 2.63], 130, 25, fullDistance(15.6, height, 1.8), 39.46)
   }
   if (id === 'starlink-direct') {
-    const frame = camera(5.23, width / height)
+    const frame = camera(7.83, width / height)
     const lift = separated ? 1.72 : 0
-    if (view === 'upper') return frame([0, -.241 - lift, 3.446], -16, 26, fullDistance(2.744, height, 1.79), 5.7)
-    if (view === 'ring') return frame([.846, -.256 - lift, 3.04], 21, 38, .568, .71)
-    if (view === 'mounts') return frame([.481, -.225 - lift, 4.602], 23, 61, .645, .82)
-    if (view === 'engines') return frame([.019, -.047, 5.014], 16, 58, fullDistance(1.192, height, 1.77), 2.363)
-    if (view === 'legs') return frame([.915, -.032, 4.701], 13, 56, .927, 1.282)
-    if (view === 'tiles') return frame([-.094, .078, 2.607], 156, 18, fullDistance(6.035, height, 1.845), 11.877)
-    // Look at the rear connector from inside the gap, even on a portrait phone.
-    if (view === 'fins' && separated) return frame([.345, -.169 - lift, 3.6565], 198, 16, 1.04, 0)
-    if (view === 'coupling') return frame([0, -.233 - lift / 2, 3.45], 111, 32, fullDistance(4.367, height, 1.82), 6.54)
-    if (width / height < .71) return frame([3.68, .304, 2.63], 66, 27, fullDistance(16.38, height, 1.8), 29.7)
-    return frame([4.21, .304, 2.63], 50, 25, fullDistance(15.6, height, 1.8), 39.46)
+    if (view === 'stowed') return frame([0, -.054, 5.58], 29, 45, fullDistance(5.106, height, 1.87), 8.397)
+    if (view === 'upper') return frame([0, -.241 - lift, 1.151], -16, 26, fullDistance(2.96, height, 1.79), 5.7)
+    if (view === 'ring') return frame([.846, -.248 - lift, .767], 21, 38, .651, .71)
+    if (view === 'mounts') return frame([.49, -.225 - lift, 2.518], 25, 29, fullDistance(.938, height), 1.694)
+    if (view === 'engines') return frame([.019, -.047, 7.614], 16, 58, fullDistance(1.192, height, 1.77), 2.363)
+    if (view === 'legs') return frame([.915, -.032, 7.301], 13, 56, .927, 1.282)
+    if (view === 'tiles') return frame([-.094, .078, 3.979], 156, 18, fullDistance(8.638, height, 1.82), 12.177)
+    if (view === 'fins' && separated) return frame([.345, -.169 - lift, 1.3725], 198, 16, 1.04, 0)
+    if (view === 'coupling') return frame([0, -.233 - lift / 2, 1.805], 122, 21, fullDistance(4.711, height, 1.82), 7.241)
+    if (width / height < .71) return frame([3.68, .304, 4.975], 66, 27, fullDistance(16.38, height, 1.8), 29.7)
+    return frame([4.21, .304, 5.025], 50, 25, fullDistance(15.6, height, 1.8), 39.46)
   }
   if (id === 'starlink-v3') {
     const frame = camera(6.32, width / height)

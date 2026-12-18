@@ -165,7 +165,7 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['F9-2','迷你星链']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-v2-mini'])
   }
-  for (const query of ['Starlink Direct to Cell','手机直连卫星','DTC','Starlink 7-9']) {
+  for (const query of ['Starlink Direct to Cell','手机直连卫星','DTC','Starlink 7-9','Starlink Mobile V1']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-direct'])
   }
   for (const query of ['Starlink V3','第三代星链','Starlink 3.0','星链3.0']) {

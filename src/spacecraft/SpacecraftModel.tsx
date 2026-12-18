@@ -5,18 +5,18 @@ import { applyInspectionPose } from './assemblies'
 import { refineSpacecraftSurfaces } from './surfaces'
 import { instanceEngines, instanceSatelliteParts } from './instances'
 
-export function SpacecraftModel({ id, separated = false }: { id: SpacecraftId; separated?: boolean }) {
+export function SpacecraftModel({ id, separated = false, stowed = false }: { id: SpacecraftId; separated?: boolean; stowed?: boolean }) {
   const { scene } = useManagedGLTF(`/models/${id}.glb`, undefined, { clone: false })
   const model = useMemo(() => {
     const clone = scene.clone(true)
     clone.traverse(object => { if ('isMesh' in object) { object.castShadow = true; object.receiveShadow = true } })
-    if (separated) applyInspectionPose(clone, id)
+    if (separated || stowed) applyInspectionPose(clone, id, stowed)
     const dispose = refineSpacecraftSurfaces(clone)
     const spec = spacecraftSpec(id)
     if ('kind' in spec && spec.kind === 'satellite') return { clone, dispose, satellite: true }
     const engines = instanceEngines(clone)
     return { clone, dispose: () => { engines.dispose(); dispose() }, satellite: false }
-  }, [scene, id, separated])
+  }, [scene, id, separated, stowed])
   useLayoutEffect(() => {
     if (model.satellite) return instanceSatelliteParts(model.clone)
   }, [model])

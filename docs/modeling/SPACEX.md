@@ -501,15 +501,15 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 
 「转动双翼」让两副桁架和翼面一起转过约 53°，用于查看轴套和翼面背侧。对交付网格取 101 个角度检查，转动件与固定件之间未检出相交。另检查三组镜片视线、镜面与碟架间隙、两个姿态的手机取景。未模拟工作状态、在轨姿态控制或推进性能。
 
-## 星链手机直连卫星 · 2024 年首批
+## 星链手机直连卫星 · Starlink Mobile V1
 
-[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-direct) · [SpaceX 首次短信报告第 1 页实物](https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf#page=1) · [报告第 2 页相控阵尺寸](https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf#page=2) · [2024 年进展报告第 27 页](https://starlink.com/public-files/starlinkProgressReport_2024.pdf#page=27) · [Starlink 卫星技术](https://starlink.com/technology) · [SpaceX 申报附件 B 第 9 页](https://planet4589.org/astro/starsim/papers/StarGen2.pdf#page=9) · [NASA SCAF 第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27)
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-direct) · [SpaceX 首次短信报告第 1 页实物](https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf#page=1) · [报告第 2 页相控阵尺寸](https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf#page=2) · [Starlink Mobile V1 与 V2 在轨对照](https://starlink.com/assets-new/images/landing/misc/mobile_satellite_beams.webp) · [Starlink 连接示意图](https://starlink.com/assets-new/images/landing/misc/mobile_connection_diagram.webp) · [Starlink Mobile 官网](https://starlink.com/business/mobile) · [2024 年进展报告第 27 页](https://starlink.com/public-files/starlinkProgressReport_2024.pdf#page=27) · [Starlink 卫星技术](https://starlink.com/technology) · [SpaceX 申报附件 B 第 9 页](https://planet4589.org/astro/starsim/papers/StarGen2.pdf#page=9) · [NASA SCAF 第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27)
 
 2024 年 1 月首批六颗直连卫星的外观重建。沿用 V2 Mini 星体与双翼。按首份短信测试报告第 2 页的 **2.7 × 2.3 米** 建立独立面板。NASA 统计表按 2.7 米见方估算额外天线面积，此处以 SpaceX 描述这批硬件的尺寸为准。通过第 1 页叠放照拟合透视，核对面板外缘、阵元错列、两处银色支座与前部轮组的相对位置。以材质反射周围的颜色，未把现场反光做成涂装。
 
-依据照片中的周期性明暗估算出 20 对错列圆片，每对 42 加 41 片，共 1,660 片。圆片边缘、中心凹口、夹具、横轴、支座、连接线和背后模块是独立几何。阵元外形和计数仅描述模型。阵列真实电气设计、背面走线、背板厚度和具体连接方式未公开。保留照片中的贴装方位，太阳翼、侧向碟形天线和光学头按展开外观展示。面板移开 1.72 米仅用于拆解观察，未推断在轨展开动作。「天线背板」将相机置于面板和星体之间，可直接看到背面插接件。
+依据照片中的周期性明暗估算出 20 对错列圆片，每对 42 加 41 片，共 1,660 片。圆片边缘、中心凹口、夹具、横轴、支座、连接线和背后模块是独立几何。阵元外形和计数仅描述模型。阵列真实电气设计、背面走线、背板厚度和具体连接方式未公开。默认显示官网 V1 在轨图中的外伸天线，选「收纳位置」可对照首批照片。两种状态仅改变直连天线及其支臂，太阳翼、侧向碟形天线和光学头都保持展开。端部方位参照连接示意图中分块较多的一端，双支臂结构及间距为外观估算。两幅图没有给出连续运动路径。面板移开 1.72 米仅用于拆解观察，与真实飞行姿态独立。
 
-用同一台透视相机检查彩色、灰模和原图，另看掠射角、圆片、挂点与面板背面。对最终 GLB 进行 101 个位置的面板拆分检查，未发现与星体相交。网页按几何和材质合批，保留可独立修改的面板、装配支座和二十对阵列行。
+用同一台透视相机检查彩色、灰模和原图，另按官网在轨对照图检查轮廓和双支臂，查看掠射角、圆片、挂点与面板背面。对最终 GLB 进行 101 个位置的面板拆分检查，未发现与星体相交。网页按几何和材质合批，保留可独立修改的面板、装配支座和二十对阵列行。
 
 ## 星链 V3 · 第三代宽带卫星
 
