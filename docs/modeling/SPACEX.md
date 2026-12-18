@@ -284,3 +284,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 与五飞完整发射构型分开收录，按约 69.2 米的独立助推器制作。热分级环已抛离，俯视可以看到肋板、连接座和穹顶，靠近上沿的两侧保留捕获接点。四片栅格翼沿各自径向轴偏转，角度只用于展示。塔架和地面工装未纳入模型。
 
 以视频约 1 分 20 秒和 3 分 06 秒为主要局部参考。塔架下的近景可见外圈发动机上方的成排凸罩和整流罩缺口内的横肋。筒身采用金属材质和可编辑的顶点颜色表现纵向变化，尾段深浅、破损位置、外露构件与两处喷口数字均为画面估计。同期资料只提到少数外圈喷口有形变，模型用三处椭圆口示意，具体受损编号与变形程度无法从参考资料确认。
+
+## 星舰 HLS 登月器 · 2024 年 11 月方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-hls) · [NASA · 2024 年 11 月方案](https://www.nasa.gov/humans-in-space/nasa-spacex-illustrate-key-moments-of-artemis-lunar-lander-mission/) · [NASA · 登月器高度与升降设备](https://www.nasa.gov/reference/human-landing-systems-2/) · [NASA · 试验平台与护栏](https://www.nasa.gov/image-article/nasa-astronauts-test-spacex-elevator-concept-for-artemis-lunar-lander/) · [NASA · 月面正面图](https://www.nasa.gov/wp-content/uploads/2024/11/11-03-24-artemis-3-on-surface.jpg) · [在轨舷窗](https://www.nasa.gov/wp-content/uploads/2024/11/11-03-24-orion-transfer.jpg) · [下降与底部喷口](https://www.nasa.gov/wp-content/uploads/2024/11/11-04-24-hls-2-raptors.jpg) · [NASA 监察长办公室 · 出舱口高度](https://oig.nasa.gov/wp-content/uploads/2026/03/final-report-ig-26-004-nasas-management-of-the-human-landing-system-contracts.pdf#page=31)
+
+选取 NASA 2024 年 11 月的月面方案，以 52 米高度和 9 米筒径重建白色船体。用月面图中段的投影宽度作标尺，从顶端向下每隔约 0.5 米取一次宽度，用 25 处采样拟合鼻锥的连续曲面，检查了灰模、金属反射、窗框与圆角过渡。背面、舷窗深度和标记均依照多张图近似，舷窗为封闭发光面，没有还原舱内。
+
+以约 115 英尺为参考，将平台上位设在约 35.1 米。升降平台按试验样机的护栏、斜撑和透空格栅重建，提供落地和对接两种展示位置。四根悬索跟随平台收放。月面图未显示放下的吊篮，组合展示借用了地面测试形态。四条支腿、足垫、六组三联侧喷口、船底六个喷口及卷扬支架的数目、尺寸和连接处均为图像估算。概念方案仍会变动。

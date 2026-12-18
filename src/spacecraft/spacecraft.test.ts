@@ -91,6 +91,46 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, scene.getObjectByName('raptor-booster')!)
     assertFramed('coupling', true, opened.getObjectByName('raptor-ship')!, opened.getObjectByName('rvac-ship')!)
   }
+  if (spec.id === 'starship-hls') {
+    assert.equal(control?.view, 'tiles')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const lander = scene.getObjectByName('lander')!
+    assert.equal(lander.getObjectByName('split-crew-windows')!.userData.windows, 10)
+    for (const engines of ['raptor-ship', 'rvac-ship']) {
+      const group = lander.getObjectByName(engines)!
+      assert.equal(group.userData.engineCount, 3)
+      assert.ok(new Box3().setFromObject(group, true).min.y > 1.95)
+    }
+    for (let i = 1; i <= 4; i++) {
+      const pad = new Box3().setFromObject(lander.getObjectByName('lunar-leg-' + i)!, true)
+      assert.ok(Math.abs(pad.min.y) < .001 && pad.max.y > 9.4)
+      assert.ok(Math.max(Math.abs(pad.min.x), Math.abs(pad.max.x)) > 7)
+    }
+    // Width samples from the NASA front illustration, scaled to the 9 m barrel.
+    for (const [y, diameter] of [[51.5, 1.38], [48, 5.05], [45, 7.36], [42, 8.76]]) {
+      const hit = new Raycaster(new Vector3(5, y, 0), new Vector3(-1, 0, 0))
+        .intersectObject(lander.getObjectByName('lunar-shell')!)[0]
+      assert.ok(Math.abs(2 * hit.point.x - diameter) < .055)
+    }
+    // Each triplet is recessed into the hull. A painted black oval would fail.
+    for (let i = 0; i < 6; i++) for (const slot of [-1, 0, 1]) {
+      const a = (i + .5) * Math.PI / 3 + slot * .911 / 4.5
+      const radial = new Vector3(Math.sin(a), 0, Math.cos(a))
+      const from = radial.clone().multiplyScalar(5).setY(32.485)
+      const hit = new Raycaster(from, radial.negate()).intersectObject(lander)[0]
+      assert.ok(hit.distance > .81 && hit.distance < .94)
+    }
+    for (const [pose, y] of [[scene, .18], [opened, 35.1]] as const) {
+      const car = new Box3().setFromObject(pose.getObjectByName('lift-car')!, true)
+      const lines = new Box3().setFromObject(pose.getObjectByName('hoist-lines')!, true)
+      assert.ok(Math.abs(car.min.y - y) < .005)
+      assert.ok(Math.abs(lines.max.y - 38.28) < .001)
+      assert.ok(lines.min.y < car.max.y && lines.min.y > car.max.y - .045)
+      assert.ok(car.min.z > 4.67)
+    }
+    return
+  }
   if (spec.id === 'starhopper') {
     assert.equal(control, null)
     const root = scene.getObjectByName('starhopper')!
