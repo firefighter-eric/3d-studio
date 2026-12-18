@@ -128,6 +128,11 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("shadedFold"):
+            shades = [scene.objects[label + "-shade"] for label in ("notched", "extended")]
+            vertical_blades = [shade.matrix_basis.copy() for shade in shades]
+            for shade, rest in zip(shades, vertical_blades):
+                shade.matrix_basis = rest @ Matrix.Rotation(math.pi / 2, 4, "X")
         if pose.get("whiteControl"):
             coatings = [ob for ob in scene.objects if ob.get("darkTrial")]
             for ob in coatings:
@@ -172,6 +177,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("shadedFold"):
+            for shade, rest in zip(shades, vertical_blades):
+                shade.matrix_basis = rest
         if pose.get("whiteControl"):
             for ob in coatings:
                 ob.hide_render = False

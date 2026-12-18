@@ -714,6 +714,47 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(count, 8)
     return
   }
+  if (spec.id === 'starlink-visorsat') {
+    assert.equal(control?.view, 'ring')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const bus = scene.getObjectByName('visor-platform')!
+    const deck = new Box3().setFromObject(bus, true)
+    assert.equal(bus.getObjectByName('nadir-radomes')!.children.length, 4)
+    assert.ok(bus.matrixWorld.equals(opened.getObjectByName(bus.name)!.matrixWorld))
+    assert.ok(bus.getObjectByName('starboard-dish') && bus.getObjectByName('slanted-optic'))
+    const dishSpace = bus.getObjectByName('starboard-dish')!.matrixWorld.clone().invert()
+    const point = new Vector3()
+    bus.getObjectByName('outrigger-trays')!.traverse(piece => {
+      if (!(piece instanceof Mesh)) return
+      const toDish = dishSpace.clone().multiply(piece.matrixWorld)
+      const vertices = piece.geometry.attributes.position
+      for (let i = 0; i < vertices.count; i++) {
+        point.fromBufferAttribute(vertices, i).applyMatrix4(toDish)
+        const r = Math.hypot(point.x, point.z)
+        if (r < .09) assert.ok(point.y < .025 * (r / .09) ** 2 - .001)
+      }
+    })
+    const span = new Box3().setFromObject(bus.getObjectByName('visor-blanket')!, true).getSize(new Vector3())
+    assert.ok(Math.abs(span.y - 8.1) < .013 && Math.abs(span.x - 2.8) < .003)
+    for (const label of ['notched', 'extended']) {
+      const blade = scene.getObjectByName(label + '-shade')!
+      const folded = opened.getObjectByName(blade.name)!
+      assert.ok(blade.position.distanceTo(folded.position) < 1e-6)
+      assert.ok(Math.abs(blade.quaternion.angleTo(folded.quaternion) - Math.PI/2) < .00001)
+      const sheet = new Box3().setFromObject(blade.getObjectByName(label + '-blank')!, true)
+      const stowed = new Box3().setFromObject(folded, true)
+      assert.ok(sheet.min.y >= 0 && sheet.min.y < .009)
+      assert.ok(stowed.max.y < deck.min.y && stowed.min.z > .135)
+      // Trace through characteristic changes of width, including the small bottom tab.
+      const covered = (x: number, y: number) => !!new Raycaster(new Vector3(x,y,1.1),new Vector3(0,0,-1)).intersectObject(blade)[0]
+      if (label === 'notched') {
+        assert.ok(covered(.748, .025) && !covered(.589,.025))
+        assert.ok(covered(1.087, .163) && !covered(1.087,.257))
+      } else assert.ok(covered(-1.46,.169) && !covered(-1.46,.339))
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
