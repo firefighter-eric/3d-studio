@@ -490,6 +490,40 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     for (const name of ['solar-half', 'radiator-half']) assert.ok(trunk.getObjectByName(name))
     return
   }
+  if (spec.id === 'dragon-usdv') {
+    assert.equal(control?.view, 'fins')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const span = new Box3().setFromObject(scene, true).getSize(new Vector3()).x
+    assert.ok(Math.abs(span - 22.4) < .01)
+    assert.equal(scene.getObjectByName('docking-deck')!.userData.draco, 4)
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.draco, 12)
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.escapePairs, 0)
+    assert.equal(scene.getObjectByName('soft-capture-ring')!.userData.petals, 3)
+    assert.ok(!scene.getObjectByName('nose-pivot') && !scene.getObjectByName('trunk-fins'))
+    const jets = scene.getObjectByName('deorbit-array')!
+    assert.equal(jets.children.length, 30)
+    assertFramed('engines', false, jets)
+    assert.ok(jets.matrixWorld.equals(opened.getObjectByName(jets.name)!.matrixWorld))
+    for (let i = 0; i < 30; i++) {
+      const a = i * Math.PI / 15
+      const depth = (r: number) => {
+        const eye = new Vector3(r * Math.sin(a), -.6, r * Math.cos(a))
+        return new Raycaster(eye, new Vector3(0, 1, 0)).intersectObject(jets)[0].point.y
+      }
+      assert.ok(depth(1.51) - depth(1.576) > .086)
+    }
+    for (const side of ['port', 'starboard']) {
+      const wing = scene.getObjectByName('solar-pivot-' + side)!
+      const rotated = opened.getObjectByName(wing.name)!
+      assert.ok(wing.getWorldPosition(new Vector3()).distanceTo(rotated.getWorldPosition(new Vector3())) < 1e-6)
+      assert.ok(Math.abs(wing.quaternion.angleTo(rotated.quaternion) - .3 * Math.PI) < .001)
+      assert.equal(wing.userData.panels, 64)
+      const edges = new Box3().setFromObject(rotated, true)
+      assert.ok(side === 'port' ? edges.max.x < -1.94 : edges.min.x > 1.94)
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -55,6 +55,7 @@ export const recipes = {
   'dragon-pad-abort': ['capsule_finish', 'early_dragon', 'dragonfly', 'pad_abort', 'escape_test'],
   'dragon-cupola': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'c207', 'cupola', 'inspiration_four'],
   'dragon-polaris': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'c207', 'polaris', 'polaris_dawn'],
+  'dragon-usdv': ['capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'deorbit', 'us_deorbit'],
 }
 
 export async function prepare(id, action = 'prepare') {
