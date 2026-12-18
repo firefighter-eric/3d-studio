@@ -684,6 +684,16 @@ export const SPACECRAFT = [
     aliases: ['星链载荷模拟器 星链模拟星 Starlink simulator Starlink mass simulator Starlink dummy payload 星舰模拟卫星'],
     source: 'https://www.spacex.com/launches/starship-flight-10', sourceLabel: 'SpaceX · 星舰第十次飞行',
   },
+  {
+    id: 'falcon-reusable-2011', name: '猎鹰 9 号 · 全回收方案', english: 'REUSABLE FALCON 9 / 2011',
+    configuration: '2011 年演示构型 · 未飞行', height: 48.1, diameter: 3.66,
+    engines: '一级 9 台 Merlin，二级 1 台真空发动机',
+    description: '2011 年的演示设想让两级火箭和龙飞船分别着陆。点「展示着陆」可并排查看三组支腿，以及二级顶部向侧面延伸的隔热罩。',
+    detail: '依据 SpaceX 当年的演示片重建，以同期猎鹰 9 号和龙飞船的尺寸估算比例。支腿机构、隔热罩接缝和背面细节为示意。并排摆放便于比较，演示中三者分别返回。',
+    features: ['两级回收设想', '二级弧形隔热罩', '四条伸缩支腿', '龙飞船动力着陆'],
+    aliases: ['2011 全回收猎鹰 Reusable Falcon 9 2011 Falcon flyback two stage reuse 猎鹰9号全回收 二级回收设想'],
+    source: 'https://spaceflightnow.com/news/n1109/30spacexflyback/', sourceLabel: 'Spaceflight Now · 2011 年回收方案',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

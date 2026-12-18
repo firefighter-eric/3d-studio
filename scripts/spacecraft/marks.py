@@ -180,7 +180,9 @@ finishes.update(
 )
 
 
-def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red", round_nine=False, crest_only=False):
+def falcon_crest(
+    ink, a, r, z, ink_base="enamel", colour="falcon-red", round_nine=False, crest_only=False, show_flag=True
+):
     # Outlines of the early FALCON stencil and its stylised swept bird.
     glyphs.update(
         {
@@ -282,7 +284,8 @@ def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red", round_nin
                 (0.129, -0.058),
             ],
         )
-        flag(ink, a, r, z - 1.861, 1.899)
+        if show_flag:
+            flag(ink, a, r, z - 1.861, 1.899)
         return
     for j, path in enumerate(glyphs["9"]):
         decal(
@@ -293,4 +296,5 @@ def falcon_crest(ink, a, r, z, ink_base="enamel", colour="falcon-red", round_nin
             z - 1.007,
             [((x - 0.5) * 0.506, y * 0.535) for x, y in path],
         )
-    flag(ink, a, r, z - 1.811, 1.564)
+    if show_flag:
+        flag(ink, a, r, z - 1.811, 1.564)

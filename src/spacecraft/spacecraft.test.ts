@@ -1227,6 +1227,46 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(unit.parent!.children.filter(o => o.name.startsWith('mass-article')).length, 1)
     return
   }
+  if (spec.id === 'falcon-reusable-2011') {
+    const groups = ['return-booster', 'return-upper', 'return-capsule']
+    const recovery = groups.map(name => opened.getObjectByName(name)!)
+    const upper = opened.getObjectByName('return-upper')!
+    assert.ok(upper.getObjectByName('swept-gold-shield'))
+    assert.ok(upper.getObjectByName('return-nozzle'))
+    assert.equal(scene.getObjectByName('merlin-1c')!.children.length, 9)
+    for (const part of ['unpressurized-trunk', 'nose-cover']) {
+      assert.ok(scene.getObjectByName(part)!.visible)
+      assert.equal(opened.getObjectByName(part)!.visible, false)
+    }
+    let legs = 0, sleeves = 0, ports = 0
+    opened.traverse(o => {
+      ports += o.userData.jetCount ?? 0
+      if (/^(?:shoe|capsule-foot)(?:_\d+)?$/.test(o.name)) {
+        assert.ok(Math.abs(new Box3().setFromObject(o, true).min.y) < 1e-4, o.name)
+        legs++
+      }
+      if (o.userData.travel !== undefined) {
+        const closed = scene.getObjectByName(o.name)!
+        assert.ok(o.position.y > closed.position.y)
+        const end = o.getWorldPosition(new Vector3())
+        const group = o.parent!.parent!
+        const shoe = group.children.find(c => c.name.startsWith('shoe'))!
+        assert.ok(end.distanceTo(shoe.getWorldPosition(new Vector3())) < .0001, o.name)
+        sleeves++
+      }
+    })
+    assert.deepEqual([legs, sleeves, ports], [12, 16, 8])
+    const bounds = recovery.map(group => new Box3().setFromObject(group, true))
+    for (const [i, b] of bounds.entries()) {
+      assert.ok(Math.abs(b.min.y) < .0001)
+      if (i > 0) assert.ok(bounds[i-1].max.x < b.min.x)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, ...recovery)
+    assertFramed('engines', false, scene.getObjectByName('merlin-1c')!)
+    assertFramed('engines', true, opened.getObjectByName('merlin-1c')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

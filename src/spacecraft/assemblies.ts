@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'falcon-reusable-2011') return { open: '展示着陆', close: '返回发射构型', view: 'full' }
   if (id === 'starlink-simulator') return { open: '八件堆叠', close: '单件查看', view: 'full' }
   if (id === 'starlink-v2') return { open: '展开太阳翼', close: '收起太阳翼', view: 'full' }
   if (id === 'starlink-v3') return { open: '偏转天线', close: '复位天线', view: 'mounts' }
@@ -37,6 +38,18 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
+  if (id === 'falcon-reusable-2011') {
+    // In the 2011 film the two stages return independently. Compare their
+    // landed silhouettes at the same scale, with the capsule to the right.
+    clone.traverse(part => {
+      const { landQuat, landPos, travel, jettison } = part.userData
+      if (jettison) part.visible = false
+      if (landQuat) part.quaternion.fromArray(landQuat)
+      if (travel !== undefined) part.position.y += travel
+      if (landPos) part.position.fromArray(landPos)
+    })
+    return
+  }
   if (id === 'starlink-simulator') {
     // Only the display copies are stacked. The download and scene library
     // keep the single article. Geometry and materials remain shared.

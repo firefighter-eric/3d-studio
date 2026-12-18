@@ -145,6 +145,22 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("land2011"):
+            recovery = [(obj, obj.matrix_basis.copy(), obj.hide_render) for obj in scene.objects]
+            for obj, _, _ in recovery:
+                if obj.get("jettison") or obj.name in pose.get("exclude", []):
+                    obj.hide_render = True
+                    for child in obj.children_recursive:
+                        child.hide_render = True
+                if "landQuat" in obj:
+                    x, y, z, w = obj["landQuat"]
+                    obj.rotation_mode = "QUATERNION"
+                    obj.rotation_quaternion = (w, x, -z, y)
+                if "landPos" in obj:
+                    x, y, z = obj["landPos"]
+                    obj.location = (x, -z, y)
+                if "travel" in obj:
+                    obj.location.z += obj["travel"]
         if pose.get("turnRF"):
             axes = [ob for ob in scene.objects if "rfPitch" in ob]
             normal = [axis.matrix_basis.copy() for axis in axes]
@@ -232,6 +248,10 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
+        if pose.get("land2011"):
+            for obj, matrix, hidden in recovery:
+                obj.matrix_basis = matrix
+                obj.hide_render = hidden
         if pose.get("stowPanel"):
             antenna.location.y = extended_y
             for part in links:

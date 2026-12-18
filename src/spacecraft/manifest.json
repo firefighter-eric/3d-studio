@@ -950,5 +950,19 @@
     "units": "metres",
     "sha256": "8fa2a1ef95895ccc2a58f208fe9021c1d41e157e02c026b1b9548027937c8609",
     "builder": "Blender MCP"
+  },
+  "falcon-reusable-2011": {
+    "bytes": 11315532,
+    "triangles": 550478,
+    "meshes": 420,
+    "hullTiles": 0,
+    "dimensions": [
+      5.222000585273666,
+      48.10000122192609,
+      5.221999883651733
+    ],
+    "units": "metres",
+    "sha256": "d98c72764c1c39b6e00908e22cff9f1ec77187dc30964499c905ada3b68ade86",
+    "builder": "Blender MCP"
   }
 }
