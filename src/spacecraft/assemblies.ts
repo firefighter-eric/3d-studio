@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if ('lidRise' in spacecraftSpec(id)) return { open: '查看吊装', close: '合拢罐体', view: 'full' }
   if (id === 'starship-sn7') return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('removableStand' in spacecraftSpec(id)) return { open: '隐藏支架', close: '显示支架', view: 'engines' }
   if (id === 'falcon-reusable-2011') return { open: '展示着陆', close: '返回发射构型', view: 'full' }
@@ -42,7 +43,12 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
-  if ('removableStand' in spacecraftSpec(id)) {
+  const tank = spacecraftSpec(id)
+  if ('lidRise' in tank) {
+    clone.getObjectByName(tank.liftPart)!.position.y += tank.lidRise
+    return
+  }
+  if ('removableStand' in tank) {
     clone.getObjectByName('test-stand')!.visible = false
     if (id === 'starship-sn7') {
       clone.getObjectByName('sn7-ice')!.visible = false

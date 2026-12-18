@@ -145,6 +145,10 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("lidLift"):
+            dome = scene.objects["sn72-upper"]
+            base_z = dome.location.z
+            dome.location.z += pose["lidLift"]
         if pose.get("releasePlate"):
             gate = scene.objects["sliding-payload-door"]
             plate = scene.objects["flight-article-1"]
@@ -257,6 +261,8 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
+        if pose.get("lidLift"):
+            dome.location.z = base_z
         if pose.get("releasePlate"):
             gate.location, plate.location = door_start,cargo_start
         if pose.get("land2011") or pose.get("exclude"):
