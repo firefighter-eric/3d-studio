@@ -596,3 +596,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 《Future Vehicles》图中左起第三枚绘有三只深色尾裙，对应每个芯级九台 Merlin 1D 的重型方案。按图中标尺估算高约 55.6 米。三枚直径 3.6 米的短芯沿横向排列，白色侧芯顶部约为 36.5 米。主芯有纵向字标和黑色级间段，左右各做上下两处接头。
 
 喷口借用同期 Merlin 1C 手册图中的方阵形式。尾裙开口、背面、接头及内部零件是便于观察的外观重建。检查三组喷口的开口、展开后侧芯连接件的归属和正视轮廓，另以正下方视角比较三套尾段。
+
+## 星链模拟载荷 · 星舰第十次飞行
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-simulator) · [SpaceX · 星舰第十次飞行和部署时间线](https://www.spacex.com/launches/starship-flight-10) · [部署过程录像 · 19 分 21 秒侧面及 19 分 33 秒俯视](https://www.youtube.com/watch?v=drAPbG9aVS0&t=16s) · [Via Satellite · 舱内照片](https://www.satellitetoday.com/launch/2025/08/27/starships-payload-milestone-in-test-flight-gives-a-preview-of-v3-starlink-launches/) · [Starlink · 后来的第三代通信卫星](https://starlink.com/updates/starlink-version-3-satellites)
+
+星舰第十次飞行共释放八件星链模拟载荷。这里单独重建一件，沿用金属板的分缝、贯通长槽、卷边和横肋。将舱内俯视录像 T+19:33 的外角、中缝和横梁对齐到同角度的灰模与金属材质渲染，再看 T+19:21 和 T+19:55 物体移出舱门时的侧缘和背面。两条留在舱内的平行导轨属于部署装置。
+
+以同级星体的尺度为参考，把外廓估成约 5.2 × 3.2 米。广角畸变和遮挡会影响估算，槽孔按每半片 16 列、每列 5 处近似，接头、折边厚度、紧固件和背面结构为示意。下载文件保留单件。网页「八件堆叠」共用这一件的网格，间距为便于观察而设。

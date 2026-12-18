@@ -1194,6 +1194,39 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     batch.dispose()
     return
   }
+  if (spec.id === 'starlink-simulator') {
+    const unit = scene.getObjectByName('mass-article')!
+    const dims = new Box3().setFromObject(unit, true).getSize(new Vector3())
+    assert.ok(Math.abs(dims.x - 5.2) < .005 && Math.abs(dims.y - 3.22) < .005)
+    assert.ok(dims.z < .18 && dims.z > .15)
+    let columns = 0
+    unit.traverse(obj => { if (obj.userData.apertureCount === 5) columns++ })
+    assert.equal(columns, 32)
+    for (const sign of [-1, 1]) for (let col = 0; col < 16; col++) {
+      const x = sign * (.133 + .156 * col)
+      for (const row of [-1.13, -.691, 0, .691, 1.13]) {
+        const ray = new Raycaster(new Vector3(x, row + 1.61, 1), new Vector3(0, 0, -1))
+        assert.equal(ray.intersectObject(unit).length, 0, 'Light should pass through each slot')
+        ray.ray.origin.x += .047
+        assert.ok(ray.intersectObject(unit).length, 'A solid web should separate neighbouring slots')
+      }
+    }
+    const stack = opened.getObjectByName('mass-article')!.parent!.children.filter(o => o.name.startsWith('mass-article'))
+    assert.equal(stack.length, 8)
+    for (let i = 1; i < stack.length; i++) {
+      const a = new Box3().setFromObject(stack[i - 1], true)
+      const b = new Box3().setFromObject(stack[i], true)
+      assert.ok(a.min.z > b.max.z)
+    }
+    assertFramed('full', false, unit)
+    assertFramed('full', true, opened)
+    assertFramed('engines', true, opened)
+    const dispose = instanceSatelliteParts(opened)
+    assert.ok(opened.children.some(o => o instanceof InstancedMesh && o.count === 8 * 32))
+    dispose()
+    assert.equal(unit.parent!.children.filter(o => o.name.startsWith('mass-article')).length, 1)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

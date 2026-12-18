@@ -674,6 +674,16 @@ export const SPACECRAFT = [
     aliases: ['猎鹰九号重型2010廿七机 猎鹰9重型27机 2010重型九机组 Falcon 9 Heavy 27 2010 F9H 1D 黑裙三芯'],
     source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
   },
+  {
+    id: 'starlink-simulator', name: '星链模拟载荷', english: 'STARLINK / PAYLOAD SIMULATOR',
+    kind: 'satellite', configuration: '星舰第十次飞行 · 2025 年', height: 3.22,
+    sizeLabel: '模拟载荷', sizeText: '约 5.2 × 3.2 m', solar: '无，金属模拟载荷',
+    description: '两片开有长槽的金属板由中央梁连成一体。切换到「八件堆叠」可查看弹出前的排列。',
+    detail: '按 2025 年 8 月 26 日星舰舱内画面重建。该次任务释放了八件模拟载荷，用于检验部署过程。尺寸、槽数、厚度、背面构造和堆叠间距都为估算。',
+    features: ['两侧开槽面板', '中央接缝', '分层边框', '八件堆叠示意'],
+    aliases: ['星链载荷模拟器 星链模拟星 Starlink simulator Starlink mass simulator Starlink dummy payload 星舰模拟卫星'],
+    source: 'https://www.spacex.com/launches/starship-flight-10', sourceLabel: 'SpaceX · 星舰第十次飞行',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
