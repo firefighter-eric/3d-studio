@@ -766,7 +766,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'starship-sn7', name: '星舰 SN7 · 低温试验罐', english: 'STARSHIP SN7 / CRYOGENIC TEST',
-    configuration: '博卡奇卡 · 2020 年 6 月', height: 13.56, diameter: 9, removableStand: true,
+    configuration: '博卡奇卡 · 2020 年 6 月', height: 13.56, diameter: 9, removableStand: true, iceLayer: 'sn7-ice',
     sizeLabel: '含架总高 / 罐径', sizeText: '约 13.6 m / 9 m', engines: '未装发动机',
     description: '短筒身下方露出大幅下凸的封头。蓝色拉带跨过顶盖，白霜覆盖罐壁，靠近支架的一圈竖向加强筋仍露在外面。',
     detail: '默认展示试验中的结霜状态。切换到裸罐可以移除支架、拉带、试验阀组和霜层，查看封头与筒身接缝。上下封头之间高约 10.5 米，带架与仪表总高约 13.6 米。霜线、阀组背面及连接件按照片估算。',
@@ -803,6 +803,16 @@ export const SPACECRAFT = [
     features: ['圆肩分瓣封头', '裙部圆管', '链条与收紧器', '上半罐吊装视图'],
     aliases: ['2020年1月第一试验罐 一月首罐 1月上旬试验罐 January Tank 1 Starship Test Tank 1 试验贮箱'],
     source: 'https://www.teslarati.com/spacex-new-starship-tank-explosive-test/', sourceLabel: 'Teslarati · 1 月首罐转运照',
+  },
+  {
+    id: 'starship-test-tank-2', name: '星舰 · 1 月第二个试验罐', english: 'STARSHIP / JANUARY TEST TANK 2',
+    configuration: '博卡奇卡 · 2020 年 1 月下旬', height: 11.5, diameter: 9, removableStand: true, iceLayer: 'jan-ice',
+    sizeLabel: '含架总高 / 罐径', sizeText: '约 11.5 m / 9 m', engines: '未装发动机',
+    description: '黄色斜拉带越过黑色试验架，罐壁的白霜在竖板上沿形成起伏边界。罐顶蓝阀向一侧偏出，下封头的小管向下延伸。',
+    detail: '还原 1 月下旬低温试验中的一个瞬间。按 9 米直径估算，含支架和顶部装置约 11.5 米。可切换到裸罐查看焊缝。背侧、霜层、管线和画面外的固定点为近似。未包含水汽、操作平台和周边设施。',
+    features: ['偏置蓝阀与弧形软管', '霜线与裸罐对照', '斜拉带与收紧器', '锥形下封头'],
+    aliases: ['2020年1月第二试验罐 一月二罐 1月下旬试验罐 January Tank 2 Starship Test Tank 2 试验贮箱 低温试验'],
+    source: 'https://www.youtube.com/watch?v=2TDaMCMEc8Q', sourceLabel: 'NASASpaceflight · 1 月下旬试验实拍',
   },
 ] as const
 
