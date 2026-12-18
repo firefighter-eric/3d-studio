@@ -46,7 +46,8 @@ const brandAliases: Record<ModelBrand, string> = {
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
-  rocket: 'rocket spacecraft 航天 太空', computer: 'computer desktop laptop 计算机 笔记本 台式机 工作站',
+  rocket: 'rocket spacecraft 航天 太空', spacecraft: 'spacecraft spaceship 航天 太空 飞船',
+  computer: 'computer desktop laptop 计算机 笔记本 台式机 工作站',
   phone: 'phone smartphone 智能手机', tablet: 'tablet', drone: 'drone UAV 飞行器', camera: 'camera 摄影 摄像机',
   stabilizer: 'gimbal 云台', microphone: 'microphone mic 收音', headphones: 'headphones earbuds', watch: 'watch 可穿戴',
   headset: 'headset VR AR 空间计算', rack: 'rack NV72 NVL72 液冷', server: 'server 算力', gpu: 'GPU 显卡 芯片',
@@ -92,8 +93,11 @@ function describeModel(asset: ModelAsset): LibraryModel {
       aliases: [...product.features, ...(isGeForceProductId(asset.id) ? ['GeForce', 'FE', '创始版', '公版显卡'] : []), ...(asset.id === 'nvidia-dgx-station' ? ['NV Studio', 'NVIDIA Studio'] : [])],
       preview: nvidiaPreviewUrl(asset.id), download: nvidiaModelUrl(asset.id) }
   }
-  if (isSpacecraftId(asset.id)) return { ...asset, brand: 'spacex', type: 'rocket', source: 'reconstructed', aliases: spacecraftSpec(asset.id).aliases,
-    preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
+  if (isSpacecraftId(asset.id)) {
+    const item = spacecraftSpec(asset.id)
+    return { ...asset, brand: 'spacex', type: 'kind' in item ? item.kind : 'rocket', source: 'reconstructed', aliases: item.aliases,
+      preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
+  }
   if (isCarId(asset.id)) return { ...asset, brand: 'original', type: 'car', source: 'original', aliases: ['方程式赛车', 'racing', 'F1'], preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
   const types = { rocket: 'rocket', basalt: 'nature', launchpad: 'facility', antenna: 'facility' } as const
   return { ...asset, brand: 'original', type: types[asset.id as keyof typeof types], source: 'original', aliases: [], preview: `/models/thumbnails/${asset.id}.webp` }

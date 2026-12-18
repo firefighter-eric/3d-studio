@@ -91,6 +91,27 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, scene.getObjectByName('raptor-booster')!)
     assertFramed('coupling', true, opened.getObjectByName('raptor-ship')!, opened.getObjectByName('rvac-ship')!)
   }
+  if (spec.id === 'its-spaceship') {
+    assert.equal(control, null)
+    assertFramed('full', false, scene)
+    const ship = new Box3().setFromObject(scene.getObjectByName('ship')!, true)
+    assert.ok(Math.abs(ship.getSize(new Vector3()).z - 49.5) < .04)
+    assert.ok(Math.abs(ship.getSize(new Vector3()).x - 17) < .01)
+    const left = scene.getObjectByName('solar-fan-left')!, right = scene.getObjectByName('solar-fan-right')!
+    const a = new Box3().setFromObject(left, true), b = new Box3().setFromObject(right, true)
+    assert.ok(Math.abs(a.min.x + b.max.x) < .01 && b.max.x > 40)
+    assert.ok(a.min.y > 8 && a.max.y > 37)
+    for (const wing of [left, right]) {
+      assert.equal(wing.userData.pleats, 7)
+      assert.ok(wing.userData.cells > 1000)
+    }
+    assert.ok(scene.getObjectByName('solar-drive-collars'))
+    assert.equal(scene.getObjectByName('raptor-ship')!.children.length, 3)
+    assert.equal(scene.getObjectByName('rvac-ship')!.children.length, 6)
+    assert.equal(assetById[spec.id].sceneScale, .034)
+    assert.ok(bounds.getSize(new Vector3()).x * assetById[spec.id].sceneScale < 3)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

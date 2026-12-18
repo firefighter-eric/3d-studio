@@ -104,9 +104,12 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
           <div className="spacecraft-features">{spacecraft.features.map(feature => <span key={feature}>{feature}</span>)}</div>
           <dl className="model-details spacecraft-details">
             <div><dt>构型</dt><dd>{spacecraft.configuration}</dd></div>
-            <div><dt>高度 / 直径</dt><dd>{spacecraft.height} m / {spacecraft.diameter} m</dd></div>
+            {'sizeText' in spacecraft
+              ? <div><dt>{spacecraft.sizeLabel}</dt><dd>{spacecraft.sizeText}</dd></div>
+              : <div><dt>高度 / 直径</dt><dd>{spacecraft.height} m / {spacecraft.diameter} m</dd></div>}
             <div><dt>发动机</dt><dd>{spacecraft.engines}</dd></div>
-            <div><dt>模型文件</dt><dd>GLB · {(modelInfo!.bytes / 1048576).toFixed(1)} MB · 米制</dd></div>
+            <div><dt>三角面</dt><dd>{modelInfo!.triangles.toLocaleString()}</dd></div>
+            <div><dt>模型文件</dt><dd>GLB · {(modelInfo!.bytes / 1048576).toFixed(2)} MiB · 米制</dd></div>
           </dl>
           {control && <button className="button secondary full-width separation-button" aria-pressed={separated} onClick={() => { setSeparated(!separated); setView(control.view); setAutoRotate(false) }}><Layers size={17} />{separated ? control.close : control.open}<span>{separated ? 'ON' : 'OFF'}</span></button>}
         </> : dji ? <>
