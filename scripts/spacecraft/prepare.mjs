@@ -86,8 +86,13 @@ export async function prepare(id, action = 'prepare') {
   const dir = resolve('output/spacecraft', id)
   await mkdir(dir, { recursive: true })
   const target = resolve(dir, id)
-  // Keep the self-contained satellite script within Blender MCP's safe parser budget.
-  const launchParts = spec.kind === 'satellite' ? [] : ['marks', 'engines']
+  // Ship only the shared helpers used by the recipe to Blender MCP.
+  // Standalone Dragon models have their own jets. Only the abort stack
+  // includes a Falcon carrier and requires the shared engine array.
+  const launchParts = spec.kind === 'satellite' ? [] : ['marks']
+  if (spec.kind !== 'satellite' && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {
+    launchParts.push('engines')
+  }
   const sources = ['workshop', ...launchParts, ...recipe.slice(0, -1), 'deliver']
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
