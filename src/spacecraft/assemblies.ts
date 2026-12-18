@@ -1,6 +1,9 @@
 import type { Object3D } from 'three'
 import { spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
 
+// Room for the below-ship camera at phone aspect ratios. Inspection only.
+export const BFR_GAP = { 'bfr-2017': 62, 'bfr-2018': 82 } as const
+
 type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
@@ -48,8 +51,8 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId) {
     for (let i = 1; i <= 4; i++) clone.getObjectByName('grid-fin-' + i)!.rotateX(-Math.PI / 2)
     return
   }
-  if (id === 'bfr-2017') {
-    clone.getObjectByName('ship')!.position.y += 28
+  if (id === 'bfr-2017' || id === 'bfr-2018') {
+    clone.getObjectByName('ship')!.position.y += BFR_GAP[id]
     return
   }
   if (id === 'its-2016') {

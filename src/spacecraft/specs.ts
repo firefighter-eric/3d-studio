@@ -372,6 +372,16 @@ export const SPACECRAFT = [
     aliases: ['BFR2017 BFR 2017 BFS 2017 Big Falcon Rocket Interplanetary 2017 阿德莱德方案 三角翼飞船 大猎鹰火箭 2017 地球点对点 Earth to Earth'],
     source: 'https://www.youtube.com/watch?v=tdUX3ypDVwI&t=998s', sourceLabel: 'SpaceX · 2017 年 IAC 发布会',
   },
+  {
+    id: 'bfr-2018', name: 'BFR 2018', english: 'BFR / DEARMOON 2018',
+    configuration: '2018 年 9 月 · 绕月方案', height: 118, diameter: 9,
+    engines: '31 × Raptor + 7 × Raptor',
+    description: '2018 年公布的绕月运输方案，带一对前翼、六排舷窗和三处翼尖着陆脚。',
+    detail: '这版 55 米飞船有两片活动尾翼，背部的固定翼也承担着陆支撑。点「船底」分开两级，可以看到环绕七个喷口的扇形尾舱盖。此方案未建成。翼展、级间重叠、窗格、舱盖分缝与一级喷口排布按当年公开画面估算。',
+    features: ['前翼与三点式着陆脚', '观景窗与六排舷窗', '环形分舱盖', '中央一台、外围六台'],
+    aliases: ['BFR2018 BFR 2018 BFS 2018 Big Falcon Rocket dearMoon 2018 环月飞行 绕月旅客 霍桑发布会 大猎鹰火箭 2018'],
+    source: 'https://spaceflightnow.com/2018/09/18/japanese-billionaire-reserves-moon-flight-with-spacex/', sourceLabel: 'Spaceflight Now · 2018 年绕月方案',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

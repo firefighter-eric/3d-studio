@@ -44,6 +44,7 @@ export const recipes = {
   'its-2016': ['raptor', 'struts', 'transport', 'interplanetary'],
   'its-spaceship': ['raptor', 'struts', 'transport', 'cruise', 'cruise_ship'],
   'bfr-2017': ['raptor', 'struts', 'bfr', 'adelaide', 'adelaide_stack'],
+  'bfr-2018': ['raptor', 'struts', 'bfr', 'dearmoon', 'bfr_moon'],
 }
 
 export async function prepare(id, action = 'prepare') {
