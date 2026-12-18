@@ -402,3 +402,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 建模保留起飞前的深色窗面、浅色贴片、两个外接插口、圆顶与跨接件，并单独制作了白色四翼尾舱。背面缺少同等清晰度的特写，贴片范围及连接件按可见区域补齐。分离照中尾舱下口处于暗部，内衬、加强圈和接头仅为示意。
 
 用约 28° 方位、仰视约 15° 的机位检查灰模与反射，另按飞行侧照复核稳定翼轮廓。选择「舱底」后，舱体上移 6.35 m 便于检视，尾舱留在原位。检查五种画布尺寸下的展开、合拢及舱底构图，并确认镜头在两段之间。下载文件保持合拢状态。
+
+## Inspiration4 · 观景穹顶版坚韧号
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/dragon-cupola) · [SpaceX · Inspiration4](https://www.spacex.com/launches/inspiration4/) · [Time · 2021 年 7 月穹顶尺寸](https://time.com/6081857/bezos-branson-inspiration4/) · [Space.com · 穹顶与训练装置](https://www.space.com/spacex-dragon-cupola-inspiration4-private-spaceflight) · [Space.com · SpaceX 轨道镜头](https://www.space.com/spacex-inspiration4-cupola-view-of-earth) · [SpaceX · 龙飞船](https://www.spacex.com/vehicles/dragon/)
+
+以 2021 年 9 月的 Inspiration4 任务为准，沿用载人龙飞船标称高 8.1 m、直径 4 m。根据 SpaceX 登船桥一侧的实拍调整两道长棱、中央凹槽、下方三角形盖板、侧面光学开口和数字 4 标识。外壳背向照片的一面根据可见侧推定。
+
+移除对接用的三片导向结构，按 Time 同期报道将透明穹顶定为直径 1.17 m、弧高 0.46 m 的球冠。用 SpaceX 在轨镜头核对压环外形，用训练图对照深色侧垫。压环、衬垫、下方舱盖与内部材料为外观估计。玻璃使用适于网页的透明材质，未模拟玻璃叠层和实际折射。
+
+用发射台侧视和开罩三分之四视角对比灰模与反射，再从鼻罩附近检查穹顶。网页点「穹顶」会翻开鼻罩，下载时鼻罩合拢。测试读取打包后的网格，检查窗宽、弧高、透明度和开闭遮挡。以球冠所在球面作保守检查，从 0° 到 118° 每隔 2° 测一次鼻罩三角面间隙。开度和间距均为展示设置。

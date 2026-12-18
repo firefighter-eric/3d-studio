@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Vector3 } from 'three'
+import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl } from './assemblies'
 import { SPACECRAFT } from './specs'
@@ -401,6 +401,60 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       const y: number = (target[1] + offset[1] + 2.9) * spec.height / 5.8
       assert.ok(y > upperLip && y < upper.position.y)
     }
+    return
+  }
+  if (spec.id === 'dragon-cupola') {
+    assert.equal(control?.view, 'coupling')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('coupling', true, opened.getObjectByName('observatory')!)
+    const pivot = scene.getObjectByName('nose-pivot')!, raised = opened.getObjectByName('nose-pivot')!
+    assert.ok(pivot.getWorldPosition(new Vector3()).distanceTo(raised.getWorldPosition(new Vector3())) < 1e-5)
+    assert.ok(Math.abs(raised.quaternion.angleTo(pivot.quaternion) - 118 * Math.PI / 180) < .001)
+    assert.ok(new Box3().setFromObject(raised, true).max.z < -1.03)
+    assert.ok(Math.abs(new Box3().setFromObject(pivot, true).max.y - 8.1) < .002)
+    assert.ok(scene.getObjectByName('cupola-base')!.matrixWorld.equals(opened.getObjectByName('cupola-base')!.matrixWorld))
+    assert.ok(!scene.getObjectByName('soft-capture-ring'))
+    assert.ok(scene.getObjectByName('inspiration-markings'))
+    const dome = scene.getObjectByName('panoramic-glass')! as Mesh
+    const size = new Box3().setFromObject(dome, true).getSize(new Vector3())
+    assert.ok(Math.abs(size.y - .46) < .002)
+    assert.ok(Math.abs(size.x - 1.17) < .002 && Math.abs(size.z - 1.17) < .002)
+    assert.ok(!Array.isArray(dome.material) && dome.material.transparent && dome.material.opacity < .5)
+    const ray = new Raycaster(new Vector3(0, 10, 0), new Vector3(0, -1, 0))
+    assert.equal(ray.intersectObject(opened)[0].object.name, 'panoramic-glass')
+    assert.notEqual(ray.intersectObject(scene)[0].object.name, 'panoramic-glass')
+    // Use the sphere containing the glass cap for a conservative clearance
+    // check. Test the interiors of lid triangles as well as their vertices.
+    const radius = (.585 ** 2 + .46 ** 2) / .92
+    const centre = new Vector3(0, 7.475 - radius, 0)
+    const swept = pivot.clone(true), facet = new Triangle(), foot = new Vector3()
+    let nearest = Infinity
+    for (let angle = 0; angle <= 118; angle += 2) {
+      swept.quaternion.copy(pivot.quaternion)
+      swept.rotateX(-angle * Math.PI/180)
+      swept.updateMatrixWorld(true)
+      swept.traverse(part => {
+        if (!(part instanceof Mesh)) return
+        const { index, attributes: { position } } = part.geometry
+        const count = index?.count ?? position.count
+        for (let i = 0; i < count; i += 3) {
+          facet.a.fromBufferAttribute(position, index?.getX(i) ?? i).applyMatrix4(part.matrixWorld)
+          facet.b.fromBufferAttribute(position, index?.getX(i+1) ?? i+1).applyMatrix4(part.matrixWorld)
+          facet.c.fromBufferAttribute(position, index?.getX(i+2) ?? i+2).applyMatrix4(part.matrixWorld)
+          nearest = Math.min(nearest, facet.closestPointToPoint(centre, foot).distanceTo(centre))
+        }
+      })
+    }
+    assert.ok(Number.isFinite(nearest) && nearest > radius + .005)
+    assert.equal(scene.getObjectByName('docking-deck')!.userData.draco, 4)
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.draco, 12)
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.escapePairs, 4)
+    assert.equal(scene.getObjectByName('viewports')!.userData.panes, 2)
+    assert.equal(scene.getObjectByName('trunk-fins')!.children.length, 4)
+    const trunk = scene.getObjectByName('unpressurized-trunk')!
+    assert.ok(Math.abs(new Box3().setFromObject(trunk, true).getSize(new Vector3()).x - 4.94) < .01)
+    for (const name of ['solar-half', 'radiator-half']) assert.ok(trunk.getObjectByName(name))
     return
   }
   if (spec.id === 'starship-hls') {

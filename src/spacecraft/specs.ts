@@ -464,6 +464,16 @@ export const SPACECRAFT = [
     aliases: ['Dragon Pad Abort Test PAT 2015 龙飞船逃逸 发射台逃逸 载人龙逃逸试验 SLC40'],
     source: 'https://www.nasa.gov/news-release/spacex-demonstrates-astronaut-escape-system-for-crew-dragon-spacecraft-2/', sourceLabel: 'NASA · 发射台逃逸试验',
   },
+  {
+    id: 'dragon-cupola', name: 'Inspiration4 观景龙飞船', english: 'RESILIENCE / INSPIRATION4',
+    kind: 'spacecraft', configuration: '2021 年 9 月 · 坚韧号 C207', height: 8.1, diameter: 4,
+    engines: '16 × Draco + 8 × SuperDraco',
+    description: '打开鼻罩，查看替换对接机构的透明观景穹顶。舱体两侧保留任务数字 4 徽记。',
+    detail: '选择「穹顶」自动打开鼻罩。透明窗按同期报道的直径 1.17 m、高 0.46 m 制作。内侧深色软垫、压环、夹层间隙及开罩角度按实拍估计。玻璃采用实时透明材质，下载文件保持闭罩状态。',
+    features: ['全景透明穹顶', '深色衬垫和压环', 'Inspiration4 数字徽记', '可开启鼻罩与四翼尾舱'],
+    aliases: ['Inspiration4 Inspiration 4 I4 C207 Resilience 坚韧号 观景龙飞船 灵感四号 观景穹顶 载人龙飞船 Dragon 2 Cupola'],
+    source: 'https://www.spacex.com/launches/inspiration4/', sourceLabel: 'SpaceX · Inspiration4',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

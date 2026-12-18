@@ -57,6 +57,7 @@ def finish_capsule(s, name, capsule, **props):
     # Four shoulders are visible looking down the docking axis. Their ridges
     # die out near the cap and the splashdown belt. Keep the wraps registered.
     resupply = capsule.get("resupply")
+    resilience = capsule.get("resilience")
     for i, (x, y, z) in enumerate(s["v"]):
         r = sqrt(x * x + y * y)
         u = abs(y) / r
@@ -71,6 +72,14 @@ def finish_capsule(s, name, capsule, **props):
             edge = 0.041 + 0.106 * ramp((z - 4.133) / 1.172)
             flare = ramp((u - edge) / 0.194) * ramp((0.719 - u) / 0.202)
             flare -= 0.58 * ramp((0.221 - u) / 0.21) * ramp((z - 4.338) / 0.845)
+        elif resilience:
+            # C207 seen side-on at the access arm. The centre channel fans
+            # out from the belt and narrows under the two optical ports.
+            edge = 0.061 + 0.182 * ramp((z - 4.017) / 1.492) - 0.059 * ramp((z - 5.9) / 0.921)
+            height = ramp((z - 3.966) / 1.148) * ramp((6.874 - z) / 0.755)
+            # Keep the service cover clear at the foot of each scallop.
+            flare = ramp((u - edge) / 0.114) * ramp((0.738 - u) / 0.155)
+            flare -= 0.46 * ramp((edge + 0.065 - u) / 0.178)
         scale = 1 + 0.139 * flare * height / r
         s["v"][i] = (x * scale, y * scale, z)
     return finish(s, name, capsule, **props)
@@ -369,7 +378,8 @@ def d2_doors(capsule, crew=True):
                 ("carbon", 0.081, 0.013),
                 ("optical-port", 0.067, 0.016),
             ]:
-                wrap_patch(s, key, D2_PROFILE, t, 6.692, 2 * r, 2 * r, r, f)
+                span = 2.34 if capsule.get("resilience") else 2
+                wrap_patch(s, key, D2_PROFILE, t, 6.692, 2 * r, span * r, r, f)
         bolt(s, "early-blue" if a > 0 else "red", a, 1.205, 6.713, 0.023, 0.021, n=20)
         for r, z in STATIONS[4:15]:
             bolt(s, "ivory", a, r - 0.005, z, 0.012, 0.009, n=10)
