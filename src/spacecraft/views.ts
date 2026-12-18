@@ -173,6 +173,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '顶部开口'], ['ring', '加强带'], ['mounts', '气瓶架'],
     ['legs', '裙段'], ['engines', '发动机'],
   ]
+  if (id === 'starship-sn4') return [
+    ['full', '全貌'], ['upper', '穹顶'], ['mounts', '气瓶组'], ['ring', '背面'],
+    ['engines', '舱底'], ['legs', '短支腿'], ['tiles', '隔热瓦'], ['fins', '舱内'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -701,6 +705,20 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'legs') return frame([0, 0, 4.74], -9, -8, fullDistance(8.425, height, 1.894), 19.511)
     if (view === 'engines') return frame([0, 0, 2.509], -34, -78, fullDistance(10.05, height, 1.868), 19.74)
     return frame([0, 0, 34.297], -38, -4, fullDistance(68.6, height, 1.722), 36.032)
+  }
+  if (id === 'starship-sn4') {
+    const frame = camera(28.55, width / height)
+    if (view === 'fins') {
+      const shot = frame([-.339, .405, 1.667], 19, -61, 5.411, 2.72)
+      return { ...shot, fov: Math.min(107, Math.max(86, 2 * Math.atan(.809 * height / width) * 180 / Math.PI)) }
+    }
+    if (view === 'upper') return frame([0, 0, 26.744], 195, 32, fullDistance(8.111, height, 1.844), 16.757)
+    if (view === 'mounts') return frame([4.179, -1.322, 9.028], 56, 8, fullDistance(11.662, height, 1.764), 17.851)
+    if (view === 'engines') return frame([0, 0, 1.352], 0, -81, fullDistance(9.21, height, 1.867), 16.862)
+    if (view === 'legs') return frame([.21, 3.237, 1.039], 1, -61, fullDistance(4.167, height, 1.894), 9.086)
+    if (view === 'tiles') return frame([-3.223, -3.129, 20.911], -34, -7, fullDistance(3.36, height, 1.712), 8.528)
+    const rear = view === 'ring'
+    return frame([0, 0, 14.218], rear ? 179 : -8, rear ? 8 : -5, fullDistance(28.55, height, 1.768), 20.953)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

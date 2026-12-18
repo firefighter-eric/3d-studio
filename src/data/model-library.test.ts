@@ -223,7 +223,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   // Across brands, B3 is also a prefix of the NVIDIA B300 family.
   assert.deepEqual(search('B3').filter(m => m.brand === 'spacex').map(m => m.id), ['super-heavy-b3'])
   assert.ok(search('B3').some(m => m.id === 'nvidia-b300-sxm'))
-  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls', 'starship-flight-10', 'super-heavy-b3'])
+  for (const query of ['SN4','Starship 4','星舰4号','猛禽18号']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starship-sn4'])
+  }
+  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls', 'starship-flight-10', 'super-heavy-b3', 'starship-sn4'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])
   for (const query of ['猎鹰一号', '猎鹰 1 号', 'Falcon 1', 'RatSat']) {

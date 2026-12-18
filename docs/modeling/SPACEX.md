@@ -636,3 +636,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 采用 2021 年 7 月 19 日的地面试验状态。按总装照片与报道将筒体分为 36 道直径 9 米的钢环。筒身估计约 65.7 米，加上底部外露部分约 68.6 米。在同机位对照上量取顶部窗口、两道带有竖筋的环带和侧挂的黑色气瓶。吊装照片可看到气瓶下方三组倾斜支架，拍摄时间在发动机安装前。
 
 点火时仅搭载三台猛禽。早期 20 + 8 + 1 布局保留了其余机位，采用中心和一对相对内圈机位示意。三台的实际方位、内侧支撑、穹顶、保温包和软管走向均按可见特征近似。没有加上飞行构型的栅格翼、热分级环或地面设施。网页可以从上方透过四个开口观察钢制内圈，也可以从下方看外装设备和发动机。
+
+## 星舰 SN4 · 2020 年 5 月首次静态点火
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-sn4) · [舱底照片](https://spaceflightnow.com/2020/05/06/spacex-test-fires-raptor-engine-on-starship-test-rocket/) · [机身和各次试验](https://nextspaceflight.com/starship/hardware/4/) · [航拍与侧视](https://www.teslarati.com/spacex-third-starship-rocket-finished-two-months/) · [复用的 SN3 裙段](https://www.teslarati.com/spacex-first-starship-rocket-reuse-sn3-sn4/) · [首次点火录像](https://www.youtube.com/watch?v=Cp2oaguCzN8) · [后期配重](https://www.youtube.com/watch?v=1j73EkUAQxQ)
+
+选定首台猛禽在位的 5 月 5 日。按 9 米筒径与侧面照片估计 15 道钢环，主筒约 27.38 米，计入分瓣穹顶总高约 28.55 米。保留外壁深浅相间的环焊缝和纵焊缝、粉色标记、不对称的黑色瓶组以及三处各 7 片的深色试验瓦。未加 5 月下旬的配重。
+
+以装有发动机的舱底照片检查偏心喷口、邻近两处空座、裙段内圈和管束。网站「舱内」视角偏向一侧观察喷管后方，「舱底」保留较远的全舱视野。下部两环源于 SN3，六条短支腿按收起时的外观展示。图中黑色瓦片的拼法、脚架背面、管束连接和遮蔽侧气瓶的位置是外观估计，未复原试验台与地面线缆。
