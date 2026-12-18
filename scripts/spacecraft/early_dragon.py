@@ -54,6 +54,7 @@ def ease(t):
 # The wall is almost elliptical near the base of the windows. Each of
 # the four shoulder creases runs into the upper corner of a landing bay.
 BAY_AZ = 0.939
+ROUND_COWL = False
 
 
 def early_radius(a, z):
@@ -61,7 +62,7 @@ def early_radius(a, z):
     c = abs(abs((a + pi / 2) % pi - pi / 2) - BAY_AZ)
     rise = ease((z - 0.803) / 1.421) * ease((3.706 - z) / 1.206)
     ledge = ease((0.397 - c) / 0.182)
-    return r + 0.094 * rise * ledge
+    return r + (0.052 if ROUND_COWL else 0.094) * rise * ledge
 
 
 def shoulder(a, z, t=0):
@@ -165,10 +166,12 @@ def aperture_cell(s, glass, a0, a1, z0, z1, a, z, rx, ry, twist=0, window=True):
 
 def bay_angle(z):
     v = max(0, min(1, (z - 0.642) / 1.309))
+    if ROUND_COWL:
+        return 0.323 - 0.121 * v + 0.038 * (1 - v) ** 18 - 0.098 * v**19
     return 0.187 + 0.159 * (1 - v**1.454)
 
 
-def early_sidewall(body, worn):
+def early_sidewall(body, worn, open_front=False):
     s = skin()
     glass = skin()
 
@@ -236,6 +239,10 @@ def early_sidewall(body, worn):
         wall(c - inner, c + inner, 0.642, 1.951, 32, 76)
         for a0, a1 in ((-span, -edge), (edge, span)):
             wall(c + a0, c + a1, 1.951, 2.851)
+        if q == 0 and open_front:
+            # The exhibition model supplies its own hatch and the two adjacent windows.
+            wall(c - span, c + span, 2.851, 3.706, 78, 44)
+            continue
         if q == 0:
             for left, right, da, rx, ry in (
                 (-edge, -0.228, -0.445, 0.171, 0.27),
@@ -249,8 +256,9 @@ def early_sidewall(body, worn):
             wall(c - edge, c + edge, 1.951, 2.851, 64, 48)
         wall(c - span, c + span, 2.851, 3.706, 78, 44)
     turn(s, "baked-ceramic", RED_PROFILE[14:], 256)
-    enamel_skin(s, "mars-shell", body, worn)
-    finish(glass, "mars-glazing", body, front=3, flank=2, sideJets=12)
+    prefix = "show" if open_front else "mars"
+    enamel_skin(s, prefix + "-shell", body, worn)
+    finish(glass, prefix + "-glazing", body, front=0 if open_front else 3, flank=2, sideJets=12)
 
 
 def early_pod(s, a):

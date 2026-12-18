@@ -121,8 +121,13 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
     const fit = Math.max(1, (scene ? 1.08 : tesla ? 1.13 : nvidiaId ? isGeForceProductId(nvidiaId) ? 1.26 : 1.04 : consoleId ? .72 : 0.9) / (size.width / size.height))
     const shot = spacecraft && spacecraftShot(spacecraft, view, separated, size.width, size.height)
     if (scene) camera.position.set(25, 23, 31).multiplyScalar(fit)
-    else if (shot) camera.position.set(...shot.target).add(new THREE.Vector3(...shot.offset))
-    else if (tesla) camera.position.set(8.65, 2.45, 7.6).multiplyScalar(fit)
+    else if (shot) {
+      camera.position.set(...shot.target).add(new THREE.Vector3(...shot.offset))
+      if (camera instanceof THREE.PerspectiveCamera) {
+        camera.fov = shot.fov ?? 35
+        camera.updateProjectionMatrix()
+      }
+    } else if (tesla) camera.position.set(8.65, 2.45, 7.6).multiplyScalar(fit)
     else if (nvidiaId) camera.position.set(...(isGeForceProductId(nvidiaId) ? [4.3, 3.2, 10] : nvidiaId === 'nvidia-b300-sxm' ? [4.8, 8, 9] : nvidiaId === 'nvidia-dgx-spark' ? [5.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-b300' ? [4.2, 4.2, 10] : nvidiaId === 'nvidia-dgx-station' ? [-4.2, 1.35, 13.55] : [4.4, 1.6, 14.5]) as [number, number, number]).multiplyScalar(fit)
     else if (consoleId) camera.position.set(...consoleViews[consoleId]).multiplyScalar(fit)
     else if (phoneView === 'reverse') camera.position.set(-4.8, 1.9, -10).multiplyScalar(fit)
