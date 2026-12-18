@@ -75,6 +75,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
         </div>}
         {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{inspectionViews(spacecraft.id).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => {
           setAutoRotate(false)
+          if (spacecraft.id === 'starlink-direct' && value === 'stowed') setSeparated(false)
           if (spacecraft.id === 'starlink-darksat' && value === 'ring') setSeparated(false)
           if (value === 'coupling' || (spacecraft.id === 'dragon-polaris' && value === 'ring')
               || (spacecraft.id === 'starlink-direct' && value === 'fins')

@@ -197,9 +197,81 @@ def cellular_fittings(plate):
         finish(s, "edge-clamps-" + str(d), plate)
 
 
+def panel_bridge(bus):
+    # Two short articulated supports join the outboard aperture to the end
+    # without the Hall thruster. No deployment trajectory is assumed here.
+    g = node("mobile-bridge", bus)
+    for d in (-1, 1):
+        s = skin()
+        x = d * 0.487
+        for k in (-1, 1):
+            # The two seats face in opposite directions. Keep both ends on
+            # their own side of the mating plane during exploded inspection.
+            y = 2.196 if k == -1 else 2.688
+            face = 0.009 + 0.00001 * k
+            section = [
+                (0.04, 0),
+                (0.058, 0),
+                (0.062, 0.005),
+                (0.062, 0.023),
+                (0.054, 0.032),
+                (0.04, 0.032),
+                (0.04, 0),
+            ]
+            if k < 0:
+                section.reverse()
+            turn(s, "graphite", [(r, face + t * k) for r, t in section], 64, (x, y, 0))
+            ring(s, "black-screw", 0.061, face + k * 0.01, 0.0028, 64, 8, (x, y, 0))
+            pin = face + k * 0.066
+            for side in (-1, 1):
+                xx = x + side * 0.044
+                rod(s, "bell-alloy", (xx, y, face + k * 0.018), (xx, y, pin), 0.012, 18)
+                rod(s, "brushed-aluminium", (xx - 0.012, y, pin), (xx + 0.012, y, pin), 0.032, 36)
+                rod(s, "graphite", (xx - 0.016, y, pin), (xx + 0.016, y, pin), 0.013, 6)
+            rod(s, "titanium", (x - 0.062, y, pin), (x + 0.062, y, pin), 0.01, 24)
+            rod(s, "black-screw", (x - 0.029, y, pin), (x + 0.029, y, pin), 0.022, 32)
+            u = (x, y, pin)
+            v = (x + 0.049 * d, 2.442, -0.038)
+            for j in (-1, 1):
+                a = (u[0] + j * 0.017, u[1], u[2])
+                b = (v[0] + j * 0.017, v[1], v[2])
+                for h in (-1, 1):
+                    offset = Vector((0, 0, 0.011 * h))
+                    rod(s, "titanium", Vector(a) + offset, Vector(b) + offset, 0.006, 9)
+                for i in range(8):
+                    off = Vector((0, 0, 0.011 * (-1) ** i))
+                    rod(
+                        s,
+                        "black-screw",
+                        Vector(a).lerp(Vector(b), i / 8) + off,
+                        Vector(a).lerp(Vector(b), (i + 1) / 8) - off,
+                        0.003,
+                        8,
+                    )
+        rod(s, "brushed-aluminium", (v[0] - 0.034, v[1], v[2]), (v[0] + 0.034, v[1], v[2]), 0.032, 40)
+        rod(s, "graphite", (v[0] - 0.038, v[1], v[2]), (v[0] + 0.038, v[1], v[2]), 0.012, 6)
+        for k in (-1, 1):
+            xx = x + k * 0.012
+            pipe(
+                s,
+                "sheath" if k > 0 else "graphite",
+                [
+                    (xx, 2.208, -0.057),
+                    (xx - 0.021 * d, 2.259, -0.064),
+                    (xx + 0.007 * d, 2.391, -0.063),
+                    (xx + 0.044 * d, 2.448, -0.060),
+                    (xx + 0.028 * d, 2.585, 0.011),
+                    (xx, 2.67, 0.072),
+                ],
+                0.005,
+            )
+        finish(s, "antenna-support", g)
+
+
 def cellular_link(root):
-    bus = broadband_bus(root, 2.535)
-    plate = node("cellular-face", bus, (0, -0.9, -0.06), inspectionLift=1.72)
+    bus = broadband_bus(root, 5.135)
+    panel_bridge(bus)
+    plate = node("cellular-face", bus, (0, 3.984, -0.06), inspectionLift=1.72, stowedY=-0.90)
     cell_deck(plate)
     patch_rows(plate)
     cellular_fittings(plate)

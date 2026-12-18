@@ -216,14 +216,14 @@ export function Antenna() {
   </group>
 }
 
-export function AssetModel({ id, separated = false }: { id: AssetId; separated?: boolean }) {
+export function AssetModel({ id, separated = false, stowed = false }: { id: AssetId; separated?: boolean; stowed?: boolean }) {
   if (isConsoleProductId(id)) return <ConsoleModel id={id} />
   if (isProduct(id)) return <ProductModel id={id} />
   if (isTesla(id)) return <TeslaModel id={id} />
   if (isNvidiaProductId(id)) return <NvidiaModel id={id} />
   if (isDjiId(id)) return <DjiModel id={id} />
   if (isAppleProductId(id)) return <AppleModel id={id} />
-  if (isSpacecraftId(id)) return <SpacecraftModel id={id} separated={separated} />
+  if (isSpacecraftId(id)) return <SpacecraftModel id={id} separated={separated} stowed={stowed} />
   if (isCarId(id)) return <FormulaCar id={id} />
   if (id === 'rocket') return <Rocket />
   if (id === 'basalt') return <Basalt />

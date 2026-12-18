@@ -566,12 +566,12 @@ export const SPACECRAFT = [
   },
   {
     id: 'starlink-direct', name: '星链手机直连卫星', english: 'STARLINK / DIRECT TO CELL',
-    kind: 'satellite', configuration: 'V2 Mini · 2024 年首批直连版', height: 5.23,
+    kind: 'satellite', configuration: 'Starlink Mobile V1 · V2 Mini 平台', height: 7.83,
     sizeLabel: '直连天线', sizeText: '2.7 × 2.3 m', solar: '双翼各 12.8 × 4.1 m',
-    description: '推进器旁的大面板是为普通手机提供通信的相控阵。点「阵元」可放大交错排列的金属圆片，点「拆开查看」可看面板背后。',
-    detail: '依据 SpaceX 首批六星照片和天线尺寸重建，太阳翼按展开状态展示。阵元数量、背板、固定件与线束为目测近似。拆分仅用于观察内部接合面。',
+    description: '星体一端伸出的相控阵用于手机直连。点「收纳位置」可对照首批发射照片，点「天线背板」可看接线。',
+    detail: '依据官网在轨示意图及发射前照片重建。两种位置仅对照天线，太阳翼始终展开。阵元数量、支臂和背面均为近似，另提供拆解视图。',
     features: ['手机直连相控阵', '双太阳翼', '三组光学终端', '氩离子推进器'],
-    aliases: ['Starlink Direct to Cell DTC D2C V2 Mini V2Mini 手机直连星链 星链直连 手机直连卫星 Starlink 7-9'],
+    aliases: ['Starlink Direct to Cell DTC D2C Starlink Mobile V1 手机直连一代 V2 Mini V2Mini 手机直连星链 星链直连 手机直连卫星 Starlink 7-9'],
     source: 'https://www.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf', sourceLabel: 'SpaceX · 首次直连短信测试',
   },
   {
@@ -587,7 +587,7 @@ export const SPACECRAFT = [
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
-export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs'
+export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs' | 'stowed'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
 // GLBs retain metres. The studio uses a shared scale for the launch vehicles.
