@@ -490,3 +490,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 以 2021 年 SpaceX 发布的 v1.5 插图为主，单片太阳翼约 8.1 × 2.8 m，核心星体采用 NASA 估计的 2.8 × 1.3 × 0.26 m。两端的碟面、托架、相机与光学头均伸出星体轮廓。按三处堆叠接口、四块天线边角和翼端拟合公开图机位。逐一核对外形、灰模与反光，补出长短不同的转台、带四对铰接点的背面交叉支撑和镜面膜上的阶梯缺口。
 
 三个星间光学终端依据当年的位置和特写布置。2024 年报告只用于交叉核对数量。两道斜盖、转动支座与蓝色出光口分开制作。「偏转」旋转每组终端的两处关节，用来查看外壳与镜片。沿 19 个姿态各取三组、每组九道视线检查镜片遮挡，另检查三个堆叠接口的孔心与内缘。未模拟激光、镜面膜的光学性质或在轨跟踪。背面设备、支撑机构、终端行程与尺寸均为外观估算。
+
+## 星链 V2 Mini · 双翼宽带卫星
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-v2-mini) · [Starlink 卫星技术](https://starlink.com/technology) · [SpaceX 申报附件 B 第 9 页](https://planet4589.org/astro/starsim/papers/StarGen2.pdf#page=9) · [NASA SCAF 第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27) · [2023 年首批实物](https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/) · [正面](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_primary_carousel_d.webp) · [斜下方](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_antennas_carousel_d.webp) · [全展图](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_backup_carousel_d.webp) · [光学终端](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_spacelaser_carousel_d.webp) · [星敏感器](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_startracker_carousel_d.webp) · [氩离子推进器](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_thruster_carousel_d.webp) · [反作用轮](https://starlink.com/assets-new/images/marketing/technology/technology_v2mini_reactionwheels_carousel_d.webp)
+
+以 Starlink 技术页的 V2 Mini 宽带版示意图为外观依据。SpaceX 申报附件 B 第 9 页列出的 F9-2 中央星体为 4.1 × 2.7 m，每侧太阳翼为 12.8 × 4.1 m。核心厚度参考 NASA 估计值 0.32 m。首批发射报道给出的总跨度约 30 m。官网展开图中两片翼的内缘相距更远，图上比例与文字无法完全配平。本模型为两侧碟架和侧向设备留出净空，把翼根定在离中心约 3.19 m 处，含支架的全跨度约 32 m。此数值为建模估算。
+
+通过两张官网图片中的四角、面板分缝和碟面中心匹配正面及斜下方视角。分别制作三面双频天线、错位检修盖、三组光学终端、反作用轮和氩离子推进器。对照灰模、反光、长圆孔与镜头特写核对轮廓。背面设备、翼根间距、桁架、4,160 片电池片及线缆分布均有推定。
+
+「转动双翼」让两副桁架和翼面一起转过约 53°，用于查看轴套和翼面背侧。对交付网格取 101 个角度检查，转动件与固定件之间未检出相交。另检查三组镜片视线、镜面与碟架间隙、两个姿态的手机取景。未模拟工作状态、在轨姿态控制或推进性能。

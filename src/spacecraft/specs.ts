@@ -554,6 +554,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink v1.5 Starlink 1.5 Block v1.5 LISL 激光星链 第一代激光星链'],
     source: 'https://www.teslarati.com/spacex-back-to-back-starlink-astronaut-launches-crew-3/', sourceLabel: 'SpaceX · 2021 年插图（Teslarati 转载）',
   },
+  {
+    id: 'starlink-v2-mini', name: '星链 V2 Mini 宽带卫星', english: 'STARLINK / V2 MINI',
+    kind: 'satellite', configuration: '第二代 · Falcon 9 宽带版', height: 5.23,
+    sizeLabel: '中央星体', sizeText: '4.1 × 2.7 m', solar: '双翼各 12.8 × 4.1 m',
+    description: '中央的浅色天线平面两侧伸出三面碟形天线。切换到「背面」可查看电池片、电气设备和贯穿翼根的转轴。',
+    detail: '按 Starlink 技术页与 SpaceX 尺寸表重建。两侧太阳翼可绕长轴转动。连接臂、翼根间距、背面设备与转动角度为外观估算。',
+    features: ['双太阳翼', '三面双频天线', '三组星间光学终端', '氩离子推进器'],
+    aliases: ['Starlink V2 Mini V2Mini F9-2 第二代星链 迷你星链 Starlink 6-1 氩离子霍尔推进器'],
+    source: 'https://starlink.com/technology', sourceLabel: 'Starlink · 卫星技术',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

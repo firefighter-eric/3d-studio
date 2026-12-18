@@ -795,6 +795,40 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-v2-mini') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const deck = scene.getObjectByName('v2-platform')!
+    const body = new Box3().setFromObject(deck.getObjectByName('central-body')!, true).getSize(new Vector3())
+    assert.ok(Math.abs(body.x - 2.7) < .018 && Math.abs(body.y - 4.1) < .017 && Math.abs(body.z - .32) < .024)
+    assert.equal(deck.getObjectByName('dual-band-antennas')!.children.length, 3)
+    for (const key of ['forward-laser-1', 'forward-laser-2', 'rear-laser', 'argon-head', 'forward-wheels', 'rear-wheels']) {
+      assert.ok(deck.getObjectByName(key)?.matrixWorld.equals(opened.getObjectByName(key)!.matrixWorld))
+    }
+    for (const label of ['forward-laser-1', 'forward-laser-2', 'rear-laser']) {
+      const station = deck.getObjectByName(label)!
+      const eye = station.localToWorld(new Vector3(.046, .12, .87))
+      const axis = new Vector3(0,0,-1).transformDirection(station.matrixWorld)
+      const hit = new Raycaster(eye, axis).intersectObject(scene)[0]
+      assert.ok(hit.object.parent?.name.startsWith('laser-window'))
+      assert.ok(Math.abs(hit.distance - .645) < .0001)
+    }
+    for (const side of ['east-array', 'west-array']) {
+      const arm = deck.getObjectByName(side)!
+      const posed = opened.getObjectByName(side)!
+      assert.ok(arm.position.distanceTo(posed.position) < .00001)
+      assert.ok(Math.abs(arm.quaternion.angleTo(posed.quaternion) - .925) < .00001)
+      const leaves = arm.children.find(p => p.userData.length === 12.8)!
+      const size = new Box3().setFromObject(leaves, true).getSize(new Vector3())
+      assert.ok(Math.abs(size.x - 12.8) < .017 && Math.abs(size.y - 4.1) < .004)
+      assert.equal(leaves.children.reduce((n,p) => n + p.userData.cells, 0), 2080)
+      // Rotate the spar and its whole blanket together, leaving the bus fixed.
+      const moved = posed.children.find(p => p.userData.length === 12.8)!
+      assert.ok(moved.getWorldPosition(new Vector3()).distanceTo(leaves.getWorldPosition(new Vector3())) > .15)
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
