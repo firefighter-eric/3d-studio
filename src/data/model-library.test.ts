@@ -39,9 +39,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['Grasshopper','蚱蜢','草蜢','固定腿']) {
     assert.deepEqual(search(query).map(model => model.id), ['grasshopper'])
   }
-  for (const query of ['F9R','F9R Dev 1','千米试飞','Falcon 9 Reusable']) {
+  for (const query of ['F9R','F9R Dev 1','千米试飞']) {
     assert.deepEqual(search(query).map(model => model.id), ['f9r-dev1'])
   }
+  assert.deepEqual(search('Falcon 9 Reusable').map(model => model.id), ['f9r-dev1', 'falcon-reusable-2011'])
   for (const query of ['Starhopper','星虫','星跳者']) {
     assert.deepEqual(search(query).map(model => model.id), ['starhopper', 'starhopper-nose'])
   }
@@ -207,6 +208,9 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['星链模拟载荷','Starlink simulator','Starlink dummy','星舰模拟卫星']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-simulator'])
   }
+  for (const query of ['全回收猎鹰','Reusable Falcon 9 2011','二级回收设想']) {
+    assert.deepEqual(search(query).map(model => model.id), ['falcon-reusable-2011'])
+  }
   assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])
@@ -219,7 +223,7 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['猎鹰五号', 'Falcon V', 'Falcon 5', '猎鹰 5', 'Falcon-5']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-5'])
   }
-  assert.deepEqual(search('猎鹰 9').map(model => model.id), ['falcon-9', 'falcon-9-v1-0', 'falcon-9-v1-1', 'falcon-9-ft', 'falcon-9-2005', 'falcon-9-2005-wide', 'falcon-9-s5', 'falcon-9-s9', 'falcon-9-air', 'falcon-9-air-dragon', 'falcon-9-merlin-2', 'falcon-9-heavy-merlin-2', 'falcon-9-2010-study', 'falcon-9-heavy-2010-study'])
+  assert.deepEqual(search('猎鹰 9').map(model => model.id), ['falcon-9', 'falcon-9-v1-0', 'falcon-9-v1-1', 'falcon-9-ft', 'falcon-9-2005', 'falcon-9-2005-wide', 'falcon-9-s5', 'falcon-9-s9', 'falcon-9-air', 'falcon-9-air-dragon', 'falcon-9-merlin-2', 'falcon-9-heavy-merlin-2', 'falcon-9-2010-study', 'falcon-9-heavy-2010-study', 'falcon-reusable-2011'])
   for (const query of ['Falcon 9 Air Dragon','空射龙飞船','五机演示','Stratolaunch 2011']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-9-air-dragon'])
   }

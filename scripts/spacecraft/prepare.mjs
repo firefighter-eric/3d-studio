@@ -75,6 +75,7 @@ export const recipes = {
   'falcon-9-2010-study': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'future_nine', 'future_square', 'study_1d'],
   'falcon-9-heavy-2010-study': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'future_twin', 'future_nine', 'future_short_twin', 'future_square', 'future_nine_heavy', 'study_1d_triple'],
   'starlink-simulator': ['flat_bus', 'simulator', 'mass_simulator'],
+  'falcon-reusable-2011': ['falcon', 'dragon_one', 'return_booster', 'return_upper', 'return_dragon', 'reusable_2011'],
 }
 
 export async function prepare(id, action = 'prepare') {

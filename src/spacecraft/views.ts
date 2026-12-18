@@ -157,6 +157,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '长槽'], ['mounts', '中央接缝'], ['legs', '端框'],
     ['tiles', '背面'], ['engines', '侧视'],
   ]
+  if (id === 'falcon-reusable-2011') return [
+    ['full', '全貌'], ['upper', '龙飞船'], ['engines', '一级喷口'], ['legs', '一级支腿'],
+    ['ring', '二级'], ['tiles', '隔热罩'], ['coupling', '二级支腿'], ['mounts', '返回舱'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -607,6 +611,30 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'engines') return frame([0, mid, 1.61], 88, 4, fullDistance(4.996, height, 1.956), 6.719)
     return frame([0, mid, 1.61], separated ? 46 : 26, separated ? 29 : 20,
       fullDistance(separated ? 6.74 : 5.619, height, 1.882), separated ? 11.552 : 10.543)
+  }
+  if (id === 'falcon-reusable-2011') {
+    const frame = camera(48.1, width / height)
+    const base = separated ? -10.32 : 0
+    const src = separated ? 2.7 : 0
+    const pod = separated ? 11.4 : 0
+    if (view === 'upper') return separated
+      ? frame([pod, 0, 1.88], 22, 12, fullDistance(4.58, height, 1.93), 8.548)
+      : frame([0, 0, 44.49], 21, 9, fullDistance(8.216, height, 1.88), 9.68)
+    if (view === 'engines') return frame([base, 0, separated ? 1.3 : .96], 1, -81,
+      fullDistance(5.612, height, 1.9), 9.735)
+    if (view === 'legs') return frame([base, 0, 2.632], 31, 1,
+      fullDistance(6.96, height, 1.89), separated ? 14.18 : 10.36)
+    if (view === 'ring') return frame([src, 0, separated ? 5.613 : 37.4], 23, 1,
+      fullDistance(separated ? 11.769 : 8.83, height, 1.807), 10.424)
+    if (view === 'tiles') return frame([src, 0, separated ? 9.17 : 38.835], separated ? 23 : 57, separated ? 18 : 0,
+      fullDistance(4.751, height, 1.916), 8.641)
+    if (view === 'coupling') return frame([2.7, 0, 1.83], 26, 1,
+      fullDistance(4.569, height, 1.913), 10.82)
+    if (view === 'mounts') return frame([pod, -1.4, separated ? 1.831 : 44.946],
+      24, separated ? -12 : 5, 4.729, 5.377)
+    return separated
+      ? frame([-.38, 0, 17.21], 4, 1, fullDistance(36.51, height, 1.73), 49.23)
+      : frame([0, 0, 24.05], 16, -2, fullDistance(48.1, height, 1.73), 17.62)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
