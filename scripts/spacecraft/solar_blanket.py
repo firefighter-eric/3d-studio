@@ -13,12 +13,12 @@ finishes.update(
 )
 
 
-def segment_strip(width, pitch, columns, rows):
+def segment_strip(width, pitch, columns, rows, intercell="wing-web"):
     s = skin()
     # Nonconducting backing, edge stiffeners and a dark bed visible around each wafer.
     half = pitch / 2
     box(s, "backsheet", (0, 0.0011, 0), (width - 0.021, 0.003, pitch - 0.021), bevel=0.0006)
-    box(s, "wing-web", (0, -0.0014, 0), (width - 0.014, 0.0029, pitch - 0.019))
+    box(s, intercell, (0, -0.0014, 0), (width - 0.014, 0.0029, pitch - 0.019))
     for d in (-1, 1):
         box(s, "wing-web", (d * (width / 2 - 0.006), 0, 0), (0.012, 0.0078, pitch - 0.021), bevel=0.0016)
         box(s, "titanium", (d * (width / 2 - 0.002), 0.0001, 0), (0.004, 0.009, pitch - 0.038), bevel=0.001)

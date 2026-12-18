@@ -452,3 +452,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 根据首发在轨示意图的翼尖、翼根和星体角点配准透视相机，比较同机位灰模、金属反光与主轮廓。再参考发射堆叠与分离画面，检查台阶状甲板、三处外露接口、侧边碟面及环形推进器口。首发对地面缺少正视特写，四块天线的轮廓和位置借鉴了同期公开图。设备外罩、反射面底座、线束、铰链和电池片分布均按视觉需要推定。
 
 默认下载和场景放置采用全展姿态。「半展」模拟直播中相邻翼板交替折叠的瞬间，12 段分别转动，投影高度约 4.05 m。测试核对各段实际长度、每一折的连接位置、推进器环槽深度和星体间隙。该姿态仅供观察。
+
+## 星链 v1.0 量产星 · 2019 年 11 月
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-v1) · [SpaceX 量产首发 1:16:20](https://www.youtube.com/watch?v=pIDuv0Ta0XQ&t=4580s) · [2019 年 11 月手册存档](https://spacex.com.pl/files/2019-11/starlink-2-press-kit.pdf) · [早期对地面与堆叠](https://www.teslarati.com/spacex-starlink-satellite-upgrade-more-bandwidth-more-beams/) · [SpaceX 对照图及研究图 6](https://iopscience.iop.org/article/10.1088/1538-3873/acf40c/pdf#page=10) · [升轨形态](https://spaceflightnow.com/2020/04/28/spacex-to-debut-satellite-dimming-sunshade-on-starlink-launch-next-month/) · [SpaceX 减光说明第 3–4 页](https://www.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf#page=3) · [NASA SCAF 第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27)
+
+本款是 2019 年 11 月的首批量产构型。与 5 月的 v0.9 相比，任务说明中增列了 Ka 频段。外形参照 SpaceX 的星体图、发射堆叠和分离实拍。NASA 合并估算的星体约 2.8 × 1.3 × 0.22 m，翼宽约 2.8 m，翼长约 8.1 m。模型连同两端伸出的碟面及馈源约宽 3.18 m，在轨状态估计高 8.39 m。
+
+以四块白色天线的边界、星体缺口和外露接口为依据，对齐 SpaceX 示意图检查灰模、铝合金反光和设备盖板。三块相控阵偏向一端，余下一块靠近双光学头。分离实拍中可见的端部碟面也保留在模型上。碟面指向、光学器件的用途、设备面布线和铰链按照片与同代产品推定，电池间的浅色衬底参考 SpaceX 的减光说明。
+
+默认竖翼对应工作姿态，切换「平展」可观察升轨时的轮廓，90° 仅为示意角度。测试测量两种姿态下的翼面和转轴，从下方投射检测线核对四块白色天线，并检查支撑杆未穿出碟面。
