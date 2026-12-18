@@ -1394,9 +1394,22 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(Math.abs(Math.hypot(nozzle.position.x, nozzle.position.z) - .92) < .01)
     assert.equal(scene.getObjectByName('early-skirt')!.children.length, 6)
     assert.equal(scene.getObjectByName('bottle-racks')!.userData.vessels, 9)
+    assert.ok(scene.getObjectByName('service-blocks'))
     assert.ok(!scene.getObjectByName('mass-simulator'))
     assertFramed('full', false, scene)
     assertFramed('engines', false, scene.getObjectByName('prototype-bay')!, scene.getObjectByName('early-skirt')!)
+    return
+  }
+  if (spec.id === 'starship-sn3') {
+    assert.equal(control, null)
+    assert.equal(scene.getObjectByName('early-skirt')!.children.length, 6)
+    assert.equal(scene.getObjectByName('bare-test-hub')!.userData.unoccupied, 3)
+    assert.equal(scene.getObjectByName('forward-bank')!.userData.vessels, 3)
+    assert.ok(!scene.getObjectByName('service-blocks'))
+    assert.ok(!scene.getObjectByName('raptor-ship') && !scene.getObjectByName('sea-level-nozzle'))
+    assert.ok(!scene.getObjectByName('mass-simulator') && !record.hullTiles)
+    assertFramed('full', false, scene)
+    assertFramed('engines', false, scene.getObjectByName('prototype-bay')!)
     return
   }
   if (spec.id === 'starship-hls') {

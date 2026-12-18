@@ -734,6 +734,16 @@ export const SPACECRAFT = [
     aliases: ['SN4 Starship SN4 Starship 4 星舰4号 原型机 SN 4 Raptor SN18 猛禽18号'],
     source: 'https://spaceflightnow.com/2020/05/06/spacex-test-fires-raptor-engine-on-starship-test-rocket/', sourceLabel: 'Spaceflight Now · SN4 首次点火与舱内照片',
   },
+  {
+    id: 'starship-sn3', name: '星舰 SN3 · 地面试验', english: 'STARSHIP SN3 / GROUND TEST',
+    configuration: '低温试验前 · 2020 年 3 月', height: 28.55, diameter: 9, fixed: true,
+    engines: '未装发动机',
+    description: '无鼻锥的早期全尺寸试验箭。侧面单列三只黑色气瓶，裙段下缘保留粉色方位标记。舱底可见空置机位和六条收起的短支腿。',
+    detail: '以 2020 年 3 月底转运至试验台时的照片为准。主筒约 27.4 米，加上转运录像中露出的穹顶约 28.55 米。试验后底部裙段被回收，用于 SN4。未包含起重设备及地面试验架。支腿背面、顶盖与舱内接口为外观估计。',
+    features: ['长短相间的瓶组', '粉色方位标记', '收起的短支腿', '空置发动机座'],
+    aliases: ['SN3 Starship 3 Starship SN3 星舰3号 原型机 SN 3 早期裙段'],
+    source: 'https://nextspaceflight.com/starship/hardware/5/', sourceLabel: 'Next Spaceflight · SN3 试验与实拍',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
