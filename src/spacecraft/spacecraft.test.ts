@@ -968,6 +968,51 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-v2') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const tray = new Box3().setFromObject(scene.getObjectByName('gen-two-tray')!, true)
+    const size = tray.getSize(new Vector3())
+    assert.ok(Math.abs(size.x - 2.7) < .001 && Math.abs(size.y - 6.4) < .001)
+    assert.ok(bounds.getSize(new Vector3()).x < 2.74)
+    assert.ok(scene.getObjectByName('full-length-spine'))
+    let discs = 0
+    scene.traverse(part => { if (part.userData.sectors === 6) discs++ })
+    assert.equal(discs, 4)
+    for (const id of ['north-blanket', 'south-blanket']) {
+      const stack = scene.getObjectByName(id)!
+      const wing = opened.getObjectByName(id)!
+      assert.equal(stack.children.length, 40)
+      assert.equal(wing.children.reduce((n, panel) => n + panel.userData.cells, 0), 6400)
+      const packed = new Box3().setFromObject(stack, true)
+      assert.ok(tray.containsBox(packed))
+      assert.ok(packed.getSize(new Vector3()).x < .506)
+      const deployed = new Box3().setFromObject(wing, true)
+      assert.ok(!tray.intersectsBox(deployed))
+      const extent = deployed.getSize(new Vector3())
+      assert.ok(Math.abs(extent.x - 20.2) < .002 && Math.abs(extent.y - 6.36) < .002)
+      assert.ok(extent.z < .0025)
+      // Linked nodes need not be emitted in physical stacking order.
+      const layers = stack.children.map(leaf => new Box3().setFromObject(leaf, true))
+        .sort((a, b) => a.min.z - b.min.z)
+      for (let i = 1; i < layers.length; i++) {
+        assert.ok(layers[i].min.z > layers[i - 1].max.z + .0008)
+      }
+      const x = Math.sign(packed.min.x) * .955
+      for (const side of [-1, 1]) {
+        const origin = new Vector3(x, 3.56 + 3 * side, .012)
+        const end = scene.getObjectByName(side === 1 ? 'large-head' : 'large-tail')!
+        const hit = new Raycaster(origin, new Vector3(0, side, 0)).intersectObject(end)[0]
+        const clearance = (side > 0 ? hit.point.y - packed.max.y : packed.min.y - hit.point.y)
+        assert.ok(clearance > .005 && clearance < .007)
+      }
+    }
+    for (const id of ['large-head', 'large-tail', 'equipment-covers', 'full-length-spine']) {
+      assert.ok(scene.getObjectByName(id)!.matrixWorld.equals(opened.getObjectByName(id)!.matrixWorld))
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

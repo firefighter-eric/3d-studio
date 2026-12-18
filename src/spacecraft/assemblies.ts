@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'starlink-v2') return { open: '展开太阳翼', close: '收起太阳翼', view: 'full' }
   if (id === 'starlink-v3') return { open: '偏转天线', close: '复位天线', view: 'mounts' }
   if (id === 'starlink-direct') return { open: '拆开面板', close: '装回面板', view: 'coupling' }
   if (id === 'starlink-v2-mini' || id === 'starlink-mobile-2') return { open: '转动太阳翼', close: '复位太阳翼', view: 'full' }
@@ -35,6 +36,17 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
+  if (id === 'starlink-v2') {
+    // Two end poses only. Blender +Z maps to glTF +Y and the deployed
+    // leaves lie flat, with their longitudinal rotation removed.
+    clone.traverse(part => {
+      const { spreadX, spreadZ, spreadYaw } = part.userData
+      if (spreadX !== undefined) part.position.x = spreadX
+      if (spreadZ !== undefined) part.position.y = spreadZ
+      if (spreadYaw !== undefined) part.rotation.set(0, spreadYaw, 0)
+    })
+    return
+  }
   if (id === 'starlink-v3') {
     clone.traverse(part => {
       if (part.userData.rfPitch !== undefined) part.rotateX(part.userData.rfPitch)

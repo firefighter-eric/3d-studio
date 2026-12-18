@@ -66,6 +66,7 @@ export const recipes = {
   'starlink-direct': ['solar_blanket', 'flat_bus', 'constellation_bus', 'mini_energy', 'mini_instruments', 'mini_surfaces', 'direct_cell', 'cellular_link'],
   'starlink-v3': ['solar_blanket', 'flat_bus', 'terabit', 'terabit_array', 'terabit_rf', 'terabit_optics', 'terabit_satellite'],
   'starlink-mobile-2': ['solar_blanket', 'flat_bus', 'mobile_bus', 'mobile_aperture', 'mobile_array', 'mobile_satellite'],
+  'starlink-v2': ['solar_blanket', 'flat_bus', 'wide_bus', 'wide_ends', 'wide_blankets', 'full_gen_two'],
 }
 
 export async function prepare(id, action = 'prepare') {

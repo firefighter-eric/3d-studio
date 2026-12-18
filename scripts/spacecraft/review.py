@@ -57,7 +57,7 @@ size = np.ptp(cloud, axis=0)
 span = float(size.max())
 lights = []
 # A low strip on the camera side lights the broad nadir face in grazing views.
-nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct", "starlink-v3", "starlink-mobile-2") else []
+nadir_fill = [(2.4, 1.9, 19, 0.18, -1.54, 0.84)] if key in ("starlink-v2-mini", "starlink-direct", "starlink-v3", "starlink-mobile-2", "starlink-v2") else []
 for w, h, p, x, y, z in [
     (1.5, 0.75, 19, 1, 1.7, 1.5),
     (0.22, 2, 8, -1.4, 0.9, 0.2),
@@ -157,6 +157,17 @@ for shot in shots:
             links = list(scene.objects["mobile-bridge"].children_recursive)
             for part in links:
                 part.hide_render = True
+        if pose.get("spread"):
+            hinged = [(ob, ob.matrix_basis.copy()) for ob in scene.objects
+                      if "spreadYaw" in ob or "spreadX" in ob]
+            for ob, _ in hinged:
+                if "spreadX" in ob:
+                    ob.location.x = ob["spreadX"]
+                if "spreadZ" in ob:
+                    ob.location.z = ob["spreadZ"]
+                if "spreadYaw" in ob:
+                    ob.rotation_mode = "XYZ"
+                    ob.rotation_euler = (0, 0, ob["spreadYaw"])
         if pose.get("liftPanel"):
             panel = scene.objects["cellular-face"]
             installed = panel.location.copy()
@@ -228,6 +239,9 @@ for shot in shots:
         if pose.get("turnRF"):
             for axis, rest in zip(axes, normal):
                 axis.matrix_basis = rest
+        if pose.get("spread"):
+            for ob, basis in hinged:
+                ob.matrix_basis = basis
         if pose.get("liftPanel"):
             panel.location = installed
         if pose.get("turnSolar"):
