@@ -153,6 +153,45 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(sleeve.matrixWorld.equals(opened.getObjectByName('trunk-shell')!.matrixWorld))
     return
   }
+  if (spec.id === 'crew-dragon') {
+    assert.equal(control?.view, 'coupling')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('coupling', true, opened.getObjectByName('docking-system')!)
+    const pivot = scene.getObjectByName('nose-pivot')!, raised = opened.getObjectByName('nose-pivot')!
+    assert.ok(pivot.getWorldPosition(new Vector3()).distanceTo(raised.getWorldPosition(new Vector3())) < 1e-5)
+    assert.ok(Math.abs(raised.quaternion.angleTo(pivot.quaternion) - 118 * Math.PI / 180) < .001)
+    assert.ok(new Box3().setFromObject(raised, true).max.z < -1.03)
+    assert.ok(Math.abs(new Box3().setFromObject(pivot, true).max.y - 8.1) < .002)
+    assert.ok(scene.getObjectByName('docking-system')!.matrixWorld.equals(opened.getObjectByName('docking-system')!.matrixWorld))
+    assert.equal(scene.getObjectByName('soft-capture-ring')!.userData.petals, 3)
+    assert.equal(scene.getObjectByName('docking-deck')!.userData.draco, 4)
+    // Probe the throats in the shipped asset. Flat paint or a hidden cylinder
+    // bridging a recess would be hit before the light reaches its interior.
+    for (const x of [-.721, .721]) for (const z of [-.414, .414]) {
+      const hit = new Raycaster(new Vector3(x, 9, z), new Vector3(0, -1, 0)).intersectObject(opened)[0]
+      assert.ok(hit && hit.point.y < 6.71 && hit.point.y > 6.59)
+    }
+    for (const a of [0, Math.PI]) for (const side of [-1, 1]) {
+      const radius = (angle: number, z: number) => {
+        const t = a + side * angle
+        const n = new Vector3(Math.sin(t), 0, Math.cos(t))
+        const ray = new Raycaster(n.clone().multiplyScalar(3).setY(z), n.negate())
+        return 3 - ray.intersectObject(scene)[0].distance
+      }
+      assert.ok(radius(.579, 4.676) < 1.72 && radius(.501, 4.987) < 1.69 && radius(.49, 5.244) < 1.62)
+      assert.ok(radius(1.064, 5.44) > radius(1.57, 5.44) + .12)
+      assert.ok(radius(1.064, 4.989) < 1.78)
+    }
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.draco, 12)
+    assert.equal(scene.getObjectByName('capsule-skin')!.userData.escapePairs, 4)
+    assert.equal(scene.getObjectByName('viewports')!.userData.panes, 2)
+    assert.equal(scene.getObjectByName('trunk-fins')!.children.length, 4)
+    const trunk = scene.getObjectByName('unpressurized-trunk')!
+    assert.ok(Math.abs(new Box3().setFromObject(trunk, true).getSize(new Vector3()).x - 4.94) < .01)
+    for (const name of ['solar-half', 'radiator-half']) assert.ok(trunk.getObjectByName(name))
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

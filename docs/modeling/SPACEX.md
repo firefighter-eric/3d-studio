@@ -332,3 +332,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 以 2012 年 5 月 25 日接近国际空间站时的 COTS 2+ 为准。发射阶段的整流鼻罩和两侧太阳翼护罩已脱落，舱顶外露的是被动式公共停靠机构，正面是给机械臂用的抓取装置。发射状态见[猎鹰 9 号 v1.0](https://3d-studio-hazel.vercel.app/#models/falcon-9-v1-0)。任务手册列出返回舱含鼻罩高 4.4 m，尾舱高 2.8 m，两段直径均为 3.66 m，翼展 16.5 m。去罩后的在轨总长按照片重建为约 6 m。
 
 对照空间站斜视、正面、停靠环和抓取照片检查轮廓、仪器舱开口、三爪式抓取点、四组共 18 个姿控喷口和八块光伏板。电池片、金色连接带、折叠铰链和隔热毯褶皱均为实际网格。查看器可沿翼根转轴将两翼转动 54°，仅供观察。板宽、栅格数量、蒙皮厚度、隔热毯纹路、边框与货舱内衬按照片估算，未建模加压舱内部或任务载荷。
+
+## 载人龙飞船 · Demo-2 奋进号
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/crew-dragon) · [SpaceX · 龙飞船](https://www.spacex.com/vehicles/dragon/) · [整船轮廓](https://www.spacex.com/assets/images/vehicles/dragon/DragonTrunk_Lines_Desktop.jpg) · [返回舱](https://www.spacex.com/assets/images/vehicles/dragon/Dragon_Render_Desktop.png) · [非加压舱](https://www.spacex.com/assets/images/vehicles/dragon/Trunk_Render_Desktop.png) · [NASA · ISS063-E-021460](https://commons.wikimedia.org/wiki/File:The_SpaceX_Crew_Dragon_approaches_the_International_Space_Station_%28iss063e021460%29.jpg) · [NASA · ISS063-E-021463](https://commons.wikimedia.org/wiki/File:The_SpaceX_Crew_Dragon_approaches_the_International_Space_Station_%28iss063e021463%29.jpg) · [NASA · ISS063-E-021563](https://commons.wikimedia.org/wiki/File:The_SpaceX_Crew_Dragon_as_it_approached_the_International_Space_Station_%28iss063e021563%29.jpg) · [SpaceX · Demo-2 发射台近照](https://www.spacex.com/assets/images/vehicles/dragon/DRAGON_DM2_LC39A_3840x2560.jpg) · [逃逸口轮廓](https://www.spacex.com/assets/images/vehicles/dragon/DragonEscape_Desktop.png) · [Draco 外形](https://www.spacex.com/assets/images/vehicles/dragon/DragonDraco_Desktop.png) · [Demo-2 资料第 21 页](https://spacex.com.pl/files/2020-05/crew-demo-2-press-kit.pdf#page=21) · [NASA · 奋进号后续任务对接近照](https://commons.wikimedia.org/wiki/File:The_SpaceX_Crew_Dragon_Endeavour_approaches_the_International_Space_Station_%28iss065e002661%29.jpg)
+
+以 2020 年 Demo-2 任务的奋进号 C206 为基准。全高 8.1 m，官网标称直径 4 m。由官网正投影视图量取鼻罩至舱底的轮廓截面，按图估测尾舱高约 3.60 m、两侧翼尖间约 4.94 m。舱底分界、鼻罩接缝和尾翼均以闭罩状态为量取基准。按发射台和交会照片补上四条隆起的肩线、带弧形凹口的四组双联逃逸口罩、两侧椭圆舷窗及轴向舱盖圆窗。白色散热面与深蓝色太阳能板各占半圈。太阳能板用 20 组共享网格的弧面条带表示，电池片分格数为视觉近似。
+
+在「对接环」机位会沿后侧铰链打开鼻罩，亦可用「关闭鼻罩」复位。红褐色密封圈内有三片导向板、舱盖及四处凹入的前向喷口。侧壁另有四组三孔，合计 16 处 Draco。用射线检查开口深度及肩线起伏，另外检查开闭时的铰链位置和五组视窗下的取景。可下载的 GLB 和加入场景的实例均保持闭罩。
+
+对照发射台侧照、官网正视图、ISS063-E-021563 近轴向交会照及同一飞船在 Crew-2 期间的对接近照，检查灰模高光和局部遮挡。修正逃逸口折线、曲面分缝中断及闭罩时的支架穿透。开罩角度约 118°，外罩、紧固件、标识、对接机构、翼根与非加压舱内部按照片示意。未包含任务货物、座舱内部或可工作的逃逸系统。由 Blender MCP 重建外观并以脚本复现。
