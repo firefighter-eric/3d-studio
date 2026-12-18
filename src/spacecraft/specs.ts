@@ -393,6 +393,16 @@ export const SPACECRAFT = [
     aliases: ['龙飞船一代 第一代货运龙 一代货龙 龙飞船1号 龙飞船 1 Dragon 1 Dragon v1 Dragon C2+ Dragon COTS 2 COTS 2+ 2012 首次空间站进近 货运飞船 在轨货龙'],
     source: 'https://www.nasa.gov/wp-content/uploads/2015/06/649910main_cots2_presskit_051412.pdf#page=29', sourceLabel: 'SpaceX · 2012 年 COTS 2 手册',
   },
+  {
+    id: 'crew-dragon', name: '载人龙飞船', english: 'CREW DRAGON / ENDEAVOUR',
+    kind: 'spacecraft', configuration: 'Demo-2 · 奋进号 C206', height: 8.1, diameter: 4,
+    engines: '16 × Draco + 8 × SuperDraco',
+    description: '奋进号首次载人飞行构型，带翻转式鼻罩、四片尾翼和一侧覆盖电池片的尾舱。',
+    detail: '以 2020 年 Demo-2 任务和 SpaceX 飞船展示图为参考。选择「对接环」会打开鼻罩，露出舱门、捕获导向片和四处姿控喷口。直径采用官网标称值，翼展、分缝、开罩角度及接口按图估算。下载文件采用闭罩构型。',
+    features: ['可开启的鼻罩', '对接机构与舱顶喷口', '四组逃逸发动机外罩', '尾舱一体式太阳能板'],
+    aliases: ['载人龙飞船 龙飞船二代 载人版 Crew Dragon Dragon 2 Dragon v2 Endeavour 奋进号 C206 Demo-2 DM2 SpaceX 2020 载人首航'],
+    source: 'https://www.spacex.com/vehicles/dragon/', sourceLabel: 'SpaceX · Dragon 飞船',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
