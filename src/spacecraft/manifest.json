@@ -740,5 +740,19 @@
     "units": "metres",
     "sha256": "6bbca08b5c7d3157a1318f9bb5bdc22bc3eece7df1adac2cbfb3cd0c2bafdbd8",
     "builder": "Blender MCP"
+  },
+  "starlink-visorsat": {
+    "bytes": 3516200,
+    "triangles": 286648,
+    "meshes": 298,
+    "hullTiles": 0,
+    "dimensions": [
+      3.5749979136307974,
+      8.778975280384664,
+      1.3280688187516074
+    ],
+    "units": "metres",
+    "sha256": "2729dee2018af3ab156621b8d95586df9e519745ee4e4ea7ea33931661a38850",
+    "builder": "Blender MCP"
   }
 }

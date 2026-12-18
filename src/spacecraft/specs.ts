@@ -534,6 +534,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink DarkSat Dark Sat Starlink-1130 STARLINK 1130 暗星 低反射试验星 黑卫星'],
     source: 'https://iopscience.iop.org/article/10.1088/1538-3873/acf40c/pdf#page=10', sourceLabel: 'SpaceX 对照图 · 图 6',
   },
+  {
+    id: 'starlink-visorsat', name: '星链 VisorSat 遮阳试验星', english: 'STARLINK / VISORSAT',
+    kind: 'satellite', configuration: '2020 · v1.0 遮阳板方案', height: 8.78,
+    sizeLabel: '星体估算', sizeText: '2.8 × 1.3 × 0.22 m', solar: '单翼约 8.1 × 2.8 m',
+    description: '两片黑色遮阳板从长边垂下，遮挡照向对地天线的阳光。板面留有不同的缺口，避开边缘设备。',
+    detail: '依据 SpaceX 公开的 VisorSat 示意图重建。选择「收起」可看遮阳板背面。伸出长度、材料外观和收放机构为估算，未模拟光学或射频性能。',
+    features: ['两片异形遮阳板', '分段铰链', '四块对地面板', '端部设备托架'],
+    aliases: ['Starlink VisorSat Visor Sat 1436 STARLINK-1436 遮阳星 遮光板 遮阳板星链'],
+    source: 'https://www.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf#page=3', sourceLabel: 'SpaceX · 减光技术说明',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

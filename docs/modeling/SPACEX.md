@@ -472,3 +472,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 按 SpaceX 对照图配准同机位灰模与两种表面状态，另看碟面曲率、边框和紧固件的局部反射。贴层范围、边缘封装、颜色及粗糙度为外观推定，显示厚度为避免表面重叠而略加大。该对照不能还原轨道日照或预测观测星等。
 
 「深色原版」与「白色对照」保持同一取景。切换时隐藏额外表层，查看下方的天线，下载和场景放置始终保留深色版本。测试在每块对地天线选三处采样，另查两副碟面，验证最先可见的材质随状态切换。
+
+## 星链 VisorSat · 2020 年遮阳板方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-visorsat) · [SpaceX 减光说明第 3 页](https://www.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf#page=3) · [SpaceX 图片与设计说明](https://skyandtelescope.org/astronomy-news/details-spacex-starlink-visorsat/) · [VisorSat 图 7](https://iopscience.iop.org/article/10.1088/1538-3873/acf40c/pdf#page=10) · [观测记录](https://iopscience.iop.org/article/10.3847/1538-3881/ac5599) · [NASA SCAF 第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27)
+
+依据 SpaceX 减光说明第 3 页与《Sky & Telescope》转载原图，展示 v1.0 遮阳板方案。该类卫星中包括 2020 年的试验星 STARLINK-1436，本模型呈现公开方案的外形。中心星体和翼面沿用 NASA 估计值。用接口、长边和铰链匹配斜下方机位，估算两片遮阳板自转轴伸出约 0.46 m。两端设备托架连碟面约宽 3.57 m，全展高度约 8.78 m。
+
+分别制作带台阶缺口和向外伸长的板面，保留四处铰接座、端部短挡板、碟面、光学头及金属包边。对照图核对背光轮廓、灰模、反光、收起后的侧视间隙与托架细节。天线表面、板材厚度、短挡板、设备背面和翼片底色有推定。没有复原射频透射或定量光学特性。
+
+「收起」让两片遮阳板绕各自长边旋转 90°，便于观察铰链。动作仅为示意。测试检查缺口处视线、两种姿态的支点位置和收起后的净空，同时验证端架顶点都在碟形反射面的后方。
