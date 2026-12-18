@@ -128,6 +128,10 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("whiteControl"):
+            coatings = [ob for ob in scene.objects if ob.get("darkTrial")]
+            for ob in coatings:
+                ob.hide_render = True
         if pose.get("flatWing"):
             bearing = scene.objects["array-bearing"]
             vertical = bearing.matrix_basis.copy()
@@ -168,6 +172,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("whiteControl"):
+            for ob in coatings:
+                ob.hide_render = False
         if pose.get("flatWing"):
             bearing.matrix_basis = vertical
         if pose.get("fold"):

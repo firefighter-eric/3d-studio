@@ -524,6 +524,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink v1.0 版本 1.0 Starlink L1 Starlink-1 Starlink 2019-074 第一代量产星 首批量产星'],
     source: 'https://www.youtube.com/watch?v=pIDuv0Ta0XQ&t=4580s', sourceLabel: 'SpaceX · 量产星首发',
   },
+  {
+    id: 'starlink-darksat', name: '星链 DarkSat 减光试验星', english: 'STARLINK / DARKSAT 1130',
+    kind: 'satellite', configuration: '2020.01 · STARLINK-1130', height: 8.38,
+    sizeLabel: '星体估算', sizeText: '2.8 × 1.3 × 0.22 m', solar: '单翼约 8.1 × 2.8 m',
+    description: '早期星链的减光试验。四块对地天线和两端碟面使用深色表层，金属星体仍保留原色。',
+    detail: '依据 SpaceX 对照图和观测论文重建。选择「白色对照」可在原机位比较 v1.0 的浅色天线。表层厚度、粗糙度和色彩均为示意，画面亮度不能用于推算实测星等。',
+    features: ['深色相控阵表层', '碟面曲面覆层', '局部包覆', '同机位白色对照'],
+    aliases: ['Starlink DarkSat Dark Sat Starlink-1130 STARLINK 1130 暗星 低反射试验星 黑卫星'],
+    source: 'https://iopscience.iop.org/article/10.1088/1538-3873/acf40c/pdf#page=10', sourceLabel: 'SpaceX 对照图 · 图 6',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

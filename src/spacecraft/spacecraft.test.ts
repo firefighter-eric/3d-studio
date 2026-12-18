@@ -672,6 +672,48 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-darksat') {
+    assert.equal(control?.view, 'ring')
+    assertFramed('full', false, scene)
+    const visibleSurface = (object: Object3D, origin: Vector3, direction: Vector3) => {
+      const targets: Mesh[] = []
+      object.traverseVisible(part => { if (part instanceof Mesh) targets.push(part) })
+      const result = new Raycaster(origin, direction).intersectObjects(targets, false)[0]
+      const material = (result.object as Mesh).material
+      assert.ok(!Array.isArray(material))
+      return material.name
+    }
+    for (const [w, h] of [[286, 600], [560, 620], [960, 840]]) {
+      assert.deepEqual(spacecraftShot(spec.id, 'ring', false, w, h), spacecraftShot(spec.id, 'coupling', true, w, h))
+    }
+    let count = 0
+    for (const [tree, white] of [[scene, false], [opened, true]] as const) {
+      const bus = tree.getObjectByName('network-platform')!
+      tree.traverse(part => {
+        if (part.userData.darkTrial) {
+          assert.equal(part.visible, !white)
+          if (!white) count++
+        }
+      })
+      const target = white ? 'radome' : 'specular-black'
+      for (const face of bus.getObjectByName('earth-antennas')!.children) {
+        const center = face.getWorldPosition(new Vector3())
+        for (const delta of [0, -.167, .167]) {
+          const origin = center.clone().setY(-1)
+          origin.x += delta
+          assert.equal(visibleSurface(bus, origin, new Vector3(0,1,0)), target)
+        }
+      }
+      for (const side of ['left','right']) {
+        const dish = bus.getObjectByName(side + '-reflector')!
+        const origin = dish.localToWorld(new Vector3(.046, .275, .014))
+        const axis = new Vector3(0, -1, 0).transformDirection(dish.matrixWorld)
+        assert.equal(visibleSurface(dish, origin, axis), target)
+      }
+    }
+    assert.equal(count, 8)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
