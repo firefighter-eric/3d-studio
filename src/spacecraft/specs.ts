@@ -604,6 +604,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink Full Size V2 Starlink V2.0 Starlink V2 Full Size 星链二代全尺寸 星链 2.0 星舰版星链 SpaceX Gen2 2022 星链历史方案'],
     source: 'https://planet4589.org/astro/starsim/papers/StarGen2.pdf#page=9', sourceLabel: 'SpaceX · Gen2 申报附件 B',
   },
+  {
+    id: 'falcon-x', name: '猎鹰 X', english: 'FALCON X / 2010',
+    configuration: '2010 年单芯方案 · 未飞行', height: 93.8, diameter: 6,
+    engines: '一级 3 × Merlin 2',
+    description: '6 米直径的芯级上方是宽肩整流罩，箭尾有三只大型喷口。',
+    detail: '依据 2010 年 SpaceX 未来运载器对比图重建。全高约 94 米，肩部、尾部凸罩和各段高度按图估算。分级后可看罩内加强筋和示意性的二级喷口。',
+    features: ['三机单芯', '两段式收尖罩顶', '早期红色猎鹰标志', '尾部凸罩'],
+    aliases: ['Falcon X single core 猎鹰X单芯 FX 2010 梅林二号 Merlin 2 Markusic'],
+    source: 'https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/', sourceLabel: 'SpaceX · 2010 年对比图（The Register 转载）',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
