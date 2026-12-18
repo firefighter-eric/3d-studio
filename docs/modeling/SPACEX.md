@@ -442,3 +442,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 以 PAZ 发射前合照两侧的星体校对框架上的六格交叉撑、面板背部放射筋、红色包边及相机附近的金色包覆，再用二级机位复核收拢方向。对照侧面灰模和材质，补看光学头、线束、折叠臂与电池片近景。面板背面的遮挡区、线缆去向、各部件用途及色泽均有推定。
 
 「展开」和「电池片」切换到双翼展开示意，下载及场景放置保持收拢。每侧采用 32 折、五组交叉臂，活动方式仅供检视。测试按导出网格核对各段折线连接、杆长、支点和两翼展开后约 17.29 m 的含框跨度。网页按摆好的姿态合并绘制重复零件，同时保留 GLB 中独立的层级和几何。
+
+## 星链 v0.9 原型星 · 2019 年 5 月
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starlink-v0-9) · [SpaceX 首发录像 6:51 与 7:36](https://www.youtube.com/watch?v=riBaVeDTEWI&t=411s) · [SpaceX 任务手册存档](https://spacex.com.pl/files/2019-05/starlink-1-press-kit.pdf) · [首发装配](https://spaceflightnow.com/2019/05/15/spacex-releases-new-details-on-starlink-satellite-design/) · [单翼展开图](https://spaceflightnow.com/2019/05/24/spacexs-first-60-starlink-broadband-satellites-deployed-in-orbit/) · [早期星体对地面参考](https://www.teslarati.com/spacex-starlink-satellite-upgrade-more-bandwidth-more-beams/) · [NASA SCAF 第 27 页](https://ntrs.nasa.gov/api/citations/20260002029/downloads/SCAF_2026.pdf#page=27)
+
+以 2019 年 5 月首批 60 颗中的一颗为对象。SpaceX 首发资料给出的质量约 227 kg，采用单翼和氪霍尔推进器。NASA 的轨道环境研究合并估计了 v0.9 与 v1.0 的尺寸，本版取 2.8 × 1.3 × 0.22 m 的星体参考包络及 8.1 × 2.8 m 翼面。全伸时连支架总高约 8.49 m，星敏感器遮光筒突出机身后总宽约 2.90 m，反射面也会高出星体。
+
+根据首发在轨示意图的翼尖、翼根和星体角点配准透视相机，比较同机位灰模、金属反光与主轮廓。再参考发射堆叠与分离画面，检查台阶状甲板、三处外露接口、侧边碟面及环形推进器口。首发对地面缺少正视特写，四块天线的轮廓和位置借鉴了同期公开图。设备外罩、反射面底座、线束、铰链和电池片分布均按视觉需要推定。
+
+默认下载和场景放置采用全展姿态。「半展」模拟直播中相邻翼板交替折叠的瞬间，12 段分别转动，投影高度约 4.05 m。测试核对各段实际长度、每一折的连接位置、推进器环槽深度和星体间隙。该姿态仅供观察。

@@ -597,6 +597,43 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     return
   }
+  if (spec.id === 'starlink-v0-9') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const bus = scene.getObjectByName('flat-platform')!
+    assert.ok(bus.matrixWorld.equals(opened.getObjectByName(bus.name)!.matrixWorld))
+    const deck = new Box3().setFromObject(bus.getObjectByName('stepped-deck')!, true)
+    assert.ok(Math.abs(deck.getSize(new Vector3()).x - 2.8) < .01)
+    assert.equal(bus.getObjectByName('stack-interfaces')!.children.length, 3)
+    assert.equal(bus.getObjectByName('earth-antennas')!.children.length, 4)
+    assert.equal(bus.getObjectByName('edge-dishes')!.children.length, 2)
+    assert.ok(bus.getObjectByName('horizon-camera'))
+    const hall = bus.getObjectByName('krypton-hall')!
+    const profile = (x: number) => new Raycaster(new Vector3(-.545 + x, .118, 1), new Vector3(0, 0, -1)).intersectObject(hall)[0].distance
+    assert.ok(profile(.051) - profile(.077) > .016)
+    const wing = scene.getObjectByName('sun-blanket')!
+    const extent = new Box3().setFromObject(wing, true).getSize(new Vector3())
+    assert.ok(Math.abs(extent.y - 8.1) < .013 && Math.abs(extent.x - 2.8) < .003)
+    const folded = opened.getObjectByName(wing.name)!
+    assert.equal(folded.children.length, 12)
+    const half = new Box3().setFromObject(folded, true)
+    assert.ok(Math.abs(half.getSize(new Vector3()).y - 4.05) < .015)
+    assert.ok(half.min.y > new Box3().setFromObject(bus, true).max.y)
+    // Measure both ends of every panel in glTF coordinates at both poses.
+    for (const panels of [wing, folded]) {
+      const hinge = panels.getWorldPosition(new Vector3())
+      for (let i = 1; i <= 12; i++) {
+        const part = panels.getObjectByName('sun-blanket-leaf-' + i)!
+        const root = part.localToWorld(new Vector3(0, -.3375, 0))
+        const tip = part.localToWorld(new Vector3(0, .3375, 0))
+        assert.ok(root.distanceTo(hinge) < .00001)
+        assert.ok(Math.abs(tip.distanceTo(root) - .675) < .00001)
+        hinge.copy(tip)
+      }
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -128,6 +128,13 @@ if not any(s[0] == "card" for s in shots):
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]
+        if pose.get("fold"):
+            leaves = [(ob, ob.matrix_basis.copy()) for ob in scene.objects if "halfRoll" in ob]
+            for ob, original in leaves:
+                ob.location.y = ob["halfY"]
+                ob.location.z = ob["halfZ"]
+                ob.rotation_mode = "XYZ"
+                ob.rotation_euler = (ob["halfRoll"], 0, 0)
         if pose.get("extend"):
             folded = [(ob, ob.matrix_basis.copy()) for ob in scene.objects if "extendedY" in ob]
             for ob, original in folded:
@@ -157,6 +164,9 @@ for shot in shots:
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("fold"):
+            for ob, original in leaves:
+                ob.matrix_basis = original
         if pose.get("extend"):
             for ob, original in folded:
                 ob.matrix_basis = original

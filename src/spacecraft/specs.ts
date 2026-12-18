@@ -504,6 +504,16 @@ export const SPACECRAFT = [
     aliases: ['Starlink 星链 丁丁试验星 MicroSat-2a MicroSat-2b Microsat 2A Microsat 2B Tintin A Tintin B Alice Bob PAZ 2018-020B 2018-020C'],
     source: 'https://www.youtube.com/watch?v=-p-PToD2URA&t=790s', sourceLabel: 'SpaceX · PAZ 发射实拍',
   },
+  {
+    id: 'starlink-v0-9', name: '星链 v0.9 原型星', english: 'STARLINK / V0.9',
+    kind: 'satellite', configuration: '2019.05 · 首批 60 星', height: 8.48,
+    sizeLabel: '星体估算', sizeText: '2.8 × 1.3 × 0.22 m', solar: '单翼约 8.1 × 2.8 m',
+    description: '从两颗试验星到一次发射 60 颗。扁平星体的一边立起整幅太阳翼，通信天线朝向地球。',
+    detail: '以首发直播和公开示意图重建一颗在轨原型星。尺寸参考 NASA 的合并估计，天线布局、铰链、线束及材料有推定。选择「半展」可查看相邻翼板的折叠方式。',
+    features: ['阶梯形薄星体', '对地天线与侧反射面', '氪电推进器', '十二段折叠翼'],
+    aliases: ['Starlink v0.9 星链 0.9 Starlink 0 Starlink-0 Starlink L0 Starlink 2019-029 Starlink 60 Block v0.9'],
+    source: 'https://www.youtube.com/watch?v=riBaVeDTEWI&t=456s', sourceLabel: 'SpaceX · 星链首发直播',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
