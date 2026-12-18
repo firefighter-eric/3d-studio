@@ -31,6 +31,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '船首'], ['mounts', '观景窗'], ['fins', '太阳翼'],
     ['tiles', '折面'], ['ring', '翼根'], ['legs', '腹面'], ['engines', '船尾'],
   ]
+  if (id === 'bfr-2017') return [
+    ['full', '全貌'], ['upper', '飞船'], ['mounts', '观景窗'], ['tiles', '舷窗'],
+    ['fins', '三角翼'], ['ring', '级间段'], ['legs', '尾罩'], ['coupling', '船底'], ['engines', '箭底'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -109,6 +113,19 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'legs') return frame([0, -4.238, 5.511], 65, -51, fullDistance(37.17, height, 1.83), 95.79)
     if (view === 'engines') return frame([0, 17.087, 6.153], 165, 6, fullDistance(13.81, height), 27.01)
     return frame([3.92, 1.123, 15.61], 22, 23, fullDistance(54.75, height, 1.78), 150.19)
+  }
+  if (id === 'bfr-2017') {
+    const frame = camera(106, width / height)
+    const base = 58 + (separated ? 28 : 0)
+    if (view === 'upper') return frame([0, 0, base + 24.12], 39, -4, fullDistance(48, height, 1.756), 34.12)
+    if (view === 'mounts') return frame([0, -3.842, base + 40.51], 21, 15, 15.57, 16.84)
+    if (view === 'tiles') return frame([0, -4.085, base + 33.47], 35, 6, 16.792, 18.03)
+    if (view === 'fins') return frame([1.971, 3.414, base + 7.15], 136, -17, fullDistance(18.6, height, 1.838), 29.58)
+    if (view === 'ring') return frame([0, 0, 58.29], 39, separated ? 31 : 3, 25.93, 23.541)
+    if (view === 'legs') return frame([2.973, -2.192, 5.742], 78, -10, fullDistance(13.44, height, 1.822), 21.52)
+    if (view === 'coupling') return frame([0, 0, base + 1.364], 2, -82, fullDistance(11.06, height), 26.72)
+    if (view === 'engines') return frame([0, 0, 1.156], 10, -82, fullDistance(11.944, height), 21.37)
+    return frame([0, 0, (base + 48) / 2], 33, -4, fullDistance(base + 48, height, 1.69), 43.63)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

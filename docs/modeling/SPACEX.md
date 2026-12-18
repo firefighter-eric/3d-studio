@@ -308,3 +308,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 巡航飞船单独保留 49.5 米船长、17 米最大船宽和六大三小的船底喷口。参考木星与土星概念图，在两组视角下分别比较船首、翼根、翼尖和船尾位置，调整太阳翼展开面，并按演示片中迎面驶来的视角复查两翼轮廓。图中背景未纳入模型。
 
 两翼各七道褶，使用 14 块交错折面，正面按渐宽的径向区带布置电池片与汇流带，背面为深色衬底。翼展约 84.6 米、合计 6,608 个电池片面是本次图像重建的模型数值。翼尖弧度、展开角、连接件与尾部防热罩为估算。模型按巡航姿态横放，导出高度约 37.6 米，详情页显示船体长度和宽度。月面展位按比例缩小，保留与下载文件相同的长宽比。
+
+## BFR · 2017 年阿德莱德方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/bfr-2017) · [SpaceX · IAC 2017 整箭](https://www.youtube.com/watch?v=tdUX3ypDVwI&t=998s) · [飞船侧视图](https://www.youtube.com/watch?v=tdUX3ypDVwI&t=1043s) · [点对点运输演示](https://www.youtube.com/watch?v=tdUX3ypDVwI&t=2478s) · [讲稿第 3 页 · 组合高度](https://newspaceeconomy.ca/wp-content/uploads/2023/03/making_life_multiplanetary_transcript_2017.pdf#page=3) · [第 4 页 · 船长与筒径](https://newspaceeconomy.ca/wp-content/uploads/2023/03/making_life_multiplanetary_transcript_2017.pdf#page=4) · [第 5 页 · 船尾和喷口](https://newspaceeconomy.ca/wp-content/uploads/2023/03/making_life_multiplanetary_transcript_2017.pdf#page=5)
+
+以 2017 年 9 月阿德莱德 IAC 发布会为时点。整箭 106 m，筒径 9 m，客运飞船长 48 m。一级和级间段共用约 58 m 的高度。船体从圆筒连续过渡到小三角翼，腹面两段后缘舵片各有独立边线与铰链。按整箭和客舱侧视图对照鼻锥偏移、五道舷窗的间距和翼根曲率，按第 5 页后视图定位四个大喷口和竖排的两个小喷口。「船底」会临时展开两级。
+
+这是未建成的历史方案。一级发动机数量取自演讲，具体装配图未公布，展示用的 31 个喷口按去掉外圈六个顶点的六角阵列排布。翼展约 13.8 m、侧门、153 块分格玻璃、灰色级间段与尾罩的紧固件、管线及反光按公开渲染图估算。仅重建可见外观，未模拟飞行或内部系统。

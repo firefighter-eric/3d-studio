@@ -362,6 +362,16 @@ export const SPACECRAFT = [
     aliases: ['ITS Interplanetary Spaceship 2016 ITS2016 行星际运输系统 行星际飞船 ITS深空巡航 木星飞船 双扇形太阳翼 Mars spaceship'],
     source: 'https://www.flickr.com/photos/spacex/29343909374/', sourceLabel: 'SpaceX · ITS 木星概念图',
   },
+  {
+    id: 'bfr-2017', name: 'BFR 2017', english: 'BFR / IAC ADELAIDE 2017',
+    configuration: '2017 年 IAC · 三角翼方案', height: 106, diameter: 9,
+    engines: '31 × Raptor + 2 × Raptor / 4 × RVac',
+    description: '2017 年发布的 9 米级载人运输方案，带小三角翼、两道宽窗和三道窄窗。',
+    detail: '采用阿德莱德发布会的 106 米整箭和 48 米飞船。船尾的白色三角翼与船体连续过渡，船底有四个大喷口和中央上下排列的两个小喷口。点「船底」可展开两级。当年方案未建成，31 台一级发动机的具体排布、接缝和附件按公开画面估算。',
+    features: ['单组三角翼与后缘分片', '五道分格舷窗', '31 台一级发动机', '四大两小船底喷口'],
+    aliases: ['BFR2017 BFR 2017 BFS 2017 Big Falcon Rocket Interplanetary 2017 阿德莱德方案 三角翼飞船 大猎鹰火箭 2017 地球点对点 Earth to Earth'],
+    source: 'https://www.youtube.com/watch?v=tdUX3ypDVwI&t=998s', sourceLabel: 'SpaceX · 2017 年 IAC 发布会',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
