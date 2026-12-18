@@ -85,7 +85,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
   }
   if ('foldingFlaps' in spec || ['grasshopper', 'f9r-dev1', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn6'].includes(spec.id)) assertFramed('full', false, scene)
-  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1') {
+  if (spec.id === 'starship-420' || spec.id === 'starship-flight-1' || spec.id === 'starship-flight-2') {
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
     assertFramed('engines', false, scene.getObjectByName('raptor-booster')!)
@@ -593,6 +593,35 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         assert.equal(fin.children.find(part => part.name.startsWith('orbital-grid'))?.userData.edgeBays, 7)
         assert.ok(new Box3().setFromObject(fin, true).max.y < ship.position.y)
       }
+    } else if (spec.id === 'starship-flight-2') {
+      assert.equal(ship.position.y, 71)
+      assert.equal(opened.getObjectByName('ship')!.position.y, 95)
+      const booster = scene.getObjectByName('booster')!
+      const ring = scene.getObjectByName('hotstage')!
+      const bounds = new Box3().setFromObject(ring, true)
+      const collar = new Box3().setFromObject(booster.getObjectByName('orbital-ribbed-collar')!, true)
+      assert.ok(Math.abs(bounds.min.y - collar.max.y) < .001)
+      assert.ok(Math.abs(bounds.max.y - ship.position.y) < .001)
+      assert.equal(ring.userData.rows, 2)
+      assert.equal(ring.children.reduce((count, bay) => count + (bay.userData.columns || 0), 0), ring.userData.ventsPerRow)
+      assert.ok(ring.getObjectByName('interstage-deflector'))
+      // A ray should pass through each tier, but hit the middle band.
+      for (let group = 0; group < 5; group++) for (let col = -6; col <= 6; col++) {
+        const angle = 2 * Math.PI * (group / 5 + col / 80)
+        for (const dy of [.4, .89, 1.3]) {
+          const n = new Vector3(Math.sin(angle), 0, Math.cos(angle))
+          const ray = new Raycaster(n.clone().multiplyScalar(5).setY(69.2 + dy), n.negate(), 0, .72)
+          assert.equal(ray.intersectObject(ring, true).length > 0, dy === .89)
+        }
+      }
+      const separated = new Box3().setFromObject(opened.getObjectByName('hotstage')!, true)
+      assert.ok(Math.abs(separated.min.y - bounds.min.y - 6) < .001)
+      assert.ok(separated.max.y < opened.getObjectByName('ship')!.position.y)
+      assert.equal(ship.getObjectByName('s25-skirt-panels')!.userData.recesses, 15)
+      assert.equal(ship.getObjectByName('sealed-payload-hatch')!.userData.sideStiffeners, false)
+      assert.ok(ship.getObjectByName('s25-serials') && !ship.getObjectByName('s24-painted-shield-edges'))
+      assert.equal(booster.children.filter(o => o.userData.antennaPad && !o.userData.smallChine).length, 4)
+      assert.ok(!booster.getObjectByName('b7-low-housings') && !scene.getObjectByName('catch-pin-port'))
     } else {
       assert.equal(ship.position.y, 72)
       const ring = scene.getObjectByName('hotstage')!

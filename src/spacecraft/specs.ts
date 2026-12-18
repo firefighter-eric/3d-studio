@@ -291,6 +291,16 @@ export const SPACECRAFT = [
     aliases: ['Starship 24 Ship 24 S24 Booster 7 B7 IFT-1 Integrated Flight Test 1 星舰 24号 助推器 7号 星舰首飞 首次一体化飞行试验'],
     source: 'https://www.flickr.com/photos/spacex/52822624215/', sourceLabel: 'SpaceX · 首飞相册',
   },
+  {
+    id: 'starship-flight-2', name: '星舰次飞 S25 / B9', english: 'STARSHIP 25 / SUPER HEAVY 9',
+    configuration: '2023 年 11 月 · 首次热分级', height: 121, diameter: 9,
+    engines: '33 + 6 × Raptor',
+    description: '两级之间多出一圈双排开口，分级展开可看到内部的锥形挡板。',
+    detail: '2023 年 11 月 18 日，25 号星舰与 9 号助推器首次完成热分级。按约 121 米总高制作，保留两侧 S25 编号、船尾新增的小开口和助推器下段四条等宽整流罩。点「热分级」观察开口，再展开查看环内的挡板。开口间距、加强筋、舱门与翼面角度按照片估算。',
+    features: ['双排镂空热分级环', '锥形挡板和背面筋条', '四条宽整流罩', '船身两侧 S25 编号'],
+    aliases: ['Starship 25 Ship 25 S25 Booster 9 B9 IFT-2 Integrated Flight Test 2 星舰 25号 助推器 9号 星舰次飞 第二次飞行试验 首次热分级'],
+    source: 'https://www.youtube.com/watch?v=C3iHAgwIYtI', sourceLabel: 'SpaceX · 第二次飞行试验',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
