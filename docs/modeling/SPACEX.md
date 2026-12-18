@@ -564,3 +564,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 取 2010 年家族图最右列。对比表给出单根 10 米芯级和六台 Merlin 2。地线至罩顶约占 400 英尺标尺的 87%，对应约 105.5 米。沿刻度重定位深色级间段（约 58.5 至 67.5 米）、旗标、双字母鹰徽与约 94 米处的罩肩。整流罩与箭体等径，顶部采用一条连续弧线。
 
 只还原未飞行方案的可见外形。六个喷口采用六边形排布，周向补成八个尾罩，底部中心盖、二级喷口和罩内框架用示意几何。按原图正视角核对材质和灰模，再检查侧面高光、箭底、标牌及分级间隙。
+
+## 猎鹰 9 号 · 2010 年单机方案
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-9-merlin-2) · [2010 年原图 · The Register 转载 SpaceX 图表](https://www.theregister.com/2010/08/06/new_spacex_rocket_designs/) · [会议背景 · NASA Watch](https://nasawatch.com/2010/08/06/spacex-gives-a-preview-of-falcon-x-and-xx/) · [家族图及发动机外形示意转引](https://space.stackexchange.com/questions/35474/what-is-known-about-these-early-falcon-xx-concepts/35478) · [SpaceX 2009 年用户手册 · 同时代整流罩图 5-1](https://spaceflightnow.com/falcon9/001/f9guide.pdf#page=30)
+
+参照 2010 年《Future Vehicles》中第二列。表中芯级直径 3.6 米，一级发动机为一台 Merlin 2。按标尺估算整箭高约 55.6 米。黑色级间段从约 30.9 米延伸到 37 米，下方是旗标和蓝色纵排字标。按两版转引图的旗标颜色中心校准高度。上面级保留早期红色鹰徽，整流罩借用 2009 年用户手册图 5-1 的 5.2 米直径与 13.9 米长度辅助定形。
+
+图中方案未飞行。手册所列 Block 2 与本图一级构型不同，不能将二者等同。银色短裙的开口、喷口一侧的阶梯形附件、背面布置、二级与罩内结构均为推测。回读 GLB 验证正视图、喷口通视、外侧附件、两片罩壳与分级间隙。

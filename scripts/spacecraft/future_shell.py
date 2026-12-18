@@ -71,8 +71,9 @@ def future_upper(root, r, split, vent, start, emblem, flange, exitr, exith):
         band(s, "smoke-metal", r + 0.002, z, 0.06, 176)
         band(s, "enamel", r + 0.005, z + 0.041, 0.015, 176)
     band(s, "carbon-satin", r + 0.007, flange, 0.231, 176)
-    for a in (0, pi):
-        flag(s, a, r + 0.012, emblem, r * 0.998)
+    if emblem is not None:
+        for a in (0, pi):
+            flag(s, a, r + 0.012, emblem, r * 0.998)
     for a in (1.48, 4.59):
         hatch(s, a, flange - 0.891, 0.412, 0.566, r, "ivory")
         plate(s, "pearl-skin", a, r, (flange + split) / 2, 0.145, flange - split - 0.402, 0.126, 0.055)
@@ -107,7 +108,7 @@ def future_upper(root, r, split, vent, start, emblem, flange, exitr, exith):
         120,
     )
     ring(s, "brass", r * 0.428, start + 1.028, 0.049, 112)
-    finish(s, "flag-and-adapter", upper)
+    finish(s, "flag-and-adapter" if emblem is not None else "short-adapter", upper)
     return upper
 
 

@@ -70,6 +70,7 @@ export const recipes = {
   'falcon-x': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'falcon_x'],
   'falcon-x-heavy': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'future_twin', 'falcon_x_heavy'],
   'falcon-xx': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'future_xx', 'falcon_xx'],
+  'falcon-9-merlin-2': ['falcon', 'merlin_two', 'future_core', 'future_shell', 'future_nine', 'study_m2'],
 }
 
 export async function prepare(id, action = 'prepare') {
