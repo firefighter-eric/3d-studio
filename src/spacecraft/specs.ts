@@ -331,6 +331,16 @@ export const SPACECRAFT = [
     aliases: ['B12 Super Heavy Booster 12 SH Booster 12 回收后 首次回收 回收助推器 超级重型助推器 12号助推器 助推器12号 筷子夹火箭 返场 回收态'],
     source: 'https://www.spacex.com/launches/starship-flight-5', sourceLabel: 'SpaceX · 五飞助推器回收',
   },
+  {
+    id: 'starship-hls', name: '星舰 HLS 登月器', english: 'STARSHIP HLS / LUNAR LANDER',
+    configuration: 'NASA 与 SpaceX · 2024 年月面方案', height: 52, diameter: 9,
+    engines: '3 × Raptor + 3 × RVac',
+    description: '月面着陆姿态，带分格舷窗、高位侧喷口、外置升降平台和四条支腿。',
+    detail: '以 NASA 在 2024 年 11 月发布的月面和在轨概念图为准。高约 52 米，白色船体没有返回地球用的襟翼与隔热瓦。选择「舱门」查看舷窗下的出舱位置，用「升起平台」切换到舱门高度。平台和着陆腿细节结合试验照片与概念图近似制作，后续飞行硬件可能调整。',
+    features: ['双层分格舷窗', '外置升降平台', '环形侧喷口', '四条着陆腿与足垫'],
+    aliases: ['Starship HLS Lunar Starship Artemis Human Landing System 月球星舰 登月星舰 载人登月系统 阿尔忒弥斯 月球着陆器 登月舱 星舰登月版'],
+    source: 'https://www.nasa.gov/humans-in-space/nasa-spacex-illustrate-key-moments-of-artemis-lunar-lander-mission/', sourceLabel: 'NASA · 星舰 HLS 任务概念图',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

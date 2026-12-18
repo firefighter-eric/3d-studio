@@ -40,6 +40,7 @@ export const recipes = {
   'starship-v1': ['raptor', 'starship', 'orbital', 'vented', 'catch', 'flight_five', 'fifth_flight'],
   'starship-v3': ['starship', 'raptor_three', 'block_three', 'ship_39', 'flight_twelve'],
   'super-heavy': ['raptor', 'starship', 'orbital', 'catch', 'b12', 'returned_booster'],
+  'starship-hls': ['raptor', 'struts', 'lunar', 'lunar_lander'],
 }
 
 export async function prepare(id, action = 'prepare') {
