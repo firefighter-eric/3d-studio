@@ -628,5 +628,19 @@
     "units": "metres",
     "sha256": "0d0586e6e311d1598d3454794e72c6405e3d53b85301acabda4ad8b79d40f649",
     "builder": "Blender MCP"
+  },
+  "dragon-pad-abort": {
+    "bytes": 6100756,
+    "triangles": 349009,
+    "meshes": 129,
+    "hullTiles": 0,
+    "dimensions": [
+      4.778000531834609,
+      7.400000095367432,
+      4.777999881813619
+    ],
+    "units": "metres",
+    "sha256": "0cbd8e8ffd0a7ce61b1325f57cb27ccf854e5b3d12438906033fa678d8b95b6f",
+    "builder": "Blender MCP"
   }
 }

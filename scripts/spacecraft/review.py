@@ -126,7 +126,12 @@ for shot in shots:
             arms, skin = lift.matrix_basis.copy(), door.matrix_basis.copy()
             lift.matrix_basis = arms @ Matrix.Rotation(math.radians(-125), 4, "X")
             door.matrix_basis = skin @ Matrix.Rotation(math.radians(125), 4, "X")
+        if pose.get("pad"):
+            capsule = scene.objects["test-capsule"]
+            capsule.location.z += 6.35
         render(*shot[:8], distance=pose.get("distance"))
+        if pose.get("pad"):
+            capsule.location.z -= 6.35
         if pose.get("hatch"):
             lift.matrix_basis, door.matrix_basis = arms, skin
     elif len(shot) == 9 and shot[8] == "stowed":

@@ -392,3 +392,13 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 四组内凹开口各有两个独立的斜向口缘与暗色内壁。壳体另开十二个小凹孔和五个椭圆窗位。前方中央窗面用几何褶皱模拟照片中的不规则金色高光，另四个窗位用琥珀色反射表现点火瞬间。颜色、吊点轮廓、背向接缝与底部接头仅按外观估计，无法据此确定真实材料或内部机构。
 
 在约 119° 侧后方对比同机位灰模与材质，并在 56° 仰视复看双喷口、顶盖和舱底。网页提供八个机位。测试从导出文件向五个窗位和八个喷口投射射线，检查可视面和内凹深度。
+
+## 2015 年龙飞船发射台逃逸试验器
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/dragon-pad-abort) · [SpaceX · 发射台近照](https://www.flickr.com/photos/spacex/16816836903/) · [SpaceX · 离台仰视](https://www.flickr.com/photos/spacex/16814592054/) · [SpaceX · 尾舱分离后](https://www.flickr.com/photos/spacex/17437107505/) · [NASA · 2015 年 5 月 6 日试验](https://www.nasa.gov/news-release/spacex-demonstrates-astronaut-escape-system-for-crew-dragon-spacecraft-2/) · [AmericaSpace · 飞行侧面](https://www.americaspace.com/2015/05/06/spacex-successfully-completes-rapid-pad-abort-test-from-cape-canaveral/) · [FAA · Dragon 参照直径](https://www.faa.gov/about/office_org/headquarters_offices/ast/media/dragonfly_final_ea_sm.pdf#page=97)
+
+按 2015 年 5 月 6 日 SLC-40 发射台试验外观制作。以 NASA 试验记录核对八个 SuperDraco 喷口、无动力尾舱和分离过程。将标称 3.7 m 直径作为参照，用发射台照片中的窗心、接合环和稳定翼根部定位，估计从尾舱下沿至圆顶高约 7.4 m，翼尖宽约 4.78 m。排除发射平台、地面管线、喷焰和降落伞。
+
+建模保留起飞前的深色窗面、浅色贴片、两个外接插口、圆顶与跨接件，并单独制作了白色四翼尾舱。背面缺少同等清晰度的特写，贴片范围及连接件按可见区域补齐。分离照中尾舱下口处于暗部，内衬、加强圈和接头仅为示意。
+
+用约 28° 方位、仰视约 15° 的机位检查灰模与反射，另按飞行侧照复核稳定翼轮廓。选择「舱底」后，舱体上移 6.35 m 便于检视，尾舱留在原位。检查五种画布尺寸下的展开、合拢及舱底构图，并确认镜头在两段之间。下载文件保持合拢状态。

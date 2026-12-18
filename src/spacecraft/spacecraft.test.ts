@@ -380,6 +380,29 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(!scene.getObjectByName('landing-feet'))
     return
   }
+  if (spec.id === 'dragon-pad-abort') {
+    assert.equal(control?.view, 'full')
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const body = scene.getObjectByName('test-capsule')!
+    const upper = opened.getObjectByName('test-capsule')!
+    assertTestCapsule(body)
+    assert.ok(body.getObjectByName('smooth-abort-dome'))
+    assert.ok(!body.getObjectByName('tether-eye'))
+    assert.ok(Math.abs(upper.position.y - body.position.y - 6.35) < .001)
+    const trunk = scene.getObjectByName('test-trunk')!
+    assert.equal(trunk.getObjectByName('abort-fins')!.children.length, 4)
+    assert.ok(trunk.matrixWorld.equals(opened.getObjectByName('test-trunk')!.matrixWorld))
+    const upperLip = new Box3().setFromObject(trunk, true).max.y
+    const shield = upper.getObjectByName('test-shield')!
+    assertFramed('coupling', true, shield)
+    for (const [w, h] of [[286, 600], [358, 557], [552, 520], [980, 850]]) {
+      const { target, offset } = spacecraftShot(spec.id, 'coupling', true, w, h)
+      const y: number = (target[1] + offset[1] + 2.9) * spec.height / 5.8
+      assert.ok(y > upperLip && y < upper.position.y)
+    }
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

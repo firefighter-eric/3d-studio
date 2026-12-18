@@ -454,6 +454,16 @@ export const SPACECRAFT = [
     aliases: ['DragonFly hover test 悬停试验舱 Dragon 2 麦格雷戈悬停 龙飞船悬停 McGregor'],
     source: 'https://www.youtube.com/watch?v=07Pm8ZY0XJI', sourceLabel: 'SpaceX · Dragon 2 悬停试验',
   },
+  {
+    id: 'dragon-pad-abort', name: '龙飞船发射台逃逸试验器', english: 'CREW DRAGON / PAD ABORT',
+    configuration: '2015 年 5 月 · SLC-40', height: 7.4, diameter: 3.7,
+    kind: 'spacecraft', sizeLabel: '估计整高 / 参照直径', sizeText: '7.4 m / 3.7 m', engines: '8 × SuperDraco',
+    description: '按卡纳维拉尔角发射台试验照片重建。圆顶试验舱下方连接白色尾舱，尾舱外侧带四片稳定翼。',
+    detail: '采用离台前的深色窗面和浅色补片。选择「舱底」会将试验舱抬起，便于看清黑色连接环与尾舱上口。整高按实拍比例估算，背面接头、尾舱内表面和分离间距为示意。',
+    features: ['光滑白色圆顶', '四组逃逸喷口', '带补片的四翼尾舱', '可分离舱段与接口'],
+    aliases: ['Dragon Pad Abort Test PAT 2015 龙飞船逃逸 发射台逃逸 载人龙逃逸试验 SLC40'],
+    source: 'https://www.nasa.gov/news-release/spacex-demonstrates-astronaut-escape-system-for-crew-dragon-spacecraft-2/', sourceLabel: 'NASA · 发射台逃逸试验',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

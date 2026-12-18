@@ -71,6 +71,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '吊点'], ['mounts', '舷窗'], ['tiles', '标识'],
     ['fins', '侧舱'], ['legs', '侧孔'], ['engines', '双喷口'], ['ring', '舱底'],
   ]
+  if (id === 'dragon-pad-abort') return [
+    ['full', '全貌'], ['upper', '试验舱'], ['mounts', '舷窗'], ['fins', '稳定翼'],
+    ['tiles', '接口'], ['engines', '双喷口'], ['ring', '尾舱'], ['coupling', '舱底'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -258,6 +262,23 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'engines') return frame([1.312, -.883, 1.242], 55, -53, 1.832, 2.164)
     if (view === 'ring') return frame([0, 0, .218], 14, -75, fullDistance(4.134, height, 1.751), 7.388)
     return frame([0, 0, 2.107], 52, -12, fullDistance(4.976, height, 1.825), 7.608)
+  }
+  if (id === 'dragon-pad-abort') {
+    const frame = camera(7.4, width / height)
+    const lift = separated ? 6.35 : 0
+    if (view === 'upper') return frame([0, 0, 5.468 + lift], 28, -9, fullDistance(4.64, height, 1.776), 7.475)
+    if (view === 'mounts') return frame([0, -1.432, 5.421 + lift], 7, 9, fullDistance(1.934, height, 1.726), 4.293)
+    if (view === 'fins') return frame([0, -2.071, 1.578], 61, 2, fullDistance(3.525, height, 1.816), 5.539)
+    if (view === 'tiles') return frame([.586, -1.724, 3.767 + lift], 42, -13, fullDistance(1.911, height, 1.893), 3.565)
+    if (view === 'engines') return frame([1.307, -.871, 4.537 + lift], 58, separated ? -44 : -27, 1.822, 1.964)
+    if (view === 'ring') return frame([0, 0, 1.382], 215, -31, fullDistance(5.683, height, 1.805), 8.929)
+    if (view === 'coupling') {
+      // Keep the camera between the two sections while the lens accommodates narrow phones.
+      const shot = frame([0, 0, 3.523 + lift], 27, -69, 5.172, 0)
+      const halfHeight = Math.max(2.346 * height / width, 2.208 * height / Math.max(180, height - 220))
+      return { ...shot, fov: 360 / Math.PI * Math.atan(halfHeight / 5.172) }
+    }
+    return frame([0, 0, 3.667 + lift / 2], 28, -10, fullDistance(8.258 + lift, height, 1.786), 8.97)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
