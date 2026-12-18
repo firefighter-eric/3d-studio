@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if ('removableStand' in spacecraftSpec(id)) return { open: '隐藏支架', close: '显示支架', view: 'engines' }
   if (id === 'falcon-reusable-2011') return { open: '展示着陆', close: '返回发射构型', view: 'full' }
   if (id === 'starship-flight-10') return { open: '释放载荷', close: '收回载荷', view: 'upper' }
   if (id === 'starlink-simulator') return { open: '八件堆叠', close: '单件查看', view: 'full' }
@@ -40,6 +41,10 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
+  if ('removableStand' in spacecraftSpec(id)) {
+    clone.getObjectByName('test-stand')!.visible = false
+    return
+  }
   if (id === 'falcon-reusable-2011') {
     // In the 2011 film the two stages return independently. Compare their
     // landed silhouettes at the same scale, with the capsule to the right.

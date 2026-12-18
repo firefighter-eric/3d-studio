@@ -754,6 +754,16 @@ export const SPACECRAFT = [
     aliases: ['SN1 Starship SN1 Starship 1 星舰1号 原型机 SN 1 博卡奇卡'],
     source: 'https://www.youtube.com/watch?v=sYYbK__uTiI', sourceLabel: 'NASASpaceflight · SN1 转运实拍',
   },
+  {
+    id: 'starship-sn2', name: '星舰 SN2 · 短试验罐', english: 'STARSHIP SN2 / TEST TANK',
+    configuration: '博卡奇卡 · 2020 年 3 月', height: 14.94, diameter: 9, removableStand: true,
+    sizeLabel: '含架总高 / 罐径', sizeText: '约 14.9 m / 9 m', engines: '未装发动机',
+    description: '为验证底部推力座及焊接结构制成的短罐。顶部有蓝色阀组和粉橙色标记，罐体下部密布竖向焊点，黑色支架可隐藏。',
+    detail: '按转运及试验准备时的照片还原。罐身下缘到封头顶部约 9.75 米，连同黑色支架和顶阀总高约 14.9 米。隐藏支架可以看清向下凸出的推力座。尺寸、下封头及阀件背面均据影像估算，未包含试验场拉带与拖车。',
+    features: ['蓝色顶阀', '荧光封头标记', '方形检修盖', '可隐藏的转运支架'],
+    aliases: ['SN2 Starship SN2 Starship 2 星舰2号 原型机 SN 2 短罐 测试罐 贮箱 试验罐 低温试验'],
+    source: 'https://www.youtube.com/watch?v=R13HYZTqiTc', sourceLabel: 'NASASpaceflight · SN2 转运全景',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

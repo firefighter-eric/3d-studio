@@ -1423,6 +1423,20 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, scene.getObjectByName('prototype-bay')!)
     return
   }
+  if (spec.id === 'starship-sn2') {
+    assert.equal(control?.view, 'engines')
+    const tank = scene.getObjectByName('sn2-tank')!
+    assert.ok(scene.getObjectByName('test-stand')!.visible)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(opened.getObjectByName('sn2-tank')!.visible, true)
+    assert.equal(scene.getObjectByName('sn2-spots')!.children.length, 24)
+    assert.equal(scene.getObjectByName('sn2-vent')!.userData.actuators, 1)
+    assert.ok(!scene.getObjectByName('raptor-ship') && !record.hullTiles)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, tank)
+    assertFramed('engines', true, tank.getObjectByName('thrust-boss')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
