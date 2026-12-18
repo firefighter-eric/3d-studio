@@ -704,6 +704,16 @@ export const SPACECRAFT = [
     aliases: ['Dragon IFA Dragon In-flight Abort 空中逃逸试验 飞行中止试验 C205 B1046.4 Falcon 9 IFA 2020 猎鹰 9 号空中逃逸'],
     source: 'https://www.nasa.gov/image-article/liftoff-of-spacexs-flight-abort-test/', sourceLabel: 'NASA · 空中逃逸试验发射照片',
   },
+  {
+    id: 'starship-flight-10', name: '星舰十飞 · S37', english: 'STARSHIP V2 / FLIGHT 10',
+    kind: 'spacecraft', configuration: 'S37 上面级 · 2025 年 8 月', height: 52.1, diameter: 9,
+    engines: '3 × Raptor + 3 × RVac',
+    description: '第十次试飞的星舰上面级。点「释放载荷」可打开背风面的长圆舱门，查看第一件模拟载荷滑出、其余七件仍在导轨之间的状态。',
+    detail: '按十飞公开照片和舱内录像重建，长圆门板上移，露出滚轮和堆放架。舱口尺寸、门板行程、舱内支架和试验隔热瓦的位置按图估算。下载文件含八件载荷，默认舱门关闭。',
+    features: ['弧形滑动舱门', '八件模拟载荷', '导轨与滚轮', '试验隔热瓦'],
+    aliases: ['S37 Ship 37 Starship 37 星舰 37号 星舰十飞 星舰二代 IFT-10 Flight 10 PEZ dispenser 货舱门'],
+    source: 'https://www.spacex.com/launches/starship-flight-10', sourceLabel: 'SpaceX · 星舰第十次试飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

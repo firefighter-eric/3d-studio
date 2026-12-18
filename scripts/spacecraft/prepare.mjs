@@ -77,6 +77,7 @@ export const recipes = {
   'starlink-simulator': ['flat_bus', 'simulator', 'mass_simulator'],
   'falcon-reusable-2011': ['falcon', 'dragon_one', 'return_booster', 'return_upper', 'return_dragon', 'reusable_2011'],
   'dragon-inflight-abort': ['octaweb', 'capsule_finish', 'd2_trunk', 'docking', 'dragon_two', 'abort_carrier', 'inflight_abort'],
+  'starship-flight-10': ['raptor', 'starship', 'flat_bus', 'simulator', 'tenth_hull', 'payload_slot', 'flight_ten', 'tenth_flight'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -89,7 +90,7 @@ export async function prepare(id, action = 'prepare') {
   // Ship only the shared helpers used by the recipe to Blender MCP.
   // Standalone Dragon models have their own jets. Only the abort stack
   // includes a Falcon carrier and requires the shared engine array.
-  const launchParts = spec.kind === 'satellite' ? [] : ['marks']
+  const launchParts = spec.kind === 'satellite' || recipe.includes('simulator') ? [] : ['marks']
   if (spec.kind !== 'satellite' && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {
     launchParts.push('engines')
   }

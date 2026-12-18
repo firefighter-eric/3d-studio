@@ -166,6 +166,8 @@ def grid_super(parent, index, a, z, scale=1.0, custom=False):
 
 
 def blanket_width(z, height):
+    if workshop.get("s37"):
+        return s37_extent(z)
     if workshop.get("s39"):
         return (
             pi / 2 + 0.063 + min(0.498, max(0, (z - 36.14) * 0.395)) - min(0.267, max(0, (z - 40.63) * 0.331))
@@ -194,7 +196,7 @@ def blanket_width(z, height):
     return pi / 2 + min(0.442, max(0, (z - height + 16) * 0.057))
 
 
-def ceramic_row(s, index, z, height, beyond=0):
+def ceramic_row(s, index, z, height, beyond=0, gaps=()):
     # Constant physical pitch until curvature requires a shorter circumferential row.
     half_angle = blanket_width(z, height)
     if z > height - 4:
@@ -220,18 +222,23 @@ def ceramic_row(s, index, z, height, beyond=0):
                 az = a + pitch * inset * cos(theta) / sqrt(3)
                 row.append(radial(az, ship_radius(h, height) + offset, h))
             rows.append(row)
+        if i - cells // 2 in gaps:
+            underlay_patch(s, rows[0])
+            continue
         loft(s, "tile-underlay", rows)
         face(s, key, list(range(len(s["v"]) - 6, len(s["v"]))))
-    return cells - (beyond * 2 + 1 if beyond else 0)
+    return cells - len(gaps) - (beyond * 2 + 1 if beyond else 0)
 
 
-def shield(ship, height=52, fit_check=False):
+def shield(ship, height=52, fit_check=False, missing=None):
     # A linked course on the straight barrel keeps individual tile edges at web resolution.
     shield_root = node("heat-shield", ship)
     s = skin()
     step = 0.2055
     start = 0.16
     group_size = 6 if workshop.get("s30") or workshop.get("s39") else 12
+    if missing:
+        group_size = 2
     for i in range(group_size):
         count = ceramic_row(s, i, start + i * step, height)
     panel = finish(s, "ceramic-course", shield_root)
@@ -242,6 +249,12 @@ def shield(ship, height=52, fit_check=False):
         repeats = 12
     total = 0
     for i in range(repeats):
+        if missing and (2 * i in missing or 2 * i + 1 in missing):
+            patch = skin()
+            for k in (2 * i, 2 * i + 1):
+                total += ceramic_row(patch, k, start + k * step, height, gaps=missing.get(k, ()))
+            finish(patch, "interrupted-course-" + str(i + 1), shield_root)
+            continue
         section = panel if i == 0 else linked(panel, shield_root, "ceramic-course-" + str(i + 1))
         section.location.z = i * step * group_size
         total += group_size * count
@@ -254,7 +267,8 @@ def shield(ship, height=52, fit_check=False):
     while start + row * step < height - 0.41:
         z = start + row * step
         if not fit_check or not (29.62 < z < 30.20 or 37.09 < z < 37.68):
-            total += ceramic_row(s, row, z, height)
+            gaps = missing.get(row, ()) if missing else ()
+            total += ceramic_row(s, row, z, height, gaps=gaps)
         row += 1
     finish(s, "variable-pitch-nose-tiles", shield_root)
     shield_root["tileCount"] = total
@@ -340,6 +354,9 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
             (46.95, 1.49),
             (47.913, 0.303),
         ]
+    if workshop.get("s37"):
+        sections = S37_FORE if fore else S37_AFT
+        delta = 0
     stations = []
     for z, w in sections:
         z += delta if fore else 0
@@ -381,7 +398,9 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
 
     # Windward panel field. Individual seam lines follow the varying flap chord.
     k = 0
-    while z0 + k * 0.194 < stations[-1][0] - 0.046:
+    if workshop.get("s37"):
+        s37_wing(s, fore, side, stations)
+    while not workshop.get("s37") and z0 + k * 0.194 < stations[-1][0] - 0.046:
         h1 = z0 + 0.011 + k * 0.194
         h2 = min(h1 + 0.188, stations[-1][0] - 0.009)
         if h2 <= h1:
@@ -418,7 +437,7 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
             0.017,
             8,
         )
-    if workshop.get("s30") or workshop.get("s39"):
+    if workshop.get("s30") or workshop.get("s39") or workshop.get("s37"):
         for z in circle(z0 + 0.219, stations[-1][0] - 0.225, 10 if fore else 16):
             x, y, w = edge_at(z)
             path = [
@@ -436,6 +455,9 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
             c, sn = cos(fold), side * sin(fold)
             points.append((dx + (x - dx) * c - (y - dy) * sn, dy + (x - dx) * sn + (y - dy) * c, z))
         s["v"] = points
+    if workshop.get("s37") and fore:
+        # The V2 trailing edge slopes down from the fixed hinge to the tip.
+        s["v"] = [(x, y, z + 0.991 * max(0, 1 - abs(x) / 3.24) * max(0, 1 - z / 2.4)) for x, y, z in s["v"]]
     if workshop.get("s39") and fore:
         # The tip of each forward wing drops below the end of the hinge.
         s["v"] = [(x, y, z - 0.225 * max(0, side * x) * max(0, 1 - z / 5.55)) for x, y, z in s["v"]]
@@ -459,7 +481,8 @@ def ship_flap(parent, fore, side, height=52, first_gen=False, fold=0):
 def starship_hull(parent, height=52, door=True, conduit_top=None):
     s = skin()
     shoulder = height - workshop.get("forebody", 15.65)
-    rolled_bands(s, 0.012, shoulder, round(shoulder / 1.833), arc=(pi * 0.491, pi * 1.509))
+    if not workshop.get("s37"):
+        rolled_bands(s, 0.012, shoulder, round(shoulder / 1.833), arc=(pi * 0.491, pi * 1.509))
     turn(s, "steel-A", [(ship_radius(z, height), z) for z in circle(shoulder, height, 68)], 152)
     for z in circle(shoulder, height - 3.7, 7):
         ring(s, "weld", ship_radius(z, height), z, 0.014, 96, 6)
@@ -479,7 +502,7 @@ def starship_hull(parent, height=52, door=True, conduit_top=None):
         plate(s, "titanium", a, 4.353, 1.52, 0.098, 2.98, 0.148, 0.029)
         rod(s, "titanium", radial(a, 4.362, 2.38), radial(a, 2.17, 3.08), 0.063)
         bolt(s, "steel", a, 4.494, 0.171, 0.033, 0.026)
-    if workshop.get("s39"):
+    if workshop.get("s39") or workshop.get("s37"):
         finish(s, "stainless-ship", parent)
         return
     for a in (pi - 0.263, pi + 0.263):

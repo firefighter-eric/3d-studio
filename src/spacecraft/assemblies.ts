@@ -9,6 +9,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
   if (id === 'falcon-reusable-2011') return { open: '展示着陆', close: '返回发射构型', view: 'full' }
+  if (id === 'starship-flight-10') return { open: '释放载荷', close: '收回载荷', view: 'upper' }
   if (id === 'starlink-simulator') return { open: '八件堆叠', close: '单件查看', view: 'full' }
   if (id === 'starlink-v2') return { open: '展开太阳翼', close: '收起太阳翼', view: 'full' }
   if (id === 'starlink-v3') return { open: '偏转天线', close: '复位天线', view: 'mounts' }
@@ -49,6 +50,13 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
       if (travel !== undefined) part.position.y += travel
       if (landPos) part.position.fromArray(landPos)
     })
+    return
+  }
+  if (id === 'starship-flight-10') {
+    const door = clone.getObjectByName('sliding-payload-door')!
+    door.position.y += 1.153
+    door.position.z += .36
+    clone.getObjectByName('flight-article-1')!.position.z -= 4.973
     return
   }
   if (id === 'starlink-simulator') {
