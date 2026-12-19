@@ -155,7 +155,9 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
     && (state.source === 'all' || model.source === state.source)
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
-    && terms.every(term => /^(?:[a-z]|ft|dragonv?[12]|(?:s|sn|ift)\d+)$/.test(term)
+    // A single-digit booster number is a complete serial at SpaceX. Keep NVIDIA B3 prefix searches.
+    && terms.every(term => (/^(?:[a-z]|ft|dragonv?[12]|(?:s|sn|ift)\d+)$/.test(term)
+      || (model.brand === 'spacex' && /^b\d$/.test(term)))
       ? searchIndex.get(model.id)!.words.has(term)
       : searchIndex.get(model.id)!.compact.some(field => field.includes(term)))
     && (!serial || (/^(booster|助推器)$/.test(serial[1]) ? ['b'] : ['s', 'sn'])

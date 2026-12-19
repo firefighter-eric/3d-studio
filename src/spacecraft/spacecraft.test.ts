@@ -1570,6 +1570,27 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', true, ...parts)
     return
   }
+  if (spec.id === 'super-heavy-bn1') {
+    assert.equal(control?.view, 'full')
+    const lower = scene.getObjectByName('bn1-aft')!
+    const upper = scene.getObjectByName('bn1-forward')!
+    const lifted = opened.getObjectByName('bn1-forward')!
+    assert.equal(upper.userData.courses + lower.userData.courses, 36)
+    assert.ok(Math.abs(lifted.position.y - upper.position.y - spec.lidRise) < .001)
+    assert.equal(scene.getObjectByName('bn1-strakes')!.children.length, 24)
+    assert.ok(!scene.getObjectByName('raptor-booster'))
+    const band = new Box3().setFromObject(lower.getObjectByName('bn1-aft-skin')!, true)
+    const cap = new Box3().setFromObject(upper, true)
+    assert.ok(Math.abs(band.max.y - cap.min.y) < .08)
+    const axis = new Vector3(Math.sin(.062), 0, Math.cos(.062))
+    const eye = axis.clone().multiplyScalar(5.4).setY(6.4015)
+    const hit = new Raycaster(eye, axis.negate()).intersectObject(lower)[0]
+    assert.ok(hit && hit.distance > 6)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, scene.getObjectByName('bn1-thrust-ring')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -716,3 +716,11 @@ B19 的三片栅格翼按俯视 T 形布局，两侧有外露的捕获接点。�
 依据工地实拍做外观重建。主筒、过渡段与鼻锥各自立在支架上，间距缩短以便并排比较。以 9 米筒径估算，主筒 15 圈高约 27.4 米，含架约 31.7 米。过渡段在五圈直筒上逐渐收窄，鼻锥保留敞口。对齐视图隐藏支架，段间留约两米示意装配关系。Mk2 未完成整船总装，未加装飞行用的发动机、翼面或着陆腿。
 
 用九月视频匹配盖板所在的第三圈，再用地面长焦图对照过渡段轮廓、两道收口焊缝和支架。灰模和反射图都用交付的 GLB 渲染。两个矩形孔、椭圆舱口和两圈小孔各有实际孔壁。孔数和孔径按照片估算。板材起伏与热变色为视觉近似，背面、内封头、固定架与起吊件没有精确图纸。
+
+## 超级重型 BN1 · 2021 年 3 月 18 日高厂房合拢
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/super-heavy-bn1) · [封头套接](https://www.teslarati.com/spacex-first-super-heavy-booster-hop-elon-musk/) · [3 月 12 日下段录像](https://www.youtube.com/watch?v=3eo-ihnPo1o) · [合拢与四圈裙段](https://www.teslarati.com/spacex-starship-first-super-heavy-booster-stacked/) · [仰拍](https://www.space.com/spacex-first-super-heavy-booster-photo) · [另一侧全景](https://www.utrgvrider.com/super-heavy-bn1-makes-its-debut/) · [早期底部结构](https://www.teslarati.com/spacex-super-heavy-booster-test-tank/)
+
+外观重建，选择上段刚落到下段的时刻。只计 36 圈钢板和边缘，直径 9 米，估算总高 65.9 米。报道中的约 67 米含当初计划安装的发动机。保留空置的早期环形底座，没有加入后续 B3 的气瓶架、发动机和顶部大开口。按照片中间的明亮连接带将两段各估为 18 圈，吊装视图人为扩大间距以查看封头和接缝。
+
+按吊装照片核对四圈裙段的轮廓、底缘和中间亮带。另把下段上沿、深色方框及其附近焊缝与录像 0′35″ 对照，整筒再和 3 月 18 日厂房仰拍对照。圆形检修口贯通，点状焊痕和内壁竖筋为可编辑的重复分区。点焊间距、背部与封头起伏、底座和环形座位均为可见外观的近似，不含吊车和地面支架。

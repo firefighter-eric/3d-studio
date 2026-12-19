@@ -213,6 +213,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['ring', '主筒'], ['mounts', '双孔盖板'], ['tiles', '舱口'],
     ['fins', '过渡段'], ['upper', '鼻锥'], ['engines', '仰视'],
   ]
+  if (id === 'super-heavy-bn1') return [
+    ['full', '全貌'], ['upper', '顶部'], ['coupling', '合缝'], ['ring', '连接带'],
+    ['tiles', '圆口'], ['legs', '裙段'], ['engines', '底部'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -866,6 +870,18 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'engines') return frame([0, 0, base + .79], 9, -58, fullDistance(10.234, height, 2.056), 19.351)
     if (separated) return frame([0, 0, 27.2], -9, 1, fullDistance(54.773, height, 1.73), 20.45)
     return frame([0, 0, 15.28], -11, 7, fullDistance(32.29, height, 1.826), 58.05)
+  }
+  if (id === 'super-heavy-bn1') {
+    const spec = spacecraftSpec(id)
+    const frame = camera(spec.height, width / height)
+    const lift = separated && 'lidRise' in spec ? spec.lidRise : 0
+    if (view === 'upper') return frame([0, 0, 64.535 + lift], 21, 34, fullDistance(9.01, height, 2.02), 18.426)
+    if (view === 'coupling') return frame([0, 0, 32.922 + lift / 2], -12, -14, fullDistance(10.293, height, 2.007), 19.93)
+    if (view === 'ring') return frame([.791, -4.438, 33.407 + lift], 24, 3, fullDistance(2.817, height), 6.349)
+    if (view === 'tiles') return frame([.278, -4.485, 6.4015], 16, 3, fullDistance(2.822, height), 6.086)
+    if (view === 'legs') return frame([0, 0, 3.692], -21, -4, fullDistance(8.624, height, 1.974), 18.807)
+    if (view === 'engines') return frame([0, 0, .532], 18, -73, fullDistance(10.446, height, 1.895), 18.61)
+    return frame([0, 0, 32.963 + lift / 2], -9, -4, fullDistance(spec.height + lift + .62, height, 1.728), 20.84)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
