@@ -2144,6 +2144,40 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, opened.getObjectByName('s431-rollers')!)
     return
   }
+  if (spec.id === 'starship-nc12') {
+    assert.equal(control?.open, '隐藏支架')
+    const cage = scene.getObjectByName('test-stand')!
+    const hull = opened.getObjectByName('nc12-hull')!
+    assert.equal(cage.visible, true)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(hull.visible, true)
+    for (const part of ['nc-columns', 'nc-ties', 'nc-high-tension', 'nc-lower-braces', 'nc-spokes', 'nc12-cradle-posts']) {
+      assert.equal(cage.getObjectByName(part)!.children.length, 6)
+    }
+    assert.equal(cage.getObjectByName('nc-load-bays')!.children.length, 2)
+    assert.equal(cage.getObjectByName('nc12-chain')!.children.length, 48)
+    for (const mode of ['upper', 'legs', 'ring', 'fins'] as const) assert.equal(inspectionPoseForView(spec.id, mode), false)
+    for (const mode of ['mounts', 'tiles', 'engines'] as const) assert.equal(inspectionPoseForView(spec.id, mode), true)
+    assert.equal(inspectionPoseForView(spec.id, 'full'), undefined)
+    const radial = new Vector3(Math.sin(-.551), 0, Math.cos(-.551))
+    const side = new Vector3(radial.z, 0, -radial.x)
+    for (let i = 0; i < 32; i++) {
+      const angle = i * Math.PI / 16
+      for (const scale of [.91, 1.083]) {
+        const start = radial.clone().multiplyScalar(5.42).setY(10.911 + scale * .461 * Math.sin(angle))
+          .addScaledVector(side, .401 * scale * Math.cos(angle))
+        const hits = new Raycaster(start, radial.clone().negate(), 0, 1.509).intersectObject(hull)
+        assert.equal(hits.length > 0, scale > 1)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, hull)
+    assertFramed('mounts', true, hull.getObjectByName('nc12-port')!)
+    assertFramed('engines', true, hull.getObjectByName('nc12-blunt-lid')!)
+    assertFramed('upper', false, cage.getObjectByName('nc-load-ring')!)
+    assertFramed('legs', false, cage.getObjectByName('nc12-ram')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
