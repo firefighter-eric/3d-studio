@@ -834,6 +834,16 @@ export const SPACECRAFT = [
     aliases: ['B1 BN1 Booster 1 Starship Super Heavy Booster 1 助推器1号 超级重型试验箭 首次合拢 制造验证件'],
     source: 'https://www.teslarati.com/spacex-starship-first-super-heavy-booster-stacked/', sourceLabel: 'Teslarati · 首次合拢照片',
   },
+  {
+    id: 'super-heavy-bn2-1', name: '超级重型 BN2.1 · 短试验罐', english: 'SUPER HEAVY BN2.1 / TEST TANK',
+    configuration: '博卡奇卡 · 2021 年 6 月 3 日转运', height: 19.45, diameter: 9, removableStand: true, serviceCover: 'bn21-cover',
+    sizeLabel: '含台架高度 / 罐径', sizeText: '约 19.5 m / 9 m', engines: '未装发动机',
+    description: '罐壁下沿围着一圈银色竖筋。上层台架用三角形钢板支撑罐体，透过框架可以看到黑色液压缸、绿色束带和黄色梯子。',
+    detail: '按 6 月 3 日转运照片重建，包含两层钢架，不含运输车。卸下支架和盖板可从下方检查底板，也能看到侧面开口。用 9 米直径估算筒段和支架高度。背面、竖筋数量、底板及液压装置的遮挡部分为外观近似。',
+    features: ['两层钢架', '银色竖筋', '可拆侧盖', '底板与九支液压缸'],
+    aliases: ['BN2.1 BN21 Starship Super Heavy Booster test tank June 2021 超级重型试验罐 试验贮箱'],
+    source: 'https://www.teslarati.com/spacex-starship-booster-test-tank-rollout/', sourceLabel: 'Teslarati · 6 月转运照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
