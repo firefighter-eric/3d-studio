@@ -864,6 +864,16 @@ export const SPACECRAFT = [
     aliases: ['B7.1 B71 Booster7.1 Starship structural test tank Can Crusher 压缩试验罐 超级重型 2022'],
     source: 'https://www.teslarati.com/spacex-super-heavy-tank-survives-crush-testing/', sourceLabel: 'Teslarati · 七月试验前后',
   },
+  {
+    id: 'starship-edome', name: '星舰 EDOME · 椭圆封头试验罐', english: 'STARSHIP EDOME / 2022',
+    configuration: '博卡奇卡 · 2022 年 6 月转运', height: 14.38, diameter: 9, removableStand: true,
+    sizeLabel: '含支架高度 / 罐径', sizeText: '约 14.4 m / 9 m', engines: '未装发动机',
+    description: '五圈钢板围住上下两只浅椭圆封头。转到背面，可以看到圆盖和蓝色标签。隐藏支架后，从下方可看清汇向中心短管的焊缝。',
+    detail: '按六月转运影像重建，以七月照片补齐背面。罐体本身约高 9 米。封头曲率、筋条数量、管口和支架尺寸由照片估计。转运车及车上的配重未收录。',
+    features: ['两只椭圆封头', '五圈钢板', '下段开口竖筋', '可隐藏转运支架'],
+    aliases: ['EDOME 1 E-Dome 2022 Starship elliptical dome test tank 椭圆封头一号罐'],
+    source: 'https://www.teslarati.com/spacex-starship-upgraded-dome-test-tank-2022/', sourceLabel: 'Teslarati · 初代 EDOME',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
