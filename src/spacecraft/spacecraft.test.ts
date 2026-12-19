@@ -1885,6 +1885,35 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, aft)
     return
   }
+  if (spec.id === 'starship-hot-stage-test') {
+    assert.equal(control?.view, 'full')
+    const ring = scene.getObjectByName('hsr-ring')!
+    assert.equal(ring.getObjectByName('hsr-cells')!.children.length, 84)
+    const base = scene.getObjectByName('hsr-dome')!
+    const upper = opened.getObjectByName('hsr-skirt')!
+    assert.equal(base.getObjectByName('hsr-bearings')!.children.length, 4)
+    assert.equal(upper.getObjectByName('hsr-outer')!.children.length, 96)
+    assert.deepEqual(base.position, opened.getObjectByName('hsr-dome')!.position)
+    assert.ok(Math.abs(opened.getObjectByName('hsr-ring')!.position.y - ring.position.y - spec.lidRise / 2) < .001)
+    assert.ok(Math.abs(upper.position.y - spec.lidRise) < .001)
+    // The last opening at each wide support is chamfered, but must remain open.
+    for (let i = 0; i < 96; i++) {
+      const a = i * Math.PI / 48
+      const direction = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+      const k = Math.min(i % 32, 32 - i % 32)
+      for (const z of [5.942, 6.429, 6.911]) {
+        const eye = direction.clone().multiplyScalar(-5.244).setY(z)
+        const hit = new Raycaster(eye, direction).intersectObject(ring)[0]
+        if (k < 2 || k === 16 || z === 6.429) assert.ok(hit && hit.distance < 1.2, `Broken rib at ${i} / ${z}`)
+        else assert.ok(!hit || hit.distance > 3, `Obstructed vent at ${i} / ${z}`)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('upper', true, upper)
+    assertFramed('engines', false, base)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
