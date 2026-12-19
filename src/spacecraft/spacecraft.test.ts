@@ -1621,6 +1621,34 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, face)
     return
   }
+  if (spec.id === 'super-heavy-b2-1') {
+    assert.equal(control?.view, 'engines')
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.ok(Math.abs(bounds.min.y) < .001)
+    assert.equal(scene.getObjectByName('b21-cylinders')!.children.length, 20)
+    assert.equal(scene.getObjectByName('b21-racks')!.children.length, 10)
+    assert.equal(scene.getObjectByName('b21-flutes')!.children.length, 96)
+    assert.equal(scene.getObjectByName('b21-anchors')!.children.length, 4)
+    const barrel = opened.getObjectByName('b21-barrel')!
+    const seats = barrel.getObjectByName('b21-seats')!
+    assert.equal(seats.children.length, 3)
+    for (const seat of seats.children) {
+      const up = new Vector3(0, 1, 0).transformDirection(seat.matrixWorld)
+      assert.ok(up.y > .77 && up.y < .92)
+      for (let n = 0; n < 12; n++) {
+        const hit = (a: number) => new Raycaster(seat.localToWorld(
+          new Vector3(.469 * Math.sin(a), -.621, .469 * Math.cos(a)),
+        ), up).intersectObject(seat)
+        assert.equal(hit(n * Math.PI / 6).length, 0)
+        assert.ok(hit((n + .5) * Math.PI / 6).length > 0)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, barrel)
+    assertFramed('engines', true, barrel.getObjectByName('b21-underbody')!)
+    assertFramed('coupling', true, seats.children[0])
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

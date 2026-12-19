@@ -74,6 +74,7 @@ for w, h, p, x, y, z in [
 
 # Interior photographs and neutral clay inspections need fill inside the opaque shell.
 cabin_fill = {
+    "super-heavy-b2-1": ((-2.2, -4, 2.18, 38), (2.912, -3.66, 1.68, 33), (-.29, -1.63, 1.175, 42)),
     "super-heavy-bn2-1": ((-2.4, -2.25, 6.19, 47), (2.1, -2.65, 5.76, 41), (0.3, 1.73, 6.321, 17)),
     "dragon-v2": ((0, -0.827, 2.542, 21), (0.437, 0.273, 2.837, 9), (-0.43, 0.194, 1.414, 4.6)),
     "dragon-polaris": (
@@ -118,7 +119,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # These lights belong to the inspection scene only.
     setup = lights
     scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
-    if key in ("starship-mk2", "super-heavy-bn2-1") and not flat:
+    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1") and not flat:
         # Polished steel needs tall reflected flags to expose ripples and panel joins.
         scene.world.color = (0.75, 0.823, 0.986)
         setup = [
