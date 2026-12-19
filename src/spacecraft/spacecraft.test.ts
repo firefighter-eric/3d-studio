@@ -1944,6 +1944,50 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('mounts', true, lifted.getObjectByName('b141-pin-1')!)
     return
   }
+  if (spec.id === 'starship-tt16') {
+    assert.equal(control?.view, 'full')
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'upper'), true)
+    const rig = scene.getObjectByName('test-stand')!
+    const tank = scene.getObjectByName('tt16-tank')!
+    assert.ok(rig.visible)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(rig.getObjectByName('tt16-arms')!.children.length, 3)
+    assert.equal(tank.getObjectByName('tt16-lugs')!.children.length, 3)
+    assert.equal(tank.getObjectByName('tt16-upper-ribs')!.children.length, 96)
+    const band = tank.getObjectByName('tt16-lower-ribs')!
+    assert.equal(band.children.length, 240)
+    const relieved = band.children.filter(rib => rib.scale.y < .9)
+    assert.equal(relieved.length, 16)
+    assert.equal(relieved.filter(rib => {
+      const bounds = new Box3().setFromObject(rib, true)
+      return bounds.min.y > 6.33 && bounds.max.y < 6.65
+    }).length, 4)
+    const hi = new Box3().setFromObject(tank, true).max.y
+    assert.ok(Math.abs(hi - 16.752) < .003)
+    for (let i = 0; i < 24; i++) {
+      const a = i * Math.PI / 12
+      for (const r of [.78, 1.26]) {
+        const p = new Vector3(.389 * r * Math.cos(a), 8.277 + .304 * r * Math.sin(a), 5.5)
+        const hit = new Raycaster(p, new Vector3(0, 0, -1)).intersectObject(tank)[0]
+        if (r < 1) assert.ok(!hit || hit.distance > 2, 'Side port blocked by a skin or strap')
+        else assert.ok(hit && hit.distance < 1.079)
+      }
+    }
+    // A grazing line through the lower edge must end inside the tank.
+    const eye = new Vector3(-.98, 8.433, 7.27)
+    for (const y of [8.04, 8.10, 8.152, 8.22, 8.29]) {
+      const dir = new Vector3(0, y, 4.5).sub(eye).normalize()
+      const hit = new Raycaster(eye, dir).intersectObject(tank)[0]
+      assert.ok(hit?.object instanceof Mesh && hit.object.material.name === 'tt16-enclosed')
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, tank)
+    assertFramed('fins', false, rig)
+    assertFramed('upper', true, tank.getObjectByName('tt16-forward')!)
+    assertFramed('mounts', false, tank.getObjectByName('tt16-port-surround')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

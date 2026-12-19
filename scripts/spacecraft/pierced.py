@@ -13,7 +13,7 @@ finishes.update(
 )
 
 
-def pierced_course(s, key, lo, hi, ports=(), polished_patches=True):
+def pierced_course(s, key, lo, hi, ports=(), polished_patches=True, inner="tt14-inner"):
     # Each opening is an island in the unrolled blank. Stop both skins at
     # the same edge and bridge the return. Arcs between islands stay smooth.
     def skin_range(first, sign):
@@ -38,7 +38,7 @@ def pierced_course(s, key, lo, hi, ports=(), polished_patches=True):
         )
         skin_range(first, 1)
         first = len(s["v"])
-        turn(s, "tt14-inner", [(4.476, hi), (4.476, lo)], n, arc=(a, b))
+        turn(s, inner, [(4.476, hi), (4.476, lo)], n, arc=(a, b))
         skin_range(first, -1)
 
     if not ports:
@@ -115,7 +115,7 @@ def pierced_course(s, key, lo, hi, ports=(), polished_patches=True):
         )
         loft(s, "tt14-witness", [outline(4.499, "rim"), outline(4.479, "rim"), outline(4.476, "rim", 0.003)])
         first = len(s["v"])
-        loft(s, "tt14-inner", bridge(outline(4.476, "rim", 0.003), outline(4.476, "edge"), 4.476))
+        loft(s, inner, bridge(outline(4.476, "rim", 0.003), outline(4.476, "edge"), 4.476))
         skin_range(first, -1)
 
 
