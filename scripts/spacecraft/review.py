@@ -117,6 +117,15 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # These lights belong to the inspection scene only.
     setup = lights
     scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
+    if key == "starship-mk2" and not flat:
+        # Polished steel needs tall reflected flags to expose ripples and panel joins.
+        scene.world.color = (0.75, 0.823, 0.986)
+        setup = [
+            (lights[0][0], 1.23, 2.16, 22, -0.9, 0.14, 1.02),
+            (lights[1][0], 0.43, 2.19, 8.6, 1.22, 0.28, 0.87),
+            (lights[2][0], 2.04, 0.61, 34.0, -0.22, 1.32, -0.78),
+            (lights[3][0], 1.2, 1.76, 6.4, 0.2, -0.81, -1.54),
+        ]
     if orbit_light:
         setup = [
             (lights[0][0], 0.27, 0.22, 25, -1.22, 1.62, 0.85),
