@@ -1852,6 +1852,39 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, oldSkirt)
     return
   }
+  if (spec.id === 'starship-s24-2') {
+    assert.equal(control?.view, 'full')
+    assert.equal(inspectionPoseForView(spec.id, 'coupling'), true)
+    const aft = scene.getObjectByName('s242-aft')!
+    const bay = scene.getObjectByName('s242-bay')!
+    const cap = scene.getObjectByName('s242-cap')!
+    const lifted = opened.getObjectByName('s242-bay')!
+    const top = opened.getObjectByName('s242-cap')!
+    assert.deepEqual(aft.position, opened.getObjectByName('s242-aft')!.position)
+    assert.ok(Math.abs(top.position.y - cap.position.y - spec.lidRise) < .001)
+    assert.ok(Math.abs(lifted.position.y - bay.position.y - spec.lidRise / 2) < .001)
+    assert.equal(cap.getObjectByName('s242-sockets')!.children.length, 24)
+    assert.equal(cap.getObjectByName('s242-lugs')!.children.length, 4)
+    assert.equal(bay.getObjectByName('s242-rollers')!.children.length, 24)
+    // Probe the rolled steel, lip, internal stringers and rack, avoiding the two temporary stays.
+    for (let yaw = -56; yaw <= 56; yaw += 4) {
+      if (Math.abs(yaw) === 24) continue
+      const a = yaw * Math.PI / 180
+      const direction = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+      for (const offset of [-.49, -.268, 0, .268, .49]) {
+        const p = direction.clone().multiplyScalar(-5.5).setY(4.72 + offset)
+        const hit = new Raycaster(p, direction).intersectObject(bay)[0]
+        if (Math.abs(yaw) > 54 || Math.abs(offset) > .42) assert.ok(hit && hit.distance < 1.04)
+        else assert.ok(!hit || hit.distance > 1.16, `Blocked at ${yaw} / ${offset}`)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('tiles', true, lifted.getObjectByName('s242-stays')!)
+    assertFramed('upper', true, top)
+    assertFramed('engines', false, aft)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
