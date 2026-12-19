@@ -874,6 +874,16 @@ export const SPACECRAFT = [
     aliases: ['EDOME 1 E-Dome 2022 Starship elliptical dome test tank 椭圆封头一号罐'],
     source: 'https://www.teslarati.com/spacex-starship-upgraded-dome-test-tank-2022/', sourceLabel: 'Teslarati · 初代 EDOME',
   },
+  {
+    id: 'starship-edome-2', name: '星舰 EDOME 2 · TT14 试验罐', english: 'STARSHIP EDOME 2 / TT14',
+    configuration: '博卡奇卡 · 2023 年 9 月装配阶段', height: 10.5, diameter: 9, lidRise: 3.07, liftPart: 'tt14-forward',
+    sizeLabel: '含短管高度 / 罐径', sizeText: '约 10.5 m / 9 m', engines: '未装发动机',
+    description: '白色椭圆封头高出不锈钢筒口。上段有收窄的三角孔和侧向接管，下段保留装配时敞开的椭圆口。',
+    detail: 'TT14 是跟踪者使用的编号。按转运前的照片重建，吊装视图分开上两圈和下三圈，可见内壁纵筋。孔位、封头曲率、背面五金和吊装高度为示意。',
+    features: ['外露白色封头', '四处三角孔', '侧面接管与椭圆口', '上下两段可分开'],
+    aliases: ['EDOME 2 EDOME2 Test Tank 14 TT14 Starship elliptical dome 第二代椭圆封头试验罐'],
+    source: 'https://ringwatchers.com/article/another-edome-tank', sourceLabel: 'Ringwatchers · TT14 装配照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
