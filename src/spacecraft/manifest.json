@@ -1188,5 +1188,19 @@
     "units": "metres",
     "sha256": "5c4d7e9ecc043c064bf83cedfbb1085d566c74b614ed5dbaf3bbf4d940e47373",
     "builder": "Blender MCP"
+  },
+  "super-heavy-b7-1": {
+    "bytes": 9337540,
+    "triangles": 1774378,
+    "meshes": 1688,
+    "hullTiles": 0,
+    "dimensions": [
+      13.802647500026179,
+      19.82595443725586,
+      13.535241552587571
+    ],
+    "units": "metres",
+    "sha256": "ffecdeb7d67c4913490a33d4422b7bc025ec8a51f67e330e1fcc2c9083fd987d",
+    "builder": "Blender MCP"
   }
 }
