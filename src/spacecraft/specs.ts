@@ -964,6 +964,16 @@ export const SPACECRAFT = [
     aliases: ['TT17 TT-17 Test Tank 17 Test Article 17 Starship Super Heavy Booster 18.1 B18.1 B181 Booster aft test tank 三代助推器尾段 试验罐17'],
     source: 'https://nextspaceflight.com/starship/hardware/76/', sourceLabel: 'Next Spaceflight · B18.1 低温试验记录',
   },
+  {
+    id: 'super-heavy-b18-3', name: '超级重型 B18.3 · 三代热分离桁架试验罐', english: 'SUPER HEAVY B18.3 / FORWARD TEST TANK',
+    configuration: '马西试验场 · 2025 年 9 月', height: 21.554, diameter: 9, lidRise: 7.4, liftPart: 'b183-upper',
+    sizeLabel: '含桁架高度 / 筒径', sizeText: '约 21.6 m / 9 m', engines: '未装发动机',
+    description: '模拟三代助推器顶部结构的地面试验件。20 组 V 形斜撑托起环梁，支脚贴着筒壁向下延伸。沿环缝分开两段可查看上筒内壁与下段封头。',
+    detail: '以 9 m 外径配准上段和全罐照片。环梁高度、封头、栅格翼座内侧、背面与底缘附件为外观估算。保留就位时的裸桁架，省略地面台架。吊装视图仅供观察。',
+    features: ['开放式热分离桁架', '栅格翼安装腔', '双脚支座', '环形加强带'],
+    aliases: ['B18.3 B183 Starship Super Heavy Booster 18.3 hot stage ring truss booster forward test tank Block 3 三代助推器前段 热分离桁架试验罐'],
+    source: 'https://nextspaceflight.com/starship/hardware/77/', sourceLabel: 'Next Spaceflight · B18.3 上段和试验记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

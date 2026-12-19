@@ -65,7 +65,7 @@ def b18_hats(parent, label, n, base, top):
     b18_repeat(s, parent, label, n, tau / (2 * n))
 
 
-def b18_dome(parent, label, z, depth, front, cap):
+def b18_dome(parent, label, z, depth, front, cap, inner="b18-shadow"):
     # Shallow heads are estimated from the visible shoulder. Keep the
     # underside of the closure dark inside the enclosed barrel.
     head = node(label, parent, (0, 0, z))
@@ -90,7 +90,7 @@ def b18_dome(parent, label, z, depth, front, cap):
         turn(s, ("tt14-finish", "test-alloy", "b18-crown")[i % 3], p[i : i + 2], 192)
     turn(
         s,
-        "b18-shadow",
+        inner,
         [(0, depth - 0.05)] + [(r - 0.037, h - 0.052) for r, h in p[::-1]] + [(4.478, -0.054)],
         192,
     )
