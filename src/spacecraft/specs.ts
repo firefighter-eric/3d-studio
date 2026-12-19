@@ -944,6 +944,16 @@ export const SPACECRAFT = [
     aliases: ['B14.1 Booster 14.1 B141 Starship Super Heavy test tank chopsticks catch slap test 捕获试验筒 筷子夹持试验'],
     source: 'https://ringwatchers.com/article/test-tank-chopstick-tests', sourceLabel: 'Ringwatchers · 捕获试验与发射台接口',
   },
+  {
+    id: 'starship-tt16', name: '星舰 TT16 · 二代尾段试验罐', english: 'STARSHIP TEST TANK 16 / BLOCK 2',
+    configuration: '马西试验场 · 2024 年 7 月吊装', height: 19.546, diameter: 9, removableStand: true,
+    sizeLabel: '含吊具高度 / 筒径', sizeText: '约 19.5 m / 9 m', engines: '未装发动机',
+    description: '为第二代星舰尾段试验制造的短罐。可拆下三臂吊具，查看上缘吊耳、开孔两侧的阀件和密集的加强带。',
+    detail: '以吊装与就位照片估计筒身高约 16.5 m。上缘、封头、管线与背面件按公开影像近似。保留吊具至上方吊耳，省略起重机主索和外部加载架。',
+    features: ['三臂吊具', '椭圆侧孔', '双阀座', '底部加强带'],
+    aliases: ['TT16 TT-16 Test Tank 16 Test Article 16 Starship Block 2 V2 aft test tank Ship aft section 二代尾段 试验罐16'],
+    source: 'https://nextspaceflight.com/starship/hardware/73/', sourceLabel: 'Next Spaceflight · TT16 试验与吊装记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
