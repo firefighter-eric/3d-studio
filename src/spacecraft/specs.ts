@@ -984,6 +984,16 @@ export const SPACECRAFT = [
     aliases: ['S39.1 S391 Ship 39.1 Ship 39 aft test tank Starship Block 3 V3 星舰三代尾段 低温加载架 三代星舰尾段试验罐'],
     source: 'https://nextspaceflight.com/starship/hardware/72/', sourceLabel: 'Next Spaceflight · S39.1 试验记录与结霜实拍',
   },
+  {
+    id: 'starship-s43-1', name: '星舰 S43.1 · 鼻锥与载荷舱试验件', english: 'STARSHIP S43.1 / NOSE AND PAYLOAD TEST',
+    configuration: '马西试验场转运 · 2026 年 8 月', height: 23.828, diameter: 9, lidRise: 12.81, liftPart: 's431-upper',
+    sizeLabel: '估算总高 / 筒径', sizeText: '约 23.8 m / 9 m', engines: '未装发动机',
+    description: '不带襟翼的钢制鼻锥，侧面开有圆孔，下面排列六个小接口。局部隔热瓦包着捕获销。沿环缝吊起外壳后可查看载荷舱里的 PEZ 卫星分配器。',
+    detail: '以转运时侧孔未封闭的状态为准。总高、鼻锥曲率、开口和捕获销位置由照片估算，分配器按可见支座和同系列装置近似。省略外部加载架、地面软管和转运车。吊装间距仅供观察。',
+    features: ['鼻锥检测口', '六个管路接口', '局部隔热瓦', '卫星分配器'],
+    aliases: ['S43.1 S431 Ship 43.1 Starship 43.1 PEZ dispenser nose cone header tank structural test article 储箱试验 鼻锥与载荷舱试验件 三代船头试验'],
+    source: 'https://nextspaceflight.com/starship/hardware/79/', sourceLabel: 'Next Spaceflight · S43.1 鼻锥与试验记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
