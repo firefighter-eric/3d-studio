@@ -1914,6 +1914,36 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, base)
     return
   }
+  if (spec.id === 'super-heavy-b14-1') {
+    assert.equal(control?.view, 'full')
+    const barrel = scene.getObjectByName('b141-barrel')!
+    const head = scene.getObjectByName('b141-head')!
+    const feet = scene.getObjectByName('b141-lower')!
+    const lifted = opened.getObjectByName('b141-head')!
+    assert.equal(head.getObjectByName('b141-catch-pins')!.children.length, 2)
+    assert.equal(head.getObjectByName('b141-grid-bearings')!.children.length, 4)
+    assert.equal(barrel.getObjectByName('b141-stringers')!.children.length, 74)
+    assert.equal(feet.getObjectByName('b141-shoes')!.children.length, 20)
+    assert.deepEqual(feet.position, opened.getObjectByName('b141-lower')!.position)
+    assert.ok(Math.abs(lifted.position.y - head.position.y - spec.lidRise) < .001)
+    assert.ok(Math.abs(opened.getObjectByName('b141-barrel')!.position.y - barrel.position.y - spec.lidRise / 2) < .001)
+    for (const deg of [-150, -30, 30, 150]) {
+      const a = deg * Math.PI / 180
+      const across = new Vector3(Math.cos(a), 0, -Math.sin(a))
+      const ray = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+      for (const d of [-.694, -.357, -.121, 0, .121, .357, .694]) {
+        const eye = ray.clone().multiplyScalar(-5.2).addScaledVector(across, d).setY(19.058)
+        const hit = new Raycaster(eye, ray).intersectObject(head)[0]
+        if (d === 0 || Math.abs(d) === .357) assert.ok(!hit || hit.distance > 2.7)
+        else assert.ok(hit && hit.distance < .85)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('upper', true, lifted)
+    assertFramed('mounts', true, lifted.getObjectByName('b141-pin-1')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

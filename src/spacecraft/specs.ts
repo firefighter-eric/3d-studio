@@ -916,7 +916,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'starship-s24-2', name: '星舰 S24.2 · 载荷舱试验件', english: 'STARSHIP S24.2 / PAYLOAD BAY TEST',
-    configuration: '博卡奇卡 · 2023 年装配构型', height: 14.049, diameter: 9, lidRise: 5.286, liftPart: 's242-cap',
+    configuration: '博卡奇卡 · 2023 年装配构型', height: 14.049, diameter: 9, lidRise: 5.286, liftPart: 's242-cap', midPart: 's242-bay',
     sizeLabel: '含封头高度 / 筒径', sizeText: '约 14.0 m / 9 m', engines: '未装发动机',
     description: '细长的载荷出口贯穿筒壁，两根临时撑杆留在开口前。选择「分开三段」能看到前端封头、舱内输送架和底环检修口。',
     detail: '以装配照片中舱门已拆、隔热瓦未装的状态为准。下环按公开的七圈构型补齐。顶部吊点、支座、滚轮和舱内桁架为影像估算，拆分间距仅供观察。',
@@ -926,13 +926,23 @@ export const SPACECRAFT = [
   },
   {
     id: 'starship-hot-stage-test', name: '星舰 · 热分离环载荷试验件', english: 'HOT STAGE LOAD HEAD',
-    configuration: '马西试验场 · 2023 年 8 月', height: 8.913, diameter: 9, lidRise: 5.74, liftPart: 'hsr-skirt',
+    configuration: '马西试验场 · 2023 年 8 月', height: 8.913, diameter: 9, lidRise: 5.74, liftPart: 'hsr-skirt', midPart: 'hsr-ring',
     sizeLabel: '总高 / 筒径', sizeText: '约 8.9 m / 9 m', engines: '未装发动机',
     description: '助推器前段、通风环与加固尾裙组成地面试验件。选择「分开三段」，观察通风孔边角、夹具配合面和前封头。',
     detail: '按现场照片还原试验环的六组通风孔，省略外部加载机、绳索与运输台。孔口、竖筋、栅翼模拟件及内侧接口尺寸为影像估算。拆分间距仅供观察。',
     features: ['六组通风孔', '三处宽支柱', '前段封头', '加固尾裙'],
     aliases: ['Starship HSR Hot Stage Load Head Hot staging ground test article vent ring qualification 热分离载荷头 热分离环试验件'],
     source: 'https://ringwatchers.com/article/hot-stage-load-head', sourceLabel: 'Ringwatchers · 热分离环试验组件',
+  },
+  {
+    id: 'super-heavy-b14-1', name: '超级重型 B14.1 · 塔臂捕获试验件', english: 'SUPER HEAVY B14.1 / CATCH TEST',
+    configuration: '星舰基地 1 号发射台 · 2024 年夏', height: 20.211, diameter: 9, lidRise: 6.02, liftPart: 'b141-head', midPart: 'b141-barrel',
+    sizeLabel: '含上缘高度 / 筒径', sizeText: '约 20.2 m / 9 m', engines: '未装发动机',
+    description: '塔臂在这件短筒上演练捕获。沿外壁可以找到一对承力销、四处圆形栅翼接口与发射台接口环。分开三段可看四圈中段与 74 列内筋。',
+    detail: '根据六月与八月照片复原。筒段高度、接口尺寸、背面测量线和内侧封头为影像估算，保留试验件本体，省略塔臂、发射台与外接软管。拆分仅供观察。',
+    features: ['双侧承力销', '四处栅翼接口', '下部加强带', '底部接口环'],
+    aliases: ['B14.1 Booster 14.1 B141 Starship Super Heavy test tank chopsticks catch slap test 捕获试验筒 筷子夹持试验'],
+    source: 'https://ringwatchers.com/article/test-tank-chopstick-tests', sourceLabel: 'Ringwatchers · 捕获试验与发射台接口',
   },
 ] as const
 
