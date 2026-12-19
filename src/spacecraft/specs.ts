@@ -894,6 +894,16 @@ export const SPACECRAFT = [
     aliases: ['B6.1 B61 Booster 6.1 B6 Tank Starship Super Heavy common dome test tank 六号助推器试验罐'],
     source: 'https://ringwatchers.com/article/incomplete-starship-vehicles', sourceLabel: 'Ringwatchers · Booster 6 吊装',
   },
+  {
+    id: 'starship-s24-1', name: '星舰 S24.1 · 尾裙试验件', english: 'STARSHIP S24.1 / AFT SKIRT TEST',
+    configuration: '博卡奇卡 · 2022 年 9 月', height: 14.259, diameter: 9, removableStand: true,
+    sizeLabel: '含工装高度 / 筒径', sizeText: '约 14.3 m / 9 m', engines: '未装发动机',
+    description: '这段短筒用于检查星舰尾裙和后襟翼铰座。白色试验支臂从银色筒壁向外伸出，深色束带成圈下垂。拆下工装可检查内侧竖筋与快断接口。',
+    detail: 'S24.1 是观察者沿用的称呼，未获官方确认。依据 9 月 29 日试验前的照片重建。台架下层、内壁和背面参考同期结构补形，铰座尺寸、束带数量与焊点分布均为估算。',
+    features: ['四圈钢板', '后襟翼铰座', '快断接口', '可拆卸试验工装'],
+    aliases: ['S24.1 S241 Ship 24.1 Starship 24.1 aft skirt load test can crusher leg skirt hinge 尾裙试验件'],
+    source: 'https://ringwatchers.com/article/2022-in-review', sourceLabel: 'Ringwatchers · 2022 年试验件回顾',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

@@ -14,6 +14,10 @@ export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): b
   if (id === 'dragon-polaris' && view === 'ring') return true
   if ((id === 'starlink-direct' || id === 'starlink-v2') && view === 'fins') return true
   if (id === 'starlink-tintin' && view === 'tiles') return true
+  if (id === 'starship-s24-1') {
+    if (view === 'upper' || view === 'legs' || view === 'fins') return false
+    if (view === 'tiles' || view === 'ring' || view === 'engines') return true
+  }
   if (id === 'starship-edome') {
     if (view === 'engines') return true
     if (view === 'fins' || view === 'legs') return false
@@ -31,7 +35,7 @@ export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): b
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
   if (id === 'starship-mk2') return { open: '对齐三段', close: '恢复分放', view: 'full' }
-  if (id === 'super-heavy-b7-1') return { open: '拆下工装', close: '装回工装', view: 'full' }
+  if (id === 'super-heavy-b7-1' || id === 'starship-s24-1') return { open: '拆下工装', close: '装回工装', view: 'full' }
   if ('lidRise' in spacecraftSpec(id)) return { open: '查看吊装', close: '合拢罐体', view: 'full' }
   if ('iceLayer' in spacecraftSpec(id)) return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('serviceCover' in spacecraftSpec(id)) return { open: '拆下支架和盖板', close: '装回支架和盖板', view: 'full' }

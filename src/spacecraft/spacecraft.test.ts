@@ -6,7 +6,7 @@ import test from 'node:test'
 import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
-import { isHeavyFalconStudy, SPACECRAFT } from './specs'
+import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftMaxDistance, spacecraftShot } from './views'
@@ -85,7 +85,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   opened.updateMatrixWorld(true)
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
   // Project the final meshes into actual phone and desktop camera frames.
-  const assertFramed = (mode: 'full' | 'engines' | 'coupling', expanded: boolean, ...roots: Object3D[]) => {
+  const assertFramed = (mode: SpacecraftView, expanded: boolean, ...roots: Object3D[]) => {
     const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
     model.setPosition(0, -2.9, 0)
     const vertex = new Vector3()
@@ -1783,6 +1783,33 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', false, scene)
     assertFramed('full', true, opened)
     assertFramed('engines', true, base.getObjectByName('b61-lower-head')!)
+    return
+  }
+  if (spec.id === 'starship-s24-1') {
+    assert.equal(control?.view, 'full')
+    const stand = scene.getObjectByName('test-stand')!
+    assert.equal(stand.visible, true)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(stand.getObjectByName('s241-bridles')!.children.length, 20)
+    assert.equal(stand.getObjectByName('s241-rails')!.children.length, 20)
+    assert.equal(stand.getObjectByName('b21-cylinders')!.children.length, 20)
+    const adapter = new Box3().setFromObject(stand.getObjectByName('s241-adapter')!, true)
+    assert.ok(Math.abs(adapter.max.y - 5.775) < .001)
+    const body = opened.getObjectByName('s241-skirt')!
+    assert.equal(body.getObjectByName('skirt-stringers')!.children.length, 96)
+    assert.equal(body.getObjectByName('skirt-hinges')!.children.length, 2)
+    const limits = new Box3().setFromObject(body, true)
+    assert.ok(Math.abs(limits.min.y - 5.775) < .001)
+    assert.ok(Math.abs(limits.max.y - 13.091) < .001)
+    assert.deepEqual(limits, new Box3().setFromObject(scene.getObjectByName('s241-skirt')!, true))
+    // Both the detached skirt and the stand have an open axial passage.
+    for (const position of [new Vector3(0, -1, 0), new Vector3(-2.75, -1, 0), new Vector3(1.5, -1, 2.3)]) {
+      assert.equal(new Raycaster(position, new Vector3(0, 1, 0)).intersectObject(scene).length, 0)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, body)
+    assertFramed('coupling', true, body)
+    assertFramed('ring', true, body.getObjectByName('skirt-disconnect')!)
     return
   }
   if (spec.id === 'starship-hls') {

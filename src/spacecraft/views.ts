@@ -241,6 +241,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '前封头'], ['ring', '上段圆孔'], ['legs', '侧口'],
     ['fins', '竖筋'], ['tiles', '标签'], ['engines', '底部'], ['coupling', '合拢处'],
   ]
+  if (id === 'starship-s24-1') return [
+    ['full', '全貌'], ['fins', '铰座'], ['legs', '束带'], ['upper', '压环'],
+    ['tiles', '焊点'], ['ring', '快断接口'], ['engines', '内壁'], ['coupling', '尾裙'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -980,6 +984,19 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'coupling') return frame([0, -2.47, 7.316 + lift / 2], 7, 9, fullDistance(6.28, height, 1.92), 16.425)
     return frame([0, 0, 6.395 + lift / 2], -22, -6,
       fullDistance(spec.height + lift + .91, height, 1.948), 18.846)
+  }
+  if (id === 'starship-s24-1') {
+    const spec = spacecraftSpec(id)
+    const frame = camera(spec.height, width / height)
+    if (view === 'fins') return frame([-3.854, -3.803, 9.01], 6, 6, fullDistance(6.108, height, 1.93), 8.22)
+    if (view === 'legs') return frame([0, -5.215, 9.434], 14, -6, fullDistance(7.322, height, 2.094), 8.824)
+    if (view === 'upper') return frame([0, 0, 13.033], 12, 22, fullDistance(8.49, height, 2.304), 23.76)
+    if (view === 'tiles') return frame([1.371, -4.29, 9.777], -4, 0, fullDistance(2.721, height), 4.853)
+    if (view === 'ring') return frame([3.271, -3.335, 10.177], 59, -5, fullDistance(2.578, height), 4.602)
+    if (view === 'engines') return frame([0, 0, 7.904], -34, -53, fullDistance(10.352, height, 2.033), 19.56)
+    if (view === 'coupling') return frame([0, 0, 9.346], 9, 25, fullDistance(11.386, height, 2.137), 19.874)
+    return frame([0, 0, separated ? 9.397 : 6.986], -10, 7,
+      fullDistance(separated ? 8.976 : 15.983, height, 2.104), separated ? 19.39 : 27.21)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
