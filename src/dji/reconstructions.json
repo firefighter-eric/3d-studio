@@ -23,9 +23,16 @@
   "osmo-pocket-4p": {
     "specs": "https://www.dji.com/cn/osmo-pocket-4p/specs",
     "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-pocket-4p/UM/v1.02/OSMO_POCKET_4P_User_Manual_v1.0_zh-cn.pdf#page=7",
-    "reference": "官方标称 159.5 × 63.3 × 33.5 mm。此处云台朝前展开，横竖屏共用 2 英寸触屏。展开后的横向跨度、支臂角度和镜片内反射按产品图重建，屏幕画面为示意。",
-    "boundsMm": { "default": [49.18, 159.5, 63.3], "alternate": [49.18, 159.5, 63.3] },
-    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "Pocket dual aspect OLED"]
+    "reference": "官方标称 159.5 × 63.3 × 33.5 mm。云台朝向操作者，触屏为 2 英寸。横屏宽度计入显示器，竖屏宽度取两侧俯仰电机外缘。支臂角度、配合间隙和镜片内层按图估算，屏幕为自绘示意。",
+    "boundsMm": { "default": [52.98, 159.5, 63.3], "alternate": [49.69, 159.5, 63.3] },
+    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "60 mm coating", "Wide pupil", "Telephoto pupil", "Pocket dual aspect OLED", "Diagonal TPE"]
+  },
+  "osmo-pocket-4": {
+    "specs": "https://www.dji.com/cn/osmo-pocket-4/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-pocket-4/UM/DJI_Osmo_Pocket_4_um_v1.2_zh-cn.pdf#page=6",
+    "reference": "官方标称 144.2 × 44.4 × 33.5 mm。镜头朝向操作者，横屏外廓包含旋出的 2 英寸触屏。镜窗曲率、支臂截面、散热槽及配合间隙按产品图估算，屏幕为自绘示意。",
+    "boundsMm": { "default": [53.24, 144.2, 44.4], "alternate": [36.1, 144.2, 44.4] },
+    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "Wide pupil", "Single camera mask", "Amber shutter", "Pocket dual aspect OLED"]
   },
   "mic-3": {
     "specs": "https://www.dji.com/mic-3/specs",
