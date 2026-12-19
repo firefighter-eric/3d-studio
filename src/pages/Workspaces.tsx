@@ -77,6 +77,7 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
           setAutoRotate(false)
           if (spacecraft.id === 'starlink-direct' && value === 'stowed') setSeparated(false)
           if (spacecraft.id === 'starlink-darksat' && value === 'ring') setSeparated(false)
+          if (spacecraft.id === 'super-heavy-bn2-1' && (value === 'legs' || value === 'fins')) setSeparated(false)
           if (value === 'coupling' || (spacecraft.id === 'dragon-polaris' && value === 'ring')
               || ((spacecraft.id === 'starlink-direct' || spacecraft.id === 'starlink-v2') && value === 'fins')
               || (spacecraft.id === 'starlink-tintin' && value === 'tiles')) setSeparated(true)

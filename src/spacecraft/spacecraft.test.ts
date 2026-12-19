@@ -1591,6 +1591,36 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, scene.getObjectByName('bn1-thrust-ring')!)
     return
   }
+  if (spec.id === 'super-heavy-bn2-1') {
+    assert.equal(control?.view, 'full')
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(opened.getObjectByName(spec.serviceCover)!.visible, false)
+    assert.equal(scene.getObjectByName(spec.serviceCover)!.visible, true)
+    assert.equal(scene.getObjectByName('bn21-ribs')!.children.length, 100)
+    assert.equal(scene.getObjectByName('fixture-jacks')!.children.length, 9)
+    assert.equal(scene.getObjectByName('fixture-bays')!.children.length, 6)
+    const tank = opened.getObjectByName('bn21-shell')!
+    const face = tank.getObjectByName('bn21-plate')!
+    const axis = new Vector3(Math.sin(-Math.PI/3), 0, Math.cos(-Math.PI/3))
+    const eye = axis.clone().multiplyScalar(5.55).setY(12.466)
+    const ray = new Raycaster(eye, axis.negate())
+    assert.ok(ray.intersectObject(scene.getObjectByName(spec.serviceCover)!)[0].distance < 1.2)
+    assert.equal(ray.intersectObject(tank).filter(x => x.distance < 4).length, 0)
+    const fromBelow = (a: number, r: number) => new Raycaster(
+      new Vector3(r * Math.sin(a), 6.14, r * Math.cos(a)), new Vector3(0, 1, 0), 0, 2.35,
+    ).intersectObject(face)
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4
+      assert.equal(fromBelow(a, 1.65).length, 0)
+      assert.equal(fromBelow(a - .1745, 1.021).length, 0)
+      assert.equal(fromBelow(a - .1745, .665).length === 0, i === 3)
+      assert.ok(fromBelow(a, 1.38).length > 0)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, tank)
+    assertFramed('coupling', true, face)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
