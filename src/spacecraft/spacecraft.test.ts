@@ -1533,6 +1533,43 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', true, tank.getObjectByName('second-base')!)
     return
   }
+  if (spec.id === 'starship-mk2') {
+    assert.equal(control?.view, 'full')
+    assert.equal(scene.getObjectByName('cocoa-stands')!.visible, true)
+    assert.equal(opened.getObjectByName('cocoa-stands')!.visible, false)
+    const labels = ['cocoa-barrel', 'cocoa-shoulder', 'cocoa-nose']
+    const low = labels.map(name => new Box3().setFromObject(scene.getObjectByName(name)!, true))
+    assert.ok(low[1].max.x < low[0].min.x && low[2].min.x > low[0].max.x)
+    const parts = labels.map(name => opened.getObjectByName(name)!)
+    const high = parts.map(group => new Box3().setFromObject(group, true))
+    assert.ok(Math.abs(high[0].min.y) < .02)
+    for (const i of [1, 2]) {
+      assert.equal(parts[i].position.x, 0)
+      assert.ok(high[i].min.y - high[i-1].max.y > 1.79)
+    }
+    for (const [a, z] of [[-.174 - .31/4.5, 22.8625], [-.174 + .31/4.5, 22.8625], [.231, 10.0595]]) {
+      const axis = new Vector3(Math.sin(a), 0, Math.cos(a))
+      const eye = axis.clone().multiplyScalar(5.28).setY(z)
+      const hit = new Raycaster(eye, axis.negate()).intersectObject(parts[0])[0]
+      assert.ok(hit && hit.distance > 7, 'Three genuine openings through the outer skin')
+    }
+    for (const [name, count, x, y, a, h] of [
+      ['cocoa-cover', 32, .599, .528, -.174, 22.8625],
+      ['cocoa-opening', 28, .537, .403, .231, 10.0595],
+    ] as const) {
+      const rim = parts[0].getObjectByName(name)!
+      for (let i = 0; i < count; i++) {
+        const angle = 2 * Math.PI * (i + .5) / count
+        const az = a + x * Math.cos(angle) / 4.5
+        const axis = new Vector3(Math.sin(az), 0, Math.cos(az))
+        const eye = axis.clone().multiplyScalar(5.28).setY(h + y * Math.sin(angle))
+        assert.equal(new Raycaster(eye, axis.negate(), 0, 1.3).intersectObject(rim).length, 0)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, ...parts)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

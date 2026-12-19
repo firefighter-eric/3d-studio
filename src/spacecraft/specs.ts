@@ -814,6 +814,16 @@ export const SPACECRAFT = [
     aliases: ['2020年1月第二试验罐 一月二罐 1月下旬试验罐 January Tank 2 Starship Test Tank 2 试验贮箱 低温试验'],
     source: 'https://www.youtube.com/watch?v=2TDaMCMEc8Q', sourceLabel: 'NASASpaceflight · 1 月下旬试验实拍',
   },
+  {
+    id: 'starship-mk2', name: '星舰 Mk2 · 佛罗里达原型', english: 'STARSHIP MK2 / COCOA',
+    configuration: '佛罗里达州可可市 · 2019 年 10 月', height: 31.655, diameter: 9,
+    sizeLabel: '主筒含架高度 / 筒径', sizeText: '约 31.7 m / 9 m', engines: '未装发动机',
+    description: '主筒上方有一对方孔，下方是敞开的椭圆舱口。左侧的过渡段从直筒逐渐收窄，右侧的鼻锥顶端仍留有开口。',
+    detail: '参照 2019 年 8 至 10 月的地面和航拍照片。按 9 米筒径估算三段高度，移近陈列。对齐视图只说明各段相对位置，Mk2 未整船合拢。背面、内壁、吊耳、热变色与支架按可见部分近似。',
+    features: ['三段独立筒体', '双孔盖板', '椭圆舱口', '分段对齐示意'],
+    aliases: ['Mk 2 Starship Mk2 佛罗里达星舰 Cocoa Florida Mark 2 可可市'],
+    source: 'https://www.teslarati.com/spacex-starship-mk2-prototype-florida-scrapped/', sourceLabel: 'Teslarati · Cocoa 工地照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

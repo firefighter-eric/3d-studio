@@ -209,6 +209,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '上封头'], ['ring', '侧面'], ['mounts', '蓝阀'],
     ['tiles', '霜线'], ['legs', '拉带'], ['engines', '下封头'],
   ]
+  if (id === 'starship-mk2') return [
+    ['full', '全貌'], ['ring', '主筒'], ['mounts', '双孔盖板'], ['tiles', '舱口'],
+    ['fins', '过渡段'], ['upper', '鼻锥'], ['engines', '仰视'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -848,6 +852,20 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     const side = view === 'ring'
     return frame([0, 0, separated ? 6.018 : 5.441], side ? 93 : 36, side ? -3 : -4,
       fullDistance(separated ? 9.689 : 13.456, height, 2.056), separated ? 18.105 : side ? 27.46 : 37.825)
+  }
+  if (id === 'starship-mk2') {
+    const frame = camera(31.655, width / height)
+    const base = separated ? 0 : 4.22
+    const mid = separated ? 29.435 : 3.34
+    const tip = separated ? 46.68 : 3.24
+    if (view === 'ring') return frame([0, 0, base + 13.7], -9, 4, fullDistance(28.11, height, 1.82), 19.112)
+    if (view === 'mounts') return frame([-.779, -4.432, base + 22.8625], 3, -6, fullDistance(1.82, height), 3.449)
+    if (view === 'tiles') return frame([1.031, -4.384, base + 10.0595], 4, 1, fullDistance(1.918, height), 3.11)
+    if (view === 'fins') return frame([separated ? 0 : -11.22, 0, mid + 7.721], -13, 9, fullDistance(16.57, height, 1.93), 18.736)
+    if (view === 'upper') return frame([separated ? 0 : 11.22, 0, tip + 3.542], 21, 15, fullDistance(9.347, height, 2.03), 16.94)
+    if (view === 'engines') return frame([0, 0, base + .79], 9, -58, fullDistance(10.234, height, 2.056), 19.351)
+    if (separated) return frame([0, 0, 27.2], -9, 1, fullDistance(54.773, height, 1.73), 20.45)
+    return frame([0, 0, 15.28], -11, 7, fullDistance(32.29, height, 1.826), 58.05)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

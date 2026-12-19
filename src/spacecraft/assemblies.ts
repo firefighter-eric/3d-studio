@@ -8,6 +8,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
+  if (id === 'starship-mk2') return { open: '对齐三段', close: '恢复分放', view: 'full' }
   if ('lidRise' in spacecraftSpec(id)) return { open: '查看吊装', close: '合拢罐体', view: 'full' }
   if ('iceLayer' in spacecraftSpec(id)) return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('removableStand' in spacecraftSpec(id)) return { open: '隐藏支架', close: '显示支架', view: 'engines' }
@@ -43,6 +44,15 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
+  if (id === 'starship-mk2') {
+    // Diagram only. Leave space between all three unjoined sections.
+    clone.getObjectByName('cocoa-stands')!.visible = false
+    for (const name of ['cocoa-barrel', 'cocoa-shoulder', 'cocoa-nose']) {
+      const part = clone.getObjectByName(name)!
+      part.position.set(0, part.userData.spreadZ, 0)
+    }
+    return
+  }
   const tank = spacecraftSpec(id)
   if ('lidRise' in tank) {
     clone.getObjectByName(tank.liftPart)!.position.y += tank.lidRise
