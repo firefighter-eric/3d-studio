@@ -1988,6 +1988,41 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('mounts', false, tank.getObjectByName('tt16-port-surround')!)
     return
   }
+  if (spec.id === 'super-heavy-b18-1') {
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'ring'), true)
+    const braces = scene.getObjectByName('tt17-braces')!
+    const lugs = scene.getObjectByName('tt17-lugs')!
+    const shell = scene.getObjectByName('tt17-body')!
+    assert.equal(braces.children.length, 5)
+    assert.equal(lugs.children.length, 5)
+    const sockets = shell.getObjectByName('tt17-inspection-sockets')!
+    assert.equal(sockets.children.length, 40)
+    assert.equal(sockets.children.filter(socket => new Box3().setFromObject(socket, true).min.y < 1.75).length, 4)
+    assert.equal(shell.getObjectByName('tt17-shoes')!.children.length, 20)
+    assert.equal(shell.getObjectByName('tt17-crown-ribs')!.children.length, 96)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    for (const [a, y, w, h] of [[0, 5.294, .396, .314], [-Math.PI / 5, 8.918, .329, .302]]) {
+      const normal = new Vector3(Math.sin(a), 0, Math.cos(a))
+      for (const scale of [.806, 1.31]) {
+        for (let j = 0; j < 18; j++) {
+          const phi = j * Math.PI / 9
+          const origin = normal.clone().multiplyScalar(5.6)
+          origin.addScaledVector(new Vector3(Math.cos(a), 0, -Math.sin(a)), scale * w * Math.cos(phi))
+          origin.y = y + scale * h * Math.sin(phi)
+          const hit = new Raycaster(origin, normal.clone().negate()).intersectObject(shell)[0]
+          if (scale < 1) assert.ok(!hit || hit.distance > 2.05)
+          else assert.ok(hit && hit.distance < 1.224)
+        }
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, shell)
+    assertFramed('fins', false, braces.children[0])
+    assertFramed('ring', true, lugs.children[0])
+    assertFramed('upper', false, shell.getObjectByName('tt17-forward')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -954,6 +954,16 @@ export const SPACECRAFT = [
     aliases: ['TT16 TT-16 Test Tank 16 Test Article 16 Starship Block 2 V2 aft test tank Ship aft section 二代尾段 试验罐16'],
     source: 'https://nextspaceflight.com/starship/hardware/73/', sourceLabel: 'Next Spaceflight · TT16 试验与吊装记录',
   },
+  {
+    id: 'super-heavy-b18-1', name: '超级重型 B18.1 · 三代尾段试验罐', english: 'SUPER HEAVY B18.1 / TEST TANK 17',
+    configuration: 'TT17 · 2025 年 5 月转运', height: 20.766, diameter: 9, removableStand: true,
+    sizeLabel: '含下缘高度 / 筒径', sizeText: '约 20.8 m / 9 m', engines: '未装发动机',
+    description: '三代超级重型的尾段结构试验件。拆下蓝色支臂和外部夹具，可看清五处安装座、两层错开的检修口及底边成排接口。',
+    detail: '以 9 m 筒径配准转运及就位照片。筋条排布、周向重复数与底部受力板按影像估计。省略转运车、外部加载架和内部贮箱管路。',
+    features: ['两处贯穿孔', '可拆支臂', '底边接口环', '顶部纵筋'],
+    aliases: ['TT17 TT-17 Test Tank 17 Test Article 17 Starship Super Heavy Booster 18.1 B18.1 B181 Booster aft test tank 三代助推器尾段 试验罐17'],
+    source: 'https://nextspaceflight.com/starship/hardware/76/', sourceLabel: 'Next Spaceflight · B18.1 低温试验记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
