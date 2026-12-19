@@ -824,6 +824,16 @@ export const SPACECRAFT = [
     aliases: ['Mk 2 Starship Mk2 佛罗里达星舰 Cocoa Florida Mark 2 可可市'],
     source: 'https://www.teslarati.com/spacex-starship-mk2-prototype-florida-scrapped/', sourceLabel: 'Teslarati · Cocoa 工地照片',
   },
+  {
+    id: 'super-heavy-bn1', name: '超级重型 BN1 · 首次合拢', english: 'SUPER HEAVY BN1 / PATHFINDER',
+    configuration: '博卡奇卡高厂房 · 2021 年 3 月 18 日', height: 65.86, diameter: 9, lidRise: 5.12, liftPart: 'bn1-forward',
+    engines: '未装发动机', sizeLabel: '筒体高度 / 直径', sizeText: '约 65.9 m / 9 m',
+    description: '首个超级重型助推器用于验证生产和装配工艺。上、下两段在高厂房合拢，中间留有一圈浅色的连接带。下端四圈钢板有密集的点焊痕。',
+    detail: '参照 3 月 18 日的合拢照片、下半段吊装录像和早期封头特写。按 36 圈钢板估算筒高，保留空置底部。吊装视图把接缝拉开方便观察。背面、点焊间距、底部和被遮挡的封头按照片近似，未包含厂房及吊车。',
+    features: ['36 圈不锈钢筒体', '上段吊装示意', '裙段点焊与开口', '空置推力环'],
+    aliases: ['B1 BN1 Booster 1 Starship Super Heavy Booster 1 助推器1号 超级重型试验箭 首次合拢 制造验证件'],
+    source: 'https://www.teslarati.com/spacex-starship-first-super-heavy-booster-stacked/', sourceLabel: 'Teslarati · 首次合拢照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
