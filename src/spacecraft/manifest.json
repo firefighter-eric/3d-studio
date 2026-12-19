@@ -1202,5 +1202,19 @@
     "units": "metres",
     "sha256": "ffecdeb7d67c4913490a33d4422b7bc025ec8a51f67e330e1fcc2c9083fd987d",
     "builder": "Blender MCP"
+  },
+  "starship-edome": {
+    "bytes": 4361008,
+    "triangles": 574570,
+    "meshes": 745,
+    "hullTiles": 0,
+    "dimensions": [
+      11.176503468441956,
+      14.380000114440918,
+      9.552081421256968
+    ],
+    "units": "metres",
+    "sha256": "259bf4552066b4cd9c305ce63e0ec2a03aad2d14c53182235e0a00e9c44478e6",
+    "builder": "Blender MCP"
   }
 }

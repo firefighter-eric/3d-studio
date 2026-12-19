@@ -75,7 +75,7 @@ function RenderReady({ onReady, onSnapshot }: { onReady: () => void; onSnapshot?
   return null
 }
 
-export function StudioLights({ shadows = false, product = false, satellite = false }: { shadows?: boolean; product?: boolean; satellite?: boolean }) {
+export function StudioLights({ shadows = false, product = false, fill = 'warm' }: { shadows?: boolean; product?: boolean; fill?: 'warm' | 'satellite' | 'steel' }) {
   if (product) return <>
     <ambientLight intensity={0.34} />
     <hemisphereLight args={['#e8eef8', '#39424a', 1.2]} />
@@ -93,10 +93,14 @@ export function StudioLights({ shadows = false, product = false, satellite = fal
     <hemisphereLight args={['#dce7e8', '#29252a', shadows ? 0.8 : 1.5]} />
     <directionalLight position={shadows ? [8, 16, 6] : [5, 8, 6]} intensity={shadows ? 2.5 : 3.3} color="#fff0d7" castShadow={shadows} shadow-mapSize={[2048, 2048]} shadow-camera-left={-23} shadow-camera-right={23} shadow-camera-top={23} shadow-camera-bottom={-23} shadow-camera-far={65} shadow-bias={-0.0002} shadow-normalBias={0.035} />
     <directionalLight position={[-6, 3, -4]} intensity={shadows ? 0.8 : 3.7} color="#a6bdc9" />
-    {/* Neutral fill preserves the difference between white and dark nadir-facing antennas. */}
-    {satellite ? <directionalLight position={[-3.4, -7, 2.5]} intensity={3.24} color="#f3f7ff" />
+    {/* Avoid orange reflections on downward-facing antennas and the exposed steel end caps. */}
+    {fill !== 'warm' ? <directionalLight position={[-3.4, -7, 2.5]} intensity={fill === 'steel' ? 1.78 : 3.24} color="#f3f7ff" />
       : <directionalLight position={[4, -2, -3]} intensity={1.3} color="#e99859" />}
-    <Environment resolution={64} frames={1}>
+    <Environment key={fill} resolution={64} frames={1}>
+      {fill === 'steel' && <>
+        <Lightformer form="rect" intensity={1.78} position={[0, -6, -.8]} rotation={[-Math.PI / 2, 0, 0]} scale={[9, 8, 1]} />
+        <Lightformer form="rect" intensity={1.46} position={[-3.65, 0, -4]} rotation={[0, .74, 0]} scale={[3.7, 7.5, 1]} />
+      </>}
       <Lightformer form="rect" intensity={3.5} position={[-4, 3, 5]} scale={[3, 8, 1]} />
       <Lightformer form="rect" intensity={2} position={[5, 1, -3]} rotation={[0, Math.PI, 0]} scale={[3, 6, 1]} />
       <Lightformer form="rect" intensity={2} position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[6, 6, 1]} />
@@ -215,7 +219,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
     <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
       {product?.type === 'car' && <CarShadows floor={floorY} id={product.id} />}
-      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} satellite={satellite} />}
+      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} fill={satellite ? 'satellite' : id === 'starship-edome' ? 'steel' : 'warm'} />}
       {id === 'super-heavy-b2-1' && (view === 'engines' || view === 'coupling') &&
         <directionalLight position={[1.22, -6, 2.48]} intensity={3.8} color="#f6faff" />}
       {id === 'super-heavy-b7-1' && view === 'engines' &&

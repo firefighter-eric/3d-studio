@@ -229,6 +229,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '上盖'], ['legs', '束带'], ['fins', '吊耳'],
     ['tiles', '筒壁'], ['ring', '罐顶'], ['engines', '底部'], ['coupling', '底板'],
   ]
+  if (id === 'starship-edome') return [
+    ['full', '全貌'], ['upper', '上封头'], ['engines', '下封头'], ['coupling', '短管'],
+    ['fins', '斜撑'], ['legs', '支架'], ['ring', '圆盖'], ['tiles', '竖筋'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -928,6 +932,18 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'coupling') return frame([0, 0, 5.464], 29, -78, fullDistance(5.38, height, 1.936), 10.33)
     return frame([0, 0, separated ? 10.57 : 9.82], 14, 7,
       fullDistance(separated ? 12.768 : 20.984, height, 1.946), separated ? 19.302 : 26.857)
+  }
+  if (id === 'starship-edome') {
+    const frame = camera(14.38, width / height)
+    if (view === 'upper') return frame([0, 0, 13.102], 22, 55, fullDistance(8.104, height, 1.974), 17.453)
+    if (view === 'engines') return frame([0, 0, 6.239], -23, -58, fullDistance(8.495, height, 2.03), 17.991)
+    if (view === 'coupling') return frame([0, 0, 5.528], 33, -37, fullDistance(2.644, height), 4.936)
+    if (view === 'fins') return frame([5.052, .411, 3.63], 128, 1, fullDistance(5.618, height), 9.423)
+    if (view === 'legs') return frame([0, -2.341, 2.887], 25, -6, fullDistance(6.333, height), 16.973)
+    if (view === 'ring') return frame([-3.877, 2.322, 9.886], 226, 5, fullDistance(2.43, height), 5.091)
+    if (view === 'tiles') return frame([0, -4.539, 6.541], -27, -14, fullDistance(3.766, height), 6.842)
+    return frame([separated ? 0 : .433, 0, separated ? 9.719 : 7.173], 17, 7,
+      fullDistance(separated ? 10.008 : 15.011, height, 1.952), separated ? 18.26 : 21.377)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)

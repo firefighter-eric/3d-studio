@@ -1684,6 +1684,34 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, disk)
     return
   }
+  if (spec.id === 'starship-edome') {
+    assert.equal(control?.view, 'engines')
+    assert.equal(inspectionPoseForView(spec.id, 'engines'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'legs'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), false)
+    const stand = scene.getObjectByName('test-stand')!
+    assert.equal(stand.visible, true)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(stand.getObjectByName('edome-posts')!.children.length, 8)
+    assert.equal(stand.getObjectByName('edome-trusses')!.children.length, 8)
+    const tank = opened.getObjectByName('edome-tank')!
+    assert.equal(tank.getObjectByName('edome-stringers')!.children.length, 100)
+    const cover = new Box3().setFromObject(tank.getObjectByName('edome-cover')!, true).getCenter(new Vector3())
+    assert.ok(cover.x < -3 && cover.z < -1.9, 'The cover sits across the tank from the outrigger')
+    for (const name of ['edome-lower', 'edome-upper']) {
+      assert.equal(tank.getObjectByName(name + '-panels')!.children.length, 16)
+      const d = name === 'edome-lower' ? 1 : -1
+      const y = d === 1 ? 4 : 15
+      const hit = (x: number) => new Raycaster(new Vector3(x, y, 0), new Vector3(0, d, 0)).intersectObject(tank)[0].distance
+      assert.ok(hit(0) > hit(.11) + .42, 'The pipe mouth must have an open bore')
+      assert.ok(hit(1) + .75 < hit(3.8), 'Each dome should be convex')
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, tank)
+    assertFramed('engines', true, tank.getObjectByName('edome-lower')!)
+    assertFramed('coupling', true, tank.getObjectByName('edome-lower-pipe')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
