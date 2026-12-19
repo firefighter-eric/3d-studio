@@ -106,6 +106,7 @@ export const recipes = {
   'super-heavy-b18-3': ['struts', 'proof_tank', 'pierced', 'b18_stock', 'skirt', 'b183_truss', 'b183_socket', 'b183', 'truss_trial'],
   'starship-s39-1': ['struts', 'proof_tank', 'pierced', 'b18_stock', 'skirt', 's391', 's391_skin', 's391_press', 'v3_ship_aft'],
   'starship-s43-1': ['struts', 'proof_tank', 'pierced', 'b18_stock', 's431_nose', 's431_pez', 's431', 'header_trial'],
+  'starship-nc12': ['struts', 'pierced', 'nose_cage', 'nc12_base', 'nc12', 'first_nose_proof'],
 }
 
 export async function prepare(id, action = 'prepare') {

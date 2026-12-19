@@ -994,6 +994,16 @@ export const SPACECRAFT = [
     aliases: ['S43.1 S431 Ship 43.1 Starship 43.1 PEZ dispenser nose cone header tank structural test article 储箱试验 鼻锥与载荷舱试验件 三代船头试验'],
     source: 'https://nextspaceflight.com/starship/hardware/79/', sourceLabel: 'Next Spaceflight · S43.1 鼻锥与试验记录',
   },
+  {
+    id: 'starship-nc12', name: '星舰 NC12 · 鼻锥结构试验件', english: 'STARSHIP SN12 / NC12 NOSECONE',
+    configuration: '博卡奇卡 · 2021 年 5 月回运', height: 33.091, diameter: 9, removableStand: true,
+    sizeLabel: '含架估高 / 筒径', sizeText: '约 33.1 m / 9 m', engines: '未装发动机',
+    description: 'SN12 的鼻锥单独装入六柱试验笼。笼底用黑色交叉梁固定，中段有两组向外凸出的加载支座，上层以细拉索连接。隐藏试验笼可查看钝头、分片接缝和舱壁圆孔。',
+    detail: '以回运影像中的锥顶起伏和支架为准。高度、薄板曲面、背侧、液压装置及底座按影像估算。未还原内部管路、平板运输车和地面设施。',
+    features: ['六柱试验笼', '交叉拉索', '钝头鼻锥', '侧壁检查孔'],
+    aliases: ['NC12 NC-12 SN12 SN-12 Ship 12 Starship 12 nose cone cage test article nosecone jail 12 号鼻锥 星舰 12'],
+    source: 'https://nextspaceflight.com/starship/hardware/17/', sourceLabel: 'Next Spaceflight · SN12 鼻锥试验记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
