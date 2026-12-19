@@ -974,6 +974,16 @@ export const SPACECRAFT = [
     aliases: ['B18.3 B183 Starship Super Heavy Booster 18.3 hot stage ring truss booster forward test tank Block 3 三代助推器前段 热分离桁架试验罐'],
     source: 'https://nextspaceflight.com/starship/hardware/77/', sourceLabel: 'Next Spaceflight · B18.3 上段和试验记录',
   },
+  {
+    id: 'starship-s39-1', name: '星舰 S39.1 · 三代尾段试验罐', english: 'STARSHIP S39.1 / AFT TEST TANK',
+    configuration: '马西试验场 · 2025 年 12 月', height: 20.986, diameter: 9, removableStand: true, iceLayer: 's391-frost',
+    sizeLabel: '含架总高 / 筒径', sizeText: '约 21 m / 9 m', engines: '未装发动机',
+    description: '三代星舰尾段的地面试验件。蓝色加载架下方分布着 20 根拉杆，两圈疏密不同的加强筋之间覆着白霜。切换到裸罐可看侧孔、顶沿吊点和裙底支片。',
+    detail: '按试验和转运照片估算筒身高约 18.3 m。裸罐视图隐藏工装、临时软管和霜层。加载架、筋条、侧口、底部封板和背面附件按可见轮廓近似，省略地面管线与转运车。',
+    features: ['结霜与裸罐', '双层作业平台', '周向拉杆', '裙底三角支片'],
+    aliases: ['S39.1 S391 Ship 39.1 Ship 39 aft test tank Starship Block 3 V3 星舰三代尾段 低温加载架 三代星舰尾段试验罐'],
+    source: 'https://nextspaceflight.com/starship/hardware/72/', sourceLabel: 'Next Spaceflight · S39.1 试验记录与结霜实拍',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

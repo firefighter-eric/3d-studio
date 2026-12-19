@@ -14,6 +14,10 @@ export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): b
   if (id === 'dragon-polaris' && view === 'ring') return true
   if ((id === 'starlink-direct' || id === 'starlink-v2') && view === 'fins') return true
   if (id === 'starlink-tintin' && view === 'tiles') return true
+  if (id === 'starship-s39-1') {
+    if (view === 'upper' || view === 'legs' || view === 'fins') return false
+    if (view === 'mounts' || view === 'ring' || view === 'tiles' || view === 'engines') return true
+  }
   if (id === 'super-heavy-b18-1') {
     if (view === 'fins') return false
     if (view === 'ring') return true

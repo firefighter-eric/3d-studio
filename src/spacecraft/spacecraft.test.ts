@@ -2066,6 +2066,40 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, opened.getObjectByName('b183-common')!)
     return
   }
+  if (spec.id === 'starship-s39-1') {
+    assert.equal(control?.open, '查看裸罐')
+    for (const view of ['upper', 'legs', 'fins'] as const) assert.equal(inspectionPoseForView(spec.id, view), false)
+    for (const view of ['mounts', 'ring', 'tiles', 'engines'] as const) assert.equal(inspectionPoseForView(spec.id, view), true)
+    assert.equal(inspectionPoseForView(spec.id, 'full'), undefined)
+    for (const part of ['test-stand', 's391-frost', 'proof-equipment']) {
+      assert.equal(scene.getObjectByName(part)!.visible, true)
+      assert.equal(opened.getObjectByName(part)!.visible, false)
+    }
+    const tank = opened.getObjectByName('s391-tank')!
+    assert.equal(tank.visible, true)
+    for (const [name, count] of [['long-hats', 96], ['short-hats', 216], ['sill-webs', 160], ['links', 6]] as const) {
+      assert.equal(tank.getObjectByName('s391-' + name)!.children.length, count)
+    }
+    assert.equal(scene.getObjectByName('s391-ties')!.children.length, 20)
+    const forward = new Vector3(Math.sin(.933), 0, Math.cos(.933))
+    const side = new Vector3(forward.z, 0, -forward.x)
+    for (let j = 0; j < 24; j++) {
+      const t = Math.PI * j / 12
+      for (const r of [.256, .339]) {
+        const origin = forward.clone().multiplyScalar(5.413).setY(8.484 + Math.sin(t) * r)
+          .addScaledVector(side, Math.cos(t) * r)
+        const ray = new Raycaster(origin, forward.clone().negate(), 0, 1.51)
+        assert.equal(ray.intersectObject(tank).length > 0, r > .3)
+        assert.ok(ray.intersectObject(scene.getObjectByName('s391-frost')!).length)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, tank)
+    assertFramed('upper', false, scene.getObjectByName('s391-platform')!)
+    assertFramed('mounts', true, tank.getObjectByName('s391-coaming')!)
+    assertFramed('ring', true, tank.getObjectByName('s391-links-1')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
