@@ -2178,6 +2178,42 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('legs', false, cage.getObjectByName('nc12-ram')!)
     return
   }
+  if (spec.id === 'starship-nc31') {
+    const rig = scene.getObjectByName('test-stand')!
+    const cone = opened.getObjectByName('nc31-body')!
+    assert.equal(rig.visible, true)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(cone.visible, true)
+    assert.equal(rig.getObjectByName('nc31-pillars')!.children.length, 6)
+    assert.equal(rig.getObjectByName('nc31-load-arms')!.children.length, 2)
+    assert.equal(rig.getObjectByName('nc31-mast-bays')!.children.length, 23)
+    assert.equal(cone.getObjectByName('nc31-lifting-eyes')!.children.length, 6)
+    for (const view of ['upper', 'legs', 'fins', 'ring'] as const) assert.equal(inspectionPoseForView(spec.id, view), false)
+    for (const view of ['engines', 'mounts', 'tiles'] as const) assert.equal(inspectionPoseForView(spec.id, view), true)
+    assert.equal(inspectionPoseForView(spec.id, 'full'), undefined)
+    const intoPort = new Vector3(-1, 0, 0)
+    for (let i = 0; i < 32; i++) {
+      const t = Math.PI * i / 16
+      for (const scale of [.876, 1.132]) {
+        const x = Math.cos(t) * scale
+        const y = Math.sin(t) * scale
+        // The cap aperture follows the local slope. The lower cut-out
+        // has a straight centre and two semicircular ends.
+        const high = new Vector3(2.167, 19.501 + .233 * y, .268 * x)
+        const low = new Vector3(5.391, 5.871 + .213 * y + Math.sign(y) * .232, .213 * x)
+        for (const origin of [high, low]) {
+          const hits = new Raycaster(origin, intoPort, 0, 1.768).intersectObject(cone)
+          assert.equal(hits.length > 0, scale > 1)
+        }
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, cone)
+    assertFramed('engines', true, cone.getObjectByName('nc31-cap')!, cone.getObjectByName('nc31-lid')!)
+    assertFramed('tiles', true, cone.getObjectByName('nc31-lifting-eyes-3')!)
+    assertFramed('upper', false, rig.getObjectByName('nc-load-ring')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
