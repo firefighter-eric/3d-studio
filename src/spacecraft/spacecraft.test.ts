@@ -1758,6 +1758,33 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', false, aft.getObjectByName('tt14-bottom')!)
     return
   }
+  if (spec.id === 'super-heavy-b6-1') {
+    assert.equal(control?.view, 'full')
+    const base = scene.getObjectByName('b61-common')!
+    const forward = scene.getObjectByName('b61-forward')!
+    const lifted = opened.getObjectByName('b61-forward')!
+    assert.equal(base.getObjectByName('b61-bottom-ribs')!.children.length, 102)
+    assert.equal(forward.getObjectByName('b61-upper-ribs')!.children.length, 90)
+    assert.equal(forward.getObjectByName('b61-port-rings')!.children.length, 4)
+    assert.ok(Math.abs(lifted.position.y - forward.position.y - spec.lidRise) < .001)
+    assert.ok(new Box3().setFromObject(lifted, true).min.y > new Box3().setFromObject(base, true).max.y + 2.53)
+    assert.deepEqual(new Box3().setFromObject(base, true), new Box3().setFromObject(opened.getObjectByName('b61-common')!, true))
+    // Four opposed holes clear the forward barrel. The lower opening faces the wall across the cavity.
+    for (const [yaw, height, r] of [[-60, 11.782, .52], [0, 11.782, .52], [120, 11.782, .52], [180, 11.782, .52], [12.8, 6.377, .341]]) {
+      const a = yaw * Math.PI / 180
+      const direction = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+      for (const offset of [-r - .064, 0, r + .064]) {
+        const origin = direction.clone().multiplyScalar(-5.5).setY(height + offset)
+        const hit = new Raycaster(origin, direction).intersectObject(scene)[0]
+        if (offset) assert.ok(hit && hit.distance < 1.04)
+        else assert.ok(!hit || hit.distance > 9.85)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', true, base.getObjectByName('b61-lower-head')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

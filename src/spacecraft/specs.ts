@@ -884,6 +884,16 @@ export const SPACECRAFT = [
     aliases: ['EDOME 2 EDOME2 Test Tank 14 TT14 Starship elliptical dome 第二代椭圆封头试验罐'],
     source: 'https://ringwatchers.com/article/another-edome-tank', sourceLabel: 'Ringwatchers · TT14 装配照片',
   },
+  {
+    id: 'super-heavy-b6-1', name: '超级重型 B6.1 · 级间段试验罐', english: 'SUPER HEAVY B6.1 / INTERSTAGE TEST',
+    configuration: '博卡奇卡 · 2021 年 12 月合拢', height: 12.8, diameter: 9, lidRise: 2.934, liftPart: 'b61-forward',
+    sizeLabel: '筒体高度 / 罐径', sizeText: '约 12.8 m / 9 m', engines: '未装发动机',
+    description: 'B6 的前封头段和共底段在厂房外合拢。上段有四个大圆孔，长短不同的加强筋绕开孔沿。吊起上段可看到内壁和定位片。',
+    detail: '按 2021 年 12 月吊装影像重建，保留共底段侧口敞开的状态。高度、竖筋数量、看不到的内表面和吊装间隙为估算。后期级间段试验加装的星舰裙段与压盖未装入。',
+    features: ['上三圈与下四圈', '四处贯通圆孔', '共底段侧口', '可吊起前封头段'],
+    aliases: ['B6.1 B61 Booster 6.1 B6 Tank Starship Super Heavy common dome test tank 六号助推器试验罐'],
+    source: 'https://ringwatchers.com/article/incomplete-starship-vehicles', sourceLabel: 'Ringwatchers · Booster 6 吊装',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
