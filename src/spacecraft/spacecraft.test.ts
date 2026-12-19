@@ -1712,6 +1712,52 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('coupling', true, tank.getObjectByName('edome-lower-pipe')!)
     return
   }
+  if (spec.id === 'starship-edome-2') {
+    assert.equal(control?.view, 'full')
+    const aft = scene.getObjectByName('tt14-aft')!
+    const upper = scene.getObjectByName('tt14-forward')!
+    const lifted = opened.getObjectByName('tt14-forward')!
+    assert.equal(aft.getObjectByName('tt14-stringers')!.children.length, 100)
+    assert.equal(aft.getObjectByName('tt14-low-rails')!.children.length, 24)
+    assert.equal(upper.getObjectByName('tt14-high-rails')!.children.length, 24)
+    const top = new Box3().setFromObject(aft, true).max.y
+    assert.ok(Math.abs(top - new Box3().setFromObject(upper, true).min.y) < .04)
+    assert.ok(Math.abs(lifted.position.y - upper.position.y - spec.lidRise) < .001)
+    assert.equal(top, new Box3().setFromObject(opened.getObjectByName('tt14-aft')!, true).max.y)
+    // Patches around the six cutouts should reflect as part of the cylinder.
+    let sheets = 0
+    for (const key of ['tt14-low-stock', 'tt14-upper-stock']) scene.getObjectByName(key)!.traverse(mesh => {
+      if (!(mesh instanceof Mesh) || !/^tt14-(bright|cold|finish|inner)$/.test(mesh.material.name)) return
+      sheets++
+      const side = mesh.material.name === 'tt14-inner' ? -1 : 1
+      const { position, normal } = mesh.geometry.attributes
+      for (let i = 0; i < position.count; i++) {
+        const x = position.getX(i), z = position.getZ(i)
+        const dot = side * (x * normal.getX(i) + z * normal.getZ(i)) / Math.hypot(x, z)
+        assert.ok(dot > .99999, 'Avoid a faceted highlight across the curved port surround')
+      }
+    })
+    assert.equal(sheets, 7)
+    // Each opening is cut through the inner and outer sheet, including the four tapered slots.
+    for (const [angle, y, side] of [[0, 4.57, .532], [-90, 6.4, .115],
+      ...[45, 135, 225, 315].map(a => [a, 8.535, .124])]) {
+      const a = angle * Math.PI/180
+      const direction = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+      const depth = (dx: number) => {
+        const origin = direction.clone().multiplyScalar(-5.1).setY(y)
+        origin.x += dx * Math.cos(a)
+        origin.z -= dx * Math.sin(a)
+        return new Raycaster(origin, direction).intersectObject(scene)[0]?.distance ?? Infinity
+      }
+      const shell = 5.1 - Math.sqrt(4.5 ** 2 - side ** 2)
+      assert.ok(depth(0) > .75, 'Check the clear throat at ' + angle)
+      for (const x of [-side, side]) assert.ok(Math.abs(depth(x) - shell) < .009)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', false, aft.getObjectByName('tt14-bottom')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

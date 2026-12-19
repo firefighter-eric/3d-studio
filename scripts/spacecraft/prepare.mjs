@@ -94,6 +94,7 @@ export const recipes = {
   'super-heavy-b2-1': ['struts', 'proof_tank', 'b21_fixture', 'b21', 'hybrid_booster'],
   'super-heavy-b7-1': ['struts', 'proof_tank', 'b21_fixture', 'b71_cap', 'b71', 'compression_article'],
   'starship-edome': ['struts', 'proof_tank', 'elliptical', 'edome_frame', 'edome', 'edome'],
+  'starship-edome-2': ['struts', 'elliptical', 'proof_tank', 'tt14_skin', 'tt14', 'test_tank_14'],
 }
 
 export async function prepare(id, action = 'prepare') {

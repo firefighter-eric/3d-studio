@@ -219,7 +219,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
     <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
       {product?.type === 'car' && <CarShadows floor={floorY} id={product.id} />}
-      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} fill={satellite ? 'satellite' : id === 'starship-edome' ? 'steel' : 'warm'} />}
+      {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} fill={satellite ? 'satellite' : (id === 'starship-edome' || id === 'starship-edome-2') ? 'steel' : 'warm'} />}
       {id === 'super-heavy-b2-1' && (view === 'engines' || view === 'coupling') &&
         <directionalLight position={[1.22, -6, 2.48]} intensity={3.8} color="#f6faff" />}
       {id === 'super-heavy-b7-1' && view === 'engines' &&

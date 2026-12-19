@@ -116,10 +116,14 @@ export const libraryModels = assets.map(describeModel).sort((a, b) => {
 })
 export const libraryModelById = Object.fromEntries(libraryModels.map(model => [model.id, model])) as Record<AssetId, LibraryModel>
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '')
+// Keep the full tank number, even when the query uses a hyphen or a number sign.
+const tankNames = (value: string) => value
+  .replace(/\b(tt|tank|edome)[\s#-]+(?=\d+\b)/giu, '$1')
+  .replace(/\btest-?(?=tank\d+\b)/giu, 'test ')
 const searchIndex = new Map(libraryModels.map(model => {
   const fields = [model.name, model.id, model.english, model.description, brandAliases[model.brand], MODEL_TYPES[model.type], typeAliases[model.type], ...model.aliases]
   // Keep IFT-1 distinct from IFT-12, and SN1 from SN10 and SN11.
-  const text = fields.join(' ').normalize('NFKC').toLocaleLowerCase()
+  const text = tankNames(fields.join(' ').normalize('NFKC').toLocaleLowerCase())
     .replace(/\b(ift|sn|mk|bn|b)[\s-]+(?=\d)/gu, '$1')
     // SN7, SN7.1, SN7.2, B2.1 and BN2.1 are distinct test articles. Index the decimal and the ID as one word.
     .replace(/\b((?:sn|bn?)\d+)[.-](\d+)\b/gu, '$1$2')
@@ -141,13 +145,11 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   const family = compact === 'falconheavy' || /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact)
   const falconX = /^(falcon|猎鹰)x$/.exec(compact)
   const terms = serial ? [serial[1]] : falconX ? [falconX[1], 'x'] : family ? [compact]
-    : state.query.trim().replace(/\b(ift|sn|mk|bn|b)[\s-]+(?=\d)/giu, '$1')
+    : tankNames(state.query.trim().normalize('NFKC')).replace(/\b(ift|sn|mk|bn|b)[\s-]+(?=\d)/giu, '$1')
       // A decimal generation such as Starlink 3.0 would otherwise also match satellite 1130.
       .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
       // The first Mobile satellite also carries a V2 Mini platform alias.
       .replace(/\b(mobile|d[2t]c|direct[\s-]*to[\s-]*cell)[\s-]+(?=v[12]\b)/giu, '$1')
-      // A free-standing tank number also matches the suffix of SN7.1 or SN7.2.
-      .replace(/\btank[\s#-]+(?=[12]\b)/giu, 'tank')
       // Keep the Dragon generation attached so years like 2011 do not match.
       .replace(/\bdragon[\s-]+(?=v?[12]\b)/giu, 'dragon').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
@@ -156,7 +158,7 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
     // A single-digit booster number is a complete serial at SpaceX. Keep NVIDIA B3 prefix searches.
-    && terms.every(term => (/^(?:[a-z]|ft|dragonv?[12]|(?:s|sn|ift)\d+)$/.test(term)
+    && terms.every(term => (/^(?:[a-z]|ft|dragonv?[12]|(?:s|sn|ift|tt|tank|edome)\d+)$/.test(term)
       || (model.brand === 'spacex' && /^b\d$/.test(term)))
       ? searchIndex.get(model.id)!.words.has(term)
       : searchIndex.get(model.id)!.compact.some(field => field.includes(term)))
