@@ -205,7 +205,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
   const spacecraft = isSpacecraftId(id)
   const craft = spacecraft ? spacecraftSpec(id) : null
   const satellite = !!craft && 'kind' in craft && craft.kind === 'satellite'
-  const steelFill = id === 'starship-edome' || id === 'starship-edome-2' || id === 'super-heavy-b6-1' || id === 'starship-s24-1' || id === 'starship-s26-1' || id === 'starship-s24-2' || id === 'starship-hot-stage-test' || id === 'super-heavy-b14-1' || id === 'starship-tt16' || id === 'super-heavy-b18-1' || id === 'super-heavy-b18-3' || id === 'starship-s39-1' || id === 'starship-s43-1' || id === 'starship-nc12'
+  const steelFill = id === 'starship-edome' || id === 'starship-edome-2' || id === 'super-heavy-b6-1' || id === 'starship-s24-1' || id === 'starship-s26-1' || id === 'starship-s24-2' || id === 'starship-hot-stage-test' || id === 'super-heavy-b14-1' || id === 'starship-tt16' || id === 'super-heavy-b18-1' || id === 'super-heavy-b18-3' || id === 'starship-s39-1' || id === 'starship-s43-1' || id === 'starship-nc12' || id === 'starship-nc31'
   const apple = isAppleProductId(id)
   const nvidia = isNvidiaProductId(id)
   const gameConsole = isConsoleProductId(id)

@@ -1004,6 +1004,16 @@ export const SPACECRAFT = [
     aliases: ['NC12 NC-12 SN12 SN-12 Ship 12 Starship 12 nose cone cage test article nosecone jail 12 号鼻锥 星舰 12'],
     source: 'https://nextspaceflight.com/starship/hardware/17/', sourceLabel: 'Next Spaceflight · SN12 鼻锥试验记录',
   },
+  {
+    id: 'starship-nc31', name: '星舰 NC31 · 短筒鼻锥试验件', english: 'STARSHIP NC31 / NOSE STRUCTURE TEST',
+    configuration: '马西试验场 · 2023 年 3 月', height: 21.896, diameter: 9, removableStand: true,
+    sizeLabel: '含架估高 / 筒径', sizeText: '约 21.9 m / 9 m', engines: '未装发动机',
+    description: '短筒上的鼻锥带一顶黑色试验帽，侧面有一处开孔。两排外伸框架围住试验件，两侧支座连到筒壁。隐藏试验笼可以查看试验帽、锥面吊耳和筒壁上的长圆孔。',
+    detail: 'NC31 是单独试验的鼻锥。筒径沿用 9 m，含侧面桁架的总高、试验帽曲面、开口、底座和外接装置位置根据装配及试验场影像估算。省略运输车、地面设施和工装内部结构。',
+    features: ['短筒鼻锥', '黑色试验帽', '长圆孔', '两层加载笼'],
+    aliases: ['NC31 NC-31 Nose cone test article 31 nosecone jail Massey 鼻锥31号 短筒鼻锥试验件 三十一号鼻锥'],
+    source: 'https://www.youtube.com/watch?v=kiU7wTSuvxw&t=688s', sourceLabel: 'NASASpaceflight · 马西试验场 NC31',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
