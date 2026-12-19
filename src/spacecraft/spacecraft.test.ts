@@ -2023,6 +2023,49 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('upper', false, shell.getObjectByName('tt17-forward')!)
     return
   }
+  if (spec.id === 'super-heavy-b18-3') {
+    const top = scene.getObjectByName('b183-upper')!
+    const bottom = scene.getObjectByName('b183-bottom')!
+    const raised = opened.getObjectByName('b183-upper')!
+    const rim = top.getObjectByName('b183-truss')!
+    assert.equal(rim.getObjectByName('b183-pairs')!.children.length, 20)
+    assert.equal(rim.getObjectByName('b183-web')!.children.length, 20)
+    assert.equal(bottom.getObjectByName('b183-belt')!.children.length, 96)
+    assert.ok(bottom.getObjectByName('b183-common'))
+    assert.ok(Math.abs(new Box3().setFromObject(bottom, true).max.y - 9.291) < .001)
+    assert.ok(new Box3().setFromObject(raised, true).min.y > 9.291 + spec.lidRise - .001)
+    assert.ok(Math.abs(raised.position.y - top.position.y - spec.lidRise) < 1e-5)
+    assert.deepEqual(new Box3().setFromObject(bottom, true),
+      new Box3().setFromObject(opened.getObjectByName('b183-bottom')!, true))
+    // Sample the open centre and both tubes of every V. Do not include
+    // the dome behind the open frame when checking the line of sight.
+    for (let i = 0; i < 20; i++) {
+      for (const t of [-.079, 0, .079]) {
+        const a = i * Math.PI / 10 + t
+        const radial = new Vector3(Math.sin(a), 0, Math.cos(a))
+        const origin = radial.clone().multiplyScalar(5.37).setY(19.82)
+        const hits = new Raycaster(origin, radial.negate(), 0, 1.45).intersectObject(rim)
+        assert.equal(hits.length > 0, t !== 0)
+      }
+    }
+    for (let i = 0; i < 20; i++) {
+      for (const radius of [.363, .629]) {
+        const p = new Vector3(radius * Math.cos(i * Math.PI / 10), 14.778 + radius * Math.sin(i * Math.PI / 10), 5.5)
+        const ray = new Raycaster(p, new Vector3(0, 0, -1))
+        const hit = ray.intersectObject(top)[0]
+        assert.ok(hit)
+        if (radius < .5) assert.ok(hit.distance > 1.18 && hit.distance < 1.739)
+        else assert.ok(hit.distance < 1.086)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('upper', false, rim)
+    assertFramed('fins', false, rim.getObjectByName('b183-pairs-1')!)
+    assertFramed('mounts', true, raised.getObjectByName('b183-fin-well')!)
+    assertFramed('coupling', true, opened.getObjectByName('b183-common')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
