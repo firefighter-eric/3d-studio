@@ -6,9 +6,28 @@ export const BFR_GAP = { 'bfr-2017': 62, 'bfr-2018': 82 } as const
 
 type Control = { open: string; close: string; view: SpacecraftView }
 
+/** Only change the current pose when the selected detail would be hidden. */
+export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): boolean | undefined {
+  if (view === 'coupling') return true
+  if (id === 'starlink-direct' && view === 'stowed') return false
+  if (id === 'starlink-darksat' && view === 'ring') return false
+  if (id === 'dragon-polaris' && view === 'ring') return true
+  if ((id === 'starlink-direct' || id === 'starlink-v2') && view === 'fins') return true
+  if (id === 'starlink-tintin' && view === 'tiles') return true
+  if (id === 'super-heavy-bn2-1' || id === 'super-heavy-b2-1' || id === 'super-heavy-b7-1') {
+    if (view === 'legs' || view === 'fins') return false
+    if (id === 'super-heavy-b2-1' && view === 'engines') return true
+    if (id === 'super-heavy-b7-1') {
+      if (view === 'upper') return false
+      if (view === 'tiles' || view === 'ring' || view === 'engines') return true
+    }
+  }
+}
+
 export function inspectionControl(id: SpacecraftId): Control | null {
   if ('fixed' in spacecraftSpec(id)) return null
   if (id === 'starship-mk2') return { open: '对齐三段', close: '恢复分放', view: 'full' }
+  if (id === 'super-heavy-b7-1') return { open: '拆下工装', close: '装回工装', view: 'full' }
   if ('lidRise' in spacecraftSpec(id)) return { open: '查看吊装', close: '合拢罐体', view: 'full' }
   if ('iceLayer' in spacecraftSpec(id)) return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('serviceCover' in spacecraftSpec(id)) return { open: '拆下支架和盖板', close: '装回支架和盖板', view: 'full' }

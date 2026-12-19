@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { applyInspectionPose, inspectionControl } from './assemblies'
+import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT } from './specs'
 import manifest from './manifest.json'
 import { assetById, createInstances } from '../data/catalog'
@@ -1647,6 +1647,41 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', true, barrel)
     assertFramed('engines', true, barrel.getObjectByName('b21-underbody')!)
     assertFramed('coupling', true, seats.children[0])
+    return
+  }
+  if (spec.id === 'super-heavy-b7-1') {
+    assert.equal(control?.view, 'full')
+    const stand = scene.getObjectByName('test-stand')!
+    assert.equal(stand.visible, true)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    for (const view of ['tiles', 'ring', 'engines', 'coupling'] as const) {
+      assert.equal(inspectionPoseForView(spec.id, view), true)
+    }
+    for (const view of ['legs', 'fins', 'upper'] as const) {
+      assert.equal(inspectionPoseForView(spec.id, view), false)
+    }
+    assert.equal(inspectionPoseForView(spec.id, 'full'), undefined)
+    assert.equal(stand.getObjectByName('b71-suspensions')!.children.length, 20)
+    assert.equal(stand.getObjectByName('b71-walkways')!.children.length, 20)
+    assert.equal(stand.getObjectByName('b21-cylinders')!.children.length, 20)
+    const barrel = opened.getObjectByName('b71-article')!
+    assert.equal(barrel.getObjectByName('b71-top-ribs')!.children.length, 96)
+    assert.equal(barrel.getObjectByName('b71-low-ribs')!.children.length, 100)
+    const disk = barrel.getObjectByName('b71-face')!
+    const holes = [disk.getObjectByName('b71-inner')!, disk.getObjectByName('b71-perimeter')!]
+    assert.deepEqual(holes.map(group => group.children.length), [3, 10])
+    const cap = stand.getObjectByName('b71-cap')!
+    const lower = new Box3().setFromObject(cap, true).min.y
+    assert.ok(Math.abs(lower - 15.059) < .04)
+    for (const group of holes) for (const seat of group.children) {
+      const hole = seat.localToWorld(new Vector3(0, -1, .084))
+      const hits = new Raycaster(hole, new Vector3(0, 1, 0)).intersectObject(barrel)
+      assert.ok(hits[0].distance > .966 && hits[0].distance < 1.28)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, barrel)
+    assertFramed('engines', true, barrel.getObjectByName('b71-rear')!)
+    assertFramed('coupling', true, disk)
     return
   }
   if (spec.id === 'starship-hls') {

@@ -6,7 +6,7 @@ import { ModelCanvas, WorldCanvas } from '../components/StudioCanvas'
 import type { PhoneView, ViewActions } from '../components/StudioCanvas'
 import { BackButton, InteractionHint, ModelSearch, SelectionButton, ViewToolbar } from '../components/Interface'
 import { isCarId,carSpec } from '../racing/cars'
-import { inspectionControl } from '../spacecraft/assemblies'
+import { inspectionControl, inspectionPoseForView } from '../spacecraft/assemblies'
 import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
 import { inspectionViews } from '../spacecraft/views'
 import type { SpacecraftView } from '../spacecraft/specs'
@@ -75,14 +75,8 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
         </div>}
         {spacecraft && <div className="model-view-options" role="group" aria-label="航天模型观察位置">{inspectionViews(spacecraft.id).map(([value, label]) => <button key={value} aria-pressed={view === value} onClick={() => {
           setAutoRotate(false)
-          if (spacecraft.id === 'starlink-direct' && value === 'stowed') setSeparated(false)
-          if (spacecraft.id === 'starlink-darksat' && value === 'ring') setSeparated(false)
-          if ((spacecraft.id === 'super-heavy-bn2-1' || spacecraft.id === 'super-heavy-b2-1')
-              && (value === 'legs' || value === 'fins')) setSeparated(false)
-          if (value === 'coupling' || (spacecraft.id === 'super-heavy-b2-1' && value === 'engines')
-              || (spacecraft.id === 'dragon-polaris' && value === 'ring')
-              || ((spacecraft.id === 'starlink-direct' || spacecraft.id === 'starlink-v2') && value === 'fins')
-              || (spacecraft.id === 'starlink-tintin' && value === 'tiles')) setSeparated(true)
+          const pose = inspectionPoseForView(spacecraft.id, value)
+          if (pose !== undefined) setSeparated(pose)
           setView(value)
         }}>{label}</button>)}</div>}
         {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}

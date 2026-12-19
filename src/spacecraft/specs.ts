@@ -854,6 +854,16 @@ export const SPACECRAFT = [
     aliases: ['Super Heavy B2.1 B21 hybrid test tank December 2021 混合试验贮箱 超级重型 船底封头'],
     source: 'https://www.youtube.com/watch?v=TdoHQc2mWk0', sourceLabel: 'NASASpaceflight · B2.1 转运',
   },
+  {
+    id: 'super-heavy-b7-1', name: '超级重型 B7.1 · 结构试验罐', english: 'SUPER HEAVY B7.1 / STRUCTURAL TEST',
+    configuration: '博卡奇卡 · 2022 年 7 月', height: 19.82, diameter: 9, removableStand: true,
+    sizeLabel: '含工装高度 / 罐径', sizeText: '约 19.8 m / 9 m', engines: '未装发动机',
+    description: '外侧成对的深色束带从上盖垂到橙色吊耳。上段由三圈钢板组成，下段有四圈较短的钢板，竖筋沿上下边缘排列。',
+    detail: '按七月试验照片重建，隐藏工装后可看罐顶与底板。黑色上盖、横向白罐、束带和环形台架都属于地面工装。高度、筋条数量和背面是影像估算。底板参考同代助推器，孔位和封盖仅示意。',
+    features: ['两段七圈钢板', '成对束带', '可拆上盖与台架', '底板与十三处安装位'],
+    aliases: ['B7.1 B71 Booster7.1 Starship structural test tank Can Crusher 压缩试验罐 超级重型 2022'],
+    source: 'https://www.teslarati.com/spacex-super-heavy-tank-survives-crush-testing/', sourceLabel: 'Teslarati · 七月试验前后',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
