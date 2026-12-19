@@ -2100,6 +2100,50 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('ring', true, tank.getObjectByName('s391-links-1')!)
     return
   }
+  if (spec.id === 'starship-s43-1') {
+    const upper = scene.getObjectByName('s431-upper')!
+    const lower = scene.getObjectByName('s431-base')!
+    const lifted = opened.getObjectByName('s431-upper')!
+    assert.equal(lower.getObjectByName('s431-short-hats')!.children.length, 216)
+    assert.equal(lower.getObjectByName('s431-foot-hats')!.children.length, 96)
+    assert.equal(lower.getObjectByName('s431-rollers')!.children.length, 28)
+    assert.equal(upper.getObjectByName('s431-nose-straps')!.children.length, 3)
+    for (const side of ['left', 'right']) {
+      const pin = upper.getObjectByName('s431-pin-' + side)!
+      assert.equal(pin.children.find(part => part.children.length > 0)!.children.length, 22)
+    }
+    assert.ok(Math.abs(lifted.position.y - upper.position.y - spec.lidRise) < 1e-5)
+    assert.deepEqual(new Box3().setFromObject(lower, true),
+      new Box3().setFromObject(opened.getObjectByName('s431-base')!, true))
+    assert.equal(inspectionPoseForView(spec.id, 'coupling'), true)
+    // Probe both sides of the lips at the nose and at the lower barrel.
+    for (const [y, depth, inside, outside] of [[18.086, 4.388, .19, .268], [8.273, 5.4, .26, .336]]) {
+      for (let j = 0; j < 24; j++) {
+        const t = Math.PI * j / 12
+        for (const r of [inside, outside]) {
+          const start = new Vector3(r * Math.cos(t), y + r * Math.sin(t), depth)
+          const hits = new Raycaster(start, new Vector3(0, 0, -1), 0, 1.62).intersectObject(upper)
+          assert.equal(hits.length > 0, r === outside)
+        }
+      }
+    }
+    for (let j = 0; j < 32; j++) {
+      const a = (j / 31 - .5) * 1.74
+      for (const offset of [-.52, 0, .52]) {
+        const radial = new Vector3(Math.sin(a), 0, Math.cos(a))
+        const start = radial.clone().multiplyScalar(5.366).setY(9.414 + offset)
+        const hits = new Raycaster(start, radial.negate(), 0, 1.45).intersectObject(upper)
+        assert.equal(hits.length > 0, offset !== 0)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('tiles', false, upper.getObjectByName('s431-pin-right')!)
+    assertFramed('mounts', false, upper.getObjectByName('s431-header-flange')!)
+    assertFramed('mounts', true, lifted.getObjectByName('s431-header-flange')!)
+    assertFramed('coupling', true, opened.getObjectByName('s431-rollers')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -277,6 +277,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '加载架'], ['legs', '拉杆'], ['fins', '霜线'],
     ['mounts', '侧孔'], ['tiles', '加强带'], ['ring', '吊点'], ['engines', '裙底'],
   ]
+  if (id === 'starship-s43-1') return [
+    ['full', '全貌'], ['upper', '锥顶吊耳'], ['mounts', '鼻锥侧孔'], ['tiles', '捕获销'],
+    ['fins', '载荷出口'], ['legs', '舱壁圆孔'], ['ring', '加强带'], ['engines', '舱底'], ['coupling', '分配器'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -1134,6 +1138,21 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'engines') return frame([0, 0, 1.189], -36, -57, fullDistance(10.378, height, 2.147), 19.876)
     return frame([0, 0, separated ? 9.832 : 10.536], separated ? 26 : -67, separated ? 4 : 5,
       fullDistance(separated ? 20.592 : 22.514, height, 1.946), 22.736)
+  }
+  if (id === 'starship-s43-1') {
+    const spec = spacecraftSpec(id)
+    const frame = camera(spec.height, width / height)
+    const rise = separated && 'lidRise' in spec ? spec.lidRise : 0
+    if (view === 'upper') return frame([-.14, -1.03, 22.548 + rise], 31, 9, fullDistance(3.979, height), 6.051)
+    if (view === 'mounts') return frame([0, -3.423, 17.602 + rise], -22, 12, fullDistance(3.188, height), 5.422)
+    if (view === 'tiles') return frame([4.611, 0, 11.224 + rise], 66, 11, fullDistance(1.719, height), 3.117)
+    if (view === 'fins') return frame([0, -3.417, 9.4 + rise], 14, 5, fullDistance(6.576, height), 13.538)
+    if (view === 'legs') return frame([0, -4.358, 8.265 + rise], 26, 7, fullDistance(2.425, height), 4.822)
+    if (view === 'ring') return frame([-1.363, -4.375, 4.197], -39, 4, fullDistance(2.881, height), 5.398)
+    if (view === 'engines') return frame([0, 0, 1.508], -26, -55, fullDistance(11.815, height), 20.671)
+    if (view === 'coupling') return frame([0, 0, 9.441], -24, 17, fullDistance(10.923, height, 1.916), 18.57)
+    return frame([0, 0, 11.854 + rise / 2], separated ? -33 : 24, 5,
+      fullDistance(spec.height + rise + 1.487, height, 1.939), 22.16)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
