@@ -108,6 +108,7 @@ export const recipes = {
   'starship-s43-1': ['struts', 'proof_tank', 'pierced', 'b18_stock', 's431_nose', 's431_pez', 's431', 'header_trial'],
   'starship-nc12': ['struts', 'pierced', 'nose_cage', 'nc12_base', 'nc12', 'first_nose_proof'],
   'starship-nc31': ['struts', 'pierced', 'nose_cage', 'nc12_base', 'nc31_cap', 'nc31', 'nc31_cage', 'second_nose_proof'],
+  'super-heavy-landing-tank': ['struts', 'nose_cage', 'landing_tank', 'tt20_instruments', 'tt20_fixture', 'landing_tank_trial'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -120,7 +121,7 @@ export async function prepare(id, action = 'prepare') {
   // Ship only the shared helpers used by the recipe to Blender MCP.
   // Standalone Dragon models have their own jets. Only the abort stack
   // includes a Falcon carrier and requires the shared engine array.
-  // The nose proof fixtures need neither launch markings nor engines.
+  // The six-post test rigs need neither launch markings nor engines.
   const needsLaunchParts = spec.kind !== 'satellite' && !recipe.includes('nose_cage')
   const launchParts = !needsLaunchParts || recipe.includes('simulator') ? [] : ['marks']
   if (needsLaunchParts && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {

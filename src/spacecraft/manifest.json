@@ -1412,5 +1412,19 @@
     "units": "metres",
     "sha256": "be865bee6f328c1df2bcc67f6f59c6810ad82a60430fee7165b159b819677959",
     "builder": "Blender MCP"
+  },
+  "super-heavy-landing-tank": {
+    "bytes": 8018304,
+    "triangles": 508903,
+    "meshes": 381,
+    "hullTiles": 0,
+    "dimensions": [
+      19.41100201442861,
+      15.923998832702637,
+      17.220015658585506
+    ],
+    "units": "metres",
+    "sha256": "1ee13b26024f43e053cc0abbef96fe3164bcc538c460f7829973ffdacfabe59e",
+    "builder": "Blender MCP"
   }
 }
