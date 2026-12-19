@@ -924,6 +924,16 @@ export const SPACECRAFT = [
     aliases: ['S24.2 S242 Starship 24.2 Ship 24.2 PEZ dispenser payload bay test article 载荷舱试验件 卫星分配器'],
     source: 'https://ringwatchers.com/article/test-tank-24-2', sourceLabel: 'Ringwatchers · S24.2 分段与装配',
   },
+  {
+    id: 'starship-hot-stage-test', name: '星舰 · 热分离环载荷试验件', english: 'HOT STAGE LOAD HEAD',
+    configuration: '马西试验场 · 2023 年 8 月', height: 8.913, diameter: 9, lidRise: 5.74, liftPart: 'hsr-skirt',
+    sizeLabel: '总高 / 筒径', sizeText: '约 8.9 m / 9 m', engines: '未装发动机',
+    description: '助推器前段、通风环与加固尾裙组成地面试验件。选择「分开三段」，观察通风孔边角、夹具配合面和前封头。',
+    detail: '按现场照片还原试验环的六组通风孔，省略外部加载机、绳索与运输台。孔口、竖筋、栅翼模拟件及内侧接口尺寸为影像估算。拆分间距仅供观察。',
+    features: ['六组通风孔', '三处宽支柱', '前段封头', '加固尾裙'],
+    aliases: ['Starship HSR Hot Stage Load Head Hot staging ground test article vent ring qualification 热分离载荷头 热分离环试验件'],
+    source: 'https://ringwatchers.com/article/hot-stage-load-head', sourceLabel: 'Ringwatchers · 热分离环试验组件',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

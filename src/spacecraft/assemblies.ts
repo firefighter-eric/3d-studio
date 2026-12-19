@@ -37,7 +37,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
   if (id === 'starship-mk2') return { open: '对齐三段', close: '恢复分放', view: 'full' }
   if (id === 'super-heavy-b7-1' || id === 'starship-s24-1') return { open: '拆下工装', close: '装回工装', view: 'full' }
   if (id === 'starship-s26-1') return { open: '拆下尾裙', close: '装回尾裙', view: 'full' }
-  if (id === 'starship-s24-2') return { open: '分开三段', close: '合拢三段', view: 'full' }
+  if (id === 'starship-s24-2' || id === 'starship-hot-stage-test') return { open: '分开三段', close: '合拢三段', view: 'full' }
   if ('lidRise' in spacecraftSpec(id)) return { open: '查看吊装', close: '合拢罐体', view: 'full' }
   if ('iceLayer' in spacecraftSpec(id)) return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('serviceCover' in spacecraftSpec(id)) return { open: '拆下支架和盖板', close: '装回支架和盖板', view: 'full' }
@@ -86,6 +86,7 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
   const tank = spacecraftSpec(id)
   if ('lidRise' in tank) {
     if (id === 'starship-s24-2') clone.getObjectByName('s242-bay')!.position.y += tank.lidRise / 2
+    if (id === 'starship-hot-stage-test') clone.getObjectByName('hsr-ring')!.position.y += tank.lidRise / 2
     clone.getObjectByName(tank.liftPart)!.position.y += tank.lidRise
     return
   }

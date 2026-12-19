@@ -1286,5 +1286,19 @@
     "units": "metres",
     "sha256": "6c7c16aab1a840bc56f696298cddac58c9c9353cf5daf0f1e2caadc24d09952c",
     "builder": "Blender MCP"
+  },
+  "starship-hot-stage-test": {
+    "bytes": 5294400,
+    "triangles": 992624,
+    "meshes": 1947,
+    "hullTiles": 0,
+    "dimensions": [
+      9.342001275977,
+      8.913000106811523,
+      9.361999820572581
+    ],
+    "units": "metres",
+    "sha256": "6b92aafe7e4cd4d3abfb2a0bf3d6daf81043f9cda6fc4c4d6028d3d0f09723a6",
+    "builder": "Blender MCP"
   }
 }
