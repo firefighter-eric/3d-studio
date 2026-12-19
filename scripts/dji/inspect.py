@@ -22,7 +22,8 @@ scene.render.image_settings.file_format = 'PNG'
 scene.render.image_settings.color_mode = 'RGBA'
 scene.view_settings.view_transform = 'AgX'
 scene.view_settings.look = 'AgX - Medium High Contrast'
-scene.view_settings.exposure = .6
+pocket = slug in ('osmo-pocket-4p', 'osmo-pocket-4')
+scene.view_settings.exposure = .88 if pocket else .6
 try:
     prefs = bpy.context.preferences.addons['cycles'].preferences
     prefs.compute_device_type = 'METAL'
@@ -45,8 +46,14 @@ clay = bpy.data.materials.new('Unpainted')
 clay.diffuse_color = (.43,.43,.43,1)
 clay.roughness = .35
 lights = []
-for i,(w,h,power,x,y,z) in enumerate([(1.4,1.7,29,-1.5,1.7,1.6),(.65,2,14,1.9,.8,.6),
-                                     (2,.6,31,0,1.4,-1.25),(.6,1.1,3,-.38,.57,2)]):
+boxes = [(1.4,1.7,29,-1.5,1.7,1.6),(.65,2,14,1.9,.8,.6),
+         (2,.6,31,0,1.4,-1.25),(.6,1.1,3,-.38,.57,2)]
+if pocket:
+    # Broad fill on the key deck, two thin highlights along the motor caps.
+    boxes = [(1.68,1.25,32,-1.3,1.62,1.35),(.48,2.36,16,1.77,.29,.81),
+             (2,.59,19,0,1.46,-1.35),(.99,1.67,7,-.969,.21,1.72),
+             (1.53,.5,6,.34,-1.19,1.95)]
+for i,(w,h,power,x,y,z) in enumerate(boxes):
     light = bpy.data.lights.new('Softbox', 'AREA')
     light.shape = 'RECTANGLE'
     obj = bpy.data.objects.new('Key '+str(i),light)
@@ -101,3 +108,18 @@ proof('studio', 24, 15, size=960)
 if len(args) > 2:
     az, el, *crop = map(float, args[2:])
     proof('detail', az, el, focus=crop, size=840)
+
+if pocket:
+    proof('front-clay', 0, 0, True, size=900)
+    proof('studio-clay', 24, 15, True, size=960)
+    dual = slug.endswith('4p')
+    z = 135.76 if dual else 130.95
+    # Centres include the change of origin in import-dji.ts.
+    dy = -6.66 if dual else -2.30
+    proof('optics', 19, 6, focus=(0, dy-12, z, 71 if dual else 54), size=960)
+    proof('optics-clay', 19, 6, True, focus=(0, dy-12, z, 71 if dual else 54), size=960)
+    proof('controls', -18, 9, focus=(0, dy-12, 32, 69), size=820)
+    proof('grip', -164, 9, focus=(0, dy+12, 48, 121), size=820)
+    proof('side', 113, 9, focus=(0, dy, 48, 121), size=820)
+    proof('profile', 90, 0, focus=(0, 0, z-11, 98 if dual else 83), size=840)
+    proof('port', 4, -72, focus=(0, dy, 1, 32), size=720)

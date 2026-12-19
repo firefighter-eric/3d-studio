@@ -13,12 +13,15 @@ import reconstructions from './reconstructions.json'
 import { assetById, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 
 test('DJI collection keeps the newest selected generation in each product line', () => {
-  assert.equal(DJI_PRODUCTS.length, 19)
-  assert.equal(new Set(DJI_PRODUCTS.map(product => product.id)).size, 19)
-  for (const slug of ['osmo-pocket-3', 'osmo-pocket-4', 'osmo-action-4', 'osmo-action-5-pro', 'mini-4-pro', 'mavic-3-pro', 'neo', 'mic-mini', 'osmo-mobile-8', 'rs-4', 'rs-3-mini']) assert.equal(isDjiId(`dji-${slug}`), false, slug)
+  assert.equal(DJI_PRODUCTS.length, 20)
+  assert.equal(new Set(DJI_PRODUCTS.map(product => product.id)).size, 20)
+  for (const slug of ['osmo-pocket-3', 'osmo-action-4', 'osmo-action-5-pro', 'mini-4-pro', 'mavic-3-pro', 'neo', 'mic-mini', 'osmo-mobile-8', 'rs-4', 'rs-3-mini']) assert.equal(isDjiId(`dji-${slug}`), false, slug)
+  const pockets = filterDjiProducts('Osmo 相机', 'reconstructed', 'pocket')
+  assert.deepEqual(pockets.map(p => p.slug).sort(), ['osmo-pocket-4', 'osmo-pocket-4p'])
+  for (const product of pockets) assert.deepEqual(product.variants.map(v => v.label), ['横屏', '竖屏'])
   assert.equal(filterDjiProducts('全部', 'official', '').length, 3)
-  assert.equal(filterDjiProducts('全部', 'reconstructed', '').length, 16)
-  assert.deepEqual(['Osmo 相机', '无人机', '稳定器', '麦克风'].map(category => filterDjiProducts(category, 'all', '').length), [4, 8, 5, 2])
+  assert.equal(filterDjiProducts('全部', 'reconstructed', '').length, 17)
+  assert.deepEqual(['Osmo 相机', '无人机', '稳定器', '麦克风'].map(category => filterDjiProducts(category, 'all', '').length), [5, 8, 5, 2])
   assert.equal(filterDjiProducts('无人机', 'all', ' MAvic 4 PRO ')[0].id, 'dji-mavic-4-pro')
   assert.equal(filterDjiProducts('麦克风', 'official', '').length, 0)
 })
@@ -272,10 +275,60 @@ function checkRS5Mount(scene: import('@gltf-transform/core').Scene) {
   for (const bore of sockets) assert.ok(bore > 5.5 && bore < 6.9, 'RS 5 front mount socket')
 }
 
-function checkPocketConnector(scene: import('@gltf-transform/core').Scene) {
-  const [tongue, left, right] = bottomDepths(scene, [0, .87, -.87].map(dz => [.17, 7.01 + dz]))
+function checkPocket(scene: import('@gltf-transform/core').Scene, dual: boolean, portrait: boolean) {
+  // The viewer centres each assembly by its full depth, including the roll motor.
+  const socketZ = dual ? 6.97 : 2.61
+  const [tongue, left, right] = bottomDepths(scene, [0, .87, -.87].map(dz => [.17, socketZ + dz]))
   assert.ok(tongue > .7 && tongue < 1.2, 'Pocket USB-C tongue hidden or absent')
   for (const gap of [left, right]) assert.ok(gap > 2.5 && gap < 4, 'Pocket USB-C opening obstructed')
+
+  // Sample the lower edge of the function keys, where a centred pivot would expose them.
+  const front = (x: number, y: number, z = 60) => new Ray(new Vector3(x, y, z), new Vector3(0, 0, -1))
+  const [display, ...keys] = surfaceDistances(scene, [front(.2, 67), front(-7.32, 46.8), front(7.32, 46.8)], 40, 70)
+  for (const key of keys) {
+    const depth = key - display
+    assert.ok(portrait ? Math.abs(depth) < .05 : depth > 4 && depth < 5, `Pocket key depth ${depth} mm`)
+  }
+  // A second face immediately under the image causes flicker when orbiting in WebGL.
+  const [backing] = surfaceDistances(scene, [front(.2, 67, 60 - display - .005)], 65, 69)
+  assert.ok(backing > .3 && backing < 1, `Pocket OLED backing clearance ${backing} mm`)
+  for (const height of dual ? [148.07, 126.44] : [131.97]) {
+    const [pupil, glass] = surfaceDistances(scene, [front(.12, height), front(dual ? 4 : 2.8, height)], height - 1, height + 1)
+    assert.ok(pupil - glass > .65 && pupil - glass < 1.5, `Pocket lens at ${height} mm has recess ${pupil - glass} mm`)
+  }
+  checkPocketSides(scene)
+}
+
+// Smoothing a microphone bore into either side of the 33.5 mm grip creates
+// a long diagonal highlight across the flat wall below it.
+function checkPocketSides(scene: import('@gltf-transform/core').Scene) {
+  const sides = new Set<number>()
+  const position = new Vector3(), normal = new Vector3()
+  scene.traverse(node => {
+    const world = new Matrix4().fromArray(node.getWorldMatrix())
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (prim.getMaterial()?.getName() !== 'Pocket graphite body') continue
+      const xyz = prim.getAttribute('POSITION')!.getArray()!, normals = prim.getAttribute('NORMAL')!.getArray()!
+      const indices = prim.getIndices()!.getArray()!
+      for (let i = 0; i < indices.length; i += 3) {
+        let side = 0, alignment = 1
+        for (let j = i; j < i + 3; j++) {
+          const offset = indices[j] * 3
+          position.fromArray(xyz, offset).applyMatrix4(world).multiplyScalar(1000)
+          if (Math.abs(Math.abs(position.x) - 16.75) > .01 || position.y < 40.2 || position.y > 83.3) {
+            side = 0
+            break
+          }
+          side = Math.sign(position.x)
+          alignment = Math.min(alignment, side * normal.fromArray(normals, offset).transformDirection(world).x)
+        }
+        if (!side) continue
+        sides.add(side)
+        assert.ok(alignment > .998, `Pocket grip surface normal tilted on side ${side}`)
+      }
+    }
+  })
+  assert.equal(sides.size, 2, 'expected both flat Pocket grip walls')
 }
 
 // A full-width bar across the latch can hide the channel in the bottom view.
@@ -342,7 +395,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri), `${product.name}: external buffer`)
       assert.ok(json.images.every((image: { uri?: string }) => !image.uri), `${product.name}: external image`)
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
-      if (product.slug === 'osmo-pocket-4p') checkPocketConnector(scene)
+      if (product.family === 'pocket') checkPocket(scene, product.slug === 'osmo-pocket-4p', variant.key === 'alternate')
       if (product.slug === '360-2') checkPanoramicShoe(scene)
       if (product.slug === 'rs-5') checkRS5Mount(scene)
       if (product.family === 'mic') checkMicDock(scene, product.slug === 'mic-mini-2s')
@@ -415,9 +468,9 @@ test('DJI models join the shared scene and survive local layout persistence', ()
   const storage = new Map<string, string>()
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value) } })
   try {
-    const selected = ['dji-osmo-pocket-4p', 'dji-mavic-4-pro', 'dji-mic-3'] as const
+    const selected = ['dji-osmo-pocket-4p', 'dji-osmo-pocket-4', 'dji-mavic-4-pro', 'dji-mic-3'] as const
     const instances = createInstances([...selected], [])
-    assert.equal(instances.length, 3)
+    assert.equal(instances.length, selected.length)
     instances.forEach(instance => { assert.ok(instance.scale > 0 && instance.scale <= 3); assert.ok(assetById[instance.assetId]) })
     saveAdditions(instances)
     assert.deepEqual(readAdditions(), instances)

@@ -27,6 +27,33 @@
     ]
   },
   {
+    "id": "dji-osmo-pocket-4",
+    "slug": "osmo-pocket-4",
+    "name": "Osmo Pocket 4",
+    "category": "Osmo 相机",
+    "family": "pocket",
+    "quality": "reconstructed",
+    "description": "一英寸口袋云台相机，单颗广角镜头置于紧凑的双侧俯仰支架中。",
+    "features": [
+      "一英寸广角单摄",
+      "横竖旋转屏",
+      "五维摇杆"
+    ],
+    "source": "https://www.dji.com/cn/osmo-pocket-4",
+    "referenceImage": "https://www-cdn.djiits.com/cms/uploads/42b4cb390dbe2ae054d61255e0133bbb.png",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "横屏"
+      },
+      {
+        "key": "alternate",
+        "label": "竖屏"
+      }
+    ]
+  },
+  {
     "id": "dji-osmo-action-6",
     "slug": "osmo-action-6",
     "name": "Osmo Action 6",

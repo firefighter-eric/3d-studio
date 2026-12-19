@@ -2,13 +2,14 @@
 
 [文档总览](README.md) · [统一资产规范](ASSETS.md) · [使用指南](USER_GUIDE.md) · [制作工具配置](DEVELOPMENT.md)
 
-型号资料核对日期：2026-09-06。本次收录按该日期的产品线各保留一代，共 19 款；不重复收录前代、颜色或套装，也不承诺随官网自动更新。RS、RS Pro、RS Mini 和 Mic、Mic Mini 分别作为独立产品线。同一产品的展开、折叠等状态在详情中切换，不增加卡片数量。
+首批型号于 2026-09-06 核对。2026-12-19 复核 Pocket 系列，分别收录双摄 4P 与单摄 4，共 20 款。颜色和套装不单独计数。RS、RS Pro、RS Mini 和 Mic、Mic Mini 分别作为独立产品线。同一产品的展开、折叠等状态在详情中切换，不增加卡片数量。
 
 当前入口为统一模型库的「DJI」品牌筛选。类型、来源与搜索可以组合，详情仍提供构型切换；加入场景使用默认构型，下载使用当前查看构型。
 
 | 类别 | 产品 | 模型来源 |
 | --- | --- | --- |
 | Osmo 相机 | [Osmo Pocket 4P](https://www.dji.com/cn/osmo-pocket-4p) | Blender MCP 外观重建，双摄镜组、三轴云台与横竖两种屏幕姿态 |
+| Osmo 相机 | [Osmo Pocket 4](https://www.dji.com/cn/osmo-pocket-4) | Blender MCP 外观重建，独立单摄镜窗、短支架、四触点电机与横竖两种屏幕姿态 |
 | Osmo 相机 | [Osmo Action 6](https://www.dji.com/cn/osmo-action-6) | Blender MCP 外观重建，双屏、滚花镜头环与快拆凹槽 |
 | Osmo 相机 | [Osmo 360 II](https://www.dji.com/cn/360-2) | Blender MCP 外观重建，双面球冠镜片、触屏、背部卡槽与底部快拆座 |
 | Osmo 相机 | [Osmo Nano](https://www.dji.com/cn/nano) | Blender MCP 外观重建，横置相机、卡扣与屏幕底座扬声器 |
@@ -32,9 +33,17 @@
 
 3 款产品来自 DJI 官网公开三维展示文件，共 5 个源 GLB。模型版权与商标属于 DJI，公开产品页面未提供独立再分发授权条款；本项目保留来源记录，不声明这些资产为原创或开放许可。
 
-另外 16 款共 22 个构型，由 Blender MCP 按厂商尺寸、产品照片和说明书线稿重建。曲面、装配细节、屏幕内容、镜片内层和部分配件位置按外观估算。各款均保留独立的建模脚本，界面和 GLB 元数据标有来源。三角面数仅表示网格密度。
+另外 17 款共 24 个构型，由 Blender MCP 按厂商尺寸、产品照片和说明书线稿重建。曲面、装配细节、屏幕内容、镜片内层和部分配件位置按外观估算。各款均保留独立的建模脚本，界面和 GLB 元数据标有来源。三角面数仅表示网格密度。
 
-产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 27 个构型均使用米制坐标、Y 轴向上、底部居中的原点。重建模型按清单中的毫米尺寸换算为米后导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
+产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 29 个构型均使用米制坐标、Y 轴向上、底部居中的原点。重建模型按清单中的毫米尺寸换算为米后导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
+
+### Pocket 4P 与 Pocket 4
+
+以 [Pocket 4P 规格](https://www.dji.com/cn/osmo-pocket-4p/specs)和 [Pocket 4 规格](https://www.dji.com/cn/osmo-pocket-4/specs)标定机身与屏幕。两款分别采用 159.5 × 63.3 × 33.5 mm 和 144.2 × 44.4 × 33.5 mm 的标称尺寸。结合[产品正面图](https://www.dji.com/cn/handheld)、[机型对比图](https://www.dji.com/cn/products/comparison-op)和[手册线稿](../src/dji/reconstructions.json)估计各部件的比例。显示区域为 44.24 × 24.98 mm。机身宽 33.5 mm，模型外廓还包含横置触屏或俯仰电机。屏幕与镜头均朝向操作者。
+
+[4P 双摄机头](../scripts/dji/models/osmo-pocket-4p.py)与 [4 单摄机头](../scripts/dji/models/osmo-pocket-4.py)分别构建。两款共用[握把、偏心转轴、按键及光学表面](../scripts/dji/pocket.py)，采用[自绘画面和镀膜纹理](../scripts/dji/pocket-maps.mjs)。支臂截面、曲率、装配间隙、镜片内部与反射依据外观估计。横竖屏对应两份静态文件，未模拟运动行程或光学成像。
+
+按下方流程分别使用 `osmo-pocket-4p` 和 `osmo-pocket-4` 生成两种构型及可编辑源文件。检查脚本为两款额外输出同机位正面、斜视、镜组的材质和灰模对照，以及握把、控制区、侧面与底部特写。导出测试用射线检查镜片凹入、横竖屏按键遮挡、显示面下的间隙和 USB-C 开口。
 
 ## 导出与预览
 
