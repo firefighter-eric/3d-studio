@@ -78,6 +78,7 @@ def skirt_internal(parent, height, n, start=0, foot=False):
             a = i * tau / 96
             drum(s, "skirt-stamp", 0.022, 0.004, 0.131, 7, radial(a, 4.386, 0))
     finish(s, "skirt-rims", parent, (0, 0, start))
+    return group
 
 
 def skirt_disconnect(parent, angle, level):

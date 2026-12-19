@@ -13,7 +13,7 @@ finishes.update(
 )
 
 
-def pierced_course(s, key, lo, hi, ports=()):
+def pierced_course(s, key, lo, hi, ports=(), polished_patches=True):
     # Each opening is an island in the unrolled blank. Stop both skins at
     # the same edge and bridge the return. Arcs between islands stay smooth.
     def skin_range(first, sign):
@@ -94,7 +94,7 @@ def pierced_course(s, key, lo, hi, ports=()):
 
         first = len(s["v"])
         border = outline(4.5, "edge")
-        if not trapezoid and w < 0.1:
+        if polished_patches and not trapezoid and w < 0.1:
             loft(s, key, bridge(border, outline(4.501, "grind"), 4.5))
             border = outline(4.501, "grind")
             loft(s, "tt14-abraded", bridge(border, outline(4.503, "rim", 0.014), 4.502))
