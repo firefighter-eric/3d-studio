@@ -96,6 +96,7 @@ export const recipes = {
   'starship-edome': ['struts', 'proof_tank', 'elliptical', 'edome_frame', 'edome', 'edome'],
   'starship-edome-2': ['struts', 'elliptical', 'proof_tank', 'pierced', 'tt14_skin', 'tt14', 'test_tank_14'],
   'super-heavy-b6-1': ['struts', 'proof_tank', 'pierced', 'b61_ribs', 'b61', 'booster_six'],
+  'starship-s24-1': ['struts', 'proof_tank', 'pierced', 'b21_fixture', 'skirt', 's241_rig', 's241', 'ship_skirt_test'],
 }
 
 export async function prepare(id, action = 'prepare') {

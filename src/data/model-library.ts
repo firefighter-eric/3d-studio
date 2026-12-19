@@ -124,9 +124,9 @@ const searchIndex = new Map(libraryModels.map(model => {
   const fields = [model.name, model.id, model.english, model.description, brandAliases[model.brand], MODEL_TYPES[model.type], typeAliases[model.type], ...model.aliases]
   // Keep IFT-1 distinct from IFT-12, and SN1 from SN10 and SN11.
   const text = tankNames(fields.join(' ').normalize('NFKC').toLocaleLowerCase())
-    .replace(/\b(ift|sn|mk|bn|b)[\s-]+(?=\d)/gu, '$1')
-    // SN7, SN7.1, SN7.2, B2.1 and BN2.1 are distinct test articles. Index the decimal and the ID as one word.
-    .replace(/\b((?:sn|bn?)\d+)[.-](\d+)\b/gu, '$1$2')
+    .replace(/\b(ift|sn?|mk|bn?)[\s-]+(?=\d)/gu, '$1')
+    // Keep S24 separate from S24.1, as for SN7 and SN7.1. Cover both the printed number and dashed ID.
+    .replace(/\b((?:sn?|bn?)\d+)[.-](\d+)\b/gu, '$1$2')
     .replace(/\bdragon[\s-]+(?=v?[12]\b)/gu, 'dragon')
   // Preserve field boundaries so "Series X" followed by "Microsoft" cannot
   // produce the unrelated GPU search term "SXM" when whitespace is removed.
@@ -145,7 +145,7 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   const family = compact === 'falconheavy' || /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact)
   const falconX = /^(falcon|猎鹰)x$/.exec(compact)
   const terms = serial ? [serial[1]] : falconX ? [falconX[1], 'x'] : family ? [compact]
-    : tankNames(state.query.trim().normalize('NFKC')).replace(/\b(ift|sn|mk|bn|b)[\s-]+(?=\d)/giu, '$1')
+    : tankNames(state.query.trim().normalize('NFKC')).replace(/\b(ift|sn?|mk|bn?)[\s-]+(?=\d)/giu, '$1')
       // A decimal generation such as Starlink 3.0 would otherwise also match satellite 1130.
       .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
       // The first Mobile satellite also carries a V2 Mini platform alias.
