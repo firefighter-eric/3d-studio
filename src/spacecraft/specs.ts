@@ -914,6 +914,16 @@ export const SPACECRAFT = [
     aliases: ['S26.1 S261 Ship 26.1 Starship 26.1 TT13 Test Tank 13 Masseys Tail skirt 十二月试验罐 试验罐13号'],
     source: 'https://ringwatchers.com/article/2022-in-review', sourceLabel: 'Ringwatchers · 2022 年 12 月现场',
   },
+  {
+    id: 'starship-s24-2', name: '星舰 S24.2 · 载荷舱试验件', english: 'STARSHIP S24.2 / PAYLOAD BAY TEST',
+    configuration: '博卡奇卡 · 2023 年装配构型', height: 14.049, diameter: 9, lidRise: 5.286, liftPart: 's242-cap',
+    sizeLabel: '含封头高度 / 筒径', sizeText: '约 14.0 m / 9 m', engines: '未装发动机',
+    description: '细长的载荷出口贯穿筒壁，两根临时撑杆留在开口前。选择「分开三段」能看到前端封头、舱内输送架和底环检修口。',
+    detail: '以装配照片中舱门已拆、隔热瓦未装的状态为准。下环按公开的七圈构型补齐。顶部吊点、支座、滚轮和舱内桁架为影像估算，拆分间距仅供观察。',
+    features: ['敞开载荷出口', '双列滚轮', '24 个法兰口', '三段拆分'],
+    aliases: ['S24.2 S242 Starship 24.2 Ship 24.2 PEZ dispenser payload bay test article 载荷舱试验件 卫星分配器'],
+    source: 'https://ringwatchers.com/article/test-tank-24-2', sourceLabel: 'Ringwatchers · S24.2 分段与装配',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

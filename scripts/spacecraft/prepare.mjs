@@ -98,6 +98,7 @@ export const recipes = {
   'super-heavy-b6-1': ['struts', 'proof_tank', 'pierced', 'b61_ribs', 'b61', 'booster_six'],
   'starship-s24-1': ['struts', 'proof_tank', 'pierced', 'b21_fixture', 'skirt', 's241_rig', 's241', 'ship_skirt_test'],
   'starship-s26-1': ['struts', 'proof_tank', 'pierced', 'elliptical', 'skirt', 's261_ports', 's261', 'test_tank_13'],
+  'starship-s24-2': ['struts', 'proof_tank', 'pierced', 's242_head', 's242_rack', 's242', 'payload_test'],
 }
 
 export async function prepare(id, action = 'prepare') {

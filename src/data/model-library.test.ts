@@ -214,7 +214,8 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['空中逃逸试验','In-flight Abort','C205','B1046.4','IFA']) {
     assert.deepEqual(search(query).map(model => model.id), ['dragon-inflight-abort'])
   }
-  for (const query of ['S37','Starship 37','IFT-10','星舰十飞','星舰二代','PEZ']) {
+  assert.deepEqual(search('PEZ').map(model => model.id), ['starship-flight-10', 'starship-s24-2'])
+  for (const query of ['S37','Starship 37','IFT-10','星舰十飞','星舰二代']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-flight-10'])
   }
   for (const query of ['BN3','Booster 3','超级重型 B3','助推器3号']) {
@@ -282,7 +283,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['S26.1','Ship 26.1','TT13','TT 13','Test Tank 13','Test-Tank-13']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-s26-1'])
   }
-  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls', 'starship-flight-10', 'super-heavy-b3', 'starship-sn4', 'starship-sn3', 'starship-sn1', 'starship-sn2', 'starship-sn7', 'starship-sn7-1', 'starship-sn7-2', 'starship-test-tank-1', 'starship-test-tank-2', 'starship-mk2', 'super-heavy-bn1', 'super-heavy-bn2-1', 'super-heavy-b2-1', 'super-heavy-b7-1', 'starship-edome', 'starship-edome-2', 'super-heavy-b6-1', 'starship-s24-1', 'starship-s26-1'])
+  for (const query of ['S24.2','S-24.2','S24-2','星舰 24.2','Ship 24.2','载荷舱试验件']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starship-s24-2'])
+  }
+  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls', 'starship-flight-10', 'super-heavy-b3', 'starship-sn4', 'starship-sn3', 'starship-sn1', 'starship-sn2', 'starship-sn7', 'starship-sn7-1', 'starship-sn7-2', 'starship-test-tank-1', 'starship-test-tank-2', 'starship-mk2', 'super-heavy-bn1', 'super-heavy-bn2-1', 'super-heavy-b2-1', 'super-heavy-b7-1', 'starship-edome', 'starship-edome-2', 'super-heavy-b6-1', 'starship-s24-1', 'starship-s26-1', 'starship-s24-2'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])
   for (const query of ['猎鹰一号', '猎鹰 1 号', 'Falcon 1', 'RatSat']) {
