@@ -904,6 +904,16 @@ export const SPACECRAFT = [
     aliases: ['S24.1 S241 Ship 24.1 Starship 24.1 aft skirt load test can crusher leg skirt hinge 尾裙试验件'],
     source: 'https://ringwatchers.com/article/2022-in-review', sourceLabel: 'Ringwatchers · 2022 年试验件回顾',
   },
+  {
+    id: 'starship-s26-1', name: '星舰 S26.1 · TT13 试验罐', english: 'STARSHIP S26.1 / TT13',
+    configuration: '博卡奇卡 · 2022 年 12 月', height: 14.632, diameter: 9, lidRise: 3.303, liftPart: 'tt13-tank',
+    sizeLabel: '筒体高度 / 罐径', sizeText: '约 14.6 m / 9 m', engines: '未装发动机',
+    description: '短罐上部绕有一整圈竖筋，圆盖下方是快断接口和向下弯的短管。下端尾裙后来被切下，用于热分离级间段的地面试验。',
+    detail: '按 2022 年 12 月 9 日照片保留完整尾裙。拆开视图沿后来的切口分件，间距放大。切口高度、封头、底部和背侧管口按公开影像估算。',
+    features: ['八圈钢板', '带弯管的快断接口', '96 道外筋', '可分离尾裙'],
+    aliases: ['S26.1 S261 Ship 26.1 Starship 26.1 TT13 Test Tank 13 Masseys Tail skirt 十二月试验罐 试验罐13号'],
+    source: 'https://ringwatchers.com/article/2022-in-review', sourceLabel: 'Ringwatchers · 2022 年 12 月现场',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

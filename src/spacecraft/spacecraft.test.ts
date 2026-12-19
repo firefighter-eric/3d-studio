@@ -1812,6 +1812,46 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('ring', true, body.getObjectByName('skirt-disconnect')!)
     return
   }
+  if (spec.id === 'starship-s26-1') {
+    assert.equal(control?.view, 'full')
+    const oldSkirt = scene.getObjectByName('tt13-skirt')!
+    const skirt = opened.getObjectByName('tt13-skirt')!
+    const body = scene.getObjectByName('tt13-tank')!
+    const lifted = opened.getObjectByName('tt13-tank')!
+    const base = new Box3().setFromObject(skirt, true)
+    const upper = new Box3().setFromObject(lifted, true)
+    assert.deepEqual(base, new Box3().setFromObject(oldSkirt, true))
+    assert.ok(Math.abs(base.max.y - 2.865) < .002)
+    assert.ok(Math.abs(upper.min.y - base.max.y - spec.lidRise) < .008)
+    assert.equal(body.getObjectByName('tt13-upper-stringers')!.children.length, 96)
+    assert.equal(skirt.getObjectByName('skirt-stringers')!.children.length, 96)
+    assert.equal(body.getObjectByName('skirt-disconnect')!.children.filter(child => child.name.startsWith('skirt-socket-')).length, 6)
+    // Check for uninterrupted sightlines through the shell and past the inner ribs.
+    for (const [yaw, h] of [[-18.75, 5.061], [0, 5.279], [71.25, 4.742]]) {
+      const a = yaw * Math.PI / 180
+      const direction = new Vector3(-Math.sin(a), 0, -Math.cos(a))
+      const across = new Vector3(Math.cos(a), 0, -Math.sin(a))
+      for (let i = 0; i < 12; i++) {
+        const t = i * Math.PI / 6
+        const origin = direction.clone().multiplyScalar(-5.5).setY(h + .06 * Math.sin(t))
+        origin.addScaledVector(across, .055 * Math.cos(t))
+        const hit = new Raycaster(origin, direction).intersectObject(body)[0]
+        assert.ok(!hit || hit.distance > 1.58, 'Rib obstructs a side port')
+      }
+      for (const offset of [-.121, 0, .121]) {
+        const p = direction.clone().multiplyScalar(-5.5).setY(h + offset)
+        const hit = new Raycaster(p, direction).intersectObject(body)[0]
+        if (offset) assert.ok(hit && hit.distance < 1.06)
+        else assert.ok(!hit || hit.distance > 1.58)
+      }
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('coupling', true, skirt)
+    assertFramed('mounts', true, lifted.getObjectByName('skirt-disconnect')!)
+    assertFramed('engines', false, oldSkirt)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
