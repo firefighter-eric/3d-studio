@@ -14,6 +14,10 @@ export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): b
   if (id === 'dragon-polaris' && view === 'ring') return true
   if ((id === 'starlink-direct' || id === 'starlink-v2') && view === 'fins') return true
   if (id === 'starlink-tintin' && view === 'tiles') return true
+  if (id === 'super-heavy-b18-1') {
+    if (view === 'fins') return false
+    if (view === 'ring') return true
+  }
   if (id === 'starship-tt16') {
     if (view === 'fins') return false
     if (view === 'upper' || view === 'ring') return true
@@ -46,6 +50,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
   if ('iceLayer' in spacecraftSpec(id)) return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('serviceCover' in spacecraftSpec(id)) return { open: '拆下支架和盖板', close: '装回支架和盖板', view: 'full' }
   if (id === 'starship-tt16') return { open: '拆下吊具', close: '装回吊具', view: 'full' }
+  if (id === 'super-heavy-b18-1') return { open: '拆下支臂', close: '装回支臂', view: 'full' }
   if ('removableStand' in spacecraftSpec(id)) return { open: '隐藏支架', close: '显示支架', view: 'engines' }
   if (id === 'falcon-reusable-2011') return { open: '展示着陆', close: '返回发射构型', view: 'full' }
   if (id === 'starship-flight-10') return { open: '释放载荷', close: '收回载荷', view: 'upper' }
