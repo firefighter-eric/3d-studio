@@ -844,6 +844,16 @@ export const SPACECRAFT = [
     aliases: ['BN2.1 BN21 Starship Super Heavy Booster test tank June 2021 超级重型试验罐 试验贮箱'],
     source: 'https://www.teslarati.com/spacex-starship-booster-test-tank-rollout/', sourceLabel: 'Teslarati · 6 月转运照片',
   },
+  {
+    id: 'super-heavy-b2-1', name: '星舰 B2.1 · 混合试验罐', english: 'STARSHIP / SUPER HEAVY B2.1',
+    configuration: '博卡奇卡 · 2021 年 12 月转运', height: 17.12, diameter: 9, removableStand: true,
+    sizeLabel: '含台架高度 / 罐径', sizeText: '约 17.1 m / 9 m', engines: '未装发动机',
+    description: '带两道竖筋的短罐，结合了星舰的锥形底部与超级重型的裙段。牵索从上沿接到环形平台，平台下是一圈独立的深色液压缸。',
+    detail: '按 11 月吊装和 12 月转运录像重建。隐藏台架可看见下伸的锥体、三个斜置支座和底部接头。高度、筋条与点焊排列、遮挡处的支座和管线按画面估算。',
+    features: ['上下两圈竖筋', '斜置开孔支座', '环形平台', '可拆试验台'],
+    aliases: ['Super Heavy B2.1 B21 hybrid test tank December 2021 混合试验贮箱 超级重型 船底封头'],
+    source: 'https://www.youtube.com/watch?v=TdoHQc2mWk0', sourceLabel: 'NASASpaceflight · B2.1 转运',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

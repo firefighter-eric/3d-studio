@@ -216,6 +216,8 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
     <Suspense fallback={null}>
       {product?.type === 'car' && <CarShadows floor={floorY} id={product.id} />}
       {tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} satellite={satellite} />}
+      {id === 'super-heavy-b2-1' && (view === 'engines' || view === 'coupling') &&
+        <directionalLight position={[1.22, -6, 2.48]} intensity={3.8} color="#f6faff" />}
       {id === 'super-heavy-bn2-1' && view === 'coupling' &&
         <directionalLight position={[1.66, -7, -1.51]} intensity={3.9} color="#f4f8ff" />}
       <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole || tesla || product ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}>
