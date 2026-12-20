@@ -50,7 +50,7 @@ const typeAliases: Record<ModelType, string> = {
   computer: 'computer desktop laptop 计算机 笔记本 台式机 工作站',
   phone: 'phone smartphone 智能手机', tablet: 'tablet', drone: 'drone UAV 飞行器', camera: 'camera 摄影 摄像机',
   stabilizer: 'gimbal 云台', microphone: 'microphone mic 收音', headphones: 'headphones earbuds', watch: 'watch 可穿戴',
-  headset: 'headset VR AR 空间计算', rack: 'rack NV72 NVL72 液冷', server: 'server 算力', gpu: 'GPU 显卡 芯片',
+  headset: 'headset VR AR 空间计算', glasses: 'smart glasses AI 眼镜', rack: 'rack NV72 NVL72 液冷', server: 'server 算力', gpu: 'GPU 显卡 芯片',
   console: 'console gaming 游戏机 游戏主机 家用游戏机 电玩',
   lens: 'lens optics 镜头',
   robot: 'robot robotics 机器人',
@@ -82,7 +82,7 @@ function describeModel(asset: ModelAsset): LibraryModel {
   }
   if (isDjiId(asset.id)) {
     const product = djiProduct(asset.id)
-    const types: Record<typeof product.category, ModelType> = { 'Osmo 相机': 'camera', '无人机': 'drone', '稳定器': 'stabilizer', '麦克风': 'microphone' }
+    const types: Record<typeof product.category, ModelType> = { 'Osmo 相机': 'camera', '无人机': 'drone', '稳定器': 'stabilizer', '麦克风': 'microphone', '飞行眼镜': 'headset', '扫地机器人': 'robot' }
     return { ...asset, brand: 'dji', type: product.id === 'dji-ronin-4d' ? 'camera' : types[product.category], source: product.quality,
       aliases: [product.family, product.category, ...product.features], preview: `/models/dji/thumbnails/${product.slug}.webp`, download: djiFile(asset.id).file }
   }

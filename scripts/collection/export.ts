@@ -34,7 +34,8 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   const document = await io.read(raw + '.glb')
   const root = document.getRoot(), [scene] = root.listScenes()
   if (root.listScenes().length !== 1 || stripSuffix(scene.getName()) !== name + ' | ' + id ||
-      root.listNodes().some(node => !node.getMesh())) throw Error('Unexpected Blender scene for ' + id)
+      root.listNodes().some(node => !node.getMesh() && !(node.getName().startsWith('axis-') && node.listChildren().length))) throw Error('Unexpected Blender scene for ' + id)
+  for (const node of root.listNodes()) if (!node.getMesh()) node.setName(stripSuffix(node.getName()))
   for (const mat of root.listMaterials()) mat.setName(stripSuffix(mat.getName()))
   // Keep the editable assembly in Blender, group draws by finish for WebGL.
   await document.transform(dedup(), join(), prune())
@@ -74,7 +75,7 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   const missing = item.landmarks.filter(tag => !delivered.listMaterials().some(m => m.getName() === tag))
   if (missing.length) throw Error('Missing key finishes: ' + missing.join(', '))
   await writeFile(target + '.glb', output)
-  const [azimuth, elevation, fill] = standingProduct(id) ? [...standingHero, .956] : item.type === 'car' ? [49, 12, 1.01] : [33, 17, .91]
+  const [azimuth, elevation, fill] = standingProduct(id) ? [...standingHero, .956] : item.type === 'glasses' ? [27, 8, .92] : item.type === 'car' ? [49, 12, 1.01] : [33, 17, .91]
   execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', 'scripts/render-glb-preview.py',
     '--', '--input', target + '.glb', '--output', raw + '.png', '--width', '1350', '--height', '900',
     '--fill', String(fill), '--fov', '21', '--azimuth', String(azimuth), '--elevation', String(elevation),

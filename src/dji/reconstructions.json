@@ -114,6 +114,29 @@
     "optics": 2,
     "landmarks": ["Flip rolled guard", "Flip carbon ribs", "Flip camera hood", "Flip front visor", "Mode indicators", "Composite blade", "Main objective"]
   },
+  "neo": {
+    "specs": "https://www.dji.com/cn/neo/specs",
+    "drawing": "https://store.dji.com/cn/product/dji-neo",
+    "reference": "标称长 130、宽 157、高 48.5 mm。按带桨保版本重建。桨保拱高、底部电池卡扣和云台间隙按照片估算。",
+    "boundsMm": { "default": [157, 48.5, 130] },
+    "airframeMm": { "default": [157, 48.5, 130] },
+    "optics": 3,
+    "landmarks": ["First generation guard", "Composite blade", "Main objective", "Curved sensor glass", "Moulded upper shell"]
+  },
+  "goggles-3": {
+    "specs": "https://www.dji.com/cn/goggles-3/specs",
+    "drawing": "https://store.dji.com/cn/product/dji-goggles-3",
+    "reference": "天线展开时标称 205 × 109 × 112 mm。展示含后置电池和完整头带，取瞳距 64 mm。头带弧长、面垫压缩量与屈光刻度按图估算。",
+    "boundsMm": { "default": [205, 112, 202.22] },
+    "landmarks": ["Faceted visor", "Facial interface", "Eyepiece glass", "Woven band"]
+  },
+  "romo-p": {
+    "specs": "https://www.romo.tech/cn/romo/specs",
+    "drawing": "https://store.dji.com/cn/product/dji-romo-p-water-tank-version",
+    "reference": "水箱版。主机 351 × 351 × 98 mm，基站 425 × 453 × 440 mm。外廓依标称，透明件内可见的风道、管线、仓体及底盘机构按图估算。",
+    "boundsMm": { "default": [425, 440, 453], "robot": [351, 98, 351], "station": [425, 440, 453] },
+    "landmarks": ["Clear polycarbonate", "Ceramic white", "ROMO satin plate"]
+  },
   "neo-2": {
     "specs": "https://www.dji.com/cn/neo-2/specs",
     "drawing": "https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20260427/DJI_Neo_2_User_Manual_v1.2_zh_cn.pdf#page=17",
