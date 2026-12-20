@@ -8,6 +8,8 @@ import { DjiModel } from './DjiModel'
 import { djiFile, djiProduct } from './specs'
 import type { DjiId } from './specs'
 import { ContextLossGuard } from '../components/StudioCanvas'
+import { ModelStage, type OnVRReady } from '../components/ModelStage'
+import { rememberOrbit } from '../components/orbitFraming'
 import type { ViewActions } from '../components/StudioCanvas'
 
 class ModelBoundary extends Component<{ children: ReactNode; file: string }, { failed: boolean }> {
@@ -29,12 +31,17 @@ const Controls = forwardRef<ViewActions, { autoRotate: boolean; hero: boolean }>
   const controls = useRef<OrbitControlsImpl>(null)
   const { camera, size, invalidate } = useThree()
   useEffect(() => {
+    const restore = !hero && rememberOrbit(controls.current)
     const narrowDetail = !hero && size.width < 500
     const fit = Math.max(1, .85 / (size.width / size.height)) * (narrowDetail ? 1.08 : 1)
     const targetY = narrowDetail ? .16 : 0
     camera.position.set(hero ? 4.5 : 5, hero ? 2 : 3.2, 9).multiplyScalar(fit)
     camera.position.y += targetY
-    controls.current?.target.set(0, targetY, 0); controls.current?.update(); controls.current?.saveState(); invalidate()
+    controls.current?.target.set(0, targetY, 0)
+    controls.current?.update()
+    controls.current?.saveState()
+    if (restore) restore()
+    invalidate()
   }, [camera, size.width, size.height, hero, invalidate])
   useImperativeHandle(ref, () => ({
     reset() { controls.current?.reset(); invalidate() },
@@ -53,7 +60,7 @@ const Controls = forwardRef<ViewActions, { autoRotate: boolean; hero: boolean }>
   return <OrbitControls ref={controls} makeDefault enableDamping enablePan autoRotate={autoRotate} autoRotateSpeed={.55} minDistance={1} maxDistance={25} minPolarAngle={.03} maxPolarAngle={Math.PI - .03} />
 })
 
-export const DjiCanvas = forwardRef<ViewActions, { id: DjiId; variant?: string; autoRotate?: boolean; hero?: boolean }>(function DjiCanvas({ id, variant = 'default', autoRotate = false, hero = false }, ref) {
+export const DjiCanvas = forwardRef<ViewActions, { id: DjiId; onVRReady?: OnVRReady; variant?: string; autoRotate?: boolean; hero?: boolean }>(function DjiCanvas({ id, onVRReady, variant = 'default', autoRotate = false, hero = false }, ref) {
   const [ready, setReady] = useState(false)
   const [contextLost, setContextLost] = useState(false)
   const info = djiFile(id, variant)
@@ -72,7 +79,9 @@ export const DjiCanvas = forwardRef<ViewActions, { id: DjiId; variant?: string; 
           <Lightformer form="rect" position={[3, 1, 4]} intensity={2.6} scale={[.8, 5, 1]} />
           <Lightformer form="rect" position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} intensity={2} scale={[5, 5, 1]} />
         </Environment>
-        <group position={[0, -h / 2, 0]}><DjiModel id={id} variant={variant} /></group>
+        <ModelStage onVRReady={onVRReady}>
+          <group position={[0, -h / 2, 0]}><DjiModel id={id} variant={variant} /></group>
+        </ModelStage>
         <Controls ref={ref} autoRotate={autoRotate} hero={hero} />
         <Ready onReady={() => setReady(true)} />
       </Suspense>

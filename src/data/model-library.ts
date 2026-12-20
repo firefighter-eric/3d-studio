@@ -1,18 +1,24 @@
 import { findProduct, isProduct, modelPath } from '../collection/products'
+import collection from '../collection/manifest.json'
+import tesla from '../tesla/manifest.json'
+import spacecraft from '../spacecraft/manifest.json'
 import { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
 import { isTesla, teslaPath, teslaProduct } from '../tesla/products'
 import { assets } from './catalog'
 import type { AssetId, ModelAsset } from './catalog'
-import { appleProduct, applePreviewUrl, appleModelUrl, isAppleProductId } from '../apple/specs'
+import { appleProduct, applePreviewUrl, appleModelInfo, appleModelUrl, isAppleProductId } from '../apple/specs'
 import { djiProduct, djiFile, isDjiId } from '../dji/specs'
-import { nvidiaProduct, nvidiaPreviewUrl, nvidiaModelUrl, isGeForceProductId, isNvidiaProductId } from '../nvidia/specs'
-import { consoleProduct, consolePreviewUrl, consoleModelUrl, isConsoleProductId } from '../consoles/specs'
+import { nvidiaProduct, nvidiaPreviewUrl, nvidiaModelInfo, nvidiaModelUrl, isGeForceProductId, isNvidiaProductId } from '../nvidia/specs'
+import { consoleProduct, consolePreviewUrl, consoleModelInfo, consoleModelUrl, isConsoleProductId } from '../consoles/specs'
 import { isSpacecraftId, spacecraftSpec } from '../spacecraft/specs'
 import { isCarId } from '../racing/cars'
 
 export { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
 export const MODEL_SOURCES = { official: '官网展示', derived: '官方网格改编', reconstructed: '外观重建', original: '原创设计' } as const
-export const MODEL_SORTS = { recommended: '推荐顺序', name: '名称 A–Z', brand: '按品牌' } as const
+export const MODEL_SORTS = {
+  recommended: '推荐顺序', name: '名称 A–Z', brand: '按品牌',
+  'faces-asc': '面数从少到多', 'faces-desc': '面数从多到少',
+} as const
 export type ModelBrand = keyof typeof MODEL_BRANDS
 export type ModelType = keyof typeof MODEL_TYPES
 export type ModelSource = keyof typeof MODEL_SOURCES
@@ -25,6 +31,7 @@ export interface ModelLibraryState {
 }
 export const DEFAULT_MODEL_FILTERS: ModelLibraryState = { query: '', brand: 'all', type: 'all', source: 'all', sort: 'recommended' }
 export interface LibraryModel extends ModelAsset {
+  triangles: number
   brand: ModelBrand
   type: ModelType
   source: ModelSource
@@ -57,50 +64,59 @@ const typeAliases: Record<ModelType, string> = {
   car: 'car vehicle 汽车 车辆', facility: 'facility 建筑 基地', nature: 'nature rock 岩石',
 }
 
+// These originals have no export manifest. The geometry tests verify the three
+// race GLBs and mount the four procedural assets without the studio environment.
+const originalTriangles = {
+  'formula-r1': 23548, 'formula-r2': 23800, 'formula-r3': 23382,
+  rocket: 22962, basalt: 1440, launchpad: 720, antenna: 3880,
+}
+
 function describeModel(asset: ModelAsset): LibraryModel {
   if (isProduct(asset.id)) {
     const item = findProduct(asset.id)
-    return { ...asset, brand: item.brand, type: item.type, source: 'meshSource' in item ? 'derived' : 'reconstructed',
+    return { ...asset, triangles: collection[asset.id].triangles, brand: item.brand, type: item.type, source: 'meshSource' in item ? 'derived' : 'reconstructed',
       aliases: [item.edition, ...item.aliases, ...item.features],
       preview: modelPath(item.id) + '.webp', download: modelPath(item.id) + '.glb' }
   }
   if (isTesla(asset.id)) {
     const car = teslaProduct(asset.id)
-    return { ...asset, brand: 'tesla', type: 'car', source: 'reconstructed', aliases: ['电动车', car.edition, ...car.features],
+    return { ...asset, triangles: tesla[asset.id].triangles, brand: 'tesla', type: 'car', source: 'reconstructed', aliases: ['电动车', car.edition, ...car.features],
       preview: teslaPath(asset.id) + '.webp', download: teslaPath(asset.id) + '.glb' }
   }
   if (isConsoleProductId(asset.id)) {
     const product = consoleProduct(asset.id)
-    return { ...asset, brand: product.brand, type: 'console', source: 'reconstructed', aliases: [product.family, product.edition, ...product.aliases, ...product.features], preview: consolePreviewUrl(asset.id), download: consoleModelUrl(asset.id) }
+    return { ...asset, triangles: consoleModelInfo(asset.id).triangles, brand: product.brand, type: 'console', source: 'reconstructed', aliases: [product.family, product.edition, ...product.aliases, ...product.features], preview: consolePreviewUrl(asset.id), download: consoleModelUrl(asset.id) }
   }
   if (isAppleProductId(asset.id)) {
     const product = appleProduct(asset.id)
     const types: Record<string, ModelType> = { iPhone: 'phone', Mac: 'computer', iPad: 'tablet', Vision: 'headset', Watch: 'watch', AirPods: 'headphones' }
     const type = types[product.family]
     if (!type) throw new Error(`Missing model type: ${asset.id}`)
-    return { ...asset, brand: 'apple', type, source: 'official', aliases: [product.family], preview: applePreviewUrl(asset.id), download: appleModelUrl(asset.id) }
+    return { ...asset, triangles: appleModelInfo(asset.id).triangles, brand: 'apple', type, source: 'official', aliases: [product.family], preview: applePreviewUrl(asset.id), download: appleModelUrl(asset.id) }
   }
   if (isDjiId(asset.id)) {
     const product = djiProduct(asset.id)
     const types: Record<typeof product.category, ModelType> = { 'Osmo 相机': 'camera', '无人机': 'drone', '稳定器': 'stabilizer', '麦克风': 'microphone', '飞行眼镜': 'headset', '扫地机器人': 'robot' }
-    return { ...asset, brand: 'dji', type: product.id === 'dji-ronin-4d' ? 'camera' : types[product.category], source: product.quality,
-      aliases: [product.family, product.category, ...product.features], preview: `/models/dji/thumbnails/${product.slug}.webp`, download: djiFile(asset.id).file }
+    const file = djiFile(asset.id)
+    return { ...asset, triangles: file.triangles, brand: 'dji', type: product.id === 'dji-ronin-4d' ? 'camera' : types[product.category], source: product.quality,
+      aliases: [product.family, product.category, ...product.features], preview: `/models/dji/thumbnails/${product.slug}.webp`, download: file.file }
   }
   if (isNvidiaProductId(asset.id)) {
     const product = nvidiaProduct(asset.id)
     const types: Record<typeof product.family, ModelType> = { '机柜': 'rack', '服务器': 'server', GPU: 'gpu', '桌面': 'computer' }
-    return { ...asset, brand: 'nvidia', type: types[product.family], source: 'reconstructed',
+    return { ...asset, triangles: nvidiaModelInfo(asset.id).triangles, brand: 'nvidia', type: types[product.family], source: 'reconstructed',
       aliases: [...product.features, ...(isGeForceProductId(asset.id) ? ['GeForce', 'FE', '创始版', '公版显卡'] : []), ...(asset.id === 'nvidia-dgx-station' ? ['NV Studio', 'NVIDIA Studio'] : [])],
       preview: nvidiaPreviewUrl(asset.id), download: nvidiaModelUrl(asset.id) }
   }
   if (isSpacecraftId(asset.id)) {
     const item = spacecraftSpec(asset.id)
-    return { ...asset, brand: 'spacex', type: 'kind' in item ? item.kind : 'rocket', source: 'reconstructed', aliases: item.aliases,
+    return { ...asset, triangles: spacecraft[asset.id].triangles, brand: 'spacex', type: 'kind' in item ? item.kind : 'rocket', source: 'reconstructed', aliases: item.aliases,
       preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
   }
-  if (isCarId(asset.id)) return { ...asset, brand: 'original', type: 'car', source: 'original', aliases: ['方程式赛车', 'racing', 'F1'], preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
+  const triangles = originalTriangles[asset.id]
+  if (isCarId(asset.id)) return { ...asset, triangles, brand: 'original', type: 'car', source: 'original', aliases: ['方程式赛车', 'racing', 'F1'], preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
   const types = { rocket: 'rocket', basalt: 'nature', launchpad: 'facility', antenna: 'facility' } as const
-  return { ...asset, brand: 'original', type: types[asset.id as keyof typeof types], source: 'original', aliases: [], preview: `/models/thumbnails/${asset.id}.webp` }
+  return { ...asset, triangles, brand: 'original', type: types[asset.id], source: 'original', aliases: [], preview: `/models/thumbnails/${asset.id}.webp` }
 }
 
 const featured: AssetId[] = [
@@ -165,6 +181,8 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
     && (!serial || (/^(booster|助推器)$/.test(serial[1]) ? ['b'] : ['s', 'sn'])
       .some(prefix => searchIndex.get(model.id)!.words.has(prefix + serial[2]))))
   if (state.sort === 'name') result.sort((a, b) => collator.compare(a.name, b.name))
+  if (state.sort === 'faces-asc') result.sort((a, b) => a.triangles - b.triangles)
+  if (state.sort === 'faces-desc') result.sort((a, b) => b.triangles - a.triangles)
   if (state.sort === 'brand') result.sort((a, b) => collator.compare(MODEL_BRANDS[a.brand], MODEL_BRANDS[b.brand]) || collator.compare(a.name, b.name))
   return result
 }

@@ -78,7 +78,6 @@ export function TeslaDetails({ id }: { id: TeslaId }) {
       <div><dt>参考版本</dt><dd>{car.edition}</dd></div>
       <div><dt>长 × 宽 × 高</dt><dd>{car.length} × {car.width} × {car.height} mm</dd></div>
       <div><dt>轴距</dt><dd>{car.wheelbase} mm</dd></div>
-      <div><dt>三角面</dt><dd>{meta.triangles.toLocaleString()}</dd></div>
       <div><dt>模型文件</dt><dd>GLB · {(meta.bytes / 1048576).toFixed(2)} MiB</dd></div>
     </dl>
     <p className="sidebar-footnote">车宽不含后视镜。按公开尺寸与照片近似复原外观。

@@ -5,6 +5,8 @@ import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import * as THREE from 'three'
 import { AssetModel } from './Models'
+import { ModelStage, type OnVRReady } from './ModelStage'
+import { rememberOrbit } from './orbitFraming'
 import { bindContextLoss } from './useManagedGLTF'
 import { assetById } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
@@ -118,12 +120,16 @@ const phoneCameraTarget = new THREE.Vector3(0.45, 1.36, 0.18)
 
 const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean; interactive?: boolean; car?: boolean; tesla?: boolean; productId?: ProductId; productView?: ProductView; lens?: LensId; highland?: HighlandView; spacecraft?: SpacecraftId; view?: SpacecraftView; phoneView?: PhoneView; separated?: boolean; nvidiaId?: NvidiaProductId; consoleId?: ConsoleProductId }>(function Controls({ autoRotate = false, scene = false, interactive = true, car = false, tesla = false, productId, productView, lens, highland, spacecraft, view = 'full', phoneView, separated = false, nvidiaId, consoleId }, ref) {
   const controls = useRef<OrbitControlsImpl>(null)
+  const lastPreset = useRef<string | null>(null)
   const inspect = tesla || !!productId || !!consoleId || !!nvidiaId
   const maxDistance = scene ? 90 : productId ? 104 : spacecraft ? spacecraftMaxDistance(spacecraft) : highland ? 48 : 20
   const minDistance = scene ? 12 : spacecraft ? 0.45 : inspect || phoneView ? 2.4 : 5
   const { camera, invalidate, size } = useThree()
   useEffect(() => {
     if (!scene && !interactive) return
+    const preset = [productId, productView, lens, highland, spacecraft, view, separated, phoneView, nvidiaId, consoleId].join('/')
+    const restore = !scene && lastPreset.current === preset ? rememberOrbit(controls.current) : undefined
+    lastPreset.current = preset
     const fit = Math.max(1, (scene ? 1.08 : tesla ? 1.13 : nvidiaId ? isGeForceProductId(nvidiaId) ? 1.26 : 1.04 : consoleId ? .72 : 0.9) / (size.width / size.height))
     const shot = spacecraft && spacecraftShot(spacecraft, view, separated, size.width, size.height)
     if (scene) camera.position.set(25, 23, 31).multiplyScalar(fit)
@@ -153,7 +159,10 @@ const Controls = forwardRef<ViewActions, { autoRotate?: boolean; scene?: boolean
     if (highland && camera instanceof THREE.PerspectiveCamera && controls.current) {
       controls.current.target.copy(frameHighland(camera, highland, size.width / size.height))
     }
-    controls.current?.update(); controls.current?.saveState(); invalidate()
+    controls.current?.update()
+    controls.current?.saveState()
+    restore?.()
+    invalidate()
   }, [camera, invalidate, interactive, scene, car, tesla, productId, productView, lens, highland, spacecraft, view, phoneView, separated, nvidiaId, consoleId, size.width, size.height])
   useImperativeHandle(ref, () => ({
     reset() { controls.current?.reset(); invalidate() },
@@ -197,7 +206,7 @@ function OrbitFloor({ y = -2.7 }: { y?: number }) {
   </group>
 }
 
-export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean; compact?: boolean; autoRotate?: boolean; separated?: boolean; view?: SpacecraftView; phoneView?: PhoneView; highlandView?: HighlandView; productView?: ProductView; lens?: LensId; onSnapshot?: (url: string) => void }>(function ModelCanvas({ id, hero = false, compact = false, autoRotate = false, separated = false, view = 'full', phoneView, highlandView = 'front', productView = 'hero', lens, onSnapshot }, ref) {
+export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; onVRReady?: OnVRReady; solo?: boolean; hero?: boolean; compact?: boolean; autoRotate?: boolean; separated?: boolean; view?: SpacecraftView; phoneView?: PhoneView; highlandView?: HighlandView; productView?: ProductView; lens?: LensId; onSnapshot?: (url: string) => void }>(function ModelCanvas({ id, onVRReady, solo = false, hero = false, compact = false, autoRotate = false, separated = false, view = 'full', phoneView, highlandView = 'front', productView = 'hero', lens, onSnapshot }, ref) {
   const asset = assetById[id]
   const [displayed, setDisplayed] = useState<string>()
   const [contextLost, setContextLost] = useState(false)
@@ -227,13 +236,15 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; hero?: boolean
         <directionalLight position={[1.8, -6, -4.1]} intensity={3.2} color="#f5f8ff" />}
       {(id === 'super-heavy-bn2-1' || id === 'super-heavy-b7-1') && view === 'coupling' &&
         <directionalLight position={[1.66, -7, -1.51]} intensity={id === 'super-heavy-b7-1' ? 1.24 : 3.9} color="#f4f8ff" />}
-      <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole || tesla || product ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}>
-        <group position={kit?.shift ?? [0, 0, 0]}>
-          <AssetModel id={id} separated={separated} stowed={view === 'stowed'} />
-          {kit && <group position={kit.local}><AssetModel id={kit.lens} /></group>}
+      <ModelStage onVRReady={onVRReady}>
+        <group position={[0, y, 0]} rotation={id === 'rocket' ? [0, 0, hero ? -0.34 : -0.08] : [0, gameConsole || tesla || product ? 0 : nvidia ? .05 : spacecraft ? -0.45 : -0.3, 0]} scale={asset.viewScale * (compact ? 0.98 : id === 'rocket' && !hero ? 0.87 : 1)}>
+          <group position={kit?.shift ?? [0, 0, 0]}>
+            <AssetModel id={id} separated={separated} stowed={view === 'stowed'} />
+            {kit && <group position={kit.local}><AssetModel id={kit.lens} /></group>}
+          </group>
         </group>
-      </group>
-      {!compact && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && (!satellite || view === 'full') && <OrbitFloor y={floorY} />}
+      </ModelStage>
+      {!compact && !solo && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && (!satellite || view === 'full') && <OrbitFloor y={floorY} />}
       <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} tesla={!!tesla} productId={product?.id} productView={productView} lens={kit?.lens} highland={id === 'tesla-model-3' ? highlandView : undefined} spacecraft={spacecraft ? id : undefined} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady key={viewKey} onReady={() => setDisplayed(viewKey)} onSnapshot={onSnapshot} />
     </Suspense>

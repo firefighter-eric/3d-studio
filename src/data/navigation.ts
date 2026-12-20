@@ -1,9 +1,14 @@
 import { assets, games, scenes } from './catalog'
+import type { AssetId } from './catalog'
+import { isProduct } from '../collection/products'
+import { compatibleLenses, type LensId } from '../collection/optics'
+import { djiProduct, isDjiId } from '../dji/specs'
 
 export const tabLabels = { models: '模型', scenes: '场景', animations: '动画', games: '游戏' }
 export const sectionUnits = { scenes: '个场景', animations: '部动画', games: '款游戏' }
 export type Tab = keyof typeof tabLabels
-export type Route = { tab: Tab; detail?: string }
+export type ModelView = { solo?: boolean; lens?: LensId; variant?: string }
+export type Route = { tab: Tab; detail?: string; modelView?: ModelView }
 
 export const sections = {
   models: assets,
@@ -16,9 +21,31 @@ export const sections = {
 }
 
 export function readRoute(hash: string): Route {
-  const [section, id] = hash.replace(/^#/, '').split('?')[0].split('/')
+  const [path, query] = hash.replace(/^#/, '').split('?')
+  const [section, id] = path.split('/')
   const tab = Object.hasOwn(sections, section) ? section as Tab : 'models'
-  return { tab, detail: sections[tab].find(item => item.id === id)?.id }
+  const detail = sections[tab].find(item => item.id === id)?.id
+  if (tab === 'models' && detail && query) {
+    const params = new URLSearchParams(query)
+    const modelView: ModelView = {}
+    if (params.get('solo') === '1') modelView.solo = true
+    const variant = params.get('variant')
+    if (variant && variant !== 'default' && isDjiId(id) && djiProduct(id).variants.some(item => item.key === variant)) {
+      modelView.variant = variant
+    }
+    const lens = isProduct(id) && compatibleLenses(id).find(key => key === params.get('lens'))
+    if (lens) modelView.lens = lens
+    if (Object.keys(modelView).length) return { tab, detail, modelView }
+  }
+  return { tab, detail }
+}
+
+export function modelViewHash(id: AssetId, { solo, variant, lens }: ModelView) {
+  const params = new URLSearchParams()
+  if (solo) params.set('solo', '1')
+  if (variant && variant !== 'default') params.set('variant', variant)
+  if (lens) params.set('lens', lens)
+  return `#models/${id}${params.size ? `?${params}` : ''}`
 }
 
 export function pageTitle({ tab, detail }: Route) {
