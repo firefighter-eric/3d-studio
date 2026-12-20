@@ -68,8 +68,17 @@ def neo_fan(side,front):
     lathe('Column',zero,[(6.13,-11.64),(6.74,-11.21),(7.05,-10.46),
           (7.14,-9.63),(7.15,-5.93),(7.34,-5.69),(7.34,-5.13),
           (6.97,-4.93),(6.84,-3.24),(6.77,-3.11)],m['base'],T,92,False)
+    # The bell, three blades and retainers rotate as a unit. The fixed
+    # column, ducts and upper web remain on the airframe.
+    group('Three-blade rotor')
     lathe('Bell',zero,[(6.32,-3.66),(6.65,-3.19),(6.76,-2.43),(6.75,-.54),
           (6.53,-.22),(5.81,.08),(5.31,.23),(4.99,.71)],m['rotor'],T,94,False)
+    ring('Bell chamfer',(0,0,-2.84),6.766,6.48,.29,m['rim'],T,.047,80)
+    for i in range(12):
+        group('Bell window',zero,Matrix.Rotation(tau*i/12,3,'Z'))
+        panel('Rotor vents',(6.734,0,-1.62),1.68,1.09,.41,.073,m['black'],.034,R,12,steps=4,bevel=2)
+        panel('Winding',(6.78,0,-1.62),1.13,.54,.22,.038,m['coil'],.014,R,12,steps=4,bevel=2)
+        end()
     disc('Hub centre',(0,0,1.74),5.74,3.87,m['prop'],T,.54,88)
     ring('Top ring',(0,0,3.66),5.09,3.98,.54,m['cap'],T,.16,76)
     disc('Axle cap',(0,0,3.68),3.94,.94,m['cap'],T,.31,78)
@@ -79,7 +88,7 @@ def neo_fan(side,front):
         seam('Pairing mark',[(4.51*cos(j*.084),4.51*sin(j*.084),3.96)
                             for j in range(9,28)],.26,'index')
     # Broad, rounded three-leaf silhouette, with a softer trailing edge
-    # and a visibly thicker root. For static display only.
+    # and a visibly thicker root. Pitch reduces toward the tip.
     hand=side*(1 if front else -1)
     for j in range(3):
         a=tau*j/3+(0 if side>0 else pi)+radians(2*hand)
@@ -89,18 +98,21 @@ def neo_fan(side,front):
                (26.32,4.13,-1.86,.36),(27.44,3.28,-2.22,.32),
                (28.04,1.61,-2.76,.27),(28.31,.4,-2.99,.17)]
         rows=[]
-        for x in knots(table,7):
+        for x in knots(table,6):
             half,off,depth=profile(table,x)
             row=[]
             for k in range(42):
                 t=k*tau/42
                 u=cos(t)
                 y=u*half
-                z=1.92+.86*(1-u*u)+.34*hand*y+sin(t)*depth
+                pitch=.535-.0114*x
+                z=1.94+.81*(1-u*u)+pitch*hand*y+sin(t)*depth
                 row.append((x,y+hand*off,z))
             rows.append(row)
         sections('Blade shell',rows,m['prop'])
         end()
+    fan_joint(side,front)
+    end()
 
 
 def neo_web(side):
@@ -261,13 +273,22 @@ def neo_windows(side):
     # A left display and a right ranging window. Both have a slim raised
     # rim and a separate inner face, unlike one continuous front visor.
     panel('Wing fairing',zero,34.88,15.04,3.52,11.71,m['wing'],2.61)
+    # Recess the two unequal windows in a stepped elastomer gasket.
+    panel('Bumper seal',(side*.66,-5.36,0),26.62,12.54,3.65,1.97,m['trim'],.89)
     panel('Window moulding',(side*.66,-5.43,0),25.74,11.58,3.27,2.06,m['base'],.91)
     if side<0:
         panel('Display bezel',(-1.03,-6.33,0),23.73,9.73,2.36,1.32,m['black'],.57)
         panel('Status display',(-1.03,-6.98,0),18.34,6.81,.67,.19,m['panel'],.073)
+        face('Display cover',(-1.03,-7.086,0),17.94,6.48,.74,m['smoke'])
         panel('Tab',(10.71,-6.58,0),1.54,3.94,.66,.96,m['wing'],.32)
     else:
         panel('Rangefinder',(-1.84,-6.36,0),17.36,9.44,1.62,1.47,m['mirror'],.63)
+        for j in (-1,1):
+            x=-1.84+j*4.24
+            panel('Receiver recess',(x,-7.098,0),6.91,7.71,1.45,.083,m['glass'],.03)
+            disc('Return aperture',(x,-7.17,0),2.61,.13,m['black'],F,.059,76)
+            optic('Range lens',(x,-7.24,0),1.84,.21,m['laser'],F,66,10)
+        face('Laser filter',(-1.84,-7.52,0),17.18,9.18,1.58,m['filter'])
         panel('Light port',(9.63,-6.41,0),4.26,9.44,1.43,1.37,m['panel'],.54)
         panel('Join',(-1.84,-7.09,0),.23,8.81,.11,.15,m['joint'],.061,steps=4)
     end()
@@ -306,6 +327,7 @@ def neo_camera():
         (5.64,8.25,-10.77,.26,11.81,.54,.66),
         (9.74,7.51,-9.91,.43,10.17,.71,.72),
         (12.41,5.26,-7.18,.44,7.39,.78,.81)]
+    group('Tilting camera')
     skin('Optics module',pod,m['gimbal2'],10,174)
     seam('Camera cap',[air_point(profile(pod,-2.72),-2.72,j*tau/124) for j in range(124)],
          .103,'black',True)
@@ -314,9 +336,21 @@ def neo_camera():
     panel('Outer mask',(0,-11.74,0),12.98,12.97,5.22,.94,m['glass'],.39)
     ring('Retainer',(0,-12.21,0),6.11,5.62,.86,m['alloy'],F,.179,103)
     optic('Objective',(0,-12.23,0),5.74,1.31,m['main'],F,168,32)
+    for j,(r,y) in enumerate([(5.98,-12.65),(5.78,-12.73),(5.49,-12.78)]):
+        ring('Optical thread',(0,y,0),r,r-.094,.117,m['rim' if j==1 else 'black'],F,.018,144)
+    for side in (-1,1):
+        disc('Pitch axle',(side*8.46,-.22,0),6.26,1.13,m['alloy'],(side,0,0),.27,92)
+    joint('camera-pitch',(0,-.22,0))
+    end()
     disc('Roll drum',(0,12.19,1.37),9.94,9.42,m['black'],B,1.02,115)
     disc('Roll plate',(0,15.51,1.37),9.62,4.57,m['gimbal'],B,.89,107)
     panel('Suspension',(0,14.84,10.41),25.87,17.53,4.26,7.61,m['gimbal'],1.63,B)
+    group('Strain relief')
+    for j in range(-3,4):
+        x=j*1.31
+        seam('Flexible lead',[(x,10.6,8.12),(x,11.9,11.19),(x,13.75,13.51),
+             (x,15.68,14.21),(x,17.21,13.72),(x,18.94,11.6)],.397,'rubber')
+    end()
     for j in range(-2,3):
         panel('Exhaust',(j*2.49,6.45,11.49),1.28,7.41,.61,1.23,m['black'],.52,T,steps=5)
         panel('Vent',(2.49*j,2.36,-10.99),1.16,7.71,.55,1.21,m['black'],.47,D,steps=5)
@@ -356,10 +390,14 @@ def neo_body():
 
 
 def model(variant):
-    airframe_finish('939396','797a7e','88888c','37383a')
-    m['base']=paint('Neo shroud','808186',.462,.097,.162)
-    m['cage']=paint('Neo safety hoops','6d6d70',.443,.136,.152)
+    airframe_finish('a2a2a5','858689','929397','38383b')
+    m['base']=paint('Neo shroud','898a8d',.462,.097,.162)
+    m['cage']=paint('Neo safety hoops','76767a',.443,.136,.152)
     m['trim']=paint('Neo lower ribs','505154',.446,.171,.15)
+    m['filter']=clear_finish('IR filter','161418',.76,.16)
+    m['smoke']=clear_finish('Status cover','424444',.34)
+    m['coil']=paint('Copper windings','704434',.39,.66)
+    m['laser']=paint('Range optics','251e29',.21,.36,coat=.32)
     m['index']=paint('Orange hub index','fe9437',.37,.051)
     m['joint']=paint('Pack seam','3e3f41',.41,.173)
     m['panel']=paint('Neo display','252526',.276,.08,coat=.124)

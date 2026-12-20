@@ -227,6 +227,83 @@
     ]
   },
   {
+    "id": "dji-neo",
+    "slug": "neo",
+    "name": "DJI Neo",
+    "category": "无人机",
+    "family": "guarded",
+    "quality": "reconstructed",
+    "description": "初代掌上跟拍机。白色机壳、单环桨保和开放式单轴云台，底部可见视觉与红外模组。",
+    "features": [
+      "Neo 1",
+      "三叶螺旋桨",
+      "单轴云台"
+    ],
+    "source": "https://www.dji.com/cn/neo",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/09cfafb5de4ee360376db4a53fd57f29@ultra.jpg",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "外观展示"
+      }
+    ]
+  },
+  {
+    "id": "dji-goggles-3",
+    "slug": "goggles-3",
+    "name": "DJI Goggles 3",
+    "category": "飞行眼镜",
+    "family": "goggles",
+    "quality": "reconstructed",
+    "description": "DJI 飞行眼镜 3。展开式双天线、前方双目摄像头和带调节轮的后置电池头带。",
+    "features": [
+      "FPV 眼镜",
+      "双目镜片",
+      "可调屈光度"
+    ],
+    "source": "https://www.dji.com/cn/goggles-3",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/photo/image/54baef3cea33948bf9c408da8b2b7c43@large.jpg",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "外观展示"
+      }
+    ]
+  },
+  {
+    "id": "dji-romo-p",
+    "slug": "romo-p",
+    "name": "DJI ROMO P",
+    "category": "扫地机器人",
+    "family": "vacuum",
+    "quality": "reconstructed",
+    "description": "透明水箱版扫拖机器人。可单独查看机器人底部的双滚刷和双拖布，或透过基站外壳观察风道与集尘仓。",
+    "features": [
+      "扫地机",
+      "清洁机器人",
+      "透明基站"
+    ],
+    "source": "https://www.romo.tech/cn/romo",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/dd84066a06420ee796c7bd52b89df978@ultra.webp",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "入站"
+      },
+      {
+        "key": "robot",
+        "label": "单机"
+      },
+      {
+        "key": "station",
+        "label": "基站"
+      }
+    ]
+  },
+  {
     "id": "dji-neo-2",
     "slug": "neo-2",
     "name": "DJI Neo 2",

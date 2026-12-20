@@ -422,6 +422,15 @@ test('AirPods Max is a reconstruction and keeps the official AirPods entry separ
   assert.deepEqual(search('AirPods Pro 3').map(m => [m.id, m.source]), [['apple-airpods-pro', 'official']])
 })
 
+test('selected models include both Neo generations, ROMO P and two kinds of eyewear', () => {
+  const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query }).map(m => m.id)
+  for (const query of ['Neo1', '初代 Neo']) assert.ok(search(query).includes('dji-neo'))
+  assert.ok(search('Neo 2').includes('dji-neo-2'))
+  assert.ok(search('大疆 扫地机').includes('dji-romo-p'))
+  assert.ok(search('飞行眼镜 3').includes('dji-goggles-3'))
+  for (const query of ['雷朋', 'Ray-Ban Meta', 'AI眼镜', 'RW4012']) assert.ok(search(query).includes('meta-ray-ban-wayfarer-gen-2'), query)
+})
+
 test('Quest aliases resolve to the Meta headset independently of Apple headsets', () => {
   for (const query of ['Quest 3', 'MetaQuest3', 'Oculus', '脸书']) {
     const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'headset', query })

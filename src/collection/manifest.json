@@ -258,5 +258,18 @@
     "textures": 1,
     "sha256": "d3cd0c62929deb8765c1b5132fe4c46db16de55877aa30e4f177b60b1f01bdf1",
     "previewSha256": "464c8b9b31d9694ebb1016380faadeb5a9e3241cc97782cf0c96804b393b87e1"
+  },
+  "meta-ray-ban-wayfarer-gen-2": {
+    "bytes": 713392,
+    "dimensions": [
+      0.14874403923749924,
+      0.04661276936531067,
+      0.1565722580999136
+    ],
+    "triangles": 219643,
+    "draws": 35,
+    "textures": 1,
+    "sha256": "3eecdac8221f819cae1154b44e608b90ffb74a5b4a9c5b52a6f5bc6f5adcbfdc",
+    "previewSha256": "95bebd43cc372a986d8fe87cb6138fe41edf6b259d0fe2d02bc8c20507db9411"
   }
 }

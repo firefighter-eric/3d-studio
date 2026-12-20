@@ -7,10 +7,12 @@ from pathlib import Path
 
 args = sys.argv[sys.argv.index('--')+1:]
 slug, variant = args[:2]
-out = Path('output/dji') / (slug+'-'+variant)
+collection = variant == 'collection'
+out = Path('output/collection',slug,'review') if collection else Path('output/dji',slug+'-'+variant)
 out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(Path('public/models/dji',out.name+'.glb').resolve()))
+asset = Path('public/models/collection',slug+'.glb') if collection else Path('public/models/dji',out.name+'.glb')
+bpy.ops.import_scene.gltf(filepath=str(asset.resolve()))
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
 scene.cycles.samples = 7
@@ -108,6 +110,14 @@ proof('studio', 24, 15, size=960)
 if len(args) > 2:
     az, el, *crop = map(float, args[2:])
     proof('detail', az, el, focus=crop, size=840)
+
+if slug in ('neo','neo-2','goggles-3','romo-p','meta-ray-ban-wayfarer-gen-2'):
+    proof('studio-clay', 24, 15, True, size=960)
+    proof('front-clay', 0, 0, True, size=900)
+    proof('top', 180, 89.99, size=880)
+    proof('belly', 11, -73, size=840)
+    if len(args) > 2:
+        proof('detail-clay', az, el, True, focus=crop, size=840)
 
 if pocket:
     proof('front-clay', 0, 0, True, size=900)

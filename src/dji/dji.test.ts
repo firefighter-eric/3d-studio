@@ -12,16 +12,18 @@ import { DJI_PRODUCTS, djiFile, djiReference, filterDjiProducts, isDjiId } from 
 import reconstructions from './reconstructions.json'
 import { assetById, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 
-test('DJI collection keeps the newest selected generation in each product line', () => {
-  assert.equal(DJI_PRODUCTS.length, 20)
-  assert.equal(new Set(DJI_PRODUCTS.map(product => product.id)).size, 20)
-  for (const slug of ['osmo-pocket-3', 'osmo-action-4', 'osmo-action-5-pro', 'mini-4-pro', 'mavic-3-pro', 'neo', 'mic-mini', 'osmo-mobile-8', 'rs-4', 'rs-3-mini']) assert.equal(isDjiId(`dji-${slug}`), false, slug)
+test('DJI collection includes both generations of Neo and the selected product lines', () => {
+  assert.equal(DJI_PRODUCTS.length, 23)
+  assert.equal(new Set(DJI_PRODUCTS.map(product => product.id)).size, 23)
+  for (const slug of ['osmo-pocket-3', 'osmo-action-4', 'osmo-action-5-pro', 'mini-4-pro', 'mavic-3-pro', 'mic-mini', 'osmo-mobile-8', 'rs-4', 'rs-3-mini']) assert.equal(isDjiId(`dji-${slug}`), false, slug)
   const pockets = filterDjiProducts('Osmo 相机', 'reconstructed', 'pocket')
   assert.deepEqual(pockets.map(p => p.slug).sort(), ['osmo-pocket-4', 'osmo-pocket-4p'])
   for (const product of pockets) assert.deepEqual(product.variants.map(v => v.label), ['横屏', '竖屏'])
   assert.equal(filterDjiProducts('全部', 'official', '').length, 3)
-  assert.equal(filterDjiProducts('全部', 'reconstructed', '').length, 17)
-  assert.deepEqual(['Osmo 相机', '无人机', '稳定器', '麦克风'].map(category => filterDjiProducts(category, 'all', '').length), [5, 8, 5, 2])
+  assert.equal(filterDjiProducts('全部', 'reconstructed', '').length, 20)
+  assert.deepEqual(['Osmo 相机', '无人机', '稳定器', '麦克风', '飞行眼镜', '扫地机器人'].map(category => filterDjiProducts(category, 'all', '').length), [5, 9, 5, 2, 1, 1])
+  assert.deepEqual(filterDjiProducts('无人机', 'all', 'neo').map(p => p.id).sort(), ['dji-neo', 'dji-neo-2'])
+  assert.deepEqual(filterDjiProducts('全部', 'all', '扫地机')[0].variants.map(v => v.key), ['default', 'robot', 'station'])
   assert.equal(filterDjiProducts('无人机', 'all', ' MAvic 4 PRO ')[0].id, 'dji-mavic-4-pro')
   assert.equal(filterDjiProducts('麦克风', 'official', '').length, 0)
 })
@@ -380,6 +382,73 @@ function checkMicDock(scene: import('@gltf-transform/core').Scene, mini: boolean
   }
 }
 
+function checkMechanisms(scene: import('@gltf-transform/core').Scene, slug: string, variant: string) {
+  const axes = new Map<string, import('@gltf-transform/core').Node>()
+  scene.traverse(node => {
+    if (node.getName().startsWith('axis-')) axes.set(node.getName().slice(5), node)
+  })
+  function axis(name: string) {
+    const node = axes.get(name)
+    assert.ok(node && node.listChildren().length, `${slug} missing ${name}`)
+    return node
+  }
+  if (slug === 'neo' || slug === 'neo-2') {
+    const objective = axis('camera-pitch')
+    assert.ok(objective.listChildren().some(n => n.getMesh()?.listPrimitives().some(p => p.getMaterial()?.getName() === 'Main objective')))
+    const [track, spacing, radius] = slug === 'neo' ? [89.2, 62.2, 25.4] : [98.1, 65.32, 28.5]
+    for (const side of ['left', 'right']) {
+      const front = axis('rotor-front-' + side), rear = axis('rotor-rear-' + side)
+      assert.ok(Math.abs((front.getTranslation()[2] - rear.getTranslation()[2])*1000 - spacing) < .05)
+      for (const rotor of [front, rear]) {
+        assert.ok(Math.abs(rotor.getTranslation()[0]*2000 - (side === 'left' ? -track : track)) < .05)
+        // A detached blade or a misplaced pivot clips the stationary guard.
+        let reach = 0
+        const hub = new Vector3().fromArray(rotor.getWorldTranslation())
+        const point = new Vector3()
+        rotor.traverse(child => {
+          const transform = new Matrix4().fromArray(child.getWorldMatrix())
+          for (const p of child.getMesh()?.listPrimitives() ?? []) {
+            const material = p.getMaterial()!.getName()
+            assert.ok(!/hoop|guard|shroud/i.test(material))
+            if (material !== 'Composite blade') continue
+            const positions = p.getAttribute('POSITION')!.getArray()!
+            for (let i = 0; i < positions.length; i += 3) {
+              point.fromArray(positions, i).applyMatrix4(transform).sub(hub)
+              reach = Math.max(reach, Math.hypot(point.x, point.z)*1000)
+            }
+          }
+        })
+        assert.ok(Math.abs(reach - radius) < .45, slug + ' rotor reach ' + reach)
+      }
+    }
+  } else if (slug === 'goggles-3') {
+    for (const side of ['left','right']) {
+      axis('antenna-' + side)
+      axis('diopter-' + side)
+    }
+    axis('tension')
+  } else if (slug === 'romo-p') {
+    assert.equal(axes.has('station'), variant !== 'robot')
+    assert.equal(axes.has('robot'), variant !== 'station')
+    for (const name of ['station','robot']) {
+      if (!axes.has(name)) continue
+      let transparent = false
+      axis(name).traverse(node => {
+        for (const p of node.getMesh()?.listPrimitives() ?? []) {
+          const m = p.getMaterial()
+          if (m?.getName() === 'Clear polycarbonate' && m.getAlphaMode() === 'BLEND' && m.getBaseColorFactor()[3] < .4) transparent = true
+        }
+      })
+      assert.ok(transparent, name + ' cover must reveal its interior')
+    }
+    if (variant !== 'station') {
+      for (const mechanism of ['brush', 'drum', 'wheel', 'mop']) for (const side of ['left','right']) {
+        assert.equal(axis(mechanism + '-' + side).getParentNode(), axis('robot'))
+      }
+    }
+  }
+}
+
 test('every shipped DJI variant decodes, is self-contained, and agrees with its manifest', async () => {
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule() })
   for (const product of DJI_PRODUCTS) {
@@ -395,6 +464,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri), `${product.name}: external buffer`)
       assert.ok(json.images.every((image: { uri?: string }) => !image.uri), `${product.name}: external image`)
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
+      checkMechanisms(scene, product.slug, variant.key)
       if (product.family === 'pocket') checkPocket(scene, product.slug === 'osmo-pocket-4p', variant.key === 'alternate')
       if (product.slug === '360-2') checkPanoramicShoe(scene)
       if (product.slug === 'rs-5') checkRS5Mount(scene)
@@ -440,7 +510,8 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
         }
         const names = new Set(root.listMaterials().map(m => m.getName()))
         for (const landmark of study.landmarks) assert.ok(names.has(landmark), product.name + ' lost ' + landmark)
-        const draws = root.listMeshes().flatMap(mesh => mesh.listPrimitives())
+        // Symmetric parts can share one mesh under separate movable nodes.
+        const draws = root.listNodes().flatMap(node => node.getMesh()?.listPrimitives() ?? [])
         assert.equal(draws.length, info.meshes)
         assert.ok(draws.some(p => p.getMaterial()?.getNormalTexture()), product.name + ' lost its surface finish')
         for (const primitive of draws) {
@@ -468,7 +539,7 @@ test('DJI models join the shared scene and survive local layout persistence', ()
   const storage = new Map<string, string>()
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value) } })
   try {
-    const selected = ['dji-osmo-pocket-4p', 'dji-osmo-pocket-4', 'dji-mavic-4-pro', 'dji-mic-3'] as const
+    const selected = ['dji-osmo-pocket-4p', 'dji-osmo-pocket-4', 'dji-mavic-4-pro', 'dji-mic-3', 'dji-neo', 'dji-neo-2', 'dji-romo-p', 'dji-goggles-3'] as const
     const instances = createInstances([...selected], [])
     assert.equal(instances.length, selected.length)
     instances.forEach(instance => { assert.ok(instance.scale > 0 && instance.scale <= 3); assert.ok(assetById[instance.assetId]) })

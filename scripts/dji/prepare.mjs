@@ -11,7 +11,7 @@ if (!product) throw new Error('Expected a reconstructed DJI slug')
 const read = name => readFile('scripts/dji/'+name+'.py','utf8')
 const libraries = {
   pocket: ['pocket'], mic: ['soundcase'], rs: ['cinema'], cinema: ['cinema'],
-  foldable: ['flight'], guarded: ['flight'],
+  foldable: ['flight'], guarded: ['flight', 'mechanisms'], goggles: ['flight', 'mechanisms'], vacuum: ['flight', 'mechanisms'],
 }
 if (product.family === 'pocket') {
   const { optics, playback } = await import('./pocket-maps.mjs')
