@@ -77,9 +77,34 @@
     ]
   },
   {
+    "id": "dji-osmo-360",
+    "slug": "osmo-360",
+    "name": "Osmo 360",
+    "aliases": ["初代 Osmo 360", "Osmo 360 一代", "Osmo 360 第一代"],
+    "category": "Osmo 相机",
+    "family": "panorama",
+    "quality": "reconstructed",
+    "description": "初代全景相机，双面鱼眼镜头配平滑镜圈，背板上有细条状态灯。",
+    "features": [
+      "2 英寸触屏",
+      "双侧快拆槽与四个充电触点",
+      "1/4″-20 螺纹孔"
+    ],
+    "source": "https://www.dji.com/cn/360",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/ce27b29e85d2c32cc4710cf353e736c2@ultra.webp",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "外观展示"
+      }
+    ]
+  },
+  {
     "id": "dji-360-2",
     "slug": "360-2",
     "name": "Osmo 360 II",
+    "aliases": ["Osmo 360 二代", "Osmo 360 第二代", "Osmo 360 2"],
     "category": "Osmo 相机",
     "family": "panorama",
     "quality": "reconstructed",
