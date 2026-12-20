@@ -85,6 +85,26 @@
       }
     }
   },
+  "dji-osmo-360": {
+    "quality": "reconstructed",
+    "units": "metres",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
+    "variants": {
+      "default": {
+        "file": "/models/dji/osmo-360-default.glb",
+        "bytes": 1379720,
+        "triangles": 357690,
+        "meshes": 17,
+        "textures": 3,
+        "dimensions": [
+          0.06100933812558651,
+          0.08100000023841858,
+          0.03629999980330467
+        ],
+        "sha256": "1b8a804a302a8a7520229588b73216a8956d696239f660f95d499925796e17bb"
+      }
+    }
+  },
   "dji-360-2": {
     "quality": "reconstructed",
     "units": "metres",

@@ -13,6 +13,7 @@ const libraries = {
   pocket: ['pocket'], mic: ['soundcase'], rs: ['cinema'], cinema: ['cinema'],
   foldable: ['flight'], guarded: ['flight', 'mechanisms'], goggles: ['flight', 'mechanisms'], vacuum: ['flight', 'mechanisms'],
 }
+if (slug === 'osmo-360') await import('./panorama-maps.mjs')
 if (product.family === 'pocket') {
   const { optics, playback } = await import('./pocket-maps.mjs')
   const single = slug === 'osmo-pocket-4'

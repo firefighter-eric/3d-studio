@@ -13,6 +13,14 @@
     "boundsMm": { "default": [59.1, 69.03, 28.49] },
     "landmarks": ["Nano front glass", "Vision Dock OLED", "Dock graphite", "Smoked Nano PC"]
   },
+  "osmo-360": {
+    "specs": "https://www.dji.com/360/specs",
+    "drawing": "https://dl.djicdn.com/downloads/Osmo_360/20250905/Osmo_360_User_Manual_v1.2_zh-cn.pdf#page=6",
+    "reference": "第一代机身 61 × 36.3 × 81 mm，2 英寸触屏。按产品图和手册第 6 页估计壳体曲率、镜片镀膜、仓盖与快拆槽深度，屏幕画面为自绘示意。",
+    "boundsMm": { "default": [61, 81, 36.3] },
+    "optics": 2,
+    "landmarks": ["Osmo 360 graphite", "Main objective", "Fixed lens rim", "Silver key print", "Paddle panorama", "Flush green indicator"]
+  },
   "360-2": {
     "specs": "https://www.dji.com/cn/360-2/specs",
     "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/360-2/20261118/Osmo_360_II_User_Manual_v1.2_zh-cn.pdf#page=6",

@@ -7,7 +7,7 @@ export type DjiCategory = 'Osmo 相机' | '无人机' | '稳定器' | '麦克风
 export interface DjiVariant { key: string; label: string; source?: string; sourceSha256?: string }
 export interface DjiProduct {
   id: DjiId; slug: string; name: string; category: DjiCategory; family: string
-  quality: 'official' | 'reconstructed'; description: string; features: string[]
+  quality: 'official' | 'reconstructed'; description: string; features: string[]; aliases?: string[]
   source: string; referenceImage: string; variants: DjiVariant[]
 }
 export interface DjiFile {
@@ -25,10 +25,12 @@ export function djiFile(id: DjiId, variant = 'default'): DjiFile {
 }
 export function qualityLabel(quality: DjiProduct['quality']) { return quality === 'official' ? '官网展示模型' : '外观近似模型' }
 export function filterDjiProducts(category: string, quality: string, query: string) {
-  const search = query.trim().toLocaleLowerCase().replace(/\s+/g, '')
+  const normalize = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, '')
+  const search = normalize(query)
   return DJI_PRODUCTS.filter(product => (category === '全部' || product.category === category)
     && (quality === 'all' || product.quality === quality)
-    && (!search || `${product.name}${product.category}${product.family}${product.description}${product.features.join(' ')}`.toLocaleLowerCase().replace(/\s+/g, '').includes(search)))
+    && (!search || normalize([product.name, product.category, product.family, product.description, ...product.features].join(' ')).includes(search)
+      || product.aliases?.some(alias => normalize(alias).includes(search))))
 }
 
 export function djiReference(slug: string) {

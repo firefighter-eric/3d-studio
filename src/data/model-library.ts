@@ -99,7 +99,7 @@ function describeModel(asset: ModelAsset): LibraryModel {
     const types: Record<typeof product.category, ModelType> = { 'Osmo 相机': 'camera', '无人机': 'drone', '稳定器': 'stabilizer', '麦克风': 'microphone', '飞行眼镜': 'headset', '扫地机器人': 'robot' }
     const file = djiFile(asset.id)
     return { ...asset, triangles: file.triangles, brand: 'dji', type: product.id === 'dji-ronin-4d' ? 'camera' : types[product.category], source: product.quality,
-      aliases: [product.family, product.category, ...product.features], preview: `/models/dji/thumbnails/${product.slug}.webp`, download: file.file }
+      aliases: [product.family, product.category, ...product.features, ...(product.aliases ?? [])], preview: `/models/dji/thumbnails/${product.slug}.webp`, download: file.file }
   }
   if (isNvidiaProductId(asset.id)) {
     const product = nvidiaProduct(asset.id)
@@ -166,6 +166,8 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
       .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
       // The first Mobile satellite also carries a V2 Mini platform alias.
       .replace(/\b(mobile|d[2t]c|direct[\s-]*to[\s-]*cell)[\s-]+(?=v[12]\b)/giu, '$1')
+      // Both Osmo 360 generations have a 2-inch display.
+      .replace(/(osmo\s*360)[\s-]+(?=2\b)/giu, '$1')
       // Keep the Dragon generation attached so years like 2011 do not match.
       .replace(/\bdragon[\s-]+(?=v?[12]\b)/giu, 'dragon').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)

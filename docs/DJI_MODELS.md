@@ -2,7 +2,7 @@
 
 [文档总览](README.md) · [统一资产规范](ASSETS.md) · [使用指南](USER_GUIDE.md) · [制作工具配置](DEVELOPMENT.md)
 
-首批型号于 2026-09-06 核对。2026-12-19 复核 Pocket 系列，分别收录双摄 4P 与单摄 4。2026-12-20 新增初代 Neo、Goggles 3 和 ROMO P，精修 Neo 2，现共 23 款。颜色和套装不单独计数。RS、RS Pro、RS Mini 和 Mic、Mic Mini 分别作为独立产品线。同一产品的展开、折叠等状态在详情中切换，不增加卡片数量。
+首批型号于 2026-09-06 核对。2026-12-19 复核 Pocket 系列，分别收录双摄 4P 与单摄 4。2026-12-20 新增初代 Osmo 360、初代 Neo、Goggles 3 和 ROMO P，精修 Neo 2，现共 24 款。颜色和套装不单独计数。RS、RS Pro、RS Mini 和 Mic、Mic Mini 分别作为独立产品线。同一产品的展开、折叠等状态在详情中切换，不增加卡片数量。
 
 当前入口为统一模型库的「DJI」品牌筛选。类型、来源与搜索可以组合，详情仍提供构型切换；加入场景使用默认构型，下载使用当前查看构型。
 
@@ -11,6 +11,7 @@
 | Osmo 相机 | [Osmo Pocket 4P](https://www.dji.com/cn/osmo-pocket-4p) | Blender MCP 外观重建，双摄镜组、三轴云台与横竖两种屏幕姿态 |
 | Osmo 相机 | [Osmo Pocket 4](https://www.dji.com/cn/osmo-pocket-4) | Blender MCP 外观重建，独立单摄镜窗、短支架、四触点电机与横竖两种屏幕姿态 |
 | Osmo 相机 | [Osmo Action 6](https://www.dji.com/cn/osmo-action-6) | Blender MCP 外观重建，双屏、滚花镜头环与快拆凹槽 |
+| Osmo 相机 | [Osmo 360](https://www.dji.com/cn/360) | Blender MCP 外观重建，平滑镜圈、浅灰拍摄键环、背部指示灯和底部双快拆槽 |
 | Osmo 相机 | [Osmo 360 II](https://www.dji.com/cn/360-2) | Blender MCP 外观重建，双面球冠镜片、触屏、背部卡槽与底部快拆座 |
 | Osmo 相机 | [Osmo Nano](https://www.dji.com/cn/nano) | Blender MCP 外观重建，横置相机、卡扣与屏幕底座扬声器 |
 | 无人机 | [DJI Mavic 4 Pro](https://www.dji.com/cn/mavic-4-pro) | Blender MCP 外观重建，球形三摄影像云台、上视及下视镜组、收展机臂和桨叶 |
@@ -36,9 +37,15 @@
 
 3 款产品来自 DJI 官网公开三维展示文件，共 5 个源 GLB。模型版权与商标属于 DJI，公开产品页面未提供独立再分发授权条款；本项目保留来源记录，不声明这些资产为原创或开放许可。
 
-另外 20 款共 29 个构型，由 Blender MCP 按厂商尺寸、产品照片和说明书线稿重建。曲面、装配细节、屏幕内容、镜片内层和部分配件位置按外观估算。各款均保留独立的建模脚本，界面和 GLB 元数据标有来源。三角面数仅表示网格密度。
+另外 21 款共 30 个构型，由 Blender MCP 按厂商尺寸、产品照片和说明书线稿重建。曲面、装配细节、屏幕内容、镜片内层和部分配件位置按外观估算。各款均保留独立的建模脚本，界面和 GLB 元数据标有来源。三角面数仅表示网格密度。
 
-产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 34 个构型均使用米制坐标、Y 轴向上、底部居中的原点。重建模型按清单中的毫米尺寸换算为米后导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
+产品页面、照片参考和原始模型地址在 `src/dji/products.json`；原始源文件与交付 GLB 的 SHA-256、解码后的三角面数、包围盒和文件大小在 `src/dji/manifest.json`。全部 35 个构型均使用米制坐标、Y 轴向上、底部居中的原点。重建模型按清单中的毫米尺寸换算为米后导出，官网文件沿用展示模型的坐标比例。查看器与场景另作展品尺寸缩放，下载保留导出坐标。
+
+### 初代 Osmo 360
+
+[初代](https://www.dji.com/360/specs)与 [Osmo 360 II](https://www.dji.com/cn/360-2/specs) 分开收录。初代机身宽 61 mm、厚 36.3 mm、高 81 mm。依据[大疆商城多角度产品图](https://store.dji.com/cn/product/osmo-360-adventure-combo)和[用户手册第 6 页](https://dl.djicdn.com/downloads/Osmo_360/20250905/Osmo_360_User_Manual_v1.2_zh-cn.pdf#page=6)定位双面鱼眼镜头、2 英寸触屏、侧键、仓盖和安装座。初代镜圈平滑，拍摄键为浅灰圆环。二代配可更换镜片，拍摄键带红圈。
+
+用 `osmo-360` 按下方流程生成[初代模型](../scripts/dji/models/osmo-360.py)。[自绘取景画面和镀膜纹理](../scripts/dji/panorama-maps.mjs)仅用于外观展示。机壳曲率、镜片反射、仓盖和快拆槽深度按图估计，仓盖保持关闭。检查脚本另输出背面、侧面、机顶、安装座、按键特写及同机位灰模。导出测试检查两面镜头、三个扬声器孔、底部 1/4″-20 螺纹孔、快拆槽和四个触点。
 
 ### Pocket 4P 与 Pocket 4
 

@@ -12,16 +12,19 @@ import { DJI_PRODUCTS, djiFile, djiReference, filterDjiProducts, isDjiId } from 
 import reconstructions from './reconstructions.json'
 import { assetById, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 
-test('DJI collection includes both generations of Neo and the selected product lines', () => {
-  assert.equal(DJI_PRODUCTS.length, 23)
-  assert.equal(new Set(DJI_PRODUCTS.map(product => product.id)).size, 23)
+test('DJI collection includes both generations of Osmo 360 and Neo', () => {
+  assert.equal(DJI_PRODUCTS.length, 24)
+  assert.equal(new Set(DJI_PRODUCTS.map(product => product.id)).size, 24)
   for (const slug of ['osmo-pocket-3', 'osmo-action-4', 'osmo-action-5-pro', 'mini-4-pro', 'mavic-3-pro', 'mic-mini', 'osmo-mobile-8', 'rs-4', 'rs-3-mini']) assert.equal(isDjiId(`dji-${slug}`), false, slug)
   const pockets = filterDjiProducts('Osmo 相机', 'reconstructed', 'pocket')
   assert.deepEqual(pockets.map(p => p.slug).sort(), ['osmo-pocket-4', 'osmo-pocket-4p'])
   for (const product of pockets) assert.deepEqual(product.variants.map(v => v.label), ['横屏', '竖屏'])
   assert.equal(filterDjiProducts('全部', 'official', '').length, 3)
-  assert.equal(filterDjiProducts('全部', 'reconstructed', '').length, 20)
-  assert.deepEqual(['Osmo 相机', '无人机', '稳定器', '麦克风', '飞行眼镜', '扫地机器人'].map(category => filterDjiProducts(category, 'all', '').length), [5, 9, 5, 2, 1, 1])
+  assert.equal(filterDjiProducts('全部', 'reconstructed', '').length, 21)
+  assert.deepEqual(['Osmo 相机', '无人机', '稳定器', '麦克风', '飞行眼镜', '扫地机器人'].map(category => filterDjiProducts(category, 'all', '').length), [6, 9, 5, 2, 1, 1])
+  assert.deepEqual(filterDjiProducts('Osmo 相机', 'all', 'Osmo 360').map(p => p.id).sort(), ['dji-360-2', 'dji-osmo-360'])
+  assert.deepEqual(filterDjiProducts('全部', 'all', '初代 Osmo 360').map(p => p.id), ['dji-osmo-360'])
+  assert.deepEqual(filterDjiProducts('全部', 'all', 'Osmo 360 2').map(p => p.id), ['dji-360-2'])
   assert.deepEqual(filterDjiProducts('无人机', 'all', 'neo').map(p => p.id).sort(), ['dji-neo', 'dji-neo-2'])
   assert.deepEqual(filterDjiProducts('全部', 'all', '扫地机')[0].variants.map(v => v.key), ['default', 'robot', 'station'])
   assert.equal(filterDjiProducts('无人机', 'all', ' MAvic 4 PRO ')[0].id, 'dji-mavic-4-pro')
@@ -95,7 +98,7 @@ function checkMiniSweep(scene: import('@gltf-transform/core').Scene) {
 function checkOptics(scene: import('@gltf-transform/core').Scene, expected: number, label: string, objectiveAxis?: 'y' | 'z') {
   const glass = new Set(['Curved sensor glass', 'Main objective', 'Hasselblad glass'])
   const housings = new Set(['Moulded upper shell', 'Lower case', 'Folding arm finish',
-    'Air dual lens frame', 'Gimbal cladding', 'Camera face', 'Infinity grey', 'Continuous moulding'])
+    'Air dual lens frame', 'Gimbal cladding', 'Camera face', 'Infinity grey', 'Continuous moulding', 'Osmo 360 graphite'])
   const probes: Ray[] = []
   const objectives: Vector3[] = []
   scene.traverse(node => {
@@ -235,12 +238,13 @@ function checkNeoOpening(scene: import('@gltf-transform/core').Scene) {
 
 // Distances from the probe origins to the first surface of a decoded GLB,
 // in millimetres. Skip triangles outside the band occupied by the part.
-function surfaceDistances(scene: import('@gltf-transform/core').Scene, probes: Ray[], low: number, high: number) {
+function surfaceDistances(scene: import('@gltf-transform/core').Scene, probes: Ray[], low: number, high: number, material?: string) {
   const hit = new Vector3(), a = new Vector3(), b = new Vector3(), c = new Vector3()
   const distances = probes.map(() => Infinity)
   scene.traverse(node => {
     const matrix = new Matrix4().fromArray(node.getWorldMatrix())
     for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      if (material && prim.getMaterial()?.getName() !== material) continue
       const pos = prim.getAttribute('POSITION')!.getArray()!, idx = prim.getIndices()!.getArray()!
       for (let i = 0; i < idx.length; i += 3) {
         a.fromArray(pos, idx[i]*3).applyMatrix4(matrix).multiplyScalar(1000)
@@ -339,9 +343,9 @@ function checkPanoramicShoe(scene: import('@gltf-transform/core').Scene) {
     const [lip, seat, channel, a, b] = bottomDepths(scene, [
       [16.5 * side, 0], [16.5 * side, 4], [20.3 * side, 0], [6 * side, 4.05], [6 * side, -4.05],
     ])
-    assert.ok(lip < .25 && seat > .45 && seat < .83, '360 II latch step')
-    assert.ok(channel > 1.5 && channel < 2.1, '360 II clear outer channel')
-    assert.ok(a < .05 && b < .05, '360 II exposed contacts')
+    assert.ok(lip < .25 && seat > .45 && seat < .83, 'Osmo 360 latch step')
+    assert.ok(channel > 1.5 && channel < 2.1, 'Osmo 360 clear outer channel')
+    assert.ok(a < .05 && b < .05, 'Osmo 360 exposed contacts')
   }
 }
 
@@ -466,7 +470,18 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       const document = await io.readBinary(bytes), scene = document.getRoot().listScenes()[0]
       checkMechanisms(scene, product.slug, variant.key)
       if (product.family === 'pocket') checkPocket(scene, product.slug === 'osmo-pocket-4p', variant.key === 'alternate')
-      if (product.slug === '360-2') checkPanoramicShoe(scene)
+      if (product.family === 'panorama') checkPanoramicShoe(scene)
+      if (product.slug === 'osmo-360') {
+        const [socket] = surfaceDistances(scene, [new Ray(new Vector3(), new Vector3(0, 1, 0))], 0, 7)
+        assert.ok(socket > 5 && socket < 6.1, 'Open 1/4-20 thread')
+        const heights = [-5.87, -8.59, -11.31].map(z => 40.5 + z)
+        const vents = heights.map(y => new Ray(new Vector3(32, y, 0), new Vector3(-1, 0, 0)))
+        const depths = surfaceDistances(scene, vents, 28, 36)
+        assert.ok(depths.every(d => d > 3.7 && d < 4.3), 'Three recessed speaker slots')
+        const walls = heights.map(y => new Ray(new Vector3(29, y, 0), new Vector3(0, 1, 0)))
+        const lining = surfaceDistances(scene, walls, 28, 36, 'Recess')
+        assert.ok(lining.every(d => d > .56 && d < .63), 'Dark inner walls of the speaker slots')
+      }
       if (product.slug === 'rs-5') checkRS5Mount(scene)
       if (product.family === 'mic') checkMicDock(scene, product.slug === 'mic-mini-2s')
       if (product.slug === 'flip') checkFlipGuards(scene)
@@ -500,7 +515,8 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
         }
         if ('optics' in study) {
           assert.ok(typeof study.optics === 'number' && study.optics > 0)
-          const axis = product.slug === 'avata-360' ? (variant.key === 'panorama' ? 'y' : 'z') : undefined
+          const axis = product.slug === 'avata-360' ? (variant.key === 'panorama' ? 'y' : 'z')
+            : product.slug === 'osmo-360' ? 'z' : undefined
           checkOptics(scene, study.optics, product.name + ' ' + variant.key, axis)
         }
         if ('airframeMm' in study) {
@@ -539,7 +555,8 @@ test('DJI models join the shared scene and survive local layout persistence', ()
   const storage = new Map<string, string>()
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value) } })
   try {
-    const selected = ['dji-osmo-pocket-4p', 'dji-osmo-pocket-4', 'dji-mavic-4-pro', 'dji-mic-3', 'dji-neo', 'dji-neo-2', 'dji-romo-p', 'dji-goggles-3'] as const
+    const selected = ['dji-osmo-pocket-4p', 'dji-osmo-pocket-4', 'dji-mavic-4-pro', 'dji-mic-3',
+      'dji-neo', 'dji-neo-2', 'dji-romo-p', 'dji-goggles-3', 'dji-osmo-360', 'dji-360-2'] as const
     const instances = createInstances([...selected], [])
     assert.equal(instances.length, selected.length)
     instances.forEach(instance => { assert.ok(instance.scale > 0 && instance.scale <= 3); assert.ok(assetById[instance.assetId]) })
