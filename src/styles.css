@@ -391,6 +391,7 @@ canvas { display: block; outline: none; }
 .asset-reference-row > div {
   padding: 20px 16px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 11px;
   border-right: 1px solid var(--line);
@@ -400,6 +401,7 @@ canvas { display: block; outline: none; }
 .asset-reference-row > div:first-child { padding-left: 0; }
 .asset-reference-row > div:last-child { border-right: 0; }
 .asset-reference-row svg { color: var(--muted); }
+.asset-reference-row .triangle-count { flex-basis: 100%; }
 .asset-reference-row small { margin-left: auto; color: var(--subtle); font-size: 12px; white-space: nowrap; }
 
 .editorial-note {
@@ -644,7 +646,7 @@ canvas { display: block; outline: none; }
 }
 .scene-added-heading strong { font-size: 12px; font-weight: 550; color: var(--text); }
 .added-list { padding: 0; margin: -4px 0 0; list-style: none; max-height: 130px; overflow: auto; }
-.added-list li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; color: var(--text); }
+.added-list li { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; padding: 6px 0; font-size: 12px; color: var(--text); }
 .added-list small { color: var(--subtle); font-variant-numeric: tabular-nums; }
 .scene-edit-actions { display: flex; justify-content: space-between; margin-top: -6px; }
 .scene-edit-actions > button { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding: 4px 0; }

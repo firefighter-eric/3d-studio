@@ -6,6 +6,7 @@ import type { AssetId } from '../data/catalog'
 import { DEFAULT_MODEL_FILTERS, filterModels, modelFilterOptions, MODEL_BRANDS, MODEL_SORTS, MODEL_SOURCES, MODEL_TYPES } from '../data/model-library'
 import type { ModelLibraryState } from '../data/model-library'
 import { VisiblePreview } from '../components/VisiblePreview'
+import { TriangleCount } from '../components/TriangleCount'
 import { ModelSearch, PageHeading, SelectionButton } from '../components/Interface'
 import { useViewPreference } from '../components/useViewPreference'
 
@@ -87,7 +88,8 @@ export function ModelLibrary({ menuButton, selected, toggleSelection, viewModel,
           </button></h2>
           <div className="model-card-meta">
             <span>{MODEL_BRANDS[model.brand]} · {MODEL_TYPES[model.type]}</span>
-            <span>{MODEL_SOURCES[model.source]}</span>
+            <span className="model-card-source">{MODEL_SOURCES[model.source]}</span>
+            <TriangleCount count={model.triangles} />
           </div>
           {(list || results.length === 1) && <p>{model.description}</p>}
         </div>

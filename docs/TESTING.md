@@ -42,6 +42,8 @@ git diff --check
 | [nvidia/nvidia.test.ts](../src/nvidia/nvidia.test.ts) | 型号区别、结构、指纹、解码、包围盒和文件预算 |
 | [consoles/consoles.test.ts](../src/consoles/consoles.test.ts) | Xbox / PS5 品牌与版本、GLB / 预览、内嵌资源与尺寸 |
 | [data/model-library.test.ts](../src/data/model-library.test.ts) | ID 唯一、中文 / 英文别名、交叉筛选、型号区分、排序和地址往返 |
+| [data/triangles.test.ts](../src/data/triangles.test.ts) | 逐个 GLB 默认场景和 DJI 构型核对三角面，挂载实时生成的几何并统计实例，核对面数排序 |
+| [components/model-viewer.test.ts](../src/components/model-viewer.test.ts) | 单模型链接和构型校验、画布尺寸改变时的视角保持、模拟头部姿态与控制器输入、退出后的视图恢复 |
 
 品牌专用命令为 `npm run test:dji`、`test:nvidia`、`test:consoles`。Apple / SpaceX 可直接运行 `node_modules/.bin/tsx --test` 加对应文件路径。
 
@@ -69,6 +71,9 @@ node_modules/.bin/tsx scripts/check-combat-balance.ts
 5. 航天分级、上面级与发动机镜头完整；DJI 切换全部受影响构型，下载对应实际文件。
 6. 加入场景、刷新、撤销、清空新增和满额处理正确。下载文件与磁盘 / manifest 一致，不能只见到下载按钮。
 7. 窄屏长型号名不溢出，操作可触达；离屏预览重新滚入仍能加载。必要时模拟加载失败并检查恢复。
+8. 网格、列表和场景素材选择器中的每款模型都有三角面数。按面数排序后刷新，切换不同面数的 DJI 构型，再为相机试装和卸下镜头，核对详情数值。
+9. 旋转并放大后进入全屏，检查画布是否铺满视口，工具收起后能否唤回。分别用按钮和 Esc 退出，核对视角与滚动位置。重新打开单模型链接，核对构型和镜头。分别记录浏览器系统全屏和网页全屏的结果。
+10. 在支持 WebXR 的头显通过 HTTPS 打开同一链接，验证双眼成像、移动视点、摇杆旋转和缩放、扳机重新居中、拒绝权限与系统退出。无头显时单独注明模拟验证范围。
 
 ### 回收动画
 
