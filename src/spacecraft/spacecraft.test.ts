@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
+import { Box3, DataTexture, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
@@ -50,9 +50,28 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(bytes.length < 12 * 1024 * 1024, 'Avoid accidental unbounded asset growth')
   const json = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
-  assert.ok(!json.images?.length, 'No missing runtime texture or font dependencies')
+  const loader = new GLTFLoader()
+  if (spec.id === 'starbase-coast') {
+    // Decode embedded maps from their actual GLB buffer in Node, which
+    // does not provide an HTMLImageElement for the browser image loader.
+    assert.equal(json.images.length, 2)
+    loader.register(parser => ({
+      name: 'test-embedded-map',
+      async loadTexture(index: number) {
+        const image = json.images[json.textures[index].source]
+        assert.equal(image.uri, undefined)
+        assert.equal(image.mimeType, 'image/jpeg')
+        const bufferView = await parser.getDependency('bufferView', image.bufferView)
+        const { data, info } = await sharp(Buffer.from(bufferView)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+        assert.deepEqual([info.width, info.height], image.name === 'coast-colour' ? [4096, 2024] : [2048, 1012])
+        return new DataTexture(new Uint8Array(data.buffer, data.byteOffset, data.byteLength), info.width, info.height)
+      },
+    }))
+  } else {
+    assert.ok(!json.images?.length, 'No missing runtime texture or font dependencies')
+  }
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
-  const { scene } = await new GLTFLoader().parseAsync(buffer, '')
+  const { scene } = await loader.parseAsync(buffer, '')
   // Rotating a tapered truss can put a corner of its local box above every vertex.
   const bounds = new Box3().setFromObject(scene, true)
   assert.ok(Math.abs(bounds.getSize(new Vector3()).y - spec.height) < 0.1)
@@ -88,7 +107,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   if (control) assert.ok(inspectionViews(spec.id).some(([view]) => control.view === view))
   // Project the final meshes into actual phone and desktop camera frames.
   const assertFramed = (mode: SpacecraftView, expanded: boolean, ...roots: Object3D[]) => {
-    const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(5.8/spec.height, 5.8/spec.height, 5.8/spec.height))
+    const scale = assetById[spec.id].viewScale
+    const model = new Matrix4().makeRotationY(-.45).multiply(new Matrix4().makeScale(scale, scale, scale))
     model.setPosition(0, -2.9, 0)
     const vertex = new Vector3()
     for (const [w, h] of [[286, 600], [288, 468], [358, 557], [552, 520], [980, 850]]) {
@@ -2846,6 +2866,45 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     })
     assert.equal(faces, triangles)
     assert.ok(draws < 200)
+    dispose()
+    return
+  }
+  if (spec.id === 'starbase-coast') {
+    assertFramed('full', false, scene)
+    const [cx, cy, cz] = flight16.placements[spec.id]
+    const land = scene.getObjectByName('bc-estuary')!
+    const cut = scene.getObjectByName('bc-cut-banks')!
+    assert.deepEqual(scene.getObjectByName(spec.id)!.userData.extent, [5440, 2688])
+    assert.equal(land.userData.datum, -cz)
+    assert.ok(land.position.distanceTo(new Vector3(-cx, 0, cy)) < .002)
+    assert.equal(scene.getObjectByName('bc-highway-4')!.userData.lanes, 2)
+    assert.equal(scene.getObjectByName('bc-breakers')!.userData.waveLines, 5)
+    assert.ok(scene.getObjectByName('bc-highway-corridor')!.userData.vegetationPatches > 1800)
+    const ray = (x: number, y: number) => new Raycaster(new Vector3(x - cx, 42, cy - y), new Vector3(0, -1, 0))
+    for (const pad of ['starbase-pad-2', 'starbase-trench-1'] as const) {
+      const [x, y, z] = flight16.placements[pad]
+      // Rays reach the bottom of both trenches, even near the ends
+      // of the oblique opening. The apron on each side stays at grade.
+      const theta = pad === 'starbase-pad-2' ? 0 : .735
+      for (const offset of [-31, 0, 31]) {
+        const probe = ray(x + Math.cos(theta) * offset, y + Math.sin(theta) * offset)
+        assert.equal(probe.intersectObject(land).length, 0)
+        assert.ok(Math.abs(probe.intersectObject(cut)[0].point.y + cz - z + .04) < .002)
+      }
+      for (const side of [-1, 1]) {
+        const surface = ray(x - side * 15 * Math.sin(theta), y + side * 15 * Math.cos(theta))
+        assert.ok(Math.abs(surface.intersectObject(land)[0].point.y + cz + .04) < .002)
+      }
+    }
+    let draws = 0, visibleTriangles = 0
+    const dispose = instanceRigidParts(opened)
+    opened.traverseVisible(part => {
+      if (!(part instanceof Mesh)) return
+      draws++
+      visibleTriangles += part.geometry.index!.count / 3 * (part instanceof InstancedMesh ? part.count : 1)
+    })
+    assert.equal(visibleTriangles, triangles)
+    assert.ok(draws < 100)
     dispose()
     return
   }

@@ -1184,12 +1184,27 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 PEZ PEZ Dispenser 星链发射器 卫星投放器 星舰投放架 卫星分配器 弹匣 Starlink Dispenser'],
     source: 'https://ringwatchers.com/article/s33-pez', sourceLabel: 'Ringwatchers · 早期投放器照片',
   },
+  {
+    id: 'starbase-coast', kind: 'nature', name: '星基地海岸与湿地', english: 'STARSHIP FLIGHT 16 / BOCA CHICA LANDSCAPE',
+    configuration: '星基地 · 第 16 飞航拍', height: 26.7, flight: 16, sceneScale: .0057, framingHeight: 210,
+    sizeLabel: '外形估算', sizeText: '5.44 × 2.69 km', equipment: '海岸、潮沟、4 号公路与两处场坪',
+    description: '4 号公路沿潮沟伸向海滩，将建造区和发射场相连。场坪给两条导流槽留出开口，岸边能看到沙丘、堤坡和浪线。',
+    detail: '参考场址图、航拍与回放重建地表。岸线、潮位、局部植被与设备位置为估算。发射塔、导流槽、贮罐和厂房另行装配。',
+    features: ['潮沟与盐沼', '沙丘和近岸浪带', '双向公路与路肩', '两处下沉槽口'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Boca Chica wetlands Boca Chica beach Boca Chica landscape SH 4 Starbase coast 4号公路 潟湖 潮沟 博卡奇卡海滩 星基地海岸 星基地湿地'],
+    source: 'https://www.faa.gov/sites/faa.gov/files/space/stakeholder_engagement/spacex_starship/Appendix_D_Biological_Resources.pdf#page=25', sourceLabel: 'FAA · 场址总图 2-7',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
 export type SpacecraftView = 'full' | 'upper' | 'engines' | 'fins' | 'mounts' | 'tiles' | 'ring' | 'coupling' | 'legs' | 'stowed'
 export const isSpacecraftId = (id: string): id is SpacecraftId => SPACECRAFT.some(item => item.id === id)
 export const spacecraftSpec = (id: SpacecraftId) => SPACECRAFT.find(item => item.id === id)!
+// A low landscape uses its own framing reference so the whole coastline
+// stays between the near/far planes. The GLB and the layout retain metres.
+export function spacecraftFrameHeight(spec: typeof SPACECRAFT[number]) {
+  return 'framingHeight' in spec ? spec.framingHeight : spec.height
+}
 export const isHeavyFalconStudy = (id: SpacecraftId) =>
   id === 'falcon-9-heavy-merlin-2' || id === 'falcon-9-heavy-2010-study'
 export const isSingleFalconStudy = (id: SpacecraftId) =>
