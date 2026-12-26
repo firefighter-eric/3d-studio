@@ -44,7 +44,7 @@ curl -i -H 'Accept: text/x-vite-ping' http://127.0.0.1:5180/
 1. 先查看 `git status --short`，确认当前任务范围。已有未提交模型、视频或其他实现改动要保留。
 2. 根据 [架构地图](ARCHITECTURE.md) 找到当前入口。统一库在 `ModelLibrary.tsx`，品牌旧收藏页不一定被使用。
 3. 修改最小相关模块；保持资产 ID、来源、路由和已有本机数据兼容。新建分支通常使用 `codex/` 前缀。
-4. 涉及建模时重建相关 GLB、清单和预览；涉及 Falcon Heavy 渲染源或模型时重建本地 MP4，并提交对应海报和清单。MP4 保留在 `output/videos/`，不提交或部署；交付的模型、预览图与生成器应保持一致。
+4. 涉及建模时重建相关 GLB、清单和预览；涉及 Falcon Heavy 或星舰第 16 飞的渲染源或片中模型时重建本地 MP4，并提交对应海报和清单。MP4 保留在 `output/videos/`，不提交或部署；交付的模型、预览图与生成器应保持一致。
 5. 按 [测试指南](TESTING.md) 选择自动与实际浏览器验证；在同一项变更中更新相应文档。
 6. 查看实际 diff，只有准备发布时才执行 [发布流程](RELEASE.md)。本地运行或测试不等于发布。
 
@@ -62,6 +62,7 @@ curl -i -H 'Accept: text/x-vite-ping' http://127.0.0.1:5180/
 | DJI | `npm run models:dji` → `node scripts/render-dji-previews.mjs` |
 | NVIDIA | `npm run models:nvidia` → `npm run models:nvidia:previews`；两者支持型号参数 |
 | Xbox / PS5 | `npm run models:consoles` → `npm run models:consoles:previews` |
+| 第 16 飞双回收 | `npm run film:flight16 -- --web`，重建远景与本地竖屏成片，详见 [动画与视频](ANIMATIONS.md) |
 | 猎鹰重型短片 | `npm run film:falcon-heavy` |
 | 赛车完整平衡模拟 | `npm run test:race` |
 | 射击完整平衡模拟 | `node_modules/.bin/tsx scripts/check-combat-balance.ts` |

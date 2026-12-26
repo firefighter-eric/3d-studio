@@ -35,6 +35,7 @@ git diff --check
 | [racing/race.test.ts](../src/racing/race.test.ts) | 驾驶、方向、圈数与检查点、漂移 / 氮气 / 道具、碰撞与实际赛车 GLB |
 | [spacecraft/spacecraft.test.ts](../src/spacecraft/spacecraft.test.ts) | 实际 GLB、层级、发动机、尺寸、资源及实例化后几何完整性 |
 | [animation/mission.test.ts](../src/animation/mission.test.ts) | 星舰热分级、上面级独立飞行、抛环、发动机、塔架捕获与连续性 |
+| [flight16/film.test.ts](../src/animation/flight16/film.test.ts) | 检查 900 帧、轨迹分离、网格与纹理、合成音轨和本地成片指纹 |
 | [falcon-heavy/mission.test.ts](../src/animation/falcon-heavy/mission.test.ts) | 双侧分离、腿脚接地、独立触地时刻、回放与双芯镜头取景 |
 | [falcon-heavy/film.test.ts](../src/animation/falcon-heavy/film.test.ts) | 始终检查模型 / 渲染源指纹、时长清单和海报；本地 MP4 存在时另查容器与文件指纹 |
 | [apple/apple.test.ts](../src/apple/apple.test.ts) | 九款 GLB 解码、纹理、尺寸与原点、预览、本地解码器及场景保存 |
@@ -81,7 +82,9 @@ node_modules/.bin/tsx scripts/check-combat-balance.ts
 
 星舰逐段检查起飞、热分级、抛环、下降、13 → 3 台发动机着陆点火、塔臂承接；确认上面级独立飞行，结束 `data-caught` 为真且助推器关机。Falcon Heavy 检查两枚侧芯分别接地：49 秒第一枚为真、第二枚为假，49.65 秒后两枚为真，腿脚与平台对齐。
 
-两套都要测试暂停冻结、反向跳转、结束后重播、后台暂停、速率、全部镜头、阶段按钮和全屏；窄屏上画布与字幕不能裁掉关键对象。修改相机后检查中段与过渡，不只检查开始 / 结束。
+上述两部演示都要测试暂停冻结、反向跳转、结束后重播、后台暂停、速率、全部镜头、阶段按钮和全屏；窄屏上画布与字幕不能裁掉关键对象。修改相机后检查中段与过渡，不只检查开始 / 结束。
+
+第 16 飞逐一选择升空、一级回收和二级回收，回到全部航迹后对照同帧。检查第 900 帧循环、首末帧按钮、开关合成音轨、四分之一速和全屏返回。窄屏需同时看全三条航迹、海岸与播放栏。
 
 ### 游戏
 
@@ -91,6 +94,8 @@ node_modules/.bin/tsx scripts/check-combat-balance.ts
 
 ## MP4 验证
 
+第 16 飞导出程序在写入成片前用 ffprobe 核对 H.264、1080 × 1920、30 fps、900 帧、30 秒与 48 kHz AAC，并用 FFmpeg 完整解码。`npm test` 还会检查网页资源、音效和六个模型来源的指纹。
+
 MP4 是被忽略的本地制作输出，干净 checkout 和部署环境没有此文件。测试仅在文件缺失时跳过 MP4 二进制检查；权限、读取错误或指纹不一致仍然失败，海报和模型 / 渲染源检查始终运行。元数据测试没有运行 ffprobe 或逐帧解码。导出后另查视频流与完整文件：
 
 ```sh
@@ -98,7 +103,7 @@ ffprobe -v error -show_entries stream=codec_name,codec_type,width,height,pix_fmt
 ffmpeg -v error -i output/videos/falcon-heavy-dual-landing.mp4 -f null -
 ```
 
-预期为 H.264、yuv420p、1920 × 1080、30 fps、1,680 帧、56 秒且无音频流。随后用本地播放器查看下降和着陆片段，并对照清单指纹。网站验证实时动画的时间推进、状态、镜头与画面；确认 `dist/` 不含 MP4，网页没有请求 MP4 或显示对应下载入口。
+猎鹰重型预期为 H.264、yuv420p、1920 × 1080、30 fps、1,680 帧、56 秒且无音频流。随后用本地播放器查看下降和着陆片段，并对照清单指纹。网站验证实时动画的时间推进、状态、镜头与画面；确认 `dist/` 不含 MP4，网页没有请求 MP4 或显示对应下载入口。
 
 ## 记录结果
 

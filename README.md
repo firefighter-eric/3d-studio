@@ -4,7 +4,7 @@
 
 [在线使用](https://3d-studio-hazel.vercel.app/) · [源码仓库](https://github.com/firefighter-eric/3d-studio) · [完整文档](docs/README.md) · [设计理念](docs/design/overview.md)
 
-本文描述 **2026-09-07 的当前工作树**，包括猎鹰重型模型与双助推器回收短片。在线站点对应最近一次 Production 部署；本地实现、测试通过与正式发布是不同状态，发布核对方法见 [发布指南](docs/RELEASE.md)。
+[星舰双回收 · 第 16 飞](https://3d-studio-hazel.vercel.app/#animations/starship-flight-16) 复用六个模型，在同一机位呈现升空和两级归塔。在线站点对应最近一次 Production 部署，发布核对方法见 [发布指南](docs/RELEASE.md)。
 
 ## 快速启动
 
@@ -44,10 +44,12 @@ npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 | --- | --- |
 | 模型 `/#models` | 189 个模型、17 个品牌。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
 | 场景 `/#scenes/moonbase` | 静海发射基地；16 个基础实例，最多新增 12 个；环绕查看、撤销、清空新增和本机保存 |
-| 动画 `/#animations` | 星舰发射与超级重型塔架捕获；猎鹰重型双侧助推器分别着陆；播放、暂停、时间线、阶段与镜头切换 |
+| 动画 `/#animations` | 第 16 飞多重曝光双回收、第五飞首次塔架捕获、猎鹰重型双芯归来。支持回放、慢放和进度跳转 |
 | 游戏 `/#games` | 《星际穿行》三维纵向射击；《湛蓝大奖赛》三圈海滨竞速；键盘 / 触屏、本地成绩和音效 |
 
 模型涵盖 SpaceX、Apple、DJI、NVIDIA、Microsoft、Sony 与原创作品。包括 [SpaceX 火箭、飞船和星链卫星](docs/modeling/SPACEX.md)，NVL72 / B300 / DGX Spark / DGX Station，GTX 1080 Ti 至 RTX 5090 的五代公版显卡，以及 Xbox 与 PS5。完整数量、型号范围与来源见 [资产指南](docs/ASSETS.md)。
+
+星舰双回收提供 **30 秒竖屏实时三维短片**。可单独查看升空、B23 返回或 S43 翻身，逐帧对照或开启合成音效。本地 1080 × 1920 导出方法见 [动画与视频](docs/ANIMATIONS.md)。
 
 猎鹰重型「双芯归来」提供 **56 秒实时三维回收动画**，支持四种镜头、阶段跳转与慢速回放。同一套模型还能在本地导出 1080p、30 fps、无音轨 MP4；成片保存到被忽略的 `output/videos/`，不随 Git 或网站发布。参考、近似范围与导出命令见 [动画与视频](docs/ANIMATIONS.md)。
 

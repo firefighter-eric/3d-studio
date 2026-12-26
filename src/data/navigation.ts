@@ -14,6 +14,7 @@ export const sections = {
   models: assets,
   scenes,
   animations: [
+    { id: 'starship-flight-16', name: '星舰双回收 · 第 16 飞' },
     { id: 'falcon-heavy-recovery', name: '猎鹰重型：双芯归来' },
     { id: 'starship-recovery', name: '星舰：发射与回收' },
   ],
