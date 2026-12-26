@@ -1234,6 +1234,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Dragon C101 COTS 1 C1 Demo flight 1 2010 龙飞船首飞 霍桑展品 展览舱 烧蚀 返回舱 防热盾'],
     source: 'https://tfaws.nasa.gov/wp-content/uploads/A-Pathway-to-Innovation.pdf#page=7', sourceLabel: 'NASA · 霍桑展出的 C1 返回舱',
   },
+  {
+    id: 'hawthorne-mission-control', kind: 'facility', name: '霍桑任务控制室', english: 'STARSHIP FLIGHT 16 / HAWTHORNE MISSION CONTROL',
+    configuration: '霍桑 · 第 16 飞回放', height: 9.6465, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 19.3 × 26.9 × 9.6 m', equipment: '玻璃幕墙、四排控制席、投影墙、悬挂返回舱',
+    description: '从大厅看霍桑控制室，或移开玻璃、顶架和前方展品，沿着弧形工位走到三联屏和投影墙前。',
+    detail: '以第 16 飞回放与霍桑总部公开照片为参照。屏幕显示自绘的飞行示意图。室内尺寸、座位数量、背板、管线与吊装位置按照片估算。',
+    features: ['控制席', '模拟画面', '玻璃幕墙', '悬挂返回舱'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 MCC-X MCCX Hawthorne control room 总部玻璃墙 霍桑控制中心 飞控大厅 指挥大厅 控制台 监控室'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

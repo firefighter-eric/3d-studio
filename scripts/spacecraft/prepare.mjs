@@ -130,6 +130,7 @@ export const recipes = {
   'starbase-booster-transport': ['starbase', 'spmt', 'booster_transport', 'booster_transport'],
   'starbase-ship-transport': ['beams', 'spmt', 'ship_transport', 'ship_transport'],
   'dragon-c101': ['marks', 'capsule_finish', 'c101', 'c101'],
+  'hawthorne-mission-control': ['beams', 'marks', 'capsule_finish', 'c101', 'mission_control', 'hawthorne_control'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -159,11 +160,15 @@ export async function prepare(id, action = 'prepare') {
   const paint = recipe.includes('c101')
     ? await (await import('./scorch.mjs')).c101Maps(dir, id !== 'dragon-c101')
     : undefined
+  const mccScreen = recipe.includes('mission_control')
+    ? await (await import('./console.mjs')).consoleMap(dir)
+    : undefined
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
   const code = [
     action === 'archive' ? 'ARCHIVE_ONLY = True' : 'ARCHIVE_ONLY = False',
     ...(terrain ? ['COAST = ' + literal(terrain)] : []),
     ...(paint ? ['C101_MAPS = ' + literal(paint)] : []),
+    ...(mccScreen ? ['MCC_SCREEN = ' + literal(mccScreen)] : []),
     ...scripts,
     recipe.at(-1) + '(start_scene(' + args + '))',
     'deliver(' + literal(id) + ', ' + literal(target) + ')',

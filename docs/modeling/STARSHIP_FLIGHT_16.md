@@ -185,3 +185,11 @@ Starfactory 的临街端部依据 [Lerch Bates 项目说明及正面照片](http
 按一代龙飞船约 3.66 m 的直径拟合裸舱，底部最低点为局部原点，大舷窗朝 −Y。实测模型高 3.157 m，9 个可编辑网格。依据[仰视照](https://commons.wikimedia.org/wiki/File:SpaceX_Dragon_overhead.jpg)的窗口、环缝、热盾边缘和[走廊斜侧照](https://commons.wikimedia.org/wiki/File:Falcon_9_landing_leg_in_SpaceX_headquarters%2C_Hawthorne_California_%2811360768016%29.jpg)的织带、槽盖与吊点分别校准透视，在相同机位叠轮廓、对照灰模和材质，再用[相对方向的照片](https://commons.wikimedia.org/wiki/File:Dragon_%26_Mvac_Hawthorne.jpg)核对喷口高差和边缘烧蚀。机位约为方位 18.3°、仰角 −11.6° 及方位 77.6°、仰角 −14.0°，以镜头相对模型的方位表示。
 
 独立层级保留 4 组 18 个姿控喷口、舷窗、橙色织带、3 个吊耳和分块防热盾。外壳 3072 × 1024、防热盾 1536 × 1536，两张程序化贴图随 GLB 和 Blender 工程内嵌。顶部接口、暗面孔位、舱内遮板、分块及烧蚀纹理是外观估计。公开照片只用于对照。
+
+### [霍桑任务控制室](https://3d-studio-hazel.vercel.app/#models/hawthorne-mission-control)
+
+第 16 飞回放 23:16:36 切到玻璃幕墙内侧，可以看到三联屏的银色背板和吊舱下缘。用 [外廊全景](https://commons.wikimedia.org/wiki/File:CRS-1_SpaceX_Employees_at_HQ.jpg) 的窗框、前排工位和悬挂返回舱估计外部机位，用 [控制室内景](https://commons.wikimedia.org/wiki/File:SpaceX_Mission_Control_in_Hawthorne%2C_CA.jpg) 的投影墙四角和侧墙校准内部反向机位，再用[另一侧的照片](https://commons.wikimedia.org/wiki/File:People_outside_of_the_SpaceX_Mission_Control.jpg)交叉核对。旧照与本次回放设备有差异，照片用于估算空间关系。
+
+模型范围约 19.34 × 26.94 × 9.65 m，+Y 朝投影墙，地面标高 0.15 m。前景保留悬挂舱、吊索、夹层边缘和柜台，室内用 4 排 24 张弧线排布的桌椅、72 台显示器、键盘、电话与投影墙表示。展品由同一个 C101 脚本按较低采样重建。将完整 C101 原点放在 Blender 坐标 (2.3033, −12.1695, 5.2859) m，依次绕固定 Z、X、Y 轴转 −0.055、0.696、−0.013 弧度即可替换。点「查看室内」移去外廊展品、屋架和玻璃等遮挡。点「幕墙」从室内看向大厅。
+
+90 件网格对象共用 26 份网格数据。3 张贴图内嵌。屏幕为标有 SIMULATION 的自绘示意，工位数量、管线、前厅尺度和被观众挡住的部分为估算。只重建场地和设备。

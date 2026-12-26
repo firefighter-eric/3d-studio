@@ -942,3 +942,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starbase-ship-transport` 为 S43 进场和离场使用的低位承载环和加长底盘，按照片重建。见[第 16 飞](STARSHIP_FLIGHT_16.md)。
 
 - `dragon-c101` 为霍桑玻璃幕墙外的展品。与在轨版龙飞船分开，建模说明见[第 16 飞](STARSHIP_FLIGHT_16.md)。
+
+- `hawthorne-mission-control` 重建玻璃墙内外，C101 复用上一件的轻量版。实拍来源和视角见[第 16 飞](STARSHIP_FLIGHT_16.md)。

@@ -93,6 +93,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const coatings: Record<string, Record<string, number[]>> = {
     'starbase-coast': { 'coast-colour': [4096, 2024], 'coast-surfaces': [2048, 1012] },
     'dragon-c101': { 'c101-back-shell': [3072, 1024], 'c101-pica-x': [1536, 1536] },
+    'hawthorne-mission-control': {
+      'c101-back-shell': [1536, 512], 'c101-pica-x': [768, 768], 'mcc-simulation': [2304, 1296],
+    },
   }
   const maps = coatings[spec.id]
   if (maps) {
@@ -2385,7 +2388,11 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(new Set(views.map(([key]) => key)).size, views.length)
     assert.equal(new Set(views.map(([, label]) => label)).size, views.length)
     assertFramed('full', false, scene)
-    if (control) assertFramed('full', true, opened)
+    if (control) {
+      // In the control-room cutaway, the camera frames the floor and workstations.
+      const visible = spec.id === 'hawthorne-mission-control' ? opened.getObjectByName(spec.id)!.children.filter(child => child.visible) : [opened]
+      assertFramed('full', true, ...visible)
+    }
     // Batching must keep the posed geometry intact, including hidden ice layers.
     const count = () => {
       let faces = 0, draws = 0
@@ -3083,6 +3090,38 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       coated.add(p.material.name)
     })
     assert.deepEqual(coated, new Set(['c1-cloth', 'c1-pica']))
+    return
+  }
+  if (spec.id === 'hawthorne-mission-control') {
+    const group = scene.getObjectByName('mc-floor-grid')!
+    const desks = group.children.filter(o => o.name.startsWith('mc-workstation-'))
+    const seats = group.children.filter(o => o.name.startsWith('mc-seat-'))
+    const screens = group.children.filter(o => o.name.startsWith('mc-lcd-'))
+    assert.deepEqual([desks.length, seats.length, screens.length], [24, 24, 24])
+    assert.equal(desks.reduce((sum, desk) => sum + desk.userData.monitors, 0), 72)
+    for (const screen of screens) {
+      assert.ok(screen instanceof Mesh && screen.material.map && screen.geometry.attributes.uv.count === 12)
+      assert.ok(desks.some(desk => desk.position.distanceTo(screen.position) < .0001))
+    }
+    for (const key of ['mc-mullions', 'mc-glazing', 'mc-trusses', 'mc-c101', 'mc-hangers', 'mc-counter', 'mc-apron']) {
+      assert.equal(scene.getObjectByName(key)?.visible, true)
+      assert.equal(opened.getObjectByName(key)?.visible, false)
+    }
+    const exhibit = scene.getObjectByName('mc-c101')!
+    assert.equal(exhibit.userData.sourceModel, 'dragon-c101')
+    assert.ok(new Box3().setFromObject(exhibit, true).min.y > 3.8)
+    assert.equal(scene.getObjectByName('mc-glazing')?.userData.bays, 23)
+    // Keep the reverse shot forward of the opaque projection wall even
+    // on a tall phone, where fitting the width pulls the eye backwards.
+    for (const [w, h] of [[286, 600], [358, 557], [980, 850], [1400, 840]]) {
+      const shot = spacecraftShot(spec.id, 'coupling', false, w, h)
+      const local = new Vector3(...shot.target).add(new Vector3(...shot.offset))
+        .applyAxisAngle(new Vector3(0, 1, 0), .45).multiplyScalar(spec.height / 5.8)
+      assert.ok(-local.z > -3.91 && -local.z < 8.24)
+      assert.ok(local.y + spec.height / 2 > 1.63)
+    }
+    assert.equal(opened.getObjectByName('mc-projection')?.visible, true)
+    assert.equal(inspectionPoseForView(spec.id, 'upper'), true)
     return
   }
   if (spec.id === 'starship-hls') {
