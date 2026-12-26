@@ -1720,5 +1720,19 @@
     "units": "metres",
     "sha256": "b4e21eef40df532aa186788abdedf233db05f75abf2195f8b85273afc47af414",
     "builder": "Blender MCP"
+  },
+  "hawthorne-mission-control": {
+    "bytes": 7932536,
+    "triangles": 830123,
+    "meshes": 503,
+    "hullTiles": 0,
+    "dimensions": [
+      19.34000015258789,
+      9.646500587463379,
+      26.942999839782715
+    ],
+    "units": "metres",
+    "sha256": "e93996f6538decce2a0532b2a46e3b9e100a224d582ecd0572e63a54ec2a31ff",
+    "builder": "Blender MCP"
   }
 }
