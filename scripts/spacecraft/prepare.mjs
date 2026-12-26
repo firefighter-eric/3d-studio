@@ -115,6 +115,7 @@ export const recipes = {
   'starbase-tower-2': ['starbase', 'tower_frame', 'tower_two', 'flight16_tower'],
   'starbase-chopsticks': ['starbase', 'carriage', 'chopsticks', 'flight16_arms'],
   'starbase-ship-qd': ['starbase', 'qd_shoulder', 'ship_qd', 'flight16_ship_arm'],
+  'starbase-viewpoint': ['camera_bank', 'flight16_camera_bank'],
 }
 
 export async function prepare(id, action = 'prepare') {

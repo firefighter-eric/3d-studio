@@ -2521,6 +2521,34 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', true, opened)
     return
   }
+  if (spec.id === 'starbase-viewpoint') {
+    const rail = scene.getObjectByName('bank-fence')!
+    const posts = rail.children.filter(child => child.name.startsWith('bank-timber-'))
+    assert.equal(rail.userData.posts, 7)
+    assert.equal(posts.length, 7)
+    assert.deepEqual(bounds.getSize(new Vector3()).toArray().map(Math.round), [14, 1, 24])
+    // Check the knot lines against the projected silhouettes, not just the object count.
+    const tips = [undefined, 801, 659, 575, 521, 494, 459]
+    for (let i = 1; i < posts.length; i++) {
+      const post = rail.getObjectByName('bank-timber-' + i)!
+      const tip = new Vector3(0, post.userData.capHeight, 0).applyMatrix4(post.matrixWorld)
+      const gateX = 540 + 930 * tip.x / (-rail.userData.cameraY - tip.z)
+      assert.ok(Math.abs(gateX - tips[i]!) < 6, String(gateX))
+      const rope = rail.getObjectByName('bank-line-' + i)!
+      assert.equal(rope.userData.strands, 3)
+      assert.ok(rope.userData.sag > .09 && rope.userData.sag < .18)
+      const line = new Box3().setFromObject(rope, true)
+      assert.ok(line.min.y > .35)
+      assert.ok(line.max.z - line.min.z > 3)
+    }
+    let painted = 0
+    scene.getObjectByName('bank-grade')!.traverse(part => {
+      if (part instanceof Mesh && part.geometry.attributes.color) painted += part.geometry.attributes.color.count
+    })
+    assert.ok(painted > 47000)
+    assert.ok(triangles > 1500000)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

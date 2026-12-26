@@ -120,7 +120,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # These lights belong to the inspection scene only.
     setup = lights
     scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
-    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43", "starbase-tower-2", "starbase-chopsticks", "starbase-ship-qd") and not flat:
+    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43", "starbase-tower-2", "starbase-chopsticks", "starbase-ship-qd", "starbase-viewpoint") and not flat:
         # Polished steel needs tall reflected flags to expose ripples and panel joins.
         scene.world.color = (0.75, 0.823, 0.986)
         setup = [
@@ -158,6 +158,7 @@ flight16_cards = {
     "starbase-tower-2": (-49, -8, 51),
     "starbase-chopsticks": (-34, 18, 0),
     "starbase-ship-qd": (-56, 21, 0),
+    "starbase-viewpoint": (56, 27, 0),
 }
 shots = json.loads(extra[0]) if extra else []
 if not any(s[0] == "card" for s in shots):

@@ -912,3 +912,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starbase-chopsticks` 为 2 号塔两条短臂和共用升降滑架，含四个滚轮架、两条独立托轨和开放格栅走道。按两级捕获镜头核对接触面，见 [第 16 飞](STARSHIP_FLIGHT_16.md)。
 
 - `starbase-ship-qd` 是飞船尾部的快断臂，保留独立的转轴和后撤滑座。用回摆机位检查离开箭体后的通道。详见 [第 16 飞](STARSHIP_FLIGHT_16.md)。
+
+- `starbase-viewpoint` 为[第 16 飞](STARSHIP_FLIGHT_16.md)固定机位的近景。独立 GLB 含围绳、七根木桩、低草和车辙，按摄影构图估算。
