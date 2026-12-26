@@ -1,3 +1,4 @@
+import { flight16Study } from './flight16'
 import { BFR_GAP } from './assemblies'
 import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
 
@@ -10,6 +11,8 @@ type Shot = { fov?: number; target: [number, number, number]; offset: [number, n
 
 const standard = [['full', '全貌'], ['upper', '上面级'], ['engines', '发动机']] as const
 export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [SpacecraftView, string]> {
+  const study = flight16Study(id)
+  if (study) return study.cameras.map(([value, label]) => [value, label] as const)
   if (id === 'starhopper') return [['full','全貌'], ['upper','圆顶'], ['mounts','侧舱盖'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starhopper-nose') return [['full','全貌'], ['upper','鼻锥'], ['mounts','旗标'], ['legs','支腿'], ['engines','发动机']]
   if (id === 'starship-mk1') return [['full','全貌'], ['upper','鼻锥'], ['fins','前翼'], ['legs','尾翼'], ['mounts','舱盖'], ['ring','内壁'], ['engines','喷口']]
@@ -350,6 +353,13 @@ function fullDistance(metres: number, canvasHeight: number, depthAllowance = 1.7
 // All stacks are displayed 5.8 units tall, rotated -0.45 radians in the gallery.
 export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated: boolean,
   width: number, height: number): Shot {
+  const study = flight16Study(id)
+  if (study) {
+    const frame = camera(spacecraftSpec(id).height, width / height)
+    const [, , target, azimuth, elevation, span, across] =
+      study.cameras.find(([name]) => name === view) ?? study.cameras[0]
+    return frame(target, azimuth, elevation, fullDistance(span, height), across)
+  }
   const fit = Math.max(1, .52 * height / width)
   const narrow = width < 590
   if (id === 'its-2016') {

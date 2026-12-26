@@ -110,6 +110,7 @@ export const recipes = {
   'starship-nc31': ['struts', 'pierced', 'nose_cage', 'nc12_base', 'nc31_cap', 'nc31', 'nc31_cage', 'second_nose_proof'],
   'super-heavy-landing-tank': ['struts', 'nose_cage', 'landing_tank', 'tt20_instruments', 'tt20_fixture', 'landing_tank_trial'],
   'starship-s26': ['raptor', 'pierced', 'ship26', 's26_nose', 's26_hardware', 's26_frost', 'ship26_static_fire'],
+  'super-heavy-b23': ['engines', 'steel_barrel', 'raptor_three', 'block_three', 'flight_sixteen', 'b23_catch', 'booster_23', 'flight16_booster'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -123,12 +124,15 @@ export async function prepare(id, action = 'prepare') {
   // Standalone Dragon models have their own jets. Only the abort stack
   // includes a Falcon carrier and requires the shared engine array.
   // The six-post test rigs need neither launch markings nor engines.
-  const needsLaunchParts = spec.kind !== 'satellite' && !recipe.includes('nose_cage')
+  // Flight 16 recipes explicitly list just the launch helpers they use.
+  // Avoid sending the entire lettering library for an unmarked booster.
+  const needsLaunchParts = spec.flight !== 16 && spec.kind !== 'satellite' && !recipe.includes('nose_cage')
   const launchParts = !needsLaunchParts || recipe.includes('simulator') ? [] : ['marks']
   if (needsLaunchParts && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {
     launchParts.push('engines')
   }
   const sources = ['workshop', ...launchParts, ...recipe.slice(0, -1), 'deliver']
+    .flatMap(source => source === 'starship' ? ['steel_barrel', source] : [source])
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
