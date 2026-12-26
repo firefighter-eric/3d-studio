@@ -118,6 +118,7 @@ export const recipes = {
   'starbase-viewpoint': ['camera_bank', 'flight16_camera_bank'],
   'starbase-mount-2': ['starbase', 'mount_two', 'launch_mount_two'],
   'starbase-pad-2': ['starbase', 'pad_two', 'pad_two'],
+  'starbase-tank-farm': ['starbase', 'vessels', 'tank_farm', 'tank_farm'],
 }
 
 export async function prepare(id, action = 'prepare') {

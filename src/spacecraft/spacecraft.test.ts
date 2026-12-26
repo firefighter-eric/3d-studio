@@ -2658,6 +2658,24 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('tiles', true, ridge)
     return
   }
+  if (spec.id === 'starbase-tank-farm') {
+    assert.equal(scene.getObjectByName('tf-walls')?.visible, true)
+    assert.equal(opened.getObjectByName('tf-walls')?.visible, false)
+    assert.equal(inspectionPoseForView(spec.id, 'legs'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'ring'), false)
+    assert.equal(opened.getObjectByName('tf-uprights')!.children.length, 8)
+    assert.equal(opened.getObjectByName('tf-coolers')!.children.length, 19)
+    const banks = opened.getObjectByName('tf-horizontal')!.children
+    assert.deepEqual(banks.map(o => o.children.length).sort((a, b) => a - b), [2, 8, 12])
+    const shells = banks.flatMap(o => o.children.map(v => new Box3().setFromObject(v, true)))
+    for (const [i, box] of shells.entries()) {
+      assert.ok(box.max.z - box.min.z > 34)
+      assert.ok(box.min.y > .21 && box.min.y < .25)
+      for (const prev of shells.slice(0, i)) assert.ok(!box.intersectsBox(prev))
+    }
+    assertFramed('mounts', true, opened.getObjectByName('tf-jacket-05')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
