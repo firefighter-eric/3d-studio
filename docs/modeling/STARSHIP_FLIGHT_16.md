@@ -150,3 +150,11 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 用 [FAA 场址图 2-7](https://www.faa.gov/sites/faa.gov/files/space/stakeholder_engagement/spacex_starship/Appendix_D_Biological_Resources.pdf#page=25) 确定 4 号公路走向，用 [NOAA 俯拍图](https://orbinauts.com/launch-sites/starbase/) 对照两处场坪和公路最后一段，再看回放 00:43:04 及[11 月的斜视航拍](https://starshipdesk.com/s/pad1/)中的潮沟、海岸与厂区。高程、植被、侵蚀和水位由脚本估计，地表及水面贴图均为程序生成。地面标线、出入口和灯杆按场景比例布置。
 
 全幅 5,440 × 2,688 m，板底中心放在 (−862.516, −716.985, −12)，旋转已烘入。场坪留 4 cm 给建筑基础。对准两个导流槽中心，沿各自长轴前后 31 m 检查槽口，射线均可穿过地表到达底板。已对照两座塔、贮罐区、履带吊和两台基础检查围栏与灯杆，地基和道路边缘压入场坪。公路、围栏、太阳能板和近岸浪线均为独立网格。网页加载完整几何，重复件合并绘制。
+
+### [星基地总装区](https://3d-studio-hazel.vercel.app/#models/starbase-build-site)
+
+回放 00:43:04 能看到远处三座高楼。对照 RGV 的[全区](https://x.com/RGVaerialphotos/status/2111326727133917568)、[门厅上方](https://x.com/RGVaerialphotos/status/2117513709434372107)、[侧上方](https://x.com/RGVaerialphotos/status/2114933356509151392)和[工厂连接处](https://x.com/RGVaerialphotos/status/2118599270748110906)的照片，保留两座方向不同的 Mega Bay、Gigabay、分段工厂、车库和厂区转运通道。按[旧建筑拆除记录](https://spaceexplored.com/2025/04/16/starbase-gigabay-preparations-underway/)与[得州总装楼进度](https://starshipdesk.com/s/gigabay-tx/)，省去早期图里的 High Bay 和施工塔吊。
+
+用[公开规划高度](https://exchange.construction/projects/industrial/gigabay-spacex-starship-integration-facility-starbase/)约 116 m 作为比例基准，三视角投影估得 Gigabay 外缘约 112 × 134 m。整个区块放在 (−2427.534, −1804.912, 0)，内部厂道坐标绕 Z 轴转 1.126 弧度，与海岸模型的建造区相接。保留四扇可折叠门、桥式吊车、走道、机组、外墙桁架和地面工装。
+
+开门时同时揭开 Gigabay 屋面。两扇大门各 40 片，另两座总装楼的门各 34 片。对各门 3 个横向位置、4 个高度检查开闭和铰链连续性。厂房门的折叠方式为检视设计。内部平台、屋面设备、工装数量、车库、外墙施工状态和相对坐标为近似，不用于工程复核。

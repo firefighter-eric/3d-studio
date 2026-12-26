@@ -6,6 +6,7 @@ import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftFrameHeight, spacecr
 export function spacecraftMaxDistance(id: SpacecraftId) {
   // A low strip of coast is nearly twenty times as long as it is tall.
   if (id === 'starbase-coast') return 850
+  if (id === 'starbase-build-site') return 160
   if (id === 'starbase-viewpoint') return 560
   if (id === 'starbase-pad-2') return 102
   if (id === 'starbase-tank-farm') return 280

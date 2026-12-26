@@ -1194,6 +1194,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Boca Chica wetlands Boca Chica beach Boca Chica landscape SH 4 Starbase coast 4号公路 潟湖 潮沟 博卡奇卡海滩 星基地海岸 星基地湿地'],
     source: 'https://www.faa.gov/sites/faa.gov/files/space/stakeholder_engagement/spacex_starship/Appendix_D_Biological_Resources.pdf#page=25', sourceLabel: 'FAA · 场址总图 2-7',
   },
+  {
+    id: 'starbase-build-site', kind: 'facility', name: '星基地总装区', english: 'STARSHIP FLIGHT 16 / STARBASE PRODUCTION SITE',
+    configuration: '星基地 · 第 16 飞', height: 116.16, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 529 × 341 × 116 m', equipment: '总装楼、两座 Mega Bay、分段工厂和停车楼',
+    description: '从海边越过潮沟，三座深灰色高楼在 4 号公路尽头错开。打开总装楼的折叠门和屋顶，可看见两条起重机跑道和分层作业平台。',
+    detail: '依据航拍和发射日远景重建得州厂区。三座高楼、连廊和屋面机组按照片定位。工位、门扇联动、在建部分和院内设施为近似示意。',
+    features: ['两扇折叠大门', '双列起重机跑道', '外挑桁架与玻璃窗带', '屋面机组与两座连廊'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Texas Gigabay Starbase build site production site MB1 MB2 Mega Bay 1 Mega Bay 2 Starfactory 工厂 厂区 总装区 总装楼 超级厂房 制造基地 车间'],
+    source: 'https://starshipdesk.com/s/gigabay-tx/', sourceLabel: 'Starship Desk · 得州总装楼',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
