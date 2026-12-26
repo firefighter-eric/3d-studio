@@ -126,7 +126,7 @@ export const recipes = {
   'starlink-group-31-3': ['flat_bus', 'terabit', 'folded_v3', 'flight16_group'],
   'starship-pez-dispenser': ['starbase', 'pez', 's43_dispenser'],
   'starbase-coast': ['starbase', 'coast', 'starbase_coast'],
-  'starbase-build-site': ['starbase', 'production', 'starbase_build_site'],
+  'starbase-build-site': ['beams', 'sweep', 'production', 'starbase_build_site'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -147,8 +147,9 @@ export async function prepare(id, action = 'prepare') {
   if (needsLaunchParts && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {
     launchParts.push('engines')
   }
+  const shared = { starship: 'steel_barrel', starbase: 'beams', marks: 'sweep' }
   const sources = ['workshop', ...launchParts, ...recipe.slice(0, -1), 'deliver']
-    .flatMap(source => source === 'starship' ? ['steel_barrel', source] : [source])
+    .flatMap(source => shared[source] ? [shared[source], source] : [source])
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
   const terrain = id === 'starbase-coast' ? await (await import('./coast.mjs')).coastMaps(dir) : undefined

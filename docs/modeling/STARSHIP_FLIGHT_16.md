@@ -157,4 +157,6 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 
 用[公开规划高度](https://exchange.construction/projects/industrial/gigabay-spacex-starship-integration-facility-starbase/)约 116 m 作为比例基准，三视角投影估得 Gigabay 外缘约 112 × 134 m。整个区块放在 (−2427.534, −1804.912, 0)，内部厂道坐标绕 Z 轴转 1.126 弧度，与海岸模型的建造区相接。保留四扇可折叠门、桥式吊车、走道、机组、外墙桁架和地面工装。
 
+Starfactory 的临街端部依据 [Lerch Bates 项目说明及正面照片](https://www.lerchbates.com/projects/spacex-starbase-office/)和 [S43 夜间转运照片](https://ringwatchers.com/article/s43-b23-history)重建。五层楼板、透光幕墙、发光标志、入口雨棚和棕榈树可从「工厂正门」检查。约 84.6 × 24.1 m 的立面、工位摆放及灯列均为照片估算。
+
 开门时同时揭开 Gigabay 屋面。两扇大门各 40 片，另两座总装楼的门各 34 片。对各门 3 个横向位置、4 个高度检查开闭和铰链连续性。厂房门的折叠方式为检视设计。内部平台、屋面设备、工装数量、车库、外墙施工状态和相对坐标为近似，不用于工程复核。

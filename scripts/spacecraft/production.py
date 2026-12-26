@@ -534,12 +534,149 @@ def ps_duct(root):
     ps_repeat(s, root, "ps-link", [((0, y, 0), 0) for y in (17.993, 42.824)])
 
 
+def ps_offices(fac):
+    # Eastern face visible behind S43 during its last night move.
+    # This shallow visible zone belongs to the low Starfactory block.
+    finishes.update(
+        {
+            "ps-led": ("b9d6ff", 0.055, 0.341),
+            "ps-warm": ("eddcba", 0.007, 0.458),
+            "ps-glazing": ("284454", 0.327, 0.197),
+            "ps-reveal": ("343b45", 0.282, 0.703),
+            "ps-leaf": ("58623d", 0.009, 0.841),
+            "ps-bright": ("818053", 0.011, 0.786),
+            "ps-timber": ("7f6950", 0.001, 0.761),
+        }
+    )
+    for name, power in (("ps-led", 3.21), ("ps-warm", 0.499)):
+        mat = material(name)
+        sh = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        sh.inputs["Emission Color"].default_value = mat.diffuse_color
+        sh.inputs["Emission Strength"].default_value = power
+    m = material("ps-glazing")
+    m.diffuse_color = (*m.diffuse_color[:3], 0.575)
+    m.surface_render_method = "DITHERED"
+    next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Alpha"].default_value = 0.575
+    front = node("ps-office", fac, (323.976, 0, 0), pi / 2, floors=5)
+    s = skin()
+    # Five slab edges behind the glass, an open lobby at the base.
+    height = 24.125
+    w = 84.576
+    box(s, "ps-reveal", (w * 0.5, 6.702, height * 0.5), (w, 0.329, height))
+    for i in range(6):
+        z = i * 4.773 + 0.178
+        box(s, "ps-raw", (w * 0.5, 3.403, z), (w, 6.768, 0.337))
+        box(s, "ps-coal", (w * 0.5, 0.361, z), (w, 0.788, 0.519))
+        box(s, "ps-teal", (w * 0.5, 0.322, z + 0.369), (w, 0.776, 0.277))
+        if i > 0:
+            for j in range(19):
+                if ((3 * j + 13 * i) % 11) != 0:
+                    box(s, "ps-warm", (2.449 + j * 4.341, 3.228, z - 0.277), (3.231, 0.236, 0.128))
+    for i in range(11):
+        x = 0.507 + i * 8.377
+        box(s, "ps-lip", (x, 0.847, 12.091), (0.363, 0.548, 24.182))
+        box(s, "ps-fan", (x, 5.478, 12.091), (0.42, 0.42, 24.182))
+        for j in range(1, 6):
+            box(s, "ps-steel", (x, 3.393, 4.775 * j - 0.239), (0.264, 6.655, 0.525))
+    for i in range(46):
+        x = w * i / 45
+        box(s, "ps-coal", (x, -0.076, 12.041), (0.147, 0.262, 24.054))
+        for j in range(1, 5):
+            box(s, "ps-lip", (x, -0.062, 4.768 * j), (0.185, 0.497, 0.416))
+    for x in (0, w):
+        box(s, "ps-gunmetal", (x, 3.546, 12.007), (0.299, 7.286, 24.013))
+    for j in range(5):
+        box(s, "ps-coal", (w / 2, -0.121, 3.47 + j * 4.764), (w, 0.172, 0.096))
+    box(s, "ps-gunmetal", (w * 0.5, -0.136, 24.469), (w + 0.151, 0.438, 0.917))
+    finish(s, "ps-office-frame", front)
+    curtain = skin()
+    # One surface per glazing run avoids double reflections and sorting.
+    curtain["v"].extend(((0, -0.032, 0.187), (w, -0.032, 0.187), (w, -0.032, 23.947), (0, -0.032, 23.947)))
+    face(curtain, "ps-glazing", [0, 1, 2, 3])
+    finish(curtain, "ps-office-curtain", front)
+    s = skin()
+    for k in (-1, 1):
+        box(s, "ps-steel", (k * 1.28, 0, 0.432), (0.118, 1.094, 0.864))
+        box(s, "ps-coal", (k * 0.694, 0.335, 1.367), (1.131, 0.192, 0.732), bevel=0.037)
+        box(s, "ps-glass", (k * 0.694, 0.232, 1.368), (1.051, 0.022, 0.646))
+        box(s, "ps-steel", (k * 0.694, 0.383, 1.087), (0.074, 0.135, 0.422))
+    box(s, "ps-ivory", (0, 0, 0.838), (2.799, 1.113, 0.123))
+    box(s, "ps-teal", (0, -0.816, 0.517), (0.617, 0.627, 0.157), bevel=0.047)
+    box(s, "ps-teal", (0, -1.103, 0.937), (0.654, 0.128, 0.914), bevel=0.044)
+    rod(s, "ps-fan", (0, -0.825, 0.058), (0, -0.825, 0.464), 0.097, 10)
+    ps_repeat(
+        s,
+        front,
+        "ps-station",
+        [
+            ((2.397 + 3.312 * j, 3.574, 4.773 * i + 0.365), 0)
+            for i in (1, 2, 3)
+            for j in range(25)
+            if (j + i) % 9
+        ],
+    )
+    s = skin()
+    for path in sweep:
+        pts = [(63.272 + 9.519 * (x - 0.77), -0.512, 14.735 + 5.281 * (z - 0.63)) for x, z in path]
+        loft(s, "ps-trim", [[(x, y + 0.268, z) for x, y, z in pts], pts], smooth=False, caps=True)
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            rod(s, "ps-led", a, b, 0.112, 10)
+    finish(s, "ps-office-sweep", front)
+    s = skin()
+    for j in range(7):
+        x = 5.996 + 11.851 * j
+        box(s, "ps-raw", (x, -2.053, 0.127), (4.101, 3.864, 0.239))
+        for d in (-1, 1):
+            box(s, "ps-steel", (x + d * 1.172, -1.102, 0.489), (0.332, 0.397, 0.588))
+            box(s, "ps-warm", (x + d * 1.172, -1.132, 0.794), (0.319, 0.377, 0.033))
+    # Main entrance canopy and the gap between the roof and its return.
+    box(s, "ps-trim", (78.739, -2.922, 4.914), (9.243, 5.796, 0.352))
+    for d in (-1, 1):
+        box(s, "ps-trim", (78.738 + 4.311 * d, -5.114, 2.471), (0.183, 0.194, 4.881))
+    for p in ((73.947, -5.887, 4.91), (83.528, -5.887, 4.91)):
+        sb_line(s, "ps-led", (p[0], 0.03, p[2]), p, 0.108, 0.149)
+    box(s, "ps-led", (78.737, -5.887, 4.91), (9.755, 0.115, 0.153))
+    finish(s, "ps-foyer", front)
+    palm = skin()
+    drum(palm, "ps-raw", 0.984, 0.04, 0.277, 18, bevel=0.05)
+    turn(palm, "ps-timber", [(0.318, 0.263), (0.174, 1.729), (0.188, 4.815), (0.267, 5.187)], 12)
+    for i in range(26):
+        ring(palm, "ps-timber", 0.241 if i < 5 else 0.188, 0.464 + i * 0.174, 0.029, 10, 5)
+    for i in range(27):
+        a = 2.399 * i
+        drop = 0.814 + 1.792 * (i % 7) / 6
+        length = 1.643 + 0.554 * sin(i * 5.477)
+
+        def along(f, side=0):
+            return radial(
+                a, length * f, 5.098 + 3.831 * f - drop * f * f - 0.928 * f - abs(side) * 0.459, side
+            )
+
+        for j in range(9):
+            rod(palm, "ps-leaf", along(j / 9), along((j + 1) / 9), 0.026, 5)
+        for j in range(16):
+            f = 0.129 + j * 0.052
+            b = 0.443 * sqrt(1 - f * f)
+            inds = len(palm["v"])
+            palm["v"].extend([along(f), along(f + 0.049), along(f + 0.102, b), along(f + 0.102, -b)])
+            for idx in ((0, 1, 2), (1, 0, 3)):
+                face(palm, "ps-leaf" if i % 4 else "ps-bright", [inds + k for k in idx], True)
+    ps_repeat(
+        palm,
+        front,
+        "ps-palm",
+        [((x, y, 0), x % 3) for x in (55.345, 60.55, 65.75, 70.892, 77.442, 82.5) for y in (-7.8, -13.19)],
+    )
+
+
 def ps_starfactory(root):
     # The low, white roof is stepped down behind the dark front passage.
     fac = node("ps-starfactory", root, (69.42, -63.78, 0))
     s = skin()
-    box(s, "ps-ivory", (162, 148.5, 11.8), (323.85, 296.74, 23.6))
-    box(s, "ps-gunmetal", (162, 19.063, 12.085), (323.982, 38.146, 24.17))
+    ps_offices(fac)
+    ps_span(s, "ps-ivory", 0.075, 317.16, 0.13, 296.87, 0, 23.6)
+    ps_span(s, "ps-ivory", 317.16, 323.925, 84.678, 296.87, 0, 23.6)
+    ps_span(s, "ps-gunmetal", 0.009, 317.16, -0.01, 38.136, 0, 24.17)
     box(s, "ps-tpo", (162, 18.977, 24.27), (324.117, 38.349, 0.198))
     for d in (-1, 1):
         box(s, "ps-lip", (162 + d * 161.85, 18.948, 24.652), (0.318, 38.881, 0.916))
@@ -573,6 +710,8 @@ def ps_starfactory(root):
         box(s, "ps-lip", (x, 167.884, 24.556), (0.341, 259.093, 0.091))
         for k in range(24):
             y = 43.965 + k * 10.766
+            if d == 1 and y < 86:
+                continue
             box(s, "ps-trim", (x + d * 0.054, y, 12.348), (0.236, 0.177, 24.313))
             box(s, "ps-steel", (x + d * 0.24, y, 16.165), (0.41, 0.797, 0.156), tilt=0.16)
     box(s, "ps-ivory", (162, 296.963, 24.169), (324.212, 0.276, 0.718))
@@ -621,7 +760,7 @@ def ps_starfactory(root):
         fac,
         "ps-shipping",
         [((x, 297.129, 0), pi) for x in [11.93 + k * 17.626 for k in range(18)]]
-        + [((324.039, y, 0), pi / 2) for y in [56.457 + k * 22.647 for k in range(11)]],
+        + [((324.039, y, 0), pi / 2) for y in [56.457 + k * 22.647 for k in range(2, 11)]],
     )
     # Covered passenger entrance and bollards.
     s = skin()
@@ -1114,7 +1253,7 @@ def ps_jigs(root):
 
 def ps_ground(root):
     s = skin()
-    ps_span(s, "ps-apron", -125, 404, -90, 251, -0.16, 0)
+    ps_span(s, "ps-apron", -125, 411, -90, 251, -0.16, 0)
     for y in (-84.05, 72.981, 178.7):
         end = 47 if y > 0 else 403
         ps_span(s, "ps-raw", -123, end, y - 4.68, y + 4.68, 0.005, 0.024)
@@ -1122,7 +1261,7 @@ def ps_ground(root):
             box(s, "ps-stroke", ((end - 123) / 2, y + d * 4.337, 0.036), (end + 123, 0.18, 0.025))
         for j in range(round((end + 115) / 8.851)):
             box(s, "ps-stroke", (-117 + 8.851 * j, y, 0.042), (3.815, 0.153, 0.03))
-    for x, y, length in ((-117.58, 77, 324), (-62.75, 74, 319), (43.526, 123, 96), (399.04, 77, 325)):
+    for x, y, length in ((-117.58, 77, 324), (-62.75, 74, 319), (43.526, 123, 96), (405.13, 130, 213)):
         for d in (-1, 1):
             box(s, "ps-stroke", (x + 4.712 * d, y, 0.019), (0.133, length, 0.036))
         for j in range(int(length / 7.565)):

@@ -2913,6 +2913,12 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', true, opened)
     const site = scene.getObjectByName('ps-campus')!
     assert.equal(site.userData.highHalls, 3)
+    const office = site.getObjectByName('ps-office')!
+    assert.equal(office.userData.floors, 5)
+    assert.equal(office.parent?.name, 'ps-starfactory')
+    const front = new Box3().setFromObject(office.getObjectByName('ps-office-curtain')!, true)
+    assert.ok(Math.abs(front.max.y - front.min.y - 23.76) < .005)
+    assert.ok(office.getObjectByName('ps-office-sweep'))
     for (const name of ['ps-gigabay', 'ps-megabay-1', 'ps-megabay-2', 'ps-starfactory', 'ps-parking']) {
       assert.equal(scene.getObjectByName(name)?.parent, site)
     }
@@ -2951,7 +2957,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       rendered += part.geometry.index!.count / 3 * (part instanceof InstancedMesh ? part.count : 1)
     })
     assert.equal(rendered, triangles)
-    assert.ok(draws < 260)
+    assert.ok(draws < 280)
     dispose()
     return
   }
