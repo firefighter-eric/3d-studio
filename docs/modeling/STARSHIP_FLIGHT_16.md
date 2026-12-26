@@ -138,3 +138,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 - [31-3 组](https://3d-studio-hazel.vercel.app/#models/starlink-group-31-3) 保留 12 个双星层和 24 个独立的星体原点。每颗有三组天线面板、四面收拢的回传碟、六组光学终端、七个端盖和两包各四条的太阳翼。升空用收拢组，入轨展开后的单星用[星链 V3](https://3d-studio-hazel.vercel.app/#models/starlink-v3)。
 - [任务页](https://www.spacex.com/launches/starship-flight-16/)确认 24 颗。回放约 01:41:37、01:57:33、01:59:42、02:02:07 的计数依次为 6、20、22、24。[任务目录](https://orbitalradar.com/launch/starship-starlink-31-3-starship-flight-16)用于组号，[Starlink 技术演示](https://starlink.com/updates/starlink-version-3-satellites)用于展开后的外形。参考[早期投放器照片](https://ringwatchers.com/article/s33-pez)推定双列。直播无法证实折叠后的构造、次序、间距和运动行程。
 - 载荷原点在 S43 原点上方 33.81 m。滑靴对准左右各 2.512 m 的滚轮线，层距 0.434 m。查看首对时其余 11 层抬高 35 mm，底层沿 Blender +Y 移动 8.08 m。用导出的开舱 S43 和首层对 162 个等距位置检查网格相交，含两端均未检出穿插。初末位置也能闭舱。该校验只适用于这里的外观模型。
+
+### 星链投放器
+
+- [PEZ 投放器](https://3d-studio-hazel.vercel.app/#models/starship-pez-dispenser)包括两副开孔端架、两根横管、两条各 184 节的链路、四套升降爪、四根斜顶开槽导柱、16 个侧接点、两台绞盘、缆绳和两根压梁。[早期照片与分析](https://ringwatchers.com/article/s33-pez)用于识别组成件与同机位对照，照片中央的白色交叉架和梯子属于地面工装。第 16 飞的内构没有完整公开，斜顶高度、链节、索路、驱动形式和行程按模型装配估算。
+- 原点在 S43 原点上方 31.95 m。两列滑靴的接触面再高 1.86 m，正对飞船模型内的滚轮。舱门和滚轮只保留在[飞船](https://3d-studio-hazel.vercel.app/#models/starship-s43)上。满载时压梁位于导柱中段偏上。底层移出后，两根梁和四个升降爪可同步下移一层，行程 434 mm。
+- 对三份交付 GLB 检查开闭舱、首对出舱的 97 个位置、余下 22 颗下降后的相对位置。移动路径据此修正了丝杠、支架、压轮与回缆的干涉。另将压梁、夹爪和第 2、3、12 层的行程分成 49 个位置，抽查与固定件的间隙。检查对象限于可见网格，安装配合面和传动副留作示意。

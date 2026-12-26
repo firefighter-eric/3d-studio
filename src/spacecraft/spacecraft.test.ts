@@ -2811,6 +2811,44 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     dispose()
     return
   }
+  if (spec.id === 'starship-pez-dispenser') {
+    const origin = flight16.placements[spec.id][2]
+    const base = flight16.placements['starlink-group-31-3'][2]
+    const unit = scene.getObjectByName(spec.id)!
+    assert.ok(Math.abs(origin + unit.userData.transferHeight - base) < .001)
+    const posts = unit.getObjectByName('pez-guide-set')!
+    assert.equal(posts.children.length, 4)
+    for (const post of posts.children) {
+      assert.ok(Math.abs(Math.abs(post.position.x) - 2.512) < .001)
+      assert.ok(post.children.some(node => node.userData.sideLugs === 4))
+      const grip = post.children.find(node => node.userData.jaws === 2)!
+      const advanced = opened.getObjectByName(grip.name)!
+      assert.ok(Math.abs(grip.position.y - advanced.position.y - .434) < .001)
+    }
+    for (const end of ['a','b']) {
+      const guide = 'pez-pressure-' + end
+      const start = unit.getObjectByName(guide)!
+      assert.ok(Math.abs(origin + start.position.y - base - 5.208) < .002)
+      assert.ok(Math.abs(start.position.y - opened.getObjectByName(guide)!.position.y - .434) < .001)
+      const run = scene.getObjectByName('pez-drive-' + end)!
+      assert.ok(run.children.some(node => node.userData.sprockets === 2))
+      assert.ok(run.children.some(node => node.children.length === 184))
+    }
+    assert.equal(unit.getObjectByName('pez-cross-tubes')!.userData.tubes, 2)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const dispose = instanceRigidParts(opened)
+    let faces = 0, draws = 0
+    opened.traverseVisible(node => {
+      if (!(node instanceof Mesh)) return
+      draws++
+      faces += (node.geometry.index?.count ?? node.geometry.attributes.position.count) / 3 * (node instanceof InstancedMesh ? node.count : 1)
+    })
+    assert.equal(faces, triangles)
+    assert.ok(draws < 200)
+    dispose()
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

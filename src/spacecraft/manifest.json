@@ -1636,5 +1636,19 @@
     "units": "metres",
     "sha256": "012d4ec38661aeb26498f0746552116069f99c6574b142ea3a046a0191ab7c75",
     "builder": "Blender MCP"
+  },
+  "starship-pez-dispenser": {
+    "bytes": 5052268,
+    "triangles": 666904,
+    "meshes": 2040,
+    "hullTiles": 0,
+    "dimensions": [
+      6.854000210762024,
+      11.15999984741211,
+      7.014000172908204
+    ],
+    "units": "metres",
+    "sha256": "371ea151e36895175d62a685e6673462fabb8527bf04a9e8da679235db755be2",
+    "builder": "Blender MCP"
   }
 }
