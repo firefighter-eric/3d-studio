@@ -91,6 +91,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
   const loader = new GLTFLoader()
   const coatings: Record<string, Record<string, number[]>> = {
+    'flight16-webcast-studio': { 'mcc-simulation': [2304, 1296], 'webcast-legends': [2048, 768] },
     'flight16-earth': {
       'earth-day': [4608, 2304], 'earth-city': [3072, 1536], 'earth-track': [2304, 1152], 'earth-cloud': [2048, 1024],
     },
@@ -2392,8 +2393,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(new Set(views.map(([, label]) => label)).size, views.length)
     assertFramed('full', false, scene)
     if (control) {
-      // In the control-room cutaway, the camera frames the floor and workstations.
-      const visible = spec.id === 'hawthorne-mission-control' ? opened.getObjectByName(spec.id)!.children.filter(child => child.visible) : [opened]
+      // Interior cutaways intentionally frame only the remaining part of the set.
+      const interior = spec.id === 'hawthorne-mission-control' || spec.id === 'flight16-webcast-studio'
+      const visible = interior ? opened.getObjectByName(spec.id)!.children.filter(child => child.visible) : [opened]
       assertFramed('full', true, ...visible)
     }
     // Batching must keep the posed geometry intact, including hidden ice layers.
@@ -3161,6 +3163,26 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         const u = [0, 1, 2].map(n => uv.getX(idx.getX(i + n)))
         assert.ok(Math.max(...u) - Math.min(...u) < .006, 'Each longitude seam triangle stays on one side')
       }
+    }
+    return
+  }
+  if (spec.id === 'flight16-webcast-studio') {
+    assert.equal(scene.getObjectByName('air-anchor')?.userData.laptops, 1)
+    assert.equal(scene.getObjectByName('air-keycaps')?.userData.keys, 78)
+    assert.equal(scene.getObjectByName('air-seams')?.userData.glazing, 10)
+    assert.equal(scene.getObjectByName('air-edits')?.userData.chairs, 14)
+    assert.ok(scene.getObjectByName('air-lens-stack'))
+    assert.ok(scene.getObjectByName('air-emblem'))
+    assert.equal(opened.getObjectByName('air-booth')?.visible, false)
+    assert.equal(opened.getObjectByName('air-stage')?.visible, true)
+    assert.equal(inspectionPoseForView(spec.id, 'upper'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), true)
+    // Guard the broadcast framing against putting the eye behind the prop camera.
+    for (const [w, h] of [[286, 600], [358, 557], [980, 850]]) {
+      const shot = spacecraftShot(spec.id, 'upper', false, w, h)
+      const eye = new Vector3(...shot.target).add(new Vector3(...shot.offset))
+      eye.applyMatrix4(new Matrix4().makeRotationY(.45)).multiplyScalar(spec.height / 5.8)
+      assert.ok(eye.z > 1 && eye.z < 4)
     }
     return
   }

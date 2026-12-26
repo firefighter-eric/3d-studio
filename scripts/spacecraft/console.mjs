@@ -1,4 +1,4 @@
-// Original illustrations for the four rows of consoles. An explicit simulation
+// Original illustrations shared by the control room and the webcast sets. An explicit simulation
 // caption distinguishes the invented display content from real flight data.
 import sharp from 'sharp'
 
@@ -53,5 +53,27 @@ export async function consoleMap(folder) {
   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="2304" height="1296" font-family="Arial, sans-serif" font-weight="600">'+
     rect(0,0,2304,1296,ink)+repeat(9,channel)+'</svg>'
   await sharp(Buffer.from(svg)).jpeg({quality:94, chromaSubsampling:'4:4:4'}).toFile(plate)
+  return plate
+}
+
+// Match the six rows of independent key tops in on_air.py. Every legend
+// has an equal cell width, including the ones on long keys.
+export async function keyLegends(folder) {
+  const labels = [
+    ['Esc', ...Array.from({length:12}, (_,i) => 'F'+(i+1)), 'Ins', 'Del', 'On'],
+    [...'`1234567890-=', 'Back'],
+    ['Tab', ...'QWERTYUIOP[]', '\\'],
+    ['Caps', ...'ASDFGHJKL', ';', "'", 'Enter'],
+    ['Shift', ...'ZXCVBNM,./', 'Shift'],
+    ['Ctrl', 'Fn', 'Alt', 'Cmd', '', 'Cmd', 'Alt', 'Fn', 'Ctrl'],
+  ]
+  const width=2048, height=768
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'">'+
+    rect(0,0,width,height,'#272c31')+
+    '<g font-family="sans-serif" text-anchor="middle">'+
+    labels.map((row,j)=>row.map((key,i)=>
+      type(64+128*i,74+128*j,key,key.length>2?26:38,'#f0eeeb')).join('')).join('')+'</g></svg>'
+  const plate=folder+'/webcast-legends.jpg'
+  await sharp(Buffer.from(svg)).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toFile(plate)
   return plate
 }
