@@ -2,6 +2,7 @@
   "origin": "vehicle axis at ground level",
   "basis": "Blender metres, +Z up, +Y toward Tower 2",
   "placements": {
+    "starbase-build-site": [-2427.534, -1804.912, 0],
     "starbase-coast": [-862.516, -716.985, -12],
     "starship-pez-dispenser": [0, 0, 118.85],
     "starlink-group-31-3": [0, 0, 120.71],

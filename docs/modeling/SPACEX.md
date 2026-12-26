@@ -934,3 +934,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starship-pez-dispenser` 补足星舰第 16 飞投放器，独立于飞船与卫星组。以早期公开照片估算，详见[装配与运动检查](STARSHIP_FLIGHT_16.md#星链投放器)。
 
 - `starbase-coast` 为独立地形，实际范围 5.44 × 2.688 km。原创建模时生成地表颜色、金属度和粗糙度贴图。场站与机位见[第 16 飞](STARSHIP_FLIGHT_16.md)。
+
+- `starbase-build-site` 为得州生产区的航拍外观重建，三座总装楼和分段工厂按现场照片校对，门帘用独立铰链。见[第 16 飞](STARSHIP_FLIGHT_16.md)。

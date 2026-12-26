@@ -2908,6 +2908,53 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     dispose()
     return
   }
+  if (spec.id === 'starbase-build-site') {
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const site = scene.getObjectByName('ps-campus')!
+    assert.equal(site.userData.highHalls, 3)
+    for (const name of ['ps-gigabay', 'ps-megabay-1', 'ps-megabay-2', 'ps-starfactory', 'ps-parking']) {
+      assert.equal(scene.getObjectByName(name)?.parent, site)
+    }
+    const base = flight16.placements[spec.id]
+    // The production slab shares the road's local coordinate frame.
+    assert.deepEqual(base.slice(0, 2), [-2427.534, -1804.912])
+    assert.ok(Math.abs(site.rotation.y - 1.126) < 1e-5)
+    assert.ok(site.position.distanceTo(new Vector3(-146, .16, 96).applyAxisAngle(new Vector3(0, 1, 0), 1.126)) < .002)
+    assert.equal(opened.getObjectByName('ps-giga-roof')!.visible, false)
+    for (const [gateName, count] of [
+      ['ps-giga-door-1', 40], ['ps-giga-door-2', 40],
+      ['ps-megabay-1-door', 34], ['ps-megabay-2-door', 34],
+    ] as const) {
+      const door = scene.getObjectByName(gateName)!, folded = opened.getObjectByName(gateName)!
+      assert.equal(door.children.length, count + 1)
+      const leaf = (index: number) => folded.getObjectByName(gateName + '-leaf-' + String(index).padStart(2, '0'))!
+      const pitch = door.userData.travel / count + .326
+      // Each folded edge should still meet the hinge of the next leaf.
+      for (let i = 1; i < count; i++) {
+        const tip = leaf(i).localToWorld(new Vector3(0, pitch, 0))
+        assert.ok(leaf(i + 1).getWorldPosition(new Vector3()).distanceTo(tip) < .001)
+      }
+      for (const x of [-5.221, 0, 5.221]) for (const h of [3, 25, 48, 64]) {
+        const eye = door.localToWorld(new Vector3(x, h, 4.864))
+        const axis = new Vector3(0, 0, -1).transformDirection(door.matrixWorld)
+        const probe = new Raycaster(eye, axis, 0, 9)
+        assert.ok(probe.intersectObject(door).length > 0)
+        assert.equal(probe.intersectObject(opened).length, 0)
+      }
+    }
+    let draws = 0, rendered = 0
+    const dispose = instanceRigidParts(scene)
+    scene.traverseVisible(part => {
+      if (!(part instanceof Mesh)) return
+      draws++
+      rendered += part.geometry.index!.count / 3 * (part instanceof InstancedMesh ? part.count : 1)
+    })
+    assert.equal(rendered, triangles)
+    assert.ok(draws < 260)
+    dispose()
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

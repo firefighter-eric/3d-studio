@@ -126,6 +126,7 @@ export const recipes = {
   'starlink-group-31-3': ['flat_bus', 'terabit', 'folded_v3', 'flight16_group'],
   'starship-pez-dispenser': ['starbase', 'pez', 's43_dispenser'],
   'starbase-coast': ['starbase', 'coast', 'starbase_coast'],
+  'starbase-build-site': ['starbase', 'production', 'starbase_build_site'],
 }
 
 export async function prepare(id, action = 'prepare') {
