@@ -108,20 +108,93 @@ def b23_chines(parent):
         finish(s, f"b23-chine-ridges-{i}", group)
 
 
-def b23_skirt(parent):
-    # External interfaces along the aft belt. The pad-side equipment
-    # travels with the mount and is not welded to this flight article.
+def b23_quick_plates(parent):
+    # The pad approaches between the two short chines, on the side
+    # away from Tower 2. These are exterior faces only, not plumbing diagrams.
+    pair = node("b23-tail-interfaces", parent, faceRadius=4.749, halfAngle=0.316, centerZ=5.034)
     s = skin()
-    for d in (-1, 1):
-        a = pi + 0.316 * d
-        for j in range(12):
-            b = j * tau / 12
-            bolt(s, "f16-edge", a, 4.62, 5.034 + 0.347 * cos(b), 0.028, 0.043, 0.347 * sin(b), 8)
-        plate(s, "f16-blue-steel", a, 4.513, 5.748, 0.674, 0.371, 0.162, 0.032)
-        for dx in (-0.18, 0, 0.18):
-            bolt(s, "f16-dressed-steel", a, 4.588, 5.747, 0.076, 0.069, dx, 12)
-            bolt(s, "f16-graphite", a, 4.648, 5.747, 0.047, 0.013, dx, 12)
-    finish(s, "b23-tail-interfaces", parent)
+
+    def casing(key, r, end, scale):
+        outline = [
+            (-0.261, -0.426),
+            (0.261, -0.426),
+            (0.373, -0.311),
+            (0.408, -0.145),
+            (0.408, 0.218),
+            (0.283, 0.741),
+            (0.188, 0.841),
+            (-0.188, 0.841),
+            (-0.283, 0.741),
+            (-0.408, 0.218),
+            (-0.408, -0.145),
+            (-0.373, -0.311),
+        ]
+        rows = [
+            [(x * size, -y, z * size) for x, z in outline]
+            for y, size in ((r, scale * 0.98), (r + 0.011, scale), (end - 0.009, scale), (end, scale * 0.975))
+        ]
+        loft(s, key, rows, caps=True, smooth=False)
+
+    casing("f16-blue-steel", 4.462, 4.596, 1.005)
+    casing("f16-graphite", 4.588, 4.622, 0.964)
+    casing("f16-dressed-steel", 4.614, 4.656, 0.919)
+
+    # Stepped sealing faces and the counterbore of each connector.
+    def port(x, z, r, depth, n):
+        rings = [
+            (1.064, 0.01),
+            (1.10, 0.11),
+            (1.1, 0.24),
+            (1.078, 0.31),
+            (0.973, 0.35),
+            (0.964, 0.675),
+            (0.90, 0.79),
+            (0.902, 0.935),
+            (0.891, 1),
+            (0.723, 1),
+            (0.696, 0.924),
+            (0.704, 0.495),
+        ]
+        rows = [
+            [
+                (x + r * size * cos(b * tau / n), -4.647 - h * depth, z + r * size * sin(b * tau / n))
+                for b in range(n)
+            ]
+            for size, h in rings
+        ]
+        loft(s, "titanium", rows[:5])
+        loft(s, "f16-blue-steel", rows[4:8])
+        loft(s, "rim", rows[7:10])
+        loft(s, "f16-graphite", rows[9:])
+        bolt(s, "carbon", 0, 4.649, z, r * 0.719, depth * 0.57, x, n)
+        bolt(s, "f16-tack", 0, 4.651 + depth * 0.53, z, r * 0.494, depth * 0.217, x, n)
+        bolt(s, "f16-graphite", 0, 4.65 + depth * 0.725, z, r * 0.377, depth * 0.088, x, n)
+
+    port(0, 0, 0.267, 0.102, 104)
+    for sign in (-1, 1):
+        port(sign * 0.153, 0.419, 0.086, 0.092, 48)
+        port(sign * 0.154, 0.631, 0.057, 0.074, 40)
+        for k in range(6):
+            b = k * tau / 6
+            bolt(s, "rim", 0, 4.697, 0.419 + 0.028 * cos(b), 0.005, 0.026, sign * 0.153 + 0.028 * sin(b), 9)
+        for z in (-0.331, 0.301, 0.741):
+            x = sign * (0.182 if z > 0.4 else 0.285)
+            bolt(s, "f16-heat", 0, 4.647, z, 0.029, 0.027, x, 14)
+            bolt(s, "titanium", 0, 4.668, z, 0.022, 0.029, x, 6)
+    for k in range(18):
+        a = (k + 0.5) * tau / 18
+        x, z = 0.321 * cos(a), 0.321 * sin(a)
+        bolt(s, "f16-blue-steel", 0, 4.652, z, 0.023, 0.014, x, 16)
+        bolt(s, "f16-heat", 0, 4.664, z, 0.017, 0.022, x, 6)
+        bolt(s, "f16-edge", 0, 4.685, z, 0.009, 0.006, x, 10)
+    for x, h in ((0, 0.553), (0, 0.713), (0.292, 0.225), (-0.292, 0.225)):
+        port(x, h, 0.039, 0.051, 24)
+    src = finish(s, "b23-qd-1", pair, (0, 0, 5.034), -0.316)
+    linked(src, pair, "b23-qd-2").rotation_euler.z = 0.316
+
+
+def b23_skirt(parent):
+    b23_quick_plates(parent)
     s = skin()
     for j in range(5):
         az = 0.037 * (j - 2)
@@ -149,7 +222,7 @@ def b23_skirt(parent):
 
 
 def flight16_booster(root):
-    booster = third_generation_booster(root, include_fins=False)
+    booster = third_generation_booster(root, include_fins=False, skirt_ports=False)
     for index, angle in enumerate((pi / 2, -pi / 2, 0), 1):
         grid = block_three_fin(booster, angle, index, index < 3, bearing_only=True)
         b23_grid(grid, index < 3)

@@ -187,7 +187,7 @@ def booster_cladding(booster, index, az, high):
     finish(s, "angled-chine-" + str(index), booster, longChine=high)
 
 
-def third_generation_booster(root, *, include_fins=True):
+def third_generation_booster(root, *, include_fins=True, skirt_ports=True):
     booster = node("booster", root, generation=3)
     s = skin()
     rolled_bands(s, 4.315, 69.263, 35)
@@ -217,7 +217,7 @@ def third_generation_booster(root, *, include_fins=True):
         0.083,
         12,
     )
-    for d in (-1, 1):
+    for d in (-1, 1) if skirt_ports else ():
         az = pi + d * 0.316
         for r, key, size in (
             (4.404, "bell-alloy", 0.473),

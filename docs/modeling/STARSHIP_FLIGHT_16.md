@@ -39,6 +39,8 @@
 
 对齐 800 × 533 px 的塔臂正视与下降仰视两张照片。投影纵向范围分别约为 142–330 px 和 8–285 px。按金属高光检查连续的纵向管罩和四片边条翼，按灰模检查桁架开口、翼根与喷管轮廓。相机位置、细小焊点、格栅深度、导向及承力机构背面、结霜边界均为近似。
 
+两块快断面板位于尾部束带上方、两条短整流罩之间，朝向背塔侧。参照 [SpaceX 的双快断改造记录](https://www.spacex.com/updates/starship-testing-may-2026) 和 [同代尾部照片判读](https://github.com/spacecraft-models/starship/blob/main/dimensions.md)，结合[发射台描述](https://starpath.global/news/spacexs-new-starship-pad-readies-for-first-launch/)和[同代试车照片](https://theweeklyspaceman.wordpress.com/2026/10/01/whats-new-on-starship-v3/)，沿负 Y 方向向两边各偏约 0.316 弧度。以发动机出口为零，主接口中心高 5.034 m，外圈接触面沿法线距轴线 4.749 m。它们是场景的对齐基准，角度、孔位和尺寸按外形推估。回归测试从台侧分别向两块面板的外圈上、下缘投射光线，确保能直接触及。
+
 ### 飞船 S43
 
 [单件查看](https://3d-studio-hazel.vercel.app/#models/starship-s43) · [叠装照片](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) · [离台与返场照片](https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-landing-holy-grail-of-rocketry-success)

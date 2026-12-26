@@ -2358,6 +2358,21 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       if (i < 3) assert.ok(shoe!.position.distanceTo(shaft.position) < .001)
       else assert.equal(shoe, undefined)
     }
+    // A pad-side approach must meet the sealing faces first, not the chines.
+    const pair = scene.getObjectByName('b23-tail-interfaces')!
+    assert.equal(pair.children.length, 2)
+    const { centerZ, halfAngle, faceRadius } = pair.userData
+    assert.ok(halfAngle > .3 && halfAngle < .33)
+    for (const sign of [-1, 1]) {
+      const radial = new Vector3(sign * Math.sin(halfAngle), 0, Math.cos(halfAngle))
+      for (const height of [centerZ - .214, centerZ + .214]) {
+        const start = radial.clone().multiplyScalar(8).setY(height)
+        const first = new Raycaster(start, radial.clone().negate()).intersectObject(scene)[0]
+        assert.ok(first && pair.children.includes(first.object.parent!))
+        assert.ok(Math.abs(8 - first.distance - faceRadius) < .002)
+      }
+    }
+    assertFramed('coupling', false, pair)
     assert.equal(scene.getObjectByName('b23-separation-guides')?.children.length, 6)
     for (let i = 1; i <= 6; i++) {
       const guide = 'b23-guide-shoe-' + i

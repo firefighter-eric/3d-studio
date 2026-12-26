@@ -12,8 +12,8 @@
     "channels": 2,
     "type": "synthesized"
   },
-  "bytes": 37512127,
-  "sha256": "3a25e076c2b8d306b35e59724d41510b006ed6e9dd71b11261dae3f9a1b6c109",
+  "bytes": 37536417,
+  "sha256": "ab1bfcd06c8659a86965fdc9f5fd1cae9be7ca302e0136108c2cc058d3446112",
   "placements": {
     "starbase-tower-2": [
       0,
@@ -46,7 +46,7 @@
     "src/animation/flight16/material.glsl": "9e5b2dc04a37b765666019d9e849f291fb2535b266713abcecc8eefc619dc41e",
     "src/animation/flight16/exhaust.glsl": "464995f4b0ad54f02622077382e32580b02a5fe4d29cc36af920bf1759936109",
     "src/animation/flight16/air.glsl": "751822330c8359a2f88a532227a2dc07c9abae435069af74c7b235225ea07483",
-    "public/models/super-heavy-b23.glb": "0b7cb85eaa21eb16a1dfd8015fa8a0851cb6031ead260f4f0ba27f7cfcf9d024",
+    "public/models/super-heavy-b23.glb": "8def035c083fc83c9b432e91f432f60388a1f09fb3ac9487874eedf6a43d1766",
     "public/models/starship-s43.glb": "1ed8623a4724d417822fd7b41a0f0f11fb24a0f7d1c2ef99120c43b13d66911b",
     "public/models/starbase-tower-2.glb": "cefbd098908aad0dd21529d14a1263f8f8ab022a6186037cf1648794514bdb7b",
     "public/models/starbase-ship-qd.glb": "9fe03ad7dc02720a8f496a465d7aa109bf805b57f2e0d7a43e2ba5930993b3cf",
@@ -67,11 +67,11 @@
   },
   "assets": {
     "cirrus.webp": "78e5139ed6e74b728f4f33ba4490eba0ffd177b3566dcbab54d926b6bdd4bde5",
-    "shore.webp": "14231135bb3a224b072dbb18efb4a3a24dfcc6064d71de03c8ebbfbbaf3cb2a8",
-    "poster.webp": "d3b4cea726cf2928a8947b07e3cb526cac19ed10455b735748e8e8bf56596861",
+    "shore.webp": "0361da613a5d56169fcc9fc818ba0bc6f214dd334d81c5edf1da19dbf3ce031f",
+    "poster.webp": "e386e4fb555faccf4dcff128e54db6fa5f83811d80d407ffbee642af51835108",
     "ground.bin": "79cd315b8f399aa09d315b2f0a606b2c3d080637cf6f38ff92e4ba7726f1c3d5",
-    "booster.bin": "ab6091248b89bd17262ef7390203782a2d7015e349c069edfcbc9f2b565854db",
-    "stack.bin": "f55b189a492457be89f09a7cefe4fccf69f76d0e243966f41ae7c078f93ac1aa",
+    "booster.bin": "660f98aadf1239bf2ccf11a5b869208704481d0649ede9acc129de88ac80d836",
+    "stack.bin": "27ecce7219d7463ac2f1875415d3b8bda06c293a0eff78d4fb12ea1581a90c71",
     "ship.bin": "af319074b9b02941b56aa62aa1966c3ad91590e9f863d7b8cb406adcbc8faada",
     "cloud-0.webp": "ad4813e5dc2c03b455b7df2b29eb1302113c06fbe3bfed97da0cd2c6d034e900",
     "cloud-1.webp": "d20be46ab65a5ed640f218c3d5174a02ee3fab46096e25abf6e8c3a6dc70ede7",
