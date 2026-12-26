@@ -2433,6 +2433,39 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(inspectionPoseForView(spec.id, 'tiles'), true)
     return
   }
+  if (spec.id === 'starbase-chopsticks') {
+    const slide = scene.getObjectByName('cs-carriage')!
+    const guides = slide.children.filter(v => v.name.startsWith('cs-bogie-'))
+    assert.equal(guides.length, 4)
+    for (const wheel of guides) {
+      assert.ok(Math.abs(Math.abs(wheel.position.x) - slide.userData.guideX) < .001)
+      assert.equal(wheel.children.length, 4)
+    }
+    for (const key of ['cs-port', 'cs-starboard']) {
+      const arm = slide.getObjectByName(key)!
+      const moved = opened.getObjectByName(key)!
+      const side = arm.userData.armSide
+      const rail = arm.children[0].children.find(n => n.userData.seatWidth)!
+      const center = rail.getWorldPosition(new Vector3())
+      assert.ok(Math.abs(center.x - side * 5.254) < .001)
+      assert.ok(Math.abs(center.z + slide.userData.vehicleAxisY) < .001)
+      assert.equal(rail.children.filter(part => part.name.startsWith('cs-damper-')).length, 13)
+      // Both saddles and the full width of each pad must land on the rail.
+      for (const x of [4.94, 5.06, 5.254, 5.44]) for (const z of [-.365, 0, .365]) {
+        const origin = new Vector3(x * side, 19.6, center.z + z)
+        const contact = new Raycaster(origin, new Vector3(0, -1, 0)).intersectObject(arm)[0]
+        assert.ok(Math.abs(contact.point.y - slide.userData.seatZ) < .001)
+        assert.equal(new Raycaster(origin, new Vector3(0, -1, 0)).intersectObject(moved).length, 0)
+      }
+      const tip = moved.children[0].children.find(n => n.userData.seatWidth)!.getWorldPosition(new Vector3())
+      assert.ok(tip.x * side > 12)
+      assert.ok(moved.position.distanceTo(arm.position) < .001)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', true, opened)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

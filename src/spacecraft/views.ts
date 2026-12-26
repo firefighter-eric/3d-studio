@@ -357,7 +357,9 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   if (study) {
     const frame = camera(spacecraftSpec(id).height, width / height)
     const [, , target, azimuth, elevation, span, across] =
-      study.cameras.find(([name]) => name === view) ?? study.cameras[0]
+      separated && view === 'full' && study.expandedOverview
+        ? study.expandedOverview
+        : study.cameras.find(([name]) => name === view) ?? study.cameras[0]
     return frame(target, azimuth, elevation, fullDistance(span, height), across)
   }
   const fit = Math.max(1, .52 * height / width)

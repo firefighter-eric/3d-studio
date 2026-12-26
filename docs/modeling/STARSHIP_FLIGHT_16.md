@@ -54,3 +54,11 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 塔高取约 145 m。以箭体为中心时，塔基中心位于 (0, 24.35, 0) m。前导轨在塔心两侧约 5.55 m，面向 −Y。16 组顶滑轮的竖索悬挂在上端。装配时对 `t2-hoist-fall` 改变本地竖向比例，并移动独立的 `t2-hoist-end`，保持吊点与移动架上端相接。移动架、捕获臂与飞船快拆臂独立装配。
 
 分别对照叠装远景、仰视框架和回收侧影。叠装投影在 1200 × 675 px 画面约为纵向 51–417 px。切换护板可以检查交错楼梯、升降井、检修层与立管。塔身宽度、层距、索系走向、卷扬机构、背面管线和基础尺寸据照片近似，遮挡处只复原可见外观。
+
+### 星基地 2 号塔捕获臂
+
+[单件查看](https://3d-studio-hazel.vercel.app/#models/starbase-chopsticks) · [安装时的短臂](https://spaceexplored.com/2025/01/24/spacex-begins-catch-arm-installation-on-second-starship-launch-pad/) · [现场照片](https://starlust.org/best-photos-from-spacex-starship-flight-16-including-historic-v3-super-heavy-booster-catch/) · [塔顶和返场机位](https://x.com/i/broadcasts/2YRrVkRznZoApm)
+
+以托轨面为高程基准。轨面高度为 H 时，模型原点放在 (0, 5.19, H − 18.6) m，两轨中心位于 X = ±5.254 m。两侧枢轴在 `cs-starboard` 与 `cs-port`，滑架升降时塔上的悬挂端随动，竖索自由长度为 137.879 − (H + 1.282) m。B23 翼根托靴与 S43 接头底面的局部高度分别为 64.639 m 和 38.677 m。叠装时取 H = 125.577 m。
+
+对齐叠装侧面、一级返场、二级捕获三张照片，结合回放 00:53:52 分开表现暗色接触面、金属格栅和黄褐色窄带。检查两种姿态的投影，用射线检查接触宽度和张开后净空。臂长、滑架高度、约 32° 的单侧张角、导轮、走道、照明和缓冲座均按可见外观估计。底部细斜撑及托轨后方遮挡较多。
