@@ -91,6 +91,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
   const loader = new GLTFLoader()
   const coatings: Record<string, Record<string, number[]>> = {
+    'flight16-earth': {
+      'earth-day': [4608, 2304], 'earth-city': [3072, 1536], 'earth-track': [2304, 1152], 'earth-cloud': [2048, 1024],
+    },
     'starbase-coast': { 'coast-colour': [4096, 2024], 'coast-surfaces': [2048, 1012] },
     'dragon-c101': { 'c101-back-shell': [3072, 1024], 'c101-pica-x': [1536, 1536] },
     'hawthorne-mission-control': {
@@ -107,7 +110,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       async loadTexture(index: number) {
         const image = json.images[json.textures[index].source]
         assert.equal(image.uri, undefined)
-        assert.equal(image.mimeType, 'image/jpeg')
+        assert.equal(image.mimeType, image.name === 'earth-cloud' ? 'image/png' : 'image/jpeg')
         const bufferView = await parser.getDependency('bufferView', image.bufferView)
         const { data, info } = await sharp(Buffer.from(bufferView)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
         assert.deepEqual([info.width, info.height], maps[image.name])
@@ -3122,6 +3125,43 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     }
     assert.equal(opened.getObjectByName('mc-projection')?.visible, true)
     assert.equal(inspectionPoseForView(spec.id, 'upper'), true)
+    return
+  }
+  if (spec.id === 'flight16-earth') {
+    assert.equal(scene.getObjectByName('earth-centre')?.userData.scaleDenominator, 1_000_000)
+    const surface = scene.getObjectByName('earth-surface') as Mesh
+    const graphic = scene.getObjectByName('earth-tracking-map') as Mesh
+    const clouds = scene.getObjectByName('earth-clouds') as Mesh
+    const size = new Box3().setFromObject(surface, true).getSize(new Vector3())
+    assert.ok(Math.abs(size.x - 12.756274) < .012 && size.x > size.y)
+    assert.ok(!Array.isArray(surface.material) && 'emissiveMap' in surface.material && surface.material.emissiveMap)
+    assert.ok(!Array.isArray(clouds.material) && clouds.material.transparent)
+    assert.ok(json.extensionsUsed.includes('KHR_materials_specular'))
+    const marker = scene.getObjectByName('earth-position-marker')!
+    assert.equal(marker.userData.elapsedSeconds, 47481)
+    let badgeFaces = 0
+    marker.traverse(part => {
+      if (!(part instanceof Mesh) || part.material.name !== 'geo-beacon') return
+      const { index, attributes } = part.geometry
+      for (let i = 0; i < index.count; i += 3) {
+        const [a, b, c] = [0, 1, 2].map(k => new Vector3().fromBufferAttribute(attributes.position, index.getX(i + k)))
+        assert.ok(b.sub(a).cross(c.sub(a)).dot(a) > 0, 'Flight marker must face away from Earth')
+        badgeFaces++
+      }
+    })
+    assert.ok(badgeFaces >= 16)
+    assert.equal(opened.getObjectByName('earth-realistic')?.visible, false)
+    assert.equal(opened.getObjectByName('earth-graphic')?.visible, true)
+    assert.equal(inspectionPoseForView(spec.id, 'ring'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), false)
+    for (const mesh of [surface, clouds, graphic]) {
+      const uv = mesh.geometry.getAttribute('uv')
+      const idx = mesh.geometry.index!
+      for (let i = 0; i < idx.count; i += 3) {
+        const u = [0, 1, 2].map(n => uv.getX(idx.getX(i + n)))
+        assert.ok(Math.max(...u) - Math.min(...u) < .006, 'Each longitude seam triangle stays on one side')
+      }
+    }
     return
   }
   if (spec.id === 'starship-hls') {

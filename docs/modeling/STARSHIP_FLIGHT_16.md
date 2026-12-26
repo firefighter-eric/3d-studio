@@ -193,3 +193,16 @@ Starfactory 的临街端部依据 [Lerch Bates 项目说明及正面照片](http
 模型范围约 19.34 × 26.94 × 9.65 m，+Y 朝投影墙，地面标高 0.15 m。前景保留悬挂舱、吊索、夹层边缘和柜台，室内用 4 排 24 张弧线排布的桌椅、72 台显示器、键盘、电话与投影墙表示。展品由同一个 C101 脚本按较低采样重建。将完整 C101 原点放在 Blender 坐标 (2.3033, −12.1695, 5.2859) m，依次绕固定 Z、X、Y 轴转 −0.055、0.696、−0.013 弧度即可替换。点「查看室内」移去外廊展品、屋架和玻璃等遮挡。点「幕墙」从室内看向大厅。
 
 90 件网格对象共用 26 份网格数据。3 张贴图内嵌。屏幕为标有 SIMULATION 的自绘示意，工位数量、管线、前厅尺度和被观众挡住的部分为估算。只重建场地和设备。
+
+### [第 16 飞轨道地球](https://3d-studio-hazel.vercel.app/#models/flight16-earth)
+
+默认外观用于轨道背景。按 [NGA WGS 84](https://earth-info.nga.mil/?action=wgs84&dir=wgs84) 椭球等比缩小一百万倍，赤道半径 6.378137 m，扁率为 1/298.257223563。原点在最外层大气南端，地心高度 6.456752 m。北极朝 +Z，零度经线朝 −Y，向东为正。地表按经纬度展开，近似浮雕法向高度最多 8.75 mm。云层和三层大气分别位于参考面上方 11、34、62 和 100 mm。晨昏线按东经 122°、南纬约 23.44° 的固定光照烘焙，夜间城市使用独立自发光贴图。云层、光照和地形均为示意，无法用于还原当天的实况。
+
+回放 13:11:21 右窗中的澳大利亚、巴布亚新几内亚和飞船图标用于确定「航迹」视角。图形层置于实体球内侧，网页切换时隐藏外壳。标记放大，中心约东经 166°、南纬 13°，向东南的 51 段白线只拟合这一帧中的可见弧线，不能据此推算轨道。制作合成镜头时应将地球放在独立背景层，切勿把缩比地球和米制飞船按同一比例装配。
+
+纹理改编自 NASA Earth Observatory，按 [NASA 图像使用指南](https://www.nasa.gov/nasa-brand-center/images-and-media/) 署名。NASA 未参与本项目。将下列原始 JPG 置于 `output/spacecraft/flight16/refs/` 或 `EARTH_PLATES` 指定的目录。`scripts/spacecraft/earth.mjs` 校验 SHA-256，离线生成日照、夜灯、云层、地形采样和航迹底图。发布的 GLB 自带所需纹理。
+
+- [`world.topo.bathy.200412.3x5400x2700.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg) 来自 [Blue Marble Next Generation，2004 年 12 月](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/)，NASA Earth Observatory，Reto Stöckli、Robert Simmon。
+- [`BlackMarble_2016_01deg.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg) 来自 [Black Marble，2016 年](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)，NASA Earth Observatory。
+- [`gebco_08_rev_elev_5400x2700.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/topography/gebco_08_rev_elev_5400x2700.jpg) 来自 [GEBCO 地形与水深图](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/)，NASA Earth Observatory。
+- [`cloud_combined_2048.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg) 来自 [The Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，NASA Earth Observatory，Reto Stöckli、Robert Simmon。

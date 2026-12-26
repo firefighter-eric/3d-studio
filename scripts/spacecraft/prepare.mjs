@@ -131,6 +131,7 @@ export const recipes = {
   'starbase-ship-transport': ['beams', 'spmt', 'ship_transport', 'ship_transport'],
   'dragon-c101': ['marks', 'capsule_finish', 'c101', 'c101'],
   'hawthorne-mission-control': ['beams', 'marks', 'capsule_finish', 'c101', 'mission_control', 'hawthorne_control'],
+  'flight16-earth': ['earth', 'flight_earth'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -151,7 +152,7 @@ export async function prepare(id, action = 'prepare') {
   if (needsLaunchParts && (!recipe.includes('capsule_finish') || recipe.includes('octaweb'))) {
     launchParts.push('engines')
   }
-  const shared = { starship: 'steel_barrel', starbase: 'beams', marks: 'sweep' }
+  const shared = { earth: 'atmosphere', starship: 'steel_barrel', starbase: 'beams', marks: 'sweep' }
   const sources = ['workshop', ...launchParts, ...recipe.slice(0, -1), 'deliver']
     .flatMap(source => shared[source] ? [shared[source], source] : [source])
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
@@ -163,12 +164,14 @@ export async function prepare(id, action = 'prepare') {
   const mccScreen = recipe.includes('mission_control')
     ? await (await import('./console.mjs')).consoleMap(dir)
     : undefined
+  const earth = id === 'flight16-earth' ? await (await import('./earth.mjs')).earthMaps(dir) : undefined
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
   const code = [
     action === 'archive' ? 'ARCHIVE_ONLY = True' : 'ARCHIVE_ONLY = False',
     ...(terrain ? ['COAST = ' + literal(terrain)] : []),
     ...(paint ? ['C101_MAPS = ' + literal(paint)] : []),
     ...(mccScreen ? ['MCC_SCREEN = ' + literal(mccScreen)] : []),
+    ...(earth ? ['EARTH = ' + literal(earth)] : []),
     ...scripts,
     recipe.at(-1) + '(start_scene(' + args + '))',
     'deliver(' + literal(id) + ', ' + literal(target) + ')',
