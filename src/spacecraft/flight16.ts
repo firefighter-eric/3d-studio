@@ -27,6 +27,20 @@ const studies = {
       ['engines', '33 台猛禽', [0, 0, 1.1], 12, -80, 11.36, 20.08],
     ],
   },
+  'starship-s43': {
+    control: { open: '查看返场', close: '恢复起飞', view: 'full' },
+    cameras: [
+      ['full', '全貌', [0, 0, 26.05], -123, -6, 52.2, 35],
+      ['upper', '前襟翼', [0, 0.41, 44.94], 159, 9, 15.6, 29.48, false],
+      ['mounts', '捕获接点', [4.69, 0, 39.21], 109, -17, 4.753, 8.49, true],
+      ['tiles', '隔热瓦', [0, -4.36, 43.143], -11, 14, 6.76, 11.63, true],
+      ['stowed', '在轨开舱', [0, 3.365, 34.155], 175, 2, 6.11, 16.31, false],
+      ['ring', '舰号', [-4.322, 1.17, 30.936], -109, -4, 3.51, 6.78],
+      ['fins', '后襟翼', [0, 0, 7.3], -6, 8, 16.726, 29.56],
+      ['legs', '供给接口', [0, 4.061, 1.704], 191, 1, 4.21, 9.96, true],
+      ['engines', '发动机组', [0, 0, 0.847], 11, -74, 11.12, 18.93],
+    ],
+  },
 } satisfies Record<MissionAsset, Study>
 
 export function flight16Study(id: SpacecraftId): Study | undefined {
@@ -35,12 +49,14 @@ export function flight16Study(id: SpacecraftId): Study | undefined {
 
 // Apply once, before batching. The GLB stores local offsets and XYZ rotations
 // in the exported Y-up basis so the same file works in a DCC or in the viewer.
-export function inspectFlight16(root: Object3D) {
+export function inspectFlight16(root: Object3D, stowed: boolean) {
   root.traverse(part => {
-    const { hideOnInspection, inspectionOffset, inspectionTurn } = part.userData
-    if (hideOnInspection) part.visible = false
-    if (inspectionOffset) {
-      const [x, y, z] = inspectionOffset
+    const data = part.userData
+    const offset = stowed ? data.stowedOffset : data.inspectionOffset
+    const inspectionTurn = stowed ? undefined : data.inspectionTurn
+    if (stowed ? data.hideWhenStowed : data.hideOnInspection) part.visible = false
+    if (offset) {
+      const [x, y, z] = offset
       part.position.x += x
       part.position.y += y
       part.position.z += z

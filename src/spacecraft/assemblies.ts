@@ -99,7 +99,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
-  if (flight16Study(id)) return inspectFlight16(clone)
+  if (flight16Study(id)) return inspectFlight16(clone, stowed)
   if (id === 'starship-mk2') {
     // Diagram only. Leave space between all three unjoined sections.
     clone.getObjectByName('cocoa-stands')!.visible = false

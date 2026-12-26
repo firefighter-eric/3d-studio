@@ -120,7 +120,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # These lights belong to the inspection scene only.
     setup = lights
     scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
-    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23") and not flat:
+    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43") and not flat:
         # Polished steel needs tall reflected flags to expose ripples and panel joins.
         scene.world.color = (0.75, 0.823, 0.986)
         setup = [
@@ -168,9 +168,12 @@ for shot in shots:
             gate.location.z += 1.153
             gate.location.y -= .36
             plate.location.y += 4.973
-        if pose.get("land2011") or pose.get("exclude") or pose.get("inspection"):
+        if pose.get("land2011") or pose.get("exclude") or pose.get("inspection") or pose.get("portOpen"):
             recovery = [(obj, obj.matrix_basis.copy(), obj.hide_render) for obj in scene.objects]
             for obj, _, _ in recovery:
+                if pose.get("portOpen") and "stowedOffset" in obj:
+                    x, y, z = obj["stowedOffset"]
+                    obj.location += Vector((x, -z, y))
                 if pose.get("inspection"):
                     if "inspectionOffset" in obj:
                         x, y, z = obj["inspectionOffset"]
@@ -181,6 +184,7 @@ for shot in shots:
                             if angle:
                                 obj.matrix_basis = obj.matrix_basis @ Matrix.Rotation(angle, 4, axis)
                 if ((pose.get("land2011") and obj.get("jettison")) or obj.name in pose.get("exclude", [])
+                        or (pose.get("portOpen") and obj.get("hideWhenStowed"))
                         or (pose.get("inspection") and obj.get("hideOnInspection"))):
                     obj.hide_render = True
                     for child in obj.children_recursive:
@@ -282,10 +286,20 @@ for shot in shots:
             pivot = scene.objects["nose-pivot"]
             closed = pivot.matrix_basis.copy()
             pivot.matrix_basis = closed @ Matrix.Rotation(math.radians(-pose["nose"]), 4, "X")
+        tones = []
+        if pose.get("inspection"):
+            for mat in bpy.data.materials:
+                if "returnTone" in mat and mat.node_tree:
+                    shader = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+                    socket = shader.inputs["Base Color"]
+                    tones.append((socket, tuple(socket.default_value)))
+                    socket.default_value = (*mat["returnTone"], 1)
         render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
+        for socket, color in tones:
+            socket.default_value = color
         if pose.get("releasePlate"):
             gate.location, plate.location = door_start,cargo_start
-        if pose.get("land2011") or pose.get("exclude") or pose.get("inspection"):
+        if pose.get("land2011") or pose.get("exclude") or pose.get("inspection") or pose.get("portOpen"):
             for obj, matrix, hidden in recovery:
                 obj.matrix_basis = matrix
                 obj.hide_render = hidden

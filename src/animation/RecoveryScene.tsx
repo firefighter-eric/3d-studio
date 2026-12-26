@@ -88,7 +88,7 @@ function Vehicles({ shared }: { shared: SharedRef }) {
     ship.position.set(0, 0, 0); ship.scale.y = SITE.shipHeight/52
     ring.position.set(0, -69, 0)
     for (const obj of [booster, ship, ring]) obj.traverse(child => { if (child instanceof THREE.Mesh) { child.castShadow = true; child.receiveShadow = true } })
-    const dispose = [booster,ship,ring].map(refineSpacecraftSurfaces)
+    const dispose = [booster,ship,ring].map(part => refineSpacecraftSurfaces(part))
     const gimbals: THREE.Object3D[] = []
     booster.getObjectByName('raptor-booster')!.children.slice(20).forEach(engine => { const pivot=engine.children.find(child=>child.name.startsWith('engine-gimbal')); if(pivot)gimbals.push(pivot) })
     const engines=instanceEngines(booster), shipEngines=instanceEngines(ship)
