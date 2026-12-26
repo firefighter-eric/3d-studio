@@ -1094,6 +1094,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Coastal camera viewpoint rope fence wood stake McCarthy 海岸取景地 木桩围绳 草坡 路肩 近景 竖屏摄影'],
     source: 'https://x.com/AJamesMcCarthy/status/2136474020480794878', sourceLabel: 'Andrew McCarthy · 发射与双回收',
   },
+  {
+    id: 'starbase-mount-2', kind: 'facility', name: '星基地 2 号发射台', english: 'STARSHIP FLIGHT 16 / PAD 2 ORBITAL LAUNCH MOUNT',
+    configuration: '星基地 · 第 16 飞', height: 13.238, flight: 16,
+    sizeLabel: '外形估算', sizeText: '台面约 22 × 22 m，钢结构含罩约高 13.2 m', equipment: '20 组支臂 · 双快断',
+    description: '钢制方台中央留出喷管通道。两套助推器快断装在背塔一侧，离台时端头后撤，挡板合拢，环绕开口的支臂退到台面。',
+    detail: '按第 16 飞现场照片、同代试车特写和公开说明重建。查看台底能看到贯通开口和分段衬板。支臂与接口按场景的箭体外形对齐，尺寸、孔阵、背面结构和动作行程均为估算。',
+    features: ['双快断防护罩', '20 组滑动支臂', '穿孔水冷顶板', '三层钢制桥架'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Pad B OLM 2 booster QD BQD 2号发射台 水冷钢板 助推器快断 发射支臂'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

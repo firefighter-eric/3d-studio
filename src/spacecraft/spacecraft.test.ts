@@ -2564,6 +2564,60 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(triangles > 1500000)
     return
   }
+  if (spec.id === 'starbase-mount-2') {
+    const placements = flight16.placements
+    const offset = placements['super-heavy-b23'][2] - placements[spec.id][2]
+    const arms = scene.getObjectByName('m2-cartridges')!
+    assert.equal(arms.children.length, 20)
+    const tiles = scene.getObjectByName('m2-top-deck')!
+    assert.equal(tiles.children.length, 288)
+    assert.equal(tiles.children.length * tiles.userData.holesPerPanel, 10368)
+    const up = new Vector3(0, 1, 0)
+    const down = new Vector3(0, -1, 0)
+    const article = await readFile(new URL('../../public/models/super-heavy-b23.glb', import.meta.url))
+    const { scene: booster } = await new GLTFLoader().parseAsync(
+      article.buffer.slice(article.byteOffset, article.byteOffset + article.byteLength) as ArrayBuffer, '')
+    booster.position.y = offset
+    booster.updateMatrixWorld(true)
+    const closed = opened.getObjectByName('m2-cartridges')!
+    for (const [i, arm] of arms.children.entries()) {
+      // Probe the two actual GLBs from the 1 mm modelling gap.
+      const position = new Vector3(0, 8.7385, 4.2).applyMatrix4(arm.matrixWorld)
+      const lower = new Raycaster(position, down, 0, .004).intersectObject(arm)[0]
+      const upper = new Raycaster(position, up, 0, .004).intersectObject(booster)[0]
+      assert.ok(upper && lower && Math.abs(lower.distance + upper.distance - .001) < .0001)
+      const jaw = closed.children[i].children.find(o => o.name.startsWith('m2-slider'))!
+      assert.ok(new Box3().setFromObject(jaw, true).min.y > 8.3)
+      assert.ok(jaw.position.z > 1.1)
+    }
+    const pair = scene.getObjectByName('m2-quick-disconnects')!
+    const parked = opened.getObjectByName(pair.name)!
+    const sockets = booster.getObjectByName('b23-tail-interfaces')!
+    assert.equal(pair.children.length, 2)
+    assert.equal(pair.userData.halfAngle, sockets.userData.halfAngle)
+    for (const [i, hood] of pair.children.entries()) {
+      const radial = new Vector3(0, 0, 1).transformDirection(hood.matrixWorld)
+      assert.ok(radial.z > .9)
+      for (const z of [-.214, .214]) {
+        const p = radial.clone().multiplyScalar(4.7495).setY(offset + sockets.userData.centerZ + z)
+        const face = new Raycaster(p, radial, 0, .002).intersectObject(hood)[0]
+        const lip = new Raycaster(p, radial.clone().negate(), 0, .002).intersectObject(sockets)[0]
+        assert.ok(face && lip && Math.abs(face.distance + lip.distance - .001) < .0001)
+        const door = new Raycaster(p, radial, 0, 1.5).intersectObject(parked.children[i])[0]
+        assert.ok(door?.object.parent?.name.startsWith('m2-bqd-shutter'))
+      }
+      // The shutter must overlap both sills. A gap shows up in the front view
+      // even if the centre of the fitting is completely hidden.
+      for (const x of [-.46, 0, .46]) for (let j = 0; j <= 125; j++) {
+        const p = new Vector3(x, 9.92 + .02 * j, 5.42).applyMatrix4(hood.matrixWorld)
+        assert.ok(new Raycaster(p, radial, 0, .92).intersectObject(parked.children[i]).length)
+      }
+    }
+    assert.equal(new Raycaster(new Vector3(0, 14, 0), down).intersectObject(scene).length, 0)
+    assertFramed('mounts', false, arms.children[0])
+    assertFramed('tiles', false, scene.getObjectByName('m2-bqd-fitting_1')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
