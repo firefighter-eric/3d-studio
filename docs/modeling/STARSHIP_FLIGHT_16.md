@@ -206,3 +206,11 @@ Starfactory 的临街端部依据 [Lerch Bates 项目说明及正面照片](http
 - [`BlackMarble_2016_01deg.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg) 来自 [Black Marble，2016 年](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/)，NASA Earth Observatory。
 - [`gebco_08_rev_elev_5400x2700.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/topography/gebco_08_rev_elev_5400x2700.jpg) 来自 [GEBCO 地形与水深图](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/)，NASA Earth Observatory。
 - [`cloud_combined_2048.jpg`](https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg) 来自 [The Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/)，NASA Earth Observatory，Reto Stöckli、Robert Simmon。
+
+### [第 16 飞玻璃演播室](https://3d-studio-hazel.vercel.app/#models/flight16-webcast-studio)
+
+回放 00:23:14、00:23:30、00:24:01 左窗。画面里能辨认出面向镜头的笔记本后盖标志、深色弧形台面、通高玻璃、左排显示器和右侧玻璃转角。单独重建这个布景，地点没有根据镜头强行指定。这里不包含 00:26:50 的双人展厅。
+
+模型约 11.77 × 16.09 × 3.23 m，地面高 0.12 m，摄影机朝 +Y。「单看演播台」保留台面、灯架和摄影机。匹配原分屏时用 509 × 286 构图，方位 0°、仰角 3.34°、中心 (0.001, −0.084, 1.688) m、距离 3.78 m，焦平面宽 1.204 m。以 354 mm 电脑宽度为标尺，参考图左边起约 172、425 像素是玻璃拼缝，约 214 至 365 像素是电脑后盖上沿。将交付 GLB 重新导入，灰模与带材质的画面分别核对。网页用更宽的机位显示整个台面。
+
+台面下方、机身结构、灯光器材、工作区的进深与工位数为推定。6 个工位和 14 张转椅复用控制室的家具，78 个带键帽图例的按键和显示图自绘，屏幕内容为模拟数据。仅重建布景与器材。

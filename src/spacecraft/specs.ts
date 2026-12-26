@@ -1254,6 +1254,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Earth Blue Marble Black Marble Orbit Ground Track Orbital map 轨道地球 地球仪 低轨地平线 世界地图 星舰航迹 夜半球 轨道图 南太平洋 太空背景'],
     source: 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/', sourceLabel: 'NASA Earth Observatory · Blue Marble',
   },
+  {
+    id: 'flight16-webcast-studio', kind: 'facility', name: '第 16 飞玻璃演播室', english: 'STARSHIP FLIGHT 16 / GLASS WEBCAST STUDIO',
+    configuration: '第 16 飞 · 开场连线', height: 3.23, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 11.77 × 16.10 × 3.23 m', equipment: '单人播报台 · 玻璃隔间',
+    description: '开场分屏里的单人播报台。银色标志朝向镜头，两道细玻璃拼缝后面是工位和会议区。',
+    detail: '依据回放中电脑后盖、弧形台面、玻璃和背景显示器的相对比例搭建。台身、空间进深、座席数量、摄影机和灯架按布景估算。屏幕显示自绘示意。',
+    features: ['笔记本转轴', '弧面播报台', '玻璃隔间', '三脚架与柔光灯'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 玻璃演播室 单人播报台 主持人 办公区 直播间 glass webcast studio anchor booth F16-Desk'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

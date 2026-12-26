@@ -1748,5 +1748,19 @@
     "units": "metres",
     "sha256": "f4ede50a26a5bc95ef7939421f1bba91e43f26ef05242f2b79d2511f73c1314e",
     "builder": "Blender MCP"
+  },
+  "flight16-webcast-studio": {
+    "bytes": 5787656,
+    "triangles": 333906,
+    "meshes": 249,
+    "hullTiles": 0,
+    "dimensions": [
+      11.768500328063965,
+      3.2305000945925713,
+      16.0935001373291
+    ],
+    "units": "metres",
+    "sha256": "627cb578da962aedea32c72af1d923ded68ce123d4b8bed96927ab0c2c0e282e",
+    "builder": "Blender MCP"
   }
 }

@@ -5,6 +5,7 @@ import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftFrameHeight, spacecr
 // At 286 × 600 a wide spacecraft needs the camera farther away to fit both arrays.
 export function spacecraftMaxDistance(id: SpacecraftId) {
   // A low strip of coast is nearly twenty times as long as it is tall.
+  if (id === 'flight16-webcast-studio') return 199
   if (id === 'hawthorne-mission-control') return 118
   if (id === 'starbase-coast') return 850
   if (id === 'starbase-build-site') return 160
