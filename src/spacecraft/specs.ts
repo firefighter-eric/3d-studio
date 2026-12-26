@@ -1064,6 +1064,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase Tower 2 OLIT-2 OLIT2 发射塔2号 星基地二号塔 二号发射塔 梅卡齐拉 Mechazilla 固定塔身'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-chopsticks', kind: 'facility', name: '星基地 2 号塔捕获臂', english: 'STARSHIP FLIGHT 16 / TOWER 2 CHOPSTICKS',
+    configuration: '星基地 · 第 16 飞', height: 20.45, flight: 16,
+    sizeLabel: '外形估算', sizeText: '单臂约 21 m · 滑架高约 19 m', equipment: '双臂、托轨和升降滑架',
+    description: '两条短臂在 2 号塔上先接住助推器的栅格翼根，再托住飞船前襟翼下方的两个接点。',
+    detail: '按塔顶俯拍和侧面实拍估算。可张开双臂查看捕获通道和下方斜撑。保留滑架、双侧枢轴和独立托轨。转角、导轮、缓冲件和隐藏管线按外观推定。',
+    features: ['双侧枢轴', '分段托轨', '滑架导轮', '格栅走道'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 筷子 筷子臂 机械臂 机械哥斯拉 滑架 Mechazilla chopsticks catch arms carriage CS-2'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

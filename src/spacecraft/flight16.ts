@@ -9,6 +9,7 @@ type Camera = readonly [
 type Study = {
   control: { open: string; close: string; view: SpacecraftView } | null
   cameras: readonly Camera[]
+  expandedOverview?: Camera
 }
 
 // Metre coordinates use the source Blender frame. Optional last flag requests
@@ -52,6 +53,20 @@ const studies = {
       ['tiles', '楼梯与升降井', [-1.21, -1.23, 41.58], 6, 4, 8.2, 16.27, true],
       ['engines', '立管', [0.113, 5.621, 63.5], 172, -4, 13.117, 23.58],
       ['legs', '塔基', [0, 6.1, 6.58], 148, 17, 25.61, 57.68],
+    ],
+  },
+  'starbase-chopsticks': {
+    control: { open: '张开双臂', close: '合拢双臂', view: 'full' },
+    expandedOverview: ['full', '全貌', [2.25, -0.52, 11.42], -32, 12, 30.54, 78.2],
+    cameras: [
+      ['full', '全貌', [2.11, -0.82, 11.46], -34, 13, 26.93, 62.37],
+      ['upper', '承力托轨', [5.26, -5.19, 18.197], -48, 19, 4.943, 9.74, false],
+      ['mounts', '缓冲支座', [5.135, -5.19, 17.829], -81, -6, 1.965, 4.116, false],
+      ['fins', '枢轴', [-7.94, 8.14, 13.58], -122, 7, 4.6, 11.17, true],
+      ['ring', '导轮', [5.552, 11.76, 16.184], 155, 14, 4.37, 9.13],
+      ['tiles', '检修道', [-7.543, -3.887, 17.937], -168, 52, 9.628, 18.641, false],
+      ['legs', '下弦斜撑', [8, -6, 10.2], 59, -15, 13, 27, false],
+      ['engines', '捕获通道', [0, -1.83, 13.4], 0, 49, 34.68, 83.84, true],
     ],
   },
 } satisfies Record<MissionAsset, Study>
