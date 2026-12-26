@@ -930,3 +930,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starbase-trench-1` 为一号台改造期的导流槽。移开斜面可见中央支架和供水总管，见[第 16 飞](STARSHIP_FLIGHT_16.md)。
 
 - `starlink-group-31-3` 是第 16 飞的 24 颗折叠星链，双列布置和推出姿态按模型估算。另见 [装配依据与复核](STARSHIP_FLIGHT_16.md#星链-v3-组)。
+
+- `starship-pez-dispenser` 补足星舰第 16 飞投放器，独立于飞船与卫星组。以早期公开照片估算，详见[装配与运动检查](STARSHIP_FLIGHT_16.md#星链投放器)。

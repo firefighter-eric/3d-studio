@@ -1174,6 +1174,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starlink V3 Starlink V3.0 Starlink 3.0 星链3.0 第三代星链 Starlink 31-3 Starlink Group 31-3 星链31-3 31-3组 V3载荷组'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starship-pez-dispenser', kind: 'facility', name: '星舰星链投放器', english: 'STARSHIP FLIGHT 16 / STARLINK PEZ DISPENSER',
+    configuration: '星舰第 16 飞 · 载荷舱', height: 11.16, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 6.85 × 7.01 × 11.16 m', equipment: '四根导柱 · 双链传动',
+    description: '双列卫星从底层沿链条向外推出。四处升降爪托住余下的载荷，点「下压一层」可看两根压梁和四套升降爪同步下移。',
+    detail: '参考早期投放器照片和本次飞行的载荷数量，按模型舱口重建。导柱高度、内侧结构和行程为估算。飞船自带舱门和滚轮，卫星组另列。',
+    features: ['四根斜顶导柱', '双列链与链轮', '四套升降爪', '双卷扬与压梁'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 PEZ PEZ Dispenser 星链发射器 卫星投放器 星舰投放架 卫星分配器 弹匣 Starlink Dispenser'],
+    source: 'https://ringwatchers.com/article/s33-pez', sourceLabel: 'Ringwatchers · 早期投放器照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

@@ -2,6 +2,7 @@
   "origin": "vehicle axis at ground level",
   "basis": "Blender metres, +Z up, +Y toward Tower 2",
   "placements": {
+    "starship-pez-dispenser": [0, 0, 118.85],
     "starlink-group-31-3": [0, 0, 120.71],
     "starbase-trench-1": [352.149, 29.786, -4],
     "starbase-crawler-crane": [365.33, -12.361, 0],
