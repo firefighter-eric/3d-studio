@@ -108,3 +108,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 回放 00:42:49、00:43:04 的航拍里，长罐沿主路成排布置。用 [2026 年 1 月 NOAA 航拍图](https://orbinauts.com/launch-sites/starbase/) 对照长罐端部、空隙、立罐组与屏障的位置，再用发射当天的侧视图检查远景遮挡。[场地改建记录](https://starpath.global/news/starbases-launch-site-lays-groundwork-to-double-in-size/) 说明了这一带的变化。近 2 号台的小型阵列独立建模。
 
 在场景坐标 (310, 131.6, 0) 放置这一块场坪。卧罐分 12、8、2 三组，另设 8 个立罐，沿后侧设多层管廊。模型把风扇、弧形托座、拼板缝和带螺栓的检修盖做成实体。屏障可单独隐藏，供查看临路一侧。近一年间场内改动和直播水汽遮挡使精确清点无法完成，罐数、端部附件、管路以及局部设备用途为画面估计。
+
+### [二号台喷淋供水区](https://3d-studio-hazel.vercel.app/#models/starbase-deluge-yard)
+
+对照回放 00:42:52、00:43:04、[二号台喷淋系统照片说明](https://starpath.global/news/starbase-pad-2-design-advancements-from-pad-1/) 和 [NOAA 年初航拍](https://orbinauts.com/launch-sites/starbase/)。发射塔背后两排白色卧罐较短。用远处拍摄的[第 16 飞叠装照](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) 检查两对立罐、管桥与塔脚的高度关系。
+
+场坪放在 (53, 108, 0)。模型分为五件和六件两组卧罐、两对高低不同的立罐、五具小立罐和三列钢架。朝向发射台的屏障可暂时移开查看罐端，重复阀件使用链接网格。屏障切换仅用于检视。照片不足以确定所有设备的数量、介质和连接方式，支架、阀组、阶梯、管桥及设备间采用近似外观。

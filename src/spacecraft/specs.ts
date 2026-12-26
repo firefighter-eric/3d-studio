@@ -1124,6 +1124,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase tank farm 贮罐区 储罐区 发射场罐区 卧式长罐 低温罐区'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-deluge-yard', kind: 'facility', name: '星基地二号台喷淋供水区', english: 'STARSHIP FLIGHT 16 / PAD 2 DELUGE YARD',
+    configuration: '星基地 · 第 16 飞', height: 19.214, flight: 16,
+    sizeLabel: '外形估算', sizeText: '场坪约 112 × 83 m', equipment: '卧罐 · 双层钢架 · 立罐',
+    description: '从塔后俯瞰，浅色卧罐分成宽窄不同的两组。朝向发射台的一面有屏障，移开后可以沿回弯管看向钢架内的双层阀组。',
+    detail: '按喷淋区航拍与第 16 飞地面照重建外观。两对立罐在远景中有明显的高低差。数量、阀件、支架及管线按可见轮廓估算，不推断单罐介质和内部连接。',
+    features: ['两组卧罐', '高低立罐', '双层阀架', '回弯管'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase Pad 2 deluge yard 喷淋供水区 水幕供水站 蓄水区 喷淋罐列 消声供水'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
