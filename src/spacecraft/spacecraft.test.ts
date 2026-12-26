@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
 import manifest from './manifest.json'
+import flight16 from './flight16-layout.json'
 import { assetById, createInstances } from '../data/catalog'
 import { inspectionViews, spacecraftMaxDistance, spacecraftShot } from './views'
 import { LEG_ANGLE, PAD_TOP, REST_HEIGHT } from '../animation/falcon-heavy/mission'
@@ -2409,7 +2410,31 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   }
   if (spec.id === 'starbase-tower-2') {
     const tower = scene.getObjectByName('tower-2')!
-    assert.equal(tower.userData.vehicleAxisY, -24.35)
+    const placements = flight16.placements
+    const towerOrigin = placements['starbase-tower-2']
+    assert.equal(tower.userData.vehicleAxisY, -towerOrigin[1])
+    const header = async (id: keyof typeof placements, part: string) => {
+      const file = await readFile(new URL(`../../public/models/${id}.glb`, import.meta.url))
+      const gltf = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)))
+      return gltf.nodes.find((item: { name: string }) => item.name === part) as { extras: Record<string, number>; translation: number[] }
+    }
+    const slide = (await header('starbase-chopsticks', 'cs-carriage')).extras
+    const shoulder = (await header('starbase-ship-qd', 'sqd-shoulder')).extras
+    const head = await header('starbase-ship-qd', 'sqd-disconnect')
+    const arms = placements['starbase-chopsticks']
+    const arm = placements['starbase-ship-qd']
+    const booster = placements['super-heavy-b23']
+    const ship = placements['starship-s43']
+    const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < .001, `${a} m vs ${b} m`)
+    near(arms[1] + slide.vehicleAxisY, ship[1])
+    near(slide.guideX, tower.userData.trackX)
+    near(arm[0] + shoulder.vehicleX, ship[0])
+    near(arm[1] + shoulder.vehicleY, ship[1])
+    near(arm[2] + head.translation[1], ship[2] + head.extras.portZ)
+    near(booster[2] + 72.3, ship[2])
+    near(ship[2] + flight16.contacts['starship-s43'], flight16.railHeight.stack)
+    near(arms[2] + slide.seatZ, flight16.railHeight.stack)
+    near(arms[2] + slide.hoistZ, tower.getObjectByName('t2-hoist-fall')!.userData.endZ)
     assert.ok(Math.abs(tower.userData.trackX - 5.5521) < .001)
     const bays = tower.getObjectByName('t2-stack')!
     assert.equal(bays.children.length, 18)
