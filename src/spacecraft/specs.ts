@@ -1224,6 +1224,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 STR S43 Ship 43 ship transporter transport ring stand SPMT 星舰43号 二级 飞船支架 舰体运输车 转运托架 自行式模块运输车'],
     source: 'https://ringwatchers.com/article/s43-b23-history', sourceLabel: 'Ringwatchers · S43 转运照片',
   },
+  {
+    id: 'dragon-c101', kind: 'spacecraft', name: '龙飞船 C101 返回舱', english: 'STARSHIP FLIGHT 16 / DRAGON C101 RETURN CAPSULE',
+    configuration: '2010 · 霍桑展品', height: 3.157, flight: 16, diameter: 3.66,
+    sizeLabel: '外形估算', sizeText: '约 Ø3.66 × 3.16 m', equipment: '烧蚀防热盾、四组喷口、舷窗和顶部吊耳',
+    description: '第一艘飞入轨道又返回地球的龙飞船。第 16 飞的回放里，能透过霍桑控制室玻璃看到它的黑色舱底。',
+    detail: '按 COTS 首次演示飞行后悬挂展出的外观重建。舱体独立展示，不带尾舱。环形接口、背侧分缝和烧蚀斑纹按公开照片估算。',
+    features: ['防热盾', '舷窗', '姿控喷口', '吊耳'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Dragon C101 COTS 1 C1 Demo flight 1 2010 龙飞船首飞 霍桑展品 展览舱 烧蚀 返回舱 防热盾'],
+    source: 'https://tfaws.nasa.gov/wp-content/uploads/A-Pathway-to-Innovation.pdf#page=7', sourceLabel: 'NASA · 霍桑展出的 C1 返回舱',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

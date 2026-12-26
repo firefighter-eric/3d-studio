@@ -1706,5 +1706,19 @@
     "units": "metres",
     "sha256": "22e2b233ced3649575849416da37670de8e94787211051306519a9472af203e3",
     "builder": "Blender MCP"
+  },
+  "dragon-c101": {
+    "bytes": 9577864,
+    "triangles": 259539,
+    "meshes": 55,
+    "hullTiles": 0,
+    "dimensions": [
+      3.6603564023971558,
+      3.1570000648498535,
+      3.6603564023971558
+    ],
+    "units": "metres",
+    "sha256": "b4e21eef40df532aa186788abdedf233db05f75abf2195f8b85273afc47af414",
+    "builder": "Blender MCP"
   }
 }

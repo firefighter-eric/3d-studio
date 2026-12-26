@@ -129,6 +129,7 @@ export const recipes = {
   'starbase-build-site': ['beams', 'sweep', 'production', 'starbase_build_site'],
   'starbase-booster-transport': ['starbase', 'spmt', 'booster_transport', 'booster_transport'],
   'starbase-ship-transport': ['beams', 'spmt', 'ship_transport', 'ship_transport'],
+  'dragon-c101': ['marks', 'capsule_finish', 'c101', 'c101'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -155,10 +156,14 @@ export async function prepare(id, action = 'prepare') {
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
   const terrain = id === 'starbase-coast' ? await (await import('./coast.mjs')).coastMaps(dir) : undefined
+  const paint = recipe.includes('c101')
+    ? await (await import('./scorch.mjs')).c101Maps(dir, id !== 'dragon-c101')
+    : undefined
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
   const code = [
     action === 'archive' ? 'ARCHIVE_ONLY = True' : 'ARCHIVE_ONLY = False',
     ...(terrain ? ['COAST = ' + literal(terrain)] : []),
+    ...(paint ? ['C101_MAPS = ' + literal(paint)] : []),
     ...scripts,
     recipe.at(-1) + '(start_scene(' + args + '))',
     'deliver(' + literal(id) + ', ' + literal(target) + ')',
