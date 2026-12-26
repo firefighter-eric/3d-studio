@@ -5,6 +5,7 @@ import type { AssetId, SceneInstance } from '../data/catalog'
 import { ModelCanvas, WorldCanvas } from '../components/StudioCanvas'
 import type { VRViewer } from '../components/ModelStage'
 import { ModelViewer } from '../components/ModelViewer'
+import { cast as flight16Cast } from '../animation/flight16/credits'
 import type { ModelView } from '../data/navigation'
 import { TriangleCount } from '../components/TriangleCount'
 import type { PhoneView, ViewActions } from '../components/StudioCanvas'
@@ -144,6 +145,7 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
           <dl className="model-details"><div><dt>当前构型</dt><dd>{dji.variants.find(item => item.key === variant)?.label}</dd></div><div><dt>模型文件</dt><dd>GLB · {(djiInfo!.bytes / 1048576).toFixed(2)} MB</dd></div><div><dt>使用方式</dt><dd>环绕查看 · 场景组合</dd></div></dl>
         </> : isProduct(id) ? <ProductDetails id={id} /> : isTesla(id) ? <TeslaDetails id={id} /> : apple ? <AppleDetails id={apple.id} /> : nvidia ? <NvidiaDetails id={nvidia.id} /> : consoleItem ? <ConsoleDetails id={consoleItem.id} /> : <dl className="model-details"><div><dt>创作方式</dt><dd>{car ? '程序化建模 · GLB' : '原创设计'}</dd></div><div><dt>使用方式</dt><dd>查看 · 场景组合{id === 'rocket' || id === 'basalt' || car ? ' · 游戏' : ''}</dd></div></dl>}
         {id === 'starship' && <a className="button secondary full-width" href="#animations/starship-recovery">观看发射与回收<ArrowRight size={17} /></a>}
+        {flight16Cast.some(([model]) => model === id) && <a className="button secondary full-width" href="#animations/starship-flight-16">观看第 16 飞双回收<ArrowRight size={17} /></a>}
         {id === 'falcon-heavy' && <a className="button secondary full-width" href="#animations/falcon-heavy-recovery">观看双助推器回收<ArrowRight size={17} /></a>}
         {car && <div className="formula-spec-list">{['极速', '加速', '操控'].map((name, i) => <div key={name}><span>{name}</span><div><i style={{ width: `${car.bars[i]}%` }} /></div></div>)}</div>}
         {(id === 'rocket' || id === 'basalt' || car) && <button className="button secondary full-width" onClick={play}>{car ? '驾驶赛车' : '玩游戏'}<ArrowRight size={18} /></button>}

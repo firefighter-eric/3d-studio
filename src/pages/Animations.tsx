@@ -5,6 +5,7 @@ import { RecoveryCanvas } from '../animation/RecoveryScene'
 import { CATCH, directorRate, END, formatTime, MissionPlayer, phases, references, sampleMission, START } from '../animation/mission'
 import type { CameraMode, MissionSample, PlaybackSpeed } from '../animation/mission'
 import '../animation/animation.css'
+import Flight16 from '../animation/flight16/Workspace'
 import FalconHeavyWorkspace from '../animation/falcon-heavy/Workspace'
 
 const noop = () => {}
@@ -20,6 +21,22 @@ function Preview() {
 }
 function AnimationLibrary({ enter }: { enter: (id: string) => void }) {
   return <div className="animation-library">
+    <section className="animation-feature">
+      <div className="animation-feature-copy">
+        <span className="catalog-id">飞行档案 003 / STARBASE</span>
+        <h2>一次升空，<br />两次回到塔上。</h2>
+        <p>星舰第 16 飞。<br />在同一片天空里，看两级火箭先后归来。</p>
+        <div className="animation-tags"><span>实时 3D</span><span>多重曝光</span><span>双回收</span></div>
+        <button className="button primary" onClick={() => enter('starship-flight-16')}>
+          <Play size={18} fill="currentColor" />观看双回收<ArrowRight size={18} />
+        </button>
+        <small>30 秒竖屏短片 · 合成音效<br />单独查看三条航迹，慢放或逐帧比较。</small>
+      </div>
+      <a className="f16-cover" href="#animations/starship-flight-16" aria-label="观看星舰第 16 飞双回收">
+        <img src="/videos/flight16/poster.webp" alt="海岸机位下，升空与返航的三条航迹同时出现在发射塔上方" />
+        <span className="f16-cover-left">S43</span><span className="f16-cover-right">B23</span>
+      </a>
+    </section>
     <section className="animation-feature">
       <div className="animation-feature-copy"><span className="catalog-id">飞行档案 002 / CAPE CANAVERAL</span><h2>一同出发，<br />各自落地。</h2><p>猎鹰重型，两枚侧助推器。<br />一起飞过海岸，分别回到各自的着陆区。</p><div className="animation-tags"><span>实时 3D</span><span>双芯回收</span><span>四种镜头</span></div><button className="button primary" onClick={() => enter('falcon-heavy-recovery')}><Play size={18} fill="currentColor" />打开双芯回收<ArrowRight size={18} /></button><small>复用猎鹰建模 · 56 秒回收短片<br />支持阶段跳转、特写镜头与慢速回放。</small></div>
       <a className="fh-preview-link" href="#animations/falcon-heavy-recovery" aria-label="观看猎鹰重型双芯归来"><img className="fh-library-preview" src="/videos/falcon-heavy-dual-landing.jpg" alt="两枚猎鹰重型侧助推器展开着陆腿，降落至海边两个着陆区" /><div className="preview-caption"><span className="status-dot" />FALCON HEAVY · DUAL RETURN<span>00:56</span></div></a>
@@ -114,4 +131,9 @@ function AnimationWorkspace({ back }: { back: () => void }) {
     <details className="mission-sources"><summary><span>关于这次重建<span>飞行依据、模型与精度范围</span></span><ChevronDown size={16} /></summary><div><p>参考 2024 年 10 月 13 日第五次试飞的发射、热分级、返场点火、抛弃热分级环和首次塔架捕获。仅演示起飞前 10 秒至助推器捕获完成；星舰上面级继续飞行，本片不包含其后续再入与海上溅落。</p><p>时间节点取近似值。位置、速度、发动机推力、姿态和塔臂运动是为说明过程而重建的动画，不是实际遥测或工程仿真。复用模型库的星舰资产，将显示比例调整为约 71 m 助推器（含热分级环）与 50 m 上面级；塔架、捕获支点和 Starbase 场地为程序化近似，不是 B12 / S30 的精确复刻。</p><div>{references.map(ref => <a key={ref.url} href={ref.url} target="_blank" rel="noreferrer">{ref.label}<ArrowUpRight size={13} /></a>)}</div></div></details>
   </>
 }
-export default function Animations({ detail, enter, back }: { detail?: string; enter: (id: string) => void; back: () => void }) { return detail === 'falcon-heavy-recovery' ? <FalconHeavyWorkspace back={back} /> : detail === 'starship-recovery' ? <AnimationWorkspace back={back} /> : <AnimationLibrary enter={enter} /> }
+export default function Animations({ detail, enter, back }: { detail?: string; enter: (id: string) => void; back: () => void }) {
+  if (detail === 'starship-flight-16') return <Flight16 back={back} />
+  if (detail === 'falcon-heavy-recovery') return <FalconHeavyWorkspace back={back} />
+  if (detail === 'starship-recovery') return <AnimationWorkspace back={back} />
+  return <AnimationLibrary enter={enter} />
+}

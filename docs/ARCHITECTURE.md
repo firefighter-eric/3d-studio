@@ -44,7 +44,7 @@ flowchart TD
 | [components/useManagedGLTF.ts](../src/components/useManagedGLTF.ts) | GLB 共享引用计数、延迟 GPU 资源释放与 `webglcontextlost` 监听 |
 | `src/apple/`、`dji/`、`nvidia/`、`consoles/` | 品牌规格、来源、模型加载、详情、建模源与资产检查 |
 | [SpaceX Blender 脚本](../scripts/spacecraft/)、[SpacecraftModel.tsx](../src/spacecraft/SpacecraftModel.tsx) | 航天几何生成及运行时级段、发动机、关节处理 |
-| [pages/Animations.tsx](../src/pages/Animations.tsx)、`src/animation/` | 两套回收的动画库、播放器、采样、镜头与场地 |
+| [pages/Animations.tsx](../src/pages/Animations.tsx)、`src/animation/` | 三部回收演示的动画库、播放器、采样、镜头与场地 |
 | [game/simulation.ts](../src/game/simulation.ts)、[FlightGame.tsx](../src/pages/FlightGame.tsx) | 射击模拟、React 菜单 / HUD / 输入；三维场景和 Web Audio 分在同目录 |
 | [racing/race.ts](../src/racing/race.ts)、[RacingGame.tsx](../src/pages/RacingGame.tsx) | 赛车物理、AI、圈数；输入 / HUD / 成绩；赛道、碰撞、音频与车辆分文件 |
 | [scripts](../scripts) | 服务启动、模型导入 / 导出、预览和电影渲染、完整玩法模拟 |
@@ -82,7 +82,7 @@ interface SceneInstance {
 | --- | --- |
 | `#models`、`#models/<AssetId>` | 模型库、模型详情 |
 | `#scenes`、`#scenes/moonbase` | 场景库、发射基地 |
-| `#animations`、`#animations/starship-recovery`、`#animations/falcon-heavy-recovery` | 动画库、两套回收 |
+| `#animations`、`#animations/starship-recovery`、`#animations/falcon-heavy-recovery`、`#animations/starship-flight-16` | 动画库、三部回收演示 |
 | `#games`、`#games/starflight`、`#games/azure-circuit` | 游戏库、两款游戏 |
 
 未知详情回退到相应库，未知一级入口回到模型库。模型筛选放在 hash 内，例如 `#models?brand=nvidia&type=gpu&q=5090&sort=name`。参数为 `q`、`brand`、`type`、`source`、`sort`；默认项省略，非法枚举回退默认。筛选使用 `history.replaceState`，避免每个输入字符产生一个后退步骤；进入详情使用 hash 导航。
@@ -119,7 +119,7 @@ interface SceneInstance {
 
 射击和赛车使用 120 Hz 固定模拟步长并限制异常长帧；输入由页面采集，Three.js 场景读模拟状态，DOM HUD 分别约每 100 ms / 80 ms 同步。暂停冻结模拟，后台切换清理输入并暂停。玩法平衡与碰撞可在无 WebGL 的测试中验证，最终画面和输入方向仍要在浏览器验证。
 
-回收动画按绝对时间采样位置、姿态、发动机、关节和镜头。回退时间后重建对应状态，避免只有顺序播放才正确的累积动画。Falcon Heavy 实时与视频导出共用 `mission.ts`、`world.ts`、`Canvas.tsx`；详情见 [动画与视频](ANIMATIONS.md)。详情工作台、场景库、动画与两款游戏均通过 React `lazy` 按路由拆包加载。
+回收动画按绝对时间采样位置、姿态、发动机、关节和镜头。回退时间后重建对应状态，避免只有顺序播放才正确的累积动画。[第 16 飞](../src/animation/flight16/) 的实时 WebGL 2 和离线 Metal 导出共用姿态、材质和合成音效。Falcon Heavy 实时与视频导出共用 `mission.ts`、`world.ts`、`Canvas.tsx`；详情见 [动画与视频](ANIMATIONS.md)。详情工作台、场景库、动画与两款游戏均通过 React `lazy` 按路由拆包加载。
 
 ## 错误处理与运行边界
 
