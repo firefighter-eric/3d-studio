@@ -84,3 +84,13 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 - 局部坐标用米。相机位于 (0, −16, 0.59)，朝 +Y，横滚 −2.119°。1080 × 1920 的下部 160 像素以 930 像素焦距近似。六个可辨桩顶的水平投影与测点误差小于 6 像素。
 - 相机方向、土质、木纹、绳索编法和地形深度均按透视推断。画面外的细节用于补全模型，24 × 14 米的裁切范围不对应实地测绘或观众通行区域。
 - 草丛用链接网格，石块落点取对应路面三角形的插值高度。路肩颜色保存在顶点，无摄影纹理。原视频和参考帧只用于本地比较。
+
+### 2 号发射台钢结构
+
+[单件查看](https://3d-studio-hazel.vercel.app/#models/starbase-mount-2) · [SpaceX 改造记录](https://www.spacex.com/updates/starship-testing-may-2026) · [第 16 飞叠装侧照](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) · [V3 试车正面照](https://theweeklyspaceman.wordpress.com/2026/10/01/whats-new-on-starship-v3/) · [台体和支臂说明](https://starpath.global/news/starbase-pad-2-design-advancements-from-pad-1/)
+
+三层钢制方台、贯通喷管通道、20 组支臂和双快断作为一个装配件交付。钢结构与下方混凝土分开，四个支座下表面是局部零面。顶板由 288 个链接单元拼成，模型中有 10,368 个带倒角及内壁的可见孔。孔距、孔数、楼梯、护罩遮蔽处和底面按外形近似。
+
+- 发射台放在 (0, 0, 8.70) m，水冷板上表面高约 17.12 m。背塔侧两罩的轴线与 B23 两块快断面板对齐。主接口中心在世界高度 19.634 m，托块顶部高 17.438 m。
+- 先收回端头再合上挡板，支臂沿各自滑槽退出。保留端头、挡板、支臂和小盖板的独立节点。对接时预留约 1 mm 的建模间隙，避免重叠面闪烁。行程、开合方式和间隙只服务于动画。
+- 用两件实际 GLB 对 20 个托块和两个接口外圈做射线检查。另用三角网格逐件抽检 81 个退出位置和 131 个一级抬升位置。侧照对齐台面、外缘和护罩顶部。仰视图参考较早的同代设备，护罩宽度、透视和裁切仍有差异。
