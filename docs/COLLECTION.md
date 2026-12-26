@@ -4,6 +4,8 @@
 
 每款产品单独建模、核对、发布。表内尺寸优先采用厂商的标注口径，展示姿态和估算值另行说明。文件使用米制，Y 向上，正面朝 +Z，包围盒包含后视镜等外伸部件。记录的三角面数来自解码后的网页 GLB。每款产品的详情页说明近似范围。外观重建仅供展示，不用于加工、装配或精密量测。
 
+[五米圣诞树](modeling/CHRISTMAS_TREE.md) 是原创展品，采用米制建模和网格实例。它与产品共享交付清单，另有用于近景的高精度工程。
+
 ## 制作与复核
 
 1. 在产品页和多角度参考里确定版本、实际尺寸和配色。用毫米编写 [Blender 几何脚本](../scripts/collection/models/)，各物件保留可编辑的部件、材质和标记。使用 [公共曲面工具](../scripts/collection/forms.py) 和 [Blender 工具库](../scripts/dji/workshop.py)。
@@ -68,3 +70,4 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/collection/inspect.
 | [Tesla Optimus](https://3d-studio-hazel.vercel.app/#models/tesla-optimus) | Gen 2 · 白色展示原型 | 约 1,730 mm | 1,619,064 | [规格](https://www.tesla.com/SI) · [图片](https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg) |
 | [Unitree G1](https://3d-studio-hazel.vercel.app/#models/unitree-g1) | 23 自由度 · Rev 1.0 · 固定橡胶手 | 1,320 × 450 × 200 mm | 769,622 | [规格](https://www.unitree.com/g1) · [图片](https://shop.unitree.com/products/unitree-g1) |
 | [Unitree Go2](https://3d-studio-hazel.vercel.app/#models/unitree-go2) | 四足标准机身 · 银灰色 · 站姿 | 700 × 310 × 400 mm | 664,928 | [规格](https://www.unitree.com/go2) · [图片](https://shop.unitree.com/products/unitree-go2) |
+| [圣诞树 · 5 米](https://3d-studio-hazel.vercel.app/#models/christmas-tree-5m) | 原创 · 诺德曼冷杉 | 高 5.00 m，宽 2.86 m，深 2.77 m | 18,458,504 | [枝叶](https://landscapeplants.oregonstate.edu/plants/abies-nordmanniana) · [比例](https://www.thepropzcompany.com/Festive-Themes/christmas-theme/village-christmas/5m-Fully-Decorated-Indoor-Outdoor-Classic-Red-and-Gold-Giant-Christmas-Tree-Rental) |

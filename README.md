@@ -42,12 +42,14 @@ npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 
 | 入口 | 已实现能力 |
 | --- | --- |
-| 模型 `/#models` | 196 个模型、17 个品牌。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
+| 模型 `/#models` | 197 个模型、17 个品牌。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
 | 场景 `/#scenes/moonbase` | 静海发射基地；16 个基础实例，最多新增 12 个；环绕查看、撤销、清空新增和本机保存 |
 | 动画 `/#animations` | 第 16 飞多重曝光双回收、第五飞首次塔架捕获、猎鹰重型双芯归来。支持回放、慢放和进度跳转 |
 | 游戏 `/#games` | 《星际穿行》三维纵向射击；《湛蓝大奖赛》三圈海滨竞速；键盘 / 触屏、本地成绩和音效 |
 
 模型涵盖 SpaceX、Apple、DJI、NVIDIA、Microsoft、Sony 与原创作品。包括 [SpaceX 火箭、飞船和星链卫星](docs/modeling/SPACEX.md)，NVL72 / B300 / DGX Spark / DGX Station，GTX 1080 Ti 至 RTX 5090 的五代公版显卡，以及 Xbox 与 PS5。完整数量、型号范围与来源见 [资产指南](docs/ASSETS.md)。
+
+[五米圣诞树](https://3d-studio-hazel.vercel.app/#models/christmas-tree-5m) 支持昼夜切换。近看针叶、彩球、蝴蝶结和树顶星，或转到背面查看灯线和挂饰。几何精度与可编辑工程见[制作记录](docs/modeling/CHRISTMAS_TREE.md)。
 
 星舰双回收提供 **30 秒竖屏实时三维短片**。可单独查看升空、B23 返回或 S43 翻身，逐帧对照或开启合成音效。本地 1080 × 1920 导出方法见 [动画与视频](docs/ANIMATIONS.md)。
 

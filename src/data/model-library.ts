@@ -61,7 +61,7 @@ const typeAliases: Record<ModelType, string> = {
   console: 'console gaming 游戏机 游戏主机 家用游戏机 电玩',
   lens: 'lens optics 镜头',
   robot: 'robot robotics 机器人',
-  car: 'car vehicle 汽车 车辆', facility: 'facility 建筑 基地', nature: 'nature rock 岩石',
+  car: 'car vehicle 汽车 车辆', facility: 'facility 建筑 基地', nature: 'nature 自然',
 }
 
 // These originals have no export manifest. The geometry tests verify the three
@@ -74,7 +74,7 @@ const originalTriangles = {
 function describeModel(asset: ModelAsset): LibraryModel {
   if (isProduct(asset.id)) {
     const item = findProduct(asset.id)
-    return { ...asset, triangles: collection[asset.id].triangles, brand: item.brand, type: item.type, source: 'meshSource' in item ? 'derived' : 'reconstructed',
+    return { ...asset, triangles: collection[asset.id].triangles, brand: item.brand, type: item.type, source: item.brand === 'original' ? 'original' : 'meshSource' in item ? 'derived' : 'reconstructed',
       aliases: [item.edition, ...item.aliases, ...item.features],
       preview: modelPath(item.id) + '.webp', download: modelPath(item.id) + '.glb' }
   }
@@ -116,10 +116,11 @@ function describeModel(asset: ModelAsset): LibraryModel {
   const triangles = originalTriangles[asset.id]
   if (isCarId(asset.id)) return { ...asset, triangles, brand: 'original', type: 'car', source: 'original', aliases: ['方程式赛车', 'racing', 'F1'], preview: `/models/thumbnails/${asset.id}.webp`, download: `/models/${asset.id}.glb` }
   const types = { rocket: 'rocket', basalt: 'nature', launchpad: 'facility', antenna: 'facility' } as const
-  return { ...asset, triangles, brand: 'original', type: types[asset.id], source: 'original', aliases: [], preview: `/models/thumbnails/${asset.id}.webp` }
+  return { ...asset, triangles, brand: 'original', type: types[asset.id], source: 'original', aliases: asset.id === 'basalt' ? ['rock', '岩石'] : [], preview: `/models/thumbnails/${asset.id}.webp` }
 }
 
 const featured: AssetId[] = [
+  'christmas-tree-5m',
   'bmw-m4-competition', 'dji-mavic-4-pro', 'apple-iphone-17-pro', 'nvidia-rtx-5090',
   'sony-alpha-1-ii', 'porsche-911-carrera', 'unitree-go2', 'sony-ps5-pro',
   'falcon-heavy', 'apple-airpods-max', 'tesla-cybertruck', 'nintendo-switch-2',

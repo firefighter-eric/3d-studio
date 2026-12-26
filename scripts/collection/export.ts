@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import { dedup, draco, getBounds, join, prune, textureCompress } from '@gltf-transform/functions'
+import { dedup, draco, flatten, getBounds, instance, join, prune, textureCompress, uninstance } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import { addNormalMapTangents } from '../normal-map-tangents.ts'
@@ -33,21 +33,43 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   const target = 'public' + modelPath(id)
   const document = await io.read(raw + '.glb')
   const root = document.getRoot(), [scene] = root.listScenes()
+  const fir = id === 'christmas-tree-5m'
   if (root.listScenes().length !== 1 || stripSuffix(scene.getName()) !== name + ' | ' + id ||
-      root.listNodes().some(node => !node.getMesh() && !(node.getName().startsWith('axis-') && node.listChildren().length))) throw Error('Unexpected Blender scene for ' + id)
+      (!fir && root.listNodes().some(node => !node.getMesh() && !(node.getName().startsWith('axis-') && node.listChildren().length)))) throw Error('Unexpected Blender scene for ' + id)
   for (const node of root.listNodes()) if (!node.getMesh()) node.setName(stripSuffix(node.getName()))
-  for (const mat of root.listMaterials()) mat.setName(stripSuffix(mat.getName()))
+  for (const mat of root.listMaterials()) {
+    const label = stripSuffix(mat.getName())
+    mat.setName(fir ? label.replace(/^Space\./, '') : label)
+  }
   // Keep the editable assembly in Blender, group draws by finish for WebGL.
-  await document.transform(dedup(), join(), prune())
+  // getBounds ignores EXT_mesh_gpu_instancing. Measure the actual placements
+  // before batching, and expand them again only in the independent size check.
+  const expandedBounds = fir ? getBounds(scene) : undefined
+  if (fir) {
+    await document.transform(dedup(), instance({ min: 2 }), flatten(), join(), prune())
+    root.listExtensionsUsed().find(e => e.extensionName === 'EXT_mesh_gpu_instancing')?.setRequired(true)
+    for (const n of root.listNodes()) {
+      const name = n.getExtension('EXT_mesh_gpu_instancing') ? n.getMesh()!.getName() : n.getName()
+      n.setName(stripSuffix(name.replace(/^Flight\./, '')))
+    }
+    for (const mesh of root.listMeshes()) {
+      mesh.setName(stripSuffix(mesh.getName().replace(/^Flight\./, '')))
+    }
+  } else {
+    await document.transform(dedup(), join(), prune())
+  }
   await addNormalMapTangents(document)
   const origin = document.createNode(id)
   for (const child of scene.listChildren()) origin.addChild(child)
   scene.addChild(origin)
   scene.setName(name)
-  const initial = getBounds(scene)
+  const initial = expandedBounds ?? getBounds(scene)
   origin.setTranslation([-(initial.min[0] + initial.max[0]) / 2, -initial.min[1], -(initial.min[2] + initial.max[2]) / 2])
   const details = {product: name, source, photos, engineeringAccuracy: false, authoring: 'Blender MCP'}
-  if ('meshSource' in item) {
+  if (fir) {
+    origin.setExtras({...details, provenance: 'original'})
+    root.getAsset().copyright = 'Original Nordmann fir study and ornaments by 3D Studio.'
+  } else if ('meshSource' in item) {
     const lock = JSON.parse(await readFile('scripts/collection/unitree-lock.json', 'utf8'))
     const notice = await readFile('public/models/collection/unitree-LICENSE.txt')
     if (digest(notice) !== lock.notice || item.meshSource !== lock.source + '/blob/' + lock.revision + '/' + lock.models[id].urdf) {
@@ -64,19 +86,25 @@ for (const item of products.filter(p => requested.includes(p.id))) {
     textureCompress({encoder: sharp, targetFormat: 'webp', resize: [4096,4096], quality: 96}),
     draco({quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14, encodeSpeed: 4, decodeSpeed: 4}))
   const output = await io.writeBinary(document)
-  const delivered = (await io.readBinary(output)).getRoot()
+  const check = await io.readBinary(output)
+  const delivered = check.getRoot()
+  const drawCalls = delivered.listNodes().reduce((n, node) => n + (node.getMesh()?.listPrimitives().length ?? 0), 0)
+  if (fir) await check.transform(uninstance())
   const {min, max} = getBounds(delivered.listScenes()[0])
   const dimensions = max.map((v,i) => v-min[i])
   const draws = delivered.listNodes().flatMap(n => n.getMesh()?.listPrimitives() || [])
   const triangles = draws.reduce((n,p) => n + p.getIndices()!.getCount()/3, 0)
-  const summary = {bytes: output.length, dimensions, triangles, draws: draws.length,
+  const summary = {bytes: output.length, dimensions, triangles, draws: drawCalls,
     textures: delivered.listTextures().length, sha256: digest(output)}
   console.log(id, JSON.stringify(summary))
   const missing = item.landmarks.filter(tag => !delivered.listMaterials().some(m => m.getName() === tag))
   if (missing.length) throw Error('Missing key finishes: ' + missing.join(', '))
   await writeFile(target + '.glb', output)
   const [azimuth, elevation, fill] = standingProduct(id) ? [...standingHero, .956] : item.type === 'glasses' ? [27, 8, .92] : item.type === 'car' ? [49, 12, 1.01] : [33, 17, .91]
-  execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', 'scripts/render-glb-preview.py',
+  if (fir) {
+    execFileSync(blender, ['-b', '--factory-startup', '--disable-autoexec', '--python-exit-code', '1',
+      '-P', 'scripts/collection/fir/studio.py', '--', 'thumbnail', raw, target + '.glb'], {stdio: 'inherit'})
+  } else execFileSync(blender, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', 'scripts/render-glb-preview.py',
     '--', '--input', target + '.glb', '--output', raw + '.png', '--width', '1350', '--height', '900',
     '--fill', String(fill), '--fov', '21', '--azimuth', String(azimuth), '--elevation', String(elevation),
     '--exposure', '.55', '--samples', '24'], {stdio: 'inherit'})

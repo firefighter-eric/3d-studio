@@ -301,6 +301,19 @@ export const products = [
     boundsMm: [323.61, 433.82, 654.18],
     landmarks: ['Pale grey shell', 'Satin aluminium', 'Forehead camera', 'Floodlight', 'Sensor cage', 'Rubber sole', 'Battery charge', 'Unitree graphics'],
   },
+  {
+    id: 'christmas-tree-5m', brand: 'original', type: 'nature', name: '圣诞树 · 5 米',
+    edition: '诺德曼冷杉 · 红金暖光',
+    description: '一棵五米高的圣诞树。暖光绕过深绿的枝梢，红丝绒蝴蝶结、玻璃球和金色雪花一直挂到树背面。',
+    features: ['双面折金星', '1,714 颗暖白灯', '311 件悬饰', '胡桃木底座'],
+    aliases: ['冷杉', '松树', '圣诞节', '五米圣诞树', '5米圣诞树', 'Xmas', 'Christmas tree', 'Nordmann fir', 'Abies nordmanniana'],
+    dimension: '5.00 × 2.86 × 2.77 m', dimensionLabel: '高 × 宽 × 深',
+    note: '总高度从底座量到星尖。参考诺德曼冷杉的枝叶形态，自行设计树形和装饰。网页模型用弯曲叶片保留每根针叶。',
+    source: 'https://landscapeplants.oregonstate.edu/plants/abies-nordmanniana',
+    photos: 'https://www.thepropzcompany.com/Festive-Themes/christmas-theme/village-christmas/5m-Fully-Decorated-Indoor-Outdoor-Classic-Red-and-Gold-Giant-Christmas-Tree-Rental',
+    boundsMm: [2864.12, 5000, 2771.44],
+    landmarks: ['Needle', 'Trunk', 'Gilt', 'Incandescent', 'Lacquer', 'Velvet', 'Walnut'],
+  },
 ] as const
 
 export type ProductId = typeof products[number]['id']

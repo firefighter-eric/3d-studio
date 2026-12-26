@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Plus, Trash2, Undo2 } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Moon, Plus, Sun, Trash2, Undo2 } from 'lucide-react'
 import { assetById, baseInstances, MAX_ADDITIONS } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { ModelCanvas, WorldCanvas } from '../components/StudioCanvas'
@@ -22,7 +22,7 @@ import { isGeForceProductId, isNvidiaProductId, nvidiaProduct } from '../nvidia/
 import { ProductDetails } from '../collection/Collection'
 import { findProduct, isProduct, modelPath } from '../collection/products'
 import { compatibleLenses } from '../collection/optics'
-import { productViews, type ProductView } from '../collection/views'
+import { firViews, productViews, type ExhibitView } from '../collection/views'
 import { isTesla } from '../tesla/products'
 import { highlandViews, type HighlandView } from '../tesla/highland-views'
 import { TeslaDetails } from '../tesla/Tesla'
@@ -59,7 +59,9 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
   const modelInfo = isSpacecraftId(id) ? spacecraftManifest[id] : null
   const [autoRotate, setAutoRotate] = useState(false), [separated, setSeparated] = useState(false)
   const [view, setView] = useState<SpacecraftView>('full')
-  const [productView, setProductView] = useState<ProductView>('hero')
+  const [productView, setProductView] = useState<ExhibitView>('hero')
+  const [daylight, setDaylight] = useState(false)
+  const fir = id === 'christmas-tree-5m'
   const { variant = 'default', lens } = modelView
   const lenses = isProduct(id) ? compatibleLenses(id) : []
   const [highlandView, setHighlandView] = useState<HighlandView>('front')
@@ -75,15 +77,18 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
         canvas={dji
           ? <DjiCanvas key={variant} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} onVRReady={setVR} />
           : <ModelCanvas id={id} ref={actions} solo={modelView.solo} autoRotate={autoRotate} separated={separated} view={view}
-              productView={productView} lens={lens} highlandView={highlandView} onVRReady={setVR}
+              productView={productView} daylight={daylight} lens={lens} highlandView={highlandView} onVRReady={setVR}
               phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}>
-        {isProduct(id) && <div className="model-view-options" role="group" aria-label="产品观察位置">
-          {(Object.keys(productViews) as ProductView[]).map(key =>
+        {isProduct(id) && <div className="model-view-options" role="group" aria-label={fir ? '圣诞树灯光与观察位置' : '产品观察位置'}>
+          {fir && <button className="fir-light" aria-label={daylight ? '切换到夜景' : '切换到日光'} onClick={() => setDaylight(on => !on)}>
+            {daylight ? <Moon size={14} /> : <Sun size={14} />}{daylight ? '夜景' : '日光'}
+          </button>}
+          {(Object.entries(fir ? firViews : productViews) as [ExhibitView, string][]).map(([key, label]) =>
             <button key={key} aria-pressed={productView === key} onClick={() => {
               setAutoRotate(false)
               if (key === productView) actions.current?.reset()
               else setProductView(key)
-            }}>{productViews[key]}</button>)}
+            }}>{label}</button>)}
         </div>}
         {id === 'tesla-model-3' && <div className="model-view-options" role="group" aria-label="Model 3 观察位置">
           {(Object.keys(highlandViews) as HighlandView[]).map(key =>
