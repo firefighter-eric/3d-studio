@@ -2618,6 +2618,46 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('tiles', false, scene.getObjectByName('m2-bqd-fitting_1')!)
     return
   }
+  if (spec.id === 'starbase-pad-2') {
+    assert.equal(scene.getObjectByName('p2-seaward')?.visible, true)
+    assert.equal(opened.getObjectByName('p2-seaward')?.visible, false)
+    assert.equal(opened.getObjectByName('p2-towerward')?.visible, true)
+    assert.equal(inspectionPoseForView(spec.id, 'coupling'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'legs'), false)
+    const ridge = scene.getObjectByName('p2-diverter')!
+    const trough = scene.getObjectByName('p2-trough')!
+    const origin = flight16.placements[spec.id][2]
+    assert.equal(origin + trough.userData.grade, 0)
+    assert.equal(ridge.children.filter(o => o.name.startsWith('p2-spillway-')).length, 20)
+    for (const name of ['p2-deluge-bank', 'p2-deluge-bank-back']) {
+      assert.equal(scene.getObjectByName(name)!.children.length, 20)
+    }
+    const down = new Vector3(0, -1, 0)
+    // Follow both exposed slopes all the way out of the mount footprint.
+    for (const sign of [-1, 1]) {
+      let previous = 12
+      for (const x of [0, 1.3, 3.6, 6.2, 9.1, 14.8, 17, 24]) {
+        const ray = new Raycaster(new Vector3(sign * x, 24, .13), down)
+        const first = ray.intersectObject(scene)[0]
+        assert.ok(first && first.point.y < previous)
+        previous = first.point.y
+        if (x === 0) assert.ok(previous > 10.3 && previous < 10.5)
+      }
+      assert.ok(previous < .86)
+    }
+    const seat = flight16.placements['starbase-mount-2'][2]
+    for (const x of [-10.19, 10.19]) for (const z of [-8.252, 8.252]) {
+      const p = new Vector3(x, seat - origin, z)
+      const hit = new Raycaster(p, down, 0, .01).intersectObject(scene)[0]
+      assert.ok(hit && Math.abs(hit.distance - .001) < .0001)
+    }
+    const concrete = scene.getObjectByName('p2-formwork')!
+    let colors = 0
+    concrete.traverse(m => { if (m instanceof Mesh) colors += m.geometry.attributes.color.count })
+    assert.ok(colors > 25000)
+    assertFramed('tiles', true, ridge)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

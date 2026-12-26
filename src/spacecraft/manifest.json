@@ -1538,5 +1538,19 @@
     "units": "metres",
     "sha256": "4e1a26e283e613ce7e7e2aaa675e215849fe336544e66f38fc7a149fdc3fd773",
     "builder": "Blender MCP"
+  },
+  "starbase-pad-2": {
+    "bytes": 8792728,
+    "triangles": 1080444,
+    "meshes": 543,
+    "hullTiles": 0,
+    "dimensions": [
+      66.00000067175662,
+      20.968000411987305,
+      45.69200336293894
+    ],
+    "units": "metres",
+    "sha256": "555f65303601257c19dd94fdbc36668de42f04822739cf0d320f7220665343c2",
+    "builder": "Blender MCP"
   }
 }

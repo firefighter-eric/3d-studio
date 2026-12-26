@@ -6,6 +6,7 @@ import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftSpec, type Spacecraf
 export function spacecraftMaxDistance(id: SpacecraftId) {
   // A low strip of coast is nearly twenty times as long as it is tall.
   if (id === 'starbase-viewpoint') return 560
+  if (id === 'starbase-pad-2') return 102
   return ['starlink-tintin', 'starlink-v2-mini', 'starlink-direct', 'starlink-v3', 'starlink-mobile-2', 'starlink-v2'].includes(id) ? 240 : 72
 }
 
