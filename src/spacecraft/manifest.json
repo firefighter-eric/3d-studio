@@ -1608,5 +1608,19 @@
     "units": "metres",
     "sha256": "59823d0b064010e90a605ece7489596fae2dd878d2fdb9e79af51ba69b1fe9db",
     "builder": "Blender MCP"
+  },
+  "starbase-trench-1": {
+    "bytes": 5325328,
+    "triangles": 706676,
+    "meshes": 756,
+    "hullTiles": 0,
+    "dimensions": [
+      62.583566085883376,
+      13.140000343322754,
+      58.41861574363939
+    ],
+    "units": "metres",
+    "sha256": "ec09fbcde5e1d04ee881f1f85667bab18b3ae0f6782cfb1a588d219795c70b49",
+    "builder": "Blender MCP"
   }
 }

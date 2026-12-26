@@ -122,6 +122,7 @@ export const recipes = {
   'starbase-deluge-yard': ['starbase', 'vessels', 'deluge_yard', 'deluge_yard'],
   'starbase-pad-1': ['starbase', 'tower_frame', 'tower_one', 'tower_one'],
   'starbase-crawler-crane': ['starbase', 'crawler_crane', 'crawler_crane'],
+  'starbase-trench-1': ['starbase', 'trench_one', 'trench_one'],
 }
 
 export async function prepare(id, action = 'prepare') {

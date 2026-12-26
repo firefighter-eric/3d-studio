@@ -1154,6 +1154,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 一号台履带吊 星基地履带吊 星舰吊车 起重设备 格构式起重机 lattice boom crawler crane Starbase worksite'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-trench-1', kind: 'facility', name: '星基地一号台导流槽', english: 'STARSHIP FLIGHT 16 / PAD 1 TRENCH REFIT',
+    configuration: '星基地 · 第 16 飞', height: 13.14, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 66.6 × 18.6 m 槽口', equipment: '双向坡道 · 四条支腿',
+    description: '第 16 飞远景里的改造工地。沿着不锈钢坡道看向槽底，可见中央分流脊、敞开的四条支腿和临时作业平台。',
+    detail: '支腿和槽壁参考施工航拍。两块斜面已运抵，具体安装进度、供水管路、支架、围网和堆料位置按照片估算。检视时隐藏近侧钢壁和斜面，露出下方的 A 形架。',
+    features: ['三段底板', '双向钢面坡道', '敞口支腿', '临时围网'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 一号台导流槽 一号槽 一号台工地 发射场改造 Pad 1 flame trench site refit bucket'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
