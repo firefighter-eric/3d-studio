@@ -1134,6 +1134,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase Pad 2 deluge yard 喷淋供水区 水幕供水站 蓄水区 喷淋罐列 消声供水'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-pad-1', kind: 'facility', name: '星基地一号塔改造现场', english: 'STARSHIP FLIGHT 16 / TOWER 1 REFIT',
+    configuration: '星基地 · 第 16 飞', height: 135.9, flight: 16,
+    sizeLabel: '外形估算', sizeText: '可见结构约 136 m', equipment: '敞顶桁架 · 截短臂架 · 原塔基',
+    description: '从二号台望去，远处还立着一座在改造的发射塔。围绕第一座塔的截短臂架，可以看到残留的滑架、销轴、切口和已腾空的顶部框架。',
+    detail: '按第 16 飞前后的公开照片重建。早期塔高约 146 m，含避雷针。这里按照片估计可见高度，省去已拆除的快断臂。内梯和连接件为近似外观。',
+    features: ['敞开塔冠', '截短双臂', '原滑架', '切换斜撑'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase Pad 1 tower 1 retrofit OLP1 一号塔改造 原一号发射塔 1号塔改造现场 尖塔截臂'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

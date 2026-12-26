@@ -114,3 +114,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 对照回放 00:42:52、00:43:04、[二号台喷淋系统照片说明](https://starpath.global/news/starbase-pad-2-design-advancements-from-pad-1/) 和 [NOAA 年初航拍](https://orbinauts.com/launch-sites/starbase/)。发射塔背后两排白色卧罐较短。用远处拍摄的[第 16 飞叠装照](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) 检查两对立罐、管桥与塔脚的高度关系。
 
 场坪放在 (53, 108, 0)。模型分为五件和六件两组卧罐、两对高低不同的立罐、五具小立罐和三列钢架。朝向发射台的屏障可暂时移开查看罐端，重复阀件使用链接网格。屏障切换仅用于检视。照片不足以确定所有设备的数量、介质和连接方式，支架、阀组、阶梯、管桥及设备间采用近似外观。
+
+### [一号塔改造现场](https://3d-studio-hazel.vercel.app/#models/starbase-pad-1)
+
+发射和捕获都在二号塔完成。回放 00:43:04 的另一座塔在[叠装广角与长焦图](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) 中有清晰轮廓。参照[拆除旧快断臂的记录](https://starpath.global/news/starbase-pad-1-retrofits-progress-as-block-3-flights-start/) 与[12 月初的提升机构状态](https://bigrocketnews.com/en/news/2026-12-04-infrastructure/)，保留截短的两段臂架和工作脚手架，不绘制旧快断臂或推定穿绳路线。
+
+模型中心放在 (374.51, 21.826, 0)，斜向塔基的转角已烘入模型。参考资料中的[约 146 m 塔高](https://orbinauts.com/launch-sites/starbase/) 包含原避雷针。此处以改造期可见轮廓为准，最高点约 135.9 m。对照两幅 1200 × 675 的照片，塔身投影宽约 20 px 和 39 px，截短臂架最左端约在 586 px 和 639 px。敞顶转轮、脚手架、楼梯与塔基开口按可见程度估算。检视时隐藏前侧斜撑、脚手架和部分基座盖板。
