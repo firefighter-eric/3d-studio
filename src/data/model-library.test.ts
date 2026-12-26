@@ -18,6 +18,15 @@ test('the unified library includes each registered model once with a valid class
   }
 })
 
+test('an original decorated fir is discoverable in nature without inheriting the basalt aliases', () => {
+  for (const query of ['五米圣诞树', 'Christmas tree', '诺德曼冷杉', '5m', 'Xmas']) {
+    const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, query, type: 'nature', source: 'original' })
+    assert.deepEqual(matches.map(m => m.id), ['christmas-tree-5m'])
+    assert.equal(matches[0].triangles, 18458504)
+  }
+  assert.deepEqual(filterModels({ ...DEFAULT_MODEL_FILTERS, query: '岩石', type: 'nature' }).map(m => m.id), ['basalt'])
+})
+
 test('standalone ships can be filtered independently from their assembled rockets', () => {
   const ships = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'spacecraft' }).map(m => m.id)
   assert.ok(ships.includes('starship-hls') && ships.includes('its-spaceship'))

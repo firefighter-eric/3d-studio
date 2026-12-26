@@ -216,9 +216,9 @@ export function Antenna() {
   </group>
 }
 
-export function AssetModel({ id, separated = false, stowed = false }: { id: AssetId; separated?: boolean; stowed?: boolean }) {
+export function AssetModel({ id, separated = false, stowed = false, daylight }: { id: AssetId; separated?: boolean; stowed?: boolean; daylight?: boolean }) {
   if (isConsoleProductId(id)) return <ConsoleModel id={id} />
-  if (isProduct(id)) return <ProductModel id={id} />
+  if (isProduct(id)) return <ProductModel id={id} daylight={daylight} />
   if (isTesla(id)) return <TeslaModel id={id} />
   if (isNvidiaProductId(id)) return <NvidiaModel id={id} />
   if (isDjiId(id)) return <DjiModel id={id} />

@@ -271,5 +271,18 @@
     "textures": 1,
     "sha256": "3eecdac8221f819cae1154b44e608b90ffb74a5b4a9c5b52a6f5bc6f5adcbfdc",
     "previewSha256": "95bebd43cc372a986d8fe87cb6138fe41edf6b259d0fe2d02bc8c20507db9411"
+  },
+  "christmas-tree-5m": {
+    "bytes": 2088524,
+    "dimensions": [
+      2.8641226588527955,
+      5,
+      2.7714331517018014
+    ],
+    "triangles": 18458504,
+    "draws": 85,
+    "textures": 0,
+    "sha256": "cb745f4442d84c42d1381d7290d5dcb4b99f06cccbe22ada43725b6a37cc2790",
+    "previewSha256": "dceebd251fdc03c1520d1cdcc67df6aad43b905ab417590d0fdd509388b52ed6"
   }
 }

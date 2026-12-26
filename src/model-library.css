@@ -445,7 +445,8 @@
 }
 @container studio (max-width: 600px) {
   .model-workspace .workspace-canvas { height: clamp(320px, 47svh, 410px); min-height: 0; }
-  .model-workspace .workspace-canvas:has([aria-label="航天模型观察位置"]) {
+  .model-workspace .workspace-canvas:has([aria-label="航天模型观察位置"]),
+  .model-workspace .workspace-canvas:has([data-model="christmas-tree-5m"]) {
     height: clamp(468px, 66svh, 600px);
   }
   .model-view-options { left: 16px; max-width: calc(100% - 32px); }
@@ -595,3 +596,40 @@
   .app-shell[data-solo=true] .workspace-hint { display: none; }
   .app-shell[data-solo=true] .view-toolbar { bottom: max(12px, env(safe-area-inset-bottom)); }
 }
+
+/* Keep the night lighting local to the fir, including in solo mode. */
+.canvas-shell[data-daylight="false"] {
+  background: radial-gradient(ellipse at 50% 44%, #244039, #132927 52%, #091618);
+}
+.canvas-shell[data-daylight="true"] {
+  background: radial-gradient(ellipse at 50% 43%, #fffdf6, #e6e6e0);
+}
+.model-viewer:has(.canvas-shell[data-daylight="false"]) :is(.interaction-hint, .interaction-hint svg, .canvas-loading) {
+  color: #dce6df;
+}
+.model-viewer:has(.canvas-shell[data-daylight="false"]) :is(.canvas-label, .model-view-options, .viewer-actions, .view-toolbar) {
+  background: rgb(11 27 28 / 76%);
+  color: #e0ebe7;
+  border-color: rgb(221 235 224 / 20%);
+}
+.model-viewer:has(.canvas-shell[data-daylight="false"]) :is(.model-view-options, .view-toolbar, .viewer-actions) button {
+  color: #dce5df;
+}
+.model-viewer:has(.canvas-shell[data-daylight="false"]) :is(.model-view-options, .view-toolbar, .viewer-actions) button:is(:hover, .active, [aria-pressed="true"]) {
+  color: #402916;
+  background: #ffe4b0;
+}
+.model-viewer:has(.canvas-shell[data-daylight="false"]) .model-view-options button.fir-light:not(:hover) {
+  background: rgb(255 228 176 / 12%);
+  color: #ffe4b0;
+}
+.model-viewer:has(.canvas-shell[data-daylight="false"]) .triangle-count { color: #dce5df; }
+.model-view-options .fir-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #774113;
+  background: #f9e8c5;
+  margin-right: 4px;
+}
+.model-view-options .fir-light:hover { background: #f2d294; }

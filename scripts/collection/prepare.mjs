@@ -14,7 +14,25 @@ if (!product) throw Error('Unknown model: ' + id)
 const dir = resolve('output/collection',id)
 await mkdir(dir,{recursive:true})
 const target = resolve(dir,id)
-if (action === 'archive') {
+if (id === 'christmas-tree-5m') {
+  // The fir shares the metre-based mesh helpers. Keep the repeated needle
+  // sprays linked through Blender and the web exporter instead of joining them.
+  const files = ['../spacecraft/workshop', 'fir/materials', 'fir/canopy',
+    'fir/ornaments', 'fir/finishes', 'models/' + id]
+  const parts = await Promise.all(files.map(f => readFile('scripts/collection/' + f + '.py', 'utf8')))
+  const master = action === 'archive' || action === 'detail'
+  const call = 'build_fir(*' + JSON.stringify([product.name, product.source, id, target]) + ')'
+  const source = ['MASTER = ' + (master ? 'True' : 'False'), ...parts, call].join('\n\n') + '\n'
+  const script = target + (master ? '-detail' : '') + '.py'
+  await writeFile(script, source)
+  if (action === 'archive') {
+    const app = '/Applications/Blender.app/Contents/MacOS/Blender'
+    execFileSync(process.env.BLENDER_PATH || (existsSync(app) ? app : 'blender'),
+      ['-b','--factory-startup','--disable-autoexec','--python-exit-code','1',
+        '--python-expr','import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)',
+        '-P', script, '-P', 'scripts/collection/fir/studio.py', '--', 'archive', target], {stdio:'inherit'})
+  }
+} else if (action === 'archive') {
   const app = '/Applications/Blender.app/Contents/MacOS/Blender'
   execFileSync(process.env.BLENDER_PATH || (existsSync(app) ? app : 'blender'),
     ['-b','--factory-startup','--python-exit-code','1','-P',target+'.py'],{stdio:'inherit'})
