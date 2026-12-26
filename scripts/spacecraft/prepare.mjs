@@ -109,6 +109,7 @@ export const recipes = {
   'starship-nc12': ['struts', 'pierced', 'nose_cage', 'nc12_base', 'nc12', 'first_nose_proof'],
   'starship-nc31': ['struts', 'pierced', 'nose_cage', 'nc12_base', 'nc31_cap', 'nc31', 'nc31_cage', 'second_nose_proof'],
   'super-heavy-landing-tank': ['struts', 'nose_cage', 'landing_tank', 'tt20_instruments', 'tt20_fixture', 'landing_tank_trial'],
+  'starship-s26': ['raptor', 'pierced', 'ship26', 's26_nose', 's26_hardware', 's26_frost', 'ship26_static_fire'],
 }
 
 export async function prepare(id, action = 'prepare') {

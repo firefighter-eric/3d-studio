@@ -2252,6 +2252,68 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('mounts', true, tank.getObjectByName('tt20-bottom-clamps')!, tank.getObjectByName('tt20-foot-dish')!)
     return
   }
+  if (spec.id === 'starship-s26') {
+    assert.equal(control?.open, '隐藏霜层')
+    assert.equal(inspectionPoseForView(spec.id, 'ring'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'full'), undefined)
+    const ice = scene.getObjectByName(spec.iceLayer)!
+    assert.equal(ice.visible, true)
+    assert.equal(opened.getObjectByName(spec.iceLayer)!.visible, false)
+    assert.equal(ice.children.length, 2)
+    for (const [name, lo, hi] of [['s26-lower-frost', 7.25, 9.37], ['s26-tip-trace', 48.29, 48.43]] as const) {
+      const band = new Box3().setFromObject(ice.getObjectByName(name)!, true)
+      assert.ok(Math.abs(band.min.y - lo) < .3 && Math.abs(band.max.y - hi) < .2)
+    }
+    assert.equal(scene.getObjectByName('s26-courses')!.userData.courses, 20)
+    assert.equal(record.hullTiles, 0)
+    for (const engine of ['raptor-ship', 'rvac-ship']) {
+      const group = opened.getObjectByName(engine)!
+      assert.equal(group.children.length, 3)
+      assert.equal(group.userData.engineCount, 3)
+    }
+    for (let i = 1; i <= 3; i++) {
+      const line = opened.getObjectByName('s26-line-' + i)!
+      const box = new Box3().setFromObject(line, true)
+      assert.ok(box.min.y < 5.6 && box.max.y > 26)
+    }
+    // Cast through each offset opening. Steel covering a dark cap would
+    // return a hit at the outside radius instead of the recessed seat.
+    for (const column of [-1, 0, 1]) for (const row of [-1, 1]) {
+      const azimuth = .288 + column * .084
+      const axis = new Vector3(Math.sin(azimuth), 0, Math.cos(azimuth))
+      const y = (column === 0 ? 38.567 : 38.756) + row * .222
+      const eye = axis.clone().multiplyScalar(6).setY(y)
+      const hit = new Raycaster(eye, axis.negate()).intersectObject(scene)[0]
+      assert.ok(hit.object instanceof Mesh && hit.object.material.name === 'shadow')
+      assert.ok(Math.hypot(hit.point.x, hit.point.z) < 4.28)
+    }
+    for (const [angle, y] of [[-.445, 20.775], [.691, 26.431]]) {
+      const axis = new Vector3(Math.sin(angle), 0, Math.cos(angle))
+      const hit = new Raycaster(axis.clone().multiplyScalar(6).setY(y), axis.negate()).intersectObject(opened)[0]
+      assert.ok(hit.distance > 1.56 && hit.distance < 1.66)
+    }
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('tiles', false, scene.getObjectByName('s26-forward-ports')!)
+    assertFramed('engines', true, opened.getObjectByName('raptor-ship')!, opened.getObjectByName('rvac-ship')!)
+    assertFramed('legs', false, scene.getObjectByName('s26-disconnect')!)
+    const dispose = instanceRigidParts(opened)
+    let draws = 0, visibleTriangles = 0
+    opened.traverseVisible(part => {
+      if (!(part instanceof Mesh)) return
+      draws++
+      visibleTriangles += (part.geometry.index?.count ?? part.geometry.attributes.position.count)
+        * (part instanceof InstancedMesh ? part.count : 1) / 3
+    })
+    let frostTriangles = 0
+    ice.traverse(part => {
+      if (part instanceof Mesh) frostTriangles += (part.geometry.index?.count ?? part.geometry.attributes.position.count) / 3
+    })
+    assert.equal(visibleTriangles, triangles - frostTriangles)
+    assert.ok(draws < 175, String(draws))
+    dispose()
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

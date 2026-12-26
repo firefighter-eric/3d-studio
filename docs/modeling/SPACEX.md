@@ -888,3 +888,13 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 按两个焦距分别核对六边形平台、灰色小罐、阀组和左侧弯管。拆架航拍用来校对罐身长宽比、黑色包覆层、白色贴片、四组底部夹具以及顶板加强片。对照拆架机位时去掉了阀组。模型用独立网格构成平台格栅。隐藏支架时，外接管线也随平台移走，罐顶阀组和弯管保留。
 
 4 月底影像只用于估计早期内框与立柱比例。外框下半部、背面、加载臂数量和角度、接头与线缆走向、底部承托、受遮挡的贴片和纹理均为近似。省去内部系统、吊车、检修人员和周围地面设施。
+
+## 星舰 S26 · 无翼试车舰，2023 年 10 月
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/starship-s26) · [SpaceX 试车影像](https://x.com/SpaceX/status/1715518177508282454) · [Starship Gazer 吊装照](https://www.teslarati.com/spacex-rolls-naked-starship-prototype-to-test-site/) · [正面实拍与试验记录](https://nextspaceflight.com/starship/hardware/30/) · [点火前画面](https://www.youtube.com/watch?v=PJnZoaz0Kik) · [发动机安装](https://www.youtube.com/watch?v=CM88GoHMRW8) · [单机试车报道](https://www.space.com/spacex-starship-deorbit-burn-test-video)
+
+采用 10 月 20 日地面试车前的构型。按 9 m 筒径估算全高约 50 m，筒段由 20 道钢卷组成。整船无襟翼、隔热瓦或载荷舱门。尾裙里有三台海平面猛禽、三台真空猛禽。这次只点燃一台。另一个条目 [S26.1](https://3d-studio-hazel.vercel.app/#models/starship-s26-1) 是尾段试验罐。
+
+吊装照和近正面照片用于核对鼻锥过渡、错排六角孔、侧孔、八角接线盒和三联管路。六角孔沿曲面开口，内壁和孔底有独立深度。第三个机位用点火前画面核对下部霜带和鼻尖附近的亮线。切换裸钢仅隐藏这两层表面，保留管线、卡箍和舰底总成。
+
+鼻尖亮线按结霜表现，其成因和背侧延伸范围未经确认。孔深、焊点排列、管夹、接头、背面附件及尾舱遮蔽处按影像和同系列构型近似。省略试车台、外接地面管线和尾焰。

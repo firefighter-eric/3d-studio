@@ -293,6 +293,10 @@ export function inspectionViews(id: SpacecraftId): ReadonlyArray<readonly [Space
     ['full', '全貌'], ['upper', '平台'], ['legs', '加载臂'], ['fins', '内框'],
     ['ring', '格栅'], ['tiles', '包覆层'], ['mounts', '罐底夹具'], ['engines', '阀组'],
   ]
+  if (id === 'starship-s26') return [
+    ['full', '全貌'], ['upper', '鼻锥'], ['tiles', '六角孔'], ['mounts', '侧舱口'],
+    ['fins', '三联管路'], ['ring', '霜带'], ['legs', '接口板'], ['engines', '发动机'],
+  ]
   if (id === 'starship-hls') return [
     ['full', '全貌'], ['upper', '舷窗'], ['mounts', '舱门'], ['tiles', '平台'],
     ['ring', '侧喷口'], ['legs', '支腿'], ['engines', '船底'],
@@ -1203,6 +1207,17 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     // the cage in place and fit just the suspended tank when it is hidden.
     if (separated) return frame([0, 0, 10.536], 21, 8, fullDistance(11.02, height), 9.6)
     return frame([0, 0, 6.7], -11, 11, fullDistance(16.8, height, 1.915), 33.2)
+  }
+  if (id === 'starship-s26') {
+    const frame = camera(spacecraftSpec(id).height, width / height)
+    if (view === 'upper') return frame([0, 0, 42.45], 11, -4, fullDistance(14.95, height), 20.4)
+    if (view === 'tiles') return frame([1.247, -4.216, 38.65], 19, 8, fullDistance(1.68, height), 4.38)
+    if (view === 'mounts') return frame([-.79, -4.341, 20.17], -13, 4, fullDistance(4.62, height), 9.12)
+    if (view === 'fins') return frame([1.24, -4.38, 25.44], 27, 4, fullDistance(2.46, height), 5.05)
+    if (view === 'ring') return frame([1.98, -2.94, 8.32], 38, 3, fullDistance(6.42, height), 11.28)
+    if (view === 'legs') return frame([1.26, -4.38, 4.85], 7, -5, fullDistance(2.82, height), 5.22)
+    if (view === 'engines') return frame([0, 0, .84], 26, -78, fullDistance(10.36, height), 19.02)
+    return frame([0, 0, 25], -9, -4, fullDistance(50, height, 1.68), 25)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
