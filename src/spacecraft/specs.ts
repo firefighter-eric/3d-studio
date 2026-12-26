@@ -1067,7 +1067,7 @@ export const SPACECRAFT = [
   {
     id: 'starbase-chopsticks', kind: 'facility', name: '星基地 2 号塔捕获臂', english: 'STARSHIP FLIGHT 16 / TOWER 2 CHOPSTICKS',
     configuration: '星基地 · 第 16 飞', height: 20.45, flight: 16,
-    sizeLabel: '外形估算', sizeText: '单臂约 21 m · 滑架高约 19 m', equipment: '双臂、托轨和升降滑架',
+    sizeLabel: '外形估算', sizeText: '单臂约 27 m · 滑架高约 19 m', equipment: '双臂、托轨和升降滑架',
     description: '两条短臂在 2 号塔上先接住助推器的栅格翼根，再托住飞船前襟翼下方的两个接点。',
     detail: '按塔顶俯拍和侧面实拍估算。可张开双臂查看捕获通道和下方斜撑。保留滑架、双侧枢轴和独立托轨。转角、导轮、缓冲件和隐藏管线按外观推定。',
     features: ['双侧枢轴', '分段托轨', '滑架导轮', '格栅走道'],

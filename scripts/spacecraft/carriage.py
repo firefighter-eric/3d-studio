@@ -7,7 +7,8 @@ The interface above the top shelf takes the yokes from tower_two.py.
 CS_Z = 18.6
 CS_X = 7.94
 CS_Y = -11.05
-CS_SHIFT = 19.16
+CS_SHIFT = 22.45
+CS_AXIS = 34.5
 CS_ANGLE = 0.561
 
 
