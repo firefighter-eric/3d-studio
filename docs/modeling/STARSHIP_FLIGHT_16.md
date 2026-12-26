@@ -144,3 +144,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 - [PEZ 投放器](https://3d-studio-hazel.vercel.app/#models/starship-pez-dispenser)包括两副开孔端架、两根横管、两条各 184 节的链路、四套升降爪、四根斜顶开槽导柱、16 个侧接点、两台绞盘、缆绳和两根压梁。[早期照片与分析](https://ringwatchers.com/article/s33-pez)用于识别组成件与同机位对照，照片中央的白色交叉架和梯子属于地面工装。第 16 飞的内构没有完整公开，斜顶高度、链节、索路、驱动形式和行程按模型装配估算。
 - 原点在 S43 原点上方 31.95 m。两列滑靴的接触面再高 1.86 m，正对飞船模型内的滚轮。舱门和滚轮只保留在[飞船](https://3d-studio-hazel.vercel.app/#models/starship-s43)上。满载时压梁位于导柱中段偏上。底层移出后，两根梁和四个升降爪可同步下移一层，行程 434 mm。
 - 对三份交付 GLB 检查开闭舱、首对出舱的 97 个位置、余下 22 颗下降后的相对位置。移动路径据此修正了丝杠、支架、压轮与回缆的干涉。另将压梁、夹爪和第 2、3、12 层的行程分成 49 个位置，抽查与固定件的间隙。检查对象限于可见网格，安装配合面和传动副留作示意。
+
+### [星基地海岸与湿地](https://3d-studio-hazel.vercel.app/#models/starbase-coast)
+
+用 [FAA 场址图 2-7](https://www.faa.gov/sites/faa.gov/files/space/stakeholder_engagement/spacex_starship/Appendix_D_Biological_Resources.pdf#page=25) 确定 4 号公路走向，用 [NOAA 俯拍图](https://orbinauts.com/launch-sites/starbase/) 对照两处场坪和公路最后一段，再看回放 00:43:04 及[11 月的斜视航拍](https://starshipdesk.com/s/pad1/)中的潮沟、海岸与厂区。高程、植被、侵蚀和水位由脚本估计，地表及水面贴图均为程序生成。地面标线、出入口和灯杆按场景比例布置。
+
+全幅 5,440 × 2,688 m，板底中心放在 (−862.516, −716.985, −12)，旋转已烘入。场坪留 4 cm 给建筑基础。对准两个导流槽中心，沿各自长轴前后 31 m 检查槽口，射线均可穿过地表到达底板。已对照两座塔、贮罐区、履带吊和两台基础检查围栏与灯杆，地基和道路边缘压入场坪。公路、围栏、太阳能板和近岸浪线均为独立网格。网页加载完整几何，重复件合并绘制。

@@ -1,10 +1,11 @@
 import { flight16Study } from './flight16'
 import { BFR_GAP } from './assemblies'
-import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
+import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftFrameHeight, spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
 
 // At 286 × 600 a wide spacecraft needs the camera farther away to fit both arrays.
 export function spacecraftMaxDistance(id: SpacecraftId) {
   // A low strip of coast is nearly twenty times as long as it is tall.
+  if (id === 'starbase-coast') return 850
   if (id === 'starbase-viewpoint') return 560
   if (id === 'starbase-pad-2') return 102
   if (id === 'starbase-tank-farm') return 280
@@ -362,7 +363,7 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
   width: number, height: number): Shot {
   const study = flight16Study(id)
   if (study) {
-    const frame = camera(spacecraftSpec(id).height, width / height)
+    const frame = camera(spacecraftFrameHeight(spacecraftSpec(id)), width / height)
     const [, , target, azimuth, elevation, span, across] =
       separated && view === 'full' && study.expandedOverview
         ? study.expandedOverview

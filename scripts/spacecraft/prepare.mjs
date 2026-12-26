@@ -125,6 +125,7 @@ export const recipes = {
   'starbase-trench-1': ['starbase', 'trench_one', 'trench_one'],
   'starlink-group-31-3': ['flat_bus', 'terabit', 'folded_v3', 'flight16_group'],
   'starship-pez-dispenser': ['starbase', 'pez', 's43_dispenser'],
+  'starbase-coast': ['starbase', 'coast', 'starbase_coast'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -149,9 +150,11 @@ export async function prepare(id, action = 'prepare') {
     .flatMap(source => source === 'starship' ? ['steel_barrel', source] : [source])
   const scripts = await Promise.all(sources.map(s => readFile('scripts/spacecraft/' + s + '.py','utf8')))
   const literal = value => JSON.stringify(value)
+  const terrain = id === 'starbase-coast' ? await (await import('./coast.mjs')).coastMaps(dir) : undefined
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
   const code = [
     action === 'archive' ? 'ARCHIVE_ONLY = True' : 'ARCHIVE_ONLY = False',
+    ...(terrain ? ['COAST = ' + literal(terrain)] : []),
     ...scripts,
     recipe.at(-1) + '(start_scene(' + args + '))',
     'deliver(' + literal(id) + ', ' + literal(target) + ')',
