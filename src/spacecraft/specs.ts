@@ -1244,6 +1244,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 MCC-X MCCX Hawthorne control room 总部玻璃墙 霍桑控制中心 飞控大厅 指挥大厅 控制台 监控室'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'flight16-earth', kind: 'nature', name: '第 16 飞轨道地球', english: 'STARSHIP FLIGHT 16 / EARTH AND GROUND TRACK',
+    configuration: '第 16 飞 · 轨道背景', height: 12.913504, flight: 16,
+    sizeLabel: '场景比例', sizeText: '1∶1,000,000 · 赤道直径约 12.76 m', equipment: '日夜地表、云层、薄层大气和太平洋航迹',
+    description: '从日照下的澳大利亚转向夜半球，或切到回放里的蓝色航迹图，看飞船经过南太平洋的位置示意。',
+    detail: '按 WGS 84 椭球建模。底图采用 NASA 地球观测站发布的 2004 年 12 月地表、2002 年云图和 2016 年夜光。光照、云高和航迹是示意。',
+    features: ['云层', '夜光', '大气边缘', '星舰航迹'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Earth Blue Marble Black Marble Orbit Ground Track Orbital map 轨道地球 地球仪 低轨地平线 世界地图 星舰航迹 夜半球 轨道图 南太平洋 太空背景'],
+    source: 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/', sourceLabel: 'NASA Earth Observatory · Blue Marble',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

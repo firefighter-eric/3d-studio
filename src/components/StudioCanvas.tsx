@@ -224,6 +224,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; onVRReady?: On
   const tesla = isTesla(id) ? teslaProduct(id) : null
   const product = isProduct(id) ? findProduct(id) : null
   const kit = product && assembly(product.id, lens)
+  const earth = id === 'flight16-earth'
   const fir = id === 'christmas-tree-5m'
   const viewKey = fir ? [id, productView, daylight].join('/') : kit ? id + '/' + kit.lens : id
   const ready = displayed === viewKey
@@ -232,6 +233,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; onVRReady?: On
   return <CanvasBoundary><div className="canvas-shell" data-rendered={ready} data-model={id} data-daylight={fir ? daylight : undefined} data-lens={kit?.lens} data-view={view} data-separated={separated}><Canvas camera={{ position: compact ? spacecraft ? id === 'starship' ? [6.8, 0.8, 8.6] : [4.5, 0.8, 10] : [6, 4, 9] : [4.8, 1.9, 10], fov: compact ? 36 : id === 'tesla-model-3' ? 19 : 35 }} dpr={compact ? [1, 1.4] : [1, 1.8]} frameloop={autoRotate ? 'always' : 'demand'} gl={{ antialias: true, alpha: true, preserveDrawingBuffer: import.meta.env.DEV }} aria-label={`${asset.name}三维视图`}>
     <ContextLossGuard onLost={() => setContextLost(true)} onRestored={() => setContextLost(false)} />
     <Suspense fallback={null}>
+      {earth && !compact && <color attach="background" args={['#010309']} />}
       {product?.type === 'car' && <CarShadows floor={floorY} id={product.id} />}
       {fir ? <FirStudio daylight={daylight} floor={floorY} /> : tesla || product?.type === 'car' ? <TeslaLighting floor={floorY} highland={id === 'tesla-model-3'} /> : gameConsole ? <ConsoleLighting /> : nvidia ? <NvidiaLighting /> : <StudioLights product={apple || !!product} fill={satellite ? 'satellite' : steelFill ? 'steel' : 'warm'} />}
       {id === 'super-heavy-b2-1' && (view === 'engines' || view === 'coupling') &&
@@ -248,7 +250,7 @@ export const ModelCanvas = forwardRef<ViewActions, { id: AssetId; onVRReady?: On
           </group>
         </group>
       </ModelStage>
-      {!compact && !solo && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && (!satellite || view === 'full') && <OrbitFloor y={floorY} />}
+      {!compact && !solo && !earth && !tesla && !product && !apple && !nvidia && !gameConsole && (!spacecraft || view !== 'engines') && (!satellite || view === 'full') && <OrbitFloor y={floorY} />}
       <Controls ref={ref} autoRotate={autoRotate} interactive={!compact} car={car} tesla={!!tesla} productId={product?.id} productView={productView} lens={kit?.lens} highland={id === 'tesla-model-3' ? highlandView : undefined} spacecraft={spacecraft ? id : undefined} view={view} phoneView={phoneView} separated={separated} nvidiaId={nvidia ? id : undefined} consoleId={gameConsole ? id : undefined} />
       <RenderReady key={viewKey} onReady={() => setDisplayed(viewKey)} onSnapshot={onSnapshot} />
     </Suspense>

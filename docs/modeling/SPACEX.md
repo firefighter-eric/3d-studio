@@ -944,3 +944,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `dragon-c101` 为霍桑玻璃幕墙外的展品。与在轨版龙飞船分开，建模说明见[第 16 飞](STARSHIP_FLIGHT_16.md)。
 
 - `hawthorne-mission-control` 重建玻璃墙内外，C101 复用上一件的轻量版。实拍来源和视角见[第 16 飞](STARSHIP_FLIGHT_16.md)。
+
+- `flight16-earth` 为第 16 飞提供按百万分之一缩比的轨道地球和可切换的示意航迹。四幅 NASA 地球影像的署名、来源和重建方法见[第 16 飞](STARSHIP_FLIGHT_16.md)。
