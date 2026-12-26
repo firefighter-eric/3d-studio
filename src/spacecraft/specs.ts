@@ -1214,6 +1214,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 BTR Booster 23 Super Heavy transport ring stand SPMT booster transporter rollback 一级 托架 转运环 转运车 自行式模块运输车 重型平板车'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-ship-transport', kind: 'facility', name: 'S43 飞船转运架', english: 'STARSHIP FLIGHT 16 / S43 SHIP TRANSPORT STAND',
+    configuration: '星基地 · 第 16 飞', height: 3.932, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 26.05 × 13.72 × 3.93 m', equipment: '双列加长自行式模块运输车',
+    description: '两列加长底盘托起飞船的尾裙，环形支座中间给发动机留出开口。切到车底视角，可看清两端轮组朝相反方向转动。',
+    detail: '按 S43 夜间转运的航拍和返厂画面重建。近侧能辨认出 16 个轮位。远侧、动力舱盖板、支脚收放位置与遮挡的支承结构依据照片估算。',
+    features: ['6 处尾裙承托面', '避让后襟翼的侧撑', '4 组端部设备箱', '64 组双胎轮架'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 STR S43 Ship 43 ship transporter transport ring stand SPMT 星舰43号 二级 飞船支架 舰体运输车 转运托架 自行式模块运输车'],
+    source: 'https://ringwatchers.com/article/s43-b23-history', sourceLabel: 'Ringwatchers · S43 转运照片',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

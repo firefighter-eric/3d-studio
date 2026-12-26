@@ -131,7 +131,7 @@ def mt_wheel():
     return s
 
 
-def mt_bogie():
+def mt_bogie(fenders=False):
     s = skin()
     # Slew ring, kingpin barrel, two cheeks and an inclined jack.
     for key, r, low, high in (
@@ -166,14 +166,36 @@ def mt_bogie():
             0.012,
             8,
         )
+    if fenders:
+        # A curved, double-lipped mudguard follows each steering yoke.
+        for k in (-1, 1):
+            for dy, dz in ((-0.227, 0.731), (0.227, 0.731)):
+                sb_line(
+                    s, "mt-frame", (0.093 * k, dy * 0.71, 0.922), (0.312 * k, dy, dz + 0.026), 0.047, 0.051
+                )
+            rows = []
+            for a in circle(-1.36, 1.36, 24):
+                section = [
+                    (0.126, 0.418),
+                    (0.126, 0.435),
+                    (0.371, 0.435),
+                    (0.39, 0.423),
+                    (0.39, 0.397),
+                    (0.376, 0.397),
+                    (0.369, 0.418),
+                ]
+                row = [(k * x, r * sin(a), MT_CENTRE + r * cos(a)) for x, r in section]
+                rows.append(row if k > 0 else row[::-1])
+            loft(s, "mt-white", rows, smooth=True, caps=True)
     return s
 
 
-def mt_station():
+def mt_station(dark=False):
+    paint = "mt-ink" if dark else "mt-white"
     s = skin()
     box(s, "mt-joint", (0, 0, 1.201), (1.14, 1.399, 0.364))
     box(s, "mt-frame", (0, 0, 1.086), (2.276, 1.374, 0.146), bevel=0.023)
-    box(s, "mt-white", (0, 0, 1.459), (2.427, 1.396, 0.118), bevel=0.012)
+    box(s, paint, (0, 0, 1.459), (2.427, 1.396, 0.118), bevel=0.012)
     for q in (-1, 1):
         a = q * pi / 2
         plate(s, "mt-smoke", a, 0.795, 1.271, 1.332, 0.266, 0.507)
@@ -293,19 +315,25 @@ def mt_end():
     return s
 
 
-def mt_carrier(root, half_track, axles=12):
+def mt_carrier(root, half_track, axles=12, rear_power=False):
     mt_lamps()
     chassis = node(
-        "mt-spmt", root, modules=4, axlesPerLane=axles, halfTrack=half_track, deck=MT_DECK, turnRadius=MT_TURN
+        "mt-spmt",
+        root,
+        modules=6 if axles == 16 else 4,
+        axlesPerLane=axles,
+        halfTrack=half_track,
+        deck=MT_DECK,
+        turnRadius=MT_TURN,
     )
     # Link only leaves to shared mesh data. Steering and spinning remain
     # independent at every station, including the inner tyres.
     shared = {}
     masters = {
-        "deck": mt_station(),
+        "deck": mt_station(dark=rear_power),
         "power": mt_power(),
         "tail": mt_end(),
-        "bogie": mt_bogie(),
+        "bogie": mt_bogie(fenders=rear_power),
         "wheel": mt_wheel(),
     }
 
@@ -320,8 +348,9 @@ def mt_carrier(root, half_track, axles=12):
         tag = "L" if k < 0 else "R"
         rail = node("mt-line-" + tag, chassis, (k * half_track, 0, 0))
         length = MT_PITCH * axles
-        mount("power", "mt-ppu-" + tag, rail, (0, -length / 2, 0))
-        mount("tail", "mt-tail-" + tag, rail, (0, length / 2, 0), pi)
+        end = length / 2 if rear_power else -length / 2
+        mount("power", "mt-ppu-" + tag, rail, (0, end, 0), pi if rear_power else 0)
+        mount("tail", "mt-tail-" + tag, rail, (0, -end, 0), 0 if rear_power else pi)
         for j in range(axles):
             y = (j - (axles - 1) / 2) * MT_PITCH
             label = tag + f"-{j + 1:02d}"

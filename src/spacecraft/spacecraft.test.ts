@@ -41,10 +41,10 @@ function assertTestCapsule(body: Object3D) {
   }
 }
 
-function assertTransport(scene: Object3D, turned: Object3D, triangles: number) {
+function assertTransport(scene: Object3D, turned: Object3D, triangles: number, axleCount: number) {
   const chassis = scene.getObjectByName('mt-spmt')!
   const { halfTrack, axlesPerLane, turnRadius } = chassis.userData
-  assert.equal(axlesPerLane, 12)
+  assert.equal(axlesPerLane, axleCount)
   assert.ok(halfTrack > 3 && halfTrack < 5)
   let pairs = 0
   chassis.traverse(pivot => {
@@ -67,7 +67,7 @@ function assertTransport(scene: Object3D, turned: Object3D, triangles: number) {
     }
     pairs++
   })
-  assert.equal(pairs, 48)
+  assert.equal(pairs, axleCount * 4)
   let calls = 0, total = 0
   const dispose = instanceRigidParts(turned)
   turned.traverseVisible(part => {
@@ -3022,7 +3022,41 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       const plate = new Raycaster(probe, new Vector3(0, 1, 0), 0, .1).intersectObject(booster)[0]
       assert.ok(Math.abs(plate.point.y - top.point.y - .001) < .0002)
     }
-    assertTransport(scene, opened, triangles)
+    assertTransport(scene, opened, triangles, 12)
+    return
+  }
+  if (spec.id === 'starbase-ship-transport') {
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const stand = scene.getObjectByName('str-stand')!
+    assert.equal(stand.userData.vehicle, 'starship-s43')
+    assert.equal(stand.userData.stations, 6)
+    const file = new URL('../../public/models/starship-s43.glb', import.meta.url)
+    const buffer = await readFile(file)
+    const { scene: ship } = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '')
+    ship.position.y = stand.userData.loadedBase
+    ship.rotation.y = stand.userData.vehicleYaw
+    for (const end of ['aft', 'forward']) for (const sign of [-1, 1]) {
+      ship.getObjectByName(end + '-flap-' + (sign > 0 ? 'right' : 'left'))!.rotateY(sign * stand.userData[end + 'Fold'])
+    }
+    ship.updateMatrixWorld(true)
+    const travelWidth = new Box3().setFromObject(ship, true).getSize(new Vector3()).x
+    assert.ok(travelWidth > 11.7 && travelWidth < 12.9)
+    // Check the exported contact surfaces, including the vehicle's yaw.
+    for (let i = 0; i < 6; i++) {
+      const lock = stand.getObjectByName('str-shoe-' + String(i + 1).padStart(2, '0'))!
+      const a = Math.PI / 6 + i * Math.PI / 3
+      const probe = new Vector3(4.314 * Math.sin(a), 3.96, 4.314 * Math.cos(a))
+      const top = new Raycaster(probe, new Vector3(0, -1, 0), 0, .1).intersectObject(lock)[0]
+      probe.y = 3.89
+      const plate = new Raycaster(probe, new Vector3(0, 1, 0), 0, .1).intersectObject(ship)[0]
+      assert.ok(Math.abs(plate.point.y - top.point.y - .001) < .0002)
+    }
+    for (const side of ['left', 'right']) {
+      const flap = ship.getObjectByName('aft-flap-' + side)!
+      assert.ok(new Box3().setFromObject(flap, true).min.y > stand.userData.padTop + .32)
+    }
+    assertTransport(scene, opened, triangles, 16)
     return
   }
   if (spec.id === 'starship-hls') {

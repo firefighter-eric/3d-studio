@@ -1692,5 +1692,19 @@
     "units": "metres",
     "sha256": "9673cfde0d77f3a8eadf813df4aa806e2e6479b6f0c3193fb1a15386ce321ab1",
     "builder": "Blender MCP"
+  },
+  "starbase-ship-transport": {
+    "bytes": 4202512,
+    "triangles": 1793528,
+    "meshes": 2377,
+    "hullTiles": 0,
+    "dimensions": [
+      13.722744333859406,
+      3.9315139973360207,
+      26.049999543694916
+    ],
+    "units": "metres",
+    "sha256": "22e2b233ced3649575849416da37670de8e94787211051306519a9472af203e3",
+    "builder": "Blender MCP"
   }
 }
