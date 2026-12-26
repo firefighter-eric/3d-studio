@@ -168,6 +168,8 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
       .replace(/\b(mobile|d[2t]c|direct[\s-]*to[\s-]*cell)[\s-]+(?=v[12]\b)/giu, '$1')
       // Both Osmo 360 generations have a 2-inch display.
       .replace(/(osmo\s*360)[\s-]+(?=2\b)/giu, '$1')
+      // Keep the pad number attached in the two Flight 16 trench studies.
+      .replace(/\bpad[\s-]+(?=[12]\b)/giu, 'pad')
       // Keep the Dragon generation attached so years like 2011 do not match.
       .replace(/\bdragon[\s-]+(?=v?[12]\b)/giu, 'dragon').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)

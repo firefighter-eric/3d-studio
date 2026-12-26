@@ -126,3 +126,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 [广角和长焦叠装照](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) 里一号塔旁的黄色桁架向右上方倾斜，拉索跨过塔基视线，背后有竖直吊带。场景按主臂放低、后桅杆竖起的姿态重建。底盘中心位于 (365.33, −12.361, 0)，朝向已计入模型。长焦照以 1200 × 675 px 校对，后桅杆顶端在 (823, 561) px 附近。
 
 底盘、配重和驾驶室参考[利勃海尔 LR 11000 照片](https://www.liebherr.com/en-ca/mobile-and-crawler-cranes/crawler-cranes/lr-crawler-cranes/lr_11000-4678921) 与[厂家公开尺寸图第 10 页](https://assets-cdn.liebherr.com/versions/ff8f1c43-c372-424f-844b-02fe07f84992/original/#page=10)。采用约 12.44 m 的履带长度和 11.20 m 的底盘总宽。外露轮组沿切线布置履带板。可以移开两条履带查看支重轮和驱动轮。没有辨认出铭牌，车辆型号未确认。主臂按约 96 m、后桅杆按约 42 m 绘制，低位主臂被塔基遮挡，钢索、支架数量、涂装和配重布置为估计。
+
+### [一号台导流槽](https://3d-studio-hazel.vercel.app/#models/starbase-trench-1)
+
+[10 月下旬的斜视](https://x.com/RGVaerialphotos/status/2113718018236645565) 和 [11 月初的俯拍](https://x.com/RGVaerialphotos/status/2117210125211472088) 用来校对槽口、斜壁和两端坡道的比例。发射日航拍 00:42:41 到 00:43:19 只能看到远处施工区域。施工历史显示[四条支腿已安装](https://starshipdesk.com/s/pad1/)，[中央段就位、两块斜面已送达](https://starshipdesk.com/hardware/pad1-flame-deflector/)，[塔侧水管正在安装](https://bigrocketnews.com/en/news/2026-12-03-infrastructure-2/)。不包含仍在场外组装的上部发射台。
+
+按早期照片的两种视角复核轮廓，槽口约 66.6 × 18.6 m，场景基点取 (352.149, 29.786, −4)。四周地面比基点高 4 m。斜面按就位状态示意，最终安装进度、衬板、孔位、阀件、预埋结构与围网是估计。移开斜面和近侧钢壁可以看到中央支架，检视状态不代表实拍施工顺序。

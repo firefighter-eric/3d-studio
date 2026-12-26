@@ -2750,6 +2750,27 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('fins', true, wheels.children.find(o => o.name.startsWith('cc-drive'))!)
     return
   }
+  if (spec.id === 'starbase-trench-1') {
+    const section = scene.getObjectByName('ft-liner')!
+    const origin = flight16.placements[spec.id][2]
+    assert.equal(origin + section.userData.grade, 0)
+    assert.equal(section.userData.mouthWidth, 18.6)
+    assert.equal(scene.getObjectByName('ft-leg-set')!.children.length, 4)
+    assert.equal(scene.getObjectByName('ft-piles')!.children.length, 40)
+    assert.equal(scene.getObjectByName('ft-shoulders')!.children.length, 40)
+    for (const name of ['ft-exposed-wall', 'ft-shoulders']) {
+      assert.ok(scene.getObjectByName(name)!.visible)
+      assert.equal(opened.getObjectByName(name)!.visible, false)
+    }
+    for (const name of ['ft-crown', 'ft-a-frames', 'ft-leg-set', 'ft-feed']) {
+      assert.ok(opened.getObjectByName(name)!.visible)
+    }
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'ring'), false)
+    assertFramed('upper', false, section)
+    assertFramed('ring', false, scene.getObjectByName('ft-crown')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
