@@ -1024,6 +1024,16 @@ export const SPACECRAFT = [
     aliases: ['TT20 TT-20 BLT-TA BLT TA Test Tank 20 Starship Super Heavy Booster LOX landing tank test article Block 3 液氧着陆罐试验件 试验罐20'],
     source: 'https://www.youtube.com/watch?v=wzCO9eIlUnQ&t=93s', sourceLabel: 'NASASpaceflight · 液氧着陆罐在架近景',
   },
+  {
+    id: 'starship-s26', name: '星舰 S26 · 无翼试车舰', english: 'STARSHIP S26 / STATIC FIRE',
+    configuration: '星基地 · 2023 年 10 月 20 日', height: 50, diameter: 9, iceLayer: 's26-frost',
+    sizeLabel: '估算总高 / 筒径', sizeText: '约 50 m / 9 m', engines: '3 台海平面猛禽 + 3 台真空猛禽',
+    description: '没有襟翼和隔热瓦的星舰试验船。鼻锥上有六处错排的六角孔，三根管路沿筒身通向尾段。舰底装有六台猛禽，这次地面试车只点燃了其中一台。',
+    detail: '按吊装照片和点火前画面重建。隐藏霜层可查看下部筒壁和鼻尖附近的裸钢。总高、背面附件、管线、尾舱内部和霜线按影像估算，省略试车台、尾焰和地面管路。',
+    features: ['无翼裸钢船体', '六角孔阵列', '三联管路', '可隐藏霜层'],
+    aliases: ['S26 S-26 Ship 26 SN26 Starship 26 Suborbital Pad B naked starship 星舰26号 星舰 26 号整船 无翼星舰 单机点火'],
+    source: 'https://x.com/SpaceX/status/1715518177508282454', sourceLabel: 'SpaceX · S26 单机地面试车',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

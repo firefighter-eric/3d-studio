@@ -9,6 +9,7 @@ type Control = { open: string; close: string; view: SpacecraftView }
 /** Only change the current pose when the selected detail would be hidden. */
 export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): boolean | undefined {
   if (view === 'coupling') return true
+  if (id === 'starship-s26' && view === 'ring') return false
   if (id === 'starlink-direct' && view === 'stowed') return false
   if (id === 'starlink-darksat' && view === 'ring') return false
   if (id === 'dragon-polaris' && view === 'ring') return true
@@ -55,6 +56,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
   if (id === 'starship-s26-1') return { open: '拆下尾裙', close: '装回尾裙', view: 'full' }
   if ('midPart' in spacecraftSpec(id)) return { open: '分开三段', close: '合拢三段', view: 'full' }
   if ('lidRise' in spacecraftSpec(id)) return { open: '查看吊装', close: '合拢罐体', view: 'full' }
+  if (id === 'starship-s26') return { open: '隐藏霜层', close: '显示霜层', view: 'full' }
   if ('iceLayer' in spacecraftSpec(id)) return { open: '查看裸罐', close: '恢复结霜状态', view: 'full' }
   if ('serviceCover' in spacecraftSpec(id)) return { open: '拆下支架和盖板', close: '装回支架和盖板', view: 'full' }
   if (id === 'starship-tt16') return { open: '拆下吊具', close: '装回吊具', view: 'full' }
@@ -107,13 +109,15 @@ export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = 
     clone.getObjectByName(tank.liftPart)!.position.y += tank.lidRise
     return
   }
+  if ('iceLayer' in tank) {
+    clone.getObjectByName(tank.iceLayer)!.visible = false
+    // S26 is the free-standing ship. The proof tanks also shed their rigs.
+    if (!('removableStand' in tank)) return
+    clone.getObjectByName('proof-equipment')!.visible = false
+  }
   if ('removableStand' in tank) {
     clone.getObjectByName('test-stand')!.visible = false
     if ('serviceCover' in tank) clone.getObjectByName(tank.serviceCover)!.visible = false
-    if ('iceLayer' in tank) {
-      clone.getObjectByName(tank.iceLayer)!.visible = false
-      clone.getObjectByName('proof-equipment')!.visible = false
-    }
     return
   }
   if (id === 'falcon-reusable-2011') {
