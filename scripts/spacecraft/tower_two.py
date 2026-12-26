@@ -308,7 +308,7 @@ def t2_service(root):
 
 def flight16_tower(root):
     plan = 0.93
-    tower = node("tower-2", root, vehicleAxisY=-24.35, trackX=T2_LEG * plan, guideY=-7.422 * plan)
+    tower = node("tower-2", root, vehicleAxisY=-34.5, trackX=T2_LEG * plan, guideY=-7.422 * plan)
     tower.scale = (plan, plan, 1)
     t2_plinth(tower)
     t2_body(tower)

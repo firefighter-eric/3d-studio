@@ -51,7 +51,7 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 
 [单件查看](https://3d-studio-hazel.vercel.app/#models/starbase-tower-2) · [塔高参考](https://orbinauts.com/launch-sites/starbase/) · [叠装照片](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) · [场地改动](https://www.spacex.com/updates/starship-testing-may-2026)
 
-塔高取约 145 m。以箭体为中心时，塔基中心位于 (0, 34.5, 0) m。初版固定塔文件的 `vehicleAxisY` 记录了早期估计 −24.35 m，装配以这里的校准值为准。前导轨在塔心两侧约 5.55 m，面向 −Y。16 组顶滑轮的竖索悬挂在上端。装配时对 `t2-hoist-fall` 改变本地竖向比例，并移动独立的 `t2-hoist-end`，保持吊点与移动架上端相接。移动架、捕获臂与飞船快拆臂独立装配。
+塔高取约 145 m。以箭体为中心时，塔基中心位于 (0, 34.5, 0) m。[第 16 飞装配坐标](../../src/spacecraft/flight16-layout.json)保存各模型原点与托轨高度，固定塔的 `vehicleAxisY` 对应此处的负向间距。前导轨在塔心两侧约 5.55 m，面向 −Y。16 组顶滑轮的竖索悬挂在上端。装配时对 `t2-hoist-fall` 改变本地竖向比例，并移动独立的 `t2-hoist-end`，保持吊点与移动架上端相接。移动架、捕获臂与飞船快拆臂独立装配。
 
 分别对照叠装远景、仰视框架和回收侧影。叠装投影在 1200 × 675 px 画面约为纵向 51–417 px。切换护板可以检查交错楼梯、升降井、检修层与立管。塔身宽度、层距、索系走向、卷扬机构、背面管线和基础尺寸据照片近似，遮挡处只复原可见外观。
 
