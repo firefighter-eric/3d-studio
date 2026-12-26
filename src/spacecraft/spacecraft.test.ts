@@ -2214,6 +2214,44 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('upper', false, rig.getObjectByName('nc-load-ring')!)
     return
   }
+  if (spec.id === 'super-heavy-landing-tank') {
+    const rig = scene.getObjectByName('test-stand')!
+    const tank = opened.getObjectByName('tt20-tank')!
+    assert.equal(rig.visible, true)
+    assert.equal(opened.getObjectByName('test-stand')!.visible, false)
+    assert.equal(tank.visible, true)
+    assert.equal(opened.getObjectByName('tt20-service-lines')!.parent, opened.getObjectByName('test-stand'))
+    // Both braces are behind the outside legs from some angles.
+    // Check the first visible surface under the crosshair in the two close-ups.
+    for (const [view, part] of [['legs', 'tt20-outer-legs'], ['fins', 'tt20-inner-bays']] as const) {
+      const shot = spacecraftShot(spec.id, view, false, 980, 850)
+      const axis = new Vector3(0, 1, 0)
+      const eye = new Vector3(...shot.target).add(new Vector3(...shot.offset))
+      eye.y += 2.9
+      eye.applyAxisAngle(axis, .45).multiplyScalar(spec.height / 5.8)
+      const direction = new Vector3(...shot.offset).applyAxisAngle(axis, .45).normalize().negate()
+      const hit = new Raycaster(eye, direction).intersectObject(rig)[0]
+      assert.equal(hit?.object.parent?.parent?.name, part)
+    }
+    assert.equal(rig.getObjectByName('tt20-posts')!.children.length, 6)
+    assert.equal(rig.getObjectByName('tt20-grating')!.children.length, 6)
+    assert.equal(rig.getObjectByName('tt20-outer-legs')!.children.length, 6)
+    assert.equal(tank.getObjectByName('tt20-actuators')!.children.length, 3)
+    assert.equal(tank.getObjectByName('tt20-bottom-clamps')!.children.length, 4)
+    assert.equal(tank.getObjectByName('tt20-collar-webs')!.children.length, 12)
+    for (const view of ['upper', 'legs', 'fins', 'ring'] as const) assert.equal(inspectionPoseForView(spec.id, view), false)
+    for (const view of ['engines', 'mounts', 'tiles'] as const) assert.equal(inspectionPoseForView(spec.id, view), true)
+    assert.equal(inspectionPoseForView(spec.id, 'full'), undefined)
+    const shell = tank.getObjectByName('tt20-insulated-barrel')!
+    const span = new Box3().setFromObject(shell, true).getSize(new Vector3())
+    for (const width of [span.x, span.z]) assert.ok(Math.abs(spec.diameter - width) < .04)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, tank)
+    assertFramed('upper', false, rig.getObjectByName('tt20-grating')!)
+    assertFramed('engines', true, tank.getObjectByName('tt20-actuators')!, tank.getObjectByName('tt20-hub')!)
+    assertFramed('mounts', true, tank.getObjectByName('tt20-bottom-clamps')!, tank.getObjectByName('tt20-foot-dish')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -1014,6 +1014,16 @@ export const SPACECRAFT = [
     aliases: ['NC31 NC-31 Nose cone test article 31 nosecone jail Massey 鼻锥31号 短筒鼻锥试验件 三十一号鼻锥'],
     source: 'https://www.youtube.com/watch?v=kiU7wTSuvxw&t=688s', sourceLabel: 'NASASpaceflight · 马西试验场 NC31',
   },
+  {
+    id: 'super-heavy-landing-tank', name: '超级重型 TT20 · 液氧着陆罐试验件', english: 'SUPER HEAVY TT20 / LOX LANDING TANK',
+    configuration: '马西试验场 · 2026 年 8 月', height: 15.924, diameter: 2.328, removableStand: true,
+    sizeLabel: '含架估高 / 罐身估径', sizeText: '约 15.9 m / 约 2.3 m', engines: '未装发动机',
+    description: '三代助推器的着陆罐地面试验件。罐顶的阀组高出六边形平台，黑色包覆层上有几块白色补片。隐藏试验架可查看罐底夹具、包覆接缝和阀组的细节。',
+    detail: '按在架近景和拆架后的照片重建。TT20 与 BLT-TA 收录为同一试验件。罐径、支架高度、底座、包覆层和管路按影像估算。省略内部结构、吊车和场地设施。',
+    features: ['顶端阀组', '黑色包覆层', '罐底夹具', '六边形平台'],
+    aliases: ['TT20 TT-20 BLT-TA BLT TA Test Tank 20 Starship Super Heavy Booster LOX landing tank test article Block 3 液氧着陆罐试验件 试验罐20'],
+    source: 'https://www.youtube.com/watch?v=wzCO9eIlUnQ&t=93s', sourceLabel: 'NASASpaceflight · 液氧着陆罐在架近景',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
