@@ -123,6 +123,7 @@ export const recipes = {
   'starbase-pad-1': ['starbase', 'tower_frame', 'tower_one', 'tower_one'],
   'starbase-crawler-crane': ['starbase', 'crawler_crane', 'crawler_crane'],
   'starbase-trench-1': ['starbase', 'trench_one', 'trench_one'],
+  'starlink-group-31-3': ['flat_bus', 'terabit', 'folded_v3', 'flight16_group'],
 }
 
 export async function prepare(id, action = 'prepare') {

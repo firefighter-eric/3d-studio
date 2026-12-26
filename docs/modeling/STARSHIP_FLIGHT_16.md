@@ -132,3 +132,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 [10 月下旬的斜视](https://x.com/RGVaerialphotos/status/2113718018236645565) 和 [11 月初的俯拍](https://x.com/RGVaerialphotos/status/2117210125211472088) 用来校对槽口、斜壁和两端坡道的比例。发射日航拍 00:42:41 到 00:43:19 只能看到远处施工区域。施工历史显示[四条支腿已安装](https://starshipdesk.com/s/pad1/)，[中央段就位、两块斜面已送达](https://starshipdesk.com/hardware/pad1-flame-deflector/)，[塔侧水管正在安装](https://bigrocketnews.com/en/news/2026-12-03-infrastructure-2/)。不包含仍在场外组装的上部发射台。
 
 按早期照片的两种视角复核轮廓，槽口约 66.6 × 18.6 m，场景基点取 (352.149, 29.786, −4)。四周地面比基点高 4 m。斜面按就位状态示意，最终安装进度、衬板、孔位、阀件、预埋结构与围网是估计。移开斜面和近侧钢壁可以看到中央支架，检视状态不代表实拍施工顺序。
+
+### 星链 V3 组
+
+- [31-3 组](https://3d-studio-hazel.vercel.app/#models/starlink-group-31-3) 保留 12 个双星层和 24 个独立的星体原点。每颗有三组天线面板、四面收拢的回传碟、六组光学终端、七个端盖和两包各四条的太阳翼。升空用收拢组，入轨展开后的单星用[星链 V3](https://3d-studio-hazel.vercel.app/#models/starlink-v3)。
+- [任务页](https://www.spacex.com/launches/starship-flight-16/)确认 24 颗。回放约 01:41:37、01:57:33、01:59:42、02:02:07 的计数依次为 6、20、22、24。[任务目录](https://orbitalradar.com/launch/starship-starlink-31-3-starship-flight-16)用于组号，[Starlink 技术演示](https://starlink.com/updates/starlink-version-3-satellites)用于展开后的外形。参考[早期投放器照片](https://ringwatchers.com/article/s33-pez)推定双列。直播无法证实折叠后的构造、次序、间距和运动行程。
+- 载荷原点在 S43 原点上方 33.81 m。滑靴对准左右各 2.512 m 的滚轮线，层距 0.434 m。查看首对时其余 11 层抬高 35 mm，底层沿 Blender +Y 移动 8.08 m。用导出的开舱 S43 和首层对 162 个等距位置检查网格相交，含两端均未检出穿插。初末位置也能闭舱。该校验只适用于这里的外观模型。

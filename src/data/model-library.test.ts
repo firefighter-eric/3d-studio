@@ -184,7 +184,7 @@ test('Chinese, English, spelling variants and model aliases search across collec
     assert.deepEqual(search(query).map(model => model.id), ['starlink-direct'])
   }
   for (const query of ['Starlink V3','第三代星链','Starlink 3.0','星链3.0']) {
-    assert.deepEqual(search(query).map(model => model.id), ['starlink-v3'])
+    assert.deepEqual(search(query).map(model => model.id), ['starlink-v3', 'starlink-group-31-3'])
   }
   for (const query of ['Starlink Mobile V2','Starlink Direct to Cell V2','DTC V2','Mobile Gen2','星链直连二代']) {
     assert.deepEqual(search(query).map(model => model.id), ['starlink-mobile-2'])
@@ -377,7 +377,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['一号台工地', '一号台导流槽', 'pad 1 flame trench']) {
     assert.deepEqual(search(query).map(model => model.id), ['starbase-trench-1'])
   }
-  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls', 'starship-flight-10', 'super-heavy-b3', 'starship-sn4', 'starship-sn3', 'starship-sn1', 'starship-sn2', 'starship-sn7', 'starship-sn7-1', 'starship-sn7-2', 'starship-test-tank-1', 'starship-test-tank-2', 'starship-mk2', 'super-heavy-bn1', 'super-heavy-bn2-1', 'super-heavy-b2-1', 'super-heavy-b7-1', 'starship-edome', 'starship-edome-2', 'super-heavy-b6-1', 'starship-s24-1', 'starship-s26-1', 'starship-s24-2', 'starship-hot-stage-test', 'super-heavy-b14-1', 'starship-tt16', 'super-heavy-b18-1', 'super-heavy-b18-3', 'starship-s39-1', 'starship-s43-1', 'starship-nc12', 'starship-nc31', 'super-heavy-landing-tank', 'starship-s26', 'super-heavy-b23', 'starship-s43', 'starbase-tower-2', 'starbase-chopsticks', 'starbase-ship-qd', 'starbase-viewpoint', 'starbase-mount-2', 'starbase-pad-2', 'starbase-tank-farm', 'starbase-deluge-yard', 'starbase-pad-1', 'starbase-crawler-crane', 'starbase-trench-1'])
+  for (const query of ['Starlink 31-3', '星链31-3', 'V3载荷组']) {
+    assert.deepEqual(search(query).map(model => model.id), ['starlink-group-31-3'])
+  }
+  assert.deepEqual(search('STARSHIP').map(model => model.id), ['starship', 'starhopper', 'starhopper-nose', 'starship-mk1', 'starship-sn5', 'starship-sn8', 'starship-sn10', 'starship-sn15', 'starship-sn9', 'starship-sn11', 'starship-sn6', 'starship-420', 'starship-flight-1', 'starship-flight-2', 'starship-v1', 'starship-v3', 'starship-hls', 'starship-flight-10', 'super-heavy-b3', 'starship-sn4', 'starship-sn3', 'starship-sn1', 'starship-sn2', 'starship-sn7', 'starship-sn7-1', 'starship-sn7-2', 'starship-test-tank-1', 'starship-test-tank-2', 'starship-mk2', 'super-heavy-bn1', 'super-heavy-bn2-1', 'super-heavy-b2-1', 'super-heavy-b7-1', 'starship-edome', 'starship-edome-2', 'super-heavy-b6-1', 'starship-s24-1', 'starship-s26-1', 'starship-s24-2', 'starship-hot-stage-test', 'super-heavy-b14-1', 'starship-tt16', 'super-heavy-b18-1', 'super-heavy-b18-3', 'starship-s39-1', 'starship-s43-1', 'starship-nc12', 'starship-nc31', 'super-heavy-landing-tank', 'starship-s26', 'super-heavy-b23', 'starship-s43', 'starbase-tower-2', 'starbase-chopsticks', 'starbase-ship-qd', 'starbase-viewpoint', 'starbase-mount-2', 'starbase-pad-2', 'starbase-tank-farm', 'starbase-deluge-yard', 'starbase-pad-1', 'starbase-crawler-crane', 'starbase-trench-1', 'starlink-group-31-3'])
   assert.deepEqual(new Set(search('nv72').map(model => model.id)), new Set(['nvidia-gb200-nvl72', 'nvidia-gb300-nvl72']))
   assert.deepEqual(search('NV Studio').map(model => model.id), ['nvidia-dgx-station'])
   for (const query of ['猎鹰一号', '猎鹰 1 号', 'Falcon 1', 'RatSat']) {

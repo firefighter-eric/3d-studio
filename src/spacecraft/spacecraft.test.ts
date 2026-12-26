@@ -2771,6 +2771,46 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('ring', false, scene.getObjectByName('ft-crown')!)
     return
   }
+  if (spec.id === 'starlink-group-31-3') {
+    const rack = scene.getObjectByName(spec.id)!
+    assert.equal(rack.userData.spacecraftCount, 24)
+    assert.equal(rack.children.length, 12)
+    assert.ok(Math.abs(flight16.placements[spec.id][2] - flight16.placements['starship-s43'][2] - 33.81) < .001)
+    const pair = opened.getObjectByName('sl31-deck-01')!
+    for (let i = 0; i < 12; i++) {
+      const name = 'sl31-deck-' + String(i + 1).padStart(2, '0')
+      const deck = scene.getObjectByName(name)!
+      const shifted = opened.getObjectByName(name)!
+      assert.equal(deck.children.length, 2)
+      assert.ok(Math.abs(deck.position.y - i * rack.userData.pitch) < .001)
+      assert.ok(Math.abs(shifted.position.y - deck.position.y - (i === 0 ? 0 : .035)) < .001)
+      assert.equal(shifted.position.z === 0, i !== 0)
+      for (const bus of deck.children) {
+        assert.equal(bus.userData.sequence, i * 2 + bus.userData.lane)
+        assert.ok(Math.abs(bus.position.z - (bus.userData.lane === 1 ? -1.386 : 1.386)) < .001)
+        for (const [property,count] of Object.entries({ terminals: 6, apertures: 3, backhaul: 4, blanketStrips: 8, indexPads: 4 })) {
+          assert.ok(bus.children.some(o => o.userData[property] === count))
+        }
+      }
+    }
+    // A closed door occupies the outer wall. Both satellites must fully clear it.
+    assert.ok(new Box3().setFromObject(pair,true).max.z < -4.56)
+    assert.equal(inspectionPoseForView(spec.id,'fins'), true)
+    assert.equal(inspectionPoseForView(spec.id,'ring'), false)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const dispose = instanceRigidParts(opened)
+    let total = 0, draws = 0
+    opened.traverseVisible(mesh => {
+      if (!(mesh instanceof Mesh)) return
+      draws++
+      total += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3 * (mesh instanceof InstancedMesh ? mesh.count : 1)
+    })
+    assert.equal(total, triangles)
+    assert.ok(draws < 90)
+    dispose()
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

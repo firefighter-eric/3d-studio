@@ -1164,6 +1164,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 一号台导流槽 一号槽 一号台工地 发射场改造 Pad 1 flame trench site refit bucket'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starlink-group-31-3', kind: 'satellite', name: '星链 V3 · 31-3 组', english: 'STARSHIP FLIGHT 16 / STARLINK V3 GROUP 31-3',
+    configuration: '星舰第 16 飞 · 31-3 组装载态', height: 5.208, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 6.32 × 5.50 × 5.21 m', equipment: '24 颗 V3，双列收拢',
+    description: '24 颗星链以收拢姿态装入星舰。点「推出首对」沿滚轮方向移出最底层两颗，翻到底面可以看到折叠电池毯。',
+    detail: '任务公布了卫星数量。参考第三代卫星技术演示和早期投放架重建，双列排布、折叠方式、支点和推出距离按舱口估算。',
+    features: ['12 层双列载荷', '三组相控阵与四面回传天线', '两端各三组激光终端', '双翼折叠电池毯'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starlink V3 Starlink V3.0 Starlink 3.0 星链3.0 第三代星链 Starlink 31-3 Starlink Group 31-3 星链31-3 31-3组 V3载荷组'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
