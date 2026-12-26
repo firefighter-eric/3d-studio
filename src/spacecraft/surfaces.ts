@@ -1,13 +1,16 @@
 import * as THREE from 'three'
 
 /** Fine surface response for close inspection; the portable GLB retains PBR defaults. */
-export function refineSpacecraftSurfaces(root: THREE.Object3D) {
+export function refineSpacecraftSurfaces(root: THREE.Object3D, returning = false) {
   const materials = new Map<THREE.Material, THREE.Material>()
   root.traverse(object => {
     if (!(object instanceof THREE.Mesh)) return
     object.material = (Array.isArray(object.material) ? object.material : [object.material]).map(source => {
       if (materials.has(source)) return materials.get(source)!
       const result = source.clone()
+      if (returning && result instanceof THREE.MeshStandardMaterial && Array.isArray(source.userData.returnTone)) {
+        result.color.fromArray(source.userData.returnTone)
+      }
       const steel = /steel|weld|titanium|bell-alloy|engine-alloy/.test(source.name)
       const ceramic = /tile|ceramic|carbon/.test(source.name)
       if (result instanceof THREE.MeshStandardMaterial && (steel || ceramic)) {

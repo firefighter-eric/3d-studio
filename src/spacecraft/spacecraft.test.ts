@@ -2368,6 +2368,45 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.ok(cluster.every(engine => engine.userData.generation === 3))
     return
   }
+  if (spec.id === 'starship-s43') {
+    const orbital = scene.clone(true)
+    applyInspectionPose(orbital, spec.id, true)
+    orbital.updateMatrixWorld(true)
+    assert.equal(scene.getObjectByName('ship')?.userData.serial, 'S43')
+    assert.equal(inspectionPoseForView(spec.id, 'stowed'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'mounts'), true)
+    assert.equal(scene.getObjectByName('s43-launch-frost')?.visible, true)
+    for (const pose of [opened, orbital]) assert.equal(pose.getObjectByName('s43-launch-frost')?.visible, false)
+    for (const pose of [scene, opened, orbital]) {
+      for (const side of ['port', 'starboard']) {
+        const pin = pose.getObjectByName('s43-pin-' + side)!
+        assert.ok(Math.abs(pin.position.y - 38.743) < .001)
+        assert.ok(Math.abs(pin.position.x - (side === 'port' ? -4.501 : 4.501)) < .001)
+      }
+      const shutter = pose.getObjectByName('s43-shutter')!
+      assert.ok(Math.abs(shutter.position.y - (pose === orbital ? 1.174 : 0)) < .001)
+      // Sightlines must pass through the shell when the shutter is recessed.
+      for (const x of [-2.43, 0, 2.43]) {
+        const ray = new Raycaster(new Vector3(x, 34.16, -6), new Vector3(0, 0, 1))
+        const first = ray.intersectObject(pose)[0]
+        if (pose === orbital) assert.ok(!first || first.distance > 6)
+        else assert.ok(first && first.distance < 2.5)
+      }
+    }
+    for (const end of ['forward', 'aft']) for (const side of ['left', 'right']) {
+      const name = end + '-flap-' + side
+      const flap = scene.getObjectByName(name)!
+      assert.ok(flap.quaternion.angleTo(opened.getObjectByName(name)!.quaternion) > .7)
+      assert.ok(flap.matrixWorld.equals(orbital.getObjectByName(name)!.matrixWorld))
+    }
+    assert.equal(scene.getObjectByName('s43-rollers')!.children.length, 48)
+    for (const set of ['raptor-ship', 'rvac-ship']) assert.equal(scene.getObjectByName(set)!.children.length, 3)
+    assert.equal(scene.getObjectByName('s43-engine-supports')!.children.length, 6)
+    const tiles = scene.getObjectByName('heat-shield')!
+    assert.ok(tiles.userData.tiles > 17000)
+    assert.equal(tiles.userData.tiles, record.hullTiles)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

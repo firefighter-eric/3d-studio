@@ -1044,6 +1044,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Super Heavy V3 Booster 23 B23 B-23 助推器23号 23号助推器'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 第 16 飞双回收记录',
   },
+  {
+    id: 'starship-s43', kind: 'spacecraft', name: '星舰 S43 · 第 16 飞', english: 'STARSHIP FLIGHT 16 / SHIP S43',
+    configuration: '星基地 2 号塔 · 2026 年 12 月 21–22 日', height: 52.1, diameter: 9, flight: 16,
+    engines: '3 台海平面猛禽 3 和 3 台真空猛禽 3',
+    description: '第 16 飞的上面级。S43 在轨道上释放了 24 颗星链 V3。返回时先以腹部迎风减速，点燃三台发动机翻正，最后由 2 号塔的双臂接住。',
+    detail: '按叠装、升空和返场画面重建。可分别检查打开的载荷舱门、飞船捕获接点和着陆构型。隔热瓦的排列、襟翼转角、舱门内侧及烧蚀颜色按影像估算。',
+    features: ['独立四襟翼', '两侧捕获接点', '可开启载荷舱门', '六台猛禽 3'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 S43 S-43 Ship 43 Starship 43 星舰43号 飞船43号 星舰整船回收'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 第 16 飞双回收记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
