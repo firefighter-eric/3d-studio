@@ -1104,6 +1104,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Pad B OLM 2 booster QD BQD 2号发射台 水冷钢板 助推器快断 发射支臂'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-pad-2', kind: 'facility', name: '星基地 2 号台导流槽', english: 'STARSHIP FLIGHT 16 / PAD 2 FLAME TRENCH',
+    configuration: '星基地 · 第 16 飞', height: 20.968, flight: 16,
+    sizeLabel: '外形估算', sizeText: '槽长约 66 m，含埋入部分高约 21 m', equipment: '双向分流脊 · 防护掩体',
+    description: '发射台下方的弧形分流脊把尾焰引向两侧。打开剖面能看见分流脊的两面、槽底钢板、排水沟和成排的喷水口。',
+    detail: '参考第 16 飞实拍及 SpaceX 公开的二号台改造说明。钢制发射台另列。槽深、曲面、护板分片、孔数和门后遮挡处按可见外形估算，剖面用于展示。',
+    features: ['双向导流坡', '可隐藏近侧掩体', '水幕喷口', '斜面混凝土外墙'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Pad B deluge heads flame diverter bidirectional trench 导流槽 分流脊 防护掩体 火焰导流器'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

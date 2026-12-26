@@ -2,6 +2,7 @@
   "origin": "vehicle axis at ground level",
   "basis": "Blender metres, +Z up, +Y toward Tower 2",
   "placements": {
+    "starbase-pad-2": [0, 0, -4],
     "starbase-mount-2": [0, 0, 8.7],
     "starbase-tower-2": [0, 34.5, 0],
     "starbase-chopsticks": [0, 12.05, 106.977],
