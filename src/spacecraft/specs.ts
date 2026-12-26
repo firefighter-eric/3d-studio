@@ -1144,6 +1144,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase Pad 1 tower 1 retrofit OLP1 一号塔改造 原一号发射塔 1号塔改造现场 尖塔截臂'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-crawler-crane', kind: 'facility', name: '星基地一号台履带吊', english: 'STARSHIP FLIGHT 16 / CRAWLER CRANE',
+    configuration: '星基地 · 第 16 飞', height: 37.324, flight: 16,
+    sizeLabel: '外形估算', sizeText: '停放状态约 126 m 长', equipment: '履带 · 平臂 · 后桅杆',
+    description: '一号塔旁的黄色桁架斜向升起，另一侧的主臂低垂，落在数个支架上。绕到后方，可以看到拉索下的配重托盘和分层压块。',
+    detail: '按第 16 飞叠装照片配准，参考利勃海尔 LR 11000 的尺寸图和外观。照片看不清铭牌，型号、臂长、内部轮组、配重与拉索布置均为外观估算。',
+    features: ['履带板与轮组', '搁置主臂', '加固后桅杆', '配重托盘'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 一号台履带吊 星基地履带吊 星舰吊车 起重设备 格构式起重机 lattice boom crawler crane Starbase worksite'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

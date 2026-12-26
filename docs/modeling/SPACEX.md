@@ -924,3 +924,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starbase-deluge-yard` 为[二号台喷淋供水区](STARSHIP_FLIGHT_16.md)的外观重建。复用罐体部件，独立构造回弯管、双层钢架和阀组。
 
 - `starbase-pad-1` 记录[第 16 飞期间的一号塔](STARSHIP_FLIGHT_16.md)。对照两张叠装照检查残留臂架和裸露桁架。塔内梯、轴座及施工设施按外观估计。
+
+- `starbase-crawler-crane` 为[一号塔旁的施工吊车](STARSHIP_FLIGHT_16.md)外观重建。参考 LR 11000 公开外形，现场型号未确认。

@@ -1594,5 +1594,19 @@
     "units": "metres",
     "sha256": "3d86909142879c1003a9341cf48f08fa59c3fcb58698d5185f2925e805e6645d",
     "builder": "Blender MCP"
+  },
+  "starbase-crawler-crane": {
+    "bytes": 4180384,
+    "triangles": 515360,
+    "meshes": 1214,
+    "hullTiles": 0,
+    "dimensions": [
+      117.07629730802435,
+      37.32406314099311,
+      61.35714077209002
+    ],
+    "units": "metres",
+    "sha256": "59823d0b064010e90a605ece7489596fae2dd878d2fdb9e79af51ba69b1fe9db",
+    "builder": "Blender MCP"
   }
 }

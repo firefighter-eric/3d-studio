@@ -53,7 +53,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(!json.images?.length, 'No missing runtime texture or font dependencies')
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
   const { scene } = await new GLTFLoader().parseAsync(buffer, '')
-  const bounds = new Box3().setFromObject(scene)
+  // Rotating a tapered truss can put a corner of its local box above every vertex.
+  const bounds = new Box3().setFromObject(scene, true)
   assert.ok(Math.abs(bounds.getSize(new Vector3()).y - spec.height) < 0.1)
   assert.ok(bounds.min.y >= -0.05, 'The assembly should clear the scene ground')
   let triangles = 0
@@ -2721,6 +2722,32 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(inspectionPoseForView(spec.id, 'mounts'), false)
     assertFramed('upper', false, roof)
     assertFramed('mounts', false, arms, scaffolding)
+    return
+  }
+  if (spec.id === 'starbase-crawler-crane') {
+    const boom = scene.getObjectByName('cc-boom')!
+    const mast = scene.getObjectByName('cc-derrick')!
+    assert.ok(Math.abs(boom.userData.span - 96) < .01)
+    assert.ok(Math.abs(mast.userData.span - 42) < .02)
+    assert.equal(scene.getObjectByName('cc-stands')!.children.length, 4)
+    assert.equal(scene.getObjectByName('cc-onboard-weights')!.children.length, 20)
+    assert.equal(inspectionPoseForView(spec.id, 'legs'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), true)
+    for (const part of ['cc-crawler-a', 'cc-crawler-02']) {
+      const runner = scene.getObjectByName(part)!
+      const links = runner.children.find(o => o.name.startsWith('cc-links'))!
+      assert.equal(links.children.length, 70)
+      assert.ok(links.visible)
+      assert.equal(opened.getObjectByName(part)?.children.find(o => o.name.startsWith('cc-links'))?.visible, false)
+      const belt = new Box3().setFromObject(links, true)
+      assert.ok(Math.abs(belt.min.y) < .002 && Math.abs(belt.max.y - 2.47) < .003)
+    }
+    for (const name of ['cc-ballast-yoke', 'cc-stands']) {
+      assert.ok(Math.abs(new Box3().setFromObject(scene.getObjectByName(name)!, true).min.y) < .001)
+    }
+    assertFramed('legs', false, scene.getObjectByName('cc-crawler-a')!)
+    const wheels = opened.getObjectByName('cc-crawler-a')!
+    assertFramed('fins', true, wheels.children.find(o => o.name.startsWith('cc-drive'))!)
     return
   }
   if (spec.id === 'starship-hls') {
