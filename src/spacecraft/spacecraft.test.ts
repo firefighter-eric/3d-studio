@@ -92,6 +92,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const loader = new GLTFLoader()
   const coatings: Record<string, Record<string, number[]>> = {
     'flight16-webcast-studio': { 'mcc-simulation': [2304, 1296], 'webcast-legends': [2048, 768] },
+    'starbase-raptor-gallery': {
+      'mcc-simulation': [2304, 1296], 'webcast-legends': [2048, 768], 'gallery-bells': [2304, 1920],
+    },
     'flight16-earth': {
       'earth-day': [4608, 2304], 'earth-city': [3072, 1536], 'earth-track': [2304, 1152], 'earth-cloud': [2048, 1024],
     },
@@ -2394,7 +2397,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('full', false, scene)
     if (control) {
       // Interior cutaways intentionally frame only the remaining part of the set.
-      const interior = spec.id === 'hawthorne-mission-control' || spec.id === 'flight16-webcast-studio'
+      const interior = ['hawthorne-mission-control', 'flight16-webcast-studio', 'starbase-raptor-gallery'].includes(spec.id)
       const visible = interior ? opened.getObjectByName(spec.id)!.children.filter(child => child.visible) : [opened]
       assertFramed('full', true, ...visible)
     }
@@ -3183,6 +3186,32 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       const eye = new Vector3(...shot.target).add(new Vector3(...shot.offset))
       eye.applyMatrix4(new Matrix4().makeRotationY(.45)).multiplyScalar(spec.height / 5.8)
       assert.ok(eye.z > 1 && eye.z < 4)
+    }
+    return
+  }
+  if (spec.id === 'starbase-raptor-gallery') {
+    assert.equal(scene.getObjectByName('air-anchor')?.userData.laptops, 2)
+    assert.ok(scene.getObjectByName('eg-glass-orb'))
+    assert.equal(opened.getObjectByName('eg-gallery')?.visible, false)
+    assert.equal(opened.getObjectByName('eg-presenters')?.visible, false)
+    assert.equal(inspectionPoseForView(spec.id, 'engines'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'upper'), false)
+    const deck = scene.getObjectByName('eg-platform')!.userData.plinthMetres
+    for (const n of [1, 2, 3]) {
+      const motor = scene.getObjectByName('eg-exhibit-' + n)!
+      const posed = opened.getObjectByName(motor.name)!
+      assert.equal(motor.userData.generation, n)
+      const live = new Box3().setFromObject(motor, true)
+      const line = new Box3().setFromObject(posed, true)
+      assert.ok(Math.abs(live.min.y - deck) < .001 && Math.abs(line.min.y) < .001)
+      assert.ok(Math.abs(posed.position.x - (n - 2) * 1.66) < .001 && Math.abs(posed.position.z) < .001)
+      assert.ok(Math.abs(posed.quaternion.w - 1) < 1e-5)
+      assert.equal(!!motor.getObjectByName('eg-loom-' + n), n !== 3)
+      if (n === 1) continue
+      const label = motor.getObjectByName('eg-reference-number-' + n)!
+      assert.equal(label.userData.referenceNumber, n === 2 ? '569' : '1')
+      assert.ok(Math.abs(label.position.z + .009) < .0001)
+      assert.ok(Math.abs(posed.getObjectByName(label.name)!.position.z) < .0001)
     }
     return
   }

@@ -1264,6 +1264,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 玻璃演播室 单人播报台 主持人 办公区 直播间 glass webcast studio anchor booth F16-Desk'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-raptor-gallery', kind: 'facility', name: '星基地猛禽展厅', english: 'STARSHIP FLIGHT 16 / RAPTOR GALLERY',
+    configuration: '星基地 · 第 16 飞双人连线', height: 4.371, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 13.95 × 13.82 × 4.37 m', equipment: '三代猛禽展品 · 双人台',
+    description: '斜置白色展台上的三代猛禽发动机。切换到并排视图，可比较外露管线、泵壳轮廓和喷管颜色。',
+    detail: '按回放双人机位和 SpaceX 发布的三代合影重建外观。展厅尺寸、斜撑、台面和管线背面为近似。并排视图的喷管编号取自这张合影，展厅实物编号未核实。屏幕为自绘示意。',
+    features: ['三代喷管', '管线与隔热包覆', '双人播报桌', '玻璃球摆件'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Raptor gallery Raptor 1 猛禽一代 Raptor 2 猛禽二代 猛禽三代 展厅 双人播报桌 玻璃球 演播厅 F16-Lobby'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

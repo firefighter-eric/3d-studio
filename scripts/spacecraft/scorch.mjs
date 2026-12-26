@@ -4,14 +4,14 @@
 import sharp from 'sharp'
 
 const clamp = x => Math.max(0, Math.min(1, x))
-function speck(x, y) {
+export function speck(x, y) {
   let k = Math.imul(x, 1501247) ^ Math.imul(y, 1043021)
   k = Math.imul(k ^ (k >>> 14), 1664525)
   return ((k ^ k >>> 16) >>> 0) / 2147483648 - 1
 }
 const ease = x => x*x*(3-2*x)
 const mix = (x, y, t) => x + (y-x)*t
-function field(x, y, n) {
+export function field(x, y, n) {
   const i = Math.floor(x), j = Math.floor(y)
   const a = ease(x-i), b = ease(y-j)
   const left = (i+n)%n, right = (left+1)%n
