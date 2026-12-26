@@ -25,7 +25,7 @@ export function frameProduct(camera: PerspectiveCamera, id: ProductId, view: Pro
   const quest = id === 'meta-quest-3'
   const upright = standingProduct(id)
   const [yaw, pitch] = {
-    hero: upright ? standingHero : quest ? [-31, -16] : car ? [49, 11] : [32, 16], front: [0, car ? 2.6 : 0], side: [90, car ? 1.75 : 0],
+    hero: upright ? standingHero : quest ? [-31, -16] : item.type === 'glasses' ? [27, 8] : car ? [49, 11] : [32, 16], front: [0, car ? 2.6 : 0], side: [90, car ? 1.75 : 0],
     rear: upright ? [149, 5] : quest ? [146, -26] : car ? [149, 6] : [146, 14], back: [180, car ? 4.9 : 0],
   }[view]
   const toward = new Vector3().setFromSphericalCoords(1, MathUtils.degToRad(90 - pitch), MathUtils.degToRad(yaw))

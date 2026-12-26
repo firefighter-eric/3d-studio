@@ -13,6 +13,14 @@
     "boundsMm": { "default": [59.1, 69.03, 28.49] },
     "landmarks": ["Nano front glass", "Vision Dock OLED", "Dock graphite", "Smoked Nano PC"]
   },
+  "osmo-360": {
+    "specs": "https://www.dji.com/360/specs",
+    "drawing": "https://dl.djicdn.com/downloads/Osmo_360/20250905/Osmo_360_User_Manual_v1.2_zh-cn.pdf#page=6",
+    "reference": "第一代机身 61 × 36.3 × 81 mm，2 英寸触屏。按产品图和手册第 6 页估计壳体曲率、镜片镀膜、仓盖与快拆槽深度，屏幕画面为自绘示意。",
+    "boundsMm": { "default": [61, 81, 36.3] },
+    "optics": 2,
+    "landmarks": ["Osmo 360 graphite", "Main objective", "Fixed lens rim", "Silver key print", "Paddle panorama", "Flush green indicator"]
+  },
   "360-2": {
     "specs": "https://www.dji.com/cn/360-2/specs",
     "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/360-2/20261118/Osmo_360_II_User_Manual_v1.2_zh-cn.pdf#page=6",
@@ -23,9 +31,16 @@
   "osmo-pocket-4p": {
     "specs": "https://www.dji.com/cn/osmo-pocket-4p/specs",
     "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-pocket-4p/UM/v1.02/OSMO_POCKET_4P_User_Manual_v1.0_zh-cn.pdf#page=7",
-    "reference": "官方标称 159.5 × 63.3 × 33.5 mm。此处云台朝前展开，横竖屏共用 2 英寸触屏。展开后的横向跨度、支臂角度和镜片内反射按产品图重建，屏幕画面为示意。",
-    "boundsMm": { "default": [49.18, 159.5, 63.3], "alternate": [49.18, 159.5, 63.3] },
-    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "Pocket dual aspect OLED"]
+    "reference": "官方标称 159.5 × 63.3 × 33.5 mm。云台朝向操作者，触屏为 2 英寸。横屏宽度计入显示器，竖屏宽度取两侧俯仰电机外缘。支臂角度、配合间隙和镜片内层按图估算，屏幕为自绘示意。",
+    "boundsMm": { "default": [52.98, 159.5, 63.3], "alternate": [49.69, 159.5, 63.3] },
+    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "60 mm coating", "Wide pupil", "Telephoto pupil", "Pocket dual aspect OLED", "Diagonal TPE"]
+  },
+  "osmo-pocket-4": {
+    "specs": "https://www.dji.com/cn/osmo-pocket-4/specs",
+    "drawing": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-pocket-4/UM/DJI_Osmo_Pocket_4_um_v1.2_zh-cn.pdf#page=6",
+    "reference": "官方标称 144.2 × 44.4 × 33.5 mm。镜头朝向操作者，横屏外廓包含旋出的 2 英寸触屏。镜窗曲率、支臂截面、散热槽及配合间隙按产品图估算，屏幕为自绘示意。",
+    "boundsMm": { "default": [53.24, 144.2, 44.4], "alternate": [36.1, 144.2, 44.4] },
+    "landmarks": ["Pocket graphite body", "Pocket motor finish", "Pocket AR optics", "Wide pupil", "Single camera mask", "Amber shutter", "Pocket dual aspect OLED"]
   },
   "mic-3": {
     "specs": "https://www.dji.com/mic-3/specs",
@@ -106,6 +121,29 @@
     "airframeMm": { "default": [280, 79, 233] },
     "optics": 2,
     "landmarks": ["Flip rolled guard", "Flip carbon ribs", "Flip camera hood", "Flip front visor", "Mode indicators", "Composite blade", "Main objective"]
+  },
+  "neo": {
+    "specs": "https://www.dji.com/cn/neo/specs",
+    "drawing": "https://store.dji.com/cn/product/dji-neo",
+    "reference": "标称长 130、宽 157、高 48.5 mm。按带桨保版本重建。桨保拱高、底部电池卡扣和云台间隙按照片估算。",
+    "boundsMm": { "default": [157, 48.5, 130] },
+    "airframeMm": { "default": [157, 48.5, 130] },
+    "optics": 3,
+    "landmarks": ["First generation guard", "Composite blade", "Main objective", "Curved sensor glass", "Moulded upper shell"]
+  },
+  "goggles-3": {
+    "specs": "https://www.dji.com/cn/goggles-3/specs",
+    "drawing": "https://store.dji.com/cn/product/dji-goggles-3",
+    "reference": "天线展开时标称 205 × 109 × 112 mm。展示含后置电池和完整头带，取瞳距 64 mm。头带弧长、面垫压缩量与屈光刻度按图估算。",
+    "boundsMm": { "default": [205, 112, 202.22] },
+    "landmarks": ["Faceted visor", "Facial interface", "Eyepiece glass", "Woven band"]
+  },
+  "romo-p": {
+    "specs": "https://www.romo.tech/cn/romo/specs",
+    "drawing": "https://store.dji.com/cn/product/dji-romo-p-water-tank-version",
+    "reference": "水箱版。主机 351 × 351 × 98 mm，基站 425 × 453 × 440 mm。外廓依标称，透明件内可见的风道、管线、仓体及底盘机构按图估算。",
+    "boundsMm": { "default": [425, 440, 453], "robot": [351, 98, 351], "station": [425, 440, 453] },
+    "landmarks": ["Clear polycarbonate", "Ceramic white", "ROMO satin plate"]
   },
   "neo-2": {
     "specs": "https://www.dji.com/cn/neo-2/specs",

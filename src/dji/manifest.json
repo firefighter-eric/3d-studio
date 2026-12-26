@@ -6,29 +6,62 @@
     "variants": {
       "default": {
         "file": "/models/dji/osmo-pocket-4p-default.glb",
-        "bytes": 1189876,
-        "triangles": 268316,
-        "meshes": 24,
-        "textures": 3,
+        "bytes": 1649180,
+        "triangles": 407252,
+        "meshes": 31,
+        "textures": 6,
         "dimensions": [
-          0.04918001592159271,
-          0.15950000286102295,
-          0.06329791434109211
+          0.05297937989234924,
+          0.1594996601343155,
+          0.06330294686418586
         ],
-        "sha256": "6e020217464cc0a4a848140927e125c864aa9178f3258a0b63f54be191651d5b"
+        "sha256": "fa4abc4a24e7dfa7a87fab87fe6796538598de89ec41400ed8119ed39c1c9a5d"
       },
       "alternate": {
         "file": "/models/dji/osmo-pocket-4p-alternate.glb",
-        "bytes": 1182396,
-        "triangles": 268316,
-        "meshes": 24,
-        "textures": 3,
+        "bytes": 1650520,
+        "triangles": 407252,
+        "meshes": 31,
+        "textures": 6,
         "dimensions": [
-          0.04918001592159271,
-          0.15950000286102295,
-          0.06329791434109211
+          0.04969092085957527,
+          0.1594996601343155,
+          0.06330294686418586
         ],
-        "sha256": "c6b190e3b333e58abc6416504af859c39c1ace9fc368b05b36fdd988b227cf75"
+        "sha256": "bbea6e6310a88bcabbff1be122de22a872ec1121eaae16daa115945126f88c84"
+      }
+    }
+  },
+  "dji-osmo-pocket-4": {
+    "quality": "reconstructed",
+    "units": "metres",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
+    "variants": {
+      "default": {
+        "file": "/models/dji/osmo-pocket-4-default.glb",
+        "bytes": 1591108,
+        "triangles": 377836,
+        "meshes": 32,
+        "textures": 4,
+        "dimensions": [
+          0.053240664303302765,
+          0.14419999718666077,
+          0.04439804330468178
+        ],
+        "sha256": "c9235c50e2ee44c52a923d5d90400e4df60ace7c4279b8ee38152715ad6d2e9f"
+      },
+      "alternate": {
+        "file": "/models/dji/osmo-pocket-4-alternate.glb",
+        "bytes": 1592536,
+        "triangles": 377836,
+        "meshes": 32,
+        "textures": 4,
+        "dimensions": [
+          0.03609955310821533,
+          0.14419999718666077,
+          0.04439804330468178
+        ],
+        "sha256": "b1d876cf558ec4c0387a9db5f26ed88b98cbda5e0e2501e20e4407474805096e"
       }
     }
   },
@@ -49,6 +82,26 @@
           0.03311176458373666
         ],
         "sha256": "126f6c8c8f633d8cd1d9ab04df1493da1ba42bbae14ac6b32e3ad0069cc2a740"
+      }
+    }
+  },
+  "dji-osmo-360": {
+    "quality": "reconstructed",
+    "units": "metres",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
+    "variants": {
+      "default": {
+        "file": "/models/dji/osmo-360-default.glb",
+        "bytes": 1379720,
+        "triangles": 357690,
+        "meshes": 17,
+        "textures": 3,
+        "dimensions": [
+          0.06100933812558651,
+          0.08100000023841858,
+          0.03629999980330467
+        ],
+        "sha256": "1b8a804a302a8a7520229588b73216a8956d696239f660f95d499925796e17bb"
       }
     }
   },
@@ -211,6 +264,92 @@
       }
     }
   },
+  "dji-neo": {
+    "quality": "reconstructed",
+    "units": "metres",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
+    "variants": {
+      "default": {
+        "file": "/models/dji/neo-default.glb",
+        "bytes": 1657092,
+        "triangles": 330950,
+        "meshes": 50,
+        "textures": 3,
+        "dimensions": [
+          0.15700000524520874,
+          0.0485001802444458,
+          0.13000084459781647
+        ],
+        "sha256": "a3e46b5b7bce2459aeed1b66d29456b42bc9c193802722f026d1fbeac5e77a13"
+      }
+    }
+  },
+  "dji-goggles-3": {
+    "quality": "reconstructed",
+    "units": "metres",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
+    "variants": {
+      "default": {
+        "file": "/models/dji/goggles-3-default.glb",
+        "bytes": 1604956,
+        "triangles": 305090,
+        "meshes": 32,
+        "textures": 3,
+        "dimensions": [
+          0.20499980449676514,
+          0.1120000034570694,
+          0.2022155001759529
+        ],
+        "sha256": "6916df187f97ab175c13d915384a1f51d85ff2b42b865f8287831fe30f99f132"
+      }
+    }
+  },
+  "dji-romo-p": {
+    "quality": "reconstructed",
+    "units": "metres",
+    "dimensionAccuracy": "photo reconstruction with dimensional references",
+    "variants": {
+      "default": {
+        "file": "/models/dji/romo-p-default.glb",
+        "bytes": 2806380,
+        "triangles": 534592,
+        "meshes": 58,
+        "textures": 2,
+        "dimensions": [
+          0.42500025033950806,
+          0.4400000274181366,
+          0.453000009059906
+        ],
+        "sha256": "fdef466fd6bed48d99608e4d59ff5a9e7091e6b4a0be226c4ba209fe6dc0ea84"
+      },
+      "robot": {
+        "file": "/models/dji/romo-p-robot.glb",
+        "bytes": 1827520,
+        "triangles": 319180,
+        "meshes": 44,
+        "textures": 2,
+        "dimensions": [
+          0.35100001096725464,
+          0.09799832850694656,
+          0.35100042819976807
+        ],
+        "sha256": "e526a047423eb0ef3c33d32cdc1a13ec4156559630cc013476aa36413fc41f19"
+      },
+      "station": {
+        "file": "/models/dji/romo-p-station.glb",
+        "bytes": 1094108,
+        "triangles": 215412,
+        "meshes": 14,
+        "textures": 1,
+        "dimensions": [
+          0.42500025033950806,
+          0.4400000274181366,
+          0.453000009059906
+        ],
+        "sha256": "8e82255363d6f82d96641b5aea95b8d6bcac118bb518be2c51a0ddfc9d7fe0d7"
+      }
+    }
+  },
   "dji-neo-2": {
     "quality": "reconstructed",
     "units": "metres",
@@ -218,16 +357,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/neo-2-default.glb",
-        "bytes": 2475828,
-        "triangles": 528498,
-        "meshes": 27,
+        "bytes": 2748356,
+        "triangles": 581182,
+        "meshes": 61,
         "textures": 3,
         "dimensions": [
           0.17100000381469727,
           0.040998589247465134,
           0.14699144661426544
         ],
-        "sha256": "b51adacfba2ace56d3f4a2d78af0b47a45fc04c592773652745e30af44ec287b"
+        "sha256": "a70dec0991cf35bc3d6efbd3d2fd15f37ed361b3f266f8dd6d7986f76be84941"
       }
     }
   },

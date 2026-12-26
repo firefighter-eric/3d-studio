@@ -3,6 +3,7 @@ import { assetById, baseInstances, scenes } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { WorldCanvas } from '../components/StudioCanvas'
 import { ModelLink } from '../components/Interface'
+import { TriangleCount } from '../components/TriangleCount'
 import { libraryModelById } from '../data/model-library'
 
 export function SceneLibrary({ additions, enter, goModels }: { additions: SceneInstance[]; enter: () => void; goModels: () => void }) {
@@ -14,7 +15,11 @@ export function SceneLibrary({ additions, enter, goModels }: { additions: SceneI
       <div className="hero-bottom"><span className="quiet-status"><span className="status-dot" />可以自由探索的三维空间</span><span className="subtle-note">由模型库中的素材组合而成</span></div>
     </section>
     <div className="section-heading"><h2>这个世界的组成</h2><button className="text-link" onClick={goModels}>前往模型库<ArrowUpRight size={16} /></button></div>
-    <div className="asset-reference-row">{scene.assetIds.map(id => <div key={id}><Layers size={20} /><span>{assetById[id].name}</span><small>{baseInstances.filter(instance => instance.assetId === id).length + additions.filter(instance => instance.assetId === id).length} 个实例</small></div>)}</div>
+    <div className="asset-reference-row">{scene.assetIds.map(id => <div key={id}>
+      <Layers size={20} /><span>{assetById[id].name}</span>
+      <small>{baseInstances.filter(instance => instance.assetId === id).length + additions.filter(instance => instance.assetId === id).length} 个实例</small>
+      <TriangleCount count={libraryModelById[id].triangles} />
+    </div>)}</div>
     <div className="editorial-note"><h3>一个模型，无限种组合。</h3><p>在模型页选择素材，就能把它们加入发射基地。<br />你的新增布局会保留在当前浏览器。</p></div>
   </>
 }

@@ -3,6 +3,10 @@ import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Plus, Trash2, U
 import { assetById, baseInstances, MAX_ADDITIONS } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { ModelCanvas, WorldCanvas } from '../components/StudioCanvas'
+import type { VRViewer } from '../components/ModelStage'
+import { ModelViewer } from '../components/ModelViewer'
+import type { ModelView } from '../data/navigation'
+import { TriangleCount } from '../components/TriangleCount'
 import type { PhoneView, ViewActions } from '../components/StudioCanvas'
 import { BackButton, InteractionHint, ModelSearch, SelectionButton, ViewToolbar } from '../components/Interface'
 import { isCarId,carSpec } from '../racing/cars'
@@ -16,7 +20,7 @@ import { AppleDetails } from '../apple/AppleDetails'
 import { isGeForceProductId, isNvidiaProductId, nvidiaProduct } from '../nvidia/specs'
 import { ProductDetails } from '../collection/Collection'
 import { findProduct, isProduct, modelPath } from '../collection/products'
-import { compatibleLenses, type LensId } from '../collection/optics'
+import { compatibleLenses } from '../collection/optics'
 import { productViews, type ProductView } from '../collection/views'
 import { isTesla } from '../tesla/products'
 import { highlandViews, type HighlandView } from '../tesla/highland-views'
@@ -30,8 +34,20 @@ import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById, MODEL_BRANDS, MO
 
 const phoneViews: ReadonlyArray<readonly [PhoneView, string]> = [['pair', '双机全貌'], ['reverse', '另一侧'], ['camera', '相机特写']]
 
-export function ModelWorkspace({ id, selected, toggleSelection, back, play, add }: { id: AssetId; selected: boolean; toggleSelection: () => void; back: () => void; play: () => void; add: () => void }) {
+interface ModelWorkspaceProps {
+  id: AssetId
+  modelView: ModelView
+  updateModelView: (changes: ModelView) => void
+  selected: boolean
+  toggleSelection: () => void
+  back: () => void
+  play: () => void
+  add: () => void
+}
+
+export function ModelWorkspace({ id, modelView, updateModelView, selected, toggleSelection, back, play, add }: ModelWorkspaceProps) {
   const asset = libraryModelById[id], actions = useRef<ViewActions>(null)
+  const [vr, setVR] = useState<VRViewer | null>(null)
   const car = isCarId(id) ? carSpec(id) : null
   const spacecraft = isSpacecraftId(id) ? spacecraftSpec(id) : null
   const apple = isAppleProductId(id) ? appleProduct(id) : null
@@ -41,22 +57,25 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
   const control = spacecraft && inspectionControl(spacecraft.id)
   const modelInfo = isSpacecraftId(id) ? spacecraftManifest[id] : null
   const [autoRotate, setAutoRotate] = useState(false), [separated, setSeparated] = useState(false)
-  const [view, setView] = useState<SpacecraftView>('full'), [variant, setVariant] = useState('default')
+  const [view, setView] = useState<SpacecraftView>('full')
   const [productView, setProductView] = useState<ProductView>('hero')
-  const [selectedLens, setLens] = useState<LensId>()
+  const { variant = 'default', lens } = modelView
   const lenses = isProduct(id) ? compatibleLenses(id) : []
-  const lens = selectedLens && lenses.includes(selectedLens) ? selectedLens : undefined
   const [highlandView, setHighlandView] = useState<HighlandView>('front')
   const [phoneView, setPhoneView] = useState<PhoneView>('pair')
   const djiStudy = dji && djiReference(dji.slug)
   const djiInfo = dji ? djiFile(dji.id, variant) : null
   const download = djiInfo?.file ?? asset.download
+  const triangles = (djiInfo?.triangles ?? asset.triangles) + (lens ? libraryModelById[lens].triangles : 0)
   return <>
     <div className="workspace-heading"><BackButton onClick={back}>返回模型库</BackButton><span>{MODEL_BRANDS[asset.brand]} / {MODEL_TYPES[asset.type]}</span></div>
     <section className="workspace-layout model-workspace">
-      <div className="workspace-canvas">
-        {dji ? <DjiCanvas key={`${id}-${variant}`} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} /> : <ModelCanvas key={id} id={id} ref={actions} autoRotate={autoRotate} separated={separated} view={view} productView={productView} lens={lens} highlandView={highlandView} phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}
-        <div className="canvas-label"><Box size={15} />{asset.name}</div>
+      <ModelViewer id={id} name={asset.name} triangles={triangles} view={modelView} update={updateModelView} vr={vr}
+        canvas={dji
+          ? <DjiCanvas key={variant} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} onVRReady={setVR} />
+          : <ModelCanvas id={id} ref={actions} solo={modelView.solo} autoRotate={autoRotate} separated={separated} view={view}
+              productView={productView} lens={lens} highlandView={highlandView} onVRReady={setVR}
+              phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}>
         {isProduct(id) && <div className="model-view-options" role="group" aria-label="产品观察位置">
           {(Object.keys(productViews) as ProductView[]).map(key =>
             <button key={key} aria-pressed={productView === key} onClick={() => {
@@ -80,18 +99,22 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
           setView(value)
         }}>{label}</button>)}</div>}
         {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}
-        {dji && dji.variants.length > 1 && <div className="model-view-options" role="group" aria-label="产品模型构型">{dji.variants.map(item => <button key={item.key} aria-pressed={item.key === variant} onClick={() => { setVariant(item.key); setAutoRotate(false) }}>{item.label}</button>)}</div>}
+        {dji && dji.variants.length > 1 && <div className="model-view-options" role="group" aria-label="产品模型构型">{dji.variants.map(item => <button key={item.key} aria-pressed={item.key === variant} onClick={() => { updateModelView({ variant: item.key }); setAutoRotate(false) }}>{item.label}</button>)}</div>}
         <ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} />
         <div className="workspace-hint"><InteractionHint pan={!!(isProduct(id) || isTesla(id) || dji || spacecraft || consoleItem || id === 'nvidia-b300-sxm' || (nvidia && isGeForceProductId(nvidia.id)))} /></div>
-      </div>
+      </ModelViewer>
       <aside className="workspace-sidebar">
         <div className="sidebar-title"><span className="catalog-id">{MODEL_BRANDS[asset.brand]} · {MODEL_TYPES[asset.type]}</span><h1>{asset.name}</h1><p>{asset.description}</p></div>
-        <div className="model-detail-source"><span className={`model-source ${asset.source}`}>{MODEL_SOURCES[asset.source]}</span><span>{download ? 'GLB · 可下载' : '实时三维模型'}</span></div>
+        <div className="model-detail-source">
+          <span className={`model-source ${asset.source}`}>{MODEL_SOURCES[asset.source]}</span>
+          <span>{download ? 'GLB' : '实时生成'}</span>
+          <span aria-live="polite" aria-atomic="true"><TriangleCount count={triangles} combined={!!lens} /></span>
+        </div>
         {lenses.length > 0 && <div className="lens-picker" role="group" aria-label="镜头试装">
           <span>镜头试装</span>
-          <button type="button" aria-pressed={!lens} onClick={() => { setLens(undefined); setAutoRotate(false) }}>仅机身</button>
+          <button type="button" aria-pressed={!lens} onClick={() => { updateModelView({ lens: undefined }); setAutoRotate(false) }}>仅机身</button>
           {lenses.map(key => <button type="button" key={key} aria-pressed={key === lens}
-            onClick={() => { setLens(key); setAutoRotate(false) }}>{findProduct(key).name}</button>)}
+            onClick={() => { updateModelView({ lens: key }); setAutoRotate(false) }}>{findProduct(key).name}</button>)}
           {lens && <a href={`#models/${lens}`}>查看镜头详情<ArrowUpRight size={13} /></a>}
         </div>}
         <div className="model-actions">
@@ -111,13 +134,12 @@ export function ModelWorkspace({ id, selected, toggleSelection, back, play, add 
             {'solar' in spacecraft
               ? <div><dt>太阳翼</dt><dd>{spacecraft.solar}</dd></div>
               : <div><dt>发动机</dt><dd>{spacecraft.engines}</dd></div>}
-            <div><dt>三角面</dt><dd>{modelInfo!.triangles.toLocaleString()}</dd></div>
             <div><dt>模型文件</dt><dd>GLB · {(modelInfo!.bytes / 1048576).toFixed(2)} MiB · 米制</dd></div>
           </dl>
           {control && <button className="button secondary full-width separation-button" aria-pressed={separated} onClick={() => { setSeparated(!separated); setView(!separated && spacecraft.id === 'starlink-darksat' ? 'coupling' : control.view); setAutoRotate(false) }}><Layers size={17} />{separated ? control.close : control.open}<span>{separated ? 'ON' : 'OFF'}</span></button>}
         </> : dji ? <>
           <div className="spacecraft-features">{dji.features.map(feature => <span key={feature}>{feature}</span>)}</div>
-          <dl className="model-details"><div><dt>当前构型</dt><dd>{dji.variants.find(item => item.key === variant)?.label}</dd></div><div><dt>三角面</dt><dd>{Math.round(djiInfo!.triangles).toLocaleString()}</dd></div><div><dt>模型文件</dt><dd>GLB · {(djiInfo!.bytes / 1048576).toFixed(2)} MB</dd></div><div><dt>使用方式</dt><dd>环绕查看 · 场景组合</dd></div></dl>
+          <dl className="model-details"><div><dt>当前构型</dt><dd>{dji.variants.find(item => item.key === variant)?.label}</dd></div><div><dt>模型文件</dt><dd>GLB · {(djiInfo!.bytes / 1048576).toFixed(2)} MB</dd></div><div><dt>使用方式</dt><dd>环绕查看 · 场景组合</dd></div></dl>
         </> : isProduct(id) ? <ProductDetails id={id} /> : isTesla(id) ? <TeslaDetails id={id} /> : apple ? <AppleDetails id={apple.id} /> : nvidia ? <NvidiaDetails id={nvidia.id} /> : consoleItem ? <ConsoleDetails id={consoleItem.id} /> : <dl className="model-details"><div><dt>创作方式</dt><dd>{car ? '程序化建模 · GLB' : '原创设计'}</dd></div><div><dt>使用方式</dt><dd>查看 · 场景组合{id === 'rocket' || id === 'basalt' || car ? ' · 游戏' : ''}</dd></div></dl>}
         {id === 'starship' && <a className="button secondary full-width" href="#animations/starship-recovery">观看发射与回收<ArrowRight size={17} /></a>}
         {id === 'falcon-heavy' && <a className="button secondary full-width" href="#animations/falcon-heavy-recovery">观看双助推器回收<ArrowRight size={17} /></a>}
@@ -143,7 +165,7 @@ function SceneAssetPicker({ selected, toggleSelection, addSelected, full }: { se
         <span className="scene-asset-thumb" aria-hidden="true">
           {model.preview ? <img src={model.preview} alt="" width="40" height="34" loading="lazy" /> : <Box size={17} />}
         </span>
-        <span className="scene-asset-name"><strong>{model.name}</strong><small>{MODEL_BRANDS[model.brand]} · {MODEL_TYPES[model.type]}</small></span>
+        <span className="scene-asset-name"><strong>{model.name}</strong><small>{MODEL_BRANDS[model.brand]} · {MODEL_TYPES[model.type]}</small><TriangleCount count={model.triangles} /></span>
         <span className="checkbox-mark" aria-hidden="true">{selected.includes(model.id) && <Check size={13} />}</span>
       </button>)}
       {!results.length && <p className="scene-asset-empty">没有找到匹配的模型。</p>}
@@ -168,7 +190,10 @@ export function SceneWorkspace({ additions, selected, toggleSelection, addSelect
         <SceneAssetPicker selected={selected} toggleSelection={toggleSelection} addSelected={addSelected} full={full} />
         <p className="sidebar-footnote">新素材会依次排列在基地前方。最多新增 {MAX_ADDITIONS} 个实例，布局自动保存在本机。</p>
         <div className="scene-added-heading"><span>本次新增</span><strong>{additions.length} / {MAX_ADDITIONS}</strong></div>
-        {additions.length > 0 ? <><ul className="added-list">{additions.map((instance, i) => <li key={instance.id}><span>{assetById[instance.assetId].name}</span><small>{String(i + 1).padStart(2, '0')}</small></li>)}</ul><div className="scene-edit-actions"><button onClick={undo}><Undo2 size={15} />撤销上一个</button><button onClick={clear}><Trash2 size={15} />清空新增</button></div></> : <p className="empty-note">还没有新增模型。</p>}
+        {additions.length > 0 ? <><ul className="added-list">{additions.map((instance, i) => <li key={instance.id}>
+          <span>{assetById[instance.assetId].name}</span><small>{String(i + 1).padStart(2, '0')}</small>
+          <TriangleCount count={libraryModelById[instance.assetId].triangles} />
+        </li>)}</ul><div className="scene-edit-actions"><button onClick={undo}><Undo2 size={15} />撤销上一个</button><button onClick={clear}><Trash2 size={15} />清空新增</button></div></> : <p className="empty-note">还没有新增模型。</p>}
         <button className="text-link" onClick={goModels}>浏览全部模型<ArrowUpRight size={15} /></button>
       </aside>
     </section>

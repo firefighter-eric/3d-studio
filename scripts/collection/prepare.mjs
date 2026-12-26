@@ -78,6 +78,7 @@ if (action === 'archive') {
   if (product.type === 'lens') await lensCoating(dir, product.brand)
   const shared = product.type === 'car' ? ['automotive'] : product.type === 'lens' ? ['camera','lens'] : optics ? ['camera'] : product.type === 'console' ? ['handheld'] : []
   if (product.type === 'robot') shared.push('robot')
+  if (product.type === 'glasses') shared.push('../dji/mechanisms')
   if ('meshSource' in product) {
     execFileSync('python3',['scripts/collection/unitree-source.py', id], {stdio:['ignore', 'ignore', 'inherit']})
     shared.push('unitree')

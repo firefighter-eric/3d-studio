@@ -58,8 +58,14 @@ for (const product of selected) {
       const root = document.getRoot()
       if (root.listScenes().length !== 1 || root.listScenes()[0].getName().replace(/\.\d{3}$/, '') !== product.name + ' | ' + variant.key)
         throw new Error('Unexpected Blender scene in ' + path)
-      if (root.listNodes().some(n => !n.getMesh())) throw new Error('Unexpected non-mesh in ' + path)
-      for (const material of root.listMaterials()) material.setName(material.getName().replace(/\.\d{3}$/, ''))
+      // Retain named motion axes. join() batches only siblings at each level.
+      for (const node of root.listNodes()) {
+        if (node.getMesh()) continue
+        const name = node.getName().replace(/\.\d{3,}$/, '')
+        if (!name.startsWith('axis-') || !node.listChildren().length) throw new Error('Unexpected non-mesh in ' + path)
+        node.setName(name)
+      }
+      for (const material of root.listMaterials()) material.setName(material.getName().replace(/\.\d{3,}$/, ''))
       // Editable labels and moulded details stay separate in the Blender master.
       // Batch them for the viewer and construct MikkTSpace after triangulation.
       await document.transform(dedup(), join(), prune())

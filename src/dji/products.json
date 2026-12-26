@@ -27,6 +27,33 @@
     ]
   },
   {
+    "id": "dji-osmo-pocket-4",
+    "slug": "osmo-pocket-4",
+    "name": "Osmo Pocket 4",
+    "category": "Osmo 相机",
+    "family": "pocket",
+    "quality": "reconstructed",
+    "description": "一英寸口袋云台相机，单颗广角镜头置于紧凑的双侧俯仰支架中。",
+    "features": [
+      "一英寸广角单摄",
+      "横竖旋转屏",
+      "五维摇杆"
+    ],
+    "source": "https://www.dji.com/cn/osmo-pocket-4",
+    "referenceImage": "https://www-cdn.djiits.com/cms/uploads/42b4cb390dbe2ae054d61255e0133bbb.png",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "横屏"
+      },
+      {
+        "key": "alternate",
+        "label": "竖屏"
+      }
+    ]
+  },
+  {
     "id": "dji-osmo-action-6",
     "slug": "osmo-action-6",
     "name": "Osmo Action 6",
@@ -50,9 +77,34 @@
     ]
   },
   {
+    "id": "dji-osmo-360",
+    "slug": "osmo-360",
+    "name": "Osmo 360",
+    "aliases": ["初代 Osmo 360", "Osmo 360 一代", "Osmo 360 第一代"],
+    "category": "Osmo 相机",
+    "family": "panorama",
+    "quality": "reconstructed",
+    "description": "初代全景相机，双面鱼眼镜头配平滑镜圈，背板上有细条状态灯。",
+    "features": [
+      "2 英寸触屏",
+      "双侧快拆槽与四个充电触点",
+      "1/4″-20 螺纹孔"
+    ],
+    "source": "https://www.dji.com/cn/360",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/ce27b29e85d2c32cc4710cf353e736c2@ultra.webp",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "外观展示"
+      }
+    ]
+  },
+  {
     "id": "dji-360-2",
     "slug": "360-2",
     "name": "Osmo 360 II",
+    "aliases": ["Osmo 360 二代", "Osmo 360 第二代", "Osmo 360 2"],
     "category": "Osmo 相机",
     "family": "panorama",
     "quality": "reconstructed",
@@ -196,6 +248,83 @@
       {
         "key": "default",
         "label": "外观展示"
+      }
+    ]
+  },
+  {
+    "id": "dji-neo",
+    "slug": "neo",
+    "name": "DJI Neo",
+    "category": "无人机",
+    "family": "guarded",
+    "quality": "reconstructed",
+    "description": "初代掌上跟拍机。白色机壳、单环桨保和开放式单轴云台，底部可见视觉与红外模组。",
+    "features": [
+      "Neo 1",
+      "三叶螺旋桨",
+      "单轴云台"
+    ],
+    "source": "https://www.dji.com/cn/neo",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/09cfafb5de4ee360376db4a53fd57f29@ultra.jpg",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "外观展示"
+      }
+    ]
+  },
+  {
+    "id": "dji-goggles-3",
+    "slug": "goggles-3",
+    "name": "DJI Goggles 3",
+    "category": "飞行眼镜",
+    "family": "goggles",
+    "quality": "reconstructed",
+    "description": "DJI 飞行眼镜 3。展开式双天线、前方双目摄像头和带调节轮的后置电池头带。",
+    "features": [
+      "FPV 眼镜",
+      "双目镜片",
+      "可调屈光度"
+    ],
+    "source": "https://www.dji.com/cn/goggles-3",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/photo/image/54baef3cea33948bf9c408da8b2b7c43@large.jpg",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "外观展示"
+      }
+    ]
+  },
+  {
+    "id": "dji-romo-p",
+    "slug": "romo-p",
+    "name": "DJI ROMO P",
+    "category": "扫地机器人",
+    "family": "vacuum",
+    "quality": "reconstructed",
+    "description": "透明水箱版扫拖机器人。可单独查看机器人底部的双滚刷和双拖布，或透过基站外壳观察风道与集尘仓。",
+    "features": [
+      "扫地机",
+      "清洁机器人",
+      "透明基站"
+    ],
+    "source": "https://www.romo.tech/cn/romo",
+    "referenceImage": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/dd84066a06420ee796c7bd52b89df978@ultra.webp",
+    "sourceScale": 1,
+    "variants": [
+      {
+        "key": "default",
+        "label": "入站"
+      },
+      {
+        "key": "robot",
+        "label": "单机"
+      },
+      {
+        "key": "station",
+        "label": "基站"
       }
     ]
   },

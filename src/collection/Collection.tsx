@@ -16,7 +16,6 @@ export function ProductDetails({ id }: { id: ProductId }) {
     <dl className="model-details">
       <div><dt>参考版本</dt><dd>{item.edition}</dd></div>
       <div><dt>{item.dimensionLabel}</dt><dd>{item.dimension}</dd></div>
-      <div><dt>三角面</dt><dd>{info.triangles.toLocaleString()}</dd></div>
       <div><dt>模型文件</dt><dd>GLB · {(info.bytes / 1048576).toFixed(2)} MiB</dd></div>
     </dl>
     <p className="sidebar-footnote">{item.note} 下载文件采用米制，场景中按展示比例缩放。

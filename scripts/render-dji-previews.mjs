@@ -25,7 +25,9 @@ await mkdir(outDir, { recursive: true })
 
 const angles = {
   'osmo-pocket-4p': { azimuth: 28, elevation: 14, fill: 0.84, exposure: 0.40 },
+  'osmo-pocket-4': { azimuth: 24, elevation: 10, fill: 0.84, exposure: 0.44 },
   'osmo-action-6': { azimuth: 26, elevation: 16, fill: 0.80, exposure: 0.42 },
+  'osmo-360': { azimuth: 31, elevation: -9, fill: 0.82, exposure: 0.35 },
   '360-2': { azimuth: 26, elevation: 15, fill: 0.82, exposure: 0.42 },
   'nano': { azimuth: 24, elevation: 15, fill: 0.80, exposure: 0.42 },
   'mic-3': { azimuth: 28, elevation: 24, fill: 0.80, exposure: 0.35 },
@@ -35,6 +37,9 @@ const angles = {
   'mini-5-pro': { azimuth: 32, elevation: 24, fill: 0.82, exposure: 0.25 },
   'lito-x1': { azimuth: 32, elevation: 24, fill: 0.82, exposure: 0.25 },
   'flip': { azimuth: 32, elevation: 28, fill: 0.82, exposure: 0.25 },
+  'neo': { azimuth: 26, elevation: 29, fill: 0.84, exposure: 0.12 },
+  'goggles-3': { azimuth: 34, elevation: 18, fill: 0.85, exposure: 0.4 },
+  'romo-p': { azimuth: 24, elevation: 18, fill: 0.91, exposure: 0.05 },
   'neo-2': { azimuth: 32, elevation: 28, fill: 0.82, exposure: 0.25 },
   'avata-360': { azimuth: 32, elevation: 26, fill: 0.82, exposure: 0.35 },
   'ronin-4d': { azimuth: 34, elevation: 16, fill: 0.82, exposure: 0.40 },

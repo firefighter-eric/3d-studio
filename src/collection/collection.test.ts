@@ -111,6 +111,17 @@ for (const p of products) test(p.id + ' preserves scale, material landmarks and 
     assert.ok(Math.abs(actual * 1000 - mm) < Math.max(.32, mm * .001), p.id + ' axis ' + i + ' measured ' + actual * 1000)
   }
   const draws = root.listNodes().flatMap(n => n.getMesh()?.listPrimitives() ?? [])
+  if (p.id === 'meta-ray-ban-wayfarer-gen-2') {
+    for (const side of ['left', 'right']) {
+      const hinge = root.listNodes().find(n => n.getName() === 'axis-temple-' + side)
+      assert.ok(hinge && hinge.listChildren().length > 0)
+      assert.ok(Math.abs(hinge.getTranslation()[0]*1000 - (side === 'left' ? -66.71 : 66.71)) < .05)
+    }
+    const lens = root.listMaterials().find(m => m.getName() === 'G-15 green')
+    assert.equal(lens?.getAlphaMode(), 'BLEND')
+    const green = lens!.getBaseColorFactor()
+    assert.ok(green[1] > green[0] && green[1] > green[2] && green[3] < 1)
+  }
   if (p.id === 'unitree-go2') {
     // The calf and foot assets contain overlapping soles. Only the dedicated
     // foot mesh should survive, once per leg, touching the display floor.

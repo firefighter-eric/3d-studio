@@ -425,6 +425,30 @@ test('AirPods Max is a reconstruction and keeps the official AirPods entry separ
   assert.deepEqual(search('AirPods Pro 3').map(m => [m.id, m.source]), [['apple-airpods-pro', 'official']])
 })
 
+test('Osmo 360 generations have distinct views and downloads, separate from Avata 360', () => {
+  const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query })
+  const cameras = search('大疆 Osmo 360')
+  assert.deepEqual(cameras.map(m => m.id).sort(), ['dji-360-2', 'dji-osmo-360'])
+  assert.ok(cameras.every(m => m.brand === 'dji' && m.type === 'camera' && m.source === 'reconstructed'))
+  assert.equal(new Set(cameras.map(m => m.download)).size, 2)
+  assert.equal(new Set(cameras.map(m => m.preview)).size, 2)
+  for (const query of ['初代 Osmo 360', 'Osmo360 第一代', 'Osmo 360 一代']) {
+    assert.deepEqual(search(query).map(m => m.id), ['dji-osmo-360'])
+  }
+  for (const query of ['Osmo 360 II', 'Osmo360 二代', 'Osmo 360 第二代', 'Osmo 360 2']) {
+    assert.deepEqual(search(query).map(m => m.id), ['dji-360-2'])
+  }
+})
+
+test('selected models include both Neo generations, ROMO P and two kinds of eyewear', () => {
+  const search = (query: string) => filterModels({ ...DEFAULT_MODEL_FILTERS, query }).map(m => m.id)
+  for (const query of ['Neo1', '初代 Neo']) assert.ok(search(query).includes('dji-neo'))
+  assert.ok(search('Neo 2').includes('dji-neo-2'))
+  assert.ok(search('大疆 扫地机').includes('dji-romo-p'))
+  assert.ok(search('飞行眼镜 3').includes('dji-goggles-3'))
+  for (const query of ['雷朋', 'Ray-Ban Meta', 'AI眼镜', 'RW4012']) assert.ok(search(query).includes('meta-ray-ban-wayfarer-gen-2'), query)
+})
+
 test('Quest aliases resolve to the Meta headset independently of Apple headsets', () => {
   for (const query of ['Quest 3', 'MetaQuest3', 'Oculus', '脸书']) {
     const matches = filterModels({ ...DEFAULT_MODEL_FILTERS, type: 'headset', query })

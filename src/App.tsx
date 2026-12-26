@@ -4,8 +4,8 @@ import { createInstances, MAX_ADDITIONS, readAdditions, saveAdditions } from './
 import type { AssetId, SceneInstance } from './data/catalog'
 import { PageHeading } from './components/Interface'
 import { DrawerButton, StudioNavigation } from './components/StudioNavigation'
-import { pageTitle, readRoute, sections, sectionUnits, tabLabels } from './data/navigation'
-import type { Tab } from './data/navigation'
+import { modelViewHash, pageTitle, readRoute, sections, sectionUnits, tabLabels } from './data/navigation'
+import type { ModelView, Tab } from './data/navigation'
 import { ModelLibrary } from './pages/ModelLibrary'
 import { modelLibraryHash, readModelFilters } from './data/model-library'
 import type { ModelLibraryState } from './data/model-library'
@@ -25,6 +25,7 @@ export default function App() {
   const drawer = useRef<HTMLDialogElement>(null)
   const pane = useRef<HTMLDivElement>(null)
   const modelScroll = useRef(0), lastViewedModel = useRef<AssetId | undefined>(undefined)
+  const detailScroll = useRef<{ id: string; top: number } | null>(null)
   const [raceCar,setRaceCar]=useState<CarId|undefined>()
   const [additions, setAdditions] = useState<SceneInstance[]>(readAdditions), [toast, setToast] = useState('')
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -42,8 +43,11 @@ export default function App() {
   }, [])
   const inLibrary = route.tab === 'models' && !route.detail
   useLayoutEffect(() => {
-    if (pane.current) pane.current.scrollTop = inLibrary ? modelScroll.current : 0
-  }, [route, inLibrary])
+    const saved = detailScroll.current
+    const returning = saved && saved.id === route.detail && !route.modelView?.solo
+    if (pane.current) pane.current.scrollTop = inLibrary ? modelScroll.current : returning ? saved.top : 0
+    if (!route.modelView?.solo || saved?.id !== route.detail) detailScroll.current = null
+  }, [route.tab, route.detail, route.modelView?.solo, inLibrary])
   useEffect(() => {
     if (route.detail && (route.tab === 'games' || route.tab === 'animations')) return
     // Give native scrolling a target until the user focuses a specific control.
@@ -76,6 +80,14 @@ export default function App() {
       if (pane.current) pane.current.scrollTop = 0
     }
   }
+  const updateModelView = (changes: ModelView) => {
+    // A delayed fullscreenchange must never replace a navigation to another page.
+    if (!route.detail || readRoute(location.hash).detail !== route.detail) return
+    if (changes.solo && !route.modelView?.solo) detailScroll.current = { id: route.detail, top: pane.current?.scrollTop ?? 0 }
+    const hash = modelViewHash(route.detail as AssetId, { ...route.modelView, ...changes })
+    history.replaceState(history.state, '', hash)
+    setRoute(readRoute(hash))
+  }
   const notify = (message: string) => { if (toastTimer.current) clearTimeout(toastTimer.current); setToast(message); toastTimer.current = setTimeout(() => setToast(''), 3800) }
   const toggleSelection = (id: AssetId) => setSelected(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])
   const addAssets = (ids = selected) => {
@@ -86,7 +98,7 @@ export default function App() {
   const play = () => navigate('games', 'starflight'), viewModel = (id: AssetId) => { lastViewedModel.current = id; navigate('models', id) }
   const playRace = (car?:CarId)=>{setRaceCar(car);navigate('games','azure-circuit')}
   const menuButton = <DrawerButton drawer={drawer} />
-  return <div className={`app-shell ${route.tab === 'games' && route.detail ? route.detail==='azure-circuit'?'racing-route':'combat-route' : ''}`}>
+  return <div data-solo={route.modelView?.solo} className={`app-shell ${route.tab === 'games' && route.detail ? route.detail==='azure-circuit'?'racing-route':'combat-route' : ''}`}>
     <a href="#main-content" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>跳到主要内容</a>
     <StudioNavigation route={route} navigate={navigate} filters={modelFilters} updateFilters={updateModelFilters} drawer={drawer} />
     <div className="studio-pane" ref={pane} onScroll={event => {
@@ -98,7 +110,9 @@ export default function App() {
         )}
         {route.tab === 'models' && !route.detail && <ModelLibrary menuButton={menuButton} selected={selected} toggleSelection={toggleSelection} viewModel={viewModel} addSelected={() => addAssets()} filters={modelFilters} updateFilters={updateModelFilters} restoreFocus={lastViewedModel.current} />}
         <Suspense fallback={<p className="route-loading" role="status"><span />正在加载模块…</p>}>
-          {route.tab === 'models' && route.detail && <ModelWorkspace key={route.detail} id={route.detail as AssetId} selected={selected.includes(route.detail as AssetId)} toggleSelection={() => toggleSelection(route.detail as AssetId)} back={() => navigate('models')} play={()=>isCarId(route.detail!)?playRace(route.detail! as CarId):play()} add={() => addAssets([route.detail as AssetId])} />}
+          {route.tab === 'models' && route.detail && <ModelWorkspace key={route.detail} id={route.detail as AssetId}
+            modelView={route.modelView ?? {}} updateModelView={updateModelView}
+            selected={selected.includes(route.detail as AssetId)} toggleSelection={() => toggleSelection(route.detail as AssetId)} back={() => navigate('models')} play={()=>isCarId(route.detail!)?playRace(route.detail! as CarId):play()} add={() => addAssets([route.detail as AssetId])} />}
           {route.tab === 'scenes' && !route.detail && <SceneLibrary additions={additions} enter={() => navigate('scenes', 'moonbase')} goModels={() => navigate('models')} />}
           {route.tab === 'scenes' && route.detail && <SceneWorkspace additions={additions} selected={selected} toggleSelection={toggleSelection} addSelected={() => addAssets()} undo={() => { setAdditions(current => current.slice(0, -1)); notify('已撤销最后加入的模型。') }} clear={() => { setAdditions([]); notify('已清空新增模型，基地初始布局已保留。') }} back={() => navigate('scenes')} goModels={() => navigate('models')} />}
           {route.tab === 'games' && !route.detail && <GameLibrary playGame={play} playRace={()=>playRace()} viewModel={viewModel} />}
