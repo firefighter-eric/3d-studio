@@ -128,6 +128,7 @@ export const recipes = {
   'starbase-coast': ['starbase', 'coast', 'starbase_coast'],
   'starbase-build-site': ['beams', 'sweep', 'production', 'starbase_build_site'],
   'starbase-booster-transport': ['starbase', 'spmt', 'booster_transport', 'booster_transport'],
+  'starbase-ship-transport': ['beams', 'spmt', 'ship_transport', 'ship_transport'],
 }
 
 export async function prepare(id, action = 'prepare') {

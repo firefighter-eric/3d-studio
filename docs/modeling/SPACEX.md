@@ -938,3 +938,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starbase-build-site` 为得州生产区的航拍外观重建，三座总装楼和分段工厂按现场照片校对，门帘用独立铰链。见[第 16 飞](STARSHIP_FLIGHT_16.md)。
 
 - `starbase-booster-transport` 为 B23 返厂时的转运架和自行式底盘，承托位置与已发布的一级对齐。见[第 16 飞](STARSHIP_FLIGHT_16.md)。
+
+- `starbase-ship-transport` 为 S43 进场和离场使用的低位承载环和加长底盘，按照片重建。见[第 16 飞](STARSHIP_FLIGHT_16.md)。
