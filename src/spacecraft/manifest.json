@@ -1496,5 +1496,19 @@
     "units": "metres",
     "sha256": "d3bafb20e6c0bb7087d263a021eecb33979553bf7fe84d64be74e9f2ea6c02e9",
     "builder": "Blender MCP"
+  },
+  "starbase-ship-qd": {
+    "bytes": 7133820,
+    "triangles": 240992,
+    "meshes": 119,
+    "hullTiles": 0,
+    "dimensions": [
+      13.95186161994934,
+      10.277000412344933,
+      29.83007984632375
+    ],
+    "units": "metres",
+    "sha256": "9fe03ad7dc02720a8f496a465d7aa109bf805b57f2e0d7a43e2ba5930993b3cf",
+    "builder": "Blender MCP"
   }
 }
