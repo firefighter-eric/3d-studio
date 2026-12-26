@@ -1664,5 +1664,19 @@
     "units": "metres",
     "sha256": "2c43390b37ef55ddd63f15cac04fe44c144513f1644f89a776a2ca1de18e2105",
     "builder": "Blender MCP"
+  },
+  "starbase-build-site": {
+    "bytes": 6347456,
+    "triangles": 1158682,
+    "meshes": 4064,
+    "hullTiles": 0,
+    "dimensions": [
+      538.4469674505401,
+      116.15999999642372,
+      630.5697331404709
+    ],
+    "units": "metres",
+    "sha256": "1af97d0f2d03d14b3f25dc2b2a532f77110fcac8046a03f44884cbde4096ee8c",
+    "builder": "Blender MCP"
   }
 }
