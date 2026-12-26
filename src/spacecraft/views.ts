@@ -1199,8 +1199,10 @@ export function spacecraftShot(id: SpacecraftId, view: SpacecraftView, separated
     if (view === 'tiles') return frame([.239, -.672, 9.336], 11, 7, fullDistance(6.42, height), 10.566)
     if (view === 'mounts') return frame([0, 0, 5.966], -12, -32, fullDistance(3.95, height, 1.881), 7.761)
     if (view === 'engines') return frame([0, 0, 14.472], -21, 5, fullDistance(3.518, height), 6.91)
-    return frame([0, 0, separated ? 10.536 : 7.82], separated ? 21 : -11, separated ? 8 : 11,
-      fullDistance(separated ? 12.598 : 20.874, height, 1.915), separated ? 12.189 : 38.196)
+    // The front feet project below the centre of the rig. Aim lower with
+    // the cage in place and fit just the suspended tank when it is hidden.
+    if (separated) return frame([0, 0, 10.536], 21, 8, fullDistance(11.02, height), 9.6)
+    return frame([0, 0, 6.7], -11, 11, fullDistance(16.8, height, 1.915), 33.2)
   }
   if (id === 'starship-hls') {
     const frame = camera(52, width / height)
