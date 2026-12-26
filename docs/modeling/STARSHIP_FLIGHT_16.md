@@ -46,3 +46,11 @@
 在 1200 × 675 px 的三张照片中复核叠装、离台和落塔投影，分别约为纵向 55–283、135–282、80–469 px。返场后鼻锥有一片较浅的斑驳区域。照片不能确定成因和逐瓦分布，使用独立材质估计色差。17,257 是这份模型的筒身和鼻锥瓦片计数，襟翼另计。
 
 GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收入壁后，返场使用四处 `inspectionTurn` 和材质上的 `returnTone`，两种状态互斥。通过射线检查舱口中央和两侧确实畅通。舱内导轨、48 个滚轮、捕获接点背面、襟翼偏角及发动机上方的连接结构均为视觉推定。
+
+### 星基地 2 号发射回收塔
+
+[单件查看](https://3d-studio-hazel.vercel.app/#models/starbase-tower-2) · [塔高参考](https://orbinauts.com/launch-sites/starbase/) · [叠装照片](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) · [场地改动](https://www.spacex.com/updates/starship-testing-may-2026)
+
+塔高取约 145 m。以箭体为中心时，塔基中心位于 (0, 24.35, 0) m。前导轨在塔心两侧约 5.55 m，面向 −Y。16 组顶滑轮的竖索悬挂在上端。装配时对 `t2-hoist-fall` 改变本地竖向比例，并移动独立的 `t2-hoist-end`，保持吊点与移动架上端相接。移动架、捕获臂与飞船快拆臂独立装配。
+
+分别对照叠装远景、仰视框架和回收侧影。叠装投影在 1200 × 675 px 画面约为纵向 51–417 px。切换护板可以检查交错楼梯、升降井、检修层与立管。塔身宽度、层距、索系走向、卷扬机构、背面管线和基础尺寸据照片近似，遮挡处只复原可见外观。

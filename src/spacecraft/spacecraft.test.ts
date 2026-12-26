@@ -2407,6 +2407,32 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(tiles.userData.tiles, record.hullTiles)
     return
   }
+  if (spec.id === 'starbase-tower-2') {
+    const tower = scene.getObjectByName('tower-2')!
+    assert.equal(tower.userData.vehicleAxisY, -24.35)
+    assert.ok(Math.abs(tower.userData.trackX - 5.5521) < .001)
+    const bays = tower.getObjectByName('t2-stack')!
+    assert.equal(bays.children.length, 18)
+    for (const [i, bay] of bays.children.entries()) {
+      assert.ok(Math.abs(bay.position.y - i * 6.84) < .001)
+      for (const name of ['t2-tracks', 't2-switchback', 't2-lift-shaft', 't2-riser-rack']) {
+        assert.ok(bay.children.some(part => part.name.startsWith(name)))
+      }
+    }
+    const top = tower.getObjectByName('t2-hoist-house')!
+    const fall = tower.getObjectByName('t2-hoist-fall')!
+    assert.equal(top.children.filter(part => part.name.startsWith('t2-block-')).length, 16)
+    assert.equal(fall.children.length, 16)
+    assert.ok(Math.abs(new Box3().setFromObject(fall, true).min.y - fall.userData.endZ) < .001)
+    assert.equal(tower.getObjectByName('t2-curtain')!.visible, true)
+    assert.equal(opened.getObjectByName('t2-curtain')!.visible, false)
+    assert.equal(opened.getObjectByName('t2-stack')!.visible, true)
+    assert.equal(opened.getObjectByName('t2-hoist-doors')!.visible, false)
+    assert.equal(inspectionPoseForView(spec.id, 'ring'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'upper'), false)
+    assert.equal(inspectionPoseForView(spec.id, 'tiles'), true)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

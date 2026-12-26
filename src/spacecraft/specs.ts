@@ -1054,6 +1054,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 S43 S-43 Ship 43 Starship 43 星舰43号 飞船43号 星舰整船回收'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 第 16 飞双回收记录',
   },
+  {
+    id: 'starbase-tower-2', kind: 'facility', name: '星基地 2 号发射回收塔', english: 'STARSHIP FLIGHT 16 / STARBASE TOWER 2',
+    configuration: '星基地 · 第 16 飞', height: 145, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 145 m 高', equipment: '钢桁架、顶部滑轮、垂直导轨和工作平台',
+    description: '第 16 飞两级先后返回的同一座塔。沿着塔身的两条导轨，滑架可以带着捕获臂升降。顶部前伸的机房支撑吊索，塔脚有混凝土防护结构。',
+    detail: '固定结构按叠装和回收画面重建。隐藏护板可检查内部楼梯和升降井。塔高取公开近似值，斜撑节距、滑轮绳路和被遮挡的内部按外观估计。移动双臂与快断臂独立建模。',
+    features: ['四柱钢架', '塔顶滑轮', '升降导轨', '可隐藏护板'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase Tower 2 OLIT-2 OLIT2 发射塔2号 星基地二号塔 二号发射塔 梅卡齐拉 Mechazilla 固定塔身'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
