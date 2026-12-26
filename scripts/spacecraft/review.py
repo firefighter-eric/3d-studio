@@ -107,6 +107,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     ext = np.ptp(projected, axis=0)
     frame = max(ext[0] / width, ext[1] / height) * max(width, height)
     frame *= 1.11 if label == "card" else 1.05
+    object_center = mid.copy()
     if crop:
         mid, frame = Vector(crop[:3]), crop[3]
     # A perspective crop gives its frame span at the subject centre, in metres.
@@ -120,7 +121,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # These lights belong to the inspection scene only.
     setup = lights
     scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
-    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43", "starbase-tower-2", "starbase-chopsticks", "starbase-ship-qd", "starbase-viewpoint", "starbase-mount-2", "starbase-pad-2", "starbase-tank-farm") and not flat:
+    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43", "starbase-tower-2", "starbase-chopsticks", "starbase-ship-qd", "starbase-viewpoint", "starbase-mount-2", "starbase-pad-2", "starbase-tank-farm", "starbase-deluge-yard") and not flat:
         # Polished steel needs tall reflected flags to expose ripples and panel joins.
         scene.world.color = (0.75, 0.823, 0.986)
         setup = [
@@ -138,9 +139,12 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
         ]
     for light, *_ in lights:
         light.data.energy = 0
+    # An aerial plate can put a small assembly far off the optical axis.
+    # Keep the studio lighting on the subject in those wide comparisons.
+    focus = object_center if frame > 2 * span else mid
     for light, w, h, p, x, y, z in setup:
-        light.location = mid + span * (right * x + up * y + eye * z)
-        light.rotation_euler = (mid - light.location).to_track_quat("-Z", "Y").to_euler()
+        light.location = focus + span * (right * x + up * y + eye * z)
+        light.rotation_euler = (focus - light.location).to_track_quat("-Z", "Y").to_euler()
         light.data.size, light.data.size_y = w * span, h * span
         light.data.energy = p * span**2
     scene.render.resolution_x = width
@@ -153,6 +157,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
 
 # Keep the gallery composition stable when running a detail-only inspection.
 flight16_cards = {
+    "starbase-deluge-yard": (-26, 33, 5),
     "starbase-tank-farm": (33, 33, 17),
     "starbase-pad-2": (-49, 24, 0),
     "starbase-mount-2": (139, 33, 0),

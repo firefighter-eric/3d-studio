@@ -1566,5 +1566,19 @@
     "units": "metres",
     "sha256": "2b302fd66c6bb72461921169c8683bc9cb27e0a1ff5b57e896a9fcc989651271",
     "builder": "Blender MCP"
+  },
+  "starbase-deluge-yard": {
+    "bytes": 3958944,
+    "triangles": 1198628,
+    "meshes": 1483,
+    "hullTiles": 0,
+    "dimensions": [
+      111.83999633789062,
+      19.213139852450922,
+      82.62999725341797
+    ],
+    "units": "metres",
+    "sha256": "7bf8d851d8f0ea3046bb3e0a6cc9c247a1a1542af81413240157a38bd4966b3e",
+    "builder": "Blender MCP"
   }
 }

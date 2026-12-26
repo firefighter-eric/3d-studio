@@ -2676,6 +2676,28 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('mounts', true, opened.getObjectByName('tf-jacket-05')!)
     return
   }
+  if (spec.id === 'starbase-deluge-yard') {
+    assert.equal(scene.getObjectByName('dy-shield')?.visible, true)
+    assert.equal(opened.getObjectByName('dy-shield')?.visible, false)
+    assert.equal(inspectionPoseForView(spec.id, 'engines'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'fins'), false)
+    const west = opened.getObjectByName('dy-five')!
+    const east = opened.getObjectByName('dy-six')!
+    const returns = opened.getObjectByName('dy-necks')!
+    assert.deepEqual([west.children.length, east.children.length, returns.children.length], [5, 6, 11])
+    const ground = new Box3().setFromObject(opened.getObjectByName('dy-platform')!, true)
+    for (const item of [...west.children, ...east.children, ...opened.getObjectByName('dy-sweeps')!.children]) {
+      assert.ok(ground.containsBox(new Box3().setFromObject(item, true)))
+    }
+    const tall = opened.getObjectByName('dy-standing')!
+    const rooflines = tall.children.map(o => new Box3().setFromObject(o, true).max.y).sort((a, b) => a - b)
+    assert.deepEqual(rooflines.map(Math.round), [14, 14, 19, 19])
+    assert.equal(opened.getObjectByName('dy-valves')!.children.length, 60)
+    assert.equal(opened.getObjectByName('dy-racks')!.children.length, 15)
+    assertFramed('fins', false, scene.getObjectByName('dy-standing')!)
+    assertFramed('engines', true, opened.getObjectByName('dy-sweep-03')!)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
