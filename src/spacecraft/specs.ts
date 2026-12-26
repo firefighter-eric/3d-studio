@@ -1114,6 +1114,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Pad B deluge heads flame diverter bidirectional trench 导流槽 分流脊 防护掩体 火焰导流器'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-tank-farm', kind: 'facility', name: '星基地发射场罐区', english: 'STARSHIP FLIGHT 16 / CENTRAL TANK FARM',
+    configuration: '星基地 · 第 16 飞', height: 30.377, flight: 16,
+    sizeLabel: '外形估算', sizeText: '局部场坪约 323 × 94 m', equipment: '卧罐组 · 立罐 · 管廊',
+    description: '从一号塔望向二号塔，可以看到沿路排列的浅色贮罐。关掉外侧屏障，能沿弧形托座、端盖和爬梯查看长罐，另一侧有立罐和多层管廊。',
+    detail: '按第 16 飞直播与 2026 年 1 月航拍对照绘制。蒸汽挡住的设备按较早外观补齐，画面中的罐数、距离、护墙和管线走向都是估算。靠近二号台的小型供水区单列。',
+    features: ['两组卧式长罐', '弧形托座', '可隐藏屏障', '架空管廊'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase tank farm 贮罐区 储罐区 发射场罐区 卧式长罐 低温罐区'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

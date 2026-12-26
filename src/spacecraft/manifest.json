@@ -1552,5 +1552,19 @@
     "units": "metres",
     "sha256": "555f65303601257c19dd94fdbc36668de42f04822739cf0d320f7220665343c2",
     "builder": "Blender MCP"
+  },
+  "starbase-tank-farm": {
+    "bytes": 4009940,
+    "triangles": 1689516,
+    "meshes": 2249,
+    "hullTiles": 0,
+    "dimensions": [
+      323.25,
+      30.376022800803185,
+      94.94800186157227
+    ],
+    "units": "metres",
+    "sha256": "2b302fd66c6bb72461921169c8683bc9cb27e0a1ff5b57e896a9fcc989651271",
+    "builder": "Blender MCP"
   }
 }
