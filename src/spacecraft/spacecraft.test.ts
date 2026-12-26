@@ -90,10 +90,15 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   const json = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
   const loader = new GLTFLoader()
-  if (spec.id === 'starbase-coast') {
+  const coatings: Record<string, Record<string, number[]>> = {
+    'starbase-coast': { 'coast-colour': [4096, 2024], 'coast-surfaces': [2048, 1012] },
+    'dragon-c101': { 'c101-back-shell': [3072, 1024], 'c101-pica-x': [1536, 1536] },
+  }
+  const maps = coatings[spec.id]
+  if (maps) {
     // Decode embedded maps from their actual GLB buffer in Node, which
     // does not provide an HTMLImageElement for the browser image loader.
-    assert.equal(json.images.length, 2)
+    assert.deepEqual(json.images.map((image: {name: string}) => image.name).sort(), Object.keys(maps).sort())
     loader.register(parser => ({
       name: 'test-embedded-map',
       async loadTexture(index: number) {
@@ -102,7 +107,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         assert.equal(image.mimeType, 'image/jpeg')
         const bufferView = await parser.getDependency('bufferView', image.bufferView)
         const { data, info } = await sharp(Buffer.from(bufferView)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-        assert.deepEqual([info.width, info.height], image.name === 'coast-colour' ? [4096, 2024] : [2048, 1012])
+        assert.deepEqual([info.width, info.height], maps[image.name])
         return new DataTexture(new Uint8Array(data.buffer, data.byteOffset, data.byteLength), info.width, info.height)
       },
     }))
@@ -3057,6 +3062,27 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       assert.ok(new Box3().setFromObject(flap, true).min.y > stand.userData.padTop + .32)
     }
     assertTransport(scene, opened, triangles, 16)
+    return
+  }
+  if (spec.id === 'dragon-c101') {
+    assert.ok(Math.abs(record.dimensions[0] - 3.66) < .001)
+    assert.ok(Math.abs(record.dimensions[2] - 3.66) < .001)
+    assert.equal(scene.getObjectByName('c101-draco')?.userData.apertures, 18)
+    assert.equal(scene.getObjectByName('c101-jet-bays')?.userData.clusters, 4)
+    assert.equal(scene.getObjectByName('c101-windows')?.userData.portholes, 4)
+    assert.equal(scene.getObjectByName('c101-pica-x')?.userData.courses, 4)
+    assert.equal(scene.getObjectByName('c101-crown')?.userData.hoists, 3)
+    assert.ok(scene.getObjectByName('c101-recovery-strap') && !scene.getObjectByName('cargo-trunk'))
+    assert.ok(new Box3().setFromObject(scene.getObjectByName('c101-pica-x')!, true).max.y < .48)
+    const coated = new Set<string>()
+    scene.traverse(p => {
+      if (!(p instanceof Mesh) || !p.material.map) return
+      const attr = p.geometry.getAttribute('uv')
+      assert.equal(attr.count, p.geometry.getAttribute('position').count)
+      assert.ok(attr.array.every(Number.isFinite))
+      coated.add(p.material.name)
+    })
+    assert.deepEqual(coated, new Set(['c1-cloth', 'c1-pica']))
     return
   }
   if (spec.id === 'starship-hls') {

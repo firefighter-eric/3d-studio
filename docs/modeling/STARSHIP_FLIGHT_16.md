@@ -177,3 +177,11 @@ Starfactory 的临街端部依据 [Lerch Bates 项目说明及正面照片](http
 对航拍可辨认的轮心、后襟翼和箭体轮廓进行透视拟合，近侧按 16 轴重建。沿用 1.4 m 轴距，远侧按对称排列，共 64 组双胎。车辆约 26.05 × 13.72 × 3.93 m。支脚、设备箱、动力舱、车轴配置、轮罩与部分遮挡的连接构件均按照片推断。
 
 以转运架为原点，S43 位于 (0, 0, 3.926)，绕 Z 轴旋转 180°。运输状态相对开翼姿态将两片后襟翼分别向背风面转约 62.5°，前襟翼约 58.8°。角度由照片估算，保存在 `str-stand` 节点的 `aftFold` 与 `forwardFold` 属性中，单位为弧度。用 `loaded` 机位装入原 S43 即可检查。6 处承托面实测间隙约 1 mm。检视联动转向时，轮轴延长线指向同一转动中心。
+
+### [龙飞船 C101 返回舱](https://3d-studio-hazel.vercel.app/#models/dragon-c101)
+
+回放播放器 23:16:36 从控制室内看向玻璃墙外，右上方露出倾斜的深色舱底。按 [NASA 的展品照片](https://tfaws.nasa.gov/wp-content/uploads/A-Pathway-to-Innovation.pdf#page=7)、[总部大厅全景](https://commons.wikimedia.org/wiki/File:CRS-1_SpaceX_Employees_at_HQ.jpg) 和 [C101 照片目录](https://commons.wikimedia.org/wiki/Category:Dragon_C101_at_SpaceX_%28Hawthorne%2C_California%29) 识别。它是 COTS 第一次演示飞行返回后悬挂的展品。第 16 飞的在轨载荷仍为 24 颗星链。
+
+按一代龙飞船约 3.66 m 的直径拟合裸舱，底部最低点为局部原点，大舷窗朝 −Y。实测模型高 3.157 m，9 个可编辑网格。依据[仰视照](https://commons.wikimedia.org/wiki/File:SpaceX_Dragon_overhead.jpg)的窗口、环缝、热盾边缘和[走廊斜侧照](https://commons.wikimedia.org/wiki/File:Falcon_9_landing_leg_in_SpaceX_headquarters%2C_Hawthorne_California_%2811360768016%29.jpg)的织带、槽盖与吊点分别校准透视，在相同机位叠轮廓、对照灰模和材质，再用[相对方向的照片](https://commons.wikimedia.org/wiki/File:Dragon_%26_Mvac_Hawthorne.jpg)核对喷口高差和边缘烧蚀。机位约为方位 18.3°、仰角 −11.6° 及方位 77.6°、仰角 −14.0°，以镜头相对模型的方位表示。
+
+独立层级保留 4 组 18 个姿控喷口、舷窗、橙色织带、3 个吊耳和分块防热盾。外壳 3072 × 1024、防热盾 1536 × 1536，两张程序化贴图随 GLB 和 Blender 工程内嵌。顶部接口、暗面孔位、舱内遮板、分块及烧蚀纹理是外观估计。公开照片只用于对照。

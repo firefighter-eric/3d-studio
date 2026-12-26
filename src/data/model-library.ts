@@ -171,6 +171,8 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
       .replace(/(osmo\s*360)[\s-]+(?=2\b)/giu, '$1')
       // Keep the pad number attached in the two Flight 16 trench studies.
       .replace(/\bpad[\s-]+(?=[12]\b)/giu, 'pad')
+      // "COTS 2" is a mission number. COTS 1 also has a year starting with 2.
+      .replace(/\bcots[\s-]+(?=[12]\b)/giu, 'cots')
       // Keep the Dragon generation attached so years like 2011 do not match.
       .replace(/\bdragon[\s-]+(?=v?[12]\b)/giu, 'dragon').split(/\s+/u).map(normalize).filter(Boolean)
   const result = libraryModels.filter(model => (state.brand === 'all' || model.brand === state.brand)
