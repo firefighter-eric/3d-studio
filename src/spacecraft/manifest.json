@@ -1442,9 +1442,9 @@
     "builder": "Blender MCP"
   },
   "super-heavy-b23": {
-    "bytes": 7468544,
-    "triangles": 1886964,
-    "meshes": 1289,
+    "bytes": 7830224,
+    "triangles": 1916588,
+    "meshes": 1302,
     "hullTiles": 0,
     "dimensions": [
       17.554002306642786,
@@ -1452,7 +1452,7 @@
       14.429779942322787
     ],
     "units": "metres",
-    "sha256": "0b7cb85eaa21eb16a1dfd8015fa8a0851cb6031ead260f4f0ba27f7cfcf9d024",
+    "sha256": "8def035c083fc83c9b432e91f432f60388a1f09fb3ac9487874eedf6a43d1766",
     "builder": "Blender MCP"
   },
   "starship-s43": {
