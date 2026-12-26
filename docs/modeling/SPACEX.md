@@ -928,3 +928,5 @@ B18.1 和 TT17 指同一件三代助推器尾段试验罐。以转运状态为�
 - `starbase-crawler-crane` 为[一号塔旁的施工吊车](STARSHIP_FLIGHT_16.md)外观重建。参考 LR 11000 公开外形，现场型号未确认。
 
 - `starbase-trench-1` 为一号台改造期的导流槽。移开斜面可见中央支架和供水总管，见[第 16 飞](STARSHIP_FLIGHT_16.md)。
+
+- `starlink-group-31-3` 是第 16 飞的 24 颗折叠星链，双列布置和推出姿态按模型估算。另见 [装配依据与复核](STARSHIP_FLIGHT_16.md#星链-v3-组)。
