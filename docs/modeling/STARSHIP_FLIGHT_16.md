@@ -62,3 +62,11 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 以托轨面为高程基准。轨面高度为 H 时，模型原点放在 (0, 5.19, H − 18.6) m，两轨中心位于 X = ±5.254 m。两侧枢轴在 `cs-starboard` 与 `cs-port`，滑架升降时塔上的悬挂端随动，竖索自由长度为 137.879 − (H + 1.282) m。B23 翼根托靴与 S43 接头底面的局部高度分别为 64.639 m 和 38.677 m。叠装时取 H = 125.577 m。
 
 对齐叠装侧面、一级返场、二级捕获三张照片，结合回放 00:53:52 分开表现暗色接触面、金属格栅和黄褐色窄带。检查两种姿态的投影，用射线检查接触宽度和张开后净空。臂长、滑架高度、约 32° 的单侧张角、导轮、走道、照明和缓冲座均按可见外观估计。底部细斜撑及托轨后方遮挡较多。
+
+### 星基地飞船快断臂
+
+[单件查看](https://3d-studio-hazel.vercel.app/#models/starbase-ship-qd) · [官方改造说明](https://www.spacex.com/updates/starship-testing-may-2026) · [场地资料](https://starpath.global/news/spacexs-new-starship-pad-readies-for-first-launch/) · [叠装侧面](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos)
+
+以火箭为中心，快断臂原点在 (−5.356, 18.615, 80.146) m，`sqd-disconnect` 轴位于 S43 局部 1.329 m 的接口高度。先令端头沿本地 +Y 后撤 1.536 m，再将 `sqd-swing` 绕铰座旋转约 −74°。这两个参数仅用于画面。按模型接触面校验八个连接头，并在本地抽检回摆全程 90 个位置与船身的间隙。
+
+照片对照包含叠装、助推器回收和飞船回收。以前两组作为近似臂长和回摆的主要依据。飞船回收画面只见局部，收拢投影与实拍仍有偏差。弯折形状、遮板后的器件、接头形式、管径、线束数量及运动量均为外观推定。

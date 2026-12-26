@@ -120,7 +120,7 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     # These lights belong to the inspection scene only.
     setup = lights
     scene.world.color = (0.165, 0.186, 0.233) if orbit_light else (0.4, 0.435, 0.49)
-    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43", "starbase-tower-2", "starbase-chopsticks") and not flat:
+    if key in ("starship-mk2", "super-heavy-bn2-1", "super-heavy-b2-1", "super-heavy-b7-1", "starship-edome", "starship-edome-2", "super-heavy-b6-1", "starship-s24-1", "starship-s26-1", "starship-s24-2", "starship-hot-stage-test", "super-heavy-b14-1", "starship-tt16", "super-heavy-b18-1", "super-heavy-b18-3", "starship-s39-1", "starship-s43-1", "starship-nc12", "starship-nc31", "super-heavy-landing-tank", "starship-s26", "super-heavy-b23", "starship-s43", "starbase-tower-2", "starbase-chopsticks", "starbase-ship-qd") and not flat:
         # Polished steel needs tall reflected flags to expose ripples and panel joins.
         scene.world.color = (0.75, 0.823, 0.986)
         setup = [
@@ -151,9 +151,21 @@ def render(label, az, el, crop=None, flat=False, roll=0, width=860, height=720, 
     bpy.ops.render.render(write_still=True)
 
 
+# Keep the gallery composition stable when running a detail-only inspection.
+flight16_cards = {
+    "super-heavy-b23": (159, -15, 54),
+    "starship-s43": (132, -9, 54),
+    "starbase-tower-2": (-49, -8, 51),
+    "starbase-chopsticks": (-34, 18, 0),
+    "starbase-ship-qd": (-56, 21, 0),
+}
 shots = json.loads(extra[0]) if extra else []
 if not any(s[0] == "card" for s in shots):
-    shots.insert(0, ["card", 20, -12, None, False, 54, 1200, 900])
+    azimuth, elevation, roll = flight16_cards.get(key, (20, -12, 54))
+    card = ["card", azimuth, elevation, None, False, roll, 1200, 900]
+    if key == "starship-s43":
+        card.append({"portOpen": True})
+    shots.insert(0, card)
 for shot in shots:
     if len(shot) == 9 and isinstance(shot[8], dict):
         pose = shot[8]

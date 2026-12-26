@@ -1074,6 +1074,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 筷子 筷子臂 机械臂 机械哥斯拉 滑架 Mechazilla chopsticks catch arms carriage CS-2'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-ship-qd', kind: 'facility', name: '星基地飞船快断臂', english: 'STARSHIP FLIGHT 16 / SHIP QUICK DISCONNECT',
+    configuration: '星基地 · 第 16 飞', height: 10.28, flight: 16,
+    sizeLabel: '外形估算', sizeText: '长约 30 m · 端头高约 8.1 m', equipment: '塔侧铰座、摆臂与退让式接头',
+    description: '2 号塔的飞船快断臂从塔侧伸到星舰尾部。离台前接头后撤，主臂旋到塔外，让出上升和回收通道。',
+    detail: '对照叠装和返场照片估算折弯桁架、滚动支承和管线。可切换靠船和收起姿态。联接面按本套飞船模型匹配，退距、回摆角、保护壳内的接头及管道走向为外观推定。',
+    features: ['独立回转轴', '退让滑座', '双侧接口板', '分层管路'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase SQD SQD-2 Ship QD 供给臂 飞船脐带 飞船快拆臂 快断接口 摆臂 2号塔'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']

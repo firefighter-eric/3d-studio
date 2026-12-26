@@ -2466,6 +2466,35 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', true, opened)
     return
   }
+  if (spec.id === 'starbase-ship-qd') {
+    const fixed = scene.getObjectByName('sqd-shoulder')!
+    const parked = opened.getObjectByName('sqd-shoulder')!
+    assert.equal(fixed.position.distanceTo(parked.position), 0)
+    const pivot = parked.getObjectByName('sqd-swing')!
+    const tip = fixed.getObjectByName('sqd-disconnect')!
+    const pulled = pivot.getObjectByName('sqd-disconnect')!
+    const axis = tip.getWorldPosition(new Vector3())
+    assert.ok(Math.abs(axis.x - fixed.userData.vehicleX) < .001)
+    assert.ok(Math.abs(axis.z + fixed.userData.vehicleY) < .001)
+    assert.ok(Math.abs(axis.y + fixed.userData.baseZ - tip.userData.portZ - 86.9) < .001)
+    assert.ok(Math.abs(tip.position.z - pulled.position.z - tip.userData.travel) < .001)
+    assert.ok(Math.abs(pivot.rotation.y + 1.291) < .001)
+    const plugs = tip.children.filter(p => p.name.startsWith('sqd-plug-'))
+    assert.equal(plugs.length, 8)
+    for (const plug of plugs) {
+      // Match the two ship-side banks, each with a pair of upper and lower ports.
+      const p = plug.position.clone().applyAxisAngle(new Vector3(0, 1, 0), -Math.sign(plug.rotation.y) * .208)
+      assert.ok(Math.abs(p.z + 4.8009) < .001)
+      assert.ok(Math.abs(Math.abs(p.x) - .27) < .001)
+      assert.ok(Math.abs(Math.abs(p.y + .01) - .328) < .001)
+    }
+    const lane = new Box3().setFromObject(pivot, true)
+    assert.ok(lane.max.x < fixed.userData.vehicleX - 7)
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    assertFramed('engines', true, opened)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

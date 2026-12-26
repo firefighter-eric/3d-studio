@@ -114,6 +114,7 @@ export const recipes = {
   'starship-s43': ['engines', 'steel_barrel', 'raptor_three', 'flight_sixteen', 's43_surfaces', 's43_body', 'ship_43', 'flight16_ship'],
   'starbase-tower-2': ['starbase', 'tower_frame', 'tower_two', 'flight16_tower'],
   'starbase-chopsticks': ['starbase', 'carriage', 'chopsticks', 'flight16_arms'],
+  'starbase-ship-qd': ['starbase', 'qd_shoulder', 'ship_qd', 'flight16_ship_arm'],
 }
 
 export async function prepare(id, action = 'prepare') {
