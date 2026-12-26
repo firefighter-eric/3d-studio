@@ -41,6 +41,45 @@ function assertTestCapsule(body: Object3D) {
   }
 }
 
+function assertTransport(scene: Object3D, turned: Object3D, triangles: number) {
+  const chassis = scene.getObjectByName('mt-spmt')!
+  const { halfTrack, axlesPerLane, turnRadius } = chassis.userData
+  assert.equal(axlesPerLane, 12)
+  assert.ok(halfTrack > 3 && halfTrack < 5)
+  let pairs = 0
+  chassis.traverse(pivot => {
+    if (!pivot.name.startsWith('mt-steer-')) return
+    const moving = turned.getObjectByName(pivot.name)!
+    const center = pivot.getWorldPosition(new Vector3())
+    assert.ok(center.distanceTo(moving.getWorldPosition(new Vector3())) < .0001)
+    // The extended axle in the turn must pass through the same point on
+    // the ground for the inner and outer wheels, fore and aft.
+    const axis = new Vector3(1, 0, 0).transformDirection(moving.matrixWorld)
+    const target = new Vector3(turnRadius, 0, 0).sub(center).normalize()
+    assert.ok(axis.dot(target) > .999999)
+    for (const pose of [pivot, moving]) {
+      const tyres = pose.children.filter(o => o.name.startsWith('mt-wheel-'))
+      assert.equal(tyres.length, 2)
+      for (const tyre of tyres) {
+        const box = new Box3().setFromObject(tyre, true)
+        assert.ok(Math.abs(box.min.y) < .0002 && Math.abs(box.max.y - .772) < .0002)
+      }
+    }
+    pairs++
+  })
+  assert.equal(pairs, 48)
+  let calls = 0, total = 0
+  const dispose = instanceRigidParts(turned)
+  turned.traverseVisible(part => {
+    if (!(part instanceof Mesh)) return
+    calls++
+    total += part.geometry.index!.count / 3 * (part instanceof InstancedMesh ? part.count : 1)
+  })
+  assert.equal(total, triangles)
+  assert.ok(calls < 190)
+  dispose()
+}
+
 for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
   const bytes = await readFile(new URL(`../../public/models/${spec.id}.glb`, import.meta.url))
   assert.equal(bytes.readUInt32LE(0), 0x46546c67)
@@ -2959,6 +2998,31 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(rendered, triangles)
     assert.ok(draws < 280)
     dispose()
+    return
+  }
+  if (spec.id === 'starbase-booster-transport') {
+    assertFramed('full', false, scene)
+    assertFramed('full', true, opened)
+    const stand = scene.getObjectByName('btr-stand')!
+    assert.equal(stand.userData.vehicle, 'super-heavy-b23')
+    assert.equal(stand.userData.stations, 20)
+    const file = new URL('../../public/models/super-heavy-b23.glb', import.meta.url)
+    const buffer = await readFile(file)
+    const { scene: booster } = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '')
+    booster.position.y = stand.userData.loadedBase
+    booster.rotation.y = stand.userData.vehicleYaw
+    booster.updateMatrixWorld(true)
+    // Check the exported contact surfaces, including the vehicle's yaw.
+    for (let i = 0; i < 20; i++) {
+      const lock = stand.getObjectByName('btr-lock-' + String(i + 1).padStart(2, '0'))!
+      const a = i * Math.PI / 10
+      const probe = new Vector3(4.2 * Math.sin(a), 6.18, 4.2 * Math.cos(a))
+      const top = new Raycaster(probe, new Vector3(0, -1, 0), 0, .1).intersectObject(lock)[0]
+      probe.y = 6.12
+      const plate = new Raycaster(probe, new Vector3(0, 1, 0), 0, .1).intersectObject(booster)[0]
+      assert.ok(Math.abs(plate.point.y - top.point.y - .001) < .0002)
+    }
+    assertTransport(scene, opened, triangles)
     return
   }
   if (spec.id === 'starship-hls') {

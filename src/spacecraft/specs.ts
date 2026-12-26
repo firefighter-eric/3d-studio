@@ -1204,6 +1204,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Texas Gigabay Starbase build site production site MB1 MB2 Mega Bay 1 Mega Bay 2 Starfactory 工厂 厂区 总装区 总装楼 超级厂房 制造基地 车间 玻璃幕墙 星基地办公楼'],
     source: 'https://starshipdesk.com/s/gigabay-tx/', sourceLabel: 'Starship Desk · 得州总装楼',
   },
+  {
+    id: 'starbase-booster-transport', kind: 'facility', name: 'B23 助推器转运架', english: 'STARSHIP FLIGHT 16 / B23 BOOSTER TRANSPORT STAND',
+    configuration: '星基地 · 第 16 飞', height: 7.455, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 20.45 × 14.56 × 7.46 m', equipment: '双列自行式模块运输车',
+    description: '一级回到二号塔后，直立的 B23 连同承载环一起驶回总装区。切换转向，可以从车底看见前后轮架朝相反方向摆动。',
+    detail: '按第 16 飞发射前后的转运照片和夜间回放重建。可单独编辑托架和车轮。锁座、配重、车轴数量、转弯半径及被强光遮住的管件为外观估算。',
+    features: ['环形踏板和直梯', '20 处承托位置', '左右配重与动力舱', '48 组联动轮架'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 BTR Booster 23 Super Heavy transport ring stand SPMT booster transporter rollback 一级 托架 转运环 转运车 自行式模块运输车 重型平板车'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
