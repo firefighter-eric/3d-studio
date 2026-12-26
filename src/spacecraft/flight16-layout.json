@@ -2,6 +2,7 @@
   "origin": "vehicle axis at ground level",
   "basis": "Blender metres, +Z up, +Y toward Tower 2",
   "placements": {
+    "starbase-pad-1": [374.51, 21.826, 0],
     "starbase-deluge-yard": [53, 108, 0],
     "starbase-tank-farm": [310, 131.6, 0],
     "starbase-pad-2": [0, 0, -4],

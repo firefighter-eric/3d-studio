@@ -2698,6 +2698,31 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assertFramed('engines', true, opened.getObjectByName('dy-sweep-03')!)
     return
   }
+  if (spec.id === 'starbase-pad-1') {
+    const shaft = opened.getObjectByName('t1-open-frame')!
+    const arms = scene.getObjectByName('t1-cut-arms')!
+    const scaffolding = scene.getObjectByName('t1-scaffolding')!
+    assert.equal(arms.children.length, 2)
+    assert.equal(scaffolding.children.length, 25)
+    assert.equal(opened.getObjectByName('t1-scaffolding')?.visible, false)
+    assert.equal(scaffolding.visible, true)
+    assert.equal(opened.getObjectByName('t1-cut-arms')?.visible, true)
+    assert.equal(shaft.children.length, 18)
+    const roof = scene.getObjectByName('t1-roof')!
+    const top = shaft.position.y + shaft.userData.levelHeight * shaft.children.length
+    assert.ok(Math.abs(roof.position.y - top) < .001)
+    for (const floor of shaft.children) {
+      const panel = floor.children.find(o => o.name.startsWith('t1-bracing'))!
+      assert.equal(panel.children.filter(o => o.visible).length, 2)
+    }
+    const sheaves = scene.getObjectByName('t1-upper-blocks')!.children
+    assert.equal(sheaves.filter(o => o.name.startsWith('t1-sheave-')).length, 10)
+    assert.equal(inspectionPoseForView(spec.id, 'coupling'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'mounts'), false)
+    assertFramed('upper', false, roof)
+    assertFramed('mounts', false, arms, scaffolding)
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)
