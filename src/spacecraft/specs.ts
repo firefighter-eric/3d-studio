@@ -1084,6 +1084,16 @@ export const SPACECRAFT = [
     aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Starbase SQD SQD-2 Ship QD 供给臂 飞船脐带 飞船快拆臂 快断接口 摆臂 2号塔'],
     source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 星舰第 16 飞',
   },
+  {
+    id: 'starbase-viewpoint', kind: 'facility', name: '星基地海岸取景地', english: 'STARSHIP FLIGHT 16 / COASTAL CAMERA FOREGROUND',
+    configuration: '海岸前景 · 第 16 飞', height: 1.297, flight: 16,
+    sizeLabel: '外形估算', sizeText: '约 24 × 14 m', equipment: '木桩、围绳、海岸草丛和砾土路肩',
+    description: '从低机位望向星基地，近处的木桩和下垂围绳勾出草坡的纵深。',
+    detail: '按 Andrew McCarthy 第 16 飞竖屏摄影的画面下缘重建，木桩间距、地表起伏和植物均为透视估算。模型只描述镜头内的景物，未标记实际机位坐标。',
+    features: ['七根独立风化木桩', '三股绳索、绕桩绳和锈蚀挂环', '带车辙的砾石路肩', '分簇的草叶和细长穗秆'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Coastal camera viewpoint rope fence wood stake McCarthy 海岸取景地 木桩围绳 草坡 路肩 近景 竖屏摄影'],
+    source: 'https://x.com/AJamesMcCarthy/status/2136474020480794878', sourceLabel: 'Andrew McCarthy · 发射与双回收',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
