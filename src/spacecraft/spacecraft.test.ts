@@ -2314,6 +2314,60 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     dispose()
     return
   }
+  if ('flight' in spec && spec.flight === 16) {
+    const views = inspectionViews(spec.id)
+    assert.equal(new Set(views.map(([key]) => key)).size, views.length)
+    assert.equal(new Set(views.map(([, label]) => label)).size, views.length)
+    assertFramed('full', false, scene)
+    if (control) assertFramed('full', true, opened)
+    // Batching must keep the posed geometry intact, including hidden ice layers.
+    const count = () => {
+      let faces = 0, draws = 0
+      opened.traverseVisible(part => {
+        if (!(part instanceof Mesh)) return
+        faces += (part.geometry.index?.count ?? part.geometry.attributes.position.count) *
+          (part instanceof InstancedMesh ? part.count : 1) / 3
+        draws++
+      })
+      return { faces, draws }
+    }
+    const before = count()
+    const dispose = instanceRigidParts(opened)
+    const after = count()
+    assert.equal(after.faces, before.faces)
+    assert.ok(after.draws <= before.draws && after.draws < 500, JSON.stringify({ before, after }))
+    dispose()
+    assert.deepEqual(count(), before)
+  }
+  if (spec.id === 'super-heavy-b23') {
+    assert.equal(scene.getObjectByName('booster')?.userData.serial, 'B23')
+    assert.equal(scene.getObjectByName('integral-interstage')?.userData.openBays, 20)
+    assert.equal(scene.getObjectByName('b23-dome-tacks')?.children.length, 48)
+    assert.equal(scene.getObjectByName('b23-ascent-frost')?.visible, true)
+    assert.equal(opened.getObjectByName('b23-ascent-frost')?.visible, false)
+    assert.equal(opened.getObjectByName('b23-residual-frost')?.visible, true)
+    assert.equal(inspectionPoseForView(spec.id, 'mounts'), true)
+    assert.equal(inspectionPoseForView(spec.id, 'engines'), undefined)
+    for (let i = 1; i <= 3; i++) {
+      const shaft = scene.getObjectByName('grid-fin-hinge-' + i)!
+      assert.equal(shaft.userData.catchFin, i < 3)
+      const fin = 'booster-grid-fin-' + i
+      assert.ok(scene.getObjectByName(fin)!.quaternion.angleTo(opened.getObjectByName(fin)!.quaternion) > .01)
+      const shoe = scene.getObjectByName('b23-catch-' + i)
+      if (i < 3) assert.ok(shoe!.position.distanceTo(shaft.position) < .001)
+      else assert.equal(shoe, undefined)
+    }
+    assert.equal(scene.getObjectByName('b23-separation-guides')?.children.length, 6)
+    for (let i = 1; i <= 6; i++) {
+      const guide = 'b23-guide-shoe-' + i
+      assert.ok(Math.abs(scene.getObjectByName(guide)!.position.y - opened.getObjectByName(guide)!.position.y - .193) < .001)
+    }
+    const cluster = scene.getObjectByName('raptor-booster')!.children
+    assert.equal(cluster.length, 33)
+    assert.equal(cluster.filter(engine => engine.userData.outerFixed).length, 20)
+    assert.ok(cluster.every(engine => engine.userData.generation === 3))
+    return
+  }
   if (spec.id === 'starship-hls') {
     assert.equal(control?.view, 'tiles')
     assertFramed('full', false, scene)

@@ -1,4 +1,5 @@
 import type { Object3D } from 'three'
+import { flight16Study, inspectFlight16 } from './flight16'
 import { isHeavyFalconStudy, isSingleFalconStudy, spacecraftSpec, type SpacecraftId, type SpacecraftView } from './specs'
 
 // Room for the below-ship camera at phone aspect ratios. Inspection only.
@@ -8,6 +9,8 @@ type Control = { open: string; close: string; view: SpacecraftView }
 
 /** Only change the current pose when the selected detail would be hidden. */
 export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): boolean | undefined {
+  const study = flight16Study(id)
+  if (study) return study.cameras.find(([name]) => name === view)?.[7]
   if (view === 'coupling') return true
   if (id === 'starship-s26' && view === 'ring') return false
   if (id === 'starlink-direct' && view === 'stowed') return false
@@ -50,6 +53,8 @@ export function inspectionPoseForView(id: SpacecraftId, view: SpacecraftView): b
 }
 
 export function inspectionControl(id: SpacecraftId): Control | null {
+  const study = flight16Study(id)
+  if (study) return study.control
   if ('fixed' in spacecraftSpec(id)) return null
   if (id === 'starship-mk2') return { open: '对齐三段', close: '恢复分放', view: 'full' }
   if (id === 'super-heavy-b7-1' || id === 'starship-s24-1') return { open: '拆下工装', close: '装回工装', view: 'full' }
@@ -94,6 +99,7 @@ export function inspectionControl(id: SpacecraftId): Control | null {
 /** Apply once to a fresh clone. Never mutate the shared GLB or the scene instance. */
 export function applyInspectionPose(clone: Object3D, id: SpacecraftId, stowed = false) {
   if (!inspectionControl(id)) return
+  if (flight16Study(id)) return inspectFlight16(clone)
   if (id === 'starship-mk2') {
     // Diagram only. Leave space between all three unjoined sections.
     clone.getObjectByName('cocoa-stands')!.visible = false

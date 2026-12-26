@@ -59,7 +59,7 @@ def trussed_crown(booster):
         linked(sector, assembly, "crown-strut-" + str(i + 1).zfill(2)).rotation_euler.z = tau * i / 20
 
 
-def block_three_fin(parent, heading, index, catch):
+def block_three_fin(parent, heading, index, catch, *, bearing_only=False):
     # The fin sits on a round pod without the exposed, downward actuator of V1.
     support = node(
         "grid-fin-hinge-" + str(index), parent, radial(heading, 4.517, 65.25), heading, catchFin=catch
@@ -85,6 +85,8 @@ def block_three_fin(parent, heading, index, catch):
     finish(s, "integrated-bearing", support)
     grid = node("booster-grid-fin-" + str(index), support, articulation="grid-fin")
     s = skin()
+    if bearing_only:
+        return grid
     # Cut each inner vane back to the frame. The scalloped trailing edges
     # line up with each half diamond viewed from below.
     half = 1.825
@@ -185,7 +187,7 @@ def booster_cladding(booster, index, az, high):
     finish(s, "angled-chine-" + str(index), booster, longChine=high)
 
 
-def third_generation_booster(root):
+def third_generation_booster(root, *, include_fins=True):
     booster = node("booster", root, generation=3)
     s = skin()
     rolled_bands(s, 4.315, 69.263, 35)
@@ -276,8 +278,9 @@ def third_generation_booster(root):
         linked(segment, booster, "aft-band-" + str(i + 1).zfill(2)).rotation_euler.z = (i + 0.5) * pi / 10
     for index, a in enumerate((1.027, 2.798, -2.798, -1.027)):
         booster_cladding(booster, index + 1, a, abs(a) > 2)
-    for i, a in enumerate((pi / 2, -pi / 2, 0)):
-        block_three_fin(booster, a, i + 1, i != 2)
+    if include_fins:
+        for i, a in enumerate((pi / 2, -pi / 2, 0)):
+            block_three_fin(booster, a, i + 1, i != 2)
     trussed_crown(booster)
     third_generation_cluster(booster)
     return booster

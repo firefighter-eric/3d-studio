@@ -1034,6 +1034,16 @@ export const SPACECRAFT = [
     aliases: ['S26 S-26 Ship 26 SN26 Starship 26 Suborbital Pad B naked starship 星舰26号 星舰 26 号整船 无翼星舰 单机点火'],
     source: 'https://x.com/SpaceX/status/1715518177508282454', sourceLabel: 'SpaceX · S26 单机地面试车',
   },
+  {
+    id: 'super-heavy-b23', name: '超级重型 B23 · 第 16 飞', english: 'STARSHIP FLIGHT 16 / SUPER HEAVY B23',
+    configuration: '星基地 2 号塔 · 2026 年 12 月 21 日', height: 72.3, diameter: 9, flight: 16,
+    engines: '33 台猛禽 3，外圈 20 台、中圈 10 台、中心 3 台',
+    description: '第 16 飞一级助推器。三片栅格翼里，两侧翼根设有承力接口。热分级后开放式桁架留在助推器上。返场时，2 号塔的双臂托住了 B23。',
+    detail: '以升空前和回到塔臂附近的画面重建。切换返场可查看裸露筒壁、尾部余霜和收回的级间接头。焊缝、接口背面、栅格翼偏转及结霜范围为外观估算。',
+    features: ['一体式热分级桁架', '两侧捕获接口', '三片栅格翼', '起飞与返场'],
+    aliases: ['IFT-16 IFT16 Flight 16 F16 星舰第16飞 星舰16飞 星舰十六飞 第十六次飞行 双回收 Super Heavy V3 Booster 23 B23 B-23 助推器23号 23号助推器'],
+    source: 'https://www.spacex.com/launches/starship-flight-16/', sourceLabel: 'SpaceX · 第 16 飞双回收记录',
+  },
 ] as const
 
 export type SpacecraftId = typeof SPACECRAFT[number]['id']
