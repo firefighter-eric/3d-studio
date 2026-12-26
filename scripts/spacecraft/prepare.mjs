@@ -112,6 +112,7 @@ export const recipes = {
   'starship-s26': ['raptor', 'pierced', 'ship26', 's26_nose', 's26_hardware', 's26_frost', 'ship26_static_fire'],
   'super-heavy-b23': ['engines', 'steel_barrel', 'raptor_three', 'block_three', 'flight_sixteen', 'b23_catch', 'booster_23', 'flight16_booster'],
   'starship-s43': ['engines', 'steel_barrel', 'raptor_three', 'flight_sixteen', 's43_surfaces', 's43_body', 'ship_43', 'flight16_ship'],
+  'starbase-tower-2': ['starbase', 'tower_frame', 'tower_two', 'flight16_tower'],
 }
 
 export async function prepare(id, action = 'prepare') {

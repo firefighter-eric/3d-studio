@@ -131,7 +131,9 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
             {'sizeText' in spacecraft
               ? <div><dt>{spacecraft.sizeLabel}</dt><dd>{spacecraft.sizeText}</dd></div>
               : <div><dt>高度 / 直径</dt><dd>{spacecraft.height} m / {spacecraft.diameter} m</dd></div>}
-            {'solar' in spacecraft
+            {'equipment' in spacecraft
+              ? <div><dt>主要结构</dt><dd>{spacecraft.equipment}</dd></div>
+              : 'solar' in spacecraft
               ? <div><dt>太阳翼</dt><dd>{spacecraft.solar}</dd></div>
               : <div><dt>发动机</dt><dd>{spacecraft.engines}</dd></div>}
             <div><dt>模型文件</dt><dd>GLB · {(modelInfo!.bytes / 1048576).toFixed(2)} MiB · 米制</dd></div>

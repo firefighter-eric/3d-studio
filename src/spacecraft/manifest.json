@@ -1468,5 +1468,19 @@
     "units": "metres",
     "sha256": "1ed8623a4724d417822fd7b41a0f0f11fb24a0f7d1c2ef99120c43b13d66911b",
     "builder": "Blender MCP"
+  },
+  "starbase-tower-2": {
+    "bytes": 5268184,
+    "triangles": 1189644,
+    "meshes": 1333,
+    "hullTiles": 0,
+    "dimensions": [
+      17.028299634289738,
+      145.01048870105296,
+      33.709244386528724
+    ],
+    "units": "metres",
+    "sha256": "af3d6399f57da477366efe58ff61d1ce74d5f5ca700176ac09e04afbd2f9c05f",
+    "builder": "Blender MCP"
   }
 }
