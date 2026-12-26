@@ -133,6 +133,7 @@ export const recipes = {
   'hawthorne-mission-control': ['beams', 'marks', 'capsule_finish', 'c101', 'mission_control', 'hawthorne_control'],
   'flight16-earth': ['earth', 'flight_earth'],
   'flight16-webcast-studio': ['beams', 'sweep', 'consoles', 'on_air', 'webcast', 'webcast_studio'],
+  'starbase-raptor-gallery': ['beams', 'sweep', 'consoles', 'on_air', 'gallery_engines', 'raptor_gallery', 'raptor_gallery'],
 }
 
 export async function prepare(id, action = 'prepare') {
@@ -165,6 +166,7 @@ export async function prepare(id, action = 'prepare') {
   const mccScreen = sources.includes('consoles')
     ? await (await import('./console.mjs')).consoleMap(dir)
     : undefined
+  const bellPaint = recipe.includes('gallery_engines') ? await (await import('./gallery.mjs')).exhibitAtlas(dir) : undefined
   const keycaps = recipe.includes('on_air') ? await (await import('./console.mjs')).keyLegends(dir) : undefined
   const earth = id === 'flight16-earth' ? await (await import('./earth.mjs')).earthMaps(dir) : undefined
   const args = [id, spec.source, spec.height, ...('diameter' in spec ? [spec.diameter] : [])].map(literal).join(', ')
@@ -173,6 +175,7 @@ export async function prepare(id, action = 'prepare') {
     ...(terrain ? ['COAST = ' + literal(terrain)] : []),
     ...(paint ? ['C101_MAPS = ' + literal(paint)] : []),
     ...(mccScreen ? ['MCC_SCREEN = ' + literal(mccScreen)] : []),
+    ...(bellPaint ? ['GALLERY_MAP = ' + literal(bellPaint)] : []),
     ...(keycaps ? ['KEYCAPS = ' + literal(keycaps)] : []),
     ...(earth ? ['EARTH = ' + literal(earth)] : []),
     ...scripts,

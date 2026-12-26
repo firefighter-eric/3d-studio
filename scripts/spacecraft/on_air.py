@@ -169,7 +169,7 @@ def air_counter(parent, pair=False):
         box(s, "seal", (x, y + radius, z), (0.003, 0.008, 0.815), a)
     # A silver X on each laptop faces the webcast. Cables disappear into
     # recessed ports in the worktop, behind the visible face of the lid.
-    for x in [-0.532, 0.532] if pair else [0.078]:
+    for x in [-0.392, 0.392] if pair else [0.078]:
         a = x / radius * 0.52
         air_laptop(assembly, x, a)
         d = 1 if x > 0 else -1

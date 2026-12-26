@@ -336,6 +336,21 @@ const studies = {
       ['legs', '隔间', [0.472, 6.173, 1.434], -11, 5, 2.85, 6.279, false],
     ],
   },
+  'starbase-raptor-gallery': {
+    expandedOverview: ['full', '全貌', [0, 0, 1.496], 0, 4.4, 3.334, 9.233],
+    control: { open: '三代并排', close: '恢复展厅', view: 'full' },
+    cameras: [
+      ['full', '全貌', [-0.864, 0.81, 1.506], -14, 26, 9.49, 30.71],
+      ['upper', '主持机位', [0, -0.068, 1.534], 0, 3.45, 1.109, 1.84, false],
+      ['engines', '第一代', [-1.66, 0, 1.521], -8, 6, 3.449, 3.117, true],
+      ['fins', '第二代', [0, 0, 1.405], 1, 7, 3.26, 3.16, true],
+      ['mounts', '第三代', [1.66, 0, 1.356], 14, 6, 3.016, 3.142, true],
+      ['tiles', '外露管线', [-1.66, -0.138, 2.017], -18, 12, 1.426, 2.75, true],
+      ['ring', '弯管', [1.829, -0.111, 1.893], 28, 14, 1.252, 2.114, true],
+      ['coupling', '双人台', [0.012, 0, 0.799], -26, 16, 1.952, 5.08, false],
+      ['legs', '玻璃球', [-0.683, -0.064, 1.263], 6, 8, 0.176, 0.426, false],
+    ],
+  },
 } satisfies Record<MissionAsset, Study>
 
 export function flight16Study(id: SpacecraftId): Study | undefined {
