@@ -120,3 +120,9 @@ GLB 默认保留起飞霜层。载荷机位使用 `stowedOffset` 表示舱门收
 发射和捕获都在二号塔完成。回放 00:43:04 的另一座塔在[叠装广角与长焦图](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) 中有清晰轮廓。参照[拆除旧快断臂的记录](https://starpath.global/news/starbase-pad-1-retrofits-progress-as-block-3-flights-start/) 与[12 月初的提升机构状态](https://bigrocketnews.com/en/news/2026-12-04-infrastructure/)，保留截短的两段臂架和工作脚手架，不绘制旧快断臂或推定穿绳路线。
 
 模型中心放在 (374.51, 21.826, 0)，斜向塔基的转角已烘入模型。参考资料中的[约 146 m 塔高](https://orbinauts.com/launch-sites/starbase/) 包含原避雷针。此处以改造期可见轮廓为准，最高点约 135.9 m。对照两幅 1200 × 675 的照片，塔身投影宽约 20 px 和 39 px，截短臂架最左端约在 586 px 和 639 px。敞顶转轮、脚手架、楼梯与塔基开口按可见程度估算。检视时隐藏前侧斜撑、脚手架和部分基座盖板。
+
+### [一号台履带吊](https://3d-studio-hazel.vercel.app/#models/starbase-crawler-crane)
+
+[广角和长焦叠装照](https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos) 里一号塔旁的黄色桁架向右上方倾斜，拉索跨过塔基视线，背后有竖直吊带。场景按主臂放低、后桅杆竖起的姿态重建。底盘中心位于 (365.33, −12.361, 0)，朝向已计入模型。长焦照以 1200 × 675 px 校对，后桅杆顶端在 (823, 561) px 附近。
+
+底盘、配重和驾驶室参考[利勃海尔 LR 11000 照片](https://www.liebherr.com/en-ca/mobile-and-crawler-cranes/crawler-cranes/lr-crawler-cranes/lr_11000-4678921) 与[厂家公开尺寸图第 10 页](https://assets-cdn.liebherr.com/versions/ff8f1c43-c372-424f-844b-02fe07f84992/original/#page=10)。采用约 12.44 m 的履带长度和 11.20 m 的底盘总宽。外露轮组沿切线布置履带板。可以移开两条履带查看支重轮和驱动轮。没有辨认出铭牌，车辆型号未确认。主臂按约 96 m、后桅杆按约 42 m 绘制，低位主臂被塔基遮挡，钢索、支架数量、涂装和配重布置为估计。

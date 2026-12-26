@@ -9,6 +9,7 @@ export function spacecraftMaxDistance(id: SpacecraftId) {
   if (id === 'starbase-pad-2') return 102
   if (id === 'starbase-tank-farm') return 280
   if (id === 'starbase-deluge-yard') return 185
+  if (id === 'starbase-crawler-crane') return 116
   return ['starlink-tintin', 'starlink-v2-mini', 'starlink-direct', 'starlink-v3', 'starlink-mobile-2', 'starlink-v2'].includes(id) ? 240 : 72
 }
 
