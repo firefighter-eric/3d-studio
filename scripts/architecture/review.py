@@ -73,6 +73,17 @@ sun.data.energy=5.8
 sun.data.angle=radians(2)
 sun.data.color=(1,.879,.734)
 sun.rotation_euler=(-Vector(spec.get("sun",[-.73,-.61,.94]))).to_track_quat("-Z","Y").to_euler()
+# A dark, enclosed hall needs indirect light to judge carving depth. These
+# optional softboxes are review aids, never embedded in the exported GLB.
+for eye,at,radius,energy,rgb in spec.get("reviewLights",[]):
+    fill=bpy.data.objects.new("Bounce",bpy.data.lights.new("Bounce","AREA"))
+    scene.collection.objects.link(fill)
+    fill.location=Vector(eye)
+    fill.rotation_euler=(Vector(at)-fill.location).to_track_quat("-Z","Y").to_euler()
+    fill.data.shape="DISK"
+    fill.data.size=2*radius
+    fill.data.energy=energy
+    fill.data.color=rgb
 cam=bpy.data.objects.new("Review",bpy.data.cameras.new("Angle check"))
 scene.collection.objects.link(cam)
 cam.data.clip_start=.02

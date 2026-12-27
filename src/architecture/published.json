@@ -128,5 +128,18 @@
     "bytes": 19525260,
     "sha256": "6683b75e9e75d33fc1202964f9a513dd11c2923744fc3cb35327ffde598099d8",
     "previewSHA256": "59bd52647ce1377a61928bca9cec55c0f62cd260d1b91519b0ee857f46d8224d"
+  },
+  "hall-of-supreme-harmony": {
+    "size": [
+      130.9173,
+      35.05,
+      97.541
+    ],
+    "triangles": 12823408,
+    "instances": 6578,
+    "meshes": 142,
+    "bytes": 12874304,
+    "sha256": "71154d78fd08e7e0980be12ddca10b038dc8ce936f96510dfe4c568ef8440f43",
+    "previewSHA256": "ae3198ce9370157828e4fcfd89128bebafa1013e7bca72f3ef39cec860003657"
   }
 }
