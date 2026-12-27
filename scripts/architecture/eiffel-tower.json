@@ -634,6 +634,24 @@
         963,
         731
       ]
+    },
+    "courtentry": {
+      "label": "内庭售票厅",
+      "eye": [
+        49.2,
+        -22.45,
+        2.11
+      ],
+      "at": [
+        50.26,
+        -39.81,
+        4.12
+      ],
+      "lens": 29,
+      "frame": [
+        1060,
+        684
+      ]
     }
   },
   "control": {
@@ -664,7 +682,8 @@
       "summit-console": 4,
       "third-deck": 1,
       "dab-plus": 1,
-      "promenade-slab": 4
+      "promenade-slab": 4,
+      "station-doors": 8
     },
     "meshSizes": {
       "masonry-foot": [

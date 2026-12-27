@@ -1004,9 +1004,10 @@ def maconnerie(root):
             beam(s,"dressed",p+UP*1.295,q+UP*1.295,2.569,2.571)
     wheel(s,"springer-base",root)
     # Frontage of the lift stations. Two inward faces meet at the diagonal.
+    gates=set()
     for i,word in enumerate(("EST","NORD","OUEST","SUD")):
         az=i*Q
-        for j in (0,1):
+        for side in (0,1):
             part=skin()
             # Model in the outward-facing frame. Front is the inner court.
             slab(part,"brackets",0,0,1.836,13.179,.418,3.672)
@@ -1037,21 +1038,23 @@ def maconnerie(root):
                 drum(part,"anodised",.047,.036,1.042,12,p)
                 drum(part,"zinc",.071,.916,1.038,12,p,.016)
                 if abs(x)>1:
-                    for j in range(1,5):
+                    for _ in range(4):
                         q=p+1.899*F
                         drum(part,"gasket",.173,0,.052,12,q,.012)
                         drum(part,"anodised",.042,.041,1.028,12,q)
                         drum(part,"zinc",.056,.916,1.056,12,q,.012)
                         beam(part,"brackets",p+.979*UP,q+.979*UP,.018,.063)
                         p=q
-            p=xr(50.644,39.792) if not j else xr(39.792,50.644)
-            finish(part,"station-doors",root,rot(p,az),az+(pi if not j else -Q))
+            p=xr(50.644,39.792) if side==0 else xr(39.792,50.644)
+            gate=finish(part,"station-doors",root,rot(p,az),az+(pi if side==0 else -Q))
+            gates.add((round(gate.location.x,3),round(gate.location.y,3)))
         sign=skin()
         slab(sign,"brackets",0,0,1.396,1.758,.32,2.778,.09)
         slab(sign,"jaune",0,.163,1.448,1.58,.098,2.309,.027)
         legend(sign,"ombre",word,0,.229,1.969,.029)
         for j in range(7):slab(sign,"brackets",0,.221,.722+.122*j,1.03+.161*(j%3),.021,.032)
         finish(sign,"pillar-guide",root,rot(xr(41.741,37.012),az),az+pi)
+    if len(gates)!=8:raise ValueError("Two distinct inward station fronts per pier")
 
 # Assembly: ascenseurs
 def way(z):
