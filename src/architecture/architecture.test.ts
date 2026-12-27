@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Box3, BoxGeometry, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
+import { Box3, BoxGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
 import { exteriorNear } from '../components/orbitFraming'
 import { arrange, measure, streetView } from '../scale/layout'
 import { comparisonHash } from '../scale/links'
@@ -8,6 +8,7 @@ import { readRoute } from '../data/navigation'
 import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById } from '../data/model-library'
 import { buildings, envelope, study } from './specs'
 import { batchBuilding } from './Building'
+import { frameShot } from './framing'
 import published from './published.json'
 
 test('building links, photo credits and camera presets are available for the exact asset list', () => {
@@ -79,4 +80,58 @@ test('batching linked glass and cladding keeps every vertex in its original worl
   model.dispose()
   assert.ok(scene.children[0]===group && group.children.length===6)
   assert.ok(before.equals(measure(scene)))
+})
+
+test('opposite grandstand quadrants keep winding and position when batched', () => {
+  const scene = new Group(), group = new Group()
+  group.position.set(19,6.087,-42)
+  group.rotation.y = .33
+  scene.add(group)
+  const seat = new BoxGeometry(.44,.87,.51), material = new MeshStandardMaterial()
+  seat.translate(63.57,.44,97.11)
+  for (const [x,z] of [[1,1],[1,-1],[-1,1],[-1,-1]]) {
+    const part = new Mesh(seat,material)
+    part.scale.set(x,1,z)
+    group.add(part)
+  }
+  const before = measure(scene)
+  const model = batchBuilding(scene)
+  const after = measure(model.root)
+  assert.equal(model.root.children.length,2)
+  assert.ok(before.min.distanceTo(after.min)<.00001 && before.max.distanceTo(after.max)<.00001)
+  const remaining = new Set(group.children)
+  for (const batch of model.root.children) {
+    assert.ok(batch instanceof InstancedMesh)
+    const local = new Matrix4()
+    for (let i=0; i<batch.count; i++) {
+      batch.getMatrixAt(i,local)
+      assert.ok(local.determinant()>0)
+      const world = local.premultiply(batch.matrixWorld)
+      const match = [...remaining].find(p=>p.matrixWorld.elements.every((v,j)=>Math.abs(v-world.elements[j])<.00001))
+      assert.ok(match)
+      remaining.delete(match)
+    }
+  }
+  assert.equal(remaining.size,0)
+  model.dispose()
+  seat.dispose()
+  material.dispose()
+})
+
+test('a portrait crop cannot back a stadium visitor through the seats or gallery wall', () => {
+  const bounds = new Box3(new Vector3(-148.2,0,-166.15),new Vector3(148.2,69.21,166.15))
+  const { shots } = study('beijing-national-stadium')
+  for (const name of ['stairs','infield','film','gallery','track','terrace']) {
+    const shot = shots[name]
+    const [x,y,z] = shot.eye
+    for (const [w,h] of [[390,580],[630,683],[1536,864]]) {
+      const { eye,target,fov,maxPolarAngle } = frameShot(shot,bounds,w,h,false)
+      assert.deepEqual(eye.toArray(),[x,z,-y])
+      assert.ok(eye.clone().sub(target).angleTo(new Vector3(0,1,0))<=maxPolarAngle)
+      assert.ok(fov>0 && fov<=94.001)
+    }
+  }
+  const hero = frameShot(shots.hero,bounds,390,640,true)
+  assert.ok(hero.fov<=65.001)
+  assert.ok(hero.eye.distanceTo(hero.target)>new Vector3(...shots.hero.eye).distanceTo(new Vector3(...shots.hero.at)))
 })
