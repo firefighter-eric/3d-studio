@@ -3,10 +3,12 @@ import s0 from '../../scripts/architecture/apple-park.json'
 import s1 from '../../scripts/architecture/nvidia-endeavor.json'
 import s2 from '../../scripts/architecture/giga-texas.json'
 import s3 from '../../scripts/architecture/nasa-vab.json'
+import s4 from '../../scripts/architecture/shanghai-tower.json'
 
 export const studies = {
   'apple-park': s0,
   'nvidia-endeavor': s1,
   'giga-texas': s2,
   'nasa-vab': s3,
+  'shanghai-tower': s4,
 }

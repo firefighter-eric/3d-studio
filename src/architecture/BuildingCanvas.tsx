@@ -14,16 +14,26 @@ import './building.css'
 const fromZUp = ([x,y,z]:number[]) => new Vector3(x,z,-y)
 const up = new Vector3(0,1,0)
 
-function daylight() {
+function cityReflection(t:number, v:number) {
+  if (v < -.09) return
+  const x = t*31/(Math.PI*2), n = Math.floor(x), u = x-n
+  const height = .08 + .32 * Math.sin(1.526*n+.17)**4
+  if (u > .88 || v > height) return
+  const open = Math.cos(560*v) > -.32 && Math.sin(42*u) < .8
+  const k = (.29 + .17 * Math.cos(n*7.643)) * (u<.46 ? .64 : 1) * (open ? .52 : 1.26)
+  return [k,k*1.12,k*1.29]
+}
+
+function daylight(city = false) {
   // Original linear HDR panorama for reflections in glass and polished metal.
-  const w = 512, h = 256, a = new Float32Array(w*h*4)
+  const w = city ? 1024 : 512, h = w/2, a = new Float32Array(w*h*4)
   for (let j=0;j<h;j++) for (let i=0;i<w;i++) {
     const t = i*Math.PI*2/w, v = j*2/h-1
     const skyline = .02*Math.sin(21*t)+.037*Math.cos(8*t)+.008*Math.cos(103*t)
     const mist = .21*Math.max(0,Math.sin(21*t+41*v)*Math.cos(48*v-9*t)+.18)*Math.exp(-12*(v-.27)**2)
     const k = MathUtils.clamp(v*1.8,0,1)
-    const rgb = v < -.09 ? [.23,.216,.202] : v < skyline ? [.089,.123,.12]
-      : [1.59-1.31*k+mist,1.83-1.33*k+mist,2.12-1.09*k+mist]
+    const rgb = (city && cityReflection(t,v)) || (v < -.09 ? [.23,.216,.202] : v < skyline ? [.089,.123,.12]
+      : [1.59-1.31*k+mist,1.83-1.33*k+mist,2.12-1.09*k+mist])
     a.set([...rgb,1], (j*w+i)*4)
   }
   const tex = new DataTexture(a,w,h,RGBAFormat,FloatType)
@@ -33,7 +43,8 @@ function daylight() {
 }
 
 function Pavilion({ id, span }: { id: BuildingId; span: number }) {
-  const texture = useMemo(daylight, [])
+  const { city } = study(id)
+  const texture = useMemo(() => daylight(city), [city])
   const light = useRef<DirectionalLight>(null)
   const { scene, invalidate } = useThree()
   const spec = study(id)

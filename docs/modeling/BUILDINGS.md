@@ -55,3 +55,13 @@
 按 2024 年 7 月芯级转运时的南门状态重建。采光板分格、北面观景台与细节、屋面设备、天线与门内桁架据照片和历史调查估算。未含发射控制中心、运载器和完整内部工位。
 
 [NASA · 高低跨与总体尺寸](https://www.nasa.gov/kennedy/partnerships/vehicleassemblybuilding/) · [NASA · 航天飞机设施调查，第 161–162 页](https://tdglobal.ksc.nasa.gov/servlet/sm.web.Fetch/SpaceShuttleSurvey.pdf?did=941647&rhid=1000&type=released#page=161) · [NASA · 南墙旗帜与徽记](https://www.nasa.gov/image-article/a-floridian-sunset/) · [NASA · Artemis II 芯级转运航拍](https://commons.wikimedia.org/wiki/File:Artemis_II_Core_Stage_Offload_and_Transport_to_VAB_%28KSC-20240724-PH-JBP01_0035%29.png) · [NASA · 四个装配间布局](https://commons.wikimedia.org/wiki/File:VAB_Layout.jpg)
+
+### 05 · [上海中心大厦](https://3d-studio-hazel.vercel.app/#models/shanghai-tower)
+
+124.113 × 632 × 129.603 米 · 2,373,552 个三角面 · 10.68 MiB · [参数与参考](../../scripts/architecture/shanghai-tower.json) · [可编辑建模脚本](../../scripts/architecture/shanghai-tower.py)
+
+建筑最高点 632 米，主体结构约 580 米。以 45 米处为基准面，主弧半径 88.38 米，小弧半径约 19.453 米，凹口 95°。按分区加强层标高放样，外墙转至 605 米累计 120°，顶部随标高延续。按 9 个分区分离内外幕墙，环梁、吊杆、双层加强桁架、270 台风机、悬挑裙房、石材入口和旋转门均用几何制作。用两张街景回推相机，复核斜切塔冠、V 形折线、设备层和裙楼位置，另做灰模及局部检查。玻璃使用程序生成的城市反射。
+
+按建成实拍还原主塔及相连裙房。逐层收分、楼板半径、裙房外廓、塔冠收边、风机叶片与入口细部含估算。玻璃内只制作可见构件，未含地下层和周边街区。
+
+[上海中心 · 双层幕墙与造型](https://www.shanghaitower.com/news_2/14.html) · [Gensler · 幕墙设计与分格](https://www.gensler.com/uploads/document/242/file/Shanghai_Tower_Facade_Design_Process_11_10_2011.pdf) · [Sustainability · 基准截面与旋转表](https://www.mdpi.com/2071-1050/16/10/4146) · [香港理工大学 · 结构分区及标准层平面](https://ira.lib.polyu.edu.hk/bitstream/10397/6740/1/SHM%20of%20Shanghai%20Tower%20-%20R1.pdf#page=6) · [远大铝业 · 直立阶梯式幕墙](https://www.yuandacn.com/index.php/zh/projects-cn/69-domestic/shanghai/200-shanghai-center-building.html) · [上海中心 · 270 台风机](https://www.shanghaitower.com/news_2/34.html) · [Gensler · 裙房](https://www.gensler.com/projects/shanghai-tower-retail-podium) · [SWA · 露台和景观](https://www.swagroup.com/projects/shanghai-tower/) · [谷德 · 幕墙与入口实拍](https://www.gooood.cn/shanghai-tower-by-gensler.htm) · [The Facade Atlas · 街道实景与施工细节](https://www.thefacadeatlas.com/projects/tfa-000010-shanghai-tower-shanghai)
