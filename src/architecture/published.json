@@ -24,5 +24,18 @@
     "bytes": 3636540,
     "sha256": "00f3c430107db90579652341bc9e10aa888f9d2cb05bf7871309488130256a39",
     "previewSHA256": "4ac038dac7c0c6c6e4963b81688970dc4fe0478383f3ebb6a3461ce40093640a"
+  },
+  "giga-texas": {
+    "size": [
+      1179.7833,
+      29.619,
+      353.8695
+    ],
+    "triangles": 3480720,
+    "instances": 2097,
+    "meshes": 29,
+    "bytes": 4686848,
+    "sha256": "3c8d64d3c3dc48e97a694538b2ce65f3edf860c917149757616a4835b8cee387",
+    "previewSHA256": "c5e29932e28f3fbbefb1b1f6ca80391f7b7e49d9aa03407a83acc9601b912bdd"
   }
 }

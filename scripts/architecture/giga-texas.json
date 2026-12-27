@@ -1,0 +1,223 @@
+{
+  "name": "特斯拉得州超级工厂",
+  "english": "Tesla Gigafactory Texas",
+  "place": "美国 · 奥斯汀",
+  "author": "Tesla",
+  "about": "2022 年投产初期的奥斯汀主厂房。高速公路一侧的深色连续带窗沿切角折回，五组光伏阵列以留白拼出 TESLA。切到月台、机组和光伏机位可以查看单件。",
+  "sizing": "主厂房长 3,826 英尺（1,166.16 米），外墙高 80 英尺（24.38 米）。据航拍反推宽约 344 米、四角各切去约 66 米。整件外廓包括收货平台、门廊和排气筒。",
+  "limits": "以 2022 年二季度屋顶和当年地面影像为准。板件数量、设备高度、门厅及背面月台按照片估算。未包含生产线、停车场、后续南端扩建和独立厂房。",
+  "aliases": [
+    "Gigafactory Texas",
+    "Giga Texas",
+    "Giga Austin",
+    "德州超级工厂",
+    "得州工厂",
+    "德克萨斯超级工厂",
+    "特斯拉总部",
+    "Tesla Austin",
+    "Austin"
+  ],
+  "parts": [
+    "eight-sided-factory-and-roof",
+    "unitised-west",
+    "west-vestibule",
+    "north-upper-receiving",
+    "five-photovoltaic-blocks",
+    "photovoltaics-A",
+    "racked-modules",
+    "five-fan-chiller",
+    "paint-shop-vent"
+  ],
+  "sources": [
+    [
+      "Tesla 厂区资料",
+      "https://www.tesla.com/giga-texas"
+    ],
+    [
+      "投产活动公布的长度和体积",
+      "https://teslanorth.com/2022/04/08/elon-musk-details-teslas-giga-texas-worlds-largest-factory-by-volume/"
+    ],
+    [
+      "投产时的高度记录",
+      "https://www.powernationtv.com/post/elon-musk-announces-cybertruck-release-optimus-robot-production-at-teslas-cyber-rodeo-event"
+    ],
+    [
+      "Sendero Industries 北立面航拍",
+      "https://senderoindustries.com/project/giga-texas/"
+    ],
+    [
+      "Tesla 二季度屋面全景及卫星对照",
+      "https://www.teslarati.com/teslas-giga-texas-solar-roof-space/"
+    ],
+    [
+      "北端机组与光伏排布",
+      "https://www.teslarati.com/teslas-self-inscription-atop-gigafactory-texas-with-solar-panels-continues/"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "鸟瞰",
+      "eye": [
+        -740,
+        -1150,
+        643
+      ],
+      "at": [
+        -91,
+        -7,
+        6
+      ],
+      "lens": 42,
+      "frame": [
+        1420,
+        862
+      ]
+    },
+    "west": {
+      "label": "西面",
+      "eye": [
+        -578.052,
+        -595.956,
+        297.451
+      ],
+      "at": [
+        -110.862,
+        116.864,
+        -70.309
+      ],
+      "lens": 23.527,
+      "frame": [
+        1430,
+        590
+      ],
+      "roll": 0.245
+    },
+    "north": {
+      "label": "北端",
+      "eye": [
+        -831.624,
+        -304.991,
+        129.688
+      ],
+      "at": [
+        -222.065,
+        93.003,
+        22.003
+      ],
+      "lens": 23.6,
+      "frame": [
+        1344,
+        691
+      ],
+      "roll": 0.041
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        112,
+        -211,
+        3.9
+      ],
+      "at": [
+        129,
+        -171.7,
+        5.64
+      ],
+      "lens": 37,
+      "frame": [
+        1020,
+        612
+      ]
+    },
+    "cargo": {
+      "label": "月台",
+      "eye": [
+        -385,
+        -190,
+        3.74
+      ],
+      "at": [
+        -365,
+        -171.32,
+        4.87
+      ],
+      "lens": 38,
+      "frame": [
+        1050,
+        650
+      ]
+    },
+    "chiller": {
+      "label": "机组",
+      "eye": [
+        -564,
+        -139,
+        39.14
+      ],
+      "at": [
+        -543,
+        -116,
+        24
+      ],
+      "lens": 38,
+      "frame": [
+        1150,
+        730
+      ]
+    },
+    "solar": {
+      "label": "光伏",
+      "eye": [
+        32.7,
+        -62.88,
+        30.1
+      ],
+      "at": [
+        24.1,
+        -46.82,
+        23.63
+      ],
+      "lens": 34,
+      "frame": [
+        1010,
+        670
+      ]
+    },
+    "terrace": {
+      "label": "顶视",
+      "eye": [
+        0,
+        -0.01,
+        2088.3
+      ],
+      "at": [
+        0,
+        0,
+        24.32
+      ],
+      "lens": 61.7,
+      "frame": [
+        1440,
+        446
+      ]
+    }
+  },
+  "visitor": [
+    124.1,
+    -174.94,
+    0.136
+  ],
+  "sun": [
+    0.56,
+    -0.89,
+    0.58
+  ],
+  "control": {
+    "size": [
+      1179.7833,
+      29.619,
+      353.87
+    ],
+    "tolerance": 0.05
+  }
+}
