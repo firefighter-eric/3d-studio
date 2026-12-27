@@ -8,6 +8,7 @@ import { CanvasBoundary, ContextLossGuard, RenderReady, type ViewActions } from 
 import { exteriorNear, rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { Building } from './Building'
+import { frameShot } from './framing'
 import { envelope, study, type BuildingId, type Shot } from './specs'
 import './building.css'
 
@@ -88,17 +89,10 @@ function Framing({ view, span, rotate, actions, hero, bounds }: { view: Shot; bo
     const controls = ref.current!
     const restore = previous.current === view ? rememberOrbit(controls) : undefined
     previous.current = view
-    const pos = fromZUp(view.eye), target = fromZUp(view.at)
-    const vertical = view.frame[1]/view.frame[0]
-    const clear = hero ? Math.max(.52, 1-181/height) : 1
-    const factor = Math.max(height/width, vertical/clear)
-    const vfov = 2 * Math.atan(18 * factor / view.lens)
-    const max = MathUtils.degToRad(65)
-    if (vfov > max) {
-      pos.sub(target).multiplyScalar(Math.tan(vfov/2)/Math.tan(max/2)).add(target)
-    }
-    camera.fov = MathUtils.radToDeg(Math.min(vfov,max))
-    camera.position.copy(pos)
+    const { eye, target, fov, maxPolarAngle } = frameShot(view,bounds,width,height,hero)
+    controls.maxPolarAngle = maxPolarAngle
+    camera.fov = fov
+    camera.position.copy(eye)
     camera.far = span*32
     camera.updateProjectionMatrix()
     controls.target.copy(target)
@@ -106,7 +100,7 @@ function Framing({ view, span, rotate, actions, hero, bounds }: { view: Shot; bo
     controls.saveState()
     restore?.()
     invalidate()
-  },[camera,invalidate,view,span,width,height,hero])
+  },[camera,invalidate,view,span,width,height,hero,bounds])
   useFrame(({gl}) => {
     if (!ref.current || gl.xr.isPresenting) return
     const distance = camera.position.distanceTo(ref.current.target)
@@ -127,7 +121,7 @@ function Framing({ view, span, rotate, actions, hero, bounds }: { view: Shot; bo
     }
   },[camera,invalidate])
   return <OrbitControls makeDefault ref={ref} enableDamping enablePan autoRotate={rotate} autoRotateSpeed={.68}
-    maxPolarAngle={Math.PI*.555} minDistance={.17} maxDistance={span*15} />
+    minDistance={.17} maxDistance={span*15} />
 }
 
 // For local visual reviews, report the frame rate during continuous orbit.
