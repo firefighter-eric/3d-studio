@@ -14,10 +14,10 @@ await mkdir('src/architecture', { recursive: true })
 
 if (mode === 'prepare') {
   let bytes = await readFile(out + '/' + id + '.glb')
-  if (bytes.length > 10 * 1024 ** 2) {
+  if (source.draco || bytes.length > 10 * 1024 ** 2) {
     const doc = await io.readBinary(bytes)
     await doc.transform(weld(), dedup(), prune({ keepLeaves: true }))
-    if ((await io.writeBinary(doc)).length > 10 * 1024 ** 2) {
+    if (source.draco || (await io.writeBinary(doc)).length > 10 * 1024 ** 2) {
       await doc.transform(draco({ quantizePosition: 20, quantizeNormal: 14, encodeSpeed: 7, decodeSpeed: 8 }))
     }
     bytes = await io.writeBinary(doc)

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Box3, BoxGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three'
+import { Box3, BoxGeometry, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
+import { exteriorNear } from '../components/orbitFraming'
 import { arrange, measure, streetView } from '../scale/layout'
 import { comparisonHash } from '../scale/links'
 import { readRoute } from '../data/navigation'
@@ -36,6 +37,25 @@ test('building links, photo credits and camera presets are available for the exa
     assert.equal(multi.street,undefined)
     assert.ok(multi.width>width*2)
   }
+})
+
+test('distant cladding resolves at millimetre depth while close-ups keep their near plane', () => {
+  const camera = new PerspectiveCamera(40, 1.3, .55, 7200)
+  const box = new Box3(new Vector3(-85, 0, -112), new Vector3(85, 172, 112))
+  camera.position.set(0, 124, 550)
+  const near = exteriorNear(camera, box, camera.near)
+  assert.ok(near < 550-112)
+  camera.near = near
+  camera.updateProjectionMatrix()
+  const depth24 = (z: number) =>
+    Math.round((new Vector3(0,0,-z).applyMatrix4(camera.projectionMatrix).z + 1) / 2 * (2 ** 24 - 1))
+  assert.ok(depth24(575.003) > depth24(575))
+  camera.position.set(0, 1.62, 110)
+  assert.equal(exteriorNear(camera, box, .003), .003)
+  camera.position.z = 113
+  camera.aspect = 5
+  assert.ok(exteriorNear(camera, box, .003) < .1)
+  assert.equal(exteriorNear(camera, new Box3(), .003), .003)
 })
 
 test('batching linked glass and cladding keeps every vertex in its original world position', () => {

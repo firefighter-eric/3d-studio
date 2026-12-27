@@ -7,7 +7,7 @@ import type { OrbitControls as Orbit } from 'three-stdlib'
 import { Box3, Group, MathUtils, Mesh, PerspectiveCamera, Vector3 } from 'three'
 import { libraryModelById } from '../data/model-library'
 import { useManagedGLTF } from '../components/useManagedGLTF'
-import { rememberOrbit } from '../components/orbitFraming'
+import { exteriorNear, rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { CanvasBoundary, ContextLossGuard, RenderReady, StudioLights, type ViewActions } from '../components/StudioCanvas'
 import { isSpacecraftId } from '../spacecraft/specs'
@@ -109,6 +109,14 @@ function Camera({ actions, focus, layout, eye, autoRotate, setStep }: Props & { 
   const orbit = useRef<Orbit>(null)
   const grid = useRef(0)
   const previous = useRef<{ layout: Lineup; focus: number; eye: boolean } | null>(null)
+  const bounds = useMemo(() => {
+    const box = new Box3()
+    for (const { x, front = 0, floor = 0, width, height, depth } of layout.items) {
+      box.expandByPoint(new Vector3(x-width/2, floor, front-depth))
+      box.expandByPoint(new Vector3(x+width/2, floor+height, front))
+    }
+    return box
+  }, [layout])
   const selected = layout.items.find(s => s.index === focus) ?? layout
   const extent = Math.max(layout.width, layout.height, layout.depth)
   useLayoutEffect(() => {
@@ -130,7 +138,9 @@ function Camera({ actions, focus, layout, eye, autoRotate, setStep }: Props & { 
   useFrame(({ gl }) => {
     if (gl.xr.isPresenting || !orbit.current) return
     const distance = camera.position.distanceTo(orbit.current.target)
-    const near = MathUtils.clamp(distance * .002, .00005, 2)
+    // Preserve the foreground grid when orbiting just above the floor.
+    const near = Math.min(Math.max(2, camera.position.y * .55),
+      exteriorNear(camera, bounds, MathUtils.clamp(distance * .002, .00005, 2)))
     if (near !== camera.near) {
       camera.near = near
       camera.updateProjectionMatrix()

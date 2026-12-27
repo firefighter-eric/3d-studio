@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from 'react'
-import { Group, InstancedMesh, Mesh, MeshStandardMaterial, type Object3D } from 'three'
+import { useEffect, useLayoutEffect, useMemo } from 'react'
+import { Group, InstancedMesh, Mesh, MeshStandardMaterial, type Box3, type Object3D } from 'three'
 import { useManagedGLTF } from '../components/useManagedGLTF'
 import { buildingPath, type BuildingId } from './specs'
 
@@ -37,9 +37,12 @@ export function batchBuilding(scene: Object3D) {
   return { root, dispose: () => batches.forEach(m => m.dispose()) }
 }
 
-export function Building({ id }: { id: BuildingId }) {
+export function Building({ id, bounds }: { id: BuildingId; bounds?: Box3 }) {
   const { scene } = useManagedGLTF(buildingPath(id) + '.glb', '/vendor/draco/', { clone:false })
   const model = useMemo(() => batchBuilding(scene), [scene])
+  useLayoutEffect(() => {
+    bounds?.setFromObject(model.root)
+  }, [bounds, model])
   useEffect(() => model.dispose, [model])
   return <primitive object={model.root} dispose={null} />
 }
