@@ -109,11 +109,11 @@
       69.21,
       332.3
     ],
-    "triangles": 10110387,
+    "triangles": 10112149,
     "instances": 182,
     "meshes": 76,
-    "bytes": 15116160,
-    "sha256": "504d13d315327d7aca8ea65fe4e26bc99f7355d84fd84cbaee82d16dac784cac",
-    "previewSHA256": "30d978df533ec98b2c2853dcbe2b0fb8c43a34c04853aa656c1b79d43f9b5571"
+    "bytes": 15126252,
+    "sha256": "47db6d3f46478662dfc84adfc58386f671ef21860580c8213fe1445651851b84",
+    "previewSHA256": "d20ac9c3028e503debceb3ba78ebc0f6f366d4f32887e6cb61870b36dd33e996"
   }
 }

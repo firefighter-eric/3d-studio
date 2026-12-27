@@ -595,11 +595,11 @@ def panels():
             edges.append((shoulder(a),shoulder(b)))
             outside.extend([a%tau,b%tau])
         edges.append((xy(steel_arm(j,1)[1]),xy(steel_arm(j+3,-1)[1])))
-    for nodes in [inside,outside]:
-        nodes=sorted(set(nodes))
-        for i,a in enumerate(nodes):
-            b=nodes[i-1]
-            edges.append((opening(a),opening(b)) if nodes is inside else (shoulder(a),shoulder(b)))
+    for boundary,is_opening in [(inside,True),(outside,False)]:
+        angles=sorted(set(boundary))
+        for i,a in enumerate(angles):
+            b=angles[i-1]
+            edges.append((opening(a),opening(b)) if is_opening else (shoulder(a),shoulder(b)))
     def cross(p,q):return p.x*q.y-p.y*q.x
     pts={}
     def key(p):
@@ -651,13 +651,19 @@ def panels():
             area=.5*sum(cross(cycle[j-1],p) for j,p in enumerate(cycle))
             if .049<area<3250:
                 cells.append((area,cycle))
+    # The analytic annulus includes small slivers lost to the polygonal
+    # approximation. A missing oculus boundary loses entire panel rows.
+    area=sum(a for a,poly in cells)
+    expected=pi*(139.8*157.52-HX*HY)
+    if abs(area-expected)>.001*expected:
+        raise RuntimeError("Incomplete roof panel coverage")
     return cells
 
 def roof(root):
     colours()
     films,trim,purlins,ceiling,arches,side,frame,lights,cap=[skin() for i in range(9)]
     cells=panels()
-    group=node("double-membrane",root,local_fields=len(cells))
+    group=node("double-membrane",root,local_fields=len(cells),plan_coverage_m2=sum(a for a,p in cells))
     RNG[0]=344141
     count=0
     for area,poly in cells:
