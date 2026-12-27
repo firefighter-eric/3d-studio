@@ -1,0 +1,175 @@
+{
+  "name": "NVIDIA Endeavor",
+  "english": "NVIDIA Endeavor",
+  "place": "美国 · 圣克拉拉",
+  "author": "Gensler",
+  "about": "英伟达总部一期。三角形屋面在出入口上方抬起，沿周边向下折落。穿过斜向步桥，可以看到倾斜的玻璃幕墙和门厅上方的深檐。",
+  "sizing": "屋面高点取 50 英尺（15.24 米）。幕墙板采用 12 × 4 英尺模数。按照片中的分格推算结构网格，平面约 2.27 万平方米。",
+  "limits": "范围为 Endeavor 主楼与局部步桥。边长、折面节点、245 个小天窗的分布及内庭设备按公开照片复原。未含 Voyager、地下车库及完整园区。",
+  "aliases": [
+    "英伟达总部",
+    "英伟达大楼",
+    "NVIDIA HQ",
+    "NVIDIA Santa Clara",
+    "奋进大楼",
+    "硅谷"
+  ],
+  "parts": [
+    "folded-aluminium-canopy",
+    "modular-daylights",
+    "triangular-skylight",
+    "twelve-foot-cassettes",
+    "trapezoidal-entry-2788",
+    "diagonal-arrival-bridge",
+    "terraced-native-grasses",
+    "corner-terrace"
+  ],
+  "sources": [
+    [
+      "Gensler 设计资料",
+      "https://www.gensler.com/projects/nvidia"
+    ],
+    [
+      "Enclos 幕墙模数与结构",
+      "https://enclos.com/project/nvidia/"
+    ],
+    [
+      "The Architect’s Newspaper 屋面高度与采光",
+      "https://www.archpaper.com/2018/04/genslers-nvidia-headquarters-super-roof/"
+    ],
+    [
+      "Kier + Wright 竣工实景",
+      "https://kierwright.com/project/nvidia-corporate-headquarters/"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "鸟瞰",
+      "eye": [
+        145,
+        -226,
+        117
+      ],
+      "at": [
+        0,
+        -23,
+        7
+      ],
+      "lens": 39,
+      "frame": [
+        1280,
+        840
+      ]
+    },
+    "front": {
+      "label": "正面",
+      "eye": [
+        -24.65,
+        -227.61,
+        47.04
+      ],
+      "at": [
+        -3.38,
+        -40.639,
+        6.38
+      ],
+      "lens": 31.85,
+      "frame": [
+        1200,
+        600
+      ],
+      "roll": -0.14
+    },
+    "west": {
+      "label": "转角",
+      "eye": [
+        170.819,
+        -180.227,
+        73.1
+      ],
+      "at": [
+        -23.603,
+        -18.071,
+        -3.78
+      ],
+      "lens": 30.113,
+      "frame": [
+        1200,
+        600
+      ],
+      "roll": -0.733
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        1,
+        -105.25,
+        5.17
+      ],
+      "at": [
+        0,
+        -69.58,
+        7.38
+      ],
+      "lens": 30,
+      "frame": [
+        990,
+        500
+      ]
+    },
+    "glass": {
+      "label": "幕墙",
+      "eye": [
+        48,
+        -79,
+        6.16
+      ],
+      "at": [
+        29,
+        -69,
+        7
+      ],
+      "lens": 32,
+      "frame": [
+        1000,
+        650
+      ]
+    },
+    "roof": {
+      "label": "天窗",
+      "eye": [
+        41,
+        -43,
+        29.3
+      ],
+      "at": [
+        23.2,
+        -38.6,
+        14.29
+      ],
+      "lens": 33,
+      "frame": [
+        1060,
+        640
+      ]
+    }
+  },
+  "visitor": [
+    -5.24,
+    -74.12,
+    2.73
+  ],
+  "sun": [
+    -0.69,
+    -0.79,
+    0.42
+  ],
+  "control": {
+    "size": [
+      220.86,
+      15.24,
+      211.453
+    ],
+    "tolerance": 0.05
+  }
+}
