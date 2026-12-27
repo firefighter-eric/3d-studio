@@ -180,5 +180,18 @@
     "bytes": 12241340,
     "sha256": "2e28e7d1935c31a0ffe98d4499d16a40e1704e33b4015bf8378f40ccbe9952a1",
     "previewSHA256": "7e2f50992b50a027f41952595acb6fe028a6c10455d9771414e5157a6c79780d"
+  },
+  "sydney-opera-house": {
+    "size": [
+      157.4975,
+      67,
+      227.4074
+    ],
+    "triangles": 11520910,
+    "instances": 1170,
+    "meshes": 243,
+    "bytes": 22814404,
+    "sha256": "2a50b3530408c381247f42ec5d9f6541e57563277a8b582888dd103e243def16",
+    "previewSHA256": "62e64f46963bc858a30c1c9c93d868a85f970f8a657b8bb35fb826853ffb0814"
   }
 }
