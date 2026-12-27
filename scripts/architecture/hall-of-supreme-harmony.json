@@ -1,0 +1,648 @@
+{
+  "name": "故宫太和殿",
+  "english": "Hall of Supreme Harmony · Forbidden City",
+  "place": "中国 · 北京",
+  "author": "清代工部营缮体系 · 康熙年间重建",
+  "about": "沿丹陛登上三台，走过红柱、菱花隔扇和两层斗栱。转到檐角能看到仙人骑凤、十只走兽和垂兽，进殿抬头可见宝座上方的蟠龙藻井。",
+  "sizing": "太和殿高 26.92 米，连台基高 35.05 米。台明按殿阔 63.93 米、进深 37.17 米定位。柱网东西 60.13 米、南北 33.35 米。整件外廓包含三台南部、台阶和螭首。龙椅座宽 1.585 米、通高 1.725 米。",
+  "limits": "据故宫院藏资料、柱网研究和照片重建。三台只取太和殿一段，北侧收于通往中和殿的连接处。各级台面、举折曲线、斗栱细部、瓦垄数量、彩画、脊兽雕饰和殿内陈设按图推定。不含两翼廊庑及相邻殿宇。",
+  "aliases": [
+    "紫禁城",
+    "故宫博物院",
+    "北京故宫",
+    "金銮殿",
+    "太和殿",
+    "Taihedian",
+    "Forbidden City",
+    "Palace Museum",
+    "Hall of Supreme Harmony"
+  ],
+  "parts": [
+    "tai-ming",
+    "chi-outlet",
+    "gilded-leaf",
+    "dragon-column",
+    "eave-column",
+    "seven-cai",
+    "nine-cai",
+    "dragon-frieze",
+    "wa-dang",
+    "drip-tile",
+    "barrels-and-pans",
+    "flying-rafters",
+    "cloud-board",
+    "carved-cloud-ramp",
+    "ridge-beast",
+    "chiwen",
+    "dragon-throne",
+    "coiled-dragon-and-pearl",
+    "bronze-crane",
+    "dragon-tortoise",
+    "incense-tripod",
+    "jialiang",
+    "equatorial-dial",
+    "elephant-and-vase",
+    "luduan",
+    "gilt-crane",
+    "incense-pavilion",
+    "jian-ji-sui-you"
+  ],
+  "sources": [
+    [
+      "故宫博物院 · 殿高、形制、大吻与陈设",
+      "https://www.dpm.org.cn/explore/building/236465.html"
+    ],
+    [
+      "结构分析 · 第一图柱距及殿身剖面",
+      "https://multimedia.scmp.com/culture/article/forbidden-city/downloads/M2014.pdf#page=2"
+    ],
+    [
+      "广东工业大学 · 座基尺寸、平面与南立面",
+      "https://jianzhushi.gdut.edu.cn/zgjzs/gdmtlm/gd.htm"
+    ],
+    [
+      "故宫博物院 · 大木结构与营造尺度",
+      "https://www.dpm.org.cn/Uploads/File/pdf/63/8e/ce/638ece58a915fc2274f338f82f53209e.pdf#page=1"
+    ],
+    [
+      "故宫博物院 · 工字形三台",
+      "https://artsandculture.google.com/story/1AWx0BllwxhDJg?hl=zh-CN"
+    ],
+    [
+      "故宫博物院 · 走兽与瓦件规格",
+      "https://img.dpm.org.cn/Uploads/File/2018/06/04/u5b1530b6437db.pdf#page=3"
+    ],
+    [
+      "西南交通大学 · 溜金斗栱构造",
+      "https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.2015.05.017"
+    ],
+    [
+      "三台排水 · 螭首尺寸",
+      "https://www.thepaper.cn/newsDetail_forward_24057721"
+    ],
+    [
+      "太和殿木构图解与实景",
+      "https://www.thepaper.cn/newsDetail_forward_8974236"
+    ],
+    [
+      "太和殿与广场 · 外朝平面",
+      "https://www.sohu.com/a/312794936_100189232"
+    ],
+    [
+      "故宫博物院 · 雕龙髹金大椅",
+      "https://young.dpm.org.cn/info/305"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        52,
+        -138,
+        45
+      ],
+      "at": [
+        3.021,
+        -10,
+        11.3
+      ],
+      "lens": 32.77,
+      "frame": [
+        1440,
+        960
+      ]
+    },
+    "front": {
+      "label": "南立面",
+      "eye": [
+        1.108,
+        -286.532,
+        17.519
+      ],
+      "at": [
+        -0.653,
+        0,
+        12.019
+      ],
+      "lens": 78.713,
+      "frame": [
+        1600,
+        680
+      ],
+      "roll": -0.044
+    },
+    "court": {
+      "label": "丹陛",
+      "eye": [
+        0.04,
+        -103,
+        1.65
+      ],
+      "at": [
+        0,
+        -22,
+        14
+      ],
+      "lens": 37,
+      "frame": [
+        1232,
+        735
+      ]
+    },
+    "corner": {
+      "label": "东南角",
+      "eye": [
+        74,
+        -68,
+        2.17
+      ],
+      "at": [
+        22,
+        -22,
+        13
+      ],
+      "lens": 27,
+      "frame": [
+        1080,
+        682
+      ]
+    },
+    "close": {
+      "label": "斗栱",
+      "eye": [
+        17.25,
+        -24,
+        13
+      ],
+      "at": [
+        13,
+        -16.6,
+        15.11
+      ],
+      "lens": 45,
+      "frame": [
+        950,
+        628
+      ]
+    },
+    "plaque": {
+      "label": "匾额",
+      "eye": [
+        0.05,
+        -23.72,
+        18.605
+      ],
+      "at": [
+        0,
+        -15.69,
+        20.16
+      ],
+      "lens": 70,
+      "frame": [
+        902,
+        929
+      ]
+    },
+    "hip": {
+      "label": "走兽",
+      "eye": [
+        -20.781,
+        -32.99,
+        20.14
+      ],
+      "at": [
+        -28.49,
+        -15.633,
+        23.268
+      ],
+      "lens": 95,
+      "frame": [
+        1100,
+        686
+      ]
+    },
+    "chi": {
+      "label": "正吻",
+      "eye": [
+        21,
+        -10,
+        34
+      ],
+      "at": [
+        15.338,
+        0,
+        33
+      ],
+      "lens": 54,
+      "frame": [
+        960,
+        640
+      ]
+    },
+    "door": {
+      "label": "隔扇",
+      "eye": [
+        1.1,
+        -19.611,
+        9.801
+      ],
+      "at": [
+        2.228,
+        -13.041,
+        10.43
+      ],
+      "lens": 47,
+      "frame": [
+        952,
+        742
+      ]
+    },
+    "stone": {
+      "label": "螭首",
+      "eye": [
+        -6.418,
+        -57.039,
+        3.12
+      ],
+      "at": [
+        -9.248,
+        -50.501,
+        4.371
+      ],
+      "lens": 42,
+      "frame": [
+        921,
+        647
+      ]
+    },
+    "plan": {
+      "label": "三台",
+      "eye": [
+        0,
+        -11,
+        148
+      ],
+      "at": [
+        0,
+        -10.99,
+        2
+      ],
+      "lens": 36,
+      "frame": [
+        1220,
+        1004
+      ]
+    },
+    "side": {
+      "label": "重檐",
+      "eye": [
+        101,
+        -8,
+        35
+      ],
+      "at": [
+        0,
+        -1,
+        16
+      ],
+      "lens": 43,
+      "frame": [
+        1212,
+        766
+      ]
+    },
+    "north": {
+      "label": "北立面",
+      "eye": [
+        -38,
+        96,
+        33
+      ],
+      "at": [
+        0,
+        1,
+        15
+      ],
+      "lens": 40,
+      "frame": [
+        1190,
+        690
+      ]
+    },
+    "gallery": {
+      "label": "廊下",
+      "eye": [
+        21,
+        -15.401,
+        9.785
+      ],
+      "at": [
+        3,
+        -14.632,
+        11.234
+      ],
+      "lens": 30,
+      "frame": [
+        1091,
+        727
+      ]
+    },
+    "center": {
+      "label": "明间",
+      "eye": [
+        0,
+        -12.381,
+        9.765
+      ],
+      "at": [
+        0,
+        0.955,
+        12.687
+      ],
+      "lens": 29,
+      "frame": [
+        1111,
+        852
+      ]
+    },
+    "throne": {
+      "label": "宝座",
+      "eye": [
+        0,
+        -2.962,
+        11.384
+      ],
+      "at": [
+        0,
+        4.554,
+        11.952
+      ],
+      "lens": 41,
+      "frame": [
+        1016,
+        805
+      ]
+    },
+    "chair": {
+      "label": "龙椅",
+      "eye": [
+        0.007,
+        0.271,
+        11.265
+      ],
+      "at": [
+        0,
+        4.55,
+        11.356
+      ],
+      "lens": 39,
+      "frame": [
+        1024,
+        833
+      ]
+    },
+    "caisson": {
+      "label": "藻井",
+      "eye": [
+        0,
+        2.373,
+        11.467
+      ],
+      "at": [
+        0,
+        2.926,
+        17.944
+      ],
+      "lens": 32,
+      "frame": [
+        973,
+        1024
+      ]
+    },
+    "turtle": {
+      "label": "龟鹤",
+      "eye": [
+        7.42,
+        -44.461,
+        9.403
+      ],
+      "at": [
+        7.649,
+        -41.23,
+        9.512
+      ],
+      "lens": 19,
+      "frame": [
+        1116,
+        772
+      ]
+    },
+    "sundial": {
+      "label": "日晷",
+      "eye": [
+        33.342,
+        -42.472,
+        9.832
+      ],
+      "at": [
+        33.57,
+        -39.16,
+        9.12
+      ],
+      "lens": 27,
+      "frame": [
+        816,
+        921
+      ]
+    },
+    "measure": {
+      "label": "嘉量",
+      "eye": [
+        -31.426,
+        -41.319,
+        9.01
+      ],
+      "at": [
+        -33.57,
+        -39.16,
+        9.031
+      ],
+      "lens": 18,
+      "frame": [
+        804,
+        896
+      ]
+    },
+    "stair": {
+      "label": "御路",
+      "eye": [
+        1.553,
+        -60.216,
+        1.483
+      ],
+      "at": [
+        0,
+        -53.603,
+        3.79
+      ],
+      "lens": 41,
+      "frame": [
+        968,
+        887
+      ]
+    },
+    "courtwide": {
+      "label": "南广场",
+      "eye": [
+        0,
+        -238.521,
+        1.118
+      ],
+      "at": [
+        0,
+        0,
+        20.195
+      ],
+      "lens": 42.543,
+      "frame": [
+        1600,
+        480
+      ],
+      "roll": 0
+    }
+  },
+  "draco": true,
+  "dense": true,
+  "sun": [
+    0.686,
+    -0.924,
+    0.854
+  ],
+  "visitor": [
+    -0.71,
+    -28.8,
+    7.24
+  ],
+  "control": {
+    "size": [
+      130.91731,
+      35.05,
+      97.541
+    ],
+    "tolerance": 0.004,
+    "counts": {
+      "eave-column": 32,
+      "gold-line-column": 34,
+      "dragon-column": 6,
+      "chiwen": 2,
+      "rider": 8,
+      "ridge-beast": 80,
+      "chuishou": 8,
+      "corner-ridge": 8,
+      "incense-tripod": 18,
+      "bronze-crane": 2,
+      "dragon-tortoise": 2,
+      "elephant-and-vase": 2,
+      "luduan": 2,
+      "gilt-crane": 2,
+      "incense-pavilion": 2,
+      "carved-backscreen": 7,
+      "dragon-throne": 1,
+      "equatorial-dial": 1,
+      "jialiang": 1,
+      "chi-outlet": 528,
+      "wangzhu": 528,
+      "painted-caisson": 1460
+    },
+    "meshSizes": {
+      "tai-ming": [
+        63.93,
+        0.89,
+        37.17
+      ],
+      "dragon-throne": [
+        1.585,
+        1.725,
+        0.957
+      ]
+    }
+  },
+  "reviewLights": [
+    [
+      [
+        0,
+        -9,
+        12
+      ],
+      [
+        0,
+        5,
+        11.79
+      ],
+      3.7,
+      521,
+      [
+        0.88,
+        0.94,
+        1
+      ]
+    ],
+    [
+      [
+        2.9,
+        1.814,
+        14
+      ],
+      [
+        0,
+        4.755,
+        11.563
+      ],
+      1.21,
+      79,
+      [
+        1,
+        0.815,
+        0.623
+      ]
+    ],
+    [
+      [
+        -3.81,
+        2.37,
+        10.711
+      ],
+      [
+        0,
+        4.62,
+        12.95
+      ],
+      1.913,
+      104,
+      [
+        0.638,
+        0.746,
+        1
+      ]
+    ],
+    [
+      [
+        0.28,
+        3.99,
+        12.57
+      ],
+      [
+        0,
+        3,
+        17.42
+      ],
+      1.72,
+      147,
+      [
+        0.99,
+        0.832,
+        0.648
+      ]
+    ]
+  ]
+}
