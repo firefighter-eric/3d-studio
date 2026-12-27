@@ -1,3 +1,4 @@
+import { buildings, isBuilding, buildingPath, study, envelope } from '../architecture/specs'
 import { findProduct, isProduct, modelPath } from '../collection/products'
 import collection from '../collection/manifest.json'
 import tesla from '../tesla/manifest.json'
@@ -41,6 +42,7 @@ export interface LibraryModel extends ModelAsset {
 }
 
 const brandAliases: Record<ModelBrand, string> = {
+  architecture: '建筑地标 architecture landmarks',
   porsche: 'Porsche 保时捷', tesla: 'Tesla 特斯拉', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
   bmw: 'BMW 宝马 巴伐利亚',
   mercedes: 'Mercedes-Benz 奔驰 梅赛德斯 AMG',
@@ -53,6 +55,7 @@ const brandAliases: Record<ModelBrand, string> = {
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
+  building: '建筑 地标 landmark architecture building',
   rocket: 'rocket spacecraft 航天 太空', spacecraft: 'spacecraft spaceship 航天 太空 飞船', satellite: 'satellite 卫星 航天 太空',
   computer: 'computer desktop laptop 计算机 笔记本 台式机 工作站',
   phone: 'phone smartphone 智能手机', tablet: 'tablet', drone: 'drone UAV 飞行器', camera: 'camera 摄影 摄像机',
@@ -72,6 +75,12 @@ const originalTriangles = {
 }
 
 function describeModel(asset: ModelAsset): LibraryModel {
+  if (isBuilding(asset.id)) {
+    const model = study(asset.id), path = buildingPath(asset.id)
+    return { ...asset, triangles: envelope(asset.id).triangles, type: 'building', brand:'architecture',
+      source: 'reconstructed', aliases: [model.place, model.author, ...model.aliases],
+      preview: path + '.webp', download: path + '.glb' }
+  }
   if (isProduct(asset.id)) {
     const item = findProduct(asset.id)
     return { ...asset, triangles: collection[asset.id].triangles, brand: item.brand, type: item.type, source: item.brand === 'original' ? 'original' : 'meshSource' in item ? 'derived' : 'reconstructed',
@@ -120,6 +129,7 @@ function describeModel(asset: ModelAsset): LibraryModel {
 }
 
 const featured: AssetId[] = [
+  ...buildings.slice(-1),
   'christmas-tree-5m',
   'bmw-m4-competition', 'dji-mavic-4-pro', 'apple-iphone-17-pro', 'nvidia-rtx-5090',
   'sony-alpha-1-ii', 'porsche-911-carrera', 'unitree-go2', 'sony-ps5-pro',

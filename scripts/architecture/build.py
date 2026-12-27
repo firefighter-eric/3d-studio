@@ -5,6 +5,11 @@ scene.unit_settings.scale_length=1
 workshop["scene"]=scene
 root=node(MODEL,None,units="metres",authoring="Blender MCP")
 build(root)
+if MODEL!="scale-figure":
+    for obj in scene.objects:
+        obj.name="Arc."+obj["part"]
+    for key,mat in materials.items():
+        mat.name="Arc."+key
 scene.view_layers[0].update()
 if bpy.app.background:
     bpy.context.window.scene=scene
@@ -16,3 +21,9 @@ else:
             export_animations=False,export_yup=True,export_normals=True,
         )
     print("METRIC EXPORT",MODEL,len(scene.objects),status)
+    # Drop only the temporary staging scene and its own unshared data. The
+    # editable file is saved separately in an isolated background process.
+    if MODEL!="scale-figure" and "FINISHED" in status:
+        ours=list(scene.objects)
+        meshes={ob.data for ob in ours if ob.type=="MESH"}
+        bpy.data.batch_remove(ids=[scene]+ours+list(meshes)+list(materials.values()))

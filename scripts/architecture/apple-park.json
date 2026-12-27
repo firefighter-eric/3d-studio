@@ -1,0 +1,171 @@
+{
+  "visitor": [1.35, -236.9, 0],
+  "name": "Apple Park",
+  "english": "Apple Park",
+  "place": "美国 · 库比蒂诺",
+  "author": "Foster + Partners",
+  "about": "四层环楼围合果园与草坪。沿外圈看弧形幕墙的薄刃挑檐，转向庭院看餐厅大门、环形水池和彩虹舞台。",
+  "sizing": "报审图的外墙与内墙半径分别为 231.826 和 177.063 米。层高 4.115 米，屋面中央顶标高取 22.86 米。",
+  "limits": "范围为主环楼及内庭。屋顶分缝、树种与树位、舞台及室内可见陈设按照片估算。未包含环外园区、剧院和地下空间。",
+  "aliases": [
+    "苹果总部",
+    "苹果园区",
+    "太空船总部",
+    "库比蒂诺",
+    "Apple Campus 2",
+    "Cupertino"
+  ],
+  "parts": [
+    "continuous-curtain-wall",
+    "caffe-macs-door-left",
+    "photovoltaic-bays",
+    "rainbow-stage",
+    "circular-pond"
+  ],
+  "sources": [
+    [
+      "库比蒂诺市规划档案",
+      "https://www.cupertino.gov/applecampus2"
+    ],
+    [
+      "Foster + Partners 报审图 2、6、13–15 页",
+      "https://s3.amazonaws.com/apple-campus2-project/Floor_Plan1_Submittal7.pdf"
+    ],
+    [
+      "seele 餐厅双扇门",
+      "https://seele.com/project/apple-headquarters"
+    ],
+    [
+      "Arquitectura Viva 幕墙及屋顶实景",
+      "https://arquitecturaviva.com/works/apple-park-1"
+    ],
+    [
+      "2022 年庭院航拍",
+      "https://commons.wikimedia.org/wiki/File:Apple_Park_2022.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "鸟瞰",
+      "eye": [
+        194,
+        -660,
+        403
+      ],
+      "at": [
+        0,
+        -41,
+        8
+      ],
+      "lens": 49,
+      "frame": [
+        1280,
+        870
+      ]
+    },
+    "east": {
+      "label": "东侧",
+      "eye": [
+        13.1,
+        -540.15,
+        157.5
+      ],
+      "at": [
+        -26.98,
+        -41.75,
+        -34.78
+      ],
+      "lens": 28.43,
+      "frame": [
+        1280,
+        720
+      ],
+      "roll": -1.46
+    },
+    "eaves": {
+      "label": "幕墙",
+      "eye": [
+        -16,
+        -245,
+        5.8
+      ],
+      "at": [
+        13,
+        -231.7,
+        9.7
+      ],
+      "lens": 47,
+      "frame": [
+        1050,
+        710
+      ]
+    },
+    "roof": {
+      "label": "屋顶",
+      "eye": [
+        35,
+        -206,
+        101
+      ],
+      "at": [
+        0,
+        -204,
+        19.8
+      ],
+      "lens": 41,
+      "frame": [
+        1050,
+        700
+      ]
+    },
+    "cafe": {
+      "label": "餐厅",
+      "eye": [
+        76,
+        -91,
+        6.1
+      ],
+      "at": [
+        125,
+        -125,
+        8.5
+      ],
+      "lens": 28,
+      "frame": [
+        1120,
+        690
+      ]
+    },
+    "courtyard": {
+      "label": "内庭",
+      "eye": [
+        87,
+        -128,
+        59
+      ],
+      "at": [
+        -31,
+        -8,
+        5
+      ],
+      "lens": 53,
+      "frame": [
+        1050,
+        700
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      469.7476,
+      22.86,
+      469.7476
+    ],
+    "tolerance": 0.06
+  },
+  "sun": [
+    -0.96,
+    0.24,
+    0.85
+  ]
+}

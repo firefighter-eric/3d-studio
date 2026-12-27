@@ -13,7 +13,9 @@ import type { ConsoleProductId } from '../consoles/specs'
 import { TESLA, type TeslaId } from '../tesla/products'
 import { products, type ProductId } from '../collection/products'
 import { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
-export type AssetId = ProductId | TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
+import { buildings, envelope, study, type BuildingId } from '../architecture/specs'
+
+export type AssetId = BuildingId | ProductId | TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
 export type Vec3 = [number, number, number]
 
 export interface ModelAsset {
@@ -28,6 +30,11 @@ export interface ModelAsset {
 }
 
 export const assets: ModelAsset[] = [
+  ...buildings.map(id => {
+    const b = study(id), span = Math.max(...envelope(id).size)
+    return { id, name: b.name, english: b.english, category: '建筑地标', description: b.about,
+      detail: b.sizing, viewScale: 6 / span, sceneScale: 2.5 / span }
+  }),
   ...products.map(item => ({
     id: item.id, name: item.name, english: (MODEL_BRANDS[item.brand] + ' / ' + item.name).toUpperCase(),
     category: MODEL_BRANDS[item.brand] + ' · ' + MODEL_TYPES[item.type], description: item.description,

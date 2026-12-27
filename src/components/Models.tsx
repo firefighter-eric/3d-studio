@@ -1,3 +1,5 @@
+import { Building } from '../architecture/Building'
+import { isBuilding } from '../architecture/specs'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -217,6 +219,7 @@ export function Antenna() {
 }
 
 export function AssetModel({ id, separated = false, stowed = false, daylight }: { id: AssetId; separated?: boolean; stowed?: boolean; daylight?: boolean }) {
+  if (isBuilding(id)) return <Building id={id} />
   if (isConsoleProductId(id)) return <ConsoleModel id={id} />
   if (isProduct(id)) return <ProductModel id={id} daylight={daylight} />
   if (isTesla(id)) return <TeslaModel id={id} />

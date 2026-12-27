@@ -1,3 +1,5 @@
+import { Building } from '../architecture/Building'
+import { isBuilding } from '../architecture/specs'
 import { Suspense, useCallback, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Line, OrbitControls } from '@react-three/drei'
@@ -9,7 +11,7 @@ import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { CanvasBoundary, ContextLossGuard, RenderReady, StudioLights, type ViewActions } from '../components/StudioCanvas'
 import { isSpacecraftId } from '../spacecraft/specs'
 import { SpacecraftModel } from '../spacecraft/SpacecraftModel'
-import { arrange, fieldOfView, framing, measure, niceStep, type Lineup, type Subject } from './layout'
+import { arrange, fieldOfView, framing, measure, niceStep, streetView, type Lineup, type Subject } from './layout'
 
 // Read the GLB before the product viewer's fit-to-card transform. The
 // spacecraft viewer already preserves metres and batches the repeated parts.
@@ -19,6 +21,7 @@ function MetricGLB({ url }: { url: string }) {
 }
 function SubjectModel({ id }: { id: Subject }) {
   if (id === 'person') return <MetricGLB url="/models/architecture/scale-figure.glb" />
+  if (isBuilding(id)) return <Building id={id} />
   if (isSpacecraftId(id)) return <SpacecraftModel id={id} />
   return <MetricGLB url={libraryModelById[id].download!} />
 }
@@ -73,8 +76,8 @@ function Grid({ layout, step }: { layout: Lineup; step: number }) {
             #include <colorspace_fragment>
           }`} />
     </mesh>
-    {layout.items.map(({ width, depth, x, index }) =>
-      <mesh key={index} position={[x, 0, -depth/2]} rotation-x={-Math.PI/2} renderOrder={1} raycast={() => {}}>
+    {layout.items.map(({ width, depth, x, index, front = 0, floor = 0 }) =>
+      <mesh key={index} position={[x, floor, front-depth/2]} rotation-x={-Math.PI/2} renderOrder={1} raycast={() => {}}>
         <planeGeometry args={[width * 1.48, depth * 1.53]} />
         <shaderMaterial depthWrite={false} transparent
           vertexShader="varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
@@ -108,7 +111,7 @@ function Camera({ actions, focus, layout, eye, autoRotate, setStep }: Props & { 
   const extent = Math.max(layout.width, layout.height, layout.depth)
   useLayoutEffect(() => {
     const controls = orbit.current!
-    const shot = framing(selected, width, height, eye)
+    const shot = focus === -2 && layout.street ? streetView(layout.street) : framing(selected, width, height, eye)
     controls.target.copy(shot.target)
     camera.position.copy(shot.position)
     camera.far = Math.max(100, extent * 40)
@@ -116,7 +119,7 @@ function Camera({ actions, focus, layout, eye, autoRotate, setStep }: Props & { 
     controls.update()
     controls.saveState()
     invalidate()
-  }, [camera, invalidate, selected, width, height, extent, eye])
+  }, [camera, invalidate, selected, width, height, extent, eye, focus, layout])
   useFrame(({ gl }) => {
     if (gl.xr.isPresenting || !orbit.current) return
     const distance = camera.position.distanceTo(orbit.current.target)
@@ -162,9 +165,13 @@ export function MetricCanvas(props: Props) {
   const [ready, setReady] = useState(false)
   const { subjects, layout, mark, points, onVRReady, onLayout, focus } = props
   const walkStart = useCallback(() => {
+    if (focus === -2 && layout?.street) {
+      const { x,y,z } = streetView(layout.street).position
+      return { x, y:y-1.62, z }
+    }
     const item = layout?.items.find(item => item.index === focus)
     const { width, height } = item ?? layout ?? { width: 1, height: 1 }
-    return { x: item?.x ?? 0, z: Math.max(1, width * .84, (height - 1.62) * 1.4) }
+    return { x: item?.x ?? 0, y: item?.floor, z: (item?.front ?? 0) + Math.max(1, width * .84, (height - 1.62) * 1.4) }
   }, [layout, focus])
   const click = mark && ((event: ThreeEvent<MouseEvent>) => {
     if (event.delta > 4) return

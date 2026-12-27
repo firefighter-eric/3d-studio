@@ -57,7 +57,7 @@
 .metric .scene-asset-options { min-height:0; max-height:180px; }
 .metric .scene-asset-options svg { margin-left:auto; flex:none; }
 @container metric (max-width: 360px) {
-  .metric-tools button { padding: 0 9px; }
+  .metric-tools button { padding: 0 7px; }
   .metric-foot { inset-inline: 8px; }
 }
 @container studio (max-width: 850px) {

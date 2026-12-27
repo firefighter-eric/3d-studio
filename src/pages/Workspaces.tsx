@@ -1,3 +1,5 @@
+import { isBuilding, study } from '../architecture/specs'
+import { BuildingCanvas, BuildingDetails } from '../architecture/BuildingCanvas'
 import { comparisonHash, fromBase, measurable } from '../scale/links'
 import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Moon, Plus, Sun, Trash2, Undo2 } from 'lucide-react'
@@ -50,6 +52,8 @@ interface ModelWorkspaceProps {
 export function ModelWorkspace({ id, modelView, updateModelView, selected, toggleSelection, back, play, add }: ModelWorkspaceProps) {
   const asset = libraryModelById[id], actions = useRef<ViewActions>(null)
   const [vr, setVR] = useState<VRViewer | null>(null)
+  const [buildingShot, setBuildingShot] = useState('hero')
+  const building = isBuilding(id) ? study(id) : null
   const car = isCarId(id) ? carSpec(id) : null
   const spacecraft = isSpacecraftId(id) ? spacecraftSpec(id) : null
   const apple = isAppleProductId(id) ? appleProduct(id) : null
@@ -75,11 +79,21 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
     <div className="workspace-heading"><BackButton onClick={back}>返回模型库</BackButton><span>{MODEL_BRANDS[asset.brand]} / {MODEL_TYPES[asset.type]}</span></div>
     <section className="workspace-layout model-workspace">
       <ModelViewer id={id} name={asset.name} triangles={triangles} view={modelView} update={updateModelView} vr={vr}
-        canvas={dji
+        canvas={isBuilding(id)
+          ? <BuildingCanvas id={id} shot={buildingShot} rotate={autoRotate} actions={actions} onVRReady={setVR} />
+          : dji
           ? <DjiCanvas key={variant} id={dji.id} variant={variant} autoRotate={autoRotate} ref={actions} onVRReady={setVR} />
           : <ModelCanvas id={id} ref={actions} solo={modelView.solo} autoRotate={autoRotate} separated={separated} view={view}
               productView={productView} daylight={daylight} lens={lens} highlandView={highlandView} onVRReady={setVR}
               phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}>
+        {building && <div className="model-view-options building-shots" role="group" aria-label="建筑观察位置">
+          {Object.entries(building.shots).map(([key, v]) => <button key={key} aria-pressed={key === buildingShot}
+            onClick={() => {
+              setAutoRotate(false)
+              if (key === buildingShot) actions.current?.reset()
+              else setBuildingShot(key)
+            }}>{v.label}</button>)}
+        </div>}
         {isProduct(id) && <div className="model-view-options" role="group" aria-label={fir ? '圣诞树灯光与观察位置' : '产品观察位置'}>
           {fir && <button className="fir-light" aria-label={daylight ? '切换到夜景' : '切换到日光'} onClick={() => setDaylight(on => !on)}>
             {daylight ? <Moon size={14} /> : <Sun size={14} />}{daylight ? '夜景' : '日光'}
@@ -108,7 +122,7 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
         {id === 'apple-iphone-17-pro' && <div className="model-view-options" role="group" aria-label="手机模型观察位置">{phoneViews.map(([value, label]) => <button key={value} aria-pressed={phoneView === value} onClick={() => { setAutoRotate(false); setPhoneView(value) }}>{label}</button>)}</div>}
         {dji && dji.variants.length > 1 && <div className="model-view-options" role="group" aria-label="产品模型构型">{dji.variants.map(item => <button key={item.key} aria-pressed={item.key === variant} onClick={() => { updateModelView({ variant: item.key }); setAutoRotate(false) }}>{item.label}</button>)}</div>}
         <ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} />
-        <div className="workspace-hint"><InteractionHint pan={!!(isProduct(id) || isTesla(id) || dji || spacecraft || consoleItem || id === 'nvidia-b300-sxm' || (nvidia && isGeForceProductId(nvidia.id)))} /></div>
+        <div className="workspace-hint"><InteractionHint pan={!!(building || isProduct(id) || isTesla(id) || dji || spacecraft || consoleItem || id === 'nvidia-b300-sxm' || (nvidia && isGeForceProductId(nvidia.id)))} /></div>
       </ModelViewer>
       <aside className="workspace-sidebar">
         <div className="sidebar-title"><span className="catalog-id">{MODEL_BRANDS[asset.brand]} · {MODEL_TYPES[asset.type]}</span><h1>{asset.name}</h1><p>{asset.description}</p></div>
@@ -132,7 +146,7 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
           <SelectionButton selected={selected} onClick={toggleSelection} label={asset.name} />
         </div>
         {!isTesla(id) && !isProduct(id) && <p className="detail-description">{asset.detail}</p>}
-        {spacecraft ? <>
+        {isBuilding(id) ? <BuildingDetails id={id} /> : spacecraft ? <>
           <div className="spacecraft-features">{spacecraft.features.map(feature => <span key={feature}>{feature}</span>)}</div>
           <dl className="model-details spacecraft-details">
             <div><dt>构型</dt><dd>{spacecraft.configuration}</dd></div>
@@ -156,7 +170,7 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
         {id === 'falcon-heavy' && <a className="button secondary full-width" href="#animations/falcon-heavy-recovery">观看双助推器回收<ArrowRight size={17} /></a>}
         {car && <div className="formula-spec-list">{['极速', '加速', '操控'].map((name, i) => <div key={name}><span>{name}</span><div><i style={{ width: `${car.bars[i]}%` }} /></div></div>)}</div>}
         {(id === 'rocket' || id === 'basalt' || car) && <button className="button secondary full-width" onClick={play}>{car ? '驾驶赛车' : '玩游戏'}<ArrowRight size={18} /></button>}
-        {isTesla(id) || isProduct(id) ? null : spacecraft ? <p className="sidebar-footnote">依公开资料制作的外观展示模型，局部细节为近似复原。<a href={spacecraft.source} target="_blank" rel="noreferrer">{spacecraft.sourceLabel}<ArrowUpRight size={11} /></a></p> : dji ? <p className="sidebar-footnote">{dji.quality === 'official' ? '来自 DJI 官网的展示模型，版权归 DJI。' : djiStudy ? djiStudy.reference : '依据 DJI 产品照片制作，外壳、接口与比例为近似复原，非官方 CAD。'} 真实比例对比使用默认构型。<a href={dji.source} target="_blank" rel="noreferrer">DJI 官方产品参考<ArrowUpRight size={11} /></a></p> : apple ? <p className="sidebar-footnote">来自 Apple 官网的 AR 展示模型，已转换为 GLB。下载保留米制；可在真实比例视图中比较。<a href={apple.source} target="_blank" rel="noreferrer">Apple 官方产品页面<ArrowUpRight size={11} /></a></p> : nvidia ? <NvidiaSourceNote id={nvidia.id} /> : consoleItem ? <ConsoleSourceNote id={consoleItem.id} /> : <p className="sidebar-footnote">拖动查看各个角度，双指捏合可缩放。工具栏也支持键盘操作。</p>}
+        {building || isTesla(id) || isProduct(id) ? null : spacecraft ? <p className="sidebar-footnote">依公开资料制作的外观展示模型，局部细节为近似复原。<a href={spacecraft.source} target="_blank" rel="noreferrer">{spacecraft.sourceLabel}<ArrowUpRight size={11} /></a></p> : dji ? <p className="sidebar-footnote">{dji.quality === 'official' ? '来自 DJI 官网的展示模型，版权归 DJI。' : djiStudy ? djiStudy.reference : '依据 DJI 产品照片制作，外壳、接口与比例为近似复原，非官方 CAD。'} 真实比例对比使用默认构型。<a href={dji.source} target="_blank" rel="noreferrer">DJI 官方产品参考<ArrowUpRight size={11} /></a></p> : apple ? <p className="sidebar-footnote">来自 Apple 官网的 AR 展示模型，已转换为 GLB。下载保留米制；可在真实比例视图中比较。<a href={apple.source} target="_blank" rel="noreferrer">Apple 官方产品页面<ArrowUpRight size={11} /></a></p> : nvidia ? <NvidiaSourceNote id={nvidia.id} /> : consoleItem ? <ConsoleSourceNote id={consoleItem.id} /> : <p className="sidebar-footnote">拖动查看各个角度，双指捏合可缩放。工具栏也支持键盘操作。</p>}
       </aside>
     </section>
   </>
