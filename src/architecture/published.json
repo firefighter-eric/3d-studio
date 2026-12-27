@@ -167,5 +167,18 @@
     "bytes": 5864880,
     "sha256": "a3a509b13e4abb08c5c683b9c518ddc28da8c340f1271a13ee5c10a8b3f9673b",
     "previewSHA256": "cb8d6c512b648e96961b408e042955de6a671c0ac9a0e2d8f704f59803859be5"
+  },
+  "eiffel-tower": {
+    "size": [
+      125,
+      330,
+      125
+    ],
+    "triangles": 8536332,
+    "instances": 336,
+    "meshes": 163,
+    "bytes": 12241340,
+    "sha256": "2e28e7d1935c31a0ffe98d4499d16a40e1704e33b4015bf8378f40ccbe9952a1",
+    "previewSHA256": "7e2f50992b50a027f41952595acb6fe028a6c10455d9771414e5157a6c79780d"
   }
 }
