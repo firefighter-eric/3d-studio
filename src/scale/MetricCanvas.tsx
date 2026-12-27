@@ -7,6 +7,7 @@ import type { OrbitControls as Orbit } from 'three-stdlib'
 import { Box3, Group, MathUtils, Mesh, PerspectiveCamera, Vector3 } from 'three'
 import { libraryModelById } from '../data/model-library'
 import { useManagedGLTF } from '../components/useManagedGLTF'
+import { rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { CanvasBoundary, ContextLossGuard, RenderReady, StudioLights, type ViewActions } from '../components/StudioCanvas'
 import { isSpacecraftId } from '../spacecraft/specs'
@@ -107,10 +108,15 @@ function Camera({ actions, focus, layout, eye, autoRotate, setStep }: Props & { 
   const invalidate = useThree(state => state.invalidate)
   const orbit = useRef<Orbit>(null)
   const grid = useRef(0)
+  const previous = useRef<{ layout: Lineup; focus: number; eye: boolean } | null>(null)
   const selected = layout.items.find(s => s.index === focus) ?? layout
   const extent = Math.max(layout.width, layout.height, layout.depth)
   useLayoutEffect(() => {
     const controls = orbit.current!
+    const last = previous.current
+    const restore = last?.layout === layout && last.focus === focus && last.eye === eye
+      ? rememberOrbit(controls) : undefined
+    previous.current = { layout, focus, eye }
     const shot = focus === -2 && layout.street ? streetView(layout.street) : framing(selected, width, height, eye)
     controls.target.copy(shot.target)
     camera.position.copy(shot.position)
@@ -118,6 +124,7 @@ function Camera({ actions, focus, layout, eye, autoRotate, setStep }: Props & { 
     camera.updateProjectionMatrix()
     controls.update()
     controls.saveState()
+    restore?.()
     invalidate()
   }, [camera, invalidate, selected, width, height, extent, eye, focus, layout])
   useFrame(({ gl }) => {

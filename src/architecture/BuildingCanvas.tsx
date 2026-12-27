@@ -5,6 +5,7 @@ import type { OrbitControls as Orbit } from 'three-stdlib'
 import { DataTexture, EquirectangularReflectionMapping, FloatType, MathUtils, PCFShadowMap, PerspectiveCamera,
   RGBAFormat, Vector3, type DirectionalLight } from 'three'
 import { CanvasBoundary, ContextLossGuard, RenderReady, type ViewActions } from '../components/StudioCanvas'
+import { rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { Building } from './Building'
 import { envelope, study, type BuildingId, type Shot } from './specs'
@@ -71,8 +72,11 @@ function Framing({ view, span, rotate, actions, hero }: { view: Shot; span: numb
   const { width,height } = useThree(s => s.size)
   const invalidate = useThree(s => s.invalidate)
   const ref = useRef<Orbit>(null)
+  const previous = useRef<Shot | null>(null)
   useLayoutEffect(() => {
     const controls = ref.current!
+    const restore = previous.current === view ? rememberOrbit(controls) : undefined
+    previous.current = view
     const pos = fromZUp(view.eye), target = fromZUp(view.at)
     const vertical = view.frame[1]/view.frame[0]
     const clear = hero ? Math.max(.52, 1-181/height) : 1
@@ -89,6 +93,7 @@ function Framing({ view, span, rotate, actions, hero }: { view: Shot; span: numb
     controls.target.copy(target)
     controls.update()
     controls.saveState()
+    restore?.()
     invalidate()
   },[camera,invalidate,view,span,width,height,hero])
   useFrame(({gl}) => {
