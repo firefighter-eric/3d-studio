@@ -1,0 +1,816 @@
+{
+  "name": "埃菲尔铁塔",
+  "english": "Eiffel Tower",
+  "place": "法国 · 巴黎",
+  "author": "Gustave Eiffel, Maurice Koechlin, Émile Nouguier & Stephen Sauvestre",
+  "about": "沿斜柱向上看，四根塔腿在第二层上方汇成一座铁格构塔。走近第一层，可以读到金色科学家姓名，透过玻璃地板看见下面成对的花饰拱券。",
+  "sizing": "广场为零点，四脚外包 125 米见方，支座组中心距 101.4 米。三层地板标高为 57.63、115.73、276.13 米，含 2022 年加装的 6 米天线总高 330 米。",
+  "limits": "按 2025 年日间外观重建。原始图册控制主结构，现代二层挑檐、楼梯分跑、栏网、铆钉和通信设备按照片及图纸估算，电梯与展亭仅表现可见部分。未包含地下机械、外围公园和临时活动装饰。",
+  "aliases": [
+    "Tour Eiffel",
+    "铁塔",
+    "巴黎铁塔",
+    "Champ-de-Mars",
+    "战神广场",
+    "Eiffel"
+  ],
+  "parts": [
+    "treillis",
+    "sommier",
+    "volute-arch",
+    "golden-name",
+    "glass-floor",
+    "third-deck",
+    "transmitter",
+    "dab-plus"
+  ],
+  "sources": [
+    [
+      "Gustave Eiffel · La Tour de trois cents mètres, Texte et Planches I, III, V, VII–XVII, XXXI",
+      "https://doi.org/10.3931/e-rara-28271"
+    ],
+    [
+      "Tour Eiffel · Construction et assemblage",
+      "https://www.toureiffel.paris/fr/le-monument/histoire"
+    ],
+    [
+      "Eiffel · La Tour Eiffel en 1900, repères d’altitude",
+      "https://fr.wikisource.org/wiki/Page%3AEiffel_-_La_tour_Eiffel_en_1900%2C_1902.djvu/40"
+    ],
+    [
+      "Tour Eiffel · Les 72 noms",
+      "https://www.toureiffel.paris/fr/actualites/130-ans/les-72-noms-inscrits-sur-la-tour-eiffel-qui-pourquoi"
+    ],
+    [
+      "MOATTI STUDIO · Tour Eiffel, 1er étage",
+      "https://www.moattistudio.com/fr/projets/tour-eiffel-1er-etage"
+    ],
+    [
+      "ArchDaily · Moatti, plan et coupe du sol vitré",
+      "https://www.archdaily.com/577005/eiffel-tower-s-first-floor-refurbushment-agence-moatti-riviere"
+    ],
+    [
+      "Tour Eiffel · 327, 347, 1 665 marches",
+      "https://www.toureiffel.paris/fr/actualites/visite/les-escaliers-decouvrez-la-tour-eiffel-autrement"
+    ],
+    [
+      "Ville de Paris · Ascenseur du pilier nord",
+      "https://www.paris.fr/pages/le-pilier-nord-de-la-tour-eiffel-a-retrouve-son-ascenseur-30100"
+    ],
+    [
+      "TDF · Antenne DAB+ du 15 mars 2022",
+      "https://www.tdf.fr/la-tour-eiffel-prend-de-la-hauteur-le-groupe-tdf-installe-une-nouvelle-antenne/"
+    ],
+    [
+      "Commons · Champ-de-Mars, contrôle de face",
+      "https://commons.wikimedia.org/wiki/File%3AEiffel_Tower_located_on_the_Champ_de_Mars_in_Paris%2C_France.jpg"
+    ],
+    [
+      "Commons · Avril 2025, contre-plongée",
+      "https://commons.wikimedia.org/wiki/File%3ALa_tour_Eiffel_sous_le_soleil.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        -163.553,
+        -350.741,
+        87
+      ],
+      "at": [
+        0,
+        0,
+        145
+      ],
+      "lens": 53.8,
+      "frame": [
+        1000,
+        1536
+      ],
+      "roll": 0
+    },
+    "front": {
+      "label": "战神广场",
+      "eye": [
+        0.909,
+        -488.998,
+        1.62
+      ],
+      "at": [
+        0.475,
+        0,
+        148.824
+      ],
+      "lens": 81.637,
+      "frame": [
+        1000,
+        1600
+      ],
+      "roll": 0.327
+    },
+    "low": {
+      "label": "塔下仰望",
+      "eye": [
+        50.566,
+        -85.161,
+        1.575
+      ],
+      "at": [
+        -48.057,
+        0,
+        107.52
+      ],
+      "lens": 36.711,
+      "frame": [
+        984,
+        1312
+      ],
+      "roll": -1.785
+    },
+    "under": {
+      "label": "塔底",
+      "eye": [
+        21,
+        -86,
+        1.64
+      ],
+      "at": [
+        1,
+        0,
+        32.19
+      ],
+      "lens": 23.73,
+      "frame": [
+        1153,
+        913
+      ]
+    },
+    "rear": {
+      "label": "塞纳河侧",
+      "eye": [
+        0,
+        443,
+        22
+      ],
+      "at": [
+        0,
+        0,
+        144
+      ],
+      "lens": 60,
+      "frame": [
+        930,
+        1440
+      ],
+      "roll": 0
+    },
+    "over": {
+      "label": "鸟瞰",
+      "eye": [
+        211.428,
+        177.409,
+        380
+      ],
+      "at": [
+        0,
+        0,
+        157
+      ],
+      "lens": 40,
+      "frame": [
+        1068,
+        1280
+      ],
+      "roll": 0
+    },
+    "pier": {
+      "label": "东柱入口",
+      "eye": [
+        19,
+        -43.5,
+        3.17
+      ],
+      "at": [
+        40,
+        -50,
+        5.94
+      ],
+      "lens": 30,
+      "frame": [
+        1080,
+        653
+      ]
+    },
+    "shoe": {
+      "label": "石座线脚",
+      "eye": [
+        72,
+        -79,
+        4.62
+      ],
+      "at": [
+        52,
+        -53,
+        5.335
+      ],
+      "lens": 32,
+      "frame": [
+        1000,
+        693
+      ]
+    },
+    "tram": {
+      "label": "双层车厢",
+      "eye": [
+        41.12,
+        38.92,
+        8.626
+      ],
+      "at": [
+        44.18,
+        44.88,
+        9.863
+      ],
+      "lens": 20,
+      "frame": [
+        954,
+        873
+      ]
+    },
+    "stair": {
+      "label": "南柱楼梯",
+      "eye": [
+        -31.82,
+        -30.62,
+        40.593
+      ],
+      "at": [
+        -32.91,
+        -33.76,
+        40.96
+      ],
+      "lens": 20,
+      "frame": [
+        963,
+        752
+      ]
+    },
+    "facade": {
+      "label": "拱券",
+      "eye": [
+        0,
+        -202,
+        3
+      ],
+      "at": [
+        0,
+        0,
+        34
+      ],
+      "lens": 46,
+      "frame": [
+        1100,
+        632
+      ]
+    },
+    "filigree": {
+      "label": "卷草",
+      "eye": [
+        14,
+        -69,
+        28
+      ],
+      "at": [
+        13,
+        -37,
+        39
+      ],
+      "lens": 76,
+      "frame": [
+        962,
+        643
+      ]
+    },
+    "joint": {
+      "label": "连接板",
+      "eye": [
+        42,
+        -52,
+        31
+      ],
+      "at": [
+        37.1,
+        -42.5,
+        34
+      ],
+      "lens": 42,
+      "frame": [
+        947,
+        716
+      ]
+    },
+    "stud": {
+      "label": "铆钉",
+      "eye": [
+        35.579,
+        -44.976,
+        35.126
+      ],
+      "at": [
+        34.92,
+        -42.42,
+        34.022
+      ],
+      "lens": 36,
+      "frame": [
+        1054,
+        767
+      ]
+    },
+    "letter": {
+      "label": "铭带",
+      "eye": [
+        11,
+        -62,
+        49
+      ],
+      "at": [
+        2,
+        -34.85,
+        52.4
+      ],
+      "lens": 62,
+      "frame": [
+        1300,
+        468
+      ]
+    },
+    "square": {
+      "label": "仰视",
+      "eye": [
+        1,
+        -1,
+        3
+      ],
+      "at": [
+        0,
+        0,
+        60
+      ],
+      "lens": 32,
+      "frame": [
+        948,
+        853
+      ]
+    },
+    "terrace": {
+      "label": "挑台",
+      "eye": [
+        0,
+        -12.2,
+        60.972
+      ],
+      "at": [
+        0,
+        18.814,
+        61.126
+      ],
+      "lens": 20.151,
+      "frame": [
+        1172,
+        672
+      ]
+    },
+    "curtain": {
+      "label": "展亭玻璃",
+      "eye": [
+        5,
+        -6.4,
+        59.23
+      ],
+      "at": [
+        18.9,
+        -3.76,
+        60.43
+      ],
+      "lens": 25,
+      "frame": [
+        1080,
+        677
+      ]
+    },
+    "floor": {
+      "label": "露台",
+      "eye": [
+        0.16,
+        -19,
+        59.21
+      ],
+      "at": [
+        1.97,
+        -14,
+        58.87
+      ],
+      "lens": 23,
+      "frame": [
+        996,
+        618
+      ]
+    },
+    "rest": {
+      "label": "玻璃雨棚",
+      "eye": [
+        14.351,
+        -19.57,
+        59.33
+      ],
+      "at": [
+        19.68,
+        -19.76,
+        59.27
+      ],
+      "lens": 18.69,
+      "frame": [
+        1072,
+        756
+      ]
+    },
+    "deck2": {
+      "label": "二层",
+      "eye": [
+        3,
+        -62,
+        108
+      ],
+      "at": [
+        0,
+        0,
+        112
+      ],
+      "lens": 36,
+      "frame": [
+        923,
+        656
+      ]
+    },
+    "shaft": {
+      "label": "中间平台",
+      "eye": [
+        18,
+        -61,
+        200
+      ],
+      "at": [
+        0,
+        0,
+        193.16
+      ],
+      "lens": 53,
+      "frame": [
+        989,
+        749
+      ]
+    },
+    "top": {
+      "label": "第三层",
+      "eye": [
+        25,
+        -44,
+        279
+      ],
+      "at": [
+        0,
+        0,
+        280
+      ],
+      "lens": 46,
+      "frame": [
+        1084,
+        821
+      ]
+    },
+    "apex": {
+      "label": "顶部天线",
+      "eye": [
+        2.892,
+        -413.644,
+        1.62
+      ],
+      "at": [
+        2.435,
+        0,
+        271.116
+      ],
+      "lens": 132.279,
+      "frame": [
+        986,
+        1018
+      ],
+      "roll": 0.333
+    },
+    "tower": {
+      "label": "天线桅杆",
+      "eye": [
+        13,
+        -32,
+        309
+      ],
+      "at": [
+        0,
+        0,
+        306
+      ],
+      "lens": 30,
+      "frame": [
+        932,
+        1296
+      ]
+    },
+    "dab": {
+      "label": "数字广播天线",
+      "eye": [
+        6,
+        -13,
+        329
+      ],
+      "at": [
+        0,
+        0,
+        325.7
+      ],
+      "lens": 51,
+      "frame": [
+        880,
+        1000
+      ]
+    },
+    "cage": {
+      "label": "切角观景室",
+      "eye": [
+        7,
+        -18,
+        276.2
+      ],
+      "at": [
+        2,
+        -8.1,
+        277.383
+      ],
+      "lens": 46,
+      "frame": [
+        984,
+        715
+      ]
+    },
+    "balcony": {
+      "label": "望远镜",
+      "eye": [
+        0.184,
+        -6.353,
+        280.18
+      ],
+      "at": [
+        3.165,
+        -7.15,
+        279.671
+      ],
+      "lens": 28,
+      "frame": [
+        1028,
+        715
+      ]
+    },
+    "cross": {
+      "label": "收束",
+      "eye": [
+        8,
+        -42,
+        162
+      ],
+      "at": [
+        0,
+        0,
+        167
+      ],
+      "lens": 32,
+      "frame": [
+        782,
+        1230
+      ]
+    },
+    "passenger": {
+      "label": "观景廊",
+      "eye": [
+        1.2,
+        -33.86,
+        58.15
+      ],
+      "at": [
+        15.127,
+        -34.26,
+        58.471
+      ],
+      "lens": 27,
+      "frame": [
+        980,
+        695
+      ]
+    },
+    "cab": {
+      "label": "导向轮",
+      "eye": [
+        7.284,
+        -7.517,
+        106.93
+      ],
+      "at": [
+        9.74,
+        -9.512,
+        110.31
+      ],
+      "lens": 21,
+      "frame": [
+        963,
+        731
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      125,
+      330,
+      125
+    ],
+    "tolerance": 0.006,
+    "counts": {
+      "masonry-foot": 4,
+      "cast-shoe": 16,
+      "riveted-quarter": 4,
+      "treillis": 116,
+      "volute-arch": 4,
+      "courtyard-arch": 4,
+      "golden-name": 72,
+      "inclined-guides": 4,
+      "return-sheaves": 4,
+      "stair-flights": 4,
+      "duolift": 2,
+      "first-deck": 4,
+      "glass-floor": 4,
+      "lift-pagoda": 3,
+      "eiffel-pavilion": 1,
+      "madame-brasserie": 1,
+      "ferrie-pavilion": 1,
+      "summit-console": 4,
+      "third-deck": 1,
+      "dab-plus": 1,
+      "promenade-slab": 4
+    },
+    "meshSizes": {
+      "masonry-foot": [
+        125,
+        5.764,
+        125
+      ],
+      "cast-shoe": [
+        118.2,
+        0.468,
+        118.2
+      ],
+      "third-deck": [
+        16.6,
+        0.51,
+        16.6
+      ],
+      "golden-name": [
+        69.757,
+        0.607,
+        69.757
+      ],
+      "dab-plus": [
+        1.66,
+        6,
+        1.655
+      ],
+      "lower-observatory": [
+        40.98,
+        0.739,
+        40.98
+      ],
+      "promenade-slab": [
+        64.32,
+        0.723,
+        64.32
+      ]
+    }
+  },
+  "visitor": [
+    -49,
+    27.32,
+    0
+  ],
+  "sun": [
+    -0.5,
+    -0.751,
+    0.69
+  ],
+  "dense": true,
+  "draco": true,
+  "reviewLights": [
+    [
+      [
+        0,
+        2,
+        55
+      ],
+      [
+        0,
+        18,
+        61
+      ],
+      12,
+      4629,
+      [
+        1,
+        0.935,
+        0.848
+      ]
+    ],
+    [
+      [
+        0,
+        -24,
+        24
+      ],
+      [
+        0,
+        -35,
+        44
+      ],
+      11,
+      4543,
+      [
+        1,
+        0.924,
+        0.842
+      ]
+    ],
+    [
+      [
+        -28,
+        -27,
+        43
+      ],
+      [
+        -33,
+        -33,
+        41
+      ],
+      4,
+      1291,
+      [
+        1,
+        0.944,
+        0.892
+      ]
+    ],
+    [
+      [
+        7.615,
+        -7.33,
+        107
+      ],
+      [
+        9.594,
+        -9.7,
+        110.156
+      ],
+      2,
+      681,
+      [
+        1,
+        0.91,
+        0.861
+      ]
+    ],
+    [
+      [
+        40.1,
+        39.12,
+        10.71
+      ],
+      [
+        43,
+        44,
+        9.49
+      ],
+      2,
+      575,
+      [
+        1,
+        0.974,
+        0.897
+      ]
+    ]
+  ]
+}
