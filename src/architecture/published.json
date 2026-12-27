@@ -141,5 +141,18 @@
     "bytes": 12874304,
     "sha256": "71154d78fd08e7e0980be12ddca10b038dc8ce936f96510dfe4c568ef8440f43",
     "previewSHA256": "ae3198ce9370157828e4fcfd89128bebafa1013e7bca72f3ef39cec860003657"
+  },
+  "hall-of-prayer": {
+    "size": [
+      97.196,
+      38.2,
+      97.196
+    ],
+    "triangles": 16041110,
+    "instances": 2497,
+    "meshes": 118,
+    "bytes": 12411456,
+    "sha256": "6308f6016249b59380c4605a7b64c357184715e070113311f3f2e408f0559d18",
+    "previewSHA256": "057a09f90dcbf5ce0b4c5e52b63e92828e35ee5c7c8ee1b8205fca1d64bf0aaf"
   }
 }

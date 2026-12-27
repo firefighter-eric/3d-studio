@@ -10,6 +10,7 @@ import s7 from '../../scripts/architecture/canton-tower.json'
 import s8 from '../../scripts/architecture/beijing-national-stadium.json'
 import s9 from '../../scripts/architecture/daxing-airport.json'
 import s10 from '../../scripts/architecture/hall-of-supreme-harmony.json'
+import s11 from '../../scripts/architecture/hall-of-prayer.json'
 
 export const studies = {
   'apple-park': s0,
@@ -23,4 +24,5 @@ export const studies = {
   'beijing-national-stadium': s8,
   'daxing-airport': s9,
   'hall-of-supreme-harmony': s10,
+  'hall-of-prayer': s11,
 }
