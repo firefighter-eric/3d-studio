@@ -18,7 +18,7 @@ export function NvidiaDetails({ id }: { id: NvidiaProductId }) {
 
 export function NvidiaSourceNote({ id }: { id: NvidiaProductId }) {
   const product = nvidiaProduct(id)
-  return <p className="sidebar-footnote nvidia-source-note">{product.dimensionNote}。此为 3D Studio 制作的展示模型。下载保留米制，场景中按展示比例缩放。
+  return <p className="sidebar-footnote nvidia-source-note">{product.dimensionNote}。此为 3D Studio 制作的展示模型。下载保留米制，可在真实比例视图中比较。
     <a href={product.source} target="_blank" rel="noreferrer">NVIDIA 官方产品资料<ArrowUpRight size={11} /></a>
   </p>
 }

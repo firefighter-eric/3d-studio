@@ -56,7 +56,7 @@ export function ContextLossGuard({ onLost, onRestored }: { onLost: () => void; o
   return null
 }
 
-function RenderReady({ onReady, onSnapshot }: { onReady: () => void; onSnapshot?: (url: string) => void }) {
+export function RenderReady({ onReady, onSnapshot }: { onReady: () => void; onSnapshot?: (url: string) => void }) {
   const frames = useRef(0)
   const { gl, scene, camera, invalidate } = useThree()
   useFrame(() => {

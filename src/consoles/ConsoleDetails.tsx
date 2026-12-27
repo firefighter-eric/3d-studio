@@ -18,7 +18,7 @@ export function ConsoleDetails({ id }: { id: ConsoleProductId }) {
 
 export function ConsoleSourceNote({ id }: { id: ConsoleProductId }) {
   const product = consoleProduct(id)
-  return <p className="sidebar-footnote">{product.dimensionNote}。此为 3D Studio 制作的外观展示模型，非官方 CAD。下载保留米制，场景按展示比例缩放。
+  return <p className="sidebar-footnote">{product.dimensionNote}。此为 3D Studio 制作的外观展示模型，非官方 CAD。下载保留米制，可在真实比例视图中比较。
     <a href={product.source} target="_blank" rel="noreferrer">{product.family} 官方产品参考<ArrowUpRight size={11} /></a>
   </p>
 }

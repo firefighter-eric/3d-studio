@@ -4,6 +4,50 @@ type HeadPose = { position: Vector3Like; orientation: QuaternionLike }
 type Controller = { gamepad?: { axes: readonly number[] } }
 const up = new Vector3(0, 1, 0)
 
+export type WalkStart = { x: number; z: number }
+
+// In local-floor space one unit is already one metre. Position the line of
+// exhibits relative to the viewer once and let physical head motion do the rest.
+export function presentAtScale(model: Group, camera: PerspectiveCamera, controls: { enabled: boolean },
+  start: WalkStart, floor: boolean) {
+  const original = camera.clone()
+  const enabled = controls.enabled
+  controls.enabled = false
+  camera.near = .012
+  camera.far = Math.max(1000, start.z * 10, camera.far)
+  camera.updateProjectionMatrix()
+  const direction = new Vector3(), anchor = new Vector3()
+  let centered = false
+  return {
+    recenter() { centered = false },
+    frame(head: HeadPose, seconds: number, inputs: Iterable<Controller>) {
+      const heading = new Euler().setFromQuaternion(new Quaternion().copy(head.orientation), 'YXZ').y
+      if (!centered) {
+        const { x, y, z } = head.position
+        model.quaternion.setFromAxisAngle(up, heading)
+        anchor.set(x, floor ? 0 : y - 1.62, z)
+        model.position.set(-start.x, 0, -start.z).applyQuaternion(model.quaternion).add(anchor)
+        centered = true
+      }
+      for (const input of inputs) {
+        const axes = input.gamepad?.axes
+        if (!axes) continue
+        const x = axes[2] ?? axes[0] ?? 0, z = axes[3] ?? axes[1] ?? 0
+        if (Math.hypot(x, z) < .18) continue
+        direction.set(x, 0, z).applyAxisAngle(up, heading)
+        model.position.addScaledVector(direction, -1.65 * MathUtils.clamp(seconds, 0, .05))
+        break
+      }
+    },
+    restore() {
+      model.position.set(0, 0, 0)
+      model.quaternion.identity()
+      camera.copy(original)
+      controls.enabled = enabled
+    },
+  }
+}
+
 // The group is a dedicated, identity-transform wrapper around the exhibit.
 // Keep the user's viewing angle but fit even a rocket or a tiny lens into
 // the same comfortable space. The exhibit stays put when the viewer moves.

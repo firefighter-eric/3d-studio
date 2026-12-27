@@ -1,3 +1,4 @@
+import { comparisonHash, fromBase, measurable } from '../scale/links'
 import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Moon, Plus, Sun, Trash2, Undo2 } from 'lucide-react'
 import { assetById, baseInstances, MAX_ADDITIONS } from '../data/catalog'
@@ -125,6 +126,7 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
         </div>}
         <div className="model-actions">
           <button className="button primary full-width" onClick={add}><Plus size={18} />{lens ? '将机身加入发射基地' : '加入发射基地'}</button>
+          {measurable(id) && <a className="button secondary full-width" href={comparisonHash([id])}>真实比例对比<ArrowUpRight size={15}/></a>}
           {download && <a className="button secondary full-width" href={download} download={dji ? `${dji.slug}-${variant}.glb` : true}><Download size={17} />{dji && dji.variants.length > 1 ? '下载当前构型 GLB' : lens ? '下载机身 GLB' : '下载模型 GLB'}</a>}
           {lens && <a className="button secondary full-width" href={modelPath(lens) + '.glb'} download><Download size={17} />下载镜头 GLB</a>}
           <SelectionButton selected={selected} onClick={toggleSelection} label={asset.name} />
@@ -154,7 +156,7 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
         {id === 'falcon-heavy' && <a className="button secondary full-width" href="#animations/falcon-heavy-recovery">观看双助推器回收<ArrowRight size={17} /></a>}
         {car && <div className="formula-spec-list">{['极速', '加速', '操控'].map((name, i) => <div key={name}><span>{name}</span><div><i style={{ width: `${car.bars[i]}%` }} /></div></div>)}</div>}
         {(id === 'rocket' || id === 'basalt' || car) && <button className="button secondary full-width" onClick={play}>{car ? '驾驶赛车' : '玩游戏'}<ArrowRight size={18} /></button>}
-        {isTesla(id) || isProduct(id) ? null : spacecraft ? <p className="sidebar-footnote">依公开资料制作的外观展示模型，局部细节为近似复原。<a href={spacecraft.source} target="_blank" rel="noreferrer">{spacecraft.sourceLabel}<ArrowUpRight size={11} /></a></p> : dji ? <p className="sidebar-footnote">{dji.quality === 'official' ? '来自 DJI 官网的展示模型，版权归 DJI。' : djiStudy ? djiStudy.reference : '依据 DJI 产品照片制作，外壳、接口与比例为近似复原，非官方 CAD。'} 场景中按展示比例放大。<a href={dji.source} target="_blank" rel="noreferrer">DJI 官方产品参考<ArrowUpRight size={11} /></a></p> : apple ? <p className="sidebar-footnote">来自 Apple 官网的 AR 展示模型，已转换为 GLB。下载保留米制；加入场景时按展示比例放大。<a href={apple.source} target="_blank" rel="noreferrer">Apple 官方产品页面<ArrowUpRight size={11} /></a></p> : nvidia ? <NvidiaSourceNote id={nvidia.id} /> : consoleItem ? <ConsoleSourceNote id={consoleItem.id} /> : <p className="sidebar-footnote">拖动查看各个角度，双指捏合可缩放。工具栏也支持键盘操作。</p>}
+        {isTesla(id) || isProduct(id) ? null : spacecraft ? <p className="sidebar-footnote">依公开资料制作的外观展示模型，局部细节为近似复原。<a href={spacecraft.source} target="_blank" rel="noreferrer">{spacecraft.sourceLabel}<ArrowUpRight size={11} /></a></p> : dji ? <p className="sidebar-footnote">{dji.quality === 'official' ? '来自 DJI 官网的展示模型，版权归 DJI。' : djiStudy ? djiStudy.reference : '依据 DJI 产品照片制作，外壳、接口与比例为近似复原，非官方 CAD。'} 真实比例对比使用默认构型。<a href={dji.source} target="_blank" rel="noreferrer">DJI 官方产品参考<ArrowUpRight size={11} /></a></p> : apple ? <p className="sidebar-footnote">来自 Apple 官网的 AR 展示模型，已转换为 GLB。下载保留米制；可在真实比例视图中比较。<a href={apple.source} target="_blank" rel="noreferrer">Apple 官方产品页面<ArrowUpRight size={11} /></a></p> : nvidia ? <NvidiaSourceNote id={nvidia.id} /> : consoleItem ? <ConsoleSourceNote id={consoleItem.id} /> : <p className="sidebar-footnote">拖动查看各个角度，双指捏合可缩放。工具栏也支持键盘操作。</p>}
       </aside>
     </section>
   </>
@@ -191,7 +193,7 @@ export function SceneWorkspace({ additions, selected, toggleSelection, addSelect
   const instances = [...baseInstances, ...additions]
   const full = additions.length >= MAX_ADDITIONS
   return <>
-    <div className="workspace-heading"><BackButton onClick={back}>返回场景</BackButton><span>TRANQUILITY BASE</span></div>
+    <div className="workspace-heading"><BackButton onClick={back}>返回场景</BackButton><a className="text-link" href={fromBase(additions.map(item => item.assetId))}>切换到真实比例<ArrowUpRight size={15}/></a></div>
     <section className="workspace-layout scene-workspace">
       <div className="workspace-canvas"><WorldCanvas instances={instances} ref={actions} autoRotate={autoRotate} /><div className="canvas-label"><Layers size={15} />静海发射基地</div><ViewToolbar actions={actions} autoRotate={autoRotate} setAutoRotate={setAutoRotate} /><div className="workspace-hint"><InteractionHint pan /></div><span className="instance-count">{instances.length} 个模型实例</span></div>
       <aside className="workspace-sidebar">

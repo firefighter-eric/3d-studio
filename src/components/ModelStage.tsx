@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Group, PerspectiveCamera } from 'three'
-import { presentModel } from './modelVR'
+import { presentAtScale, presentModel, type WalkStart } from './modelVR'
 
 export interface VRViewer {
   enter: () => Promise<void>
@@ -9,7 +9,7 @@ export interface VRViewer {
 }
 export type OnVRReady = (viewer: VRViewer | null) => void
 
-export function ModelStage({ children, onVRReady }: { children: ReactNode; onVRReady?: OnVRReady }) {
+export function ModelStage({ children, onVRReady, walkStart }: { children: ReactNode; onVRReady?: OnVRReady; walkStart?: () => WalkStart }) {
   const model = useRef<Group>(null)
   const get = useThree(state => state.get)
   const exhibit = useRef<ReturnType<typeof presentModel> | null>(null)
@@ -29,7 +29,8 @@ export function ModelStage({ children, onVRReady }: { children: ReactNode; onVRR
     const viewer: VRViewer = {
       exit() { void active?.end().catch(() => {}) },
       async enter() {
-        const session = await system.requestSession('immersive-vr')
+        const session = await system.requestSession('immersive-vr', walkStart ? { optionalFeatures: ['local-floor'] } : undefined)
+        const floor = !!walkStart && await session.requestReferenceSpace('local-floor').then(() => true, () => false)
         if (disposed) {
           await session.end()
           return
@@ -40,10 +41,12 @@ export function ModelStage({ children, onVRReady }: { children: ReactNode; onVRR
           if (!model.current || !(camera instanceof PerspectiveCamera) || !controls ||
             !('enabled' in controls) || typeof controls.enabled !== 'boolean') throw new Error('Viewer unavailable')
           const ended = new Promise<void>(resolve => session.addEventListener('end', () => resolve(), { once: true }))
-          exhibit.current = presentModel(model.current, scene, camera, controls as { enabled: boolean })
+          const orbit = controls as { enabled: boolean }
+          exhibit.current = walkStart ? presentAtScale(model.current, camera, orbit, walkStart(), floor)
+            : presentModel(model.current, scene, camera, orbit)
           session.addEventListener('select', exhibit.current.recenter)
           // Fiber switches to its XR animation loop on Three's sessionstart.
-          gl.xr.setReferenceSpaceType('local')
+          gl.xr.setReferenceSpaceType(floor ? 'local-floor' : 'local')
           await gl.xr.setSession(session)
           await ended
         } catch (error) {
@@ -73,7 +76,7 @@ export function ModelStage({ children, onVRReady }: { children: ReactNode; onVRR
       viewer.exit()
       onVRReady(null)
     }
-  }, [get, onVRReady])
+  }, [get, onVRReady, walkStart])
 
   return <group ref={model}>{children}</group>
 }

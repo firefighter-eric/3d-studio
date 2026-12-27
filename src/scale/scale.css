@@ -1,0 +1,67 @@
+.scene-workspace.metric .workspace-canvas {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 51% 42%, #fff 0%, #f1f5f6 62%, #e4ecef 100%);
+  min-width: 0;
+  container: metric / inline-size;
+}
+.app-shell:has(.metric[data-wide=true]) { padding: 0; }
+.app-shell:has(.metric[data-wide=true]) :is(.studio-sidebar, .compact-header, .skip-link, .site-footer, .workspace-heading, .workspace-sidebar, .toast) { display:none; }
+.app-shell:has(.metric[data-wide=true]) .studio-pane { overflow:hidden; }
+.app-shell:has(.metric[data-wide=true]) :is(.detail-main, .metric, .metric .workspace-canvas) {
+  display:block; position:relative; width:100%; max-width:none; height:100dvh; min-height:0;
+  max-height:none; padding:0; margin:0; border:none; border-radius:0;
+}
+.metric [data-measure=true] canvas { cursor: crosshair; }
+.metric .canvas-loading { color: #3a454d; background: #f3f6f7ed; }
+.metric .canvas-loading > span { background: #233e44; }
+.metric .metric-tools {
+  z-index: 4; display: flex; gap: 2px; align-items: center; padding: 4px;
+  border-radius: 26px; background: #ffffffed; border: 1px solid #263e501f;
+  box-shadow: 0 2px 10px #263e5008;
+  position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+}
+.metric-tools button, .metric-options > * {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 0 12px; min-height: 34px; font-size: 12px; color: #38454b;
+  border-radius: 18px; white-space: nowrap;
+}
+.metric-tools button:hover, .metric-options > *:hover { background: #ebeff0; }
+.metric-tools button[aria-pressed=true] { background: #192b32; color: #fff; }
+.metric-options { display:flex; align-items:center; gap: 5px; flex-wrap: wrap; }
+.metric-options > * { border: 1px solid var(--line); padding: 0 9px; min-height: 32px; }
+.metric-options button[aria-pressed=true] { background: #fff6e5; border-color: #eed6b0; color: #905306; }
+.metric-foot, .metric-hud {
+  position: absolute; inset: auto 20px 13px; color: #37484f;
+  font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums;
+  display:flex; align-items:center; justify-content:space-between; pointer-events: none;
+}
+.metric-foot span { background:#f7fafbdd; padding: 3px 7px; border-radius: 6px; }
+.metric-hud {
+  inset: 66px auto auto 50%; transform: translateX(-50%); max-width: 95%; gap: 10px;
+  padding: 5px 12px; background: #fffD; border-radius: 8px; width: max-content;
+}
+.metric-hud:empty { display:none; }
+.metric-hud button { pointer-events:auto; color:#a43c0b; padding:2px; font-size:12px; }
+.scale-title { display:flex; align-items:center; justify-content:space-between; }
+.scale-title h1 { margin: 0; }
+.scale-title + input { width:100%; margin-top:6px; }
+.metric .workspace-sidebar { gap: 13px; padding: 24px 20px; }
+.metric-row { list-style:none; padding:0; margin: -6px 0 0; max-height: 242px; min-height: 46px; overflow-y:auto; scrollbar-width: thin; }
+.metric-row li { display:flex; align-items:stretch; gap: 3px; }
+.metric-row button { display:flex; align-items:center; justify-content:center; padding: 6px; gap: 8px; border-radius: 8px; font-size:13px; color:var(--muted); }
+.metric-row button:first-child { flex:1; justify-content:flex-start; text-align:left; font-weight:550; color:var(--text); min-width:0; overflow-wrap:anywhere; }
+.metric-row button:hover { background:#edf0f2; }
+.metric-row button[aria-pressed=true] { background:#e3f2f1; color:#145958; }
+.metric-row img, .metric-row button:first-child svg { width: 36px; flex:none; object-fit:contain; color: #c87c15; }
+.metric-row small { display:block; font-size:11px; text-wrap: balance; color:#586369; font-weight:400; line-height:1.5; font-variant-numeric: tabular-nums; }
+.metric .scene-asset-options { min-height:0; max-height:180px; }
+.metric .scene-asset-options svg { margin-left:auto; flex:none; }
+@container metric (max-width: 360px) {
+  .metric-tools button { padding: 0 9px; }
+  .metric-foot { inset-inline: 8px; }
+}
+@container studio (max-width: 850px) {
+  .scene-workspace.metric { grid-template-columns: minmax(0,1fr); }
+  .scene-workspace.metric .workspace-canvas { min-height:clamp(395px, 58svh, 580px); }
+  .metric .workspace-sidebar { padding: 18px; }
+}

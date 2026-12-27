@@ -14,6 +14,7 @@ import type { CarId } from './racing/cars'
 
 const Animations = lazy(() => import('./pages/Animations'))
 const ModelWorkspace = lazy(() => import('./pages/Workspaces').then(m => ({ default: m.ModelWorkspace })))
+const Comparison = lazy(() => import('./scale/Comparison'))
 const SceneWorkspace = lazy(() => import('./pages/Workspaces').then(m => ({ default: m.SceneWorkspace })))
 const SceneLibrary = lazy(() => import('./pages/Libraries').then(m => ({ default: m.SceneLibrary })))
 const GameLibrary = lazy(() => import('./pages/Libraries').then(m => ({ default: m.GameLibrary })))
@@ -47,7 +48,7 @@ export default function App() {
     const returning = saved && saved.id === route.detail && !route.modelView?.solo
     if (pane.current) pane.current.scrollTop = inLibrary ? modelScroll.current : returning ? saved.top : 0
     if (!route.modelView?.solo || saved?.id !== route.detail) detailScroll.current = null
-  }, [route.tab, route.detail, route.modelView?.solo, inLibrary])
+  }, [route.tab, route.detail, route.modelView?.solo, !!route.comparison, inLibrary])
   useEffect(() => {
     if (route.detail && (route.tab === 'games' || route.tab === 'animations')) return
     // Give native scrolling a target until the user focuses a specific control.
@@ -114,7 +115,8 @@ export default function App() {
             modelView={route.modelView ?? {}} updateModelView={updateModelView}
             selected={selected.includes(route.detail as AssetId)} toggleSelection={() => toggleSelection(route.detail as AssetId)} back={() => navigate('models')} play={()=>isCarId(route.detail!)?playRace(route.detail! as CarId):play()} add={() => addAssets([route.detail as AssetId])} />}
           {route.tab === 'scenes' && !route.detail && <SceneLibrary additions={additions} enter={() => navigate('scenes', 'moonbase')} goModels={() => navigate('models')} />}
-          {route.tab === 'scenes' && route.detail && <SceneWorkspace additions={additions} selected={selected} toggleSelection={toggleSelection} addSelected={() => addAssets()} undo={() => { setAdditions(current => current.slice(0, -1)); notify('已撤销最后加入的模型。') }} clear={() => { setAdditions([]); notify('已清空新增模型，基地初始布局已保留。') }} back={() => navigate('scenes')} goModels={() => navigate('models')} />}
+          {route.tab === 'scenes' && route.comparison && <Comparison {...route.comparison} />}
+          {route.tab === 'scenes' && route.detail && !route.comparison && <SceneWorkspace additions={additions} selected={selected} toggleSelection={toggleSelection} addSelected={() => addAssets()} undo={() => { setAdditions(current => current.slice(0, -1)); notify('已撤销最后加入的模型。') }} clear={() => { setAdditions([]); notify('已清空新增模型，基地初始布局已保留。') }} back={() => navigate('scenes')} goModels={() => navigate('models')} />}
           {route.tab === 'games' && !route.detail && <GameLibrary playGame={play} playRace={()=>playRace()} viewModel={viewModel} />}
           {route.tab === 'animations' && <Animations detail={route.detail} enter={detail => navigate('animations', detail)} back={() => navigate('animations')} />}
           {route.tab === 'games' && route.detail==='starflight' && <FlightGame back={() => navigate('games')} viewModel={() => viewModel('rocket')} />}

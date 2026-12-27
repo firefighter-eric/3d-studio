@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Gamepad2, Layers } from 'lucide-react'
+import { fromBase } from '../scale/links'
 import { assetById, baseInstances, scenes } from '../data/catalog'
 import type { AssetId, SceneInstance } from '../data/catalog'
 import { WorldCanvas } from '../components/StudioCanvas'
@@ -11,7 +12,7 @@ export function SceneLibrary({ additions, enter, goModels }: { additions: SceneI
   return <>
     <section className="hero-showcase scene-hero">
       <div className="hero-visual scene-visual"><WorldCanvas preview instances={[...baseInstances, ...additions]} /></div>
-      <div className="hero-copy"><span className="catalog-id">TRANQUILITY BASE</span><h2>静海<br />发射基地</h2><p>在月色与群山之间，<br />为下一次出发做好准备。</p><div className="category-line">月面基地<span>·</span>{baseInstances.length + additions.length} 个模型实例</div><button className="button primary" onClick={enter}>进入场景<ArrowUpRight size={20} /></button></div>
+      <div className="hero-copy"><span className="catalog-id">TRANQUILITY BASE</span><h2>静海<br />发射基地</h2><p>在月色与群山之间，<br />为下一次出发做好准备。</p><div className="category-line">月面基地<span>·</span>{baseInstances.length + additions.length} 个模型实例</div><div className="scene-entry"><button className="button primary" onClick={enter}>进入场景<ArrowUpRight size={20} /></button><a className="button secondary" href={fromBase(additions.map(i => i.assetId))}>真实比例</a></div></div>
       <div className="hero-bottom"><span className="quiet-status"><span className="status-dot" />可以自由探索的三维空间</span><span className="subtle-note">由模型库中的素材组合而成</span></div>
     </section>
     <div className="section-heading"><h2>这个世界的组成</h2><button className="text-link" onClick={goModels}>前往模型库<ArrowUpRight size={16} /></button></div>

@@ -633,3 +633,15 @@
   margin-right: 4px;
 }
 .model-view-options .fir-light:hover { background: #f2d294; }
+
+.scene-entry { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.scene-entry .button { min-height:42px; padding:0 16px; }
+.selection-tray .compare-selection { margin-left:auto; padding:9px 12px; border:1px solid #fff6; border-radius:22px; font-size:13px; color:white; white-space:nowrap; }
+.selection-tray .compare-selection:hover { background:#fff2; }
+@container studio (max-width: 600px) {
+  .scene-hero .hero-copy .scene-entry .button { width:auto; flex:1; padding:0 9px; }
+  .selection-tray:has(.compare-selection) { flex-wrap:wrap; border-radius:18px; }
+  .selection-tray:has(.compare-selection) > div { width:100%; justify-content:center; }
+  .selection-tray .compare-selection { margin-left:0; text-align:center; flex:1; }
+  .selection-tray:has(.compare-selection) .button { flex:1; white-space:nowrap; }
+}

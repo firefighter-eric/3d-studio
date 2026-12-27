@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, Boxes, ChevronDown, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react'
+import { comparisonIds, comparisonHash } from '../scale/links'
 import { assetById } from '../data/catalog'
 import type { AssetId } from '../data/catalog'
 import { DEFAULT_MODEL_FILTERS, filterModels, modelFilterOptions, MODEL_BRANDS, MODEL_SORTS, MODEL_SOURCES, MODEL_TYPES } from '../data/model-library'
@@ -97,7 +98,11 @@ export function ModelLibrary({ menuButton, selected, toggleSelection, viewModel,
       </article>
     })}</div>
     {!results.length && <div className="model-empty"><Search size={30} /><h2>没有找到匹配的模型</h2><p>试试其他名称，或调整品牌、类型和来源。</p><button className="button secondary" onClick={reset}>查看全部模型<ArrowRight size={17} /></button></div>}
-    {selected.length > 0 && <div className="selection-tray"><div><Boxes size={20} /><span>已选择 <strong>{selected.length}</strong> 个模型</span><span className="selected-names">{selected.map(id => assetById[id].name).join('、')}</span></div><button className="button primary" onClick={addSelected}>加入发射基地<ArrowRight size={17} /></button></div>}
+    {selected.length > 0 && <div className="selection-tray"><div><Boxes size={20} /><span>已选择 <strong>{selected.length}</strong> 个模型</span><span className="selected-names">{selected.map(id => assetById[id].name).join('、')}</span></div>
+      {comparisonIds(selected).length > 0 && <a className="compare-selection" href={comparisonHash(selected)}>
+        真实比例{comparisonIds(selected).length !== selected.length && ' (' + comparisonIds(selected).length + ')'}
+      </a>}
+      <button className="button primary" onClick={addSelected}>加入发射基地<ArrowRight size={17} /></button></div>}
     <p className="model-library-note">官网展示模型保留来源信息。外观重建模型依据公开资料制作，局部细节近似。</p>
   </div>
 }

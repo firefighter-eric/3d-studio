@@ -20,7 +20,7 @@ export function ProductDetails({ id }: { id: ProductId }) {
       <div><dt>{item.dimensionLabel}</dt><dd>{item.dimension}</dd></div>
       <div><dt>模型文件</dt><dd>GLB · {(info.bytes / 1048576).toFixed(2)} MiB</dd></div>
     </dl>
-    <p className="sidebar-footnote">{item.note} 下载文件采用米制，场景中按展示比例缩放。
+    <p className="sidebar-footnote">{item.note} 下载文件采用米制，可在真实比例视图中比较。
       <a href={item.source} target="_blank" rel="noreferrer">{item.brand === 'original' ? '冷杉枝叶参考' : '官方产品资料'}<ArrowUpRight size={11} /></a>
       {item.brand === 'original' && <a href={item.photos} target="_blank" rel="noreferrer">五米树形参考<ArrowUpRight size={11} /></a>}
       {'meshSource' in item && <>

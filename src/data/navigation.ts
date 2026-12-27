@@ -1,3 +1,4 @@
+import { comparisonIds, samples } from '../scale/links'
 import { assets, games, scenes } from './catalog'
 import type { AssetId } from './catalog'
 import { isProduct } from '../collection/products'
@@ -8,7 +9,7 @@ export const tabLabels = { models: '模型', scenes: '场景', animations: '动�
 export const sectionUnits = { scenes: '个场景', animations: '部动画', games: '款游戏' }
 export type Tab = keyof typeof tabLabels
 export type ModelView = { solo?: boolean; lens?: LensId; variant?: string }
-export type Route = { tab: Tab; detail?: string; modelView?: ModelView }
+export type Route = { tab: Tab; detail?: string; modelView?: ModelView; comparison?: { ids: AssetId[]; figure: boolean } }
 
 export const sections = {
   models: assets,
@@ -26,6 +27,13 @@ export function readRoute(hash: string): Route {
   const [section, id] = path.split('/')
   const tab = Object.hasOwn(sections, section) ? section as Tab : 'models'
   const detail = sections[tab].find(item => item.id === id)?.id
+  if (tab === 'scenes' && detail === 'moonbase' && query) {
+    const params = new URLSearchParams(query)
+    if (params.get('scale') === 'real') {
+      const ids = comparisonIds(params.get('models')?.split(',') ?? samples)
+      return { tab, detail, comparison: { ids, figure: params.get('figure') !== '0' || !ids.length } }
+    }
+  }
   if (tab === 'models' && detail && query) {
     const params = new URLSearchParams(query)
     const modelView: ModelView = {}
@@ -49,7 +57,8 @@ export function modelViewHash(id: AssetId, { solo, variant, lens }: ModelView) {
   return `#models/${id}${params.size ? `?${params}` : ''}`
 }
 
-export function pageTitle({ tab, detail }: Route) {
+export function pageTitle({ tab, detail, comparison }: Route) {
+  if (comparison) return '真实比例 · 场景 · 3D Studio'
   const name = detail && sections[tab].find(item => item.id === detail)?.name
   return [name, tabLabels[tab], '3D Studio'].filter(Boolean).join(' · ')
 }
