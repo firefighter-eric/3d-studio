@@ -233,7 +233,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['全回收猎鹰','Reusable Falcon 9 2011','二级回收设想']) {
     assert.deepEqual(search(query).map(model => model.id), ['falcon-reusable-2011'])
   }
-  for (const query of ['空中逃逸试验','In-flight Abort','C205','B1046.4','IFA']) {
+  for (const query of ['哈利法塔', '迪拜塔', 'Burj Khalifa', 'Khalif', 'Burj Dubai']) {
+    assert.deepEqual(search(query).map(model => model.id), ['burj-khalifa'])
+  }
+  for (const query of ['空中逃逸试验','In-flight Abort','C205','B1046.4','IFA','ifa','Dragon IFA']) {
     assert.deepEqual(search(query).map(model => model.id), ['dragon-inflight-abort'])
   }
   assert.deepEqual(search('PEZ').map(model => model.id), ['starship-flight-10', 'starship-s24-2', 'starship-s43-1', 'starship-pez-dispenser'])
