@@ -1,0 +1,15 @@
+{
+  "apple-park": {
+    "size": [
+      469.7477,
+      22.86,
+      469.7476
+    ],
+    "triangles": 5351648,
+    "instances": 1354,
+    "meshes": 30,
+    "bytes": 8714360,
+    "sha256": "3e4a1460d74c9b75a7f54d9620b8790c4a3d7d6381c745c6cace2db32533b27b",
+    "previewSHA256": "7fba005f8cf80218e4054718a2168767a06aa2c05e4c09b93fbaa1ec5f4171f2"
+  }
+}

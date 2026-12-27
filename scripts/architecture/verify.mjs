@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { NodeIO } from '@gltf-transform/core'
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import draco from 'draco3dgltf'
+
+export const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
+  'draco3d.decoder': await draco.createDecoderModule(),
+  'draco3d.encoder': await draco.createEncoderModule(),
+})
+export const digest = data => createHash('sha256').update(data).digest('hex')
+export const directory = 'public/models/architecture'
+export const catalogue = 'src/architecture/published.json'
+
+export async function inspect(id, study) {
+  const data = await readFile(directory + '/' + id + '.glb')
+  const root = (await io.readBinary(data)).getRoot()
+  assert.equal(root.listScenes().length, 1)
+  const scene = root.listScenes()[0]
+  const source = scene.listChildren()[0].getExtras()
+  assert.equal(source.part, id)
+  assert.equal(source.authoring, 'Blender MCP')
+  assert.equal(source.units, 'metres')
+  const min = [Infinity,Infinity,Infinity], max = min.map(v => -v)
+  const parts = new Set()
+  let triangles = 0, instances = 0
+  // Inspect the exported vertices, with all ancestor transformations applied.
+  scene.traverse(node => {
+    const part = node.getExtras().part
+    if (part) parts.add(part)
+    const mesh = node.getMesh()
+    if (!mesh) return
+    instances++
+    const m = node.getWorldMatrix(), v = []
+    for (const p of mesh.listPrimitives()) {
+      const positions = p.getAttribute('POSITION')
+      assert.ok(positions && p.getMaterial() && p.getAttribute('NORMAL'), id + ' / ' + part)
+      assert.equal(p.getMode(), 4)
+      triangles += (p.getIndices() ?? positions).getCount() / 3
+      for (let i=0, n=positions.getCount();i<n;i++) {
+        positions.getElement(i,v)
+        for (let k=0;k<3;k++) {
+          const a = v[0]*m[k] + v[1]*m[4+k] + v[2]*m[8+k] + m[12+k]
+          min[k] = Math.min(a,min[k])
+          max[k] = Math.max(a,max[k])
+        }
+      }
+    }
+  })
+  const size = max.map((v,i) => +(v-min[i]).toFixed(4))
+  assert.ok(Math.abs(min[1]) <= .02, id + ' floor at ' + min[1])
+  assert.ok(Number.isSafeInteger(Math.round(triangles)) && Math.abs(triangles-Math.round(triangles))<.001)
+  assert.ok(triangles > 100000, id + ' detail regression')
+  for (const name of study.parts) assert.ok(parts.has(name), id + ' / ' + name)
+  for (const [axis, metres] of study.control.size.entries()) {
+    assert.ok(Math.abs(metres-size[axis]) <= study.control.tolerance,
+      id + ' exported envelope ' + size + ' expected ' + study.control.size)
+  }
+  return { size, triangles: Math.round(triangles), instances, meshes: root.listMeshes().length,
+    bytes: data.length, sha256: digest(data) }
+}

@@ -1,0 +1,13 @@
+.model-viewer .building-stage {
+  background: radial-gradient(ellipse at 53% 40%, #fff 5%, #f6f8fa 57%, #e9edf1 100%);
+}
+.building-stage .canvas-loading { color:#465056; background:#f6f8fbde; }
+.architecture-data dd { max-width:66%; text-align:right; text-wrap:balance; font-variant-numeric:tabular-nums; }
+.building-references { font-size:13px; line-height:1.6; color:var(--muted); }
+.building-references summary { color:var(--text); cursor:pointer; }
+.building-references a { display:block; margin-top:7px; text-decoration:underline; text-underline-offset:3px; }
+.model-viewer .building-shots { gap:2px; }
+.model-viewer .building-shots > button { flex:none; }
+@container viewer (max-width: 520px) {
+  .model-viewer .building-shots > button { min-width:41px; padding-inline:7px; }
+}

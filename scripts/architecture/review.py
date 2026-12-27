@@ -1,0 +1,93 @@
+"""Inspect the exported mesh. Camera and target use the Blender metre frame."""
+from pathlib import Path
+import sys
+import json
+from math import atan, radians
+import bpy
+from mathutils import Vector
+import numpy as np
+
+key,*requests=sys.argv[sys.argv.index("--")+1:]
+base=Path("output/architecture")/key
+spec=json.loads((Path("scripts/architecture")/(key+".json")).read_text())
+source=(Path("public/models/architecture")/(key+".glb")).resolve()
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=str(source))
+scene=bpy.context.scene
+scene.render.engine="CYCLES"
+scene.cycles.max_bounces=4
+scene.cycles.transparent_max_bounces=12
+scene.cycles.use_denoising=True
+scene.cycles.use_adaptive_sampling=True
+try:
+    prefs=bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type="METAL"
+    prefs.get_devices()
+    for d in prefs.devices: d.use=d.type=="METAL"
+    if any(d.use for d in prefs.devices): scene.cycles.device="GPU"
+except (TypeError,RuntimeError,KeyError):
+    pass
+scene.view_settings.view_transform="AgX"
+scene.view_settings.look="AgX - Medium High Contrast"
+scene.view_settings.exposure=.1
+scene.render.resolution_percentage=100
+scene.render.film_transparent=True
+scene.render.image_settings.file_format="PNG"
+scene.render.image_settings.color_mode="RGBA"
+scene.render.use_persistent_data=True
+scene.world=bpy.data.worlds.new("Coastal light")
+scene.world.use_nodes=True
+nt=scene.world.node_tree
+# An original studio skyline for vertical reflections. No photographic textures.
+H,W=384,768
+v,u=np.mgrid[-1:1:complex(H),0:np.pi*2:complex(W)]
+def colour(rgb):
+    return np.array(rgb)[None,None,:]
+sky=np.clip(v*1.79,0,1)[:,:,None]
+env=colour((1.62,1.83,2.1))*(1-sky)+colour((.31,.54,1.03))*sky
+fog=np.clip(np.sin(21*u+v*41)*np.cos(v*48-u*9)+.18,0,1)*np.exp(-12*(v-.27)**2)
+env+=fog[:,:,None]*.27
+hill=.021*np.sin(21*u)+.038*np.cos(8*u)+.009*np.cos(103*u)
+env[v<hill]=(.105,.129,.111)
+env[v<-.08]=(.21,.21,.20)
+env[(v<-.03)&(v>-.042)]=(.49,.42,.32)
+rgba=np.concatenate((env,np.ones((H,W,1))),axis=-1)
+img=bpy.data.images.new("Procedural skyline",width=W,height=H,float_buffer=True)
+img.pixels.foreach_set(rgba.astype(np.float32).ravel())
+tex=nt.nodes.new("ShaderNodeTexEnvironment")
+tex.image=img
+bg=next(n for n in nt.nodes if n.type=="BACKGROUND")
+nt.links.new(tex.outputs[0],bg.inputs[0])
+bg.inputs["Strength"].default_value=.68
+sun=bpy.data.objects.new("Sun",bpy.data.lights.new("Sun","SUN"))
+scene.collection.objects.link(sun)
+sun.data.energy=5.8
+sun.data.angle=radians(2)
+sun.data.color=(1,.879,.734)
+sun.rotation_euler=(-Vector(spec.get("sun",[-.73,-.61,.94]))).to_track_quat("-Z","Y").to_euler()
+cam=bpy.data.objects.new("Review",bpy.data.cameras.new("Angle check"))
+scene.collection.objects.link(cam)
+cam.data.clip_start=.02
+cam.data.clip_end=30000
+cam.data.sensor_width=36
+cam.data.sensor_fit="HORIZONTAL"
+scene.camera=cam
+clay=bpy.data.materials.new("Porcelain")
+clay.diffuse_color=(.48,.49,.5,1)
+clay.roughness=.42
+for token in requests or ["hero","hero-clay",*list(spec["shots"])[1:]]:
+    name=token.removesuffix("-clay")
+    view=spec["shots"][name]
+    scene.view_layers[0].material_override=clay if name!=token else None
+    cam.location=Vector(view["eye"])
+    axis=Vector(view["at"])-cam.location
+    cam.rotation_euler=axis.to_track_quat("-Z","Y").to_euler()
+    cam.rotation_euler.rotate_axis("Z",radians(view.get("roll",0)))
+    cam.data.lens=view["lens"]
+    w,h=view.get("frame",[1000,700])
+    scene.render.resolution_x=w
+    scene.render.resolution_y=h
+    scene.cycles.samples=18 if token=="hero" else 5 if name!=token else 10
+    scene.render.filepath=str((base/(token+".png")).resolve())
+    bpy.ops.render.render(write_still=True)
+    print("reviewed",token,w,h)

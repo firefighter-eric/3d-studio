@@ -108,8 +108,9 @@ export default function Comparison({ ids, figure }: { ids: AssetId[]; figure: bo
           eye={eye} step={step} setStep={setStep} autoRotate={auto} onVRReady={setVR} points={points}
           mark={measure ? p => setPoints(previous => previous.length === 1 ? [...previous, p] : [p]) : undefined}/>
         <div className="metric-tools">
-          <button aria-pressed={focus < 0 && !eye} onClick={() => aim(-1)}>全景</button>
-          <button aria-pressed={eye} onClick={() => { setEye(!eye); setAuto(false) }}>平视</button>
+          <button aria-pressed={focus === -1 && !eye} onClick={() => aim(-1)}>全景</button>
+          {layout?.street && <button aria-pressed={focus === -2} onClick={() => aim(-2)}>楼前</button>}
+          <button aria-pressed={eye} onClick={() => { if (focus === -2) setFocus(-1); setEye(!eye); setAuto(false) }}>平视</button>
           <button aria-pressed={measure} onClick={() => { setMeasure(!measure); setPoints([]); setAuto(false) }}>
             <Ruler size={16} />测距</button>
           {vr && <button onClick={toggleVR} aria-label={immersive ? '退出 VR' : '进入等身 VR'}><Glasses size={17}/></button>}
@@ -117,7 +118,7 @@ export default function Comparison({ ids, figure }: { ids: AssetId[]; figure: bo
             {screen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button>
         </div>
         <div className="metric-hud" role="status">
-          {error || (measure ? feedback : eye ? '视线高度 1.62 m' : selected ? label(selected.subject) + ' · 高 ' + nameOfSize(selected.height) : '')}
+          {error || (measure ? feedback : focus === -2 ? '楼前 · 视线高度 1.62 m' : eye ? '视线高度 1.62 m' : selected ? label(selected.subject) + ' · 高 ' + nameOfSize(selected.height) : '')}
           {measure && points.length > 0 && <button onClick={() => setPoints([])}>重测</button>}
         </div>
         <ViewToolbar actions={actions} autoRotate={auto} setAutoRotate={value => {

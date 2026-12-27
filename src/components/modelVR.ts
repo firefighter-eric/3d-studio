@@ -4,7 +4,7 @@ type HeadPose = { position: Vector3Like; orientation: QuaternionLike }
 type Controller = { gamepad?: { axes: readonly number[] } }
 const up = new Vector3(0, 1, 0)
 
-export type WalkStart = { x: number; z: number }
+export type WalkStart = { x: number; z: number; y?: number }
 
 // In local-floor space one unit is already one metre. Position the line of
 // exhibits relative to the viewer once and let physical head motion do the rest.
@@ -26,7 +26,7 @@ export function presentAtScale(model: Group, camera: PerspectiveCamera, controls
         const { x, y, z } = head.position
         model.quaternion.setFromAxisAngle(up, heading)
         anchor.set(x, floor ? 0 : y - 1.62, z)
-        model.position.set(-start.x, 0, -start.z).applyQuaternion(model.quaternion).add(anchor)
+        model.position.set(-start.x, -(start.y ?? 0), -start.z).applyQuaternion(model.quaternion).add(anchor)
         centered = true
       }
       for (const input of inputs) {

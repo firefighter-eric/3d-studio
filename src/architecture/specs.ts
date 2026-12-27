@@ -1,0 +1,17 @@
+import published from './published.json'
+import { studies } from './studies'
+
+export type BuildingId = keyof typeof studies
+export type Shot = { label: string; eye: number[]; at: number[]; lens: number; frame: number[]; roll?: number }
+export type Study = {
+  name: string; english: string; place: string; author: string; about: string
+  sizing: string; limits: string; aliases: string[]; sources: string[][]
+  shots: Record<string, Shot>; sun?: number[]; visitor: number[]
+}
+export function isBuilding(id: string): id is BuildingId {
+  return Object.hasOwn(studies, id)
+}
+export const buildings = Object.keys(studies).filter(isBuilding)
+export const study = (id: BuildingId): Study => studies[id]
+export const envelope = (id: BuildingId) => published[id]
+export const buildingPath = (id: BuildingId) => '/models/architecture/' + id
