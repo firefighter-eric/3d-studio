@@ -35,3 +35,13 @@
 范围为 Endeavor 主楼与局部步桥。边长、折面节点、245 个小天窗的分布及内庭设备按公开照片复原。未含 Voyager、地下车库及完整园区。
 
 [Gensler 设计资料](https://www.gensler.com/projects/nvidia) · [Enclos 幕墙模数与结构](https://enclos.com/project/nvidia/) · [The Architect’s Newspaper 屋面高度与采光](https://www.archpaper.com/2018/04/genslers-nvidia-headquarters-super-roof/) · [Kier + Wright 竣工实景](https://kierwright.com/project/nvidia-corporate-headquarters/)
+
+### 03 · [特斯拉得州超级工厂](https://3d-studio-hazel.vercel.app/#models/giga-texas)
+
+1179.783 × 29.619 × 353.87 米 · 3,480,720 个三角面 · 4.47 MiB · [参数与参考](../../scripts/architecture/giga-texas.json) · [可编辑建模脚本](../../scripts/architecture/giga-texas.py)
+
+主厂房长 3,826 英尺（1,166.16 米），外墙高 80 英尺（24.38 米）。据航拍反推宽约 344 米、四角各切去约 66 米。整件外廓包括收货平台、门廊和排气筒。按北端切角、墙脚与檐口反推横截面。采用 1,128 英尺宽、216 英尺等距切角，主体包络约 3.378 亿立方英尺，与投产活动公布的 3.38 亿立方英尺相符。西面航拍与校正后的顶视图用于对齐五组留白。模型中共有 25,078 块独立几何光伏板，数量仅描述本次复原。
+
+以 2022 年二季度屋顶和当年地面影像为准。板件数量、设备高度、门厅及背面月台按照片估算。未包含生产线、停车场、后续南端扩建和独立厂房。
+
+[Tesla 厂区资料](https://www.tesla.com/giga-texas) · [投产活动公布的长度和体积](https://teslanorth.com/2022/04/08/elon-musk-details-teslas-giga-texas-worlds-largest-factory-by-volume/) · [投产时的高度记录](https://www.powernationtv.com/post/elon-musk-announces-cybertruck-release-optimus-robot-production-at-teslas-cyber-rodeo-event) · [Sendero Industries 北立面航拍](https://senderoindustries.com/project/giga-texas/) · [Tesla 二季度屋面全景及卫星对照](https://www.teslarati.com/teslas-giga-texas-solar-roof-space/) · [北端机组与光伏排布](https://www.teslarati.com/teslas-self-inscription-atop-gigafactory-texas-with-solar-panels-continues/)
