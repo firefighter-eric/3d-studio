@@ -9,22 +9,25 @@ export function assemblies(source, lifecycle, token) {
   const cycle = lifecycle.split(/^build\(root\)$/m)
   if (cycle.length !== 2) throw Error('Expected one build call')
   const [init, end] = cycle
-  const start = `if any(scene.get("assembly_token") == TOKEN for scene in bpy.data.scenes):
+  // Inline the token and index. Global STEP and TOKEN assignments would
+  // overwrite constants in the model after its functions were defined.
+  const key = JSON.stringify(token)
+  const start = `if any(scene.get("assembly_token") == ${key} for scene in bpy.data.scenes):
     raise RuntimeError("Assembly already started")
 ${init}
-scene["assembly_token"]=TOKEN`
-  const resume = `scene=next((s for s in bpy.data.scenes if s.get("assembly_token")==TOKEN),None)
-if scene is None or scene.get("assembly_next")!=STEP:
+scene["assembly_token"]=${key}`
+  const resume = step => `scene=next((s for s in bpy.data.scenes if s.get("assembly_token")==${key}),None)
+if scene is None or scene.get("assembly_next")!=${step}:
     raise RuntimeError("Missing scene or wrong assembly order")
 if any(w.scene==scene for w in bpy.context.window_manager.windows):
     raise RuntimeError("Study is open for editing")
 workshop["scene"]=scene
 root=next(o for o in scene.objects if o.get("part")==MODEL and o.get("authoring")=="Blender MCP")
 materials.update(scene["assembly_materials"].items())`
-  const save = `scene["assembly_materials"]=dict(materials)
-scene["assembly_next"]=STEP+1
+  const save = step => `scene["assembly_materials"]=dict(materials)
+scene["assembly_next"]=${step + 1}
 scene.view_layers[0].update()
-print("ASSEMBLY COMPLETE",MODEL,STEP,len(scene.objects))`
+print("ASSEMBLY COMPLETE",MODEL,${step},len(scene.objects))`
   const deliver = `del scene["assembly_materials"]
 del scene["assembly_next"]
 del scene["assembly_token"]
@@ -33,8 +36,8 @@ ${end}`
   const scripts = names.map((name,i) => {
     const code = parts[i*2+1]
     if (!code.includes('def ' + calls[i] + ':')) throw Error('Missing assembly ' + name)
-    return [common,code,'TOKEN=' + JSON.stringify(token),'STEP=' + (i+1),
-      i === 0 ? start : resume,calls[i],i === names.length-1 ? deliver : save].join('\n')
+    return [common, code, i === 0 ? start : resume(i+1), calls[i],
+      i === names.length-1 ? deliver : save(i+1)].join('\n')
   })
   const archive = source + '\ndef build(root):\n    ' + calls.join('\n    ') + '\n' + lifecycle
   return { scripts, archive }

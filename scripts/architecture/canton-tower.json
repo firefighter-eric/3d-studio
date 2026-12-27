@@ -1,0 +1,438 @@
+{
+  "name": "广州塔",
+  "english": "Canton Tower",
+  "place": "中国 · 广州",
+  "author": "Information Based Architecture · Arup",
+  "about": "24 根钢管沿着收腰外筒升起，斜撑反向连接相邻钢柱，46 道钢环经短托臂固定在柱内。五段楼层之间能看见核心筒和螺旋步道。顶层的 16 个球舱绕椭圆平台展开，桅杆穿过平台中央。",
+  "sizing": "按广州市公布的 600 米总高和 450 米控制截面建模。外筒在 −10 米为 80 × 60 米，278.8 米腰部为 27.5 × 20.65 米，450 米处为 54 × 40.5 米。核心筒 17 × 14 米。主柱直径从 2 米过渡到 1.2 米，环梁直径 0.8 米，斜撑直径 0.85 至 0.7 米。依 2011 年公开信息布置 1,088 级云梯和 16 个直径约 3.2 米的球舱，轨道沿 15.5° 倾斜平面。",
+  "limits": "CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录，按斜屋顶分别处理。外筒偏心、钢管中间线形、环梁逐圈位置、灯具、玻璃分格、步道的 18 个螺旋圈与平台转角、桅杆设备和地面入口位置和广场边界均含估算。只做外露楼层和塔前广场，不含地下室与外围商业街。",
+  "aliases": [
+    "小蛮腰",
+    "广州电视塔",
+    "广州新电视塔",
+    "Guangzhou",
+    "海心沙",
+    "珠江"
+  ],
+  "parts": [
+    "twenty-four-tapered-tubes",
+    "forty-six-inclined-rings",
+    "diagonal-tube-lattice",
+    "cantilever-ring-seats",
+    "cove-lights",
+    "anchor-bolt-cages",
+    "offset-elliptical-core",
+    "zone-A-inverted-triangle-mullions",
+    "zone-E-radial-girders",
+    "individual-sky-stairs",
+    "wrapped-handrails",
+    "level-glass-bubble",
+    "inclined-twin-rails",
+    "open-air-theatre",
+    "drop-guide-rails",
+    "octagonal-aerial-truss",
+    "cloud-488",
+    "striped-antenna",
+    "river-visor",
+    "arched-concourse",
+    "flower-standards",
+    "concentric-granite"
+  ],
+  "sources": [
+    [
+      "广州市委网信办 · 总高及三个控制椭圆",
+      "https://www.gzwxb.gov.cn/context/contextId/205808"
+    ],
+    [
+      "香港理工大学 · 第 54 至 58 页，核心筒与桅杆",
+      "https://theses.lib.polyu.edu.hk/bitstream/200/8475/1/b28906081.pdf#page=54"
+    ],
+    [
+      "安全管理网 · 施工期钢管外径",
+      "https://www.safehoo.com/Essay/Build/201004/42495.shtml"
+    ],
+    [
+      "土木在线 · 斜交网格和牛腿",
+      "https://bbs.co188.com/thread-9937099-1-1.html"
+    ],
+    [
+      "设计方 IBA · 塔身及幕墙",
+      "https://www.archdaily.com/89849/canton-tower-information-based-architecture"
+    ],
+    [
+      "广州塔运营方 · 公开转让说明书第 54 至 55 页，功能分区",
+      "https://spdf.askci.com/870972-%E8%82%A1%E8%BD%AC%E4%B9%A6.pdf#page=54"
+    ],
+    [
+      "中国水业网 · 塔楼分段和标高",
+      "https://www.water8848.com/news/201406/12/18561.html"
+    ],
+    [
+      "羊城晚报 · 设计阶段的中心错位与扭转",
+      "https://news.sina.com.cn/o/2006-11-08/151710446296s.shtml"
+    ],
+    [
+      "中新网 · 摩天轮轨道坡度",
+      "https://www.chinanews.com/df/2011/10-01/3367338.shtml"
+    ],
+    [
+      "新快报 · 球舱直径及调平机构",
+      "https://news.sina.com.cn/c/2011-08-24/045523040447.shtml"
+    ],
+    [
+      "CTBUH · 另一高度记录及近景照片",
+      "https://www.skyscrapercenter.com/guangzhou/canton-tower/9385/"
+    ],
+    [
+      "南侧实拍 · 全塔与广场",
+      "https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027_(cropped).jpg"
+    ],
+    [
+      "江对岸 · 北面",
+      "https://commons.wikimedia.org/wiki/File:Canton_Tower_from_Haixinsha_Bridge_5.jpg"
+    ],
+    [
+      "下层主柱与幕墙实拍",
+      "https://commons.wikimedia.org/wiki/File:广州塔_-_2026-05-11_03.jpg"
+    ],
+    [
+      "早期步道 · 1,088 级台阶",
+      "https://news.sina.com.cn/c/2011-01-22/030921855914.shtml"
+    ],
+    [
+      "坚朗 · 钢结构",
+      "https://www.kinlong.com/case-landmark/13.html"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全塔",
+      "eye": [
+        372,
+        -686,
+        274
+      ],
+      "at": [
+        1,
+        0,
+        294
+      ],
+      "lens": 63.93,
+      "frame": [
+        881,
+        1498
+      ]
+    },
+    "south": {
+      "label": "南面",
+      "eye": [
+        -8.587,
+        -1028.623,
+        263.627
+      ],
+      "at": [
+        -0.014,
+        0,
+        286.879
+      ],
+      "lens": 104.564,
+      "frame": [
+        960,
+        1814
+      ],
+      "roll": -0.01
+    },
+    "north": {
+      "label": "江岸",
+      "eye": [
+        41.274,
+        360.284,
+        6.963
+      ],
+      "at": [
+        14.121,
+        0,
+        164.3
+      ],
+      "lens": 26.866,
+      "frame": [
+        960,
+        1280
+      ],
+      "roll": 0.616
+    },
+    "foot": {
+      "label": "塔脚",
+      "eye": [
+        44,
+        -92,
+        1.801
+      ],
+      "at": [
+        7,
+        -17,
+        33
+      ],
+      "lens": 26,
+      "frame": [
+        948,
+        1128
+      ]
+    },
+    "waist": {
+      "label": "塔腰",
+      "eye": [
+        44,
+        -72,
+        241
+      ],
+      "at": [
+        0,
+        0,
+        257
+      ],
+      "lens": 41,
+      "frame": [
+        920,
+        1280
+      ]
+    },
+    "joint": {
+      "label": "节点",
+      "eye": [
+        -0.8,
+        -55,
+        17
+      ],
+      "at": [
+        2,
+        -29,
+        22
+      ],
+      "lens": 48,
+      "frame": [
+        1040,
+        845
+      ]
+    },
+    "bank": {
+      "label": "立面",
+      "eye": [
+        -166,
+        -27,
+        83
+      ],
+      "at": [
+        0,
+        0,
+        136
+      ],
+      "lens": 41,
+      "frame": [
+        895,
+        1260
+      ]
+    },
+    "crown": {
+      "label": "塔顶",
+      "eye": [
+        96,
+        -89,
+        517
+      ],
+      "at": [
+        0,
+        0,
+        452
+      ],
+      "lens": 50,
+      "frame": [
+        1040,
+        811
+      ]
+    },
+    "top": {
+      "label": "天线",
+      "eye": [
+        -87,
+        -169,
+        480
+      ],
+      "at": [
+        0,
+        0,
+        524
+      ],
+      "lens": 46,
+      "frame": [
+        886,
+        1190
+      ]
+    },
+    "steps": {
+      "label": "云梯",
+      "eye": [
+        -5.473,
+        -7.925,
+        275.109
+      ],
+      "at": [
+        -3.66,
+        -7.157,
+        273.812
+      ],
+      "lens": 17.2,
+      "frame": [
+        936,
+        837
+      ]
+    },
+    "lifts": {
+      "label": "核心筒",
+      "eye": [
+        -21,
+        -39,
+        56
+      ],
+      "at": [
+        1,
+        2,
+        62
+      ],
+      "lens": 49,
+      "frame": [
+        1016,
+        896
+      ]
+    },
+    "summit": {
+      "label": "球舱",
+      "eye": [
+        10.225,
+        -25.785,
+        461.221
+      ],
+      "at": [
+        6.799,
+        -19.711,
+        459.54
+      ],
+      "lens": 37.3,
+      "frame": [
+        1114,
+        884
+      ]
+    },
+    "roof": {
+      "label": "剧场",
+      "eye": [
+        -39.42,
+        45.74,
+        479.294
+      ],
+      "at": [
+        -4.26,
+        5.11,
+        449.026
+      ],
+      "lens": 29.62,
+      "frame": [
+        1134,
+        756
+      ]
+    },
+    "spine": {
+      "label": "桅杆",
+      "eye": [
+        -4.845,
+        -21.57,
+        458.71
+      ],
+      "at": [
+        1.61,
+        3.225,
+        476.841
+      ],
+      "lens": 25.2,
+      "frame": [
+        918,
+        1119
+      ]
+    },
+    "plaza": {
+      "label": "广场",
+      "eye": [
+        67.61,
+        -164.614,
+        61.467
+      ],
+      "at": [
+        11.351,
+        -35.174,
+        10
+      ],
+      "lens": 32,
+      "frame": [
+        1218,
+        782
+      ]
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        -12.63,
+        -101.65,
+        2.074
+      ],
+      "at": [
+        -5.3,
+        -80,
+        6.702
+      ],
+      "lens": 23,
+      "frame": [
+        1194,
+        771
+      ]
+    },
+    "climb": {
+      "label": "仰望",
+      "eye": [
+        -15.828,
+        -65.42,
+        1.784
+      ],
+      "at": [
+        0.2,
+        -0.35,
+        93.43
+      ],
+      "lens": 36.82,
+      "frame": [
+        966,
+        1290
+      ]
+    }
+  },
+  "draco": true,
+  "dense": true,
+  "visitor": [
+    -3.47,
+    -51.232,
+    0.14
+  ],
+  "sun": [
+    -0.671,
+    -0.689,
+    0.731
+  ],
+  "city": true,
+  "control": {
+    "size": [
+      177,
+      600,
+      195
+    ],
+    "tolerance": 0.02
+  }
+}
