@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { assemblies } from './assemblies.mjs'
-import { catalogue, digest, directory, inspect } from './verify.mjs'
+import { catalogue, checkComponents, digest, directory, inspect } from './verify.mjs'
 
 test('Blender assemblies use one ordered scene, one export and the same archive order', () => {
   const lifecycle = 'start()\nbuild(root)\nexport_scene()'
@@ -25,6 +25,17 @@ test('Blender assemblies use one ordered scene, one export and the same archive 
   assert.throws(() => assemblies(parts.replaceAll('tower','podium'), lifecycle, 'a'))
   assert.throws(() => assemblies(parts.replace('def tower','def wrong'), lifecycle, 'a'))
   assert.throws(() => assemblies(parts, '', 'a'))
+})
+
+test('published plan dimensions exclude overhangs and account for repeated components', () => {
+  const control = { counts:{ head:3 }, meshSizes:{ slab:[20,3,12] }, tolerance:.005 }
+  const placements = new Map([['head',3]])
+  const bounds = new Map([['slab',{ min:[-13,1,-4], max:[7,4,8] }]])
+  checkComponents('study',control,placements,bounds)
+  assert.throws(() => checkComponents('study',control,new Map([['head',2]]),bounds),/head placements/)
+  assert.throws(() => checkComponents('study',control,placements,new Map()),/slab bounds/)
+  bounds.get('slab').max[0] += .06
+  assert.throws(() => checkComponents('study',control,placements,bounds),/slab axis 0/)
 })
 
 const builds = JSON.parse(await readFile(catalogue, 'utf8'))

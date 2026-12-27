@@ -1,0 +1,562 @@
+{
+  "name": "北京大兴国际机场",
+  "english": "Beijing Daxing International Airport · Terminal",
+  "place": "中国 · 北京",
+  "author": "北京建院 · ADP Ingénierie · Zaha Hadid Architects",
+  "about": "从北侧双层出港平台走到中央大厅，六向玻璃天窗在头顶相交。五条候机指廊在尽端各留出一座露天庭院。",
+  "sizing": "混凝土结构东西宽 1,144 米、南北长 996 米。中央采光顶直径约 80 米，顶点标高约 50 米。外廓另计出挑屋檐和接机设备。79 个登机口、104 座登机桥与 168 个桥头分别计数。",
+  "limits": "参考通航初期平面与照片重建地上主航站楼。屋面曲率、层高、庭院和可见室内陈设近似。机位分配、编号、桥型和停放姿态为示意。未含地下部分、北侧独立楼群、跑道和机坪。",
+  "aliases": [
+    "大兴机场",
+    "PKX",
+    "北京新机场",
+    "大兴航站楼",
+    "凤凰展翅",
+    "Daxing",
+    "大兴国际机场",
+    "北京大兴机场",
+    "ZHA",
+    "Zaha Hadid",
+    "扎哈",
+    "新国门"
+  ],
+  "parts": [
+    "concrete-piers",
+    "double-curved-copper-roof",
+    "sixfold-tracery",
+    "oculus-panels",
+    "trihedral-glazing-bars",
+    "rolled-eaves",
+    "suspended-light-membranes",
+    "eight-open-c-columns",
+    "twelve-mast-heads",
+    "check-in-island",
+    "pedestrian-crossing",
+    "two-departure-decks",
+    "garden-glass",
+    "silk-ribbons-and-bamboo",
+    "painted-vessels",
+    "tea-terraces",
+    "yellow-fields-and-water",
+    "lotus-and-arch-bridge",
+    "boarding-gate",
+    "bridge-rotunda",
+    "telescopic-head",
+    "paired-seat-bank"
+  ],
+  "sources": [
+    [
+      "北京市建筑设计研究院 · 航站区技术指标",
+      "https://www.biad.com.cn/view/id/118/"
+    ],
+    [
+      "民航局 · 2.2 大兴机场混凝土结构范围",
+      "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202301/P020230130321049517480.pdf#page=29"
+    ],
+    [
+      "北京市重点站区管委会 · 五指廊及登机桥数量",
+      "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcjs/202410/t20241012_3917907.html"
+    ],
+    [
+      "中国国家博物馆 · 网架厚度与起伏",
+      "https://www.chnmuseum.cn/zp/zpml/gshww/202209/t20220907_257313.shtml"
+    ],
+    [
+      "北京建院 · 指廊轴线及双层出港平台",
+      "https://www.biad.com.cn/project/id/10/"
+    ],
+    [
+      "ArchDaily · 屋顶平面",
+      "https://www.archdaily.com/925536/beijing-daxing-international-airport-zaha-hadid-architects/5d8cb32a284dd1becc000215-beijing-daxing-international-airport-zaha-hadid-architects-roof-plan"
+    ],
+    [
+      "ArchDaily · 首层平面",
+      "https://www.archdaily.com/925536/beijing-daxing-international-airport-zaha-hadid-architects/5d8cb35f284dd1becc000217-beijing-daxing-international-airport-zaha-hadid-architects-floor-plan-l1"
+    ],
+    [
+      "ArchDaily · 四层平面",
+      "https://www.archdaily.com/925536/beijing-daxing-international-airport-zaha-hadid-architects/5d8cb316284dd1becc000214-beijing-daxing-international-airport-zaha-hadid-architects-floor-plan-l4"
+    ],
+    [
+      "建筑实景 · 北侧鸟瞰、六向天窗及室内",
+      "https://www.sohu.com/a/350580308_99964701"
+    ],
+    [
+      "北京城建 · C 形柱、网架和采光顶",
+      "https://www.bucg.com/xwxx/mtjj/20190703/15362.shtml"
+    ],
+    [
+      "北京建院 · 五座庭院景观",
+      "https://www.biad.com.cn/project/id/49/"
+    ],
+    [
+      "实地探访 · 各指廊庭园",
+      "https://m.thepaper.cn/baijiahao_14638113"
+    ],
+    [
+      "北京工程勘察设计协会 · 五园点位与设计",
+      "https://bp.bjkcsj.com/html/2023-03/1307.html"
+    ],
+    [
+      "中国民用机场协会 · 登机桥和桥头统计，第 140 页",
+      "https://www.chinaairports.org.cn/u/cms/www/202112/13095132i1mv.pdf#page=140"
+    ],
+    [
+      "大兴区 · 单桥、双桥与三桥",
+      "https://dxjjjc.bjdx.gov.cn/jjjcw/xwdt35/bddt/1469581/index.html"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        -679,
+        -1148,
+        1037
+      ],
+      "at": [
+        -17.917,
+        -108.544,
+        28.449
+      ],
+      "lens": 37.054,
+      "frame": [
+        1376,
+        1000
+      ]
+    },
+    "north": {
+      "label": "北侧鸟瞰",
+      "eye": [
+        -11.956,
+        -1419.944,
+        911.492
+      ],
+      "at": [
+        -5.249,
+        -258.864,
+        29
+      ],
+      "lens": 37.193,
+      "frame": [
+        1440,
+        928
+      ],
+      "roll": 0.757
+    },
+    "east": {
+      "label": "东北向",
+      "eye": [
+        -713.152,
+        -890.979,
+        568.334
+      ],
+      "at": [
+        -42.198,
+        -79.991,
+        27
+      ],
+      "lens": 27.58,
+      "frame": [
+        1316,
+        986
+      ],
+      "roll": -1.11
+    },
+    "plan": {
+      "label": "正上方",
+      "eye": [
+        0,
+        134.5,
+        2968
+      ],
+      "at": [
+        0,
+        134.51,
+        22.56
+      ],
+      "lens": 76.8,
+      "frame": [
+        1180,
+        1040
+      ]
+    },
+    "crown": {
+      "label": "穹顶",
+      "eye": [
+        12.39,
+        -3.15,
+        374
+      ],
+      "at": [
+        12.39,
+        -3.04,
+        46
+      ],
+      "lens": 33.239,
+      "frame": [
+        1224,
+        640
+      ]
+    },
+    "spine": {
+      "label": "指廊屋脊",
+      "eye": [
+        0,
+        5.211,
+        56.7
+      ],
+      "at": [
+        0,
+        111.243,
+        46.371
+      ],
+      "lens": 25.57,
+      "frame": [
+        972,
+        580
+      ]
+    },
+    "eye": {
+      "label": "气泡窗",
+      "eye": [
+        -66.5,
+        -55.3,
+        54.6
+      ],
+      "at": [
+        -49.9,
+        -88,
+        36.61
+      ],
+      "lens": 23.08,
+      "frame": [
+        883,
+        566
+      ]
+    },
+    "hall": {
+      "label": "中央大厅",
+      "eye": [
+        18.65,
+        -74.26,
+        17.017
+      ],
+      "at": [
+        -8.291,
+        31.616,
+        20.53
+      ],
+      "lens": 23.887,
+      "frame": [
+        1037,
+        1024
+      ]
+    },
+    "support": {
+      "label": "C 形柱",
+      "eye": [
+        -125.321,
+        -100.876,
+        17.087
+      ],
+      "at": [
+        -127.563,
+        -150.422,
+        23.747
+      ],
+      "lens": 25.761,
+      "frame": [
+        1088,
+        605
+      ]
+    },
+    "oculus": {
+      "label": "采光顶",
+      "eye": [
+        -73.479,
+        -1.63,
+        12.22
+      ],
+      "at": [
+        -102.193,
+        0,
+        26.531
+      ],
+      "lens": 18.541,
+      "frame": [
+        902,
+        986
+      ]
+    },
+    "arc": {
+      "label": "连桥",
+      "eye": [
+        -41.351,
+        7.77,
+        16.986
+      ],
+      "at": [
+        -69.448,
+        -4.194,
+        18.667
+      ],
+      "lens": 18.191,
+      "frame": [
+        1101,
+        608
+      ]
+    },
+    "desk": {
+      "label": "值机岛",
+      "eye": [
+        -98.13,
+        -148.2,
+        17.09
+      ],
+      "at": [
+        -108.073,
+        -136.251,
+        17.163
+      ],
+      "lens": 26.445,
+      "frame": [
+        963,
+        683
+      ]
+    },
+    "curb": {
+      "label": "北立面",
+      "eye": [
+        -279,
+        -355,
+        19.67
+      ],
+      "at": [
+        -32.694,
+        -215,
+        26.72
+      ],
+      "lens": 25.163,
+      "frame": [
+        1182,
+        564
+      ]
+    },
+    "lobby": {
+      "label": "出发层",
+      "eye": [
+        -66.3,
+        -241.915,
+        17.04
+      ],
+      "at": [
+        34.019,
+        -220.42,
+        24.587
+      ],
+      "lens": 24.816,
+      "frame": [
+        1040,
+        612
+      ]
+    },
+    "entrance": {
+      "label": "入口",
+      "eye": [
+        -95.01,
+        -233.727,
+        17.04
+      ],
+      "at": [
+        -99,
+        -214.663,
+        19.971
+      ],
+      "lens": 18.815,
+      "frame": [
+        978,
+        633
+      ]
+    },
+    "porcelain": {
+      "label": "瓷园",
+      "eye": [
+        -500.9287,
+        290.366,
+        7.455
+      ],
+      "at": [
+        -520.8473,
+        301.866,
+        9.13
+      ],
+      "lens": 20.435,
+      "frame": [
+        969,
+        553
+      ]
+    },
+    "china": {
+      "label": "中国园",
+      "eye": [
+        1,
+        565,
+        13.53
+      ],
+      "at": [
+        0.47,
+        601,
+        14.494
+      ],
+      "lens": 20.563,
+      "frame": [
+        969,
+        553
+      ]
+    },
+    "silk": {
+      "label": "丝园",
+      "eye": [
+        530.5515,
+        -305.0578,
+        8.759
+      ],
+      "at": [
+        502.2947,
+        -290,
+        8.539
+      ],
+      "lens": 19.173,
+      "frame": [
+        969,
+        553
+      ]
+    },
+    "tea": {
+      "label": "茶园",
+      "eye": [
+        -494.3745,
+        -283.7183,
+        8.455
+      ],
+      "at": [
+        -514.6351,
+        -298.6258,
+        8.79
+      ],
+      "lens": 20.056,
+      "frame": [
+        969,
+        553
+      ]
+    },
+    "field": {
+      "label": "田园",
+      "eye": [
+        501.0697,
+        292.1218,
+        7.621
+      ],
+      "at": [
+        535.8377,
+        305.9019,
+        8.656
+      ],
+      "lens": 18.33,
+      "frame": [
+        969,
+        553
+      ]
+    },
+    "triple": {
+      "label": "三桥头",
+      "eye": [
+        -284.62,
+        269.29,
+        23.84
+      ],
+      "at": [
+        -307.29,
+        242.13,
+        5.763
+      ],
+      "lens": 26.941,
+      "frame": [
+        1044,
+        767
+      ]
+    },
+    "cab": {
+      "label": "接机罩",
+      "eye": [
+        -296.78,
+        266.056,
+        6.72
+      ],
+      "at": [
+        -301.67,
+        254.31,
+        5.058
+      ],
+      "lens": 21.554,
+      "frame": [
+        958,
+        721
+      ]
+    },
+    "gate": {
+      "label": "候机区",
+      "eye": [
+        10.1,
+        334.641,
+        12.187
+      ],
+      "at": [
+        16.471,
+        325.25,
+        11.983
+      ],
+      "lens": 24.113,
+      "frame": [
+        1024,
+        577
+      ]
+    }
+  },
+  "visitor": [
+    -94.018,
+    -221.219,
+    15.394
+  ],
+  "sun": [
+    -0.78,
+    -0.491,
+    1.271
+  ],
+  "control": {
+    "size": [
+      1232.38,
+      50,
+      1077.554
+    ],
+    "tolerance": 0.005,
+    "counts": {
+      "check-in-island": 8,
+      "boarding-gate": 79,
+      "bridge-rotunda": 104,
+      "telescopic-head": 168,
+      "paired-seat-bank": 264,
+      "pedestrian-crossing": 2
+    },
+    "meshSizes": {
+      "concrete-piers": [
+        1144,
+        10.564,
+        996
+      ]
+    }
+  },
+  "draco": true,
+  "dense": true
+}

@@ -115,5 +115,18 @@
     "bytes": 15126252,
     "sha256": "47db6d3f46478662dfc84adfc58386f671ef21860580c8213fe1445651851b84",
     "previewSHA256": "d20ac9c3028e503debceb3ba78ebc0f6f366d4f32887e6cb61870b36dd33e996"
+  },
+  "daxing-airport": {
+    "size": [
+      1232.3803,
+      50,
+      1077.5545
+    ],
+    "triangles": 8117638,
+    "instances": 828,
+    "meshes": 111,
+    "bytes": 19525260,
+    "sha256": "6683b75e9e75d33fc1202964f9a513dd11c2923744fc3cb35327ffde598099d8",
+    "previewSHA256": "59bd52647ce1377a61928bca9cec55c0f62cd260d1b91519b0ee857f46d8224d"
   }
 }

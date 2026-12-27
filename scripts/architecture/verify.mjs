@@ -13,6 +13,24 @@ export const digest = data => createHash('sha256').update(data).digest('hex')
 export const directory = 'public/models/architecture'
 export const catalogue = 'src/architecture/published.json'
 
+// A roof overhang or an extended bridge can be much wider than the plan
+// dimension on a drawing. Check named mesh extents independently, in the
+// same world frame as the complete model. Count linked placements too.
+export function checkComponents(id, control, placements, bounds) {
+  for (const [part, count] of Object.entries(control.counts ?? {})) {
+    assert.equal(placements.get(part), count, id + ' / ' + part + ' placements')
+  }
+  for (const [part, expected] of Object.entries(control.meshSizes ?? {})) {
+    const box = bounds.get(part)
+    assert.ok(box && expected.length === 3, id + ' / ' + part + ' bounds')
+    for (const [k, target] of expected.entries()) {
+      const size = box.max[k] - box.min[k]
+      assert.ok(Math.abs(size - target) <= control.tolerance,
+        id + ' / ' + part + ' axis ' + k + ' measured ' + size + ' expected ' + target)
+    }
+  }
+}
+
 export async function inspect(id, study) {
   const data = await readFile(directory + '/' + id + '.glb')
   const root = (await io.readBinary(data)).getRoot()
@@ -23,12 +41,15 @@ export async function inspect(id, study) {
   assert.equal(source.authoring, 'Blender MCP')
   assert.equal(source.units, 'metres')
   const min = [Infinity,Infinity,Infinity], max = min.map(v => -v)
-  const parts = new Set()
+  const parts = new Map()
+  const bounds = new Map(Object.keys(study.control.meshSizes ?? {}).map(part =>
+    [part, { min: [...min], max: [...max] }]))
   let triangles = 0, instances = 0
   // Inspect the exported vertices, with all ancestor transformations applied.
   scene.traverse(node => {
     const part = node.getExtras().part
-    if (part) parts.add(part)
+    if (part) parts.set(part, (parts.get(part) ?? 0) + 1)
+    const box = bounds.get(part)
     const mesh = node.getMesh()
     if (!mesh) return
     instances++
@@ -44,10 +65,15 @@ export async function inspect(id, study) {
           const a = v[0]*m[k] + v[1]*m[4+k] + v[2]*m[8+k] + m[12+k]
           min[k] = Math.min(a,min[k])
           max[k] = Math.max(a,max[k])
+          if (box) {
+            box.min[k] = Math.min(a,box.min[k])
+            box.max[k] = Math.max(a,box.max[k])
+          }
         }
       }
     }
   })
+  checkComponents(id, study.control, parts, bounds)
   const size = max.map((v,i) => +(v-min[i]).toFixed(4))
   assert.ok(Math.abs(min[1]) <= .02, id + ' floor at ' + min[1])
   assert.ok(Number.isSafeInteger(Math.round(triangles)) && Math.abs(triangles-Math.round(triangles))<.001)
