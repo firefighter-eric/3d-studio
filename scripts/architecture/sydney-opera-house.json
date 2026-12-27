@@ -1,0 +1,919 @@
+{
+  "name": "悉尼歌剧院",
+  "english": "Sydney Opera House",
+  "place": "澳大利亚 · 悉尼",
+  "author": "Jørn Utzon · Ove Arup & Partners · Peter Hall",
+  "about": "三组白色帆壳落在粉色花岗岩台基上。沿主阶梯铜标的两条轴线看，音乐厅和歌剧厅向海港张开。可近看球面釉砖、Y 形拱肋、青铜玻璃幕墙和阶梯下方的变截面折板梁。",
+  "sizing": "主厅两端壳尖纵向间距 121 米，球面半径 246 英尺（74.98 米）。主梯宽 86 米，东侧另有 10 米。按水面至主壳尖 67 米、主梯至北端约 186 米定位。前庭、滨海步道和海堤计入总外包，前庭标高 3.60 米。",
+  "limits": "按 2017 年保护规划与历年照片重建。壳脚、侧帆、玻璃分格、梯级、标牌与海堤轮廓为推定。4,228 块屋面板按名义 120 毫米瓷砖铺排，切边另计，铺片数与实物砖数有别。仅表现玻璃后的可见构件，未含完整观众厅、后台、地下空间及整个南广场。",
+  "aliases": [
+    "Sydney",
+    "Opera",
+    "Utzon",
+    "Bennelong Point",
+    "Bennelong",
+    "歌剧院",
+    "悉尼",
+    "雪梨歌劇院",
+    "澳洲",
+    "澳大利亚"
+  ],
+  "parts": [
+    "main-shell",
+    "louvre-shell",
+    "fan-ribs",
+    "side-shell",
+    "north-fanlight",
+    "flank-tiles",
+    "monumental-steps",
+    "west-colonnade",
+    "quay-steps",
+    "survey-mark"
+  ],
+  "sources": [
+    [
+      "Sydney Opera House · The Spherical Solution",
+      "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+    ],
+    [
+      "Sydney Opera House · CMP 2017, plans and sections",
+      "https://www.sydneyoperahouse.com/sites/default/files/collaborodam_assets/soh-cmp-interactive-1.pdf#page=13"
+    ],
+    [
+      "CMP · Monumental Steps and Podium",
+      "https://www.sydneyoperahouse.com/sites/default/files/collaborodam_assets/soh-cmp-interactive-1.pdf#page=55"
+    ],
+    [
+      "CMP · Primary datum and AHD levels",
+      "https://www.sydneyoperahouse.com/sites/default/files/collaborodam_assets/soh-cmp-interactive-1.pdf#page=117"
+    ],
+    [
+      "Jørn Utzon · 1962 Yellow Book",
+      "https://www.sydneyoperahouse.com/our-story/construction-begins"
+    ],
+    [
+      "The Arup Journal · September 1973, pp. 10–13, 22–25, 30–33",
+      "https://www.arup.com/en-us/projects/the-arup-journal-1970s/the-arup-journal-1973-issue-3/"
+    ],
+    [
+      "Biomimetics 7(1), 24 · Height and length",
+      "https://www.mdpi.com/2313-7673/7/1/24"
+    ],
+    [
+      "Behind a Great Project · Roof and foyer sections",
+      "https://behindagreatproject.com/structure/sydney-opera-house/"
+    ],
+    [
+      "Commons · W elevation",
+      "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg"
+    ],
+    [
+      "Commons · Harbour elevation",
+      "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_mid-morning_b.jpg"
+    ],
+    [
+      "Commons · Forecourt",
+      "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_(Front_2).jpg"
+    ],
+    [
+      "Commons · Chevron detail",
+      "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Ceramic_Tile_Pattern.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "双厅鸟瞰",
+      "eye": [
+        -229,
+        304,
+        147
+      ],
+      "at": [
+        -15.67,
+        96.38,
+        1.32
+      ],
+      "lens": 44.3,
+      "frame": [
+        1344,
+        904
+      ]
+    },
+    "west": {
+      "label": "西侧水面",
+      "eye": [
+        -212.987,
+        114.44,
+        4.272
+      ],
+      "at": [
+        -30,
+        118.666,
+        21.008000000000003
+      ],
+      "lens": 31.961,
+      "frame": [
+        1512,
+        1008
+      ],
+      "roll": -0.138
+    },
+    "north": {
+      "label": "北岸",
+      "eye": [
+        -300.764,
+        595.93,
+        7.625
+      ],
+      "at": [
+        -5.927,
+        113,
+        36.305
+      ],
+      "lens": 117.656,
+      "frame": [
+        1440,
+        960
+      ],
+      "roll": -0.67
+    },
+    "south": {
+      "label": "大阶梯",
+      "eye": [
+        -2.903,
+        -21.226,
+        4.962
+      ],
+      "at": [
+        -15.562,
+        66,
+        23.691
+      ],
+      "lens": 28.183,
+      "frame": [
+        1440,
+        960
+      ],
+      "roll": 0.633
+    },
+    "sketch": {
+      "label": "南面鸟瞰",
+      "eye": [
+        -9,
+        -190,
+        112
+      ],
+      "at": [
+        -6,
+        111,
+        9.3
+      ],
+      "lens": 39.8,
+      "frame": [
+        1100,
+        734
+      ]
+    },
+    "roofs": {
+      "label": "总平面",
+      "eye": [
+        -7.4,
+        95.3,
+        570
+      ],
+      "at": [
+        -7.4,
+        97,
+        17
+      ],
+      "lens": 92.37,
+      "frame": [
+        760,
+        1016
+      ]
+    },
+    "tile": {
+      "label": "釉面砖",
+      "eye": [
+        -33.821,
+        109.407,
+        46.575
+      ],
+      "at": [
+        -31.131,
+        111.273,
+        45.469
+      ],
+      "lens": 51,
+      "frame": [
+        1050,
+        730
+      ]
+    },
+    "chevron": {
+      "label": "人字形砖板",
+      "eye": [
+        -61.9,
+        101.53,
+        40.725
+      ],
+      "at": [
+        -42.898,
+        116.274,
+        33.057
+      ],
+      "lens": 71,
+      "frame": [
+        1080,
+        753
+      ]
+    },
+    "northglass": {
+      "label": "北厅幕墙",
+      "eye": [
+        -63.76,
+        226.56,
+        29.51
+      ],
+      "at": [
+        -33.28,
+        174.28,
+        29.7
+      ],
+      "lens": 32.43,
+      "frame": [
+        1120,
+        725
+      ]
+    },
+    "inside": {
+      "label": "扇肋",
+      "eye": [
+        -24.03,
+        124.161,
+        24.218
+      ],
+      "at": [
+        -47.05,
+        117.021,
+        24.13
+      ],
+      "lens": 24,
+      "frame": [
+        1170,
+        824
+      ]
+    },
+    "edge": {
+      "label": "拱肋收口",
+      "eye": [
+        -38.23,
+        56.43,
+        26.03
+      ],
+      "at": [
+        -20.04,
+        69.51,
+        26
+      ],
+      "lens": 53,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "wall": {
+      "label": "百叶天窗",
+      "eye": [
+        -63,
+        194,
+        61.44
+      ],
+      "at": [
+        -26.55,
+        139,
+        45.31
+      ],
+      "lens": 74,
+      "frame": [
+        1080,
+        802
+      ]
+    },
+    "arcade": {
+      "label": "西廊",
+      "eye": [
+        -59,
+        55.9,
+        5.48
+      ],
+      "at": [
+        -51.31,
+        73.55,
+        6.45
+      ],
+      "lens": 37,
+      "frame": [
+        1040,
+        694
+      ]
+    },
+    "beams": {
+      "label": "车道",
+      "eye": [
+        -44.3,
+        23.34,
+        4.8
+      ],
+      "at": [
+        -29.3,
+        28,
+        6.4
+      ],
+      "lens": 27,
+      "frame": [
+        1050,
+        700
+      ]
+    },
+    "entry": {
+      "label": "售票厅",
+      "eye": [
+        2,
+        40.96,
+        10.73
+      ],
+      "at": [
+        1.3,
+        58.68,
+        12.15
+      ],
+      "lens": 38,
+      "frame": [
+        1070,
+        728
+      ]
+    },
+    "east": {
+      "label": "东翼",
+      "eye": [
+        169,
+        100,
+        8.7
+      ],
+      "at": [
+        24,
+        101,
+        22
+      ],
+      "lens": 29,
+      "frame": [
+        1220,
+        783
+      ]
+    },
+    "harbour": {
+      "label": "北台基",
+      "eye": [
+        -7,
+        227,
+        7.24
+      ],
+      "at": [
+        -12,
+        161,
+        11.4
+      ],
+      "lens": 32,
+      "frame": [
+        1126,
+        732
+      ]
+    },
+    "cleft": {
+      "label": "两厅之间",
+      "eye": [
+        3.04,
+        180.01,
+        5.24
+      ],
+      "at": [
+        3.11,
+        144,
+        20
+      ],
+      "lens": 28,
+      "frame": [
+        966,
+        1094
+      ]
+    },
+    "behind": {
+      "label": "西北侧",
+      "eye": [
+        -86,
+        183,
+        26.39
+      ],
+      "at": [
+        -51,
+        143,
+        15.291
+      ],
+      "lens": 35,
+      "frame": [
+        1096,
+        760
+      ]
+    },
+    "hood": {
+      "label": "西外梯",
+      "eye": [
+        -65.56,
+        139.21,
+        11.86
+      ],
+      "at": [
+        -58.43,
+        159.42,
+        13.408
+      ],
+      "lens": 37,
+      "frame": [
+        1080,
+        790
+      ]
+    },
+    "stud": {
+      "label": "起建铜标",
+      "eye": [
+        0,
+        -0.278,
+        4.449
+      ],
+      "at": [
+        0,
+        -0.021,
+        3.996
+      ],
+      "lens": 48,
+      "frame": [
+        960,
+        786
+      ]
+    },
+    "fold": {
+      "label": "折板变截面",
+      "eye": [
+        -11.4,
+        21.43,
+        4.469
+      ],
+      "at": [
+        -6.41,
+        44.52,
+        8.105
+      ],
+      "lens": 28,
+      "frame": [
+        1060,
+        741
+      ]
+    },
+    "restaurant": {
+      "label": "贝尼朗餐厅",
+      "eye": [
+        -37.03,
+        20.76,
+        10.87
+      ],
+      "at": [
+        -32.92,
+        32.16,
+        12.45
+      ],
+      "lens": 38,
+      "frame": [
+        1080,
+        737
+      ]
+    },
+    "bend": {
+      "label": "玻璃转角",
+      "eye": [
+        -42.67,
+        191.75,
+        25.67
+      ],
+      "at": [
+        -37.039,
+        174.83,
+        25.259
+      ],
+      "lens": 35,
+      "frame": [
+        1040,
+        763
+      ]
+    },
+    "level": {
+      "label": "步道尽头",
+      "eye": [
+        -62.73,
+        108.15,
+        5.272
+      ],
+      "at": [
+        -56.25,
+        136.13,
+        17
+      ],
+      "lens": 29,
+      "frame": [
+        1106,
+        794
+      ]
+    },
+    "piazza": {
+      "label": "壳脚与梯段",
+      "eye": [
+        -11.54,
+        32.42,
+        11.22
+      ],
+      "at": [
+        -24.36,
+        48.56,
+        13.327
+      ],
+      "lens": 37,
+      "frame": [
+        1124,
+        795
+      ]
+    },
+    "steps": {
+      "label": "室外通道",
+      "eye": [
+        -17.7,
+        48.8,
+        12.28
+      ],
+      "at": [
+        -24.62,
+        48,
+        11.89
+      ],
+      "lens": 23.35,
+      "frame": [
+        1004,
+        756
+      ]
+    },
+    "market": {
+      "label": "西廊桌椅",
+      "eye": [
+        -63.34,
+        62.72,
+        5.175
+      ],
+      "at": [
+        -57.1,
+        70.53,
+        4.802
+      ],
+      "lens": 39,
+      "frame": [
+        966,
+        741
+      ]
+    },
+    "bennelong": {
+      "label": "餐厅全景",
+      "eye": [
+        -60.67,
+        8.441,
+        17.178
+      ],
+      "at": [
+        -31.48,
+        43.68,
+        17.808
+      ],
+      "lens": 32.45,
+      "frame": [
+        1093,
+        777
+      ]
+    },
+    "promenade": {
+      "label": "滨海护栏",
+      "eye": [
+        -60.43,
+        187.06,
+        4.892
+      ],
+      "at": [
+        -68.01,
+        190.8,
+        4.069
+      ],
+      "lens": 37,
+      "frame": [
+        996,
+        737
+      ]
+    },
+    "rib": {
+      "label": "顶拱",
+      "eye": [
+        -25,
+        117.6,
+        34
+      ],
+      "at": [
+        -32,
+        147,
+        61
+      ],
+      "lens": 20,
+      "frame": [
+        1038,
+        809
+      ]
+    }
+  },
+  "sun": [
+    -0.65,
+    0.75,
+    1.13
+  ],
+  "city": true,
+  "draco": true,
+  "dense": true,
+  "visitor": [
+    -6,
+    -3,
+    3.6
+  ],
+  "reviewLights": [
+    [
+      [
+        -24,
+        120,
+        35
+      ],
+      [
+        -30,
+        108,
+        48
+      ],
+      10,
+      3950,
+      [
+        1,
+        0.94,
+        0.87
+      ]
+    ],
+    [
+      [
+        -22,
+        49,
+        11
+      ],
+      [
+        -18,
+        75,
+        17
+      ],
+      9,
+      1650,
+      [
+        0.8,
+        0.92,
+        1
+      ]
+    ],
+    [
+      [
+        -42,
+        180,
+        18
+      ],
+      [
+        -34,
+        171,
+        36
+      ],
+      5,
+      830,
+      [
+        1,
+        0.84,
+        0.72
+      ]
+    ],
+    [
+      [
+        -43,
+        30,
+        5.2
+      ],
+      [
+        -31,
+        30,
+        7.7
+      ],
+      3,
+      1535,
+      [
+        1,
+        0.94,
+        0.91
+      ]
+    ],
+    [
+      [
+        -14,
+        49,
+        4.5
+      ],
+      [
+        -25,
+        34,
+        6.8
+      ],
+      3,
+      1050,
+      [
+        0.88,
+        0.96,
+        1
+      ]
+    ],
+    [
+      [
+        15,
+        32,
+        5.07
+      ],
+      [
+        27,
+        34,
+        7.5
+      ],
+      4,
+      1896,
+      [
+        0.8,
+        0.9,
+        1
+      ]
+    ],
+    [
+      [
+        0,
+        55.75,
+        10.8
+      ],
+      [
+        0,
+        59.9,
+        10.9
+      ],
+      3,
+      258,
+      [
+        0.95,
+        0.97,
+        1
+      ]
+    ],
+    [
+      [
+        -30,
+        -4.8,
+        9.13
+      ],
+      [
+        -33.68,
+        28.5,
+        17
+      ],
+      15,
+      6740,
+      [
+        1,
+        0.985,
+        0.957
+      ]
+    ],
+    [
+      [
+        -34.0042,
+        170.9509,
+        25.5
+      ],
+      [
+        -32.6386,
+        164.0854,
+        25.5
+      ],
+      6,
+      1790,
+      [
+        1,
+        0.719,
+        0.503
+      ]
+    ],
+    [
+      [
+        32.8493,
+        165.1446,
+        22.62
+      ],
+      [
+        31.4837,
+        158.2791,
+        22.62
+      ],
+      6,
+      1790,
+      [
+        1,
+        0.719,
+        0.503
+      ]
+    ],
+    [
+      [
+        -33.681,
+        33.16,
+        13.2
+      ],
+      [
+        -33.681,
+        39.16,
+        13.2
+      ],
+      6,
+      544,
+      [
+        1,
+        0.719,
+        0.503
+      ]
+    ],
+    [
+      [
+        -33.681,
+        61.55,
+        16
+      ],
+      [
+        -33.681,
+        54.55,
+        16
+      ],
+      6,
+      544,
+      [
+        1,
+        0.719,
+        0.503
+      ]
+    ]
+  ],
+  "control": {
+    "size": [
+      157.4976,
+      67,
+      227.40743
+    ],
+    "tolerance": 0.008,
+    "counts": {
+      "main-shell": 10,
+      "louvre-shell": 4,
+      "north-fanlight": 3,
+      "southern-foyer": 3,
+      "fan-ribs": 14,
+      "short-fold": 26,
+      "long-fold": 21,
+      "globe-lantern": 23,
+      "terrace-table": 12,
+      "wing-plinth": 2,
+      "quay-steps": 2,
+      "flank-tiles": 18,
+      "bronze-rail": 1
+    },
+    "meshSizes": {
+      "monumental-steps": [
+        86,
+        5.54,
+        17.6644
+      ]
+    }
+  }
+}
