@@ -125,3 +125,13 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 据故宫院藏资料、柱网研究和照片重建。三台只取太和殿一段，北侧收于通往中和殿的连接处。各级台面、举折曲线、斗栱细部、瓦垄数量、彩画、脊兽雕饰和殿内陈设按图推定。不含两翼廊庑及相邻殿宇。
 
 [故宫博物院 · 殿高、形制、大吻与陈设](https://www.dpm.org.cn/explore/building/236465.html) · [结构分析 · 第一图柱距及殿身剖面](https://multimedia.scmp.com/culture/article/forbidden-city/downloads/M2014.pdf#page=2) · [广东工业大学 · 座基尺寸、平面与南立面](https://jianzhushi.gdut.edu.cn/zgjzs/gdmtlm/gd.htm) · [故宫博物院 · 大木结构与营造尺度](https://www.dpm.org.cn/Uploads/File/pdf/63/8e/ce/638ece58a915fc2274f338f82f53209e.pdf#page=1) · [故宫博物院 · 工字形三台](https://artsandculture.google.com/story/1AWx0BllwxhDJg?hl=zh-CN) · [故宫博物院 · 走兽与瓦件规格](https://img.dpm.org.cn/Uploads/File/2018/06/04/u5b1530b6437db.pdf#page=3) · [西南交通大学 · 溜金斗栱构造](https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.2015.05.017) · [三台排水 · 螭首尺寸](https://www.thepaper.cn/newsDetail_forward_24057721) · [太和殿木构图解与实景](https://www.thepaper.cn/newsDetail_forward_8974236) · [太和殿与广场 · 外朝平面](https://www.sohu.com/a/312794936_100189232) · [故宫博物院 · 雕龙髹金大椅](https://young.dpm.org.cn/info/305)
+
+### 12 · [天坛祈年殿](https://3d-studio-hazel.vercel.app/#models/hall-of-prayer)
+
+97.196 × 38.2 × 97.196 米 · 16,041,110 个三角面 · 11.84 MiB · [参数与参考](../../scripts/architecture/hall-of-prayer.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-prayer.py)
+
+祈谷坛底到宝顶 38.2 米。三层坛合高 5.2 米，直径依次为 90.3、79.3、68.2 米。外檐柱中心圆直径 24.2 米，下檐瓦当外缘直径 32.72 米。四根龙井柱各高 19.2 米、直径 1.2 米。总宽和进深含出阶。以实心瓦当、滴水和分段曲面逐垄放样，下、中、上檐分别采用五、七、九踩斗栱。核验 24 道九级台阶、12 扇五抹格扇、36 扇三抹槛窗、28 根主柱与中檐下 120 格天花，另从导出柱身网格反算柱圈和龙井柱直径。对照南立面、侧拍匾额、彩画、祭台和龙凤藻井检查近景。用南面照片拟合机位，统一到 893 像素宽后沿三层屋面左右边缘取 262 个竖向截面，轮廓纵坐标平均绝对差约 2.4 像素，仅反映这一机位的画面差。
+
+参考现存殿坛、剖面和照片作外观重建。各层檐口标高、内圈柱距、台阶角度和祭台尺度由图像推算。瓦垄、斗栱、栏板、彩画、题字和供器纹样为近似复原。只含祈年殿及祈谷坛，省略院墙、配殿与游览设施。
+
+[天坛公园 · 祈年殿与祈谷坛](https://www.tiantanpark.cn/scenic_spot_list_g7yU_96/detail/1169.html) · [北京市公园管理中心 · 三层坛与柱网](https://gygl.beijing.gov.cn/mlgy/mlgy_gyjg01/201912/t20191211_1048233.html) · [北京市政府 · 坛殿总高与外檐柱圈](https://japanese.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/mustsee/202301/t20230113_2899002.html) · [北京市文物局 · 檐口外径](https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/515628/2018052316192538218.pdf#page=39) · [北京市文物局 · 八陛与御路雕刻](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10861809/2020090816561436486.pdf#page=66) · [中国文化研究院 · 门窗、格井与彩画](https://chiculture.org.hk/sc/china-five-thousand-years/3667) · [故宫博物院 · 李乾朗绘祈年殿剖视](https://img.dpm.org.cn/Uploads/File/pdf/c8/dd/c5/c8ddc5fc1b0f233006a9fbd3a2d263d9.pdf) · [澎湃新闻 · 祈年殿分层解析](https://m.thepaper.cn/newsDetail_forward_6948987) · [北京旅游网 · 祈年殿图集](https://s.visitbeijing.com.cn/gallery/16389) · [土木在线 · 斗栱层次](https://bbs.co188.com/thread-10496402-1-1.html)
