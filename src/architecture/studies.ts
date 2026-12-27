@@ -4,6 +4,7 @@ import s1 from '../../scripts/architecture/nvidia-endeavor.json'
 import s2 from '../../scripts/architecture/giga-texas.json'
 import s3 from '../../scripts/architecture/nasa-vab.json'
 import s4 from '../../scripts/architecture/shanghai-tower.json'
+import s5 from '../../scripts/architecture/oriental-pearl.json'
 
 export const studies = {
   'apple-park': s0,
@@ -11,4 +12,5 @@ export const studies = {
   'giga-texas': s2,
   'nasa-vab': s3,
   'shanghai-tower': s4,
+  'oriental-pearl': s5,
 }
