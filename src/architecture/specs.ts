@@ -6,7 +6,7 @@ export type Shot = { label: string; eye: number[]; at: number[]; lens: number; f
 export type Study = {
   name: string; english: string; place: string; author: string; about: string
   sizing: string; limits: string; aliases: string[]; sources: string[][]
-  shots: Record<string, Shot>; sun?: number[]; visitor: number[]
+  shots: Record<string, Shot>; sun?: number[]; city?: boolean; visitor: number[]
 }
 export function isBuilding(id: string): id is BuildingId {
   return Object.hasOwn(studies, id)

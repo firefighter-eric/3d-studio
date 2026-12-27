@@ -39,7 +39,7 @@ scene.world=bpy.data.worlds.new("Coastal light")
 scene.world.use_nodes=True
 nt=scene.world.node_tree
 # An original studio skyline for vertical reflections. No photographic textures.
-H,W=384,768
+H,W=(512,1024) if spec.get('city') else (384,768)
 v,u=np.mgrid[-1:1:complex(H),0:np.pi*2:complex(W)]
 def colour(rgb):
     return np.array(rgb)[None,None,:]
@@ -51,6 +51,14 @@ hill=.021*np.sin(21*u)+.038*np.cos(8*u)+.009*np.cos(103*u)
 env[v<hill]=(.105,.129,.111)
 env[v<-.08]=(.21,.21,.20)
 env[(v<-.03)&(v>-.042)]=(.49,.42,.32)
+if spec.get("city"):
+    x=u*31/(2*np.pi)
+    n=np.floor(x)
+    f=x-n
+    tower=(v>-.09)&(f<.88)&(v<.08+.32*np.sin(n*1.526+.17)**4)
+    window=(np.cos(v*560)>-.32)&(np.sin(f*42)<.8)
+    k=(.29+.17*np.cos(n*7.643))*np.where(f<.46,.64,1)*np.where(window,.52,1.26)
+    env[tower]=colour((1,1.12,1.29))[0,0]*k[tower,None]
 rgba=np.concatenate((env,np.ones((H,W,1))),axis=-1)
 img=bpy.data.images.new("Procedural skyline",width=W,height=H,float_buffer=True)
 img.pixels.foreach_set(rgba.astype(np.float32).ravel())

@@ -1,0 +1,297 @@
+{
+  "name": "上海中心大厦",
+  "english": "Shanghai Tower",
+  "place": "中国 · 上海",
+  "author": "Gensler · 同济设计",
+  "about": "从入口的 V 形内凹沿外墙向上看，直立玻璃单元逐层错开，绕着分段收细的圆形内楼旋转。八道设备层以上是带三组风机的斜切塔冠。",
+  "sizing": "建筑最高点 632 米，主体结构约 580 米。以 45 米处为基准面，主弧半径 88.38 米，小弧半径约 19.453 米，凹口 95°。按分区加强层标高放样，外墙转至 605 米累计 120°，顶部随标高延续。",
+  "limits": "按建成实拍还原主塔及相连裙房。逐层收分、楼板半径、裙房外廓、塔冠收边、风机叶片与入口细部含估算。玻璃内只制作可见构件，未含地下层和周边街区。",
+  "aliases": [
+    "上海中心",
+    "上海第一高楼",
+    "陆家嘴",
+    "Pudong",
+    "Lujiazui",
+    "J Hotel"
+  ],
+  "parts": [
+    "sky-zone-9",
+    "circular-inner-wall",
+    "vertical-glass-units",
+    "stepped-sills-and-v-strike",
+    "hanging-rings-and-struts",
+    "belt-truss-and-refuge-decks",
+    "asymmetric-crown",
+    "wind-turbine-racks",
+    "vertical-axis-500w",
+    "revolving-door",
+    "radial-soffit-and-inset-lights",
+    "garden-deck",
+    "curved-anodised-sheets"
+  ],
+  "sources": [
+    [
+      "上海中心 · 双层幕墙与造型",
+      "https://www.shanghaitower.com/news_2/14.html"
+    ],
+    [
+      "Gensler · 幕墙设计与分格",
+      "https://www.gensler.com/uploads/document/242/file/Shanghai_Tower_Facade_Design_Process_11_10_2011.pdf"
+    ],
+    [
+      "Sustainability · 基准截面与旋转表",
+      "https://www.mdpi.com/2071-1050/16/10/4146"
+    ],
+    [
+      "香港理工大学 · 结构分区及标准层平面",
+      "https://ira.lib.polyu.edu.hk/bitstream/10397/6740/1/SHM%20of%20Shanghai%20Tower%20-%20R1.pdf#page=6"
+    ],
+    [
+      "远大铝业 · 直立阶梯式幕墙",
+      "https://www.yuandacn.com/index.php/zh/projects-cn/69-domestic/shanghai/200-shanghai-center-building.html"
+    ],
+    [
+      "上海中心 · 270 台风机",
+      "https://www.shanghaitower.com/news_2/34.html"
+    ],
+    [
+      "Gensler · 裙房",
+      "https://www.gensler.com/projects/shanghai-tower-retail-podium"
+    ],
+    [
+      "SWA · 露台和景观",
+      "https://www.swagroup.com/projects/shanghai-tower/"
+    ],
+    [
+      "谷德 · 幕墙与入口实拍",
+      "https://www.gooood.cn/shanghai-tower-by-gensler.htm"
+    ],
+    [
+      "The Facade Atlas · 街道实景与施工细节",
+      "https://www.thefacadeatlas.com/projects/tfa-000010-shanghai-tower-shanghai"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全塔",
+      "eye": [
+        -648,
+        -388,
+        478
+      ],
+      "at": [
+        -5,
+        0,
+        326
+      ],
+      "lens": 60,
+      "frame": [
+        786,
+        1326
+      ]
+    },
+    "avenue": {
+      "label": "街景",
+      "eye": [
+        -554.939,
+        92.944,
+        1.6
+      ],
+      "at": [
+        -44.834,
+        0,
+        250.428
+      ],
+      "lens": 80.078,
+      "frame": [
+        816,
+        1677
+      ],
+      "roll": -3.849
+    },
+    "plaza": {
+      "label": "广场",
+      "eye": [
+        -229.901,
+        -44.939,
+        2
+      ],
+      "at": [
+        31.149,
+        0,
+        191.596
+      ],
+      "lens": 33.323,
+      "frame": [
+        864,
+        1296
+      ],
+      "roll": -0.869
+    },
+    "crown": {
+      "label": "塔冠",
+      "eye": [
+        -119,
+        42,
+        635
+      ],
+      "at": [
+        0,
+        0,
+        601
+      ],
+      "lens": 49,
+      "frame": [
+        978,
+        942
+      ]
+    },
+    "seam": {
+      "label": "凹槽",
+      "eye": [
+        -80,
+        -69,
+        151
+      ],
+      "at": [
+        -25,
+        -36,
+        149
+      ],
+      "lens": 48,
+      "frame": [
+        973,
+        768
+      ]
+    },
+    "wind": {
+      "label": "风机",
+      "eye": [
+        -43,
+        12,
+        591
+      ],
+      "at": [
+        -20,
+        4,
+        584
+      ],
+      "lens": 42,
+      "frame": [
+        1048,
+        652
+      ]
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        6.1,
+        -72,
+        2.181
+      ],
+      "at": [
+        5.83,
+        -41,
+        6.458
+      ],
+      "lens": 39,
+      "frame": [
+        1060,
+        748
+      ]
+    },
+    "terrace": {
+      "label": "裙楼",
+      "eye": [
+        -142,
+        -148,
+        58
+      ],
+      "at": [
+        -48,
+        -16,
+        18.96
+      ],
+      "lens": 31.222,
+      "frame": [
+        982,
+        669
+      ]
+    },
+    "rear": {
+      "label": "北侧",
+      "eye": [
+        -65,
+        161,
+        61
+      ],
+      "at": [
+        -39,
+        4,
+        21
+      ],
+      "lens": 42,
+      "frame": [
+        959,
+        602
+      ]
+    },
+    "reverse": {
+      "label": "连廊",
+      "eye": [
+        65,
+        -163,
+        15.87
+      ],
+      "at": [
+        -11,
+        -26,
+        13
+      ],
+      "lens": 42,
+      "frame": [
+        820,
+        470
+      ]
+    },
+    "over": {
+      "label": "屋顶",
+      "eye": [
+        -145,
+        -10,
+        132
+      ],
+      "at": [
+        -38,
+        -8,
+        22
+      ],
+      "lens": 35,
+      "frame": [
+        853,
+        756
+      ]
+    }
+  },
+  "visitor": [
+    0,
+    -45.672,
+    0.089
+  ],
+  "sun": [
+    -0.241,
+    -0.91,
+    0.828
+  ],
+  "control": {
+    "size": [
+      124.1135,
+      632,
+      129.603
+    ],
+    "tolerance": 0.033
+  },
+  "draco": true,
+  "dense": true,
+  "city": true
+}

@@ -18,7 +18,7 @@ if (mode === 'prepare') {
     const doc = await io.readBinary(bytes)
     await doc.transform(weld(), dedup(), prune({ keepLeaves: true }))
     if (source.draco || (await io.writeBinary(doc)).length > 10 * 1024 ** 2) {
-      await doc.transform(draco({ quantizePosition: 20, quantizeNormal: 14, encodeSpeed: 7, decodeSpeed: 8 }))
+      await doc.transform(draco({ quantizePosition: 20, quantizeNormal: 14, encodeSpeed: source.dense ? 3 : 7, decodeSpeed: source.dense ? 4 : 8 }))
     }
     bytes = await io.writeBinary(doc)
   }
