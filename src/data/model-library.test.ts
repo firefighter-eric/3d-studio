@@ -49,6 +49,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   assert.deepEqual(new Set(search('苹果').map(m => m.id)), new Set([...apple.map(m => m.id), 'apple-park']))
   assert.deepEqual(search('苹果总部').map(m => m.id), ['apple-park'])
   assert.ok(!apple.some(m=>m.id==='apple-park'))
+  for (const query of ['英伟达总部', 'NVIDIA Endeavor', '奋进大楼']) {
+    assert.deepEqual(search(query).map(m => m.id), ['nvidia-endeavor'])
+    assert.equal(filterModels({ ...DEFAULT_MODEL_FILTERS, brand: 'nvidia', query }).length, 0)
+  }
   for (const query of ['Grasshopper','蚱蜢','草蜢','固定腿']) {
     assert.deepEqual(search(query).map(model => model.id), ['grasshopper'])
   }

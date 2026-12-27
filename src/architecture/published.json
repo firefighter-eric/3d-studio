@@ -11,5 +11,18 @@
     "bytes": 8714360,
     "sha256": "3e4a1460d74c9b75a7f54d9620b8790c4a3d7d6381c745c6cace2db32533b27b",
     "previewSHA256": "7fba005f8cf80218e4054718a2168767a06aa2c05e4c09b93fbaa1ec5f4171f2"
+  },
+  "nvidia-endeavor": {
+    "size": [
+      220.8592,
+      15.24,
+      211.4529
+    ],
+    "triangles": 851191,
+    "instances": 655,
+    "meshes": 14,
+    "bytes": 3636540,
+    "sha256": "00f3c430107db90579652341bc9e10aa888f9d2cb05bf7871309488130256a39",
+    "previewSHA256": "4ac038dac7c0c6c6e4963b81688970dc4fe0478383f3ebb6a3461ce40093640a"
   }
 }

@@ -25,3 +25,13 @@
 范围为主环楼及内庭。屋顶分缝、树种与树位、舞台及室内可见陈设按照片估算。未包含环外园区、剧院和地下空间。
 
 [库比蒂诺市规划档案](https://www.cupertino.gov/applecampus2) · [Foster + Partners 报审图 2、6、13–15 页](https://s3.amazonaws.com/apple-campus2-project/Floor_Plan1_Submittal7.pdf) · [seele 餐厅双扇门](https://seele.com/project/apple-headquarters) · [Arquitectura Viva 幕墙及屋顶实景](https://arquitecturaviva.com/works/apple-park-1) · [2022 年庭院航拍](https://commons.wikimedia.org/wiki/File:Apple_Park_2022.jpg)
+
+### 02 · [NVIDIA Endeavor](https://3d-studio-hazel.vercel.app/#models/nvidia-endeavor)
+
+220.859 × 15.24 × 211.453 米 · 851,191 个三角面 · 3.47 MiB · [参数与参考](../../scripts/architecture/nvidia-endeavor.json) · [可编辑建模脚本](../../scripts/architecture/nvidia-endeavor.py)
+
+屋面高点取 50 英尺（15.24 米）。幕墙板采用 12 × 4 英尺模数。按照片中的分格推算结构网格，平面约 2.27 万平方米。按正面和转角航拍校正檐口的高低折线，按地面近景调整倾斜幕墙、入口、坡地和斜桥。72 英尺三角网格由每跨六块板推算，文件外廓包含两侧台阶平台和步桥。
+
+范围为 Endeavor 主楼与局部步桥。边长、折面节点、245 个小天窗的分布及内庭设备按公开照片复原。未含 Voyager、地下车库及完整园区。
+
+[Gensler 设计资料](https://www.gensler.com/projects/nvidia) · [Enclos 幕墙模数与结构](https://enclos.com/project/nvidia/) · [The Architect’s Newspaper 屋面高度与采光](https://www.archpaper.com/2018/04/genslers-nvidia-headquarters-super-roof/) · [Kier + Wright 竣工实景](https://kierwright.com/project/nvidia-corporate-headquarters/)
