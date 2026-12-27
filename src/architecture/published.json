@@ -76,5 +76,18 @@
     "bytes": 7206616,
     "sha256": "41f714f23665aef2de7648bc5482da39c4b156597ef48fdbaefb80972877301b",
     "previewSHA256": "a24f3a26152b42308af2ac5891d9cd2e6f768f5cbc0bcd1869e4f08b9815424a"
+  },
+  "ping-an-finance-centre": {
+    "size": [
+      175.4,
+      599.1,
+      133.0001
+    ],
+    "triangles": 1959200,
+    "instances": 134,
+    "meshes": 45,
+    "bytes": 2823728,
+    "sha256": "6bd225ea2409915b9f862bf8ee9992dbe0a972ce0503efc19da962b90069c31c",
+    "previewSHA256": "f52d3de19af0a44e88c46d3aa28da13de53b089ce1b44bf0f5e29dddacd02fab"
   }
 }

@@ -7,7 +7,7 @@
 建筑均通过 Blender MCP 制作，属于外观重建。优先采用设计方、业主、主管部门公开的标注和建成影像。只有部分尺寸可核验时，按已知尺寸标定其余轮廓。文件中的米制坐标、三角面数和外廓可复查，实际建筑与模型之间的误差需结合各项说明判断。请勿将这些外观模型用于施工、测绘或结构计算。
 
 - 原始编辑参数在 `scripts/architecture/<id>.py`。同名 JSON 记录来源、估算范围、检查维度、楼前站位和相机。坐标为 X 向右、−Y 正面、Z 向上。导出的 glTF 采用 Y 向上。层级中的 `part` 字段保留构件名称。
-- 运行 `node scripts/architecture/prepare.mjs <id>`，用 Blender MCP 执行 `output/architecture/<id>/<id>.py`，在独立场景中生成米制 GLB。用 `node scripts/architecture/prepare.mjs <id> archive` 可单独保存可编辑工程。可用 `BLENDER_PATH` 指定本机 Blender 路径。
+- 运行 `node scripts/architecture/prepare.mjs <id>`，若命令列出了 `MCP` 文件，在同一 Blender 会话按列出的顺序逐个执行，最后一个部件负责导出。否则用 Blender MCP 执行 `output/architecture/<id>/<id>.py`。两种流程都在独立场景中生成米制 GLB。用 `node scripts/architecture/prepare.mjs <id> archive` 可单独保存可编辑工程。可用 `BLENDER_PATH` 指定本机 Blender 路径。
 - 运行 `node scripts/architecture/package.mjs <id> prepare`，再用 `blender -b --factory-startup --python-exit-code 1 -P scripts/architecture/review.py -- <id>` 检查发布文件的灰模、反射与各机位细部。在同名 JSON 里设置 `"draco": true` 可让尺寸较小、重复构件较多的建筑也启用几何压缩。参考照片留在本地校核目录，未嵌入模型或发布资源。
 - 确认后运行 `node scripts/architecture/package.mjs <id> publish`，从模型渲染图生成 WebP，更新 [文件校验清单](../../src/architecture/published.json)。`npm test` 验证层级、锚点、每个实例的世界坐标、三角面数与图像校验值。另用浏览器检查机位、真实比例与楼前视角。开发版在 `/?stats=1#models/<id>` 启用自动旋转后显示实时绘制次数和帧率。
 - [楼前位置](../../src/scale/layout.ts)按各建筑的局部坐标选取，人物和镜头相对地面分别高 1.75 米和 1.62 米。打开多个模型时按统一尺度重新排列。发射基地继续采用适配展台的缩放。
@@ -75,3 +75,13 @@
 太空舱外球有直径 14 米和 16 米两种记录，斜撑也有 58° 和 60° 两种记录。按两个机位校核后采用 16 米及 60°。五颗小球各约 12 米。斜撑节点、连廊间距、幕墙分格、天线设备与入口广场按照片估算。未含地下层、内部展陈和外围场馆。
 
 [上海市土木工程学会 · 筒径、球径及结构](https://www.cnssce.org/50/201308/1220.html) · [第一财经 · 三个球体的上下标高](https://www.yicai.com/news/3009664.html) · [东方明珠 · 观光层及太空舱](https://www.opg.cn/cn/newsCenter/newsInfo/1542348219159158784.html) · [上海市文化和旅游局 · 总高及观光层](https://www.meet-in-shanghai.net/en/pudong-new-area/the-oriental-pearl-tv-tower-341119/) · [上海发布经凤凰网转载 · 塔座、太空厅及小球](https://news.ifeng.com/c/7i5hGcS1Uy6) · [上观新闻 · 江欢成回忆与结构手稿](https://www.jfdaily.com/wx/detail.do?id=113743) · [上观新闻 · 斜撑与设计沿革](https://www.jfdaily.com/wx/detail.do?id=12785) · [档海拾珍 · 结构方案及支撑角度](https://www.cngsda.net/dhsz/46458.jhtml) · [北外滩远景 · 比例复核](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_view_from_the_North_Bund,_Oct._21st,_2026.jpg) · [金茂大厦俯拍 · 全塔与入口](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_from_Jin_Mao_Tower.jpg) · [上球 · 幕墙网格实拍](https://commons.wikimedia.org/wiki/File:Fernsehturm_en_detail_%286923007840%29.jpg) · [下球 · 玻璃与连接件实拍](https://commons.wikimedia.org/wiki/File:CN_Shanghai_0806_%2875%29_%2817006642867%29.jpg) · [陆家嘴广场 · 近景](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg)
+
+### 07 · [深圳平安金融中心](https://3d-studio-hazel.vercel.app/#models/ping-an-finance-centre)
+
+175.4 × 599.1 × 133 米 · 1,959,200 个三角面 · 2.69 MiB · [参数与参考](../../scripts/architecture/ping-an-finance-centre.json) · [可编辑建模脚本](../../scripts/architecture/ping-an-finance-centre.py)
+
+以 CTBUH 收录的北塔建筑高度 599.1 米、地上 115 层为准。依 KPF 剖面布置七个办公区和两组空中大堂。地面至第 35 层外墙按约 2.7° 外撇，中段竖直，第 97 层起内收。用地南北长约 175.4 米，东西最宽约 133 米。八根巨柱分段放样，转角由小切角逐步收成深槽。按两个远景和 KPF 的塔冠、雨棚特写回推机位，检查塔顶开口、竖鳍下沿、斜撑落点及设备层位置。按总图重建中庭、裙房和落客区，保留独立玻璃索网、错层面板和屋面构件。
+
+取 KPF 竣工照片时期的北塔。塔身各层标高、宽度、斜切转角、窗格、塔顶设备和原商业裙房按图像与早期图纸推算。仅刻画从室外可见的门厅。未含早期方案天线、南塔、跨街天桥及 2025 年商场更新。
+
+[KPF · 竣工照片与商业裙房](https://www.kpf.com/project/ping-an-finance-centre) · [CTBUH · 北塔高度、楼层与实拍](https://www.skyscrapercenter.com/shenzhen/ping-an-finance-center/54) · [ArchDaily · KPF 标准层与竖向分区图](https://www.archdaily.com/886473/ping-an-finance-centre-kpf) · [远大中国 · 幕墙类型与倾角](https://www.yuandacn.com/index.php/zh/projects-cn/85-domestic/guangdong/199-pingan-ifc.html) · [土木在线 · 原方案总图及裙房布局](https://bbs.co188.com/thread-9928495-1-1.html) · [深圳福田 · 商场改造时间](https://www.szft.gov.cn/en/news/news/content/post_12187128.html) · [土木在线 · 早期结构方案的标准层高](https://bbs.co188.com/thread-9330602-1-1.html) · [AICO · 商业裙房更新前实拍](https://www.sohu.com/a/969000035_121124642)

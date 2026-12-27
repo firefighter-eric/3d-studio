@@ -1,0 +1,335 @@
+{
+  "name": "深圳平安金融中心",
+  "english": "Ping An Finance Centre",
+  "place": "中国 · 深圳",
+  "author": "KPF · CCDI",
+  "about": "八根外露巨柱从石材柱脚向上延伸，沿着塔身两次变坡，最终汇进镂空塔冠。入口可近看折板雨棚、索网玻璃和双旋转门。转到南面可看到与主楼相接的商业裙房。",
+  "sizing": "以 CTBUH 收录的北塔建筑高度 599.1 米、地上 115 层为准。依 KPF 剖面布置七个办公区和两组空中大堂。地面至第 35 层外墙按约 2.7° 外撇，中段竖直，第 97 层起内收。用地南北长约 175.4 米，东西最宽约 133 米。",
+  "limits": "取 KPF 竣工照片时期的北塔。塔身各层标高、宽度、斜切转角、窗格、塔顶设备和原商业裙房按图像与早期图纸推算。仅刻画从室外可见的门厅。未含早期方案天线、南塔、跨街天桥及 2025 年商场更新。",
+  "aliases": [
+    "平安国际金融中心",
+    "平安大厦",
+    "平安金融中心",
+    "PAFC",
+    "Ping An Finance Center",
+    "Shenzhen",
+    "福田"
+  ],
+  "parts": [
+    "twenty-panel-central-curtain",
+    "sky-lobbies-and-observation-glass",
+    "chevron-fins",
+    "clipped-corner-walls",
+    "corner-louvre-cassettes",
+    "folded-column-jackets",
+    "pyramid-plates",
+    "open-crown-struts",
+    "folded-steel-roof",
+    "cradles-and-railings",
+    "lobby-cable-net",
+    "swept-entry-canopy",
+    "revolving-glass-doors",
+    "forecourt",
+    "retail-atrium-glass",
+    "projecting-cassettes",
+    "shopfronts",
+    "paired-stone-wings",
+    "roof-terrace",
+    "east-drop-off"
+  ],
+  "sources": [
+    [
+      "KPF · 竣工照片与商业裙房",
+      "https://www.kpf.com/project/ping-an-finance-centre"
+    ],
+    [
+      "CTBUH · 北塔高度、楼层与实拍",
+      "https://www.skyscrapercenter.com/shenzhen/ping-an-finance-center/54"
+    ],
+    [
+      "ArchDaily · KPF 标准层与竖向分区图",
+      "https://www.archdaily.com/886473/ping-an-finance-centre-kpf"
+    ],
+    [
+      "远大中国 · 幕墙类型与倾角",
+      "https://www.yuandacn.com/index.php/zh/projects-cn/85-domestic/guangdong/199-pingan-ifc.html"
+    ],
+    [
+      "土木在线 · 原方案总图及裙房布局",
+      "https://bbs.co188.com/thread-9928495-1-1.html"
+    ],
+    [
+      "深圳福田 · 商场改造时间",
+      "https://www.szft.gov.cn/en/news/news/content/post_12187128.html"
+    ],
+    [
+      "土木在线 · 早期结构方案的标准层高",
+      "https://bbs.co188.com/thread-9330602-1-1.html"
+    ],
+    [
+      "AICO · 商业裙房更新前实拍",
+      "https://www.sohu.com/a/969000035_121124642"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        -370,
+        -738,
+        302
+      ],
+      "at": [
+        -6,
+        0,
+        291
+      ],
+      "lens": 63.4,
+      "frame": [
+        888,
+        1434
+      ]
+    },
+    "front": {
+      "label": "西立面",
+      "eye": [
+        0.174,
+        952.344,
+        141.565
+      ],
+      "at": [
+        1.285,
+        -0.343,
+        269.354
+      ],
+      "lens": 53.668,
+      "frame": [
+        920,
+        1196
+      ],
+      "roll": 0.011
+    },
+    "sky": {
+      "label": "西南",
+      "eye": [
+        -613.4,
+        849.2,
+        114.6
+      ],
+      "at": [
+        -187.61,
+        0,
+        196.92
+      ],
+      "lens": 20.243,
+      "frame": [
+        2160,
+        1080
+      ],
+      "roll": -1.077
+    },
+    "head": {
+      "label": "塔冠",
+      "eye": [
+        -32.88,
+        -77.87,
+        576.52
+      ],
+      "at": [
+        -22.894,
+        -11.851,
+        577.775
+      ],
+      "lens": 27.63,
+      "frame": [
+        1620,
+        874
+      ],
+      "roll": 1.075
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        0.04,
+        -79.136,
+        1.927
+      ],
+      "at": [
+        -0.003,
+        -35.908,
+        10.457
+      ],
+      "lens": 29.855,
+      "frame": [
+        1368,
+        738
+      ],
+      "roll": -0.011
+    },
+    "close": {
+      "label": "塔尖",
+      "eye": [
+        -31,
+        -65,
+        606
+      ],
+      "at": [
+        0,
+        0,
+        574.2
+      ],
+      "lens": 33,
+      "frame": [
+        990,
+        1080
+      ]
+    },
+    "reveal": {
+      "label": "转角",
+      "eye": [
+        50,
+        -50,
+        337
+      ],
+      "at": [
+        23,
+        -23,
+        362
+      ],
+      "lens": 31,
+      "frame": [
+        877,
+        1120
+      ]
+    },
+    "office": {
+      "label": "幕墙",
+      "eye": [
+        50.1,
+        -87.841,
+        222
+      ],
+      "at": [
+        13,
+        -24,
+        219
+      ],
+      "lens": 47,
+      "frame": [
+        1012,
+        820
+      ]
+    },
+    "lower": {
+      "label": "柱脚",
+      "eye": [
+        28,
+        -57,
+        4.711
+      ],
+      "at": [
+        14,
+        -22,
+        13
+      ],
+      "lens": 28,
+      "frame": [
+        1012,
+        836
+      ]
+    },
+    "plaza": {
+      "label": "裙房",
+      "eye": [
+        -212,
+        -124,
+        126
+      ],
+      "at": [
+        -61,
+        -6,
+        25
+      ],
+      "lens": 32,
+      "frame": [
+        1136,
+        776
+      ]
+    },
+    "door": {
+      "label": "门厅",
+      "eye": [
+        -8,
+        -51,
+        1.7
+      ],
+      "at": [
+        -1,
+        -37,
+        3.937
+      ],
+      "lens": 28,
+      "frame": [
+        1000,
+        664
+      ]
+    },
+    "garden": {
+      "label": "中庭",
+      "eye": [
+        -98,
+        -52,
+        99
+      ],
+      "at": [
+        -58,
+        -13,
+        41
+      ],
+      "lens": 41,
+      "frame": [
+        996,
+        789
+      ]
+    },
+    "shops": {
+      "label": "橱窗",
+      "eye": [
+        -139,
+        -105,
+        6.24
+      ],
+      "at": [
+        -96,
+        -47,
+        15.32
+      ],
+      "lens": 34,
+      "frame": [
+        1022,
+        719
+      ]
+    }
+  },
+  "visitor": [
+    -5,
+    -43.45,
+    0.09
+  ],
+  "sun": [
+    -0.623,
+    -0.74,
+    0.711
+  ],
+  "control": {
+    "size": [
+      175.4,
+      599.1,
+      133
+    ],
+    "tolerance": 0.02
+  },
+  "draco": true,
+  "dense": true,
+  "city": true
+}
