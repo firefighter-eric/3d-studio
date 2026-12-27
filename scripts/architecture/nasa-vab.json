@@ -1,0 +1,219 @@
+{
+  "name": "NASA 飞行器装配大楼",
+  "english": "NASA Vehicle Assembly Building",
+  "place": "美国 · 肯尼迪航天中心",
+  "author": "URSAM · Max Urbahn",
+  "about": "从南侧半开的转运门看向高跨，四组巨门分列东西两侧。灰色门罩内，每组七块升降板下方接四扇横移门。",
+  "sizing": "主楼按 NASA 公布的宽 518、总长 716、高 525 英尺建模（157.89 × 218.24 × 160.02 米）。低跨高 64.01 米，巨门高 138.99 米。整件外廓计入外挑导轨、雨篷及约 11.74 米高的屋顶天线。",
+  "limits": "按 2024 年 7 月芯级转运时的南门状态重建。采光板分格、北面观景台与细节、屋面设备、天线与门内桁架据照片和历史调查估算。未含发射控制中心、运载器和完整内部工位。",
+  "aliases": [
+    "VAB",
+    "NASA KSC",
+    "Kennedy Space Center",
+    "航天器总装大楼",
+    "火箭装配大楼",
+    "Artemis II"
+  ],
+  "parts": [
+    "south-flag",
+    "south-insignia",
+    "artemis-transfer-banner",
+    "high-bay-3",
+    "lift-panel-7",
+    "sliding-panel-4",
+    "lift-guides-and-head-house",
+    "part-open-transfer-door",
+    "transfer-aisle-trusses",
+    "north-transfer-gate",
+    "roofs-and-lightning-masts"
+  ],
+  "sources": [
+    [
+      "NASA · 高低跨与总体尺寸",
+      "https://www.nasa.gov/kennedy/partnerships/vehicleassemblybuilding/"
+    ],
+    [
+      "NASA · 航天飞机设施调查，第 161–162 页",
+      "https://tdglobal.ksc.nasa.gov/servlet/sm.web.Fetch/SpaceShuttleSurvey.pdf?did=941647&rhid=1000&type=released#page=161"
+    ],
+    [
+      "NASA · 南墙旗帜与徽记",
+      "https://www.nasa.gov/image-article/a-floridian-sunset/"
+    ],
+    [
+      "NASA · Artemis II 芯级转运航拍",
+      "https://commons.wikimedia.org/wiki/File:Artemis_II_Core_Stage_Offload_and_Transport_to_VAB_(KSC-20240724-PH-JBP01_0035).png"
+    ],
+    [
+      "NASA · 四个装配间布局",
+      "https://commons.wikimedia.org/wiki/File:VAB_Layout.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "鸟瞰",
+      "eye": [
+        290,
+        -405,
+        234
+      ],
+      "at": [
+        0,
+        0,
+        73
+      ],
+      "lens": 54,
+      "frame": [
+        1200,
+        1010
+      ]
+    },
+    "front": {
+      "label": "南面",
+      "eye": [
+        168.527,
+        -508.675,
+        134.061
+      ],
+      "at": [
+        30.393,
+        -3.354,
+        66.727
+      ],
+      "lens": 85.578,
+      "frame": [
+        960,
+        1120
+      ],
+      "roll": 1.035
+    },
+    "east": {
+      "label": "东侧",
+      "eye": [
+        533.909,
+        -407.04,
+        75.964
+      ],
+      "at": [
+        -0.087,
+        -0.422,
+        82.405
+      ],
+      "lens": 83.546,
+      "frame": [
+        1170,
+        819
+      ],
+      "roll": 0.395
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        5.8,
+        -151.2,
+        4.3
+      ],
+      "at": [
+        0.18,
+        -109,
+        20.74
+      ],
+      "lens": 33,
+      "frame": [
+        848,
+        1000
+      ]
+    },
+    "insignia": {
+      "label": "徽标",
+      "eye": [
+        86,
+        -78,
+        124
+      ],
+      "at": [
+        56.3,
+        -25.65,
+        120.36
+      ],
+      "lens": 39,
+      "frame": [
+        1000,
+        800
+      ]
+    },
+    "doors": {
+      "label": "巨门",
+      "eye": [
+        167,
+        10,
+        35
+      ],
+      "at": [
+        78,
+        9,
+        45
+      ],
+      "lens": 37,
+      "frame": [
+        1020,
+        850
+      ]
+    },
+    "north": {
+      "label": "北面",
+      "eye": [
+        -113,
+        427,
+        241
+      ],
+      "at": [
+        0,
+        34,
+        83
+      ],
+      "lens": 46,
+      "frame": [
+        1050,
+        880
+      ]
+    },
+    "roof": {
+      "label": "屋顶",
+      "eye": [
+        57,
+        -76,
+        194
+      ],
+      "at": [
+        39,
+        -23,
+        161
+      ],
+      "lens": 47,
+      "frame": [
+        988,
+        675
+      ]
+    }
+  },
+  "visitor": [
+    11.38,
+    -111.32,
+    0
+  ],
+  "sun": [
+    0.812,
+    -0.739,
+    0.591
+  ],
+  "control": {
+    "size": [
+      169.8424,
+      171.76,
+      223.3073
+    ],
+    "tolerance": 0.05
+  },
+  "draco": true
+}

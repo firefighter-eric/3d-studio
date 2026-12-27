@@ -8,7 +8,7 @@
 
 - 原始编辑参数在 `scripts/architecture/<id>.py`。同名 JSON 记录来源、估算范围、检查维度、楼前站位和相机。坐标为 X 向右、−Y 正面、Z 向上。导出的 glTF 采用 Y 向上。层级中的 `part` 字段保留构件名称。
 - 运行 `node scripts/architecture/prepare.mjs <id>`，用 Blender MCP 执行 `output/architecture/<id>/<id>.py`，在独立场景中生成米制 GLB。用 `node scripts/architecture/prepare.mjs <id> archive` 可单独保存可编辑工程。可用 `BLENDER_PATH` 指定本机 Blender 路径。
-- 运行 `node scripts/architecture/package.mjs <id> prepare`，再用 `blender -b --factory-startup --python-exit-code 1 -P scripts/architecture/review.py -- <id>` 检查发布文件的灰模、反射与各机位细部。参考照片留在本地校核目录，未嵌入模型或发布资源。
+- 运行 `node scripts/architecture/package.mjs <id> prepare`，再用 `blender -b --factory-startup --python-exit-code 1 -P scripts/architecture/review.py -- <id>` 检查发布文件的灰模、反射与各机位细部。在同名 JSON 里设置 `"draco": true` 可让尺寸较小、重复构件较多的建筑也启用几何压缩。参考照片留在本地校核目录，未嵌入模型或发布资源。
 - 确认后运行 `node scripts/architecture/package.mjs <id> publish`，从模型渲染图生成 WebP，更新 [文件校验清单](../../src/architecture/published.json)。`npm test` 验证层级、锚点、每个实例的世界坐标、三角面数与图像校验值。另用浏览器检查机位、真实比例与楼前视角。开发版在 `/?stats=1#models/<id>` 启用自动旋转后显示实时绘制次数和帧率。
 - [楼前位置](../../src/scale/layout.ts)按各建筑的局部坐标选取，人物和镜头相对地面分别高 1.75 米和 1.62 米。打开多个模型时按统一尺度重新排列。发射基地继续采用适配展台的缩放。
 
@@ -45,3 +45,13 @@
 以 2022 年二季度屋顶和当年地面影像为准。板件数量、设备高度、门厅及背面月台按照片估算。未包含生产线、停车场、后续南端扩建和独立厂房。
 
 [Tesla 厂区资料](https://www.tesla.com/giga-texas) · [投产活动公布的长度和体积](https://teslanorth.com/2022/04/08/elon-musk-details-teslas-giga-texas-worlds-largest-factory-by-volume/) · [投产时的高度记录](https://www.powernationtv.com/post/elon-musk-announces-cybertruck-release-optimus-robot-production-at-teslas-cyber-rodeo-event) · [Sendero Industries 北立面航拍](https://senderoindustries.com/project/giga-texas/) · [Tesla 二季度屋面全景及卫星对照](https://www.teslarati.com/teslas-giga-texas-solar-roof-space/) · [北端机组与光伏排布](https://www.teslarati.com/teslas-self-inscription-atop-gigafactory-texas-with-solar-panels-continues/)
+
+### 04 · [NASA 飞行器装配大楼](https://3d-studio-hazel.vercel.app/#models/nasa-vab)
+
+169.843 × 171.76 × 223.307 米 · 341,292 个三角面 · 2.63 MiB · [参数与参考](../../scripts/architecture/nasa-vab.json) · [可编辑建模脚本](../../scripts/architecture/nasa-vab.py)
+
+主楼按 NASA 公布的宽 518、总长 716、高 525 英尺建模（157.89 × 218.24 × 160.02 米）。低跨高 64.01 米，巨门高 138.99 米。整件外廓计入外挑导轨、雨篷及约 11.74 米高的屋顶天线。四组门各有 4 扇横移门与 7 块升降板。按肯尼迪航天中心的两张不同年代照片配准南面与东侧，保留 2024 年南面标牌，校正门罩、压型钢板、旗帜的 50 颗星、转运门内桁架和顶面检修平台。
+
+按 2024 年 7 月芯级转运时的南门状态重建。采光板分格、北面观景台与细节、屋面设备、天线与门内桁架据照片和历史调查估算。未含发射控制中心、运载器和完整内部工位。
+
+[NASA · 高低跨与总体尺寸](https://www.nasa.gov/kennedy/partnerships/vehicleassemblybuilding/) · [NASA · 航天飞机设施调查，第 161–162 页](https://tdglobal.ksc.nasa.gov/servlet/sm.web.Fetch/SpaceShuttleSurvey.pdf?did=941647&rhid=1000&type=released#page=161) · [NASA · 南墙旗帜与徽记](https://www.nasa.gov/image-article/a-floridian-sunset/) · [NASA · Artemis II 芯级转运航拍](https://commons.wikimedia.org/wiki/File:Artemis_II_Core_Stage_Offload_and_Transport_to_VAB_%28KSC-20240724-PH-JBP01_0035%29.png) · [NASA · 四个装配间布局](https://commons.wikimedia.org/wiki/File:VAB_Layout.jpg)

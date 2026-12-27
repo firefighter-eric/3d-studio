@@ -37,5 +37,18 @@
     "bytes": 4686848,
     "sha256": "3c8d64d3c3dc48e97a694538b2ce65f3edf860c917149757616a4835b8cee387",
     "previewSHA256": "c5e29932e28f3fbbefb1b1f6ca80391f7b7e49d9aa03407a83acc9601b912bdd"
+  },
+  "nasa-vab": {
+    "size": [
+      169.8425,
+      171.7601,
+      223.3074
+    ],
+    "triangles": 341292,
+    "instances": 61,
+    "meshes": 23,
+    "bytes": 2753384,
+    "sha256": "a27cdbf1aab68a98d42dffdbadbef3c88271aa6171c848ec87dcffda5afbf5b8",
+    "previewSHA256": "2941d05bdcdbb168bfc31842d4672d143de3fd04622a7b9594b9df7cd586a7ca"
   }
 }

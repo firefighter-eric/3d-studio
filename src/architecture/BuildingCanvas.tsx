@@ -2,10 +2,10 @@ import { Suspense, useEffect, useImperativeHandle, useLayoutEffect, useMemo, use
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import type { OrbitControls as Orbit } from 'three-stdlib'
-import { DataTexture, EquirectangularReflectionMapping, FloatType, MathUtils, PCFShadowMap, PerspectiveCamera,
+import { Box3, DataTexture, EquirectangularReflectionMapping, FloatType, MathUtils, PCFShadowMap, PerspectiveCamera,
   RGBAFormat, Vector3, type DirectionalLight } from 'three'
 import { CanvasBoundary, ContextLossGuard, RenderReady, type ViewActions } from '../components/StudioCanvas'
-import { rememberOrbit } from '../components/orbitFraming'
+import { exteriorNear, rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { Building } from './Building'
 import { envelope, study, type BuildingId, type Shot } from './specs'
@@ -67,7 +67,7 @@ function Pavilion({ id, span }: { id: BuildingId; span: number }) {
   </>
 }
 
-function Framing({ view, span, rotate, actions, hero }: { view: Shot; span: number; rotate: boolean; actions: Ref<ViewActions>; hero:boolean }) {
+function Framing({ view, span, rotate, actions, hero, bounds }: { view: Shot; bounds: Box3; span: number; rotate: boolean; actions: Ref<ViewActions>; hero:boolean }) {
   const camera = useThree(s => s.camera) as PerspectiveCamera
   const { width,height } = useThree(s => s.size)
   const invalidate = useThree(s => s.invalidate)
@@ -99,7 +99,7 @@ function Framing({ view, span, rotate, actions, hero }: { view: Shot; span: numb
   useFrame(({gl}) => {
     if (!ref.current || gl.xr.isPresenting) return
     const distance = camera.position.distanceTo(ref.current.target)
-    const near = MathUtils.clamp(distance*.002,.003,span*.0025)
+    const near = exteriorNear(camera, bounds, MathUtils.clamp(distance*.002,.003,span*.0025))
     if (near !== camera.near) { camera.near = near; camera.updateProjectionMatrix() }
   })
   useImperativeHandle(actions, () => {
@@ -140,6 +140,7 @@ export function BuildingCanvas({ id, shot, rotate, actions, onVRReady }: Props) 
   const [ready,setReady] = useState(false)
   const [rate,setRate] = useState('')
   const stats = import.meta.env.DEV && new URLSearchParams(location.search).has('stats')
+  const bounds = useMemo(() => new Box3(), [])
   const spec = study(id), span = Math.max(...envelope(id).size)
   return <CanvasBoundary><div className="canvas-shell building-stage" data-model={id} data-view={shot} data-rendered={ready}>
     <Canvas camera={{ position:[0,span,span*2], fov:38, far:span*32 }} shadows={{ type:PCFShadowMap }}
@@ -148,8 +149,8 @@ export function BuildingCanvas({ id, shot, rotate, actions, onVRReady }: Props) 
       <ContextLossGuard onLost={() => setReady(false)} onRestored={() => setReady(true)} />
       <Suspense fallback={null}>
         <Pavilion id={id} span={span} />
-        <ModelStage onVRReady={onVRReady}><Building id={id} /></ModelStage>
-        <Framing view={spec.shots[shot] ?? spec.shots.hero} span={span} rotate={rotate} actions={actions} hero={shot==='hero'}/>
+        <ModelStage onVRReady={onVRReady}><Building id={id} bounds={bounds} /></ModelStage>
+        <Framing bounds={bounds} view={spec.shots[shot] ?? spec.shots.hero} span={span} rotate={rotate} actions={actions} hero={shot==='hero'}/>
         {stats && rotate && <Performance report={setRate} />}
         <RenderReady onReady={() => setReady(true)} />
       </Suspense>

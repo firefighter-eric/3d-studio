@@ -112,7 +112,10 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['回收后','超级重型 B12','回收助推器']) {
     assert.deepEqual(search(query).map(model => model.id), ['super-heavy'])
   }
-  assert.deepEqual(search('Artemis').map(model => model.id), ['starship-hls', 'dragon-xl'])
+  assert.deepEqual(search('Artemis').map(model => model.id), ['nasa-vab', 'starship-hls', 'dragon-xl'])
+  for (const query of ['VAB', 'NASA KSC', '火箭装配大楼']) {
+    assert.deepEqual(search(query).map(model => model.id), ['nasa-vab'])
+  }
   for (const query of ['登月星舰','HLS','月球着陆器']) {
     assert.deepEqual(search(query).map(model => model.id), ['starship-hls'])
   }

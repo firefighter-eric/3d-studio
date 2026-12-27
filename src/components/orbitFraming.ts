@@ -1,4 +1,15 @@
+import type { Box3, PerspectiveCamera } from 'three'
 import type { OrbitControls } from 'three-stdlib'
+
+// At several hundred metres a fixed near plane can round a metal skin and
+// its backing plate to the same depth. Bound the gap to the closest possible
+// visible surface using even the diagonal ray in a wide viewport.
+export function exteriorNear(camera: PerspectiveCamera, bounds: Box3, fallback: number) {
+  if (bounds.isEmpty()) return fallback
+  const tangent = Math.tan(camera.getEffectiveFOV() * Math.PI / 360)
+  const diagonal = Math.hypot(1, tangent, camera.aspect * tangent)
+  return Math.max(fallback, .18 * bounds.distanceToPoint(camera.position) / diagonal)
+}
 
 // Reapply an inspected angle and pan after fitting a new viewport. Zoom is
 // relative to the fit, so a portrait screen can still show a wide model.
