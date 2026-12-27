@@ -65,3 +65,13 @@
 按建成实拍还原主塔及相连裙房。逐层收分、楼板半径、裙房外廓、塔冠收边、风机叶片与入口细部含估算。玻璃内只制作可见构件，未含地下层和周边街区。
 
 [上海中心 · 双层幕墙与造型](https://www.shanghaitower.com/news_2/14.html) · [Gensler · 幕墙设计与分格](https://www.gensler.com/uploads/document/242/file/Shanghai_Tower_Facade_Design_Process_11_10_2011.pdf) · [Sustainability · 基准截面与旋转表](https://www.mdpi.com/2071-1050/16/10/4146) · [香港理工大学 · 结构分区及标准层平面](https://ira.lib.polyu.edu.hk/bitstream/10397/6740/1/SHM%20of%20Shanghai%20Tower%20-%20R1.pdf#page=6) · [远大铝业 · 直立阶梯式幕墙](https://www.yuandacn.com/index.php/zh/projects-cn/69-domestic/shanghai/200-shanghai-center-building.html) · [上海中心 · 270 台风机](https://www.shanghaitower.com/news_2/34.html) · [Gensler · 裙房](https://www.gensler.com/projects/shanghai-tower-retail-podium) · [SWA · 露台和景观](https://www.swagroup.com/projects/shanghai-tower/) · [谷德 · 幕墙与入口实拍](https://www.gooood.cn/shanghai-tower-by-gensler.htm) · [The Facade Atlas · 街道实景与施工细节](https://www.thefacadeatlas.com/projects/tfa-000010-shanghai-tower-shanghai)
+
+### 06 · [东方明珠广播电视塔](https://3d-studio-hazel.vercel.app/#models/oriental-pearl)
+
+158.4 × 468 × 158.4 米 · 1,640,358 个三角面 · 6.87 MiB · [参数与参考](../../scripts/architecture/oriental-pearl.json) · [可编辑建模脚本](../../scripts/architecture/oriental-pearl.py)
+
+以塔脚地坪到天线顶端 468 米为准。直筒直径 9 米，斜撑直径 7 米。下球直径 50 米，位于 68 至 118 米。上球直径 45 米，位于 250 至 295 米。塔座外径 158.4 米，中央大厅直径 60 米。顶部球心标高 342 米，观光层标称 351 米。竖筒与斜撑错位 60° 排列，十一颗球分别连接框架、旅馆或观光层。用金茂大厦俯拍和北外滩长焦实拍拟合相机，检查球心、连廊标高、支架与天线平台，另看玻璃节点、观景台、门厅及扇形雨篷。
+
+太空舱外球有直径 14 米和 16 米两种记录，斜撑也有 58° 和 60° 两种记录。按两个机位校核后采用 16 米及 60°。五颗小球各约 12 米。斜撑节点、连廊间距、幕墙分格、天线设备与入口广场按照片估算。未含地下层、内部展陈和外围场馆。
+
+[上海市土木工程学会 · 筒径、球径及结构](https://www.cnssce.org/50/201308/1220.html) · [第一财经 · 三个球体的上下标高](https://www.yicai.com/news/3009664.html) · [东方明珠 · 观光层及太空舱](https://www.opg.cn/cn/newsCenter/newsInfo/1542348219159158784.html) · [上海市文化和旅游局 · 总高及观光层](https://www.meet-in-shanghai.net/en/pudong-new-area/the-oriental-pearl-tv-tower-341119/) · [上海发布经凤凰网转载 · 塔座、太空厅及小球](https://news.ifeng.com/c/7i5hGcS1Uy6) · [上观新闻 · 江欢成回忆与结构手稿](https://www.jfdaily.com/wx/detail.do?id=113743) · [上观新闻 · 斜撑与设计沿革](https://www.jfdaily.com/wx/detail.do?id=12785) · [档海拾珍 · 结构方案及支撑角度](https://www.cngsda.net/dhsz/46458.jhtml) · [北外滩远景 · 比例复核](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_view_from_the_North_Bund,_Oct._21st,_2026.jpg) · [金茂大厦俯拍 · 全塔与入口](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_from_Jin_Mao_Tower.jpg) · [上球 · 幕墙网格实拍](https://commons.wikimedia.org/wiki/File:Fernsehturm_en_detail_%286923007840%29.jpg) · [下球 · 玻璃与连接件实拍](https://commons.wikimedia.org/wiki/File:CN_Shanghai_0806_%2875%29_%2817006642867%29.jpg) · [陆家嘴广场 · 近景](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg)

@@ -63,5 +63,18 @@
     "bytes": 11199580,
     "sha256": "ff8d6dbc402b251988b05d3c60607e4b3bf5bab54273b6c367acb3276025e9e1",
     "previewSHA256": "9c3d2efa312f38ca38bb46a64af48770cb39f671fc15b4e329e3c984a7e1e2eb"
+  },
+  "oriental-pearl": {
+    "size": [
+      158.4,
+      468,
+      158.4
+    ],
+    "triangles": 1640358,
+    "instances": 78,
+    "meshes": 70,
+    "bytes": 7206616,
+    "sha256": "41f714f23665aef2de7648bc5482da39c4b156597ef48fdbaefb80972877301b",
+    "previewSHA256": "a24f3a26152b42308af2ac5891d9cd2e6f768f5cbc0bcd1869e4f08b9815424a"
   }
 }

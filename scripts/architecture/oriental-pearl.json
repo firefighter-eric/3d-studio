@@ -1,0 +1,329 @@
+{
+  "name": "东方明珠广播电视塔",
+  "english": "Oriental Pearl TV Tower",
+  "place": "中国 · 上海",
+  "author": "华东建筑设计研究院",
+  "about": "三根直筒与三组斜撑之间分布着十一颗球。站在塔脚可以看见下球底部的红色圆窗，转到高处可查看连廊的银色小球、上球透明观光廊和分段天线。",
+  "sizing": "以塔脚地坪到天线顶端 468 米为准。直筒直径 9 米，斜撑直径 7 米。下球直径 50 米，位于 68 至 118 米。上球直径 45 米，位于 250 至 295 米。塔座外径 158.4 米，中央大厅直径 60 米。顶部球心标高 342 米，观光层标称 351 米。",
+  "limits": "太空舱外球有直径 14 米和 16 米两种记录，斜撑也有 58° 和 60° 两种记录。按两个机位校核后采用 16 米及 60°。五颗小球各约 12 米。斜撑节点、连廊间距、幕墙分格、天线设备与入口广场按照片估算。未含地下层、内部展陈和外围场馆。",
+  "aliases": [
+    "东方明珠塔",
+    "上海电视塔",
+    "东方明珠",
+    "陆家嘴",
+    "Oriental Pearl Tower",
+    "Pudong",
+    "OPTV"
+  ],
+  "parts": [
+    "upper-pearl",
+    "lower-pearl",
+    "ruby-triangles",
+    "nine-metre-shaft",
+    "raking-and-secondary-shafts",
+    "seven-levels-of-forked-beams",
+    "sky-hotel-pearl",
+    "shaft-junction-pearl",
+    "space-capsule",
+    "broadcast-lattice-and-lightning-tip",
+    "entry-stair-and-podium",
+    "sixty-metre-central-hall",
+    "fan-shaped-glass-awning",
+    "folded-approach-walk"
+  ],
+  "sources": [
+    [
+      "上海市土木工程学会 · 筒径、球径及结构",
+      "https://www.cnssce.org/50/201308/1220.html"
+    ],
+    [
+      "第一财经 · 三个球体的上下标高",
+      "https://www.yicai.com/news/3009664.html"
+    ],
+    [
+      "东方明珠 · 观光层及太空舱",
+      "https://www.opg.cn/cn/newsCenter/newsInfo/1542348219159158784.html"
+    ],
+    [
+      "上海市文化和旅游局 · 总高及观光层",
+      "https://www.meet-in-shanghai.net/en/pudong-new-area/the-oriental-pearl-tv-tower-341119/"
+    ],
+    [
+      "上海发布经凤凰网转载 · 塔座、太空厅及小球",
+      "https://news.ifeng.com/c/7i5hGcS1Uy6"
+    ],
+    [
+      "上观新闻 · 江欢成回忆与结构手稿",
+      "https://www.jfdaily.com/wx/detail.do?id=113743"
+    ],
+    [
+      "上观新闻 · 斜撑与设计沿革",
+      "https://www.jfdaily.com/wx/detail.do?id=12785"
+    ],
+    [
+      "档海拾珍 · 结构方案及支撑角度",
+      "https://www.cngsda.net/dhsz/46458.jhtml"
+    ],
+    [
+      "北外滩远景 · 比例复核",
+      "https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_view_from_the_North_Bund,_Oct._21st,_2026.jpg"
+    ],
+    [
+      "金茂大厦俯拍 · 全塔与入口",
+      "https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_from_Jin_Mao_Tower.jpg"
+    ],
+    [
+      "上球 · 幕墙网格实拍",
+      "https://commons.wikimedia.org/wiki/File:Fernsehturm_en_detail_(6923007840).jpg"
+    ],
+    [
+      "下球 · 玻璃与连接件实拍",
+      "https://commons.wikimedia.org/wiki/File:CN_Shanghai_0806_(75)_(17006642867).jpg"
+    ],
+    [
+      "陆家嘴广场 · 近景",
+      "https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全塔",
+      "eye": [
+        -246,
+        -543,
+        244
+      ],
+      "at": [
+        0,
+        0,
+        222
+      ],
+      "lens": 57.4,
+      "frame": [
+        851,
+        1376
+      ]
+    },
+    "aerial": {
+      "label": "金茂俯瞰",
+      "eye": [
+        220.389,
+        -800.2,
+        361.827
+      ],
+      "at": [
+        2.698,
+        -1.982,
+        229.583
+      ],
+      "lens": 108.538,
+      "frame": [
+        960,
+        1707
+      ],
+      "roll": 0.437
+    },
+    "bund": {
+      "label": "北外滩",
+      "eye": [
+        434.767,
+        -525.415,
+        5.319
+      ],
+      "at": [
+        3.653,
+        -2.229,
+        184.668
+      ],
+      "lens": 70.926,
+      "frame": [
+        960,
+        1442
+      ],
+      "roll": 0.091
+    },
+    "lower": {
+      "label": "下球",
+      "eye": [
+        42,
+        -89,
+        35
+      ],
+      "at": [
+        0,
+        0,
+        92.94
+      ],
+      "lens": 59,
+      "frame": [
+        1066,
+        805
+      ]
+    },
+    "lattice": {
+      "label": "玻璃",
+      "eye": [
+        2,
+        -52,
+        89
+      ],
+      "at": [
+        0,
+        -23,
+        93
+      ],
+      "lens": 48,
+      "frame": [
+        960,
+        694
+      ]
+    },
+    "upper": {
+      "label": "上球",
+      "eye": [
+        34,
+        -99,
+        240
+      ],
+      "at": [
+        0,
+        0,
+        272.8
+      ],
+      "lens": 61,
+      "frame": [
+        1032,
+        801
+      ]
+    },
+    "pearls": {
+      "label": "连廊",
+      "eye": [
+        -8,
+        -77,
+        174
+      ],
+      "at": [
+        0,
+        0,
+        156
+      ],
+      "lens": 52,
+      "frame": [
+        846,
+        918
+      ]
+    },
+    "capsule": {
+      "label": "太空舱",
+      "eye": [
+        31,
+        -44,
+        348
+      ],
+      "at": [
+        0,
+        0,
+        342
+      ],
+      "lens": 68,
+      "frame": [
+        965,
+        802
+      ]
+    },
+    "mast": {
+      "label": "天线",
+      "eye": [
+        78,
+        -61,
+        398
+      ],
+      "at": [
+        0,
+        0,
+        407
+      ],
+      "lens": 38,
+      "frame": [
+        805,
+        1204
+      ]
+    },
+    "ground": {
+      "label": "塔底",
+      "eye": [
+        32,
+        -177,
+        101
+      ],
+      "at": [
+        0,
+        0,
+        33.5
+      ],
+      "lens": 28.5,
+      "frame": [
+        1024,
+        681
+      ]
+    },
+    "entry": {
+      "label": "入口",
+      "eye": [
+        -22,
+        -77,
+        9.117
+      ],
+      "at": [
+        -2,
+        -36,
+        10.872
+      ],
+      "lens": 32,
+      "frame": [
+        984,
+        602
+      ]
+    },
+    "drive": {
+      "label": "连桥",
+      "eye": [
+        104,
+        -39,
+        47
+      ],
+      "at": [
+        32,
+        -28,
+        8
+      ],
+      "lens": 31,
+      "frame": [
+        1027,
+        683
+      ]
+    }
+  },
+  "visitor": [
+    -7.493,
+    -53.138,
+    4.43
+  ],
+  "sun": [
+    0.703,
+    -0.515,
+    0.367
+  ],
+  "city": true,
+  "dense": true,
+  "draco": true,
+  "control": {
+    "size": [
+      158.4,
+      468,
+      158.4
+    ],
+    "tolerance": 0.025
+  }
+}
