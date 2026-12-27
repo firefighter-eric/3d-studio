@@ -1,0 +1,700 @@
+{
+  "name": "哈利法塔",
+  "english": "Burj Khalifa",
+  "place": "阿联酋 · 迪拜",
+  "author": "Skidmore, Owings & Merrill",
+  "about": "沿三片塔翼逐级退台。转动镜头，可以看到转角的扇贝形玻璃墙、绕塔的设备带、空中露台，再到上部钢结构和伸缩式塔尖。",
+  "sizing": "最低前场为零点。建筑高度 828 米，计入尖端附属件为 829.8 米。124 层和 148 层观景台分别为 452 米和 555 米。",
+  "limits": "依据公开平面、剖面、吊装图和实拍重建。层间标高、退台细分、幕墙排版、屋顶设备和入口景观按图估算。前场只保留近塔部分，未还原所有内装与周边城区。",
+  "aliases": [
+    "迪拜塔",
+    "Burj Dubai",
+    "哈里发塔",
+    "SOM"
+  ],
+  "parts": [
+    "buttressed-core",
+    "plant-louvres",
+    "at-the-top",
+    "air-terminal",
+    "double-cable-net",
+    "summit-platform",
+    "stepped-wing"
+  ],
+  "sources": [
+    [
+      "SOM 事务所 · 建成照片与三翼设计",
+      "https://www.som.com/projects/burj-khalifa/"
+    ],
+    [
+      "CTBUH · 建筑高度、尖端与测量起点",
+      "https://www.skyscrapercenter.com/building/burj-khalifa/3-2"
+    ],
+    [
+      "哈利法塔 · 幕墙与结构",
+      "https://www.burjkhalifa.ae/the-tower/structures/"
+    ],
+    [
+      "哈利法塔 · 分层观景台",
+      "https://www.burjkhalifa.ae/experiences/observation-decks/"
+    ],
+    [
+      "纽约摩天大楼博物馆 · 剖面与幕墙样板",
+      "https://www.skyscraper.org/exhibitions/worlds-tallest-building-burj-dubai/"
+    ],
+    [
+      "SOM · 电梯分区图",
+      "https://www.skyscraper.org/wordpress/wp-content/uploads/2019/07/Burj-Khalifa-Elevators-Stacking-Diagram.jpg"
+    ],
+    [
+      "摩天大楼博物馆 · 塔冠吊装与平面",
+      "https://old.skyscraper.org/EXHIBITIONS/TEN_TOPS/burj.php"
+    ],
+    [
+      "建筑实录 · 结构开间与退台",
+      "https://www.fmsp.com/pdf/BurjKhalifa_ArchRec_Aug2010_web.pdf#page=14"
+    ],
+    [
+      "Waagner Biro · 三座双层索网入口亭",
+      "https://www.wb-sg.com/projects/burjkhalifa/"
+    ],
+    [
+      "VSL · 顶升钢管构造",
+      "https://vsl.com/projects/pinnacle-of-burj-khalifa"
+    ],
+    [
+      "分层平面图 · 图 5",
+      "https://dergipark.org.tr/en/download/article-file/3845425#page=4"
+    ],
+    [
+      "Ray Fleury · 退台序列示意",
+      "https://www.burjdubaiskyscraper.com/2007/Fury_plans/The%20Tier%20Methodology%20of%20the%20Burj%20Dubai.pdf#page=2"
+    ],
+    [
+      "观景台与裙房平面参考",
+      "https://www.bernardsmith.name/visiting_dubai/dubai_burj_khalifa/"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        671.084,
+        -958.408,
+        280
+      ],
+      "at": [
+        0,
+        0,
+        384
+      ],
+      "lens": 72.6,
+      "frame": [
+        916,
+        1464
+      ],
+      "roll": 0
+    },
+    "front": {
+      "label": "东南立面",
+      "eye": [
+        1122.072,
+        -4299.543,
+        127.407
+      ],
+      "at": [
+        -1.966,
+        0,
+        401.247
+      ],
+      "lens": 448.59800831946757,
+      "frame": [
+        601,
+        1472
+      ],
+      "roll": -0.04
+    },
+    "buttress": {
+      "label": "翼端退台",
+      "eye": [
+        77.592,
+        -159.087,
+        212
+      ],
+      "at": [
+        0,
+        0,
+        276
+      ],
+      "lens": 41,
+      "frame": [
+        968,
+        1216
+      ]
+    },
+    "plant": {
+      "label": "设备层",
+      "eye": [
+        -18.671,
+        -80.873,
+        372
+      ],
+      "at": [
+        0,
+        0,
+        399
+      ],
+      "lens": 42,
+      "frame": [
+        1072,
+        916
+      ]
+    },
+    "glazing": {
+      "label": "幕墙截面",
+      "eye": [
+        21.555,
+        -49.248,
+        100
+      ],
+      "at": [
+        16.464,
+        -45.365,
+        103
+      ],
+      "lens": 28,
+      "frame": [
+        1068,
+        872
+      ]
+    },
+    "lounge": {
+      "label": "空中大堂",
+      "eye": [
+        -50.363,
+        26.768,
+        177
+      ],
+      "at": [
+        -33.429,
+        19.3,
+        161.9
+      ],
+      "lens": 34,
+      "frame": [
+        1068,
+        796
+      ],
+      "roll": 0
+    },
+    "pergola": {
+      "label": "泳池露台",
+      "eye": [
+        -34.667,
+        18.514,
+        161.46
+      ],
+      "at": [
+        -30.144,
+        21.769,
+        160.92
+      ],
+      "lens": 23,
+      "frame": [
+        1080,
+        766
+      ],
+      "roll": 0
+    },
+    "deck": {
+      "label": "124 层",
+      "eye": [
+        23.079,
+        26.026,
+        469
+      ],
+      "at": [
+        17.321,
+        10,
+        454
+      ],
+      "lens": 23,
+      "frame": [
+        1118,
+        784
+      ],
+      "roll": 0
+    },
+    "pier": {
+      "label": "观景平台",
+      "eye": [
+        10.59,
+        11.657,
+        455.2
+      ],
+      "at": [
+        18.587,
+        9.807,
+        453.1
+      ],
+      "lens": 21,
+      "frame": [
+        1099,
+        726
+      ]
+    },
+    "sky": {
+      "label": "148 层",
+      "eye": [
+        19.203,
+        -16.479,
+        564
+      ],
+      "at": [
+        11.085,
+        -6.4,
+        557
+      ],
+      "lens": 32,
+      "frame": [
+        1095,
+        828
+      ],
+      "roll": 0
+    },
+    "crown": {
+      "label": "钢构塔冠",
+      "eye": [
+        -82,
+        -98,
+        686
+      ],
+      "at": [
+        0,
+        0,
+        662
+      ],
+      "lens": 41,
+      "frame": [
+        971,
+        1280
+      ]
+    },
+    "spire": {
+      "label": "尖塔",
+      "eye": [
+        38.833,
+        28.214,
+        760
+      ],
+      "at": [
+        0,
+        0,
+        752
+      ],
+      "lens": 37,
+      "frame": [
+        820,
+        1200
+      ]
+    },
+    "top": {
+      "label": "尖端平台",
+      "eye": [
+        4.071,
+        0.652,
+        830.8
+      ],
+      "at": [
+        0,
+        0,
+        828.7
+      ],
+      "lens": 45,
+      "frame": [
+        963,
+        888
+      ]
+    },
+    "brook": {
+      "label": "泳池边",
+      "eye": [
+        -33.159,
+        18.486,
+        161.28
+      ],
+      "at": [
+        -33.579,
+        14.56,
+        160.29
+      ],
+      "lens": 21,
+      "frame": [
+        1076,
+        767
+      ],
+      "roll": 0
+    },
+    "foyer": {
+      "label": "酒店入口",
+      "eye": [
+        58.071,
+        -31.218,
+        8.9
+      ],
+      "at": [
+        39.837,
+        -23,
+        9.7
+      ],
+      "lens": 23,
+      "frame": [
+        1208,
+        759
+      ],
+      "roll": 0
+    },
+    "entry": {
+      "label": "办公门厅",
+      "eye": [
+        -61.295,
+        -34.234,
+        3.3
+      ],
+      "at": [
+        -38.105,
+        -22,
+        13.6
+      ],
+      "lens": 19.7,
+      "frame": [
+        1124,
+        737
+      ],
+      "roll": 0
+    },
+    "colonnade": {
+      "label": "住宅雨棚",
+      "eye": [
+        -16.4,
+        45.4,
+        11.62
+      ],
+      "at": [
+        2.7,
+        48,
+        12.1
+      ],
+      "lens": 24,
+      "frame": [
+        1078,
+        800
+      ],
+      "roll": 0
+    },
+    "court": {
+      "label": "落客区",
+      "eye": [
+        54.658,
+        -37.33,
+        16
+      ],
+      "at": [
+        42.935,
+        -23.634,
+        13
+      ],
+      "lens": 20,
+      "frame": [
+        1074,
+        755
+      ],
+      "roll": 0
+    },
+    "spireview": {
+      "label": "垂直仰视",
+      "eye": [
+        54.886,
+        -30.965,
+        9.19
+      ],
+      "at": [
+        14.032,
+        -8.136,
+        79.6
+      ],
+      "lens": 15.57,
+      "frame": [
+        1140,
+        680
+      ],
+      "roll": -1.805
+    },
+    "glass": {
+      "label": "索网幕墙",
+      "eye": [
+        49.878,
+        -14.329,
+        20.2
+      ],
+      "at": [
+        43.088,
+        -22.209,
+        21.8
+      ],
+      "lens": 31,
+      "frame": [
+        1100,
+        729
+      ],
+      "roll": 0
+    },
+    "door": {
+      "label": "旋转门",
+      "eye": [
+        48.326,
+        -25.476,
+        7.62
+      ],
+      "at": [
+        42.582,
+        -24.585,
+        7.88
+      ],
+      "lens": 26,
+      "frame": [
+        1075,
+        831
+      ],
+      "roll": 0
+    },
+    "steel": {
+      "label": "外挑钢梁",
+      "eye": [
+        38.807,
+        -26.585,
+        23.81
+      ],
+      "at": [
+        43.227,
+        -22.348,
+        25.9
+      ],
+      "lens": 17,
+      "frame": [
+        1094,
+        807
+      ],
+      "roll": 0
+    },
+    "wing": {
+      "label": "裙房尖角",
+      "eye": [
+        0,
+        -144.2,
+        36.2
+      ],
+      "at": [
+        0,
+        -46,
+        29
+      ],
+      "lens": 32,
+      "frame": [
+        1064,
+        941
+      ],
+      "roll": 0
+    },
+    "podium": {
+      "label": "裙楼花瓣",
+      "eye": [
+        155.829,
+        -77.666,
+        134
+      ],
+      "at": [
+        16.06,
+        -22.936,
+        27
+      ],
+      "lens": 31,
+      "frame": [
+        1250,
+        786
+      ],
+      "roll": 0
+    },
+    "walk": {
+      "label": "前场道路",
+      "eye": [
+        69.406,
+        -37.185,
+        59
+      ],
+      "at": [
+        44.167,
+        -25.5,
+        7
+      ],
+      "lens": 35,
+      "frame": [
+        1126,
+        749
+      ],
+      "roll": 0
+    },
+    "triple": {
+      "label": "三翼中庭",
+      "eye": [
+        -80.63,
+        -78.29,
+        130
+      ],
+      "at": [
+        0,
+        0,
+        20
+      ],
+      "lens": 23,
+      "frame": [
+        1166,
+        850
+      ],
+      "roll": 0
+    },
+    "scale": {
+      "label": "行人视角",
+      "eye": [
+        45.561,
+        -35.88,
+        7.62
+      ],
+      "at": [
+        45.561,
+        -26.68,
+        7.04
+      ],
+      "lens": 31,
+      "frame": [
+        1128,
+        770
+      ]
+    },
+    "roof": {
+      "label": "裙楼屋顶",
+      "eye": [
+        1,
+        -104,
+        105
+      ],
+      "at": [
+        0,
+        -60,
+        24
+      ],
+      "lens": 36,
+      "frame": [
+        1102,
+        877
+      ],
+      "roll": 0
+    },
+    "return": {
+      "label": "吊臂检修",
+      "eye": [
+        -54.572,
+        25.479,
+        84
+      ],
+      "at": [
+        -39.837,
+        23,
+        76
+      ],
+      "lens": 33,
+      "frame": [
+        1116,
+        766
+      ],
+      "roll": 0
+    }
+  },
+  "control": {
+    "size": [
+      181.2245,
+      829.8,
+      172.1311
+    ],
+    "tolerance": 0.01,
+    "counts": {
+      "concrete-level": 146,
+      "silver-fins": 420,
+      "plant-louvres": 36,
+      "steel-level": 6,
+      "transfer-deck": 18,
+      "at-the-top": 2,
+      "sky-lobby": 2,
+      "setback-terrace": 14,
+      "cable-pavilion": 3,
+      "double-cable-net": 3,
+      "ten-column-roof": 3,
+      "spire-tier": 9,
+      "welded-truss": 9,
+      "date-palm": 30,
+      "stepped-wing": 9,
+      "air-terminal": 1
+    },
+    "meshSizes": {
+      "summit-platform": [
+        1.5,
+        0.139,
+        1.5
+      ],
+      "court-grade": [
+        181.2245,
+        10.0135,
+        172.1311
+      ],
+      "stepped-wing": [
+        156.2161,
+        37.1575,
+        138.3646
+      ]
+    }
+  },
+  "visitor": [
+    46.211,
+    -26.68,
+    6
+  ],
+  "sun": [
+    0.662,
+    -0.794,
+    0.472
+  ],
+  "city": true,
+  "dense": true,
+  "draco": true,
+  "reviewLights": [
+    [
+      [
+        -53,
+        2,
+        168
+      ],
+      [
+        -36,
+        21,
+        160
+      ],
+      11,
+      1922,
+      [
+        1,
+        0.898,
+        0.812
+      ]
+    ]
+  ]
+}
