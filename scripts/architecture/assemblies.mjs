@@ -1,4 +1,4 @@
-// Large buildings are edited as independent assemblies in a single temporary
+// Large buildings are edited as independent assemblies in a separate editable
 // scene. Only the last assembly exports it. The background archive builds all
 // parts in order, with exactly the same source and material keys.
 export function assemblies(source, lifecycle, token) {

@@ -15,9 +15,8 @@ if bpy.app.background:
     bpy.context.window.scene=scene
     bpy.ops.wm.save_as_mainfile(filepath=TARGET+".blend",compress=True,copy=True)
 else:
-    # Switching the window also updates editor and animation contexts. A
-    # context-only override leaves the glTF exporter free to change the
-    # window's actual scene, which can leave it pointing at a removed ID.
+    # A context-only override may let the exporter change the window's
+    # actual scene. Restore both the editor and its active view layer.
     window=bpy.context.window
     original=window.scene
     original_layer=window.view_layer
@@ -31,10 +30,5 @@ else:
         window.scene=original
         window.view_layer=original_layer
     print("METRIC EXPORT",MODEL,len(scene.objects),status)
-    # Drop only the temporary staging scene and its own unshared data. The
-    # editable file is saved separately in an isolated background process.
-    if "FINISHED" in status and not any(w.scene==scene for w in bpy.context.window_manager.windows):
-        ours=list(scene.objects)
-        meshes={ob.data for ob in ours if ob.type=="MESH"}
-        bpy.data.scenes.remove(scene)
-        bpy.data.batch_remove(ids=ours+list(meshes)+list(materials.values()))
+    # Keep this editable scene and any packed maps in the open session.
+    # The separate archive step only ever writes the isolated study.

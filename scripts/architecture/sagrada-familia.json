@@ -1,0 +1,1422 @@
+{
+  "name": "圣家堂",
+  "english": "Basílica de la Sagrada Família",
+  "place": "西班牙 · 巴塞罗那",
+  "author": "Antoni Gaudí · Junta Constructora",
+  "about": "从诞生立面的海龟柱础走向中央的树状石柱，再抬头看十字交叉部的星形采光井。八座钟塔环抱六座中央塔，十二角星、四福音象征与四臂十字架各有近景。",
+  "sizing": "以 2026 年 9 月工程通报为时间点，保留已立起的 14 座塔。十字架高 17 米、横跨 13.5 米，最高点距中殿地面 172.5 米。圣母塔高 138 米，四福音塔高 135 米。场地按室内外高差约 2.3 米放样，故整件含底板高 174.8 米。中殿开间 7.5 米，侧廊、中殿、交叉部和后殿拱顶按 30、45、60、75 米定位。主塔石梯连接 85 和 143.5 米两座平台。",
+  "limits": "按图册与多角度照片重建，广场和街区边缘按简化平地处理。塔位、彩窗拼片、人物雕像、刻字、校舍、施工区域与局部接缝含推算。主塔石梯暂按七圈 336 级放样。未建四座未来的荣耀面钟塔、跨街阶梯、升天小堂蓝顶、地下空间与临时塔吊。另有室内补光用于渲染复核。",
+  "aliases": [
+    "Sagrada Familia",
+    "Sagrada Família",
+    "圣家族大教堂",
+    "圣家族教堂",
+    "圣家大教堂",
+    "神圣家族大教堂",
+    "高迪",
+    "安东尼·高迪",
+    "Gaudi",
+    "Barcelona",
+    "西班牙",
+    "巴塞罗那",
+    "圣家堂诞生立面",
+    "Temple Expiatori de la Sagrada Família"
+  ],
+  "parts": [
+    "christ-panel-stack",
+    "horizontal-cross-arm",
+    "marian-panel-stack",
+    "twelve-point-star",
+    "gospel-panel-stack",
+    "hyperboloid-wings-and-book",
+    "bell-tower",
+    "bone-colonnette",
+    "twist-12",
+    "vault-branches",
+    "light-crossing",
+    "fifty-lamps",
+    "seven-turn-stair",
+    "sacristy-conoids",
+    "school-conoid",
+    "street-flight"
+  ],
+  "sources": [
+    [
+      "Sagrada Família · 2026 年 9 月工程进度",
+      "https://sagradafamilia.org/en/detalle/-/asset_publisher/7JWibz9G2KUY/content/la-sagrada-familia-avanca-en-la-darrera-fase-de-construccio-del-temple-projectat-per-antoni-gaudi"
+    ],
+    [
+      "Sagrada Família · 钟塔、灯塔及圣器室",
+      "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_10_20260227_digital_AF.pdf/b2061581-3ab8-b179-44b6-7825004f4162"
+    ],
+    [
+      "Sagrada Família · 中殿平面与拱顶",
+      "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_09_20260227_digital_AF.pdf/96d648e4-1172-58bd-fa7b-886ebb516b36"
+    ],
+    [
+      "Sagrada Família · 诞生立面",
+      "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_06_20260227_digital_AF.pdf/df0f7f01-0ebc-3bae-02a2-2e591e41a2ed"
+    ],
+    [
+      "Sagrada Família · 受难立面",
+      "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_07_20260227_digital_AF.pdf/e90939fd-d839-84dd-e6fb-d978903421f6"
+    ],
+    [
+      "Sagrada Família · 荣耀立面",
+      "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_08_20260227_digital_AF.pdf/5b1ae4de-8917-2c03-b419-9d28450194c7"
+    ],
+    [
+      "Sagrada Família · 主塔施工剖面",
+      "https://blog.sagradafamilia.org/en/phases-construction-jesus-tower/"
+    ],
+    [
+      "Sagrada Família · 143.5 米平台与石梯",
+      "https://sagradafamilia.org/en/-/la-torre-de-jesus-continua-avancant"
+    ],
+    [
+      "Sagrada Família · 十字架吊装和铭文",
+      "https://sagradafamilia.org/en/-/una-creu-que-arriba-al-cel-de-barcelona"
+    ],
+    [
+      "Sagrada Família · 圣母塔冠与星体",
+      "https://sagradafamilia.org/en/-/ultim-pas-abans-de-culminar-la-torre-de-la-mare-de-deu"
+    ],
+    [
+      "Sagrada Família · 四福音塔",
+      "https://sagradafamilia.org/en/detalle/-/asset_publisher/7JWibz9G2KUY/content/culminen-les-torres-dels-evangelistes-mateu-i-joan"
+    ],
+    [
+      "Sagrada Família · 象征物与九米翼面",
+      "https://sagradafamilia.org/en/-/la-sagrada-familia-comenca-a-col-locar-les-peces-que-culminaran-les-torres-dels-evangelistes-lluc-i-marc"
+    ],
+    [
+      "Sagrada Família · 石柱几何",
+      "https://blog.sagradafamilia.org/en/columns-sagrada-familia-geometry-mechanics-materials-stone-forest/"
+    ],
+    [
+      "Sagrada Família · 彩窗分区",
+      "https://blog.sagradafamilia.org/en/stained-glass-light-colour-creation/"
+    ],
+    [
+      "Sagrada Família · 祭坛华盖",
+      "https://blog.sagradafamilia.org/en/significat-baldaqui/"
+    ],
+    [
+      "Sagrada Família · 圣母升天小堂雕塑",
+      "https://blog.sagradafamilia.org/en/how-are-the-sculptures-for-the-chapel-pf-the-assumption-being-made-and-symbology/"
+    ],
+    [
+      "Sagrada Família · 玫瑰回廊",
+      "https://blog.sagradafamilia.org/en/discovering-portal-of-the-rosary/"
+    ],
+    [
+      "Granits Barbany · 西侧四座钟塔与过桥",
+      "https://www.granitsbarbany.com/en/the-facade-of-the-passion-history-and-symbolism-of-the-most-terrifying-facade-of-the-sagrada-familia/"
+    ],
+    [
+      "El Nacional · 塔群高度和建造顺序",
+      "https://www.elnacional.cat/ca/barcelona/18-torres-sagrada-familia-les-fetes-pendents_678308_102.html"
+    ],
+    [
+      "Marius Comper · 中殿与地面高程差",
+      "https://mariuscomper.uk/sagrada-familia-montjuic/en/"
+    ],
+    [
+      "Gaudí · 校舍平剖面，第 83 页",
+      "https://www.almendron.com/blog/wp-content/images/2014/07/CatalogoGaudi.pdf#page=83"
+    ],
+    [
+      "Google Arts & Culture · 校舍曲面",
+      "https://artsandculture.google.com/asset/conoid-roof-of-the-sagrada-fam%C3%ADlia-school-antoni-gaud%C3%AD-i-cornet/ywFReZ11KXH3zg"
+    ],
+    [
+      "Wikimedia Commons · 规划示意与方位",
+      "https://commons.wikimedia.org/wiki/File%3ASagrada_Familia_Color_Diagram.svg"
+    ],
+    [
+      "Wikimedia Commons · 2026 年诞生面实拍",
+      "https://commons.wikimedia.org/wiki/File%3AView_of_Sagrada_Familia_2026.jpg"
+    ],
+    [
+      "Wikimedia Commons · 2026 年受难面实拍",
+      "https://commons.wikimedia.org/wiki/File%3ASagrada_Fam%C3%ADlia_exterior_Barcelona_2026.jpg"
+    ],
+    [
+      "Wikimedia Commons · 东入口与台阶",
+      "https://commons.wikimedia.org/wiki/File%3ASagrada_Fam%C3%ADlia._Fa%C3%A7ana_del_Naixement_%28cropped%29.jpg"
+    ],
+    [
+      "Wikimedia Commons · 普罗旺斯街侧后殿",
+      "https://commons.wikimedia.org/wiki/File:142_Bas%C3%ADlica_de_la_Sagrada_Fam%C3%ADlia_(Barcelona),_fa%C3%A7ana_nord,_absis,_c._Proven%C3%A7a.jpg"
+    ],
+    [
+      "Wikimedia Commons · 中殿天窗",
+      "https://commons.wikimedia.org/wiki/File%3ACeiling_of_the_nave_-_Interior_of_Sagrada_Fam%C3%ADlia_-_Barcelona_2014.JPG"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "诞生面全景",
+      "eye": [
+        103,
+        -230,
+        87.9
+      ],
+      "at": [
+        -2,
+        0,
+        84
+      ],
+      "lens": 30.25,
+      "frame": [
+        1216,
+        1104
+      ]
+    },
+    "east": {
+      "label": "诞生立面",
+      "eye": [
+        -5.889,
+        -154.812,
+        1.635
+      ],
+      "at": [
+        -4.068,
+        -0.005,
+        50.654
+      ],
+      "lens": 36.971,
+      "frame": [
+        1008,
+        1344
+      ],
+      "roll": 0.832
+    },
+    "west": {
+      "label": "受难立面",
+      "eye": [
+        49.704,
+        120.036,
+        1.63
+      ],
+      "at": [
+        2.186,
+        0.003,
+        85.797
+      ],
+      "lens": 51.104,
+      "frame": [
+        1008,
+        1344
+      ],
+      "roll": 1.607
+    },
+    "nave": {
+      "label": "中殿",
+      "eye": [
+        -45.22,
+        0,
+        3.92
+      ],
+      "at": [
+        15.46,
+        0,
+        19.031
+      ],
+      "lens": 21,
+      "frame": [
+        1016,
+        1240
+      ]
+    },
+    "crux": {
+      "label": "十字架",
+      "eye": [
+        -28,
+        -17,
+        159.3
+      ],
+      "at": [
+        0,
+        0,
+        165.9
+      ],
+      "lens": 52,
+      "frame": [
+        1120,
+        1110
+      ]
+    },
+    "hero2": {
+      "label": "受难面全景",
+      "eye": [
+        -112,
+        198,
+        85.3
+      ],
+      "at": [
+        -2,
+        0,
+        65.3
+      ],
+      "lens": 30.32,
+      "frame": [
+        1208,
+        1098
+      ]
+    },
+    "hero3": {
+      "label": "中殿外观",
+      "eye": [
+        -109,
+        -192,
+        78.3
+      ],
+      "at": [
+        -1,
+        0,
+        67.3
+      ],
+      "lens": 29.53,
+      "frame": [
+        1280,
+        1152
+      ]
+    },
+    "district": {
+      "label": "街区鸟瞰",
+      "eye": [
+        -152,
+        -147,
+        251.3
+      ],
+      "at": [
+        -3,
+        0,
+        60.181
+      ],
+      "lens": 31.7,
+      "frame": [
+        1120,
+        1056
+      ]
+    },
+    "gradePlan": {
+      "label": "俯视总平面",
+      "eye": [
+        -8.363,
+        -0.01,
+        295.3
+      ],
+      "at": [
+        -3,
+        0,
+        2.3
+      ],
+      "lens": 59,
+      "frame": [
+        1152,
+        1024
+      ]
+    },
+    "entrySteps": {
+      "label": "诞生面台阶",
+      "eye": [
+        -12,
+        -74,
+        9.3
+      ],
+      "at": [
+        0,
+        -42,
+        4.32
+      ],
+      "lens": 31,
+      "frame": [
+        991,
+        722
+      ]
+    },
+    "charity": {
+      "label": "诞生三门",
+      "eye": [
+        -2.53,
+        -75.27,
+        2.516
+      ],
+      "at": [
+        -0.42,
+        -35.3,
+        16.816
+      ],
+      "lens": 30,
+      "frame": [
+        1086,
+        1078
+      ]
+    },
+    "seaTurtle": {
+      "label": "海龟柱础",
+      "eye": [
+        -8.144,
+        -45.712,
+        3.149
+      ],
+      "at": [
+        -7.532,
+        -42.608,
+        2.918
+      ],
+      "lens": 42,
+      "frame": [
+        1069,
+        825
+      ]
+    },
+    "palm": {
+      "label": "螺旋柱",
+      "eye": [
+        5.221,
+        -49,
+        8.463
+      ],
+      "at": [
+        7.39,
+        -42.737,
+        10.43
+      ],
+      "lens": 18,
+      "frame": [
+        816,
+        1072
+      ]
+    },
+    "holyFamily": {
+      "label": "圣家群像",
+      "eye": [
+        -0.77,
+        -43,
+        9.79
+      ],
+      "at": [
+        0,
+        -38.454,
+        10.21
+      ],
+      "lens": 38,
+      "frame": [
+        942,
+        922
+      ]
+    },
+    "treeOfLife": {
+      "label": "生命树",
+      "eye": [
+        -4.112,
+        -55,
+        51.574
+      ],
+      "at": [
+        0,
+        -38,
+        56.637
+      ],
+      "lens": 31,
+      "frame": [
+        920,
+        1072
+      ]
+    },
+    "angelBell": {
+      "label": "使徒像",
+      "eye": [
+        -9.7,
+        -48,
+        36.861
+      ],
+      "at": [
+        -7.15,
+        -38,
+        38.545
+      ],
+      "lens": 42,
+      "frame": [
+        847,
+        1020
+      ]
+    },
+    "bishop": {
+      "label": "诞生面塔冠",
+      "eye": [
+        -11,
+        -53,
+        101.3
+      ],
+      "at": [
+        -7.15,
+        -34,
+        98.3
+      ],
+      "lens": 35,
+      "frame": [
+        809,
+        1050
+      ]
+    },
+    "vents": {
+      "label": "声窗石板",
+      "eye": [
+        -4.4,
+        -41,
+        71.2
+      ],
+      "at": [
+        -6.7,
+        -36,
+        70.96
+      ],
+      "lens": 44,
+      "frame": [
+        1040,
+        875
+      ]
+    },
+    "sardenya": {
+      "label": "受难门廊",
+      "eye": [
+        -0.926,
+        71.923,
+        0.723
+      ],
+      "at": [
+        1.229,
+        43,
+        20.814
+      ],
+      "lens": 30.688,
+      "frame": [
+        960,
+        966
+      ],
+      "roll": 0.432
+    },
+    "stations": {
+      "label": "受难群像",
+      "eye": [
+        1.566,
+        56.46,
+        15.636
+      ],
+      "at": [
+        0.426,
+        40.141,
+        16.873
+      ],
+      "lens": 24.38,
+      "frame": [
+        966,
+        1004
+      ]
+    },
+    "crucifix": {
+      "label": "十字苦像",
+      "eye": [
+        -0.261,
+        48.36,
+        22.132
+      ],
+      "at": [
+        0,
+        40,
+        21.661
+      ],
+      "lens": 33,
+      "frame": [
+        955,
+        905
+      ]
+    },
+    "holyCross": {
+      "label": "受难面十字架",
+      "eye": [
+        -7.52,
+        60,
+        50.181
+      ],
+      "at": [
+        0,
+        44,
+        48.014
+      ],
+      "lens": 33,
+      "frame": [
+        876,
+        999
+      ]
+    },
+    "lanterns": {
+      "label": "六塔群",
+      "eye": [
+        -43,
+        -115,
+        76.3
+      ],
+      "at": [
+        2,
+        0,
+        112.3
+      ],
+      "lens": 39,
+      "frame": [
+        1100,
+        1000
+      ]
+    },
+    "ashlar": {
+      "label": "石材三角窗",
+      "eye": [
+        -8,
+        -25,
+        118.3
+      ],
+      "at": [
+        -2,
+        -6.5,
+        118.3
+      ],
+      "lens": 44,
+      "frame": [
+        900,
+        770
+      ]
+    },
+    "bridge": {
+      "label": "天桥",
+      "eye": [
+        -17,
+        -3,
+        96.3
+      ],
+      "at": [
+        -7.6,
+        -7.6,
+        87.3
+      ],
+      "lens": 28,
+      "frame": [
+        940,
+        780
+      ]
+    },
+    "landing": {
+      "label": "主塔石阶",
+      "eye": [
+        -6.693,
+        -1.066,
+        88.931
+      ],
+      "at": [
+        -1.167,
+        -1.552,
+        92.033
+      ],
+      "lens": 19,
+      "frame": [
+        985,
+        1068
+      ]
+    },
+    "core": {
+      "label": "塔内螺旋",
+      "eye": [
+        2.246,
+        -4.311,
+        89.2
+      ],
+      "at": [
+        1.004,
+        -0.144,
+        107.128
+      ],
+      "lens": 18,
+      "frame": [
+        972,
+        1178
+      ]
+    },
+    "treads": {
+      "label": "踏步细部",
+      "eye": [
+        -2.516,
+        -0.262,
+        89.121
+      ],
+      "at": [
+        -1.528,
+        -2.334,
+        88.716
+      ],
+      "lens": 19,
+      "frame": [
+        1014,
+        818
+      ]
+    },
+    "star": {
+      "label": "十二角星",
+      "eye": [
+        36.7,
+        8,
+        133.3
+      ],
+      "at": [
+        22.5,
+        0,
+        136.54
+      ],
+      "lens": 51,
+      "frame": [
+        1000,
+        825
+      ]
+    },
+    "lion": {
+      "label": "马可与狮",
+      "eye": [
+        25.3921,
+        19.7353,
+        130.07
+      ],
+      "at": [
+        11.25,
+        11.25,
+        130.73
+      ],
+      "lens": 39,
+      "frame": [
+        965,
+        910
+      ]
+    },
+    "eagle": {
+      "label": "约翰与鹰",
+      "eye": [
+        -25.3921,
+        -19.7353,
+        130.07
+      ],
+      "at": [
+        -11.25,
+        -11.25,
+        130.73
+      ],
+      "lens": 39,
+      "frame": [
+        965,
+        910
+      ]
+    },
+    "ox": {
+      "label": "路加与牛",
+      "eye": [
+        19.7353,
+        -25.3921,
+        130.07
+      ],
+      "at": [
+        11.25,
+        -11.25,
+        130.73
+      ],
+      "lens": 39,
+      "frame": [
+        965,
+        910
+      ]
+    },
+    "angel": {
+      "label": "马太与天使",
+      "eye": [
+        -19.7353,
+        25.3921,
+        130.07
+      ],
+      "at": [
+        -11.25,
+        11.25,
+        130.73
+      ],
+      "lens": 39,
+      "frame": [
+        965,
+        910
+      ]
+    },
+    "canopy": {
+      "label": "交叉部穹顶",
+      "eye": [
+        -3.516,
+        -0.001,
+        9
+      ],
+      "at": [
+        -0.36,
+        0,
+        61.3
+      ],
+      "lens": 19,
+      "frame": [
+        1000,
+        1018
+      ]
+    },
+    "choir": {
+      "label": "唱诗席",
+      "eye": [
+        -30.5,
+        -11,
+        16.98
+      ],
+      "at": [
+        -13.8,
+        7,
+        17.3
+      ],
+      "lens": 26,
+      "frame": [
+        1120,
+        836
+      ]
+    },
+    "ceiling": {
+      "label": "中殿星形天窗",
+      "eye": [
+        -30,
+        -0.0404,
+        3.97
+      ],
+      "at": [
+        -30,
+        0,
+        47.3
+      ],
+      "lens": 37.1,
+      "frame": [
+        1256,
+        817
+      ]
+    },
+    "stained": {
+      "label": "受难面花窗",
+      "eye": [
+        -33.75,
+        9,
+        8.82
+      ],
+      "at": [
+        -33.75,
+        22.61,
+        14.3
+      ],
+      "lens": 18,
+      "frame": [
+        914,
+        1050
+      ]
+    },
+    "insideMarina": {
+      "label": "诞生面内廊",
+      "eye": [
+        0.4,
+        -6.623,
+        4.16
+      ],
+      "at": [
+        0,
+        -29.612,
+        17.952
+      ],
+      "lens": 19,
+      "frame": [
+        928,
+        1127
+      ]
+    },
+    "well": {
+      "label": "主祭坛",
+      "eye": [
+        3.551,
+        0,
+        3.92
+      ],
+      "at": [
+        21.5,
+        0,
+        11.017
+      ],
+      "lens": 23,
+      "frame": [
+        1120,
+        907
+      ]
+    },
+    "dais": {
+      "label": "七边华盖",
+      "eye": [
+        8.67,
+        4.8,
+        7.13
+      ],
+      "at": [
+        15.8,
+        0,
+        8.735
+      ],
+      "lens": 31,
+      "frame": [
+        1028,
+        973
+      ]
+    },
+    "organ": {
+      "label": "管风琴",
+      "eye": [
+        23.338,
+        -0.1,
+        6.01
+      ],
+      "at": [
+        28.201,
+        -3.451,
+        8.525
+      ],
+      "lens": 29,
+      "frame": [
+        911,
+        1220
+      ]
+    },
+    "glory": {
+      "label": "后殿金顶",
+      "eye": [
+        20.72,
+        0,
+        10.12
+      ],
+      "at": [
+        23.5,
+        0,
+        73.3
+      ],
+      "lens": 53,
+      "frame": [
+        885,
+        885
+      ]
+    },
+    "chair": {
+      "label": "木作长椅",
+      "eye": [
+        -31.098,
+        -0.28,
+        3.72
+      ],
+      "at": [
+        -28.331,
+        -3.018,
+        3.018
+      ],
+      "lens": 36,
+      "frame": [
+        1024,
+        812
+      ]
+    },
+    "rose": {
+      "label": "玫瑰窗",
+      "eye": [
+        -34.78,
+        -32,
+        21.78
+      ],
+      "at": [
+        -33.75,
+        -23.2,
+        21.83
+      ],
+      "lens": 45,
+      "frame": [
+        924,
+        805
+      ]
+    },
+    "mallorca": {
+      "label": "荣耀立面",
+      "eye": [
+        -80,
+        1,
+        2.09
+      ],
+      "at": [
+        -53.821,
+        -2.422,
+        20.442
+      ],
+      "lens": 25,
+      "frame": [
+        1040,
+        980
+      ]
+    },
+    "sacraments": {
+      "label": "荣耀面铜门",
+      "eye": [
+        -31.337,
+        0.76,
+        5.173
+      ],
+      "at": [
+        -54,
+        0,
+        6.1
+      ],
+      "lens": 18.5,
+      "frame": [
+        1066,
+        685
+      ]
+    },
+    "eucharist": {
+      "label": "圣体门",
+      "eye": [
+        -47.15,
+        -0.5,
+        4.222
+      ],
+      "at": [
+        -52,
+        0,
+        4.505
+      ],
+      "lens": 32,
+      "frame": [
+        955,
+        869
+      ]
+    },
+    "provence": {
+      "label": "普罗旺斯街",
+      "eye": [
+        70.99,
+        5.194,
+        1.681
+      ],
+      "at": [
+        38,
+        3.47,
+        38.88
+      ],
+      "lens": 28.421,
+      "frame": [
+        1152,
+        864
+      ],
+      "roll": 3.285
+    },
+    "sacristy": {
+      "label": "西圣器室",
+      "eye": [
+        33.8,
+        69.82,
+        9.76
+      ],
+      "at": [
+        42.016,
+        29.565,
+        21.463
+      ],
+      "lens": 27.83,
+      "frame": [
+        956,
+        1132
+      ]
+    },
+    "balustrade": {
+      "label": "升天小堂看台",
+      "eye": [
+        64,
+        -3.976,
+        6.743
+      ],
+      "at": [
+        53.699,
+        0,
+        7.085
+      ],
+      "lens": 24,
+      "frame": [
+        954,
+        714
+      ]
+    },
+    "cloister": {
+      "label": "玫瑰回廊",
+      "eye": [
+        -30.66,
+        -49.33,
+        4.642
+      ],
+      "at": [
+        -30.15,
+        -39,
+        7.289
+      ],
+      "lens": 29,
+      "frame": [
+        1024,
+        862
+      ]
+    },
+    "school": {
+      "label": "高迪校舍",
+      "eye": [
+        -37.194,
+        74.6,
+        5.836
+      ],
+      "at": [
+        -35.146,
+        54.922,
+        2.4
+      ],
+      "lens": 21.3,
+      "frame": [
+        1039,
+        745
+      ]
+    }
+  },
+  "sun": [
+    -0.53,
+    -0.87,
+    0.969
+  ],
+  "city": true,
+  "reviewLights": [
+    [
+      [
+        -23,
+        0,
+        26.3
+      ],
+      [
+        -24,
+        0,
+        3.3
+      ],
+      6,
+      3420,
+      [
+        1,
+        0.88,
+        0.76
+      ]
+    ],
+    [
+      [
+        6,
+        0,
+        31.3
+      ],
+      [
+        7,
+        0,
+        5.3
+      ],
+      6,
+      3420,
+      [
+        1,
+        0.92,
+        0.88
+      ]
+    ],
+    [
+      [
+        17,
+        0,
+        11.8
+      ],
+      [
+        16,
+        0,
+        4.3
+      ],
+      2,
+      420,
+      [
+        1,
+        0.78,
+        0.5
+      ]
+    ],
+    [
+      [
+        23,
+        0,
+        45.3
+      ],
+      [
+        23,
+        0,
+        20.3
+      ],
+      4,
+      4860,
+      [
+        1,
+        0.741,
+        0.31
+      ]
+    ],
+    [
+      [
+        0,
+        16.8,
+        29.3
+      ],
+      [
+        0,
+        30,
+        34.3
+      ],
+      4,
+      1620,
+      [
+        0.97,
+        0.949,
+        0.912
+      ]
+    ],
+    [
+      [
+        0,
+        -16.8,
+        29.3
+      ],
+      [
+        0,
+        -30,
+        34.3
+      ],
+      4,
+      1620,
+      [
+        0.97,
+        0.949,
+        0.912
+      ]
+    ],
+    [
+      [
+        -41.3,
+        0,
+        9
+      ],
+      [
+        -52,
+        0,
+        4.4
+      ],
+      2,
+      1027,
+      [
+        0.97,
+        0.937,
+        0.89
+      ]
+    ],
+    [
+      [
+        5.771,
+        53.724,
+        23.3
+      ],
+      [
+        0,
+        36,
+        13.3
+      ],
+      6,
+      1570,
+      [
+        1,
+        0.93,
+        0.86
+      ]
+    ],
+    [
+      [
+        -1.854,
+        -48.7,
+        16.921
+      ],
+      [
+        0,
+        -37.873,
+        12.3
+      ],
+      3.6,
+      598,
+      [
+        1,
+        0.862,
+        0.68
+      ]
+    ],
+    [
+      [
+        1.304,
+        -5.61,
+        95.3
+      ],
+      [
+        0.284,
+        -3.37,
+        90.3
+      ],
+      3.1,
+      1228,
+      [
+        1,
+        0.96,
+        0.896
+      ]
+    ],
+    [
+      [
+        -5.792,
+        0,
+        91.71
+      ],
+      [
+        -2.614,
+        0,
+        88.3
+      ],
+      2.522,
+      731,
+      [
+        1,
+        0.793,
+        0.607
+      ]
+    ],
+    [
+      [
+        3.674,
+        2.003,
+        138.3
+      ],
+      [
+        3.8,
+        1,
+        134.3
+      ],
+      1.166,
+      621,
+      [
+        1,
+        0.88,
+        0.795
+      ]
+    ]
+  ],
+  "visitor": [
+    1.6,
+    -56.7,
+    0.04
+  ],
+  "control": {
+    "size": [
+      124,
+      174.8,
+      144
+    ],
+    "tolerance": 0.004,
+    "counts": {
+      "christ-panel-stack": 12,
+      "marian-panel-stack": 14,
+      "horizontal-cross-arm": 4,
+      "bridge-doorways": 4,
+      "gospel-panel-stack": 32,
+      "winged": 4,
+      "hyperboloid-wings-and-book": 4,
+      "bishop-insignia": 8,
+      "bell-tower": 8,
+      "nativity-rib": 48,
+      "passion-rib": 56,
+      "inclined-pier": 6,
+      "bone-colonnette": 18,
+      "apostle-statue": 8,
+      "helical-stair": 8,
+      "seven-turn-stair": 1,
+      "twist-6": 24,
+      "twist-8": 24,
+      "twist-10": 8,
+      "twist-12": 4,
+      "vault-branches": 60,
+      "light-crossing": 24,
+      "oak-pew": 122,
+      "organ-case": 2,
+      "inside-leaf": 7,
+      "beatitude": 8,
+      "nave-gable": 10,
+      "fruit-gable": 10,
+      "apse-tracery": 21,
+      "apse-buttress": 8,
+      "radiating-chapel": 7,
+      "sacristy-conoids": 12,
+      "street-flight": 2
+    },
+    "meshSizes": {
+      "temple-datum": [
+        100.353,
+        0.53,
+        69.778
+      ],
+      "horizontal-cross-arm": [
+        13.5,
+        4.71875,
+        13.5
+      ],
+      "christ-panel-stack": [
+        19.15562,
+        58.5,
+        19.15562
+      ],
+      "twelve-point-star": [
+        6.7082,
+        7.5,
+        6.37988
+      ],
+      "glory-cross": [
+        4.25,
+        7.5,
+        0.856
+      ],
+      "porphyry-altar": [
+        1.191,
+        1.042,
+        2.72
+      ],
+      "sacristy-foot": [
+        18.55,
+        6.415,
+        18.55
+      ]
+    }
+  },
+  "draco": true,
+  "dense": true
+}

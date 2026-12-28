@@ -445,6 +445,7 @@
 }
 @container studio (max-width: 600px) {
   .model-workspace .workspace-canvas { height: clamp(320px, 47svh, 410px); min-height: 0; }
+  .model-workspace .workspace-canvas:has(.building-shots),
   .model-workspace .workspace-canvas:has([aria-label="航天模型观察位置"]),
   .model-workspace .workspace-canvas:has([data-model="christmas-tree-5m"]) {
     height: clamp(468px, 66svh, 600px);
