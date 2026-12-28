@@ -8,7 +8,7 @@ import { readRoute } from '../data/navigation'
 import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById } from '../data/model-library'
 import { buildings, envelope, study } from './specs'
 import { batchBuilding } from './Building'
-import { theatrePool } from './LakeReflection'
+import { poolMirror } from './LakeReflection'
 import { frameShot } from './framing'
 import published from './published.json'
 
@@ -50,13 +50,14 @@ test('the theatre reflection follows both water meshes without changing the shar
   const shell = new BoxGeometry(1,.01,3).translate(2,7.4,0)
   const roof = new BoxGeometry(1,.01,5).translate(-2,7.4,1)
   const first = new MeshStandardMaterial(), second = new MeshStandardMaterial()
+  const names = ['Arc.lake-water', 'Arc.gallery-water']
   first.name = 'Arc.lake-water'
   second.name = 'Arc.gallery-water'
   root.add(new Mesh(shell, first))
-  assert.equal(theatrePool(root,7.4), undefined)
+  assert.equal(poolMirror(root,7.4,names), undefined)
   root.add(new Mesh(roof, second))
   const before = new Box3().setFromObject(root)
-  const mirror = theatrePool(root,7.4)
+  const mirror = poolMirror(root,7.4,names)
   assert.ok(mirror)
   const copy = new Box3().setFromObject(mirror)
   assert.ok(copy.getSize(new Vector3()).distanceTo(before.getSize(new Vector3())) < .0001)
@@ -69,6 +70,35 @@ test('the theatre reflection follows both water meshes without changing the shar
   roof.dispose()
   first.dispose()
   second.dispose()
+})
+
+test('the Taj channel reflects only its own surface, keeping the raised tank separate', () => {
+  const pool = study('taj-mahal').reflectingPool
+  assert.ok(pool)
+  const root = new Group()
+  const basin = new MeshStandardMaterial(), channel = new MeshStandardMaterial()
+  basin.name = 'Arc.edge-water'
+  channel.name = 'Arc.charbagh-water.001'
+  const tank = new BoxGeometry(17, .02, 17).translate(0, 7.797, 204.1)
+  root.add(new Mesh(tank, basin))
+  assert.equal(poolMirror(root, pool.level, pool.materials), undefined)
+  const rill = new BoxGeometry(5.088, .004, 128.331).translate(0, 7.076, 127.9345)
+  const source = new Mesh(rill, channel)
+  root.add(source)
+  const before = new Box3().setFromObject(source)
+  const mirror = poolMirror(root, pool.level, pool.materials)
+  assert.ok(mirror)
+  const bounds = new Box3().setFromObject(mirror)
+  assert.ok(bounds.getSize(new Vector3()).distanceTo(before.getSize(new Vector3())) < .0001)
+  assert.ok(Math.abs(mirror.position.y - 7.085) < .0001)
+  assert.ok(new Box3().setFromObject(source).equals(before))
+  assert.notEqual(mirror.geometry.attributes.position.array, rill.attributes.position.array)
+  mirror.geometry.dispose()
+  mirror.dispose()
+  tank.dispose()
+  rill.dispose()
+  basin.dispose()
+  channel.dispose()
 })
 
 test('distant cladding resolves at millimetre depth while close-ups keep their near plane', () => {

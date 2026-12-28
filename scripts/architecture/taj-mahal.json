@@ -1,0 +1,805 @@
+{
+  "name": "泰姬陵",
+  "english": "Taj Mahal",
+  "city": false,
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "visitor": [
+    5.83,
+    -36.637,
+    14.3
+  ],
+  "sun": [
+    -0.7,
+    -0.63,
+    0.91
+  ],
+  "shots": {
+    "hero": {
+      "label": "泰姬陵",
+      "eye": [
+        0,
+        -202.4,
+        20.8
+      ],
+      "at": [
+        0,
+        -7.3,
+        40.063
+      ],
+      "lens": 48.998,
+      "frame": [
+        1180,
+        911
+      ]
+    },
+    "axis": {
+      "label": "花园正立面",
+      "eye": [
+        -1.006,
+        -191.585,
+        9.792
+      ],
+      "at": [
+        0.029,
+        -0.001,
+        43.218
+      ],
+      "lens": 42.8488,
+      "roll": -0.006,
+      "frame": [
+        1177,
+        715
+      ]
+    },
+    "garden": {
+      "label": "中池与柏树",
+      "eye": [
+        13.635,
+        -207.86,
+        9.45
+      ],
+      "at": [
+        0,
+        -12.33,
+        37.726
+      ],
+      "lens": 41.46,
+      "frame": [
+        1145,
+        812
+      ]
+    },
+    "park": {
+      "label": "草坪斜望",
+      "eye": [
+        55.325,
+        -193.69,
+        9.042
+      ],
+      "at": [
+        -5.002,
+        0.004,
+        38.474
+      ],
+      "lens": 48.57,
+      "roll": 0.2135,
+      "frame": [
+        1050,
+        699
+      ]
+    },
+    "slope": {
+      "label": "台阶仰视",
+      "eye": [
+        -34.883,
+        -129.013,
+        7.504
+      ],
+      "at": [
+        17.478,
+        0.092,
+        32.903
+      ],
+      "lens": 34.9926,
+      "roll": -2.3058,
+      "frame": [
+        1177,
+        883
+      ]
+    },
+    "east": {
+      "label": "东院仰视",
+      "eye": [
+        73.96,
+        17.31,
+        10.49
+      ],
+      "at": [
+        25.01,
+        1.24,
+        35.27
+      ],
+      "lens": 25.1,
+      "frame": [
+        1024,
+        889
+      ]
+    },
+    "river": {
+      "label": "亚穆纳河对岸",
+      "eye": [
+        -9.001,
+        372.614,
+        1.776
+      ],
+      "at": [
+        -0.046,
+        0.003,
+        44.498
+      ],
+      "lens": 104.6792,
+      "roll": -0.1278,
+      "frame": [
+        1392,
+        943
+      ]
+    },
+    "yard": {
+      "label": "西院与宣礼塔",
+      "eye": [
+        -72.343,
+        -20.718,
+        10.86
+      ],
+      "at": [
+        -39,
+        -43.25,
+        32.5
+      ],
+      "lens": 23.485,
+      "frame": [
+        924,
+        1122
+      ]
+    },
+    "high": {
+      "label": "四角小亭",
+      "eye": [
+        -36,
+        -67,
+        49
+      ],
+      "at": [
+        -15,
+        -14,
+        44.21
+      ],
+      "lens": 58.899,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "gold": {
+      "label": "铜月牙",
+      "eye": [
+        -14,
+        -32,
+        85
+      ],
+      "at": [
+        0,
+        0,
+        76.93
+      ],
+      "lens": 76,
+      "frame": [
+        987,
+        974
+      ]
+    },
+    "finial": {
+      "label": "重瓣莲座",
+      "eye": [
+        6,
+        -23.4,
+        80.8
+      ],
+      "at": [
+        0,
+        0,
+        72.3
+      ],
+      "lens": 67,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "lotus": {
+      "label": "主穹顶",
+      "eye": [
+        5,
+        -69,
+        59
+      ],
+      "at": [
+        0,
+        0,
+        59.5
+      ],
+      "lens": 45,
+      "frame": [
+        996,
+        936
+      ]
+    },
+    "drum": {
+      "label": "束腰嵌饰",
+      "eye": [
+        1,
+        -24,
+        48
+      ],
+      "at": [
+        0,
+        -13,
+        46.54
+      ],
+      "lens": 49,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "lookout": {
+      "label": "宣礼塔顶",
+      "eye": [
+        54,
+        -58,
+        51
+      ],
+      "at": [
+        47,
+        -47,
+        51.99
+      ],
+      "lens": 37,
+      "frame": [
+        917,
+        937
+      ]
+    },
+    "gallery": {
+      "label": "环廊牛腿",
+      "eye": [
+        44.3,
+        -53,
+        24
+      ],
+      "at": [
+        47,
+        -49.7,
+        24.91
+      ],
+      "lens": 46,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "recess": {
+      "label": "正门凹龛",
+      "eye": [
+        3.82,
+        -53,
+        15.96
+      ],
+      "at": [
+        0,
+        -26.32,
+        27
+      ],
+      "lens": 27,
+      "frame": [
+        980,
+        1127
+      ]
+    },
+    "inlay": {
+      "label": "卷枝镶嵌",
+      "eye": [
+        5.58,
+        -33.8,
+        32.5
+      ],
+      "at": [
+        4.371,
+        -28.891,
+        32.898
+      ],
+      "lens": 46,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "jalis": {
+      "label": "透雕花窗",
+      "eye": [
+        -2.194,
+        -26.36,
+        16.83
+      ],
+      "at": [
+        0.01,
+        -22.47,
+        18.633
+      ],
+      "lens": 28,
+      "frame": [
+        900,
+        1070
+      ]
+    },
+    "frieze": {
+      "label": "浮雕墙裙",
+      "eye": [
+        -8.822,
+        -32.141,
+        16.37
+      ],
+      "at": [
+        -9,
+        -28.897,
+        16.32
+      ],
+      "lens": 41,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "wings": {
+      "label": "双层拱廊",
+      "eye": [
+        9,
+        -48,
+        17
+      ],
+      "at": [
+        16.4,
+        -27,
+        25.53
+      ],
+      "lens": 29,
+      "frame": [
+        960,
+        964
+      ]
+    },
+    "chamfer": {
+      "label": "切角立面",
+      "eye": [
+        39,
+        -40,
+        19
+      ],
+      "at": [
+        25,
+        -25,
+        26.7
+      ],
+      "lens": 28,
+      "frame": [
+        916,
+        1012
+      ]
+    },
+    "balcony": {
+      "label": "塔冠与柱身",
+      "eye": [
+        27,
+        -51,
+        26
+      ],
+      "at": [
+        14,
+        -27.7,
+        35.82
+      ],
+      "lens": 36,
+      "frame": [
+        1110,
+        991
+      ]
+    },
+    "roofs": {
+      "label": "四亭环顶",
+      "eye": [
+        -56,
+        -82,
+        99
+      ],
+      "at": [
+        0,
+        0,
+        42
+      ],
+      "lens": 41,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "plan": {
+      "label": "陵台俯瞰",
+      "eye": [
+        0,
+        -0.34,
+        191.1
+      ],
+      "at": [
+        0,
+        0,
+        10
+      ],
+      "lens": 40.6,
+      "frame": [
+        1000,
+        1040
+      ]
+    },
+    "terrace": {
+      "label": "白石台基",
+      "eye": [
+        -27.82,
+        -55.231,
+        10.358
+      ],
+      "at": [
+        -21,
+        -47.735,
+        11.723
+      ],
+      "lens": 28.44,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "stairs": {
+      "label": "登台阶梯",
+      "eye": [
+        -7,
+        -58,
+        10.41
+      ],
+      "at": [
+        -11.96,
+        -44,
+        13.15
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "wall": {
+      "label": "北岸券墙",
+      "eye": [
+        -21,
+        79,
+        4.8
+      ],
+      "at": [
+        -5,
+        55,
+        6.76
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "grid": {
+      "label": "花园中轴",
+      "eye": [
+        57,
+        -311,
+        247
+      ],
+      "at": [
+        0,
+        -77,
+        0
+      ],
+      "lens": 34,
+      "frame": [
+        1004,
+        1055
+      ]
+    },
+    "flume": {
+      "label": "长池与喷泉",
+      "eye": [
+        3,
+        -139.4,
+        8.52
+      ],
+      "at": [
+        0,
+        -107,
+        13.74
+      ],
+      "lens": 32.9,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "mirror": {
+      "label": "水中倒影",
+      "eye": [
+        0.23,
+        -192.35,
+        8.088
+      ],
+      "at": [
+        0,
+        0,
+        6.41
+      ],
+      "lens": 36.5,
+      "frame": [
+        1074,
+        991
+      ]
+    },
+    "southwest": {
+      "label": "西南斜望",
+      "eye": [
+        -97,
+        -202,
+        51
+      ],
+      "at": [
+        0,
+        -6.376,
+        42
+      ],
+      "lens": 47.21,
+      "frame": [
+        1180,
+        911
+      ]
+    }
+  },
+  "control": {
+    "counts": {
+      "Octagonal minaret platform": 4,
+      "Minar shaft and three corbelled balconies": 4,
+      "Minar • eight pierced bays and bronze finial": 4,
+      "Chhatri • open scalloped drum": 4,
+      "Pishtaq • 12.91 m vault and coffered intrados": 4,
+      "Blocked Yamuna arch": 25,
+      "Two-storey recessed iwan • side and corner": 12,
+      "Copper fountain": 25,
+      "Chamfer chevron shaft": 8,
+      "Tall chevron shaft": 8,
+      "Reflecting channel • rippled water": 1
+    },
+    "meshSizes": {
+      "Plinth • 95.69 m square with two stair slots": [
+        95.682,
+        6.74858,
+        95.725
+      ],
+      "Crescent and bronze kalash": [
+        2.31851,
+        9.39,
+        2.16655
+      ],
+      "Minar • eight pierced bays and bronze finial": [
+        98.42484,
+        9.086,
+        98.42484
+      ],
+      "Reflecting channel • rippled water": [
+        5.088,
+        0.00452,
+        128.33101
+      ]
+    },
+    "size": [
+      150.591,
+      82.27,
+      273.77
+    ],
+    "tolerance": 0.022
+  },
+  "parts": [
+    "Octagonal minaret platform",
+    "Minar shaft and three corbelled balconies",
+    "Minar • eight pierced bays and bronze finial",
+    "Chhatri • open scalloped drum",
+    "Pishtaq • 12.91 m vault and coffered intrados",
+    "Blocked Yamuna arch",
+    "Two-storey recessed iwan • side and corner",
+    "Copper fountain",
+    "Chamfer chevron shaft",
+    "Tall chevron shaft",
+    "Reflecting channel • rippled water"
+  ],
+  "place": "印度 · 阿格拉",
+  "author": "莫卧儿宫廷营造团队",
+  "about": "从花园水渠走上红砂岩平台，近看白色大理石上的花叶镶嵌。绕到河岸一侧，能看见承托陵台的成排拱券。",
+  "sizing": "白石台基边长 95.69 米、高 5.60 米。陵墓平面控制宽 56.90 米，从白石台面至铜饰尖顶 67.97 米，四座宣礼塔各高 43.02 米。尖顶高出红砂岩平台 73.57 米。计入北侧露出的 8.70 米河岸券墙，模型总高 82.27 米。",
+  "limits": "米制外观重建。范围包括主陵、四座宣礼塔、河台中段和四分花园北段至中池，东西配殿、南门、墓室和地下空间未建。不同测绘对尖饰、台高和塔高的口径有差异。小亭、塔身外倾、阶梯、水景、植栽与石纹按照片近似。铭文带用抽象纹样表现密度，未摹写经文。",
+  "aliases": [
+    "印度泰姬陵",
+    "泰姬玛哈陵",
+    "Taj Mahal Agra",
+    "Mumtaz Mahal",
+    "泰姬玛哈尔",
+    "ताज महल",
+    "تاج محل"
+  ],
+  "sources": [
+    [
+      "印度考古局 · 阿格拉",
+      "https://www.asi.nic.in/pages/WorldHeritageAgra"
+    ],
+    [
+      "印度旅游部门 · 主陵空间",
+      "https://www.tajmahal.gov.in/the-taj-interiors.aspx"
+    ],
+    [
+      "Archnet · 泰姬陵",
+      "https://next.archnet.org/sites/1557"
+    ],
+    [
+      "Archnet · 河岸台地",
+      "https://next.archnet.org/sites/1559"
+    ],
+    [
+      "Balasubramaniam · 表 2 与图 8",
+      "https://www.pnoak.org/wp-content/uploads/2024/02/New_insight_Taj_Mahal.pdf#page=9"
+    ],
+    [
+      "Koch 与 Barraud · 尺寸表转引",
+      "https://en.wikipedia.org/wiki/Origins_and_architecture_of_the_Taj_Mahal"
+    ],
+    [
+      "尺寸交叉核对",
+      "https://www.wonders-of-the-world.net/Taj-Mahal/Dimensions-of-the-Taj-Mahal.php"
+    ],
+    [
+      "Rihal 等 · 主穹顶剖面图 3",
+      "https://www.scipedia.com/wd/images/3/35/Draft_Content_778373233p726.pdf#page=5"
+    ],
+    [
+      "Puratattva 26 · 页 82",
+      "https://ignca.gov.in/Asi_data/82052.pdf#page=95"
+    ],
+    [
+      "国际地质大会 · 阿格拉考察手册",
+      "https://www.researchgate.net/publication/362658381_PRE-CONGRESS_FIELD_TRIP_FIELD_TRIP_GUIDE_36th_International_Geological_Congress"
+    ],
+    [
+      "IGNOU · 陵台高度记载",
+      "https://egyankosh.ac.in/bitstream/123456789/60131/1/Unit-6%20Describing%20a%20monument%20The%20Taj%20Mahal.pdf#page=8"
+    ],
+    [
+      "花园正立面",
+      "https://commons.wikimedia.org/wiki/File:2_Taj_Mahal.jpg"
+    ],
+    [
+      "水池与人行道",
+      "https://commons.wikimedia.org/wiki/File:A_view_of_Taj_Mahal.jpg"
+    ],
+    [
+      "草坪斜望",
+      "https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal%2C_Agra_0702_6568.jpg"
+    ],
+    [
+      "台阶仰视",
+      "https://commons.wikimedia.org/wiki/File:A_view_from_side.jpg"
+    ],
+    [
+      "东侧立面",
+      "https://commons.wikimedia.org/wiki/File:Agra_tajmahal_side_view_1.jpg"
+    ],
+    [
+      "亚穆纳河对岸",
+      "https://commons.wikimedia.org/wiki/File:Taj_Mahal_North_Face.jpg"
+    ],
+    [
+      "西侧红砂岩庭院",
+      "https://commons.wikimedia.org/wiki/File:Sacle_of_taj_mahal.JPG"
+    ],
+    [
+      "宣礼塔挑台",
+      "https://commons.wikimedia.org/wiki/File:Agra%2CUttar_Pradesh%2CIndia_%281%29.jpg"
+    ],
+    [
+      "八角亭",
+      "https://commons.wikimedia.org/wiki/File:Chhatri_-_South-eastern_Minaret_-_Taj_Mahal_-_Agra_2014-05-14_3800.JPG"
+    ],
+    [
+      "月牙与铜饰",
+      "https://commons.wikimedia.org/wiki/File:Agra%2C_Taj_Mahal_%282002%29_24.jpg"
+    ],
+    [
+      "石材嵌花",
+      "https://commons.wikimedia.org/wiki/File:India_DSC01539_%2816536153489%29.jpg"
+    ],
+    [
+      "拱门与花窗",
+      "https://commons.wikimedia.org/wiki/File:Inset_%285580839655%29.jpg"
+    ],
+    [
+      "庭院铺装",
+      "https://commons.wikimedia.org/wiki/File:Banke_bihari_%28359%29.JPG"
+    ],
+    [
+      "屋顶转角",
+      "https://commons.wikimedia.org/wiki/File:Angle_changed_%28taj%29.JPG"
+    ],
+    [
+      "中轴水渠",
+      "https://commons.wikimedia.org/wiki/File:Banke_bTaj_Mahalihari_%28251%29.JPG"
+    ]
+  ],
+  "shotGroups": {
+    "总览与花园": [
+      "hero",
+      "axis",
+      "southwest",
+      "mirror",
+      "garden",
+      "park",
+      "slope",
+      "flume",
+      "grid"
+    ],
+    "侧院与河岸": [
+      "east",
+      "yard",
+      "river",
+      "wall",
+      "terrace",
+      "stairs",
+      "plan"
+    ],
+    "拱门与镶嵌": [
+      "recess",
+      "jalis",
+      "inlay",
+      "frieze",
+      "wings",
+      "chamfer",
+      "balcony"
+    ],
+    "穹顶与宣礼塔": [
+      "roofs",
+      "lotus",
+      "drum",
+      "high",
+      "finial",
+      "gold",
+      "lookout",
+      "gallery"
+    ]
+  },
+  "reflectingPool": {
+    "level": 7.076,
+    "materials": [
+      "Arc.charbagh-water"
+    ]
+  }
+}

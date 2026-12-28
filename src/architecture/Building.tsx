@@ -64,6 +64,8 @@ export function batchBuilding(scene: Object3D) {
   return { root, setHidden, dispose: () => batches.forEach(m => m.dispose()) }
 }
 
+const theatreWater = ['Arc.lake-water', 'Arc.gallery-water'] as const
+
 export function Building({ id, bounds, hidden }: { id: BuildingId; bounds?: Box3; hidden?: string[] }) {
   const { scene } = useManagedGLTF(buildingPath(id) + '.glb', '/vendor/draco/', { clone:false })
   const model = useMemo(() => batchBuilding(scene), [scene])
@@ -72,9 +74,10 @@ export function Building({ id, bounds, hidden }: { id: BuildingId; bounds?: Box3
   }, [bounds, model])
   useLayoutEffect(() => { model.setHidden(hidden) }, [model, hidden])
   useEffect(() => model.dispose, [model])
-  const level = bounds && id === 'national-centre-performing-arts' ? study(id).grade : undefined
+  const pool = study(id).reflectingPool
+  const level = id === 'national-centre-performing-arts' ? study(id).grade : pool?.level
   return <>
     <primitive object={model.root} dispose={null} />
-    {level != null && <LakeReflection root={model.root} level={level} hidden={hidden} />}
+    {bounds && level != null && <LakeReflection root={model.root} level={level} water={pool?.materials ?? theatreWater} hidden={hidden} />}
   </>
 }
