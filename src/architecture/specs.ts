@@ -2,11 +2,12 @@ import published from './published.json'
 import { studies } from './studies'
 
 export type BuildingId = keyof typeof studies
-export type Shot = { label: string; eye: number[]; at: number[]; lens: number; frame: number[]; roll?: number }
+export type Shot = { label: string; eye: number[]; at: number[]; lens: number; frame: number[]; roll?: number; hide?: string[] }
 export type Study = {
   name: string; english: string; place: string; author: string; about: string
   sizing: string; limits: string; aliases: string[]; sources: string[][]
   shots: Record<string, Shot>; sun?: number[]; city?: boolean; visitor: number[]
+  shotGroups?: Record<string, string[]>
   /** Finished exterior grade above the lowest point of a model with a basement. */
   grade?: number
 }

@@ -12,11 +12,12 @@ export function frameShot(view: Shot, bounds: Box3, width: number, height: numbe
   const clear = hero ? Math.max(.40, 1-reserved/height) : 1
   const factor = Math.max(height/width, vertical/clear)
   const requested = 2 * Math.atan(18 * factor / view.lens)
-  // A dolly backwards can cross an aisle, wall or slab. At an interior
-  // viewpoint, keep the measured eye and crop the edges on tall screens.
-  const interior = !hero && bounds.containsPoint(eye)
-  const limit = MathUtils.degToRad(interior ? 94 : 65)
-  if (!interior && requested > limit) {
+  // Moving backwards along an upward sightline can put the camera
+  // underground even outside the site boundary. Keep these viewpoints
+  // and interior shots fixed, cropping the edges on tall screens.
+  const fixed = !hero && (eye.y < target.y || bounds.containsPoint(eye))
+  const limit = MathUtils.degToRad(fixed ? 94 : 65)
+  if (!fixed && requested > limit) {
     eye.sub(target).multiplyScalar(Math.tan(requested/2)/Math.tan(limit/2)).add(target)
   }
   // Leave enough orbit range for the authored view up into a canopy.

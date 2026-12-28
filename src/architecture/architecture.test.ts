@@ -25,6 +25,10 @@ test('building links, photo credits and camera presets are available for the exa
       assert.ok(shot.label && shot.lens>0 && shot.eye.length===3 && shot.at.length===3)
       assert.ok(shot.frame[0]>0 && shot.frame[1]>0)
     }
+    if (record.shotGroups) {
+      const menu = Object.values(record.shotGroups).flat()
+      assert.deepEqual(menu.sort(), Object.keys(record.shots).sort(), id + ' lists each shot exactly once')
+    }
     assert.deepEqual(readRoute(comparisonHash([id])).comparison?.ids,[id])
     const [width,height,depth] = envelope(id).size
     const box = new Box3().setFromCenterAndSize(new Vector3(0,height/2,0),new Vector3(width,height,depth))
@@ -82,6 +86,47 @@ test('batching linked glass and cladding keeps every vertex in its original worl
   assert.ok(before.equals(measure(scene)))
 })
 
+test('cutaways split shared geometry by inherited layers and restore the complete model', () => {
+  const scene = new Group(), roof = new Group(), membrane = new Group()
+  const geometry = new BoxGeometry(.37, .44, .03), material = new MeshStandardMaterial()
+  const panel = (name: string) => {
+    const mesh = new Mesh(geometry, material)
+    mesh.name = name
+    return mesh
+  }
+  const surface = panel('display')
+  surface.userData.display_layer = 'light'
+  roof.userData.display_layer = 'dome'
+  membrane.userData.display_layer = 'skin'
+  const mirrored = panel('return')
+  mirrored.scale.x = -1
+  membrane.add(panel('tile'), panel('copy'), mirrored)
+  roof.add(membrane, panel('truss'))
+  scene.add(surface, roof, panel('column'))
+
+  const model = batchBuilding(scene)
+  const visible = () => model.root.children.filter(p => p.visible).map(p => p.name).sort()
+  const full = ['column', 'display', 'return', 'tile', 'truss']
+  assert.deepEqual(visible(), full)
+  const tiles = model.root.getObjectByName('tile')
+  assert.ok(tiles instanceof InstancedMesh && tiles.count === 2)
+  model.setHidden(['light', 'skin'])
+  assert.deepEqual(visible(), ['column', 'truss'])
+  model.setHidden(['dome'])
+  assert.deepEqual(visible(), ['column', 'display'])
+  // A second canvas can show the same cached GLB at full scale.
+  const comparison = batchBuilding(scene)
+  assert.ok(comparison.root.children.every(p => p.visible))
+  assert.deepEqual(visible(), ['column', 'display'])
+  model.setHidden()
+  assert.deepEqual(visible(), full)
+  scene.traverse(p => assert.ok(p.visible))
+  comparison.dispose()
+  model.dispose()
+  geometry.dispose()
+  material.dispose()
+})
+
 test('opposite grandstand quadrants keep winding and position when batched', () => {
   const scene = new Group(), group = new Group()
   group.position.set(19,6.087,-42)
@@ -134,6 +179,21 @@ test('a portrait crop cannot back a stadium visitor through the seats or gallery
   const hero = frameShot(shots.hero,bounds,390,640,true)
   assert.ok(hero.fov<=65.001)
   assert.ok(hero.eye.distanceTo(hero.target)>new Vector3(...shots.hero.eye).distanceTo(new Vector3(...shots.hero.at)))
+})
+
+test('a low exterior shot stays above grade when the viewport is taller than the reference', () => {
+  const bounds = new Box3(new Vector3(-104,0,-108),new Vector3(145,112,106))
+  const shot = study('sphere-las-vegas').shots.grid
+  const [x,y,z] = shot.eye
+  const position = new Vector3(x,z,-y)
+  assert.ok(!bounds.containsPoint(position))
+  for (const [w,h] of [[1500,844],[630,683],[356,603]]) {
+    const { eye, target, fov, maxPolarAngle } = frameShot(shot,bounds,w,h,false)
+    assert.deepEqual(eye, position)
+    assert.ok(eye.y > 0 && eye.y < target.y)
+    assert.ok(eye.clone().sub(target).angleTo(new Vector3(0,1,0)) <= maxPolarAngle)
+    assert.ok(fov > 0 && fov <= 94.001)
+  }
 })
 
 test('the cross and tower tips clear the shot picker on a narrow touch screen', () => {

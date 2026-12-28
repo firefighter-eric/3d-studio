@@ -43,7 +43,7 @@ function daylight(city = false) {
   return tex
 }
 
-function Pavilion({ id, span }: { id: BuildingId; span: number }) {
+function Pavilion({ id, span, hidden }: { id: BuildingId; span: number; hidden?: string[] }) {
   const { city } = study(id)
   const texture = useMemo(() => daylight(city), [city])
   const light = useRef<DirectionalLight>(null)
@@ -56,14 +56,18 @@ function Pavilion({ id, span }: { id: BuildingId; span: number }) {
     const sun = light.current!
     sun.target.position.copy(center)
     sun.target.updateMatrixWorld()
-    // Geometry and sunlight are static even while the camera orbits.
     sun.shadow.autoUpdate = false
-    sun.shadow.needsUpdate = true
     scene.environment = texture
     scene.environmentIntensity = .87
     invalidate()
     return () => { scene.environment = null }
   }, [id, scene, texture, invalidate, center])
+  // A cutaway changes the shadow casters. Rebuild once on a layer change,
+  // keeping the map static during ordinary orbit and zoom.
+  useLayoutEffect(() => {
+    light.current!.shadow.needsUpdate = true
+    invalidate()
+  }, [id, hidden, invalidate])
   useEffect(() => () => texture.dispose(), [texture])
   const r = span * .79
   return <>
@@ -147,15 +151,16 @@ export function BuildingCanvas({ id, shot, rotate, actions, onVRReady }: Props) 
   const stats = import.meta.env.DEV && new URLSearchParams(location.search).has('stats')
   const bounds = useMemo(() => new Box3(), [])
   const spec = study(id), span = Math.max(...envelope(id).size)
+  const view = spec.shots[shot] ?? spec.shots.hero
   return <CanvasBoundary><div className="canvas-shell building-stage" data-model={id} data-view={shot} data-rendered={ready}>
     <Canvas camera={{ position:[0,span,span*2], fov:38, far:span*32 }} shadows={{ type:PCFShadowMap }}
       dpr={[1,1.65]} frameloop={rotate?'always':'demand'} gl={{ antialias:true, alpha:true }}
       aria-label={spec.name + '建筑三维视图'}>
       <ContextLossGuard onLost={() => setReady(false)} onRestored={() => setReady(true)} />
       <Suspense fallback={null}>
-        <Pavilion id={id} span={span} />
-        <ModelStage onVRReady={onVRReady}><Building id={id} bounds={bounds} /></ModelStage>
-        <Framing bounds={bounds} view={spec.shots[shot] ?? spec.shots.hero} span={span} rotate={rotate} actions={actions} hero={shot==='hero'}/>
+        <Pavilion id={id} span={span} hidden={view.hide} />
+        <ModelStage onVRReady={onVRReady}><Building id={id} bounds={bounds} hidden={view.hide} /></ModelStage>
+        <Framing bounds={bounds} view={view} span={span} rotate={rotate} actions={actions} hero={shot==='hero'}/>
         {stats && rotate && <Performance report={setRate} />}
         <RenderReady onReady={() => setReady(true)} />
       </Suspense>
