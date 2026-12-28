@@ -3,24 +3,37 @@ import { Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, type Box3, t
 import { useManagedGLTF } from '../components/useManagedGLTF'
 import { buildingPath, type BuildingId } from './specs'
 
+// GLTFLoader can put an object's extras on the group above its material
+// primitives. Keep both the object's own tags and all enclosing layers.
+function displayLayers(part: Object3D) {
+  const tags = new Set<string>()
+  for (let p: Object3D | null = part; p; p = p.parent) {
+    const tag = p.userData.display_layer
+    if (typeof tag === 'string') tags.add(tag)
+  }
+  return [...tags].sort()
+}
+
 // Render static linked parts once per geometry and material. Keep all source
 // hierarchy in the download and leave the cached scene untouched.
 export function batchBuilding(scene: Object3D) {
   const root = new Group()
-  const copies = new Map<string, Mesh[]>()
+  const copies = new Map<string, { parts: Mesh[]; layers: string[] }>()
+  const layered = new Map<Mesh, string[]>()
   scene.updateWorldMatrix(true, true)
   scene.traverseVisible(part => {
     if (!(part instanceof Mesh)) return
     // WebGL selects winding once per draw. Reflected copies of a grandstand
     // need a separate draw with the reflection on the mesh itself.
     const parity = part.matrixWorld.determinant() < 0 ? 'mirror' : 'direct'
-    const key = part.geometry.uuid + ':' + part.material.uuid + ':' + parity
-    const parts = copies.get(key) ?? []
-    parts.push(part)
-    copies.set(key, parts)
+    const layers = displayLayers(part)
+    const key = JSON.stringify([part.geometry.uuid, part.material.uuid, parity, layers])
+    const batch = copies.get(key) ?? { parts: [], layers }
+    batch.parts.push(part)
+    copies.set(key, batch)
   })
   const batches: InstancedMesh[] = []
-  for (const parts of copies.values()) {
+  for (const { parts, layers } of copies.values()) {
     const { geometry, material, name } = parts[0]
     const mesh = parts.length > 1 ? new InstancedMesh(geometry, material, parts.length) : new Mesh(geometry, material)
     mesh.name = name
@@ -39,17 +52,24 @@ export function batchBuilding(scene: Object3D) {
     }
     mesh.receiveShadow = true
     mesh.castShadow = !(material instanceof MeshStandardMaterial && material.transparent)
+    if (layers.length) layered.set(mesh, layers)
     root.add(mesh)
   }
-  return { root, dispose: () => batches.forEach(m => m.dispose()) }
+  function setHidden(hidden: readonly string[] = []) {
+    for (const [mesh,layers] of layered) {
+      mesh.visible = !layers.some(tag => hidden.includes(tag))
+    }
+  }
+  return { root, setHidden, dispose: () => batches.forEach(m => m.dispose()) }
 }
 
-export function Building({ id, bounds }: { id: BuildingId; bounds?: Box3 }) {
+export function Building({ id, bounds, hidden }: { id: BuildingId; bounds?: Box3; hidden?: string[] }) {
   const { scene } = useManagedGLTF(buildingPath(id) + '.glb', '/vendor/draco/', { clone:false })
   const model = useMemo(() => batchBuilding(scene), [scene])
   useLayoutEffect(() => {
     bounds?.setFromObject(model.root)
   }, [bounds, model])
+  useLayoutEffect(() => { model.setHidden(hidden) }, [model, hidden])
   useEffect(() => model.dispose, [model])
   return <primitive object={model.root} dispose={null} />
 }

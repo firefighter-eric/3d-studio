@@ -40,8 +40,37 @@
 .building-references { font-size:13px; line-height:1.6; color:var(--muted); }
 .building-references summary { color:var(--text); cursor:pointer; }
 .building-references a { display:block; margin-top:7px; text-decoration:underline; text-underline-offset:3px; }
-.model-viewer .building-shots { gap:2px; }
-.model-viewer .building-shots > button { flex:none; }
+.model-viewer .model-view-options.building-shots { overflow:hidden; gap:4px; }
+.building-shots .shot-picker {
+  display:flex;
+  flex:none;
+  position:relative;
+  align-items:center;
+  gap:5px;
+  padding-inline:12px 9px;
+  color:var(--text);
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+  border-radius:var(--radius-pill);
+  background:#eef0f2;
+}
+.building-shots .shot-picker:hover { background:#e2e6ea; }
+.shot-picker select { position:absolute; inset:0; height:100%; width:100%; opacity:0; cursor:pointer; }
+.shot-picker:has(:focus-visible), .shot-track button:focus-visible { outline:2px solid var(--text); outline-offset:-2px; }
+.shot-track button[aria-pressed=true]:focus-visible { outline-color:white; outline-offset:-4px; }
+.building-shots .shot-track {
+  display:flex;
+  position:relative;
+  gap:2px;
+  min-width:0;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:thin;
+  border-radius:var(--radius-pill);
+}
+.building-shots .shot-track button { flex:none; padding-inline:clamp(8px, 1.45cqi, 14px); }
 @container viewer (max-width: 520px) {
-  .model-viewer .building-shots > button { min-width:41px; padding-inline:7px; }
+  .model-viewer .building-shots .shot-track button { min-width:41px; padding-inline:7px; }
+  .model-viewer .building-shots .shot-picker { gap:2px; padding-inline:8px 6px; }
 }

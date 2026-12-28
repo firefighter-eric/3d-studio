@@ -1,5 +1,6 @@
 import { isBuilding, study } from '../architecture/specs'
 import { BuildingCanvas, BuildingDetails } from '../architecture/BuildingCanvas'
+import { BuildingShots } from '../architecture/BuildingShots'
 import { comparisonHash, fromBase, measurable } from '../scale/links'
 import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Box, Check, Download, Layers, Moon, Plus, Sun, Trash2, Undo2 } from 'lucide-react'
@@ -86,14 +87,11 @@ export function ModelWorkspace({ id, modelView, updateModelView, selected, toggl
           : <ModelCanvas id={id} ref={actions} solo={modelView.solo} autoRotate={autoRotate} separated={separated} view={view}
               productView={productView} daylight={daylight} lens={lens} highlandView={highlandView} onVRReady={setVR}
               phoneView={id === 'apple-iphone-17-pro' ? phoneView : undefined} />}>
-        {building && <div className="model-view-options building-shots" role="group" aria-label="建筑观察位置">
-          {Object.entries(building.shots).map(([key, v]) => <button key={key} aria-pressed={key === buildingShot}
-            onClick={() => {
-              setAutoRotate(false)
-              if (key === buildingShot) actions.current?.reset()
-              else setBuildingShot(key)
-            }}>{v.label}</button>)}
-        </div>}
+        {building && <BuildingShots building={building} active={buildingShot} choose={key => {
+          setAutoRotate(false)
+          if (key === buildingShot) actions.current?.reset()
+          else setBuildingShot(key)
+        }} />}
         {isProduct(id) && <div className="model-view-options" role="group" aria-label={fir ? '圣诞树灯光与观察位置' : '产品观察位置'}>
           {fir && <button className="fir-light" aria-label={daylight ? '切换到夜景' : '切换到日光'} onClick={() => setDaylight(on => !on)}>
             {daylight ? <Moon size={14} /> : <Sun size={14} />}{daylight ? '夜景' : '日光'}

@@ -1,8 +1,9 @@
 import test from 'node:test'
+import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { assemblies } from './assemblies.mjs'
-import { catalogue, checkComponents, digest, directory, inspect } from './verify.mjs'
+import { catalogue, checkComponents, digest, directory, inspect, io } from './verify.mjs'
 
 test('Blender assemblies use one ordered scene, one export and the same archive order', () => {
   const lifecycle = 'start()\nbuild(root)\nexport_scene()'
@@ -36,6 +37,60 @@ test('published plan dimensions exclude overhangs and account for repeated compo
   assert.throws(() => checkComponents('study',control,placements,new Map()),/slab bounds/)
   bounds.get('slab').max[0] += .06
   assert.throws(() => checkComponents('study',control,placements,bounds),/slab axis 0/)
+})
+
+function lampRepeats(primitive) {
+  const plate = primitive.getAttribute('TEXCOORD_1').getArray()
+  const image = primitive.getAttribute('TEXCOORD_0').getArray()
+  const ix = primitive.getIndices().getArray()
+  const bands = new Float64Array(720)
+  // The horizontal base of each pair of triangles spans an exact
+  // fraction of a turn. Count it only once, including the polar fan.
+  for (let i = 0; i < ix.length; i += 3) {
+    for (let j = 0; j < 3; j++) {
+      const a = ix[i+j]*2, b = ix[i+(j+1)%3]*2
+      if (plate[a+1] < .99 || plate[b+1] < .99) continue
+      const row = Math.round((1-image[a+1])*bands.length)
+      bands[row] += Math.abs(plate[b]-plate[a])
+    }
+  }
+  return bands
+}
+
+test('Sphere keeps the two UV sets aligned with the light array after compression', async () => {
+  const root = (await io.read(directory + '/sphere-las-vegas.glb')).getRoot()
+  const nodes = root.listNodes()
+  const part = name => nodes.find(n => n.getExtras().part === name)
+  const mesh = part('exosphere-phosphor').getMesh()
+  const [primitive] = mesh.listPrimitives()
+  const surface = primitive.getMaterial()
+  assert.equal(surface.getAlphaMode(), 'BLEND')
+  assert.equal(surface.getEmissiveTextureInfo().getTexCoord(), 0)
+  assert.equal(surface.getBaseColorTextureInfo().getTexCoord(), 1)
+  // The subpixel lamp array should look continuous at street distance
+  // but keep the darker plate visible between emitters at close range.
+  const aperture = sharp(surface.getBaseColorTexture().getImage())
+  const { width, height } = await aperture.metadata()
+  // A bilinear blit of the last 3×3 mip into a single texel samples
+  // only the centre. Use even halving steps right down to 1×1.
+  assert.equal(width, height)
+  assert.ok(width >= 256 && Number.isInteger(Math.log2(width)))
+  const alpha = (await aperture.stats()).channels[3]
+  assert.ok(alpha && alpha.mean > 230 && alpha.min < 90 && alpha.max === 255)
+  const array = lampRepeats(primitive)
+  let count = 1 // separate module at the pole
+  for (const [row, span] of array.entries()) {
+    const whole = Math.round(span)
+    assert.ok(whole > 0 && Math.abs(span-whole) < .01, 'incomplete lamp row ' + row)
+    count += whole
+  }
+  assert.equal(count, 1_210_473)
+  assert.equal(count, part('led-pucks').getExtras().pucks)
+  const sum = (name, field) => nodes.filter(n => n.getExtras().part === name)
+    .reduce((total, n) => total + n.getExtras()[field], 0)
+  assert.equal(sum('audience-bank', 'chairs'), 17_186)
+  assert.equal(sum('suite-seating', 'chairs'), 414)
+  assert.equal(sum('escalator', 'steps'), 892)
 })
 
 const builds = JSON.parse(await readFile(catalogue, 'utf8'))

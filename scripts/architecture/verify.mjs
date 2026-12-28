@@ -42,12 +42,14 @@ export async function inspect(id, study) {
   assert.equal(source.units, 'metres')
   const min = [Infinity,Infinity,Infinity], max = min.map(v => -v)
   const parts = new Map()
+  const layers = new Set()
   const bounds = new Map(Object.keys(study.control.meshSizes ?? {}).map(part =>
     [part, { min: [...min], max: [...max] }]))
   let triangles = 0, instances = 0
   // Inspect the exported vertices, with all ancestor transformations applied.
   scene.traverse(node => {
-    const part = node.getExtras().part
+    const { part, display_layer: layer } = node.getExtras()
+    if (layer) layers.add(layer)
     if (part) parts.set(part, (parts.get(part) ?? 0) + 1)
     const box = bounds.get(part)
     const mesh = node.getMesh()
@@ -74,6 +76,11 @@ export async function inspect(id, study) {
     }
   })
   checkComponents(id, study.control, parts, bounds)
+  for (const [key, view] of Object.entries(study.shots)) {
+    for (const layer of view.hide ?? []) {
+      assert.ok(layers.has(layer), id + ' / ' + key + ' unknown display layer ' + layer)
+    }
+  }
   const size = max.map((v,i) => +(v-min[i]).toFixed(4))
   assert.ok(Math.abs(min[1]) <= .02, id + ' floor at ' + min[1])
   assert.ok(Number.isSafeInteger(Math.round(triangles)) && Math.abs(triangles-Math.round(triangles))<.001)

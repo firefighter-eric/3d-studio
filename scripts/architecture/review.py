@@ -94,9 +94,25 @@ scene.camera=cam
 clay=bpy.data.materials.new("Porcelain")
 clay.diffuse_color=(.48,.49,.5,1)
 clay.roughness=.42
+# Match the viewer on nested layers. Mesh visibility must be restored for
+# the following view, even when two presets share the same linked meshes.
+layers={}
+for item in scene.objects:
+    if item.type!="MESH":continue
+    p=item
+    tags=set()
+    while p is not None:
+        tag=p.get("display_layer")
+        if tag:tags.add(tag)
+        p=p.parent
+    if tags:layers[item]=tags
+
 for token in requests or ["hero","hero-clay",*list(spec["shots"])[1:]]:
     name=token.removesuffix("-clay")
     view=spec["shots"][name]
+    hidden=set(view.get("hide",[]))
+    for item,tags in layers.items():
+        item.hide_render=not tags.isdisjoint(hidden)
     scene.view_layers[0].material_override=clay if name!=token else None
     cam.location=Vector(view["eye"])
     axis=Vector(view["at"])-cam.location
