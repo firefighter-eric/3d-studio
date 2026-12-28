@@ -225,3 +225,13 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 按历史平面和不同时期照片重建红山主体。南北截取约 218 米，地形、附楼、登宫梯段、细部和金顶位置按图估算。仅表现外观，省略殿内和山下雪城主体、宗角禄康公园。
 
 [西藏自治区政府 · 红宫高度](https://www.xizang.gov.cn/xwzx_406/bmkx/202409/t20240902_434186.html) · [西藏政法网 · 主体与附属建筑](https://zfw.xzdw.gov.cn/zfjj/xyfq/201907/t20190719_164115.html) · [西藏自治区文旅厅 · 七座金顶修缮](https://wlt.xizang.gov.cn/xwzx_69/jdxw/201811/t20181119_119874.html) · [联合国教科文组织 · 建筑群](https://whc.unesco.org/en/list/707/) · [ICOMOS · 宫堡和庭院](https://whc.unesco.org/document/154063#page=2) · [宫殿平面及坡道走向](https://commons.wikimedia.org/wiki/File:Potala_Palace_plan..jpg) · [广场正面](https://commons.wikimedia.org/wiki/File:Potala_from_square.jpg) · [东南侧窗列](https://commons.wikimedia.org/wiki/File:Lhasa-Potala-02-Suedseite-2014-gje.jpg) · [东坡转折](https://commons.wikimedia.org/wiki/File:Lhasa-Potala-04-Suedseite-2014-gje.jpg) · [北坡](https://commons.wikimedia.org/wiki/File:L%27arri%C3%A8re_du_Potala.JPG) · [白宫东立面](https://commons.wikimedia.org/wiki/File:White_Palace_of_the_Potala.jpg) · [金顶和吉祥结](https://commons.wikimedia.org/wiki/File:Potala_roof.jpg) · [东庭院](https://commons.wikimedia.org/wiki/File:Potala_courtyard.jpg) · [白宫门帘与木阶](https://commons.wikimedia.org/wiki/File:Potala_in_Lhasa%2C_Tibet_-5519_-_Entrance.jpg)
+
+### 22 · [黄鹤楼](https://3d-studio-hazel.vercel.app/#models/yellow-crane-tower)
+
+39.4256 × 51.4 × 39.4256 米 · 7,064,914 个三角面 · 5.09 MiB · [参数与参考](../../scripts/architecture/yellow-crane-tower.json) · [可编辑建模脚本](../../scripts/architecture/yellow-crane-tower.py)
+
+自入口阶下至宝顶尖 51.4 米。按底层边宽 30 米、顶层边宽 18 米定标，另计出檐、栏杆及台阶。按公开数量布置 72 根圆柱及五层共 60 个翘角。东面照片取 36 个标记点，西面取 39 个，按各自机位复核压缩模型的宝顶、檐角及楼层关系。该图像对照用于校形，无法给出实物误差。网页西面机位移到台前，避免看到截去山体后的台底。
+
+1985 年重建主楼外观。柱网、分层标高、出檐曲线、彩绘和构件截面由展览图纸照片及不同年代的外景估计，题匾用自绘笔划，灯笼按东侧照片布置。未复原室内楼梯、壁画、周边园林或山体。
+
+[武汉市政府 · 图纸展与总设计师](https://www.wuhan.gov.cn/zjwh/whrw/202608/t20260826_2838750.shtml) · [湖北省住建厅 · 主楼](https://zjt.hubei.gov.cn/bmdt/ztzl/hbcjda/gzdt_7471/201910/t20191028_79891.shtml) · [武汉大学 · 楼高与两层边宽](https://apps.lib.whu.edu.cn/haixia/tour.asp) · [商洛学院 · 圆柱与翘角](https://jjc.slxy.edu.cn/info/1992/1953.htm) · [武汉市政府 · 宝顶](https://www.wuhan.gov.cn/sy/whyw/202311/t20231123_2305763.shtml) · [四面八块题匾](https://you.ctrip.com/travels/Changgang1958924/3969141.html) · [西面仰视](https://commons.wikimedia.org/wiki/File:黄鹤楼前.jpg) · [东面正视](https://commons.wikimedia.org/wiki/File:CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg) · [翘角近照](https://commons.wikimedia.org/wiki/File:Yellow_Crane_Tower_61452-Wuhan_%2849149983263%29.jpg) · [北侧转角](https://commons.wikimedia.org/wiki/File:20240621_Yellow_Crane_Tower.jpg) · [东门柱廊](https://commons.wikimedia.org/wiki/File:61439-Wuhan_%2849150657017%29.jpg) · [檐口与匾额](https://commons.wikimedia.org/wiki/File:TheYellowCraneTower.jpg)

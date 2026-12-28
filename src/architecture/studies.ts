@@ -20,6 +20,7 @@ import s17 from '../../scripts/architecture/taipei-101.json'
 import s18 from '../../scripts/architecture/louvre-pyramid.json'
 import s19 from '../../scripts/architecture/sphere-las-vegas.json'
 import s20 from '../../scripts/architecture/potala-palace.json'
+import s21 from '../../scripts/architecture/yellow-crane-tower.json'
 
 export const studies = {
   'apple-park': s0,
@@ -43,4 +44,5 @@ export const studies = {
   'louvre-pyramid': s18,
   'sphere-las-vegas': s19,
   'potala-palace': s20,
+  'yellow-crane-tower': s21,
 }

@@ -1,0 +1,383 @@
+{
+  "name": "黄鹤楼",
+  "english": "Yellow Crane Tower",
+  "place": "中国 · 武汉",
+  "author": "向欣然及中南建筑设计院设计团队",
+  "visitor": [
+    2.071,
+    -18.547,
+    0
+  ],
+  "about": "以蛇山现存黄鹤楼为原型。沿东侧石阶走过红灯笼和重重柱廊，抬头能看到五层金瓦、六十个飞翘的屋角、角下悬铃和莲台上的葫芦宝顶。",
+  "sizing": "自入口阶下至宝顶尖 51.4 米。按底层边宽 30 米、顶层边宽 18 米定标，另计出檐、栏杆及台阶。按公开数量布置 72 根圆柱及五层共 60 个翘角。",
+  "limits": "1985 年重建主楼外观。柱网、分层标高、出檐曲线、彩绘和构件截面由展览图纸照片及不同年代的外景估计，题匾用自绘笔划，灯笼按东侧照片布置。未复原室内楼梯、壁画、周边园林或山体。",
+  "aliases": [
+    "武汉",
+    "武昌",
+    "蛇山",
+    "黄鹤楼公园",
+    "黄鹤",
+    "Wuhan",
+    "Yellow Crane",
+    "Huanghelou"
+  ],
+  "parts": [
+    "ground-bed",
+    "round-column",
+    "lattice-door",
+    "golden-eave",
+    "lotus-triple-gourd",
+    "corner-bird",
+    "wind-bell",
+    "lookout-deck",
+    "gilt-tablet",
+    "cloud-painted-bay"
+  ],
+  "sources": [
+    [
+      "武汉市政府 · 图纸展与总设计师",
+      "https://www.wuhan.gov.cn/zjwh/whrw/202608/t20260826_2838750.shtml"
+    ],
+    [
+      "湖北省住建厅 · 主楼",
+      "https://zjt.hubei.gov.cn/bmdt/ztzl/hbcjda/gzdt_7471/201910/t20191028_79891.shtml"
+    ],
+    [
+      "武汉大学 · 楼高与两层边宽",
+      "https://apps.lib.whu.edu.cn/haixia/tour.asp"
+    ],
+    [
+      "商洛学院 · 圆柱与翘角",
+      "https://jjc.slxy.edu.cn/info/1992/1953.htm"
+    ],
+    [
+      "武汉市政府 · 宝顶",
+      "https://www.wuhan.gov.cn/sy/whyw/202311/t20231123_2305763.shtml"
+    ],
+    [
+      "四面八块题匾",
+      "https://you.ctrip.com/travels/Changgang1958924/3969141.html"
+    ],
+    [
+      "西面仰视",
+      "https://commons.wikimedia.org/wiki/File:黄鹤楼前.jpg"
+    ],
+    [
+      "东面正视",
+      "https://commons.wikimedia.org/wiki/File:CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg"
+    ],
+    [
+      "翘角近照",
+      "https://commons.wikimedia.org/wiki/File:Yellow_Crane_Tower_61452-Wuhan_(49149983263).jpg"
+    ],
+    [
+      "北侧转角",
+      "https://commons.wikimedia.org/wiki/File:20240621_Yellow_Crane_Tower.jpg"
+    ],
+    [
+      "东门柱廊",
+      "https://commons.wikimedia.org/wiki/File:61439-Wuhan_(49150657017).jpg"
+    ],
+    [
+      "檐口与匾额",
+      "https://commons.wikimedia.org/wiki/File:TheYellowCraneTower.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "西北全景",
+      "eye": [
+        -40.388,
+        -96.35,
+        22.241
+      ],
+      "at": [
+        0,
+        0,
+        24.787
+      ],
+      "lens": 65.75,
+      "frame": [
+        1176,
+        1344
+      ]
+    },
+    "east": {
+      "label": "东面远眺",
+      "eye": [
+        -12.49,
+        232.516,
+        -12.417
+      ],
+      "at": [
+        -0.024,
+        0.079,
+        28.455
+      ],
+      "lens": 210.0928,
+      "roll": 0.435,
+      "frame": [
+        1061,
+        1413
+      ]
+    },
+    "west": {
+      "label": "西面仰视",
+      "eye": [
+        -1.49,
+        -74.7,
+        1.68
+      ],
+      "at": [
+        -0.11,
+        0,
+        23.61
+      ],
+      "lens": 41,
+      "frame": [
+        1120,
+        1180
+      ]
+    },
+    "look": {
+      "label": "俯瞰攒尖顶",
+      "eye": [
+        36,
+        64,
+        86
+      ],
+      "at": [
+        0,
+        0,
+        27
+      ],
+      "lens": 39.825,
+      "frame": [
+        1260,
+        1152
+      ]
+    },
+    "gate": {
+      "label": "东门灯笼",
+      "eye": [
+        0.4,
+        28.8,
+        1.82
+      ],
+      "at": [
+        0.16,
+        12.33,
+        4.16
+      ],
+      "lens": 29.6,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "porch": {
+      "label": "廊下彩绘",
+      "eye": [
+        7.435,
+        19.604,
+        2.19
+      ],
+      "at": [
+        4.477,
+        15,
+        6.04
+      ],
+      "lens": 29,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "letters": {
+      "label": "西面题匾",
+      "eye": [
+        1.23,
+        -22.26,
+        38.284
+      ],
+      "at": [
+        0,
+        -9.55,
+        39.74
+      ],
+      "lens": 43,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "fret": {
+      "label": "回廊栏杆",
+      "eye": [
+        9.232,
+        -17.177,
+        16.259
+      ],
+      "at": [
+        5.39,
+        -11.644,
+        14.769
+      ],
+      "lens": 55,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "bird": {
+      "label": "琉璃翘角",
+      "eye": [
+        12.201,
+        -16.777,
+        23.487
+      ],
+      "at": [
+        8.688,
+        -14.728,
+        22.296
+      ],
+      "lens": 37.5,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "spire": {
+      "label": "莲台宝顶",
+      "eye": [
+        6.815,
+        -10.63,
+        49.717
+      ],
+      "at": [
+        0,
+        0,
+        48.468
+      ],
+      "lens": 47,
+      "frame": [
+        912,
+        1056
+      ]
+    },
+    "stone": {
+      "label": "西侧石栏",
+      "eye": [
+        -14.5,
+        -27,
+        2.214
+      ],
+      "at": [
+        0.32,
+        -14.202,
+        4.526
+      ],
+      "lens": 33,
+      "frame": [
+        1220,
+        800
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      39.426,
+      51.4,
+      39.426
+    ],
+    "tolerance": 0.024,
+    "counts": {
+      "corner-bird": 60,
+      "wind-bell": 60,
+      "round-column": 72,
+      "ridge-bird": 16,
+      "golden-eave": 12,
+      "silk-lantern": 18,
+      "gilt-tablet": 8
+    },
+    "meshSizes": {
+      "ground-bed": [
+        30,
+        0.02,
+        30
+      ],
+      "lookout-deck": [
+        18,
+        0.691,
+        18
+      ]
+    }
+  },
+  "sun": [
+    -0.84,
+    -0.97,
+    0.778
+  ],
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "reviewLights": [
+    [
+      [
+        0,
+        28,
+        17
+      ],
+      [
+        0,
+        1,
+        18
+      ],
+      26,
+      9340,
+      [
+        1,
+        0.917,
+        0.85
+      ]
+    ],
+    [
+      [
+        1,
+        -28,
+        12
+      ],
+      [
+        0,
+        -5,
+        18
+      ],
+      25,
+      7201,
+      [
+        1,
+        0.95,
+        0.87
+      ]
+    ]
+  ],
+  "shotGroups": {
+    "整楼": [
+      "hero",
+      "east",
+      "west",
+      "look"
+    ],
+    "入口与回廊": [
+      "gate",
+      "stone",
+      "porch",
+      "fret"
+    ],
+    "屋顶与题匾": [
+      "letters",
+      "bird",
+      "spire"
+    ]
+  }
+}

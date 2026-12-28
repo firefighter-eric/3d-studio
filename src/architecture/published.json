@@ -271,5 +271,18 @@
     "bytes": 10184404,
     "sha256": "738911894c6f7974eca8bd6d4e913997684a4e92ec24f9d036712996249bfa40",
     "previewSHA256": "0650ac3ee4a6052a62ed29f6ab6dca0be06476cd0452620390f42c7756e10846"
+  },
+  "yellow-crane-tower": {
+    "size": [
+      39.4256,
+      51.4,
+      39.4256
+    ],
+    "triangles": 7064914,
+    "instances": 1630,
+    "meshes": 48,
+    "bytes": 5338936,
+    "sha256": "48f02a45ef4a50c83833b4558c68f535a21c57b0e6830fa0df0f5948a2e48c4d",
+    "previewSHA256": "7fab65d854b96075eea659a462e0a074d036fb2c11b637ec865460d79d2aac3a"
   }
 }
