@@ -30,6 +30,7 @@ import s27 from '../../scripts/architecture/petronas-twin-towers.json'
 import s28 from '../../scripts/architecture/burj-al-arab.json'
 import s29 from '../../scripts/architecture/taj-mahal.json'
 import s30 from '../../scripts/architecture/himeji-castle.json'
+import s31 from '../../scripts/architecture/colosseum.json'
 
 export const studies = {
   'apple-park': s0,
@@ -63,4 +64,5 @@ export const studies = {
   'burj-al-arab': s28,
   'taj-mahal': s29,
   'himeji-castle': s30,
+  'colosseum': s31,
 }

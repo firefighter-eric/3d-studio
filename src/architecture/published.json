@@ -401,5 +401,18 @@
     "bytes": 36268708,
     "sha256": "f6fc1739a5215dd18a92b4f3695abd4245d6d475fa05dcd03f51dcf67d463694",
     "previewSHA256": "5ac6416885aae5a781b9efc22709aea782728036692430b7af67679c9a0f9d11"
+  },
+  "colosseum": {
+    "size": [
+      199.12,
+      54.55,
+      167.1201
+    ],
+    "triangles": 5297602,
+    "instances": 539,
+    "meshes": 57,
+    "bytes": 31256744,
+    "sha256": "8aa6664596d852e4354cfa7ea583649e5093e2b9d8fd2a045b697932149d3d5d",
+    "previewSHA256": "1c6793c871acdb1fc555788c56d7d2216e552cde71d3721803f1ddf0f243c8ac"
   }
 }
