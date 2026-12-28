@@ -362,5 +362,18 @@
     "bytes": 4715012,
     "sha256": "32fecc475bb1763a9c240ee188a64b28ddc308e1617ef094012b730c2db64543",
     "previewSHA256": "ee3ba2047d62dad1b9064977dfa4c2e49511a849d96c36d01f405859068f7f64"
+  },
+  "burj-al-arab": {
+    "size": [
+      190.124,
+      326.5,
+      328.292
+    ],
+    "triangles": 4054120,
+    "instances": 774,
+    "meshes": 172,
+    "bytes": 13952108,
+    "sha256": "075c711e9253c937ea20d24e7ebc1858a1b0ef60be32857c1bbba795a9c635f7",
+    "previewSHA256": "a3da40be4282473354672a0d43d8f62d5d689b0666fd508f12523765659f2a3f"
   }
 }

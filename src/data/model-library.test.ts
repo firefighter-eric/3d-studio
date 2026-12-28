@@ -236,6 +236,13 @@ test('Chinese, English, spelling variants and model aliases search across collec
   for (const query of ['哈利法塔', '迪拜塔', 'Burj Khalifa', 'Khalif', 'Burj Dubai']) {
     assert.deepEqual(search(query).map(model => model.id), ['burj-khalifa'])
   }
+  for (const query of ['帆船酒店', '阿拉伯塔', 'Burj Al Arab', 'Burj-Al-Arab', 'Jumeirah Dubai']) {
+    assert.deepEqual(search(query).map(model => model.id), ['burj-al-arab'])
+  }
+  for (const query of ['Dubai', '迪拜']) {
+    const ids = search(query).map(model => model.id)
+    assert.ok(ids.includes('burj-khalifa') && ids.includes('burj-al-arab'))
+  }
   for (const query of ['空中逃逸试验','In-flight Abort','C205','B1046.4','IFA','ifa','Dragon IFA']) {
     assert.deepEqual(search(query).map(model => model.id), ['dragon-inflight-abort'])
   }
