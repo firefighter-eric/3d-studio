@@ -9,7 +9,7 @@ import { exteriorNear, rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { Building } from './Building'
 import { frameShot } from './framing'
-import { envelope, study, type BuildingId, type Shot } from './specs'
+import { buildingPath, envelope, study, type BuildingId, type Shot } from './specs'
 import './building.css'
 
 const fromZUp = ([x,y,z]:number[]) => new Vector3(x,z,-y)
@@ -161,7 +161,10 @@ export function BuildingCanvas({ id, shot, rotate, actions, onVRReady }: Props) 
       </Suspense>
     </Canvas>
     {stats && rotate && <output style={{position:'absolute',top:114,left:20,background:'#fff',color:'#222',padding:6}}>{rate || '计时中…'}</output>}
-    {!ready && <div className="canvas-loading" role="status"><span/>正在加载建筑…</div>}
+    {!ready && <div className="building-preview" role="status">
+      <img src={buildingPath(id) + '.webp'} alt="" fetchPriority="high" decoding="async" />
+      <div>正在加载三维模型 · {(envelope(id).bytes / 1048576).toFixed(2)} MiB</div>
+    </div>}
   </div></CanvasBoundary>
 }
 

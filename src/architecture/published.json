@@ -206,5 +206,18 @@
     "bytes": 29043684,
     "sha256": "c25800ef4c4f4d405e01ebae35c1171bcd84ac7444e09a2fe614bf5be2a0f7af",
     "previewSHA256": "a18da7c726cb66496576ba08ebcfd3faf0ba2539931985a744d7e41caaad7ca0"
+  },
+  "tokyo-skytree": {
+    "size": [
+      157.6142,
+      634,
+      96.8751
+    ],
+    "triangles": 10641150,
+    "instances": 3218,
+    "meshes": 166,
+    "bytes": 12644004,
+    "sha256": "fc5e670ec1df2da1b5fa451b28c20b3a5f647c3474b9447dc559d12869451e12",
+    "previewSHA256": "6854abe61ecf1196b5f623eaa5b7af17c3182b4311ed51185399eff9b68c28ea"
   }
 }
