@@ -14,6 +14,7 @@ import s11 from '../../scripts/architecture/hall-of-prayer.json'
 import s12 from '../../scripts/architecture/burj-khalifa.json'
 import s13 from '../../scripts/architecture/eiffel-tower.json'
 import s14 from '../../scripts/architecture/sydney-opera-house.json'
+import s15 from '../../scripts/architecture/sagrada-familia.json'
 
 export const studies = {
   'apple-park': s0,
@@ -31,4 +32,5 @@ export const studies = {
   'burj-khalifa': s12,
   'eiffel-tower': s13,
   'sydney-opera-house': s14,
+  'sagrada-familia': s15,
 }

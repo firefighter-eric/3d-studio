@@ -193,5 +193,18 @@
     "bytes": 22814404,
     "sha256": "2a50b3530408c381247f42ec5d9f6541e57563277a8b582888dd103e243def16",
     "previewSHA256": "62e64f46963bc858a30c1c9c93d868a85f970f8a657b8bb35fb826853ffb0814"
+  },
+  "sagrada-familia": {
+    "size": [
+      124.0001,
+      174.8,
+      144
+    ],
+    "triangles": 11556413,
+    "instances": 1110,
+    "meshes": 267,
+    "bytes": 29043684,
+    "sha256": "c25800ef4c4f4d405e01ebae35c1171bcd84ac7444e09a2fe614bf5be2a0f7af",
+    "previewSHA256": "a18da7c726cb66496576ba08ebcfd3faf0ba2539931985a744d7e41caaad7ca0"
   }
 }

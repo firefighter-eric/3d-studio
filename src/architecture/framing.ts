@@ -6,7 +6,10 @@ const fromZUp = ([x,y,z]:number[]) => new Vector3(x,z,-y)
 export function frameShot(view: Shot, bounds: Box3, width: number, height: number, hero: boolean) {
   const eye = fromZUp(view.eye), target = fromZUp(view.at)
   const vertical = view.frame[1]/view.frame[0]
-  const clear = hero ? Math.max(.52, 1-181/height) : 1
+  // On a touch display the shot picker can occupy the top 120 px.
+  // Portrait compositions use the full vertical frame for the spire.
+  const reserved = vertical >= 1 ? 236 : 196
+  const clear = hero ? Math.max(.40, 1-reserved/height) : 1
   const factor = Math.max(height/width, vertical/clear)
   const requested = 2 * Math.atan(18 * factor / view.lens)
   // A dolly backwards can cross an aisle, wall or slab. At an interior

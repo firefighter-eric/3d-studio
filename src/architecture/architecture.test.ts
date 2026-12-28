@@ -135,3 +135,19 @@ test('a portrait crop cannot back a stadium visitor through the seats or gallery
   assert.ok(hero.fov<=65.001)
   assert.ok(hero.eye.distanceTo(hero.target)>new Vector3(...shots.hero.eye).distanceTo(new Vector3(...shots.hero.at)))
 })
+
+test('the cross and tower tips clear the shot picker on a narrow touch screen', () => {
+  for (const id of ['sagrada-familia','burj-khalifa','eiffel-tower','shanghai-tower'] as const) {
+    const [width,height,depth] = envelope(id).size
+    const bounds = new Box3(new Vector3(-width/2,0,-depth/2),new Vector3(width/2,height,depth/2))
+    for (const [w,h] of [[286,468],[356,557],[480,520],[662,510]]) {
+      const { eye,target,fov } = frameShot(study(id).shots.hero,bounds,w,h,true)
+      const camera = new PerspectiveCamera(fov,w/h,.05,1e5)
+      camera.position.copy(eye)
+      camera.lookAt(target)
+      camera.updateMatrixWorld()
+      const top = new Vector3(0,height,0).project(camera)
+      assert.ok((1-top.y)*h/2 > 124, id+' at '+w+'×'+h)
+    }
+  }
+})
