@@ -25,6 +25,7 @@ import s22 from '../../scripts/architecture/yingxian-wooden-pagoda.json'
 import s23 from '../../scripts/architecture/cctv-headquarters.json'
 import s24 from '../../scripts/architecture/national-centre-performing-arts.json'
 import s25 from '../../scripts/architecture/bank-of-china-tower.json'
+import s26 from '../../scripts/architecture/marina-bay-sands.json'
 
 export const studies = {
   'apple-park': s0,
@@ -53,4 +54,5 @@ export const studies = {
   'cctv-headquarters': s23,
   'national-centre-performing-arts': s24,
   'bank-of-china-tower': s25,
+  'marina-bay-sands': s26,
 }

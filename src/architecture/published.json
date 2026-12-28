@@ -336,5 +336,18 @@
     "bytes": 9568872,
     "sha256": "c1ee7d5ca926a06c860ac4d6baf202c00f5554fd9e0114d1e0e7ca5a2e1daef7",
     "previewSHA256": "270110fa381a8f4f465ee8e4c7429f1277b47df490bf7bb1c13aa1f46fb8206c"
+  },
+  "marina-bay-sands": {
+    "size": [
+      389.6694,
+      206.9,
+      125.5482
+    ],
+    "triangles": 5027972,
+    "instances": 792,
+    "meshes": 67,
+    "bytes": 9536688,
+    "sha256": "2c355c14d010204a5494cea399b3734ef801391071656650789e1dfadebdf488",
+    "previewSHA256": "0af6ea6f8e1b4f71f121cf0d9eacc9e6848bf80c750fb410f3da55fc90d3f47f"
   }
 }
