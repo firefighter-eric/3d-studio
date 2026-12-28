@@ -7,6 +7,8 @@ export type Study = {
   name: string; english: string; place: string; author: string; about: string
   sizing: string; limits: string; aliases: string[]; sources: string[][]
   shots: Record<string, Shot>; sun?: number[]; city?: boolean; visitor: number[]
+  /** Finished exterior grade above the lowest point of a model with a basement. */
+  grade?: number
 }
 export function isBuilding(id: string): id is BuildingId {
   return Object.hasOwn(studies, id)

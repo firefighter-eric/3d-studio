@@ -12,7 +12,7 @@ import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { CanvasBoundary, ContextLossGuard, RenderReady, StudioLights, type ViewActions } from '../components/StudioCanvas'
 import { isSpacecraftId } from '../spacecraft/specs'
 import { SpacecraftModel } from '../spacecraft/SpacecraftModel'
-import { arrange, fieldOfView, framing, measure, niceStep, streetView, type Lineup, type Subject } from './layout'
+import { arrange, fieldOfView, framing, gridSheet, measure, niceStep, streetView, type Lineup, type Subject } from './layout'
 
 // Read the GLB before the product viewer's fit-to-card transform. The
 // spacecraft viewer already preserves metres and batches the repeated parts.
@@ -34,7 +34,7 @@ function Exhibits({ subjects, onLayout }: Pick<Props, 'subjects' | 'onLayout'>) 
     const groups = row.current!.children
     const layout = arrange(subjects.map((subject, index) => {
       const group = groups[index]
-      // Orient cars broadside and floor every item at its measured minimum.
+      // Orient cars broadside before measuring the unplaced model.
       group.position.set(0, 0, 0)
       if (!bounds.has(subject)) bounds.set(subject, measure(group))
       return { subject, bounds: bounds.get(subject)! }
@@ -50,11 +50,11 @@ function Exhibits({ subjects, onLayout }: Pick<Props, 'subjects' | 'onLayout'>) 
 }
 
 function Grid({ layout, step }: { layout: Lineup; step: number }) {
-  const extent = Math.max(layout.width, layout.depth, layout.height, 4)
+  const sheet = useMemo(() => gridSheet(layout), [layout])
   const uniforms = useMemo(() => ({ spacing: { value: step } }), [step])
   return <>
     <mesh rotation-x={-Math.PI/2}>
-      <planeGeometry args={[extent * 120, extent * 120]} />
+      <shapeGeometry args={[sheet]} />
       <shaderMaterial transparent depthWrite={false} uniforms={uniforms}
         vertexShader={`
           varying vec2 pos;
@@ -188,7 +188,7 @@ export function MetricCanvas(props: Props) {
     }
     const item = layout?.items.find(item => item.index === focus)
     const { width, height } = item ?? layout ?? { width: 1, height: 1 }
-    return { x: item?.x ?? 0, y: item?.floor, z: (item?.front ?? 0) + Math.max(1, width * .84, (height - 1.62) * 1.4) }
+    return { x: item?.x ?? 0, y: Math.max(0, item?.floor ?? 0), z: (item?.front ?? 0) + Math.max(1, width * .84, (height - 1.62) * 1.4) }
   }, [layout, focus])
   const click = mark && ((event: ThreeEvent<MouseEvent>) => {
     if (event.delta > 4) return

@@ -175,6 +175,7 @@ export function BuildingDetails({ id }: { id: BuildingId }) {
       <div><dt>所在地</dt><dd>{spec.place}</dd></div>
       <div><dt>设计</dt><dd>{spec.author}</dd></div>
       <div><dt>宽 × 高 × 深</dt><dd>{asset.size.map(m=>Number(m.toFixed(3))).join(' × ')} m</dd></div>
+      {spec.grade != null && <div><dt>地上 / 地下</dt><dd>{Number((asset.size[1]-spec.grade).toFixed(3))} m / {spec.grade} m</dd></div>}
       <div><dt>模型文件</dt><dd>GLB · {(asset.bytes / 1048576).toFixed(2)} MiB · 米制</dd></div>
     </dl>
     <p className="sidebar-footnote">{spec.limits}</p>

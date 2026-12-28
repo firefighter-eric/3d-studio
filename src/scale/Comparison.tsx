@@ -30,6 +30,9 @@ function Picker({ ids, figure }: { ids: AssetId[]; figure: boolean }) {
   </div>
 }
 
+const focusLabel = ({ subject, height, floor }: Lineup['items'][number]) => label(subject)
+  + (floor < 0 ? ' · 地上 ' + nameOfSize(height + floor) : ' · 高 ' + nameOfSize(height))
+
 const label = (id: Subject) => id === 'person' ? '人物参照' : assetById[id].name
 export default function Comparison({ ids, figure }: { ids: AssetId[]; figure: boolean }) {
   const subjects = useMemo<Subject[]>(() => figure ? [...ids, 'person'] : ids, [ids,figure])
@@ -118,7 +121,7 @@ export default function Comparison({ ids, figure }: { ids: AssetId[]; figure: bo
             {screen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button>
         </div>
         <div className="metric-hud" role="status">
-          {error || (measure ? feedback : focus === -2 ? '楼前 · 视线高度 1.62 m' : eye ? '视线高度 1.62 m' : selected ? label(selected.subject) + ' · 高 ' + nameOfSize(selected.height) : '')}
+          {error || (measure ? feedback : focus === -2 ? '楼前 · 视线高度 1.62 m' : eye ? '视线高度 1.62 m' : selected ? focusLabel(selected) : '')}
           {measure && points.length > 0 && <button onClick={() => setPoints([])}>重测</button>}
         </div>
         <ViewToolbar actions={actions} autoRotate={auto} setAutoRotate={value => {
@@ -143,10 +146,12 @@ export default function Comparison({ ids, figure }: { ids: AssetId[]; figure: bo
         </div>
         <div className="scene-added-heading"><span>宽 × 高 × 深</span><strong>{ids.length} / {MAX_ADDITIONS}</strong></div>
         <ul className="metric-row">
-          {layout?.items.map(({ subject, index, width, height, depth }) => <li key={index}>
+          {layout?.items.map(({ subject, index, width, height, depth, floor = 0 }) => <li key={index}>
             <button aria-pressed={focus === index} aria-label={'聚焦 ' + label(subject)} onClick={() => aim(index)}>
               {subject === 'person' ? <PersonStanding size={30}/> : <img width="36" height="36" src={libraryModelById[subject].preview} alt="" />}
-              <span>{label(subject)}<small>{[width,height,depth].map(nameOfSize).join(' × ').replaceAll(/ (m|km|mm)\b/g, '\u00a0$1')}</small></span>
+              <span>{label(subject)}<small>{[width,height,depth].map(nameOfSize).join(' × ').replaceAll(/ (m|km|mm)\b/g, '\u00a0$1')}</small>
+                {floor < 0 && <small>地上 {nameOfSize(height + floor)} · 地下 {nameOfSize(-floor)}</small>}
+              </span>
             </button>
             {subject !== 'person' && <button aria-label={'移除 ' + label(subject)} onClick={() => {
               location.hash = comparisonHash(ids.filter((_,i) => i !== index), figure)

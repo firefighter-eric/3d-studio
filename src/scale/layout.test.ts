@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { getBounds, NodeIO } from '@gltf-transform/core'
 import { Box3, BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
-  Mesh, MeshBasicMaterial, PerspectiveCamera, Quaternion, Vector3 } from 'three'
+  Mesh, MeshBasicMaterial, PerspectiveCamera, Quaternion, Raycaster, ShapeGeometry, Vector3 } from 'three'
 import { createInstances, MAX_ADDITIONS } from '../data/catalog'
 import { libraryModelById } from '../data/model-library'
 import { readRoute } from '../data/navigation'
 import { presentAtScale } from '../components/modelVR'
 import { comparisonHash, fromBase, measurable, samples } from './links'
-import { arrange, fieldOfView, framing, measure, nameOfSize, niceStep } from './layout'
+import { arrange, fieldOfView, framing, gridSheet, measure, nameOfSize, niceStep, streetView } from './layout'
 
 test('metric links preserve repeats and do not edit the stage or admit unscaled assets', () => {
   const stored = createInstances(['tesla-model-3', 'rocket', 'tesla-model-3'], [])
@@ -113,4 +113,51 @@ test('room-scale VR never resizes and restores the camera for both reference spa
     assert.equal(camera.far,600)
     assert.equal(model.position.length(),0)
   }
+})
+
+test('a basement is below the grid, street and eye height, even beside a rocket', () => {
+  const box = (width:number,height:number,depth:number) =>
+    new Box3(new Vector3(-width/2,0,-depth/2),new Vector3(width/2,height,depth/2))
+  const pyramid = { subject: 'louvre-pyramid' as const, bounds: box(110,30.74,110) }
+  const figure = { subject: 'person' as const, bounds: box(.6,1.75,.3) }
+  const solo = arrange([pyramid, figure])
+  assert.ok(solo.street && Math.abs(solo.street.y) < .01)
+  assert.ok(Math.abs(streetView(solo.street).position.y-1.62)<.01)
+  const building = solo.items.find(item => item.index === 0)!
+  for (const [w,h] of [[660,660],[880,660],[354,486]]) {
+    const overview = framing(solo,w,h,false)
+    assert.deepEqual(overview, framing(building,w,h,false))
+    assert.equal(overview.target.x, 0)
+    assert.ok(Math.abs(overview.target.y - 6.27) < .001)
+    const camera = new PerspectiveCamera(fieldOfView,w/h,.01,10000)
+    camera.position.copy(overview.position)
+    camera.lookAt(overview.target)
+    camera.updateMatrixWorld(true)
+    const placed = pyramid.bounds.clone().translate(building.shift)
+    for (const a of [placed.min,placed.max]) for (const b of [placed.min,placed.max]) {
+      for (const c of [placed.min,placed.max]) {
+        const p = new Vector3(a.x,b.y,c.z).project(camera)
+        assert.ok(Math.abs(p.x) < .91 && Math.abs(p.y) <= 1 - 165 / h)
+      }
+    }
+  }
+  const row = arrange([pyramid, {subject:'super-heavy-b23', bounds:box(17.55,72.3,14.43)}, pyramid, figure])
+  assert.equal(row.street, undefined)
+  assert.equal(row.floor, -9.1)
+  assert.equal(row.items[0].floor, 0)
+  assert.ok(Math.abs(row.height-81.4) < .001)
+  assert.equal(framing(row, 840, 560, true).position.y, 1.62)
+  const grid = new Mesh(new ShapeGeometry(gridSheet(row)), new MeshBasicMaterial())
+  grid.rotation.x = -Math.PI/2
+  grid.updateMatrixWorld()
+  const down = (x:number,z:number) => new Raycaster(new Vector3(x,2,z),new Vector3(0,-1,0)).intersectObject(grid)
+  for (const item of row.items.filter(s => s.subject === pyramid.subject)) {
+    const bounds = pyramid.bounds.clone().translate(item.shift)
+    assert.ok(Math.abs(bounds.max.y-21.64)<.001)
+    assert.equal(framing(item, 840, 560, true).position.y, 1.62)
+    assert.equal(down(item.x, -42).length, 0)
+    assert.ok(down(item.x, 1).length && down(item.x, -111).length)
+  }
+  grid.geometry.dispose()
+  grid.material.dispose()
 })
