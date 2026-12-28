@@ -1,12 +1,12 @@
-import { Box3, InstancedMesh, Matrix4, Mesh, Vector3, type Object3D } from 'three'
+import { Path, Shape, Box3, InstancedMesh, Matrix4, Mesh, Vector3, type Object3D } from 'three'
 import { isBuilding, study } from '../architecture/specs'
 import type { AssetId } from '../data/catalog'
 
 export type Subject = AssetId | 'person'
 export type Size = { width: number; height: number; depth: number }
 type Position = { x?: number; front?: number; floor?: number }
-export type Stand = Size & Position & { subject: Subject; index: number; x: number; shift: Vector3 }
-export type Lineup = Size & { items: Stand[]; street?: Vector3 }
+export type Stand = Size & Position & { floor: number; subject: Subject; index: number; x: number; shift: Vector3 }
+export type Lineup = Size & { floor: number; items: Stand[]; street?: Vector3 }
 
 // Measure actual vertices. Bounding boxes of rotated instances can be much
 // larger than their contents, especially for sloping branches and towers.
@@ -38,9 +38,12 @@ export function measure(root: Object3D) {
 export function arrange(objects: { subject: Subject; bounds: Box3 }[]): Lineup {
   const items: Stand[] = objects.map(({ subject, bounds }, index) => {
     const { x: width, y: height, z: depth } = bounds.getSize(new Vector3())
-    const shift = new Vector3(-(bounds.min.x + bounds.max.x) / 2, -bounds.min.y, -bounds.max.z)
-    return { subject, index, x: 0, width, height, depth, shift }
-  }).sort((a,b) => a.height - b.height)
+    const grade = isBuilding(subject) ? study(subject).grade ?? 0 : 0
+    if (!Number.isFinite(grade) || grade < 0 || (grade > 0 && grade >= height)) throw Error('Invalid ground level')
+    const shift = new Vector3(-(bounds.min.x + bounds.max.x) / 2, -bounds.min.y - grade, -bounds.max.z)
+    return { subject, index, x: 0, width, height, depth, shift, floor: grade ? -grade : 0 }
+  }).sort((a,b) => (a.height + a.floor) - (b.height + b.floor))
+  const floor = Math.min(0, ...items.map(item => item.floor))
   // One building: put the visitor on the approach, not hundreds of metres
   // across an empty lot. Store its sightline in the local metre frame.
   const models = items.filter(item => item.subject !== 'person')
@@ -55,21 +58,37 @@ export function arrange(objects: { subject: Subject; bounds: Box3 }[]): Lineup {
       person.floor = street.y
       person.shift.add(street)
     }
-    return { items, street, width: building.width, height: building.height, depth: building.depth }
+    return { items, street, floor, width: building.width, height: building.height, depth: building.depth }
   }
   let width = 0, height = 0, depth = 0
   items.forEach((item,i) => {
     if (i) width += .18 * Math.max(item.width, items[i-1].width, Math.min(item.height, items[i-1].height))
     item.x = width + item.width / 2
     width += item.width
-    height = Math.max(height, item.height)
+    height = Math.max(height, item.height + item.floor)
     depth = Math.max(depth, item.depth)
   })
   for (const item of items) {
     item.x -= width / 2
     item.shift.x += item.x
   }
-  return { items, width, height, depth }
+  return { items, width, floor, height: height - floor, depth }
+}
+
+// Cut real holes in the comparison grid so it neither obscures the atrium
+// nor intercepts a distance measurement taken through a roof opening.
+// This shape will be rotated -90 degrees about X. Sheet Y maps to -world Z.
+export function gridSheet(layout: Lineup) {
+  const r = Math.max(layout.width, layout.depth, layout.height, 4) * 60
+  const sheet = new Shape()
+  sheet.moveTo(-r,-r).lineTo(-r,r).lineTo(r,r).lineTo(r,-r).closePath()
+  for (const { x, floor = 0, front = 0, width, depth } of layout.items) {
+    if (floor >= 0) continue
+    const hole = new Path(), l = x - width/2, h = x + width/2
+    hole.moveTo(l,-front).lineTo(h,-front).lineTo(h,depth-front).lineTo(l,depth-front).closePath()
+    sheet.holes.push(hole)
+  }
+  return sheet
 }
 
 export const nameOfSize = (v: number) => v < 1
@@ -97,7 +116,9 @@ export function framing(subject: Size & Position, w: number, h: number, eye: boo
   const clear = Math.max(.4, 1 - 166 / h)
   const distance = Math.max((height * c + depth * s) / clear, width * h / w / .89, .04) / (2 * tan)
     + (height * s + depth * c) / 2
-  const target = new Vector3(x, floor + (eye ? Math.min(1.62, height / 2) : height / 2), front - depth / 2)
-  if (eye) return { target, position: new Vector3(x, floor + 1.62, front + Math.max(1, distance - depth / 2)) }
+  const grade = Math.max(0, floor)
+  const targetY = eye ? Math.min(grade + 1.62, (floor + height + grade) / 2) : floor + height / 2
+  const target = new Vector3(x, targetY, front - depth / 2)
+  if (eye) return { target, position: new Vector3(x, grade + 1.62, front + Math.max(1, distance - depth / 2)) }
   return { target, position: target.clone().add(new Vector3(0, distance * s, distance * c)) }
 }

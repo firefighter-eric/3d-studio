@@ -232,5 +232,18 @@
     "bytes": 12026104,
     "sha256": "18cdc6ea32cdb82203822557ac477a8e101dfcdfb34c88f8d661c866f504d605",
     "previewSHA256": "5a3f0fa3aa2753a6c0bb0fbbca2b2f41a6260f8f7a17b012712eb5a2b6922a28"
+  },
+  "louvre-pyramid": {
+    "size": [
+      110.2,
+      30.74,
+      99.1
+    ],
+    "triangles": 7701513,
+    "instances": 2006,
+    "meshes": 131,
+    "bytes": 11807156,
+    "sha256": "7fb592cf13be7d1925dc2882f277034373b2242f198346d99ec02005a616fb07",
+    "previewSHA256": "4159f7ba44e6985170ab46d68f52bc550b562f10a4fbf7a0da075d4f3831ad13"
   }
 }
