@@ -252,6 +252,15 @@ def masonry_surface(name, selected, style="lime", period=5., n=512, seed=14):
             pores=max(0,-a-b*.4-1.1)
             tone+=broad[i]*.036-.078*pores
             h+=ripple[i]*.17-.22*pores
+        elif style=="timber":
+            # Periodic meandering grain and narrow checks. Long grain runs
+            # along V. Low-frequency drift prevents perfectly straight streaks.
+            u0=63*u+.15*st[i]+.14*drip[i]+.052*c+.013*b
+            growth=cos(tau*u0)
+            split=exp(-31*(growth+1)**2)*max(0.,drip[i]-.27)
+            wear=max(0.,broad[i]*.62+.41*c+a*.106-.384)
+            h=.07*a+.085*b+.08*c+.13*growth-.79*split+.084*drip[i]
+            tone=.85+.043*a+.031*c+.091*drip[i]+.062*growth-.231*split+.161*wear
         elif style=="polished":
             vein=broad[i]+.4*c+.17*b+sin(tau*(u-3*v))*.75
             tone=.955+.42*patina-.105*exp(-34*vein**2)-.079*exp(-3*vein**2)+a*.015
@@ -317,6 +326,13 @@ def masonry_surface(name, selected, style="lime", period=5., n=512, seed=14):
             x,y,z=map(abs,f.normal)
             u=1 if x>max(y,z) else 0
             v=1 if z>max(x,y) else 2
+            if style=="timber":
+                # Align the grain with the longest projected edge of a
+                # timber face. Keep the face orientation stable at mitres.
+                p=f.vertices
+                du=max(xyz[j][u] for j in p)-min(xyz[j][u] for j in p)
+                dv=max(xyz[j][v] for j in p)-min(xyz[j][v] for j in p)
+                if du>dv:u,v=v,u
             first=f.loop_start
             for k,j in enumerate(f.vertices):
                 st[2*(first+k)]=xyz[j][u]/period
