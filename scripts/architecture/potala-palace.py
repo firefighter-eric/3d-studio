@@ -401,12 +401,13 @@ def flights(group,tag,points,width=6.1,rise=.175,maxsteps=7,cap=True):
         L=hypot(u-x,v-y)
         az=atan2(v-y,u-x)
         if z<h or L<width: raise ValueError(tag)
+        s=skin()
         if z==h:
             rect(s,"wash",0,-rad-.211,.121,L,rad+.211,h-.129)
             rect(s,"step",0,-rad-.211,h-.129,L,rad+.211,h-.003)
-            finish(s,"turning-platform",g,(x,y,0),az)
+            assert len(s["v"])==16 and len(s["f"])==12
+            finish(s,"level-connector",g,(x,y,0),az,span=L)
             continue
-        s=skin()
         start=rad+.43
         if tag in ("western-zigzag","eastern-zigzag") and j==0: start=5.938
         stop=L-rad-.43

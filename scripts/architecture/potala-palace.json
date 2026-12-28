@@ -395,7 +395,8 @@
       "court-window": 291,
       "large-window": 211,
       "veil-window": 237,
-      "vent-window": 361
+      "vent-window": 361,
+      "level-connector": 8
     },
     "meshSizes": {
       "east-court": [

@@ -39,6 +39,26 @@ test('published plan dimensions exclude overhangs and account for repeated compo
   assert.throws(() => checkComponents('study',control,placements,bounds),/slab axis 0/)
 })
 
+test('Potala switchback links contain their two horizontal courses only', async () => {
+  const root = (await io.read(directory + '/potala-palace.glb')).getRoot()
+  const links = root.listNodes().filter(node => node.getExtras().part === 'level-connector')
+  assert.equal(links.length, 8)
+  for (const link of links) {
+    const mesh = link.getMesh()
+    const length = link.getExtras().span
+    assert.ok(mesh && length > 5 && length < 8)
+    let low = Infinity, high = -Infinity, triangles = 0
+    for (const p of mesh.listPrimitives()) {
+      const positions = p.getAttribute('POSITION')
+      triangles += (p.getIndices() ?? positions).getCount() / 3
+      low = Math.min(low, positions.getMin([])[0])
+      high = Math.max(high, positions.getMax([])[0])
+    }
+    assert.equal(triangles, 24, link.getName())
+    assert.ok(Math.abs(low) < .001 && Math.abs(high - length) < .001, link.getName())
+  }
+})
+
 function lampRepeats(primitive) {
   const plate = primitive.getAttribute('TEXCOORD_1').getArray()
   const image = primitive.getAttribute('TEXCOORD_0').getArray()
