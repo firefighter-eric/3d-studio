@@ -5,9 +5,9 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 // Keep the original PBR water in the GLB. The building viewer adds one shared
-// reflection pass for both the rippled lake and the glass roofs under it.
+// reflection pass to the water surfaces of a single, unscaled building.
 const shader = {
-  name: 'Theatre pool',
+  name: 'Reflecting pool',
   uniforms: { tDiffuse: { value: null }, color: { value: null }, textureMatrix: { value: null } },
   vertexShader: `
     uniform mat4 textureMatrix;
@@ -39,11 +39,15 @@ const shader = {
   `,
 }
 
-export function theatrePool(root: Group, level: number) {
+export function poolMirror(root: Group, level: number, water: readonly string[]) {
+  // Blender can suffix names in a session with multiple editable scenes.
+  const materialName = (part: Mesh) => Array.isArray(part.material)
+    ? '' : part.material.name.replace(/\.\d{3,}$/, '')
   const parts = root.children.filter((p): p is Mesh =>
-    p instanceof Mesh && ['Arc.lake-water', 'Arc.gallery-water'].includes(p.material.name))
-  if (parts.length !== 2) return
-  // Both meshes are authored in metres with a shared, untransformed origin.
+    p instanceof Mesh && water.includes(materialName(p)))
+  if (!water.length || parts.length !== water.length ||
+      !water.every(name => parts.some(p => materialName(p) === name))) return
+  // Water meshes are authored in metres with a shared, untransformed origin.
   // mergeGeometries allocates new arrays. Never rotate the cached GLTF.
   const geometry = mergeGeometries(parts.map(p => p.geometry))
   if (!geometry) return
@@ -63,10 +67,12 @@ export function theatrePool(root: Group, level: number) {
   return mirror
 }
 
-export function LakeReflection({ root, level, hidden }: { root: Group; level: number; hidden?: string[] }) {
+export function LakeReflection({ root, level, water, hidden }: {
+  root: Group; level: number; water: readonly string[]; hidden?: string[]
+}) {
   const gl = useThree(s => s.gl)
   const mirror = useMemo(() => gl.extensions.has('EXT_color_buffer_float')
-    ? theatrePool(root, level) : undefined, [root, level, gl])
+    ? poolMirror(root, level, water) : undefined, [root, level, water, gl])
   useFrame(({ camera }) => {
     if (!mirror) return
     // A single view reflection cannot be reused for both eyes in VR.

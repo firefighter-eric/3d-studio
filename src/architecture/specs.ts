@@ -10,6 +10,8 @@ export type Study = {
   shotGroups?: Record<string, string[]>
   /** Finished exterior grade above the lowest point of a model with a basement. */
   grade?: number
+  /** Water and its metre datum for a planar reflection in the single-model viewer. */
+  reflectingPool?: { level: number; materials: string[] }
 }
 export function isBuilding(id: string): id is BuildingId {
   return Object.hasOwn(studies, id)

@@ -375,5 +375,18 @@
     "bytes": 13952108,
     "sha256": "075c711e9253c937ea20d24e7ebc1858a1b0ef60be32857c1bbba795a9c635f7",
     "previewSHA256": "a3da40be4282473354672a0d43d8f62d5d689b0666fd508f12523765659f2a3f"
+  },
+  "taj-mahal": {
+    "size": [
+      150.591,
+      82.27,
+      273.77
+    ],
+    "triangles": 6833401,
+    "instances": 362,
+    "meshes": 46,
+    "bytes": 13829868,
+    "sha256": "b4ccdef5782f82ed0f8cb240ed323bf7d77cbc2c27a534e504d226872c0f967a",
+    "previewSHA256": "79c59dcfc8ca34e8c020d1390da987ec600e1b9ea0dc03579d12304c7af6fbc3"
   }
 }
