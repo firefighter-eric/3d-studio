@@ -388,5 +388,18 @@
     "bytes": 13829868,
     "sha256": "b4ccdef5782f82ed0f8cb240ed323bf7d77cbc2c27a534e504d226872c0f967a",
     "previewSHA256": "79c59dcfc8ca34e8c020d1390da987ec600e1b9ea0dc03579d12304c7af6fbc3"
+  },
+  "himeji-castle": {
+    "size": [
+      69.5661,
+      48.349,
+      65.29
+    ],
+    "triangles": 8864453,
+    "instances": 328,
+    "meshes": 195,
+    "bytes": 36268708,
+    "sha256": "f6fc1739a5215dd18a92b4f3695abd4245d6d475fa05dcd03f51dcf67d463694",
+    "previewSHA256": "5ac6416885aae5a781b9efc22709aea782728036692430b7af67679c9a0f9d11"
   }
 }

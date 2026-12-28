@@ -1,0 +1,966 @@
+{
+  "name": "姬路城",
+  "english": "Himeji Castle",
+  "city": false,
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "visitor": [
+    1.028,
+    -21.614,
+    0.287
+  ],
+  "sun": [
+    -0.61,
+    -0.68,
+    1.01
+  ],
+  "shots": {
+    "hero": {
+      "label": "白鹭城",
+      "eye": [
+        -90,
+        -115,
+        40.987
+      ],
+      "at": [
+        -9.27,
+        4.12,
+        19.518
+      ],
+      "lens": 52.5,
+      "frame": [
+        1314,
+        1016
+      ]
+    },
+    "west": {
+      "label": "西北连廊",
+      "eye": [
+        -115,
+        61,
+        32.287
+      ],
+      "at": [
+        -12,
+        8,
+        19.287
+      ],
+      "lens": 45.52,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "east": {
+      "label": "东面大破风",
+      "eye": [
+        114,
+        -15,
+        31.287
+      ],
+      "at": [
+        0,
+        5,
+        22.287
+      ],
+      "lens": 49.5,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "south": {
+      "label": "南面层檐",
+      "eye": [
+        0.03,
+        -142,
+        21.287
+      ],
+      "at": [
+        0,
+        0,
+        30.887
+      ],
+      "lens": 105,
+      "frame": [
+        1080,
+        954
+      ]
+    },
+    "aerial": {
+      "label": "连立式天守",
+      "eye": [
+        -24,
+        -4,
+        130.287
+      ],
+      "at": [
+        -10.8,
+        8.2,
+        8.587
+      ],
+      "lens": 43.26,
+      "frame": [
+        1194,
+        1036
+      ]
+    },
+    "crawl": {
+      "label": "庭院仰望",
+      "eye": [
+        0.4,
+        -46,
+        1.927
+      ],
+      "at": [
+        0,
+        0,
+        28.287
+      ],
+      "lens": 34,
+      "frame": [
+        1080,
+        966
+      ]
+    },
+    "north": {
+      "label": "北面中轴",
+      "eye": [
+        -3,
+        122,
+        23.287
+      ],
+      "at": [
+        -11,
+        8,
+        20.287
+      ],
+      "lens": 43.783,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "hafu": {
+      "label": "唐破风与格子窗",
+      "eye": [
+        8.7,
+        -35.5,
+        23.287
+      ],
+      "at": [
+        0.76,
+        -9.45,
+        23.837
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "end": {
+      "label": "东南天际线",
+      "eye": [
+        36,
+        -48,
+        42.187
+      ],
+      "at": [
+        0.5,
+        0.8,
+        36.787
+      ],
+      "lens": 51,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "loop": {
+      "label": "内庭回廊",
+      "eye": [
+        -3.43,
+        11.76,
+        21.427
+      ],
+      "at": [
+        -22.86,
+        12.84,
+        18.787
+      ],
+      "lens": 24,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "nw": {
+      "label": "乾小天守转角",
+      "eye": [
+        -60,
+        47,
+        22
+      ],
+      "at": [
+        -30.19,
+        15,
+        21.66
+      ],
+      "lens": 46.154,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "fish": {
+      "label": "鯱瓦与鳞纹",
+      "eye": [
+        -7.95,
+        -4.2,
+        47.753
+      ],
+      "at": [
+        -6.31,
+        0,
+        47.337
+      ],
+      "lens": 61,
+      "frame": [
+        883,
+        872
+      ]
+    },
+    "kara": {
+      "label": "唐破风檐口",
+      "eye": [
+        -9.5,
+        -25.4,
+        26.817
+      ],
+      "at": [
+        0,
+        -11.75,
+        23.387
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "grille": {
+      "label": "花头窗",
+      "eye": [
+        -39.75,
+        -0.783,
+        23.227
+      ],
+      "at": [
+        -29,
+        10.81,
+        23.597
+      ],
+      "lens": 66,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "corner": {
+      "label": "出檐与石落",
+      "eye": [
+        21.64,
+        -22.22,
+        12.717
+      ],
+      "at": [
+        11.76,
+        -9,
+        18.44
+      ],
+      "lens": 49,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "gate": {
+      "label": "水五门",
+      "eye": [
+        -18.01,
+        -13.94,
+        9.38
+      ],
+      "at": [
+        -18.2,
+        -4.6,
+        12.817
+      ],
+      "lens": 30,
+      "frame": [
+        900,
+        1075
+      ]
+    },
+    "ishi": {
+      "label": "石垣砌法",
+      "eye": [
+        5.09,
+        -19.04,
+        2.787
+      ],
+      "at": [
+        2.71,
+        -12.4,
+        5.687
+      ],
+      "lens": 36,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "front": {
+      "label": "备前丸正面",
+      "eye": [
+        -0.41,
+        -75.68,
+        1.907
+      ],
+      "at": [
+        0,
+        0,
+        22.287
+      ],
+      "lens": 52,
+      "frame": [
+        1010,
+        1090
+      ]
+    },
+    "rear": {
+      "label": "北侧总览",
+      "eye": [
+        41.61,
+        102.53,
+        55.637
+      ],
+      "at": [
+        -10,
+        8,
+        15.433
+      ],
+      "lens": 35.27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "small": {
+      "label": "西小天守",
+      "eye": [
+        -36.73,
+        -44.51,
+        12.987
+      ],
+      "at": [
+        -24.41,
+        -1.44,
+        19.027
+      ],
+      "lens": 56,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "saxis": {
+      "label": "西侧五重檐",
+      "eye": [
+        -103.522,
+        -8.951,
+        38.835
+      ],
+      "at": [
+        0,
+        0.12,
+        31.62
+      ],
+      "lens": 83.5,
+      "frame": [
+        1091,
+        963
+      ]
+    },
+    "gables": {
+      "label": "连排千鸟破风",
+      "eye": [
+        1.87,
+        -175.204,
+        1.68
+      ],
+      "at": [
+        -0.728,
+        -5.265,
+        32.88
+      ],
+      "lens": 155.4,
+      "frame": [
+        1218,
+        914
+      ]
+    },
+    "bizen": {
+      "label": "备前丸仰望",
+      "eye": [
+        -1.932,
+        -56.249,
+        2.489
+      ],
+      "at": [
+        -0.768,
+        -1.116,
+        21.559
+      ],
+      "lens": 49.8809,
+      "roll": -0.5524,
+      "frame": [
+        1066,
+        1382
+      ]
+    },
+    "link": {
+      "label": "西南四阁",
+      "eye": [
+        -158.929,
+        -117.165,
+        22.51
+      ],
+      "at": [
+        -10.46,
+        6.567,
+        23.931
+      ],
+      "lens": 82.4,
+      "frame": [
+        1192,
+        895
+      ]
+    },
+    "nishi": {
+      "label": "西小天守正面",
+      "eye": [
+        -17.865,
+        -56.59,
+        2.94
+      ],
+      "at": [
+        -24.887,
+        -4.278,
+        16.883
+      ],
+      "lens": 46.358,
+      "roll": -2.2445,
+      "frame": [
+        1111,
+        741
+      ]
+    },
+    "inui": {
+      "label": "乾小天守西面",
+      "eye": [
+        -138.58,
+        -39.634,
+        1.8
+      ],
+      "at": [
+        -30.59,
+        16.211,
+        21.19
+      ],
+      "lens": 148,
+      "frame": [
+        1266,
+        844
+      ]
+    },
+    "northern": {
+      "label": "北面两座小天守",
+      "eye": [
+        2.572,
+        164.49,
+        29.156
+      ],
+      "at": [
+        -11.709,
+        6.2,
+        29.02
+      ],
+      "lens": 86.923,
+      "frame": [
+        1310,
+        873
+      ]
+    },
+    "eastern": {
+      "label": "东面大千鸟破风",
+      "eye": [
+        92,
+        -21.101,
+        12.72
+      ],
+      "at": [
+        4.82,
+        1.008,
+        29.5
+      ],
+      "lens": 65.5,
+      "frame": [
+        1189,
+        889
+      ]
+    },
+    "patio": {
+      "label": "台所内庭",
+      "eye": [
+        -21.294,
+        3.4,
+        14.815
+      ],
+      "at": [
+        -15.693,
+        14.251,
+        14.177
+      ],
+      "lens": 21.44,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "doors": {
+      "label": "门钉与门楣",
+      "eye": [
+        -19.483,
+        -9.731,
+        11.03
+      ],
+      "at": [
+        -18.71,
+        -6.3,
+        10.93
+      ],
+      "lens": 34,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "stonecorner": {
+      "label": "算木积转角",
+      "eye": [
+        26.34,
+        -25.618,
+        6.797
+      ],
+      "at": [
+        14.231,
+        -11.322,
+        10.011
+      ],
+      "lens": 46,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "tiles": {
+      "label": "瓦当与筒瓦",
+      "eye": [
+        4.433,
+        -17.986,
+        22.647
+      ],
+      "at": [
+        1.23,
+        -13.26,
+        23.903
+      ],
+      "lens": 54,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "far": {
+      "label": "西南天际线",
+      "eye": [
+        -153,
+        -106,
+        16.087
+      ],
+      "at": [
+        -9,
+        6,
+        23.287
+      ],
+      "lens": 76,
+      "frame": [
+        1194,
+        932
+      ]
+    },
+    "work": {
+      "label": "城垣与松树",
+      "eye": [
+        -48.38,
+        -27.31,
+        7.625
+      ],
+      "at": [
+        -34.71,
+        -14.36,
+        6.409
+      ],
+      "lens": 36.142,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "northeast": {
+      "label": "东小天守",
+      "eye": [
+        25.55,
+        50.8,
+        20.373
+      ],
+      "at": [
+        5.235,
+        24.81,
+        22.45
+      ],
+      "lens": 39.79,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "waves": {
+      "label": "瓦脊与悬鱼",
+      "eye": [
+        -12.34,
+        -20.896,
+        29.777
+      ],
+      "at": [
+        -6.611,
+        -9.535,
+        29.921
+      ],
+      "lens": 41,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "plan": {
+      "label": "天守群平面",
+      "eye": [
+        -9.837,
+        4.201,
+        156.287
+      ],
+      "at": [
+        -9.814,
+        4.301,
+        0.287
+      ],
+      "lens": 63,
+      "frame": [
+        1120,
+        1110
+      ]
+    },
+    "buttress": {
+      "label": "北廊石垣",
+      "eye": [
+        -15.33,
+        56.792,
+        10.187
+      ],
+      "at": [
+        -13.363,
+        25.268,
+        15.227
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "quad": {
+      "label": "东阁回望",
+      "eye": [
+        -1.413,
+        18.098,
+        24.787
+      ],
+      "at": [
+        -19,
+        10.21,
+        19.9
+      ],
+      "lens": 19.67,
+      "frame": [
+        1120,
+        762
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      69.56612,
+      48.349,
+      65.29
+    ],
+    "tolerance": 0.018,
+    "counts": {
+      "east-shachi": 1,
+      "west-shachi": 1,
+      "sho-shachi": 6,
+      "great-chidori-shachi": 2,
+      "onigawara": 28,
+      "matsu": 10,
+      "ishiotoshi": 16,
+      "kara-gegyo": 9,
+      "twin-chidori": 4,
+      "sho-san-tiled-ridge": 3,
+      "iron-clad-gate": 1,
+      "mizu-south-six": 1,
+      "kitchen-gawara": 2,
+      "fifth-tier-tiled-ridge": 1,
+      "daitenshu-plastered-storeys": 1,
+      "bizen-great-batter": 1,
+      "first-tierS": 1
+    },
+    "meshSizes": {
+      "east-shachi": [
+        1.51107,
+        1.9,
+        0.82398
+      ],
+      "fifth-tier-tiled-ridge": [
+        12.8,
+        0.44987,
+        0.3924
+      ],
+      "mizu-south-six": [
+        16.064,
+        2.188,
+        0.578
+      ],
+      "bizen-great-batter": [
+        35.97388,
+        14.8654,
+        27.37619
+      ],
+      "daitenshu-plastered-storeys": [
+        28.456,
+        30.83,
+        20.698
+      ],
+      "iron-clad-gate": [
+        6.809,
+        4.322,
+        14.06
+      ],
+      "castle-grounds": [
+        68.4,
+        9.426,
+        65.29
+      ]
+    }
+  },
+  "reviewLights": [
+    [
+      [
+        -15.438,
+        6.842,
+        25.23
+      ],
+      [
+        -15.927,
+        12.74,
+        12.387
+      ],
+      6.4,
+      1260,
+      [
+        1,
+        1,
+        0.945
+      ]
+    ]
+  ],
+  "place": "日本 · 姬路",
+  "author": "池田辉政主持扩建",
+  "about": "从备前丸望向五重白壁，沿水五门进入大天守和三座小天守围合的内庭。近看黑漆花头窗、曲面筒瓦、悬鱼和屋脊上的鯱。",
+  "sizing": "以备前丸为局部标高零点。天守台石垣高 14.85 米，台顶至大天守屋脊 31.50 米，合计 46.35 米。两端的鯱按约 1.90 米复原，底座嵌入屋脊。总包围盒另含鯱和 0.287 米厚的场地截面，不叠加姬山海拔。大天守一、二层柱网按 25.8 × 20 米放样，东壁向南收约 0.68 米。三层、四五层和顶层分别按 21.8 × 15.8、17.8 × 11.8 和 12.8 × 9 米控制，另加粉墙、附间和出檐。",
+  "limits": "米制外观重建。范围为大天守、东、西、乾小天守、四道渡橹、附台所、水五门与周边一段石垣及土墙。未延伸至全城郭、护城河和山体，未建各阁室内和地下层。小天守标高、附属屋面、台地折线、金具、翼角和鯱按多角度资料近似。石块、瓦纹、窗饰和植栽为独立构造，未逐件复原文物。",
+  "aliases": [
+    "姫路城",
+    "白鹭城",
+    "白鷺城",
+    "Himeji-jō",
+    "White Heron Castle",
+    "姬路天守阁",
+    "Himeji Castle Japan",
+    "备前丸"
+  ],
+  "sources": [
+    [
+      "姬路市 · 城与大天守尺度",
+      "https://www.city.himeji.lg.jp/castle/0000007746.html"
+    ],
+    [
+      "官方导览 · 大天守各层和小天守",
+      "https://www.city.himeji.lg.jp/castle-archive/cmsfiles/contents/0000018/18089/11724.pdf#page=15"
+    ],
+    [
+      "姬路市 · 天守群平面与各立面",
+      "https://www.city.himeji.lg.jp/castle/0000015570.html"
+    ],
+    [
+      "姬路市 · 小天守、渡橹和水五门",
+      "https://www.city.himeji.lg.jp/castle/0000015616.html"
+    ],
+    [
+      "乾小天守 · 外观特征",
+      "https://www.city.himeji.lg.jp/kanko/0000001659.html"
+    ],
+    [
+      "特展 · 乾小天守与花头窗",
+      "https://www.shirofan.com/shiro/kinki/himeji/special/inui_kotenshu.html"
+    ],
+    [
+      "姬路观光 · 北廊",
+      "https://digitalpr.jp/amp/118741/"
+    ],
+    [
+      "东侧鯱实物记录",
+      "https://himeji.keizai.biz/headline/462/"
+    ],
+    [
+      "南面远景",
+      "https://commons.wikimedia.org/wiki/File:Shirasagi_Castle.JPG"
+    ],
+    [
+      "南面屋顶",
+      "https://commons.wikimedia.org/wiki/File:Himeji_%28263427989%29.jpeg"
+    ],
+    [
+      "备前丸",
+      "https://commons.wikimedia.org/wiki/File:From_the_Main_Viewing_Point_%282856040672%29.jpg"
+    ],
+    [
+      "西南全景",
+      "https://commons.wikimedia.org/wiki/File:Himeji_Castle_Keep_Tower_after_restoration_2015.jpg"
+    ],
+    [
+      "西小天守与水五门",
+      "https://commons.wikimedia.org/wiki/File:20160403_Himeji-Castle_3378_%2826791544156%29.jpg"
+    ],
+    [
+      "乾小天守",
+      "https://commons.wikimedia.org/wiki/File:Himeji_Castle_No09_051.jpg"
+    ],
+    [
+      "北面",
+      "https://commons.wikimedia.org/wiki/File:Himeji_castle_May09_11.jpg"
+    ],
+    [
+      "东面",
+      "https://commons.wikimedia.org/wiki/File:Himeji_Himeji-jo_Keep_Exterior_East_Side_01.jpg"
+    ],
+    [
+      "瓦鯱近景",
+      "https://commons.wikimedia.org/wiki/File:Himeji_Castle_Keep_Tower_15.jpg"
+    ],
+    [
+      "门洞近景",
+      "https://commons.wikimedia.org/wiki/File:Himeji_Castle_No09_099.jpg"
+    ]
+  ],
+  "shotGroups": {
+    "天守全景": [
+      "hero",
+      "front",
+      "far",
+      "west",
+      "east",
+      "rear",
+      "north",
+      "northern",
+      "eastern",
+      "plan",
+      "aerial"
+    ],
+    "大天守": [
+      "south",
+      "saxis",
+      "bizen",
+      "crawl",
+      "gables",
+      "end",
+      "hafu",
+      "kara",
+      "waves",
+      "tiles",
+      "fish"
+    ],
+    "三座小天守": [
+      "link",
+      "nishi",
+      "small",
+      "inui",
+      "nw",
+      "grille",
+      "northeast",
+      "loop",
+      "quad"
+    ],
+    "内庭与城垣": [
+      "corner",
+      "gate",
+      "doors",
+      "patio",
+      "buttress",
+      "stonecorner",
+      "ishi",
+      "work"
+    ]
+  },
+  "parts": [
+    "east-shachi",
+    "west-shachi",
+    "sho-shachi",
+    "great-chidori-shachi",
+    "onigawara",
+    "matsu",
+    "ishiotoshi",
+    "kara-gegyo",
+    "twin-chidori",
+    "sho-san-tiled-ridge",
+    "iron-clad-gate",
+    "mizu-south-six",
+    "kitchen-gawara",
+    "fifth-tier-tiled-ridge",
+    "daitenshu-plastered-storeys",
+    "bizen-great-batter",
+    "first-tierS"
+  ]
+}
