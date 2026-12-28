@@ -1,0 +1,541 @@
+{
+  "name": "央视总部大楼",
+  "english": "CCTV Headquarters",
+  "place": "中国 · 北京",
+  "author": "OMA · ECADI · Arup",
+  "about": "沿两座斜塔走一圈，能看到底部裙房和上部悬挑在相反方向转弯。深色斜槽在悬挑根部变密。仰头可以看到三扇圆窗，背面则有一排架在裙房屋顶的卫星天线。",
+  "sizing": "按建筑总高 234 米、低塔端高 194 米和两轴各内倾 6° 重建。以钢结构合龙标高 162.2 米及两个方向 67.165 米、75.165 米的出挑控制两端，外露底面估在 160.86 米。塔身截面按公开平面图约取 60 × 40 米和 40 × 52 米。圆台直径取 27 米，模型外廓含 176 米见方的局部前庭。",
+  "limits": "参照建成前后的图纸和照片，外墙轴距、倾斜屋面、凹槽走向、检修设备、天线、窗框、圆台标线和入口有推算。近景仅含建筑可见外部，基座在主楼附近截断，不含地下室、电视文化中心、服务楼及园区整体。",
+  "aliases": [
+    "中央电视台总部大楼",
+    "中央电视台新址",
+    "央视新大楼",
+    "央视大楼",
+    "CCTV 主楼",
+    "大裤衩",
+    "China Central Television",
+    "OMA",
+    "北京 CBD"
+  ],
+  "parts": [
+    "tower-one-face",
+    "tower-two-face",
+    "high-inner",
+    "low-inner",
+    "first-shaft",
+    "second-shaft",
+    "belly",
+    "pitched-roof",
+    "folded-window-units",
+    "graphite-troughs",
+    "sloped-roof-modules",
+    "underside-cassettes",
+    "air-intakes",
+    "circular-deck",
+    "circular-glass-floor",
+    "helipad-stanchions",
+    "fan-grille",
+    "parabolic-reflector",
+    "dish-stanchions",
+    "double-door-bay",
+    "suspended-canopy",
+    "threshold-drains",
+    "granite-plaza",
+    "passage-glazing",
+    "angular-planting"
+  ],
+  "sources": [
+    [
+      "OMA · 设计说明及实景",
+      "https://www.oma.com/projects/cctv-headquarters"
+    ],
+    [
+      "Arup · 结构方案与斜撑",
+      "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2005-issue-2.pdf#page=4"
+    ],
+    [
+      "Arup · 施工记录",
+      "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2008-issue-2.pdf#page=40"
+    ],
+    [
+      "中建钢构 · 竣工资料",
+      "https://ccsic.cscec.com/xwzx31/gskx31/201305/2712320.html"
+    ],
+    [
+      "人民网 · 两端高度",
+      "https://www.kflz.gov.cn/sitesources/sqlzw/page_pc/gzdt/jcfc/articlea1dedf4230d6459586f466a2a2583d25.html"
+    ],
+    [
+      "合龙标高与悬臂出挑",
+      "https://www.guifanku.com/899318.html"
+    ],
+    [
+      "ArchDaily · OMA 立面和标准层平面图",
+      "https://www.archdaily.com/236175/cctv-headquarters-oma/50181f8228ba0d48240005f0-cctv-headquarters-oma-elevation-01"
+    ],
+    [
+      "薄型单元玻璃幕墙",
+      "https://www.sohu.com/a/203961969_661140"
+    ],
+    [
+      "屋顶圆台",
+      "https://news.sina.cn/sa/2008-07-05/detail-ikftpnny4036851.d.html"
+    ],
+    [
+      "转角照片",
+      "https://commons.wikimedia.org/wiki/File:Beijing_-_Hujialou_Subdistrict_-_Tagzania_-_1777090034460.jpg"
+    ],
+    [
+      "幕墙细部",
+      "https://commons.wikimedia.org/wiki/File:CCTV_Beijing_6_(6805980185).jpg"
+    ],
+    [
+      "底面圆窗",
+      "https://commons.wikimedia.org/wiki/File:CCTV_Headquarters_(6349184617).jpg"
+    ]
+  ],
+  "visitor": [
+    59.45,
+    21.31,
+    0.147
+  ],
+  "shots": {
+    "hero": {
+      "label": "双塔全景",
+      "eye": [
+        359,
+        -474,
+        184
+      ],
+      "at": [
+        1.4,
+        -4,
+        114
+      ],
+      "lens": 63,
+      "frame": [
+        1196,
+        1138
+      ]
+    },
+    "city": {
+      "label": "城市俯瞰",
+      "eye": [
+        338.829,
+        -519.018,
+        248.079
+      ],
+      "at": [
+        -1.158,
+        -1.284,
+        101.841
+      ],
+      "lens": 65.8414,
+      "roll": 1.3352,
+      "frame": [
+        1322,
+        1164
+      ]
+    },
+    "overhang": {
+      "label": "双塔仰视",
+      "eye": [
+        289.331,
+        -231.451,
+        57.664
+      ],
+      "at": [
+        4.565,
+        -4.863,
+        148.453
+      ],
+      "lens": 54.3652,
+      "roll": 0.244,
+      "frame": [
+        992,
+        1324
+      ]
+    },
+    "street": {
+      "label": "街角仰视",
+      "eye": [
+        207.342,
+        -157.303,
+        0.838
+      ],
+      "at": [
+        1.698,
+        -0.451,
+        89.725
+      ],
+      "lens": 37.3579,
+      "roll": 0.2655,
+      "frame": [
+        1043,
+        1390
+      ]
+    },
+    "back": {
+      "label": "街巷远眺",
+      "eye": [
+        -384.504,
+        208.347,
+        0.6
+      ],
+      "at": [
+        -5.852,
+        -4.379,
+        94.655
+      ],
+      "lens": 56.8735,
+      "roll": 0.8278,
+      "frame": [
+        980,
+        1136
+      ]
+    },
+    "roof": {
+      "label": "斜屋面",
+      "eye": [
+        98,
+        -134,
+        431
+      ],
+      "at": [
+        0,
+        -2,
+        215
+      ],
+      "lens": 39,
+      "frame": [
+        1288,
+        932
+      ]
+    },
+    "truss": {
+      "label": "幕墙交接",
+      "eye": [
+        -19,
+        -79,
+        161
+      ],
+      "at": [
+        -6,
+        -63.36,
+        162
+      ],
+      "lens": 35,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "mullion": {
+      "label": "玻璃收边",
+      "eye": [
+        -41,
+        -64.9,
+        180
+      ],
+      "at": [
+        -38,
+        -61.6,
+        180
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "inner": {
+      "label": "内侧窄面",
+      "eye": [
+        62,
+        -56,
+        137
+      ],
+      "at": [
+        -6,
+        -44,
+        79
+      ],
+      "lens": 45,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "deck": {
+      "label": "悬挑底面",
+      "eye": [
+        53,
+        -39,
+        36
+      ],
+      "at": [
+        27,
+        -28,
+        160.86
+      ],
+      "lens": 29,
+      "frame": [
+        1160,
+        964
+      ]
+    },
+    "helipad": {
+      "label": "顶部圆台",
+      "eye": [
+        -7,
+        -82,
+        251
+      ],
+      "at": [
+        -35.47,
+        -36.22,
+        230
+      ],
+      "lens": 41,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "windows": {
+      "label": "悬挑圆窗",
+      "eye": [
+        40,
+        -46,
+        139
+      ],
+      "at": [
+        53,
+        -53,
+        160.86
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "teleport": {
+      "label": "卫星天线",
+      "eye": [
+        5,
+        -18,
+        62.5
+      ],
+      "at": [
+        -16,
+        26,
+        51
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "fan": {
+      "label": "裙楼设备",
+      "eye": [
+        -73,
+        12,
+        63
+      ],
+      "at": [
+        -49,
+        9,
+        51
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "dish": {
+      "label": "天线馈源",
+      "eye": [
+        -20,
+        12.9,
+        58.9
+      ],
+      "at": [
+        -21,
+        26.9,
+        51.31
+      ],
+      "lens": 51,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "doors": {
+      "label": "玻璃门厅",
+      "eye": [
+        56.3,
+        14.4,
+        2.335
+      ],
+      "at": [
+        60.63,
+        28.35,
+        2.388
+      ],
+      "lens": 32,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "lock": {
+      "label": "金属拉手",
+      "eye": [
+        61.22,
+        25.036,
+        1.36
+      ],
+      "at": [
+        60.54,
+        27.84,
+        1.362
+      ],
+      "lens": 46,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "canopy": {
+      "label": "悬挑雨篷",
+      "eye": [
+        -7,
+        -43,
+        4
+      ],
+      "at": [
+        -20.48,
+        -60,
+        3.04
+      ],
+      "lens": 29,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "blocks": {
+      "label": "裙房与前庭",
+      "eye": [
+        156,
+        -175,
+        97
+      ],
+      "at": [
+        10,
+        -3,
+        17
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      176,
+      234,
+      176
+    ],
+    "tolerance": 0.022,
+    "counts": {
+      "graphite-troughs": 10,
+      "folded-window-units": 8,
+      "circular-glass-floor": 3,
+      "fan-grille": 67,
+      "parabolic-reflector": 15,
+      "double-door-bay": 4,
+      "suspended-canopy": 4
+    },
+    "meshSizes": {
+      "circular-deck": [
+        27,
+        0.562,
+        27
+      ],
+      "granite-plaza": [
+        176,
+        0.147,
+        176
+      ],
+      "l-shaped-cap": [
+        111.525,
+        1.311,
+        111.525
+      ]
+    }
+  },
+  "draco": true,
+  "dense": true,
+  "city": true,
+  "texcoordBits": 17,
+  "sun": [
+    -0.42,
+    -0.85,
+    0.84
+  ],
+  "reviewLights": [
+    [
+      [
+        11,
+        -43,
+        49
+      ],
+      [
+        30,
+        -26,
+        161
+      ],
+      85,
+      44000,
+      [
+        0.89,
+        0.932,
+        1
+      ]
+    ]
+  ],
+  "shotGroups": {
+    "全景": [
+      "hero",
+      "city",
+      "street",
+      "overhang",
+      "back",
+      "roof",
+      "blocks"
+    ],
+    "幕墙与设备": [
+      "truss",
+      "mullion",
+      "inner",
+      "deck",
+      "windows",
+      "helipad",
+      "teleport",
+      "dish",
+      "fan"
+    ],
+    "入口": [
+      "canopy",
+      "doors",
+      "lock"
+    ]
+  }
+}
