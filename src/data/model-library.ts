@@ -171,7 +171,10 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
   // Keep Falcon Heavy distinct from the three-core Falcon X Heavy proposal.
   const family = compact === 'falconheavy' || /^(?:falcon|猎鹰)\d+(?:e|号)?$/.test(compact)
   const falconX = /^(falcon|猎鹰)x$/.exec(compact)
-  const terms = serial ? [serial[1]] : falconX ? [falconX[1], 'x'] : family ? [compact]
+  // Burj Dubai is the former name of Burj Khalifa. Separating its words
+  // would also match Burj Al Arab through the shared Dubai location.
+  const phrase = family || compact === 'burjdubai'
+  const terms = serial ? [serial[1]] : falconX ? [falconX[1], 'x'] : phrase ? [compact]
     : tankNames(state.query.trim().normalize('NFKC')).replace(/\b(ift|sn?|mk|bn?)[\s-]+(?=\d)/giu, '$1')
       // A decimal generation such as Starlink 3.0 would otherwise also match satellite 1130.
       .replace(/(starlink|星链)\s*v?(\d+\.\d+)\b/giu, '$1 v$2')
