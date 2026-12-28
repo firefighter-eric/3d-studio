@@ -1,0 +1,1065 @@
+{
+  "name": "罗马斗兽场",
+  "english": "Colosseum",
+  "city": false,
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "visitor": [
+    -0.843,
+    -71.37,
+    6.054
+  ],
+  "sun": [
+    -0.84,
+    0.65,
+    1.03
+  ],
+  "shots": {
+    "hero": {
+      "label": "弗拉维圆形剧场",
+      "eye": [
+        -179,
+        227,
+        162
+      ],
+      "at": [
+        0,
+        0,
+        23.2
+      ],
+      "lens": 52,
+      "frame": [
+        1380,
+        1025
+      ]
+    },
+    "west": {
+      "label": "从凯旋门一端看遗址",
+      "eye": [
+        -267,
+        -90,
+        87
+      ],
+      "at": [
+        0,
+        0,
+        23.6
+      ],
+      "lens": 43,
+      "frame": [
+        1272,
+        873
+      ]
+    },
+    "south": {
+      "label": "南面损毁的两重回廊",
+      "eye": [
+        -67,
+        -279,
+        92
+      ],
+      "at": [
+        0,
+        0,
+        25
+      ],
+      "lens": 42,
+      "frame": [
+        1264,
+        809
+      ]
+    },
+    "east": {
+      "label": "东扶壁与斗兽场长轴",
+      "eye": [
+        229,
+        36,
+        129
+      ],
+      "at": [
+        0,
+        0,
+        25
+      ],
+      "lens": 40,
+      "frame": [
+        1308,
+        1002
+      ]
+    },
+    "plan": {
+      "label": "椭圆与地下区",
+      "eye": [
+        0,
+        -1,
+        370
+      ],
+      "at": [
+        0,
+        0,
+        3
+      ],
+      "lens": 56,
+      "frame": [
+        1320,
+        1172
+      ]
+    },
+    "bird": {
+      "label": "放射状看台墙",
+      "eye": [
+        112,
+        -86,
+        177
+      ],
+      "at": [
+        1,
+        0,
+        11
+      ],
+      "lens": 29,
+      "frame": [
+        1334,
+        1086
+      ]
+    },
+    "cornice": {
+      "label": "顶檐的桅杆孔",
+      "eye": [
+        -10,
+        95,
+        61
+      ],
+      "at": [
+        -1,
+        78,
+        52.4
+      ],
+      "lens": 69,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "leaflet": {
+      "label": "科林斯半柱",
+      "eye": [
+        -9.62,
+        85,
+        36.46
+      ],
+      "at": [
+        -3.37,
+        78.35,
+        37.81
+      ],
+      "lens": 73,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "scroll": {
+      "label": "涡卷与石卵饰",
+      "eye": [
+        -1.52,
+        83,
+        24.81
+      ],
+      "at": [
+        3.39,
+        78.28,
+        25.77
+      ],
+      "lens": 64,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "doorway": {
+      "label": "托斯卡纳柱与门号",
+      "eye": [
+        -15.09,
+        92,
+        9.11
+      ],
+      "at": [
+        -13.9,
+        77.22,
+        11.72
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "folio": {
+      "label": "沿街三层拱券",
+      "eye": [
+        6,
+        115,
+        19.6
+      ],
+      "at": [
+        0,
+        77,
+        25
+      ],
+      "lens": 34,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "street": {
+      "label": "站在北侧石阶前",
+      "eye": [
+        -31.5,
+        85,
+        7.67
+      ],
+      "at": [
+        -21.34,
+        75,
+        11.13
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "stern": {
+      "label": "斯特恩砖扶壁",
+      "eye": [
+        145,
+        3,
+        27
+      ],
+      "at": [
+        91,
+        9,
+        29
+      ],
+      "lens": 26,
+      "frame": [
+        1004,
+        1050
+      ]
+    },
+    "valadier": {
+      "label": "瓦拉迪耶的补拱",
+      "eye": [
+        -166,
+        -15,
+        20
+      ],
+      "at": [
+        -85,
+        7,
+        29
+      ],
+      "lens": 29,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "gate": {
+      "label": "凯旋门的侧廊",
+      "eye": [
+        -112,
+        -23,
+        8.32
+      ],
+      "at": [
+        -88,
+        -1,
+        18
+      ],
+      "lens": 25,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "ring": {
+      "label": "首层环廊",
+      "eye": [
+        24.39,
+        70.42,
+        8.21
+      ],
+      "at": [
+        -4,
+        72.9,
+        10.6
+      ],
+      "lens": 26,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "agora": {
+      "label": "露天中央通道",
+      "eye": [
+        -52,
+        0,
+        19
+      ],
+      "at": [
+        8,
+        0,
+        13
+      ],
+      "lens": 21,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "senator": {
+      "label": "复位的贵宾石座",
+      "eye": [
+        10,
+        13,
+        16
+      ],
+      "at": [
+        37,
+        12,
+        12.6
+      ],
+      "lens": 37,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "radial": {
+      "label": "斜墙和残拱",
+      "eye": [
+        19,
+        -17,
+        26
+      ],
+      "at": [
+        -23,
+        -37,
+        19
+      ],
+      "lens": 33,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "window": {
+      "label": "砖窗和拱上洞口",
+      "eye": [
+        0,
+        -114,
+        24
+      ],
+      "at": [
+        4,
+        -65,
+        23
+      ],
+      "lens": 35,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "podium": {
+      "label": "竞技场东台",
+      "eye": [
+        50,
+        3,
+        20
+      ],
+      "at": [
+        15,
+        0,
+        7
+      ],
+      "lens": 25,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "southwall": {
+      "label": "南侧遗存近景",
+      "eye": [
+        77,
+        -65,
+        10
+      ],
+      "at": [
+        53,
+        -48,
+        18
+      ],
+      "lens": 28,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "high": {
+      "label": "从上层俯看地下区",
+      "eye": [
+        -27,
+        43,
+        39
+      ],
+      "at": [
+        0,
+        0,
+        5
+      ],
+      "lens": 32,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "trench": {
+      "label": "地下层入口",
+      "eye": [
+        12,
+        -0.47,
+        3.14
+      ],
+      "at": [
+        -29,
+        0,
+        4.3
+      ],
+      "lens": 26,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "hypogeum": {
+      "label": "地下区横墙局部",
+      "eye": [
+        -15,
+        13,
+        12.1
+      ],
+      "at": [
+        -4,
+        -9,
+        3.8
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "timber": {
+      "label": "木栈道与升降井",
+      "eye": [
+        9,
+        -12,
+        11
+      ],
+      "at": [
+        15,
+        1,
+        5.2
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "panorama": {
+      "label": "沿长轴看东西门庭",
+      "eye": [
+        -64,
+        -0.2,
+        21
+      ],
+      "at": [
+        8,
+        0,
+        13
+      ],
+      "lens": 18,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "eastorder": {
+      "label": "东面封堵拱门",
+      "eye": [
+        136.866,
+        104.819,
+        7.149
+      ],
+      "at": [
+        70.668,
+        48.178,
+        28.861
+      ],
+      "lens": 30.8995,
+      "roll": -2.1249,
+      "frame": [
+        1325,
+        994
+      ]
+    },
+    "weststeps": {
+      "label": "西墙的阶梯轮廓",
+      "eye": [
+        -160.427,
+        6.4,
+        8.338
+      ],
+      "at": [
+        -84.589,
+        8.138,
+        26.618
+      ],
+      "lens": 31.0817,
+      "roll": -1.2884,
+      "frame": [
+        1304,
+        914
+      ]
+    },
+    "westorder": {
+      "label": "西面立柱与顶窗",
+      "eye": [
+        -200.236,
+        100.461,
+        9.213
+      ],
+      "at": [
+        -65.416,
+        35.994,
+        33.23
+      ],
+      "lens": 49.9808,
+      "roll": 0.3482,
+      "frame": [
+        1104,
+        753
+      ]
+    },
+    "zenith": {
+      "label": "从东端上空看地下走道",
+      "eye": [
+        125.218,
+        11.563,
+        168.171
+      ],
+      "at": [
+        1.133,
+        7.973,
+        22.607
+      ],
+      "lens": 33.1997,
+      "roll": -0.8455,
+      "frame": [
+        1380,
+        919
+      ]
+    },
+    "esquiline": {
+      "label": "北立面与低层看台",
+      "eye": [
+        -77.026,
+        176.422,
+        176.452
+      ],
+      "at": [
+        -1.346,
+        11.166,
+        11.406
+      ],
+      "lens": 34.3009,
+      "roll": -2.2369,
+      "frame": [
+        1231,
+        820
+      ]
+    },
+    "caelian": {
+      "label": "南面高处看断墙",
+      "eye": [
+        -91.598,
+        -415.422,
+        344.509
+      ],
+      "at": [
+        -11.349,
+        5.002,
+        27.5
+      ],
+      "lens": 92.2744,
+      "roll": 0.1001,
+      "frame": [
+        1231,
+        817
+      ]
+    },
+    "spur": {
+      "label": "砖扶壁与东侧拱廊",
+      "eye": [
+        294.062,
+        112.086,
+        154.109
+      ],
+      "at": [
+        6.136,
+        0.272,
+        10.721
+      ],
+      "lens": 55.4064,
+      "roll": -1.3073,
+      "frame": [
+        1065,
+        767
+      ]
+    },
+    "order": {
+      "label": "拆去北侧外墙",
+      "eye": [
+        93,
+        140,
+        56
+      ],
+      "at": [
+        18,
+        53,
+        25
+      ],
+      "lens": 38,
+      "frame": [
+        1185,
+        833
+      ],
+      "roll": 0,
+      "hide": [
+        "envelope"
+      ]
+    },
+    "bare": {
+      "label": "第三环廊与看台",
+      "eye": [
+        44,
+        216,
+        111
+      ],
+      "at": [
+        3,
+        16,
+        16
+      ],
+      "lens": 38,
+      "frame": [
+        1198,
+        864
+      ],
+      "roll": 0,
+      "hide": [
+        "envelope",
+        "portico"
+      ]
+    },
+    "pits": {
+      "label": "单看地下区",
+      "eye": [
+        -39,
+        -63,
+        51
+      ],
+      "at": [
+        0,
+        0,
+        2
+      ],
+      "lens": 34,
+      "frame": [
+        1208,
+        868
+      ],
+      "roll": 0,
+      "hide": [
+        "envelope",
+        "portico",
+        "footing",
+        "stands",
+        "deck"
+      ]
+    },
+    "sector": {
+      "label": "东门和地下通道",
+      "eye": [
+        47,
+        33,
+        61
+      ],
+      "at": [
+        5,
+        0,
+        4
+      ],
+      "lens": 38,
+      "frame": [
+        1118,
+        772
+      ],
+      "roll": 0,
+      "hide": [
+        "deck"
+      ]
+    },
+    "axiswest": {
+      "label": "由东向西看地下井道",
+      "eye": [
+        56.013,
+        -1.104,
+        17.895
+      ],
+      "at": [
+        -0.287,
+        0.511,
+        20.033
+      ],
+      "lens": 30.9979,
+      "roll": -0.0654,
+      "frame": [
+        927,
+        617
+      ]
+    },
+    "axiseast": {
+      "label": "从西端看竞技台",
+      "eye": [
+        -58.165,
+        0.483,
+        18.053
+      ],
+      "at": [
+        -0.147,
+        2.435,
+        11.06
+      ],
+      "lens": 26.7307,
+      "roll": -0.5589,
+      "frame": [
+        945,
+        630
+      ]
+    }
+  },
+  "reviewLights": [
+    [
+      [
+        0,
+        71,
+        12.65
+      ],
+      [
+        13,
+        72,
+        7.1
+      ],
+      1.47,
+      415,
+      [
+        1,
+        0.791,
+        0.63
+      ]
+    ],
+    [
+      [
+        23,
+        70,
+        13
+      ],
+      [
+        18,
+        68,
+        7.6
+      ],
+      1.05,
+      342,
+      [
+        1,
+        0.9,
+        0.81
+      ]
+    ],
+    [
+      [
+        -10,
+        72,
+        13
+      ],
+      [
+        2,
+        73,
+        9.3
+      ],
+      1.9,
+      570,
+      [
+        1,
+        0.91,
+        0.85
+      ]
+    ]
+  ],
+  "control": {
+    "size": [
+      199.12,
+      54.55,
+      167.12
+    ],
+    "tolerance": 0.022,
+    "counts": {
+      "stylobate": 1,
+      "below-grade": 1,
+      "porta": 1,
+      "portico": 1,
+      "loggia": 1,
+      "tuscan": 37,
+      "ionic": 36,
+      "corinthian": 35,
+      "lesene": 34,
+      "velarium": 1,
+      "stern": 1,
+      "valadier": 1,
+      "ambulacrum": 1,
+      "vaults": 1,
+      "ruined-gates": 1,
+      "ruined-portico": 1,
+      "brick-crown": 1,
+      "summa-ribs": 1,
+      "ima-ribs": 1,
+      "vomitoria": 1,
+      "senators": 1,
+      "arena-lip": 1,
+      "arena-deck": 1,
+      "hypogeum": 1,
+      "lift-wells": 1,
+      "walkways": 1,
+      "hypogeum-bed": 1,
+      "attic-ties": 1,
+      "wall-clasts": 1,
+      "seeds": 294
+    },
+    "meshSizes": {
+      "stylobate": [
+        199.12,
+        1.031,
+        167.12
+      ],
+      "velarium": [
+        182.33899,
+        14.42,
+        56.86821
+      ],
+      "arena-lip": [
+        77.086,
+        0.091,
+        45.086
+      ],
+      "arena-deck": [
+        18,
+        7.235,
+        37.53701
+      ],
+      "hypogeum-bed": [
+        80.94,
+        0.36,
+        48.94
+      ]
+    }
+  },
+  "parts": [
+    "stylobate",
+    "below-grade",
+    "porta",
+    "portico",
+    "loggia",
+    "tuscan",
+    "ionic",
+    "corinthian",
+    "lesene",
+    "velarium",
+    "stern",
+    "valadier",
+    "ambulacrum",
+    "vaults",
+    "ruined-gates",
+    "ruined-portico",
+    "brick-crown",
+    "summa-ribs",
+    "ima-ribs",
+    "vomitoria",
+    "senators",
+    "arena-lip",
+    "arena-deck",
+    "hypogeum",
+    "lift-wells",
+    "walkways",
+    "hypogeum-bed",
+    "attic-ties",
+    "wall-clasts",
+    "seeds"
+  ],
+  "place": "意大利 · 罗马",
+  "author": "弗拉维王朝",
+  "about": "从北面三层石拱廊转向南面断墙，看两圈廊道消失后露出的看台支墙。沿椭圆长轴剖开局部竞技台，可以走近地下井道和通廊。",
+  "grade": 6.05,
+  "sizing": "外墙基准线长、短轴取 188 × 156 米，按近似等弧长分为 80 跨。竞技区净轴取 76 × 44 米，首层标准拱口净宽 4.20 米。以外侧广场为零点，最高檐口按 48.50 米放样。地下区地板低于竞技台约 6 米。总包围盒还包括外围一段铺地和向下 6.05 米的地层截面。",
+  "limits": "以不同时期遗址照片为准的米制外观重建。文献对轴线尺寸及多心圆放样有不同解释，这里选用一组名义尺寸，用椭圆近似，内外圈分段角度有别。残墙高度、封堵与修补、门号、石块、拱顶、楼梯、局部座席、地下隔间及参观设施按影像估算。未复原全部交通路线、古代升降设备、遮阳帆、临时脚手架和周边城区。",
+  "aliases": [
+    "古罗马斗兽场",
+    "罗马竞技场",
+    "弗拉维圆形剧场",
+    "Colosseo",
+    "Anfiteatro Flavio",
+    "Flavian Amphitheatre",
+    "Amphitheatrum Flavium",
+    "Coliseum",
+    "Rome"
+  ],
+  "sources": [
+    [
+      "斗兽场形制、开间和尺寸",
+      "https://the-colosseum.net/wp/en/description/"
+    ],
+    [
+      "外圈与内圈的平面放样",
+      "https://the-colosseum.net/wp/en/ellipse/"
+    ],
+    [
+      "考古公园 · 南面两圈廊道与旧址",
+      "https://colosseo.it/en/southern-ambulatories/"
+    ],
+    [
+      "受力分析研究 · 拱券编号和平面",
+      "https://the-colosseum.net/docs/Coccia%20Como%20Conforto%20-%20Statical%20analysis.pdf#page=7"
+    ],
+    [
+      "考古公园 · 地下通道和升降平台",
+      "https://colosseo.it/en/opere/elevators-and-platforms-or-the-machinery-behind-the-show/"
+    ],
+    [
+      "考古公园 · 地下层",
+      "https://colosseo.it/en/marvels/the-underground-levels-of-the-colosseum/"
+    ],
+    [
+      "意大利文建筑记录 · 各层尺度",
+      "https://it.wikisource.org/wiki/L%27Anfiteatro_Flavio_detto_il_Colosseo/Esterno_del_Coloss%C3%A8o"
+    ],
+    [
+      "东面高空俯视",
+      "https://commons.wikimedia.org/wiki/File:Rom_Colosseum_Sept_2021_4.jpg"
+    ],
+    [
+      "北面高空俯视",
+      "https://commons.wikimedia.org/wiki/File:Rom_Colosseum_Sept_2021_7.jpg"
+    ],
+    [
+      "东扶壁",
+      "https://commons.wikimedia.org/wiki/File:Rom_Colosseum_Sept_2021_1.jpg"
+    ],
+    [
+      "南面损毁区",
+      "https://commons.wikimedia.org/wiki/File:Rome_-_Exterior_of_the_Colosseum_%285178267201%29.jpg"
+    ],
+    [
+      "西侧补拱",
+      "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+    ],
+    [
+      "西北立面",
+      "https://commons.wikimedia.org/wiki/File:00000_-_Rome_-_Colosseum_%283505798859%29.jpg"
+    ],
+    [
+      "东段门廊",
+      "https://commons.wikimedia.org/wiki/File:001Rome_1.jpg"
+    ],
+    [
+      "向西看地下区",
+      "https://commons.wikimedia.org/wiki/File:0_Colosseum_-_Rome_111001_%282%29.JPG"
+    ],
+    [
+      "向东看竞技台",
+      "https://commons.wikimedia.org/wiki/File:0_Colosseum_-_Rome_111001_%284%29.JPG"
+    ],
+    [
+      "参观平面",
+      "https://commons.wikimedia.org/wiki/File:Colosseum_tourist_plan.jpg"
+    ]
+  ],
+  "shotGroups": {
+    "遗址全景": [
+      "hero",
+      "west",
+      "south",
+      "east",
+      "plan",
+      "bird",
+      "zenith",
+      "esquiline",
+      "caelian",
+      "spur"
+    ],
+    "拱廊与扶壁": [
+      "eastorder",
+      "weststeps",
+      "westorder",
+      "folio",
+      "street",
+      "stern",
+      "valadier",
+      "gate",
+      "ring",
+      "window",
+      "southwall",
+      "doorway",
+      "scroll",
+      "leaflet",
+      "cornice"
+    ],
+    "看台与地下区": [
+      "axiswest",
+      "axiseast",
+      "agora",
+      "panorama",
+      "radial",
+      "senator",
+      "podium",
+      "high",
+      "trench",
+      "hypogeum",
+      "timber"
+    ],
+    "分层观察": [
+      "order",
+      "bare",
+      "sector",
+      "pits"
+    ]
+  }
+}
