@@ -219,5 +219,18 @@
     "bytes": 12644004,
     "sha256": "fc5e670ec1df2da1b5fa451b28c20b3a5f647c3474b9447dc559d12869451e12",
     "previewSHA256": "6854abe61ecf1196b5f623eaa5b7af17c3182b4311ed51185399eff9b68c28ea"
+  },
+  "taipei-101": {
+    "size": [
+      199.5,
+      508,
+      199.5
+    ],
+    "triangles": 8146038,
+    "instances": 625,
+    "meshes": 152,
+    "bytes": 12026104,
+    "sha256": "18cdc6ea32cdb82203822557ac477a8e101dfcdfb34c88f8d661c866f504d605",
+    "previewSHA256": "5a3f0fa3aa2753a6c0bb0fbbca2b2f41a6260f8f7a17b012712eb5a2b6922a28"
   }
 }
