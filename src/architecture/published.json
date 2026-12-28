@@ -310,5 +310,18 @@
     "bytes": 11221960,
     "sha256": "cc1a81bfc75485ba940850d1ef4c9d312499068433b1fca75a08be568924fb24",
     "previewSHA256": "84fa1267122257f0681574fff7e5d51ef0201da8326caedffac656dd539863b4"
+  },
+  "national-centre-performing-arts": {
+    "size": [
+      250.7599,
+      54.08,
+      290.12
+    ],
+    "triangles": 7395080,
+    "instances": 347,
+    "meshes": 48,
+    "bytes": 13924476,
+    "sha256": "b4915cc055ef35e5f87a7932edd87944ecdced693287ab785d06ff397d330289",
+    "previewSHA256": "eca6845c3670f9dc9538cc0fc9cb62f2c45a03410267551ca5d62b9a63091bdd"
   }
 }

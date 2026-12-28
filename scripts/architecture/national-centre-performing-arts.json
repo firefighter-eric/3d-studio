@@ -1,0 +1,743 @@
+{
+  "name": "国家大剧院",
+  "grade": 7.4,
+  "shots": {
+    "hero": {
+      "label": "湖上全景",
+      "eye": [
+        229,
+        -434,
+        134
+      ],
+      "at": [
+        -3,
+        -32,
+        14
+      ],
+      "lens": 47.2,
+      "frame": [
+        1384,
+        857
+      ]
+    },
+    "turn": {
+      "label": "帷幕转角",
+      "eye": [
+        115,
+        -137,
+        9.676
+      ],
+      "at": [
+        9,
+        0,
+        11.32
+      ],
+      "lens": 25.7,
+      "frame": [
+        1256,
+        824
+      ]
+    },
+    "front": {
+      "label": "正面全宽",
+      "eye": [
+        0,
+        -149.1,
+        9.25
+      ],
+      "at": [
+        0,
+        0,
+        14.49
+      ],
+      "lens": 19.6,
+      "frame": [
+        1512,
+        737
+      ]
+    },
+    "end": {
+      "label": "端部窄窗",
+      "eye": [
+        120.221,
+        -3.36,
+        8.888
+      ],
+      "at": [
+        100,
+        0,
+        10.37
+      ],
+      "lens": 15.89,
+      "frame": [
+        1200,
+        930
+      ]
+    },
+    "slit": {
+      "label": "板缝蘑菇灯",
+      "eye": [
+        106.68,
+        -4.34,
+        14.98
+      ],
+      "at": [
+        104.719,
+        -3.182,
+        14.4
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "join": {
+      "label": "钛板与玻璃",
+      "eye": [
+        57,
+        -67,
+        28
+      ],
+      "at": [
+        46.2,
+        -56,
+        21
+      ],
+      "lens": 49,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "shell": {
+      "label": "屋面分格",
+      "eye": [
+        77,
+        -123,
+        306
+      ],
+      "at": [
+        0,
+        -16,
+        31
+      ],
+      "lens": 36,
+      "frame": [
+        1184,
+        988
+      ]
+    },
+    "frame": {
+      "label": "钢肋骨架",
+      "eye": [
+        147,
+        -240,
+        112
+      ],
+      "at": [
+        0,
+        0,
+        28
+      ],
+      "lens": 41,
+      "frame": [
+        1270,
+        844
+      ],
+      "roll": 0,
+      "hide": [
+        "titanium",
+        "glazing",
+        "lake",
+        "entrance",
+        "embankment",
+        "passage",
+        "halls"
+      ]
+    },
+    "lakeside": {
+      "label": "水岸视角",
+      "eye": [
+        -41.6,
+        -155.9,
+        9.165
+      ],
+      "at": [
+        6,
+        -24,
+        19.2
+      ],
+      "lens": 22.75,
+      "frame": [
+        1396,
+        806
+      ]
+    },
+    "passage": {
+      "label": "水下长廊",
+      "eye": [
+        2.74,
+        -115,
+        1.84
+      ],
+      "at": [
+        0.25,
+        -79,
+        3.255
+      ],
+      "lens": 24,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "glassroof": {
+      "label": "玻璃天棚",
+      "eye": [
+        -1.66,
+        -138,
+        2.38
+      ],
+      "at": [
+        4.74,
+        -113,
+        6.42
+      ],
+      "lens": 22,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "post": {
+      "label": "玻璃灯柱",
+      "eye": [
+        -2.8,
+        -123.1,
+        1.88
+      ],
+      "at": [
+        -6.2,
+        -118.55,
+        3.84
+      ],
+      "lens": 29,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "olive": {
+      "label": "橄榄厅",
+      "eye": [
+        -46.1,
+        -42.3,
+        11.35
+      ],
+      "at": [
+        12,
+        -47.5,
+        11.1
+      ],
+      "lens": 20,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "balcony": {
+      "label": "金色剧院",
+      "eye": [
+        20,
+        -51,
+        19
+      ],
+      "at": [
+        -9,
+        -35,
+        16
+      ],
+      "lens": 25,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "inside": {
+      "label": "玻璃肋架",
+      "eye": [
+        -48,
+        -29,
+        18
+      ],
+      "at": [
+        11,
+        -62,
+        23
+      ],
+      "lens": 21,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "core": {
+      "label": "剧场布局",
+      "eye": [
+        60,
+        -136,
+        205
+      ],
+      "at": [
+        0,
+        0,
+        9
+      ],
+      "lens": 34,
+      "frame": [
+        1190,
+        887
+      ],
+      "roll": 0,
+      "hide": [
+        "titanium",
+        "glazing",
+        "lake",
+        "entrance",
+        "embankment",
+        "passage",
+        "steel"
+      ]
+    },
+    "gate": {
+      "label": "北门入口",
+      "eye": [
+        0,
+        -182.965,
+        9.36
+      ],
+      "at": [
+        0,
+        -171,
+        11.599
+      ],
+      "lens": 17.2,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "letters": {
+      "label": "门楣题字",
+      "eye": [
+        -5,
+        -185,
+        11.1
+      ],
+      "at": [
+        0,
+        -172,
+        11.23
+      ],
+      "lens": 33,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "lantern": {
+      "label": "广场灯柱",
+      "eye": [
+        11.02,
+        -180,
+        9.88
+      ],
+      "at": [
+        7.81,
+        -175,
+        10.71
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "stairs": {
+      "label": "下行通道",
+      "eye": [
+        3.8,
+        -168.55,
+        9.23
+      ],
+      "at": [
+        1,
+        -153.7,
+        2.978
+      ],
+      "lens": 22,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "shore": {
+      "label": "湖岸回望",
+      "eye": [
+        -8.24,
+        -151.391,
+        10.416
+      ],
+      "at": [
+        23,
+        -24,
+        14.74
+      ],
+      "lens": 25,
+      "frame": [
+        1280,
+        834
+      ]
+    },
+    "detail": {
+      "label": "玻幕驳接",
+      "eye": [
+        15,
+        -57,
+        22.7
+      ],
+      "at": [
+        17,
+        -64,
+        24.15
+      ],
+      "lens": 37,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "pools": {
+      "label": "端窗近景",
+      "eye": [
+        119.866,
+        -36.27,
+        9.15
+      ],
+      "at": [
+        94,
+        -9.43,
+        15.168
+      ],
+      "lens": 25,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "section": {
+      "label": "长廊剖视",
+      "eye": [
+        10.2,
+        -141,
+        26.51
+      ],
+      "at": [
+        0,
+        -128,
+        1
+      ],
+      "lens": 35,
+      "frame": [
+        1142,
+        782
+      ],
+      "roll": 0,
+      "hide": [
+        "embankment",
+        "lake",
+        "skylight",
+        "entrance"
+      ]
+    }
+  },
+  "visitor": [
+    -44,
+    -153.9,
+    7.569
+  ],
+  "sun": [
+    -0.62,
+    -0.47,
+    1.07
+  ],
+  "control": {
+    "size": [
+      250.76,
+      54.08,
+      290.12
+    ],
+    "tolerance": 0.019,
+    "counts": {
+      "folded-titanium": 4,
+      "crown-sheet": 2,
+      "glazed-bays": 2,
+      "vestibule-doors": 23,
+      "plate-ribs": 2,
+      "flanged-ribs": 2,
+      "mushroom-lights": 4,
+      "pool-stanchion": 236
+    },
+    "meshSizes": {
+      "elliptical-sill": [
+        212.2,
+        0.148,
+        143.64
+      ],
+      "north-gallery": [
+        24,
+        0.2235,
+        80
+      ],
+      "south-gallery": [
+        24,
+        0.2235,
+        30
+      ],
+      "oval-crown-beam": [
+        46.555,
+        1.1162,
+        8.55588
+      ],
+      "granite-rim": [
+        250.76,
+        0.799,
+        263.4
+      ]
+    }
+  },
+  "reviewLights": [
+    [
+      [
+        1,
+        -102,
+        5.15
+      ],
+      [
+        0,
+        -108,
+        1
+      ],
+      19,
+      860,
+      [
+        0.81,
+        0.97,
+        1
+      ]
+    ],
+    [
+      [
+        -18,
+        -51,
+        13
+      ],
+      [
+        -1,
+        -36,
+        14
+      ],
+      18,
+      4500,
+      [
+        1,
+        0.839,
+        0.662
+      ]
+    ],
+    [
+      [
+        18,
+        -50,
+        17
+      ],
+      [
+        21,
+        -60,
+        8
+      ],
+      25,
+      3100,
+      [
+        1,
+        0.885,
+        0.738
+      ]
+    ],
+    [
+      [
+        3,
+        -159,
+        10
+      ],
+      [
+        1,
+        -161,
+        3
+      ],
+      9,
+      1700,
+      [
+        1,
+        0.927,
+        0.846
+      ]
+    ]
+  ],
+  "english": "National Centre for the Performing Arts",
+  "place": "中国 · 北京",
+  "author": "保罗·安德鲁 · 巴黎机场公司 · 北京市建筑设计研究院",
+  "about": "从湖边看两道弧线如何分开玻璃与钛板，再沿着灯柱走过水下长廊。橄榄厅内可以看到金色的歌剧院。切到钢肋骨架机位，可以单独观察顶环梁和放射状肋架。",
+  "sizing": "以人工湖水面为零标高，半椭球壳体长轴 212.2 米、短轴 143.64 米，地上高 46.68 米。按剧院公布的 18,398 块钛板和 1,226 块玻璃排布，钢架共 148 榀。北水下长廊长约 80 米、宽约 24 米。模型包含湖岸与北门局部，水面以下仅截取 7.4 米。",
+  "limits": "以建成实景为主，曲面方程、分块边界、灯具、杆件、湖形、门厅题字、廊道灯柱和橄榄厅细节据照片与资料推算。三座剧场只表现面向公共空间的体量和外壁，未还原内部舞台、观众席或最深 32.5 米的完整地下工程。单模型页在兼容的设备上显示实时湖面倒影。VR、比例对比和下载文件使用常规材质。",
+  "aliases": [
+    "北京国家大剧院",
+    "国家大剧院北京",
+    "NCPA",
+    "国家大剧院歌剧院",
+    "保罗·安德鲁",
+    "Paul Andreu",
+    "大剧院",
+    "水上明珠",
+    "巨蛋"
+  ],
+  "parts": [
+    "elliptical-sill",
+    "folded-titanium",
+    "crown-sheet",
+    "mushroom-lights",
+    "veneer-ceiling",
+    "glazed-bays",
+    "parting-ribs",
+    "stainless-spiders",
+    "plate-ribs",
+    "flanged-ribs",
+    "oval-crown-beam",
+    "rippling-pool",
+    "glass-lanes",
+    "inspection-moat",
+    "granite-rim",
+    "sagging-chain",
+    "north-gallery",
+    "south-gallery",
+    "tension-canopy",
+    "lanterns",
+    "bubble-wall",
+    "bronze-portals",
+    "olive-lower-floor",
+    "oval-balustrade",
+    "marble-foyer",
+    "auditorium-volumes",
+    "globe-lamps",
+    "planter-tree",
+    "theatre-sign",
+    "vestibule-doors",
+    "descending-stair"
+  ],
+  "sources": [
+    [
+      "国家大剧院 · 壳体、面板和第五空间",
+      "https://www.chncpa.org/cgylx/jyjg/"
+    ],
+    [
+      "国家大剧院 · 水下廊道与公共空间",
+      "https://www.chncpa.org/zwzt/zlzt/djyysg/"
+    ],
+    [
+      "竣工报道 · 钢架合龙与标高",
+      "https://news.sina.com.cn/c/2003-12-03/09091244410s.shtml"
+    ],
+    [
+      "北京旅游网 · 建筑景观与照明",
+      "https://s.visitbeijing.com.cn/attraction/101362"
+    ],
+    [
+      "施工报道 · 人工湖和南北廊道",
+      "https://ent.sina.com.cn/s/m/2007-06-11/10041591056.shtml"
+    ],
+    [
+      "壳体钢结构工艺与梁架分类",
+      "https://xiquebiaoshu.com/bidTemplate/detail/6752"
+    ],
+    [
+      "壳体施工方案 · 顶环梁",
+      "https://www.fanpusoft.com/jianzhu/gccl/526875.html"
+    ],
+    [
+      "蓬皮杜中心 · 安德鲁纵剖图",
+      "https://www.centrepompidou.fr/en/ressources/oeuvre/8KjZFio"
+    ],
+    [
+      "《建筑创作》· 设计者访谈",
+      "https://jzcz.cbpt.cnki.net/portal/journal/portal/client/paper/65a07b9fb260fbcfd1127834caf5b218"
+    ],
+    [
+      "北门照片",
+      "https://commons.wikimedia.org/wiki/File:North_gate_of_NCPA_%2820150409172850%29.JPG"
+    ],
+    [
+      "端面窄窗照片",
+      "https://commons.wikimedia.org/wiki/File:201611_Beijing_National_Centre_for_the_Performing_Arts_exterior_2.jpg"
+    ],
+    [
+      "接缝细部照片",
+      "https://commons.wikimedia.org/wiki/File:Edificio_ahuevado_%2848806225317%29.jpg"
+    ],
+    [
+      "斜侧实景",
+      "https://commons.wikimedia.org/wiki/File:China_National_Centre_for_the_Performing_Arts.jpg"
+    ],
+    [
+      "湖岸照片",
+      "https://commons.wikimedia.org/wiki/File:20160503_China_5704_Beijing_sRGB_%2829881843472%29.jpg"
+    ]
+  ],
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "shotGroups": {
+    "湖面": [
+      "hero",
+      "turn",
+      "front",
+      "end",
+      "lakeside",
+      "shore",
+      "pools",
+      "shell"
+    ],
+    "外壳": [
+      "frame",
+      "slit",
+      "join",
+      "detail"
+    ],
+    "北门与水下廊道": [
+      "gate",
+      "letters",
+      "lantern",
+      "stairs",
+      "passage",
+      "glassroof",
+      "post",
+      "section"
+    ],
+    "公共空间": [
+      "olive",
+      "inside",
+      "balcony",
+      "core"
+    ]
+  }
+}
