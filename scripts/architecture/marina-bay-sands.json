@@ -1,0 +1,678 @@
+{
+  "name": "滨海湾金沙酒店",
+  "english": "Marina Bay Sands",
+  "city": true,
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "visitor": [
+    -81.18,
+    -26.91,
+    0.251
+  ],
+  "sun": [
+    0.77,
+    0.39,
+    1.09
+  ],
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        132,
+        458,
+        165
+      ],
+      "at": [
+        5,
+        0,
+        91
+      ],
+      "lens": 36.2,
+      "frame": [
+        1392,
+        906
+      ]
+    },
+    "sweep": {
+      "label": "三座塔楼",
+      "eye": [
+        -264,
+        -411,
+        139
+      ],
+      "at": [
+        2,
+        -10,
+        103
+      ],
+      "lens": 34,
+      "frame": [
+        1276,
+        836
+      ]
+    },
+    "end": {
+      "label": "挑台仰视",
+      "eye": [
+        237,
+        -44,
+        127
+      ],
+      "at": [
+        114,
+        7,
+        172
+      ],
+      "lens": 27,
+      "frame": [
+        1194,
+        802
+      ]
+    },
+    "overview": {
+      "label": "天台俯视",
+      "eye": [
+        -4,
+        -4,
+        585
+      ],
+      "at": [
+        -4,
+        7,
+        194
+      ],
+      "lens": 36,
+      "frame": [
+        1390,
+        560
+      ]
+    },
+    "screen": {
+      "label": "玻璃遮阳翼",
+      "eye": [
+        -34,
+        45,
+        90
+      ],
+      "at": [
+        -22,
+        4,
+        106
+      ],
+      "lens": 52,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "terrace": {
+      "label": "花槽阳台",
+      "eye": [
+        -6,
+        -52,
+        104
+      ],
+      "at": [
+        -22,
+        -18,
+        108
+      ],
+      "lens": 55,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "support": {
+      "label": "开叉柱",
+      "eye": [
+        -208,
+        12,
+        181
+      ],
+      "at": [
+        -157,
+        7,
+        190
+      ],
+      "lens": 43,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "bay": {
+      "label": "海湾立面",
+      "eye": [
+        -51.475,
+        659.255,
+        4.859
+      ],
+      "at": [
+        -6.812,
+        0.131,
+        115.76
+      ],
+      "lens": 60.5048,
+      "roll": -0.5499,
+      "frame": [
+        1470,
+        980
+      ]
+    },
+    "barrage": {
+      "label": "海堤远景",
+      "eye": [
+        319.088,
+        -1872.301,
+        1.564
+      ],
+      "at": [
+        -15.335,
+        -1.309,
+        101.519
+      ],
+      "lens": 137.4758,
+      "roll": -0.6997,
+      "frame": [
+        1388,
+        980
+      ]
+    },
+    "gardens": {
+      "label": "花园立面",
+      "eye": [
+        -75.269,
+        -315.49,
+        2.582
+      ],
+      "at": [
+        -43.397,
+        -0.503,
+        99.999
+      ],
+      "lens": 27.2295,
+      "roll": -0.1294,
+      "frame": [
+        1552,
+        1035
+      ]
+    },
+    "south": {
+      "label": "南端曲线",
+      "eye": [
+        -853.802,
+        274.899,
+        0.6
+      ],
+      "at": [
+        -13.157,
+        73.215,
+        119.34
+      ],
+      "lens": 58.131,
+      "roll": -0.2887,
+      "frame": [
+        1376,
+        1032
+      ]
+    },
+    "arrival": {
+      "label": "南塔仰视",
+      "eye": [
+        -340.083,
+        114.311,
+        0.6
+      ],
+      "at": [
+        -111.406,
+        27.468,
+        120.609
+      ],
+      "lens": 38.6778,
+      "roll": 1.7298,
+      "frame": [
+        986,
+        1316
+      ]
+    },
+    "gate": {
+      "label": "南入口",
+      "eye": [
+        -237,
+        48,
+        15
+      ],
+      "at": [
+        -163,
+        -10,
+        31
+      ],
+      "lens": 33,
+      "frame": [
+        1176,
+        852
+      ]
+    },
+    "walk": {
+      "label": "空中步道",
+      "eye": [
+        -97,
+        -92,
+        19
+      ],
+      "at": [
+        -73,
+        -22,
+        26
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "street": {
+      "label": "酒店车道",
+      "eye": [
+        -177,
+        40,
+        6
+      ],
+      "at": [
+        -117,
+        14,
+        14
+      ],
+      "lens": 32,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "tower": {
+      "label": "北翼",
+      "eye": [
+        337,
+        149,
+        51
+      ],
+      "at": [
+        88,
+        11,
+        103
+      ],
+      "lens": 28,
+      "frame": [
+        1056,
+        1104
+      ]
+    },
+    "pool": {
+      "label": "无边泳池",
+      "eye": [
+        -106,
+        11,
+        203
+      ],
+      "at": [
+        -21,
+        4,
+        199.7
+      ],
+      "lens": 31,
+      "frame": [
+        1210,
+        746
+      ]
+    },
+    "bed": {
+      "label": "水上躺椅",
+      "eye": [
+        -53,
+        7.8,
+        201.57
+      ],
+      "at": [
+        -40,
+        -1,
+        200.5
+      ],
+      "lens": 35,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "garden": {
+      "label": "屋顶花园",
+      "eye": [
+        38,
+        -60,
+        247
+      ],
+      "at": [
+        -21,
+        -6,
+        202
+      ],
+      "lens": 31,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "aerial": {
+      "label": "空中餐厅",
+      "eye": [
+        196,
+        -73,
+        268
+      ],
+      "at": [
+        111,
+        14,
+        205
+      ],
+      "lens": 31,
+      "frame": [
+        1280,
+        832
+      ]
+    },
+    "nose": {
+      "label": "北端观景台",
+      "eye": [
+        170,
+        27,
+        203.2
+      ],
+      "at": [
+        119,
+        14,
+        200.2
+      ],
+      "lens": 30,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "tier": {
+      "label": "观景台阶",
+      "eye": [
+        150,
+        20,
+        201.98
+      ],
+      "at": [
+        137,
+        28,
+        200.17
+      ],
+      "lens": 30,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "first": {
+      "label": "南塔屋顶",
+      "eye": [
+        -189,
+        -44,
+        249
+      ],
+      "at": [
+        -128,
+        5,
+        198
+      ],
+      "lens": 30,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "panel": {
+      "label": "屋顶阵列",
+      "eye": [
+        -5,
+        -69,
+        230
+      ],
+      "at": [
+        -24,
+        -13,
+        202
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "aft": {
+      "label": "三塔俯瞰",
+      "eye": [
+        -351,
+        172,
+        259
+      ],
+      "at": [
+        -53,
+        9,
+        95
+      ],
+      "lens": 28,
+      "frame": [
+        1280,
+        890
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      389.66942,
+      206.9,
+      125.54809
+    ],
+    "tolerance": 0.025,
+    "counts": {
+      "garden-row": 162,
+      "terrace-doors": 3,
+      "stone-legs": 3,
+      "laminated-fins": 3,
+      "end-slot": 3,
+      "forked-piers": 3,
+      "roof-houses": 2,
+      "oval-canopy": 2,
+      "dining": 90,
+      "sky-palm": 18,
+      "lounger": 217
+    },
+    "meshSizes": {
+      "aluminium-belly": [
+        340,
+        9.59967,
+        65.7627
+      ],
+      "roof-houses": [
+        234.60744,
+        3.651,
+        19.8634
+      ],
+      "pool-vessel": [
+        151.99159,
+        0.68301,
+        15.74191
+      ],
+      "ripples": [
+        151.70868,
+        0.05775,
+        14.95924
+      ],
+      "lookout": [
+        31.94279,
+        5.61299,
+        34.03814
+      ],
+      "hotel-drive": [
+        389.66942,
+        0.259,
+        125.54809
+      ],
+      "bay-glass": [
+        269.59805,
+        183.78299,
+        23.55957
+      ]
+    }
+  },
+  "place": "新加坡 · 滨海湾",
+  "author": "萨夫迪建筑事务所 · 奥雅纳",
+  "about": "从海湾望过去，三面玻璃幕墙顺着岸线排开。绕到花园一侧，可以看到塔楼斜腿逐层收拢，空中花园从北端挑出，泳池沿着弧线跨过三座塔。",
+  "sizing": "酒店按地面至屋顶 206.9 米建模，空中花园长向投影 340 米，标准横断面宽 38 米。北端从末排支座沿中线挑出 66.5 米。以设计方正文中的 151 米为池体全长，沿水面中线计入分隔平台。结构在第 23 层相连。模型外廓含酒店车道、入口和北翼。",
+  "limits": "外观重建。塔间距、斜腿曲率、屋顶高差、设备屏、泳池分隔、绿化和餐厅家具按设计图及不同时期照片近似。模型只含酒店、空中花园和相邻步道局部，未制作客房内装、地下层、商场、会展中心、博物馆和扩建项目。",
+  "aliases": [
+    "滨海湾金沙",
+    "新加坡金沙酒店",
+    "滨海湾金沙空中花园",
+    "濱海灣金沙",
+    "Marina Bay Sands Hotel",
+    "Sands SkyPark",
+    "MBS",
+    "新加坡",
+    "Moshe Safdie"
+  ],
+  "parts": [
+    "bay-glass",
+    "laminated-fins",
+    "stone-legs",
+    "atrium-reveals",
+    "terrace-doors",
+    "end-slot",
+    "garden-row",
+    "aluminium-belly",
+    "skin-joints",
+    "promenade",
+    "hull-guard",
+    "glass-roof-lounge",
+    "forked-piers",
+    "sloping-atrium",
+    "atrium-frames",
+    "end-gables",
+    "drop-off",
+    "north-wing",
+    "hotel-drive",
+    "avenue",
+    "garden-crossing",
+    "pool-vessel",
+    "ripples",
+    "lounger",
+    "parasols",
+    "sky-palm",
+    "pool-terraces",
+    "pool-ladders",
+    "clubhouse",
+    "oval-canopy",
+    "dining",
+    "roof-houses",
+    "sky-gardens",
+    "lookout"
+  ],
+  "shotGroups": {
+    "三塔轮廓": [
+      "hero",
+      "sweep",
+      "bay",
+      "barrage",
+      "gardens",
+      "south",
+      "arrival",
+      "tower",
+      "aft"
+    ],
+    "幕墙与中庭": [
+      "screen",
+      "terrace",
+      "gate",
+      "walk",
+      "street"
+    ],
+    "空中花园": [
+      "end",
+      "support",
+      "overview",
+      "first",
+      "panel",
+      "garden",
+      "aerial"
+    ],
+    "泳池与观景台": [
+      "pool",
+      "bed",
+      "nose",
+      "tier"
+    ]
+  },
+  "sources": [
+    [
+      "萨夫迪 · 酒店平面、空中花园与泳池",
+      "https://www.safdiearchitects.com/projects/marina-bay-sands-hotel-and-skypark"
+    ],
+    [
+      "奥雅纳 · 空中花园尺寸",
+      "https://www.arup.com/en-us/projects/marina-bay-sands-integrated-resort/"
+    ],
+    [
+      "奥雅纳 · 酒店结构与连接层",
+      "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2012-issue-1.pdf#page=17"
+    ],
+    [
+      "奥雅纳 · 玻璃遮阳翼",
+      "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2012-issue-1.pdf#page=64"
+    ],
+    [
+      "CVU · 塔楼高度",
+      "https://www.skyscrapercenter.com/complex/549"
+    ],
+    [
+      "金沙 · 酒店与观景层",
+      "https://www.marinabaysands.com/guides/exceptional-experiences/marina-bay-sands-architecture.html"
+    ],
+    [
+      "双龙建设 · 斜腿",
+      "https://www.ssyenc.com/file/pds/20120821_MBS_ArtBook_English.pdf#page=19"
+    ],
+    [
+      "设计方总平面与立面",
+      "https://www.archdaily.com/70186/marina-bay-sands-safdie-architects"
+    ],
+    [
+      "海湾",
+      "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Sands_Front_View.JPG"
+    ],
+    [
+      "海堤",
+      "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_Hotel_View_from_Marina_Barrage_20130211.JPG"
+    ],
+    [
+      "南端",
+      "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_side_from_MRT_1.jpg"
+    ],
+    [
+      "花园步道",
+      "https://commons.wikimedia.org/wiki/File:Marina_Bays_Sands_Hotel_from_the_bridge_connecting_to_the_Gardens_By_The_Bay_in_Singapore.jpg"
+    ],
+    [
+      "屋顶航拍",
+      "https://commons.wikimedia.org/wiki/File:Aerial_of_the_roof_top_pool_Marina_Bay_Sands_Hotel_%2836592484922%29_%282%29.jpg"
+    ],
+    [
+      "北翼",
+      "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_from_Flyer.jpg"
+    ]
+  ]
+}
