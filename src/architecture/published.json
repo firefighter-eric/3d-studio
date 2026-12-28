@@ -349,5 +349,18 @@
     "bytes": 9536688,
     "sha256": "2c355c14d010204a5494cea399b3734ef801391071656650789e1dfadebdf488",
     "previewSHA256": "0af6ea6f8e1b4f71f121cf0d9eacc9e6848bf80c750fb410f3da55fc90d3f47f"
+  },
+  "petronas-twin-towers": {
+    "size": [
+      196,
+      451.9,
+      148
+    ],
+    "triangles": 8658568,
+    "instances": 1539,
+    "meshes": 52,
+    "bytes": 4715012,
+    "sha256": "32fecc475bb1763a9c240ee188a64b28ddc308e1617ef094012b730c2db64543",
+    "previewSHA256": "ee3ba2047d62dad1b9064977dfa4c2e49511a849d96c36d01f405859068f7f64"
   }
 }

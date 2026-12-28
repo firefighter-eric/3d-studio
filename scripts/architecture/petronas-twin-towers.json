@@ -1,0 +1,759 @@
+{
+  "name": "吉隆坡双子塔",
+  "english": "PETRONAS Twin Towers",
+  "city": true,
+  "dense": true,
+  "draco": true,
+  "texcoordBits": 17,
+  "visitor": [
+    8.746,
+    -56.44,
+    0.216
+  ],
+  "sun": [
+    0.824,
+    -0.56,
+    1.083
+  ],
+  "shots": {
+    "hero": {
+      "label": "双塔全景",
+      "eye": [
+        142,
+        -878,
+        119
+      ],
+      "at": [
+        0,
+        -13,
+        222
+      ],
+      "lens": 65.4,
+      "frame": [
+        1024,
+        1240
+      ]
+    },
+    "oblique": {
+      "label": "入口斜望",
+      "eye": [
+        -419,
+        -743,
+        231
+      ],
+      "at": [
+        0,
+        -14,
+        214
+      ],
+      "lens": 53,
+      "frame": [
+        1056,
+        1072
+      ]
+    },
+    "soar": {
+      "label": "塔下仰望",
+      "eye": [
+        0,
+        -120,
+        7
+      ],
+      "at": [
+        0,
+        0,
+        205
+      ],
+      "lens": 24,
+      "frame": [
+        1024,
+        1198
+      ]
+    },
+    "roofs": {
+      "label": "俯看双塔",
+      "eye": [
+        313,
+        -319,
+        672
+      ],
+      "at": [
+        0,
+        -16,
+        262
+      ],
+      "lens": 36.42,
+      "frame": [
+        1160,
+        1056
+      ]
+    },
+    "end": {
+      "label": "塔楼侧面",
+      "eye": [
+        790,
+        -221,
+        186
+      ],
+      "at": [
+        0,
+        -19,
+        219
+      ],
+      "lens": 59.6,
+      "frame": [
+        910,
+        1136
+      ]
+    },
+    "shoulder": {
+      "label": "逐层退台",
+      "eye": [
+        168,
+        177,
+        316
+      ],
+      "at": [
+        44,
+        0,
+        313
+      ],
+      "lens": 45,
+      "frame": [
+        960,
+        1024
+      ]
+    },
+    "crown": {
+      "label": "整座塔尖",
+      "eye": [
+        84,
+        -109,
+        422
+      ],
+      "at": [
+        52.62,
+        0,
+        415
+      ],
+      "lens": 49,
+      "frame": [
+        918,
+        1124
+      ]
+    },
+    "spire": {
+      "label": "十四道钢环",
+      "eye": [
+        66,
+        -22,
+        415
+      ],
+      "at": [
+        52.62,
+        0,
+        414.5
+      ],
+      "lens": 69,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "fin": {
+      "label": "不锈钢遮阳板",
+      "eye": [
+        -84,
+        -22,
+        89
+      ],
+      "at": [
+        -72,
+        -17,
+        91
+      ],
+      "lens": 40,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "setback": {
+      "label": "退台屋面",
+      "eye": [
+        81,
+        -64,
+        277
+      ],
+      "at": [
+        54,
+        0,
+        246
+      ],
+      "lens": 44,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "cusp": {
+      "label": "八角星平面",
+      "eye": [
+        52.62,
+        -0.05,
+        542
+      ],
+      "at": [
+        52.62,
+        0,
+        328
+      ],
+      "lens": 89,
+      "frame": [
+        950,
+        950
+      ]
+    },
+    "annex": {
+      "label": "圆形附楼",
+      "eye": [
+        129,
+        -246,
+        112
+      ],
+      "at": [
+        52.6,
+        -33,
+        106
+      ],
+      "lens": 39,
+      "frame": [
+        960,
+        1062
+      ]
+    },
+    "brace": {
+      "label": "桥底支撑",
+      "eye": [
+        -15,
+        -72,
+        112
+      ],
+      "at": [
+        0,
+        0,
+        153
+      ],
+      "lens": 43,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "knee": {
+      "label": "转动支座",
+      "eye": [
+        11,
+        -15,
+        130
+      ],
+      "at": [
+        23.86,
+        0,
+        124
+      ],
+      "lens": 74,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "joint": {
+      "label": "中央承台",
+      "eye": [
+        9,
+        -16,
+        156
+      ],
+      "at": [
+        0,
+        0,
+        167
+      ],
+      "lens": 57,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "door": {
+      "label": "音乐厅入口",
+      "eye": [
+        0,
+        -78,
+        2.62
+      ],
+      "at": [
+        0,
+        -24,
+        16.66
+      ],
+      "lens": 30.1,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "porch": {
+      "label": "办公塔入口",
+      "eye": [
+        30,
+        -84,
+        4.53
+      ],
+      "at": [
+        52,
+        -42,
+        11.7
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "skin": {
+      "label": "玻璃幕墙",
+      "eye": [
+        33,
+        -75,
+        128
+      ],
+      "at": [
+        39,
+        -20,
+        128
+      ],
+      "lens": 58,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "city": {
+      "label": "城市远眺",
+      "eye": [
+        125.806,
+        1374.942,
+        126.293
+      ],
+      "at": [
+        0.32,
+        -0.006,
+        221.341
+      ],
+      "lens": 259.8417,
+      "roll": -0.1937,
+      "frame": [
+        875,
+        2130
+      ]
+    },
+    "avenue": {
+      "label": "广场正面",
+      "eye": [
+        -1.611,
+        -678.84,
+        0.6
+      ],
+      "at": [
+        9.985,
+        1.293,
+        214.952
+      ],
+      "lens": 118.2045,
+      "roll": -0.1775,
+      "frame": [
+        799,
+        1690
+      ]
+    },
+    "park": {
+      "label": "公园远眺",
+      "eye": [
+        -388.837,
+        1000.958,
+        1.865
+      ],
+      "at": [
+        -7.914,
+        -1.552,
+        210.563
+      ],
+      "lens": 60.7437,
+      "roll": -0.2496,
+      "frame": [
+        1321,
+        1181
+      ]
+    },
+    "reflect": {
+      "label": "湖畔仰视",
+      "eye": [
+        0.969,
+        287.977,
+        6.903
+      ],
+      "at": [
+        11.816,
+        1.476,
+        136.61
+      ],
+      "lens": 31.2013,
+      "roll": 1.0262,
+      "frame": [
+        746,
+        1658
+      ]
+    },
+    "truss": {
+      "label": "双层连桥",
+      "eye": [
+        -133.078,
+        329.698,
+        5.359
+      ],
+      "at": [
+        -0.138,
+        -0.606,
+        156.676
+      ],
+      "lens": 143.3988,
+      "roll": 3.9028,
+      "frame": [
+        1228,
+        821
+      ]
+    },
+    "portal": {
+      "label": "连桥伸缩缝",
+      "eye": [
+        -9,
+        19,
+        167
+      ],
+      "at": [
+        -26,
+        0,
+        174
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "atrium": {
+      "label": "商场采光顶",
+      "eye": [
+        12,
+        92,
+        78
+      ],
+      "at": [
+        0,
+        19,
+        25
+      ],
+      "lens": 35,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "edge": {
+      "label": "中庭侧廊",
+      "eye": [
+        18,
+        -39,
+        2.5
+      ],
+      "at": [
+        32,
+        -24,
+        7
+      ],
+      "lens": 29,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "axis": {
+      "label": "水景中轴",
+      "eye": [
+        0.276,
+        -56.403,
+        1.612
+      ],
+      "at": [
+        0.875,
+        -20.657,
+        9.442
+      ],
+      "lens": 17.1753,
+      "roll": -0.3945,
+      "frame": [
+        1172,
+        782
+      ]
+    },
+    "flags": {
+      "label": "音乐厅前庭",
+      "eye": [
+        -6.684,
+        -121.238,
+        1.613
+      ],
+      "at": [
+        -2.988,
+        -24.306,
+        22.936
+      ],
+      "lens": 47.2927,
+      "roll": -1.0139,
+      "frame": [
+        1145,
+        886
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      196,
+      451.9,
+      148
+    ],
+    "tolerance": 0.025,
+    "counts": {
+      "star-bay": 1168,
+      "annex-jamb": 168,
+      "crossing-jamb": 24,
+      "round-bay": 84,
+      "fourteen-rings": 2,
+      "spire": 2,
+      "palms": 22,
+      "spherical-bearings": 1
+    },
+    "meshSizes": {
+      "double-deck": [
+        58.44,
+        9.45,
+        5.29
+      ],
+      "spire": [
+        108.126,
+        34.8457,
+        2.886
+      ],
+      "fourteen-rings": [
+        112.15014,
+        7.09286,
+        6.91014
+      ],
+      "bustle-crown": [
+        133.02,
+        13.95058,
+        27.78
+      ],
+      "stepped-cap": [
+        131,
+        33.51001,
+        25.76
+      ],
+      "spherical-bearings": [
+        53.15,
+        49.12748,
+        7.34202
+      ]
+    }
+  },
+  "place": "马来西亚 · 吉隆坡",
+  "author": "西萨·佩里及其事务所 · 桑顿·托马塞蒂",
+  "about": "站在喷水池旁，圆形附楼挡住了主塔的一部分。换到公园一侧，可以看清跨接两塔的双层天桥。俯瞰时，旋转 45 度叠合的两个正方形和八段圆弧一直延伸到塔冠。",
+  "sizing": "高度取高层建筑数据库的 451.9 米，运营方常写作 452 米。主塔 88 层，圆形附楼 44 层。第 41 层桥面高 170 米，桥身长 58.44 米、宽 5.29 米、高 9.45 米。四根直径 1.10 米的斜撑从第 29 层球座升至桥底横梁。每座塔顶部 73.5 米包含阶梯状金属屋面、十四道环管组成的球体与尖杆。",
+  "limits": "外观重建。塔心间距、附楼高度、各层的退台宽度和幕墙分格参考平面图与多张照片推算。音乐厅、屋面设备、喷泉和棕榈树按实景近似。只保留商场衔接处的一段屋顶与立面，省略地下层、室内、商场其余部分、周围街区和临时装饰。",
+  "aliases": [
+    "吉隆坡双峰塔",
+    "吉隆坡双子星塔",
+    "国油双峰塔",
+    "双子塔",
+    "马来西亚国家石油公司双塔",
+    "Petronas Towers",
+    "KLCC",
+    "Kuala Lumpur",
+    "César Pelli",
+    "Menara Berkembar Petronas"
+  ],
+  "parts": [
+    "star-bay",
+    "annex-jamb",
+    "crossing-jamb",
+    "stepped-floorplate",
+    "setback-rail",
+    "round-bay",
+    "bustle-portico",
+    "bustle-crown",
+    "double-deck",
+    "expansion-seals",
+    "crosshead",
+    "spherical-bearings",
+    "stepped-cap",
+    "roof-ribs",
+    "fourteen-rings",
+    "spire",
+    "philharmonic-rotunda",
+    "concert-doors",
+    "pendants",
+    "foyer-link",
+    "suria-section",
+    "roof-light",
+    "forecourt",
+    "rill",
+    "fountains",
+    "palm-well",
+    "palms"
+  ],
+  "shotGroups": {
+    "双塔轮廓": [
+      "hero",
+      "oblique",
+      "city",
+      "park",
+      "avenue",
+      "reflect",
+      "soar",
+      "roofs",
+      "end"
+    ],
+    "楼层与塔尖": [
+      "annex",
+      "cusp",
+      "shoulder",
+      "setback",
+      "crown",
+      "spire",
+      "fin",
+      "skin"
+    ],
+    "空中连桥": [
+      "truss",
+      "brace",
+      "portal",
+      "joint",
+      "knee"
+    ],
+    "入口与裙楼": [
+      "door",
+      "axis",
+      "flags",
+      "edge",
+      "porch",
+      "atrium"
+    ]
+  },
+  "sources": [
+    [
+      "佩里事务所 · 塔形与夜景",
+      "https://pcparch.com/work/petronas-towers"
+    ],
+    [
+      "国油双子塔 · 楼层与连桥",
+      "https://www.petronastwintowers.com.my/the-towers/design-structure/"
+    ],
+    [
+      "高层建筑数据库 · 建筑高度",
+      "https://www.skyscrapercenter.com/building/petronas-tower-1/149"
+    ],
+    [
+      "阿迦汗建筑奖 · 模数、天桥与裙楼",
+      "https://s3.amazonaws.com/media.archnet.org/system/publications/contents/8922/original/AS07032.pdf#page=8"
+    ],
+    [
+      "阿迦汗建筑奖 · 塔尖构造",
+      "https://s3.amazonaws.com/media.archnet.org/system/publications/contents/8922/original/AS07032.pdf#page=10"
+    ],
+    [
+      "结构工程师 · 第 29 层球座",
+      "https://www.thorntontomasetti.com/project/petronas-twin-towers"
+    ],
+    [
+      "桥身剖面及斜撑",
+      "https://koerstue.nl/media/KOersief/Online%20artikelen/2023-2024/The%20Petronas%20Twin%20Towers/Petronas%20Twin%20Towers.pdf#page=3"
+    ],
+    [
+      "退台与平面",
+      "https://www.usmodernist.org/AJ/A-1996-09.pdf#page=92"
+    ],
+    [
+      "标准层示意",
+      "https://commons.wikimedia.org/wiki/File:Petronas_Towers_level_43_plan.svg"
+    ],
+    [
+      "街道正立面",
+      "https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur%2C_Petronas_Towers_%2810%29.jpg"
+    ],
+    [
+      "幕墙与遮阳",
+      "https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur%2C_Petronas_Towers_%2801%29.jpg"
+    ],
+    [
+      "钢塔尖",
+      "https://commons.wikimedia.org/wiki/File:Top_of_the_Spire_-_Petronas_Twin_Towers%2C_KL_%289972125775%29.jpg"
+    ],
+    [
+      "入口正立面",
+      "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Tower-Philharmony-Entrance-01.jpg"
+    ],
+    [
+      "下客廊",
+      "https://commons.wikimedia.org/wiki/File:One_of_Petronas_towers_entrances.jpg"
+    ],
+    [
+      "裙楼天窗",
+      "https://commons.wikimedia.org/wiki/File:KLCC_from_Menara_Kuala_Lumpur_Tower_%283325047681%29.jpg"
+    ],
+    [
+      "连桥侧立面",
+      "https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur%2C_Petronas_Towers_%2827%29.jpg"
+    ],
+    [
+      "公园远望",
+      "https://commons.wikimedia.org/wiki/File:View_of_Petronas_Towers_from_KLCC_Park%2C_Kuala_Lumpur%2C_Malaysia%2C_20250819_1316_1906.jpg"
+    ],
+    [
+      "上部退台",
+      "https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-14_11-21-03.jpg"
+    ],
+    [
+      "不锈钢遮阳板",
+      "https://commons.wikimedia.org/wiki/File:Petronas_Towers%2C_Kuala_Lumpur_%2815155426092%29.jpg"
+    ],
+    [
+      "湖畔仰望",
+      "https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towera_from_KLCC_Park.jpg"
+    ],
+    [
+      "水景与音乐厅",
+      "https://commons.wikimedia.org/wiki/File:Petronas_Towers_%2818359369753%29.jpg"
+    ],
+    [
+      "连桥近看",
+      "https://commons.wikimedia.org/wiki/File:Skybridge.JPG"
+    ],
+    [
+      "桥底设备",
+      "https://commons.wikimedia.org/wiki/File:Petronas_Towers_-_Kuala_Lumpur_%2818145552928%29.jpg"
+    ]
+  ]
+}
