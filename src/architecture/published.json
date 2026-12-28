@@ -258,5 +258,18 @@
     "bytes": 29420460,
     "sha256": "46bc4b1af835750a1238dd36121e283d8a65c41b19a4eb4b2c83c90c99ad8c53",
     "previewSHA256": "a93cf61d8edc11332cbdbbea9b3f06bcbf03c82b16e58d6f2f4d17893ee6f8e3"
+  },
+  "potala-palace": {
+    "size": [
+      370,
+      115.703,
+      218
+    ],
+    "triangles": 7381424,
+    "instances": 4675,
+    "meshes": 258,
+    "bytes": 10184404,
+    "sha256": "738911894c6f7974eca8bd6d4e913997684a4e92ec24f9d036712996249bfa40",
+    "previewSHA256": "0650ac3ee4a6052a62ed29f6ab6dca0be06476cd0452620390f42c7756e10846"
   }
 }

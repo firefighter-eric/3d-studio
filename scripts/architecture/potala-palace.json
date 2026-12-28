@@ -1,0 +1,441 @@
+{
+  "name": "布达拉宫",
+  "english": "Potala Palace",
+  "place": "中国 · 拉萨",
+  "author": "西藏历代营造匠人",
+  "visitor": [
+    38,
+    -106,
+    0.254
+  ],
+  "about": "从红山南麓依次沿东西两道折梯登宫。白色墙体向上收分，赭红殿群高出东庭院，屋脊上可分辨五座歇山金顶和两座六角金顶。",
+  "sizing": "以南麓入口铺地基准为零点，红宫最高点取 115.703 米。模型东西 370 米，含山体截面。东庭院铺地按 37.5 × 40 米布置。",
+  "limits": "按历史平面和不同时期照片重建红山主体。南北截取约 218 米，地形、附楼、登宫梯段、细部和金顶位置按图估算。仅表现外观，省略殿内和山下雪城主体、宗角禄康公园。",
+  "aliases": [
+    "拉萨",
+    "西藏",
+    "红宫",
+    "白宫",
+    "Potala",
+    "Lhasa",
+    "Tibet"
+  ],
+  "parts": [
+    "potrang-marpo",
+    "striped-east-return",
+    "sun-and-moon-emblems",
+    "east-court",
+    "south-stair",
+    "hip-gable",
+    "hexagonal-canopy"
+  ],
+  "sources": [
+    [
+      "西藏自治区政府 · 红宫高度",
+      "https://www.xizang.gov.cn/xwzx_406/bmkx/202409/t20240902_434186.html"
+    ],
+    [
+      "西藏政法网 · 主体与附属建筑",
+      "https://zfw.xzdw.gov.cn/zfjj/xyfq/201907/t20190719_164115.html"
+    ],
+    [
+      "西藏自治区文旅厅 · 七座金顶修缮",
+      "https://wlt.xizang.gov.cn/xwzx_69/jdxw/201811/t20181119_119874.html"
+    ],
+    [
+      "联合国教科文组织 · 建筑群",
+      "https://whc.unesco.org/en/list/707/"
+    ],
+    [
+      "ICOMOS · 宫堡和庭院",
+      "https://whc.unesco.org/document/154063#page=2"
+    ],
+    [
+      "宫殿平面及坡道走向",
+      "https://commons.wikimedia.org/wiki/File:Potala_Palace_plan..jpg"
+    ],
+    [
+      "广场正面",
+      "https://commons.wikimedia.org/wiki/File:Potala_from_square.jpg"
+    ],
+    [
+      "东南侧窗列",
+      "https://commons.wikimedia.org/wiki/File:Lhasa-Potala-02-Suedseite-2014-gje.jpg"
+    ],
+    [
+      "东坡转折",
+      "https://commons.wikimedia.org/wiki/File:Lhasa-Potala-04-Suedseite-2014-gje.jpg"
+    ],
+    [
+      "北坡",
+      "https://commons.wikimedia.org/wiki/File:L%27arri%C3%A8re_du_Potala.JPG"
+    ],
+    [
+      "白宫东立面",
+      "https://commons.wikimedia.org/wiki/File:White_Palace_of_the_Potala.jpg"
+    ],
+    [
+      "金顶和吉祥结",
+      "https://commons.wikimedia.org/wiki/File:Potala_roof.jpg"
+    ],
+    [
+      "东庭院",
+      "https://commons.wikimedia.org/wiki/File:Potala_courtyard.jpg"
+    ],
+    [
+      "白宫门帘与木阶",
+      "https://commons.wikimedia.org/wiki/File:Potala_in_Lhasa%2C_Tibet_-5519_-_Entrance.jpg"
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "红山",
+      "eye": [
+        121,
+        -568,
+        144
+      ],
+      "at": [
+        1.8,
+        -8,
+        44.1
+      ],
+      "lens": 47.9,
+      "frame": [
+        1480,
+        784
+      ]
+    },
+    "square": {
+      "label": "南面",
+      "eye": [
+        -10.562,
+        -496.314,
+        3.145
+      ],
+      "at": [
+        -61.157,
+        -3.371,
+        92.804
+      ],
+      "lens": 49.4307,
+      "roll": 0.396,
+      "frame": [
+        1500,
+        1190
+      ]
+    },
+    "east": {
+      "label": "东南",
+      "eye": [
+        288.956,
+        -330.689,
+        3.721
+      ],
+      "at": [
+        -13.318,
+        -18.204,
+        42.649
+      ],
+      "lens": 47.0821,
+      "roll": 0.6208,
+      "frame": [
+        1440,
+        960
+      ]
+    },
+    "festival": {
+      "label": "白宫",
+      "eye": [
+        81,
+        -36,
+        108
+      ],
+      "at": [
+        19,
+        22,
+        90
+      ],
+      "lens": 47,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "sun": {
+      "label": "红宫",
+      "eye": [
+        -6,
+        -92,
+        110
+      ],
+      "at": [
+        -49,
+        -3,
+        95
+      ],
+      "lens": 62,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "lattice": {
+      "label": "窗棂",
+      "eye": [
+        -40.17,
+        -17.303,
+        96.47
+      ],
+      "at": [
+        -45.7,
+        -4.501,
+        97.059
+      ],
+      "lens": 54,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "copper": {
+      "label": "金顶",
+      "eye": [
+        -92,
+        74,
+        133
+      ],
+      "at": [
+        -52,
+        24,
+        106
+      ],
+      "lens": 51,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "north": {
+      "label": "北坡",
+      "eye": [
+        18,
+        355,
+        64
+      ],
+      "at": [
+        0,
+        24,
+        57
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "court": {
+      "label": "东庭院",
+      "eye": [
+        71.4,
+        28.75,
+        67.526
+      ],
+      "at": [
+        36.8,
+        28.75,
+        83.35
+      ],
+      "lens": 23.5,
+      "frame": [
+        1140,
+        922
+      ]
+    },
+    "entry": {
+      "label": "门帘",
+      "eye": [
+        59.2,
+        28.88,
+        67
+      ],
+      "at": [
+        38.2,
+        28.78,
+        72.9
+      ],
+      "lens": 33.5,
+      "frame": [
+        962,
+        1072
+      ]
+    },
+    "procession": {
+      "label": "折梯",
+      "eye": [
+        166,
+        -185,
+        101
+      ],
+      "at": [
+        42,
+        -41,
+        37
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "surround": {
+      "label": "西壁",
+      "eye": [
+        -336,
+        -199,
+        99
+      ],
+      "at": [
+        -76,
+        -9,
+        55
+      ],
+      "lens": 37,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "ribs": {
+      "label": "铜瓦",
+      "eye": [
+        -77.81,
+        29.8,
+        111.78
+      ],
+      "at": [
+        -67.45,
+        35.43,
+        110
+      ],
+      "lens": 37,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "plan": {
+      "label": "总平面",
+      "eye": [
+        3,
+        -14,
+        477
+      ],
+      "at": [
+        3,
+        0,
+        49
+      ],
+      "lens": 37.4,
+      "frame": [
+        1424,
+        926
+      ]
+    },
+    "sentry": {
+      "label": "山门",
+      "eye": [
+        37.96,
+        -118.6,
+        3.5
+      ],
+      "at": [
+        38,
+        -38,
+        22
+      ],
+      "lens": 24,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "isle": {
+      "label": "北台",
+      "eye": [
+        -124.88,
+        168.84,
+        99.45
+      ],
+      "at": [
+        -56.85,
+        65.19,
+        64.91
+      ],
+      "lens": 45,
+      "frame": [
+        1120,
+        762
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      370,
+      115.703,
+      218
+    ],
+    "tolerance": 0.07,
+    "counts": {
+      "hip-gable": 5,
+      "hexagonal-canopy": 2,
+      "wall-stair-flight": 29,
+      "white-window": 998,
+      "red-window": 544,
+      "court-window": 291,
+      "large-window": 211,
+      "veil-window": 237,
+      "vent-window": 361,
+      "level-connector": 8
+    },
+    "meshSizes": {
+      "east-court": [
+        37.5,
+        0.42,
+        40
+      ]
+    }
+  },
+  "sun": [
+    -0.73,
+    -0.92,
+    1.15
+  ],
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "shotGroups": {
+    "全景": [
+      "hero",
+      "square",
+      "east",
+      "north",
+      "plan",
+      "surround"
+    ],
+    "登宫": [
+      "sentry",
+      "procession",
+      "court",
+      "entry",
+      "festival",
+      "isle"
+    ],
+    "红宫": [
+      "sun",
+      "lattice",
+      "copper",
+      "ribs"
+    ]
+  }
+}

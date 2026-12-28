@@ -194,3 +194,132 @@ def checker(s,key,outline):
     a,b,c,d=outline
     solid(s,key,(a,b,c))
     solid(s,key,(c,d,a))
+
+
+def masonry_surface(name, selected, style="lime", period=5., n=512, seed=14):
+    """Original, tileable metre-scale grain and relief for selected materials.
+
+    Run after the last geometry pass. The projections use local mesh axes so
+    linked wall panels share both images. The caller supplies the normal
+    strengths separately, e.g. stronger on stone than painted plaster.
+    """
+    stream=[seed]
+    def field(w,h):
+        # Periodic value noise with different scales for brush, stone and grit.
+        grid=[[sample(stream,-1.63,1.63) for _ in range(w)] for _ in range(h)]
+        result=[]
+        weights=[]
+        for i in range(n):
+            x=i*w/n
+            t=x-int(x)
+            weights.append((int(x),(int(x)+1)%w,t*t*(3-2*t)))
+        for j in range(n):
+            y=j*h/n
+            f=y-int(y)
+            f=f*f*(3-2*f)
+            a,b=grid[int(y)],grid[(int(y)+1)%h]
+            row=[c+(d-c)*f for c,d in zip(a,b)]
+            result.extend(row[x]+(row[u]-row[x])*k for x,u,k in weights)
+        return result
+
+    st=field(5,5)
+    fleck=field(139,129)
+    grain=field(n,n)
+    pattern=field(39,32)
+    ripple=field(41,134)
+    broad=field(21,12)
+    drip=field(74,5)
+    rows=23
+    seams=[(int(sample(stream,8,17)),sample(stream)) for j in range(rows)]
+    colour=[]
+    heights=[]
+    for i in range(n*n):
+        u,v=(i%n)/n,(i//n)/n
+        a,b,c=grain[i],fleck[i],pattern[i]
+        patina=st[i]*.036+c*.027+broad[i]*.019
+        tone=.903+patina+a*.03+b*.026
+        h=a*.044+b*.168+c*.43
+        if style=="lime":
+            course=v*rows+broad[i]*.067+b*.029
+            y=course%1
+            count,shift=seams[floor(course)%rows]
+            x=(u*count+shift+.021*b)%1
+            grout=exp(-((min(y,1-y)/.062)**2))+exp(-((min(x,1-x)/.035)**2))
+            grout*=min(1,max(0,.81+.53*c))
+            h+=ripple[i]*.122+drip[i]*.054-.46*grout
+            tone-=.058*grout+.04*abs(drip[i])
+        elif style=="ashlar":
+            pores=max(0,-a-b*.4-1.1)
+            tone+=broad[i]*.036-.078*pores
+            h+=ripple[i]*.17-.22*pores
+        elif style=="polished":
+            vein=broad[i]+.4*c+.17*b+sin(tau*(u-3*v))*.75
+            tone=.955+.42*patina-.105*exp(-34*vein**2)-.079*exp(-3*vein**2)+a*.015
+            h*=.22
+        elif style=="rock":
+            tone+=c*.045+broad[i]*.067
+            h+=broad[i]*1.65+ripple[i]*.36
+        else:
+            raise ValueError(style)
+        t=max(0,min(1,tone))
+        colour.extend((t,t,t,1.))
+        heights.append(h)
+    normals=[]
+    for i in range(n*n):
+        j=i//n*n
+        x=heights[j+(i-1)%n]-heights[j+(i+1)%n]
+        y=heights[i-n]-heights[(i+n)%(n*n)]
+        den=.5/sqrt(1+x*x+y*y)
+        normals.extend((.5+x*den,.5+y*den,.5+den,1.))
+    maps=[]
+    for label,data in [("grain",colour),("relief",normals)]:
+        img=bpy.data.images.new(name+" "+label,n,n,alpha=False)
+        if label=="relief":
+            img.colorspace_settings.name="Non-Color"
+        img.pixels.foreach_set(data)
+        img.update()
+        img.pack()
+        maps.append(img)
+
+    active=set()
+    for key,weight in selected.items():
+        if key not in materials: continue
+        mat=materials[key]
+        active.add(mat)
+        nt=mat.node_tree
+        bs=next(t for t in nt.nodes if t.type=="BSDF_PRINCIPLED")
+        mul=nt.nodes.new("ShaderNodeMix")
+        mul.data_type="RGBA"
+        mul.blend_type="MULTIPLY"
+        mul.inputs[0].default_value=1.
+        mul.inputs[6].default_value=bs.inputs["Base Color"].default_value
+        mul.location=(-490,390)
+        nt.links.new(mul.outputs[2],bs.inputs["Base Color"])
+        normal=nt.nodes.new("ShaderNodeNormalMap")
+        normal.location=(-490,-40)
+        normal.inputs[0].default_value=weight
+        nt.links.new(normal.outputs[0],bs.inputs["Normal"])
+        for i,dest in enumerate([mul.inputs[7],normal.inputs[1]]):
+            tex=nt.nodes.new("ShaderNodeTexImage")
+            tex.image=maps[i]
+            tex.location=(-862,390-i*430)
+            nt.links.new(tex.outputs[0],dest)
+
+    for mesh in {o.data for o in workshop["scene"].objects if o.type=="MESH"}:
+        slots=[mat in active for mat in mesh.materials]
+        if not any(slots): continue
+        uv=mesh.uv_layers.get("Masonry") or mesh.uv_layers.new(name="Masonry")
+        st=[0.]*(len(mesh.loops)*2)
+        uv.data.foreach_get("uv",st)
+        xyz=[tuple(v.co) for v in mesh.vertices]
+        for f in mesh.polygons:
+            if not slots[f.material_index]: continue
+            x,y,z=map(abs,f.normal)
+            u=1 if x>max(y,z) else 0
+            v=1 if z>max(x,y) else 2
+            first=f.loop_start
+            for k,j in enumerate(f.vertices):
+                st[2*(first+k)]=xyz[j][u]/period
+                st[2*(first+k)+1]=xyz[j][v]/period
+        uv.data.foreach_set("uv",st)
+        mesh.update()
