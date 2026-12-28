@@ -8,6 +8,7 @@ import { readRoute } from '../data/navigation'
 import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById } from '../data/model-library'
 import { buildings, envelope, study } from './specs'
 import { batchBuilding } from './Building'
+import { theatrePool } from './LakeReflection'
 import { frameShot } from './framing'
 import published from './published.json'
 
@@ -42,6 +43,32 @@ test('building links, photo credits and camera presets are available for the exa
     assert.equal(multi.street,undefined)
     assert.ok(multi.width>width*2)
   }
+})
+
+test('the theatre reflection follows both water meshes without changing the shared geometry', () => {
+  const root = new Group()
+  const shell = new BoxGeometry(1,.01,3).translate(2,7.4,0)
+  const roof = new BoxGeometry(1,.01,5).translate(-2,7.4,1)
+  const first = new MeshStandardMaterial(), second = new MeshStandardMaterial()
+  first.name = 'Arc.lake-water'
+  second.name = 'Arc.gallery-water'
+  root.add(new Mesh(shell, first))
+  assert.equal(theatrePool(root,7.4), undefined)
+  root.add(new Mesh(roof, second))
+  const before = new Box3().setFromObject(root)
+  const mirror = theatrePool(root,7.4)
+  assert.ok(mirror)
+  const copy = new Box3().setFromObject(mirror)
+  assert.ok(copy.getSize(new Vector3()).distanceTo(before.getSize(new Vector3())) < .0001)
+  assert.ok(Math.abs(copy.min.y - before.min.y - .009) < .0001)
+  assert.ok(new Box3().setFromObject(root).equals(before))
+  assert.notEqual(mirror.geometry.attributes.position.array, shell.attributes.position.array)
+  mirror.geometry.dispose()
+  mirror.dispose()
+  shell.dispose()
+  roof.dispose()
+  first.dispose()
+  second.dispose()
 })
 
 test('distant cladding resolves at millimetre depth while close-ups keep their near plane', () => {

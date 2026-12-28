@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, type Box3, type Object3D } from 'three'
 import { useManagedGLTF } from '../components/useManagedGLTF'
-import { buildingPath, type BuildingId } from './specs'
+import { buildingPath, study, type BuildingId } from './specs'
+import { LakeReflection } from './LakeReflection'
 
 // GLTFLoader can put an object's extras on the group above its material
 // primitives. Keep both the object's own tags and all enclosing layers.
@@ -71,5 +72,9 @@ export function Building({ id, bounds, hidden }: { id: BuildingId; bounds?: Box3
   }, [bounds, model])
   useLayoutEffect(() => { model.setHidden(hidden) }, [model, hidden])
   useEffect(() => model.dispose, [model])
-  return <primitive object={model.root} dispose={null} />
+  const level = bounds && id === 'national-centre-performing-arts' ? study(id).grade : undefined
+  return <>
+    <primitive object={model.root} dispose={null} />
+    {level != null && <LakeReflection root={model.root} level={level} hidden={hidden} />}
+  </>
 }
