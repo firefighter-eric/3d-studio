@@ -323,5 +323,18 @@
     "bytes": 13924476,
     "sha256": "b4915cc055ef35e5f87a7932edd87944ecdced693287ab785d06ff397d330289",
     "previewSHA256": "eca6845c3670f9dc9538cc0fc9cb62f2c45a03410267551ca5d62b9a63091bdd"
+  },
+  "bank-of-china-tower": {
+    "size": [
+      96,
+      367.4,
+      82
+    ],
+    "triangles": 4054208,
+    "instances": 253,
+    "meshes": 49,
+    "bytes": 9568872,
+    "sha256": "c1ee7d5ca926a06c860ac4d6baf202c00f5554fd9e0114d1e0e7ca5a2e1daef7",
+    "previewSHA256": "270110fa381a8f4f465ee8e4c7429f1277b47df490bf7bb1c13aa1f46fb8206c"
   }
 }

@@ -1,0 +1,642 @@
+{
+  "name": "香港中银大厦",
+  "english": "Bank of China Tower",
+  "visitor": [
+    -4,
+    -32.091,
+    0.2985
+  ],
+  "place": "中国香港 · 中环",
+  "author": "贝聿铭及合伙人 · 结构设计 Leslie E. Robertson 团队",
+  "shots": {
+    "hero": {
+      "label": "全景",
+      "eye": [
+        279,
+        -347,
+        218
+      ],
+      "at": [
+        0,
+        0,
+        180
+      ],
+      "lens": 46,
+      "frame": [
+        980,
+        1240
+      ]
+    },
+    "turn": {
+      "label": "俯视退台",
+      "eye": [
+        150,
+        -170,
+        371
+      ],
+      "at": [
+        0,
+        0,
+        219
+      ],
+      "lens": 25.9,
+      "frame": [
+        1060,
+        1220
+      ]
+    },
+    "lantern": {
+      "label": "双桅开架",
+      "eye": [
+        40,
+        -69,
+        337
+      ],
+      "at": [
+        0,
+        6,
+        331
+      ],
+      "lens": 34,
+      "frame": [
+        960,
+        1030
+      ]
+    },
+    "joint": {
+      "label": "斜面交界",
+      "eye": [
+        60,
+        -68,
+        141
+      ],
+      "at": [
+        10,
+        0,
+        140
+      ],
+      "lens": 69,
+      "frame": [
+        1100,
+        834
+      ]
+    },
+    "facade": {
+      "label": "洗窗吊篮",
+      "eye": [
+        43,
+        -15,
+        101
+      ],
+      "at": [
+        26,
+        -13.7,
+        96
+      ],
+      "lens": 60,
+      "frame": [
+        1120,
+        778
+      ]
+    },
+    "low": {
+      "label": "菱形铝带",
+      "eye": [
+        41,
+        0,
+        56
+      ],
+      "at": [
+        26,
+        0,
+        55
+      ],
+      "lens": 55,
+      "frame": [
+        1100,
+        820
+      ]
+    },
+    "cap": {
+      "label": "斜幕与山墙",
+      "eye": [
+        -45,
+        -58,
+        332
+      ],
+      "at": [
+        0,
+        11,
+        303
+      ],
+      "lens": 57,
+      "frame": [
+        1170,
+        800
+      ]
+    },
+    "skyline": {
+      "label": "远望双桅",
+      "eye": [
+        301.512,
+        -330.264,
+        0.6
+      ],
+      "at": [
+        41.302,
+        3.568,
+        190.761
+      ],
+      "lens": 48.7322,
+      "roll": 1.0649,
+      "frame": [
+        1920,
+        1622
+      ]
+    },
+    "street": {
+      "label": "凹角仰望",
+      "eye": [
+        92.524,
+        -95.538,
+        0.6
+      ],
+      "at": [
+        7.81,
+        -5.803,
+        104.435
+      ],
+      "lens": 47.876,
+      "roll": 1.9003,
+      "frame": [
+        1020,
+        1530
+      ]
+    },
+    "garden": {
+      "label": "花园道",
+      "eye": [
+        114.542,
+        57.339,
+        2.111
+      ],
+      "at": [
+        12.452,
+        0.05,
+        111.633
+      ],
+      "lens": 38.1684,
+      "roll": 2.9696,
+      "frame": [
+        1040,
+        1560
+      ]
+    },
+    "rear": {
+      "label": "高棱背面",
+      "eye": [
+        -85.29,
+        210.503,
+        49.368
+      ],
+      "at": [
+        -8.415,
+        19.546,
+        158.96
+      ],
+      "lens": 45.2005,
+      "roll": 0.894,
+      "frame": [
+        950,
+        1266
+      ]
+    },
+    "arch": {
+      "label": "拱门全景",
+      "eye": [
+        1.6,
+        -65,
+        4.8
+      ],
+      "at": [
+        0,
+        -25,
+        13.5
+      ],
+      "lens": 25,
+      "frame": [
+        1200,
+        797
+      ]
+    },
+    "sign": {
+      "label": "石墙与字牌",
+      "eye": [
+        11,
+        -39,
+        2.4
+      ],
+      "at": [
+        16.92,
+        -27.52,
+        3.43
+      ],
+      "lens": 43,
+      "frame": [
+        1100,
+        760
+      ]
+    },
+    "door": {
+      "label": "拱门内侧",
+      "eye": [
+        -4,
+        -33.7,
+        2.1
+      ],
+      "at": [
+        0,
+        -22.6,
+        3.8
+      ],
+      "lens": 22.6,
+      "frame": [
+        1140,
+        776
+      ]
+    },
+    "car": {
+      "label": "车行南门",
+      "eye": [
+        8.3,
+        46.2,
+        8.9
+      ],
+      "at": [
+        0,
+        23,
+        12
+      ],
+      "lens": 17.7,
+      "frame": [
+        1140,
+        790
+      ]
+    },
+    "pond": {
+      "label": "叠水庭园",
+      "eye": [
+        34.21,
+        -26.76,
+        2.26
+      ],
+      "at": [
+        33.61,
+        -7.62,
+        2.461
+      ],
+      "lens": 28,
+      "frame": [
+        1120,
+        820
+      ]
+    },
+    "stairs": {
+      "label": "石阶侧窗",
+      "eye": [
+        -30.72,
+        -20.37,
+        3.71
+      ],
+      "at": [
+        -28,
+        2,
+        5.57
+      ],
+      "lens": 31,
+      "frame": [
+        1130,
+        808
+      ]
+    },
+    "cascade": {
+      "label": "水口与湖石",
+      "eye": [
+        31,
+        -19.1,
+        1.541
+      ],
+      "at": [
+        34,
+        -14.1,
+        0.971
+      ],
+      "lens": 41,
+      "frame": [
+        1080,
+        742
+      ]
+    },
+    "grid": {
+      "label": "格栅与壁柱",
+      "eye": [
+        59,
+        -7,
+        14.72
+      ],
+      "at": [
+        25,
+        0,
+        19.45
+      ],
+      "lens": 31,
+      "frame": [
+        1140,
+        760
+      ]
+    },
+    "survey": {
+      "label": "四棱平面",
+      "eye": [
+        0.4,
+        -1.11,
+        699
+      ],
+      "at": [
+        0,
+        0,
+        147
+      ],
+      "lens": 179,
+      "frame": [
+        1140,
+        1136
+      ]
+    },
+    "queensway": {
+      "label": "金钟道拱门",
+      "eye": [
+        -9.921,
+        -65.028,
+        3.669
+      ],
+      "at": [
+        0.437,
+        -26.005,
+        8.87
+      ],
+      "lens": 30.7702,
+      "roll": -2.1958,
+      "frame": [
+        1230,
+        924
+      ]
+    }
+  },
+  "city": true,
+  "dense": true,
+  "draco": true,
+  "texcoordBits": 17,
+  "sun": [
+    0.82,
+    -0.33,
+    1.38
+  ],
+  "control": {
+    "size": [
+      96,
+      367.4,
+      82
+    ],
+    "tolerance": 0.025,
+    "counts": {
+      "square-grille": 28,
+      "silver-mast": 2,
+      "arcade-window": 27,
+      "mirror-wall": 11,
+      "angled-mirror": 8,
+      "inclined-skylight": 4,
+      "opal-lantern": 2,
+      "spillway-steps": 2
+    },
+    "meshSizes": {
+      "silver-mast": [
+        19.43639,
+        61.72467,
+        2.10306
+      ],
+      "corner-wraps": [
+        52.01485,
+        288.72,
+        52.01485
+      ],
+      "granite-arch": [
+        52,
+        10.8515,
+        7.05
+      ],
+      "garden-site": [
+        96,
+        19.948,
+        82
+      ],
+      "triangular-ties": [
+        18.41675,
+        17.50323,
+        9.46291
+      ]
+    }
+  },
+  "reviewLights": [
+    [
+      [
+        1,
+        -32,
+        3.66
+      ],
+      [
+        0,
+        -20,
+        3.13
+      ],
+      4,
+      256,
+      [
+        1,
+        0.89,
+        0.72
+      ]
+    ],
+    [
+      [
+        1,
+        -24.44,
+        3.62
+      ],
+      [
+        0,
+        -22,
+        1.66
+      ],
+      2,
+      68,
+      [
+        1,
+        0.74,
+        0.48
+      ]
+    ],
+    [
+      [
+        3,
+        34,
+        10
+      ],
+      [
+        0,
+        23,
+        10
+      ],
+      5,
+      1120,
+      [
+        1,
+        0.8,
+        0.55
+      ]
+    ]
+  ],
+  "about": "从金钟道拱门沿着四根角柱向上看，斜撑在镜面上连成菱形。四片三角形体逐级收束，最上方露出开敞的三角钢架和双桅。",
+  "sizing": "以中银香港公布的楼体 315 米、含双桅 367.4 米为准。塔身平面按 52 米见方，以 1⅓ 米为分格基准，沿对角线切成四块。按多视角估计裙楼上缘为 29 米，四处斜屋面的外缘标高取 81、133、185 和 289 米。96 × 82 米为局部基座与庭园范围。",
+  "limits": "外观重建。屋面钢架、双桅间距、设备带、入口字样、玻璃色泽及两侧水园按照片近似。拱内只延伸到入口门厅，未制作办公内装、四层地库和周边道路建筑。",
+  "aliases": [
+    "中银大厦",
+    "中銀大廈",
+    "香港中銀大廈",
+    "BOC Tower",
+    "BOCHK",
+    "Bank of China Tower Hong Kong",
+    "I. M. Pei",
+    "贝聿铭",
+    "花园道一号"
+  ],
+  "parts": [
+    "mirror-wall",
+    "silver-saltire",
+    "inclined-skylight",
+    "ridge-drain",
+    "angled-mirror",
+    "zigzag-cover",
+    "corner-wraps",
+    "spine",
+    "triangular-ties",
+    "silver-mast",
+    "cradle",
+    "roof-floodlights",
+    "square-grille",
+    "plinth-return",
+    "arcade-window",
+    "diamond-pilasters",
+    "granite-arch",
+    "tower-script",
+    "bronze-vestibule",
+    "opal-lantern",
+    "striped-wings",
+    "bank-script",
+    "canted-entry",
+    "dropoff-canopy",
+    "garden-site",
+    "recessed-windows",
+    "spillway-steps",
+    "cascades",
+    "scholar-rocks",
+    "garden-tree",
+    "forecourt-rails",
+    "trimmed-shrub"
+  ],
+  "sources": [
+    [
+      "中银香港 · 四棱柱与总高",
+      "https://www.bochk.com/tc/aboutus/corpprofile/boctower.html"
+    ],
+    [
+      "M+ · 贝礼中谈塔楼和水园",
+      "https://www.mplus.org.hk/sc/magazine/a-conversation-with-sandi-pei-about-designing-i-m-peis-bank-of-china-tower/"
+    ],
+    [
+      "明周文化 · 1.33 米模数与 52 米平面",
+      "https://www.mpweekly.com/culture/%E8%A8%AD%E8%A8%88/%E8%B2%9D%E8%81%BF%E9%8A%98-%E4%B8%AD%E9%8A%80%E5%A4%A7%E5%BB%88-%E5%BB%BA%E7%AF%89-240220"
+    ],
+    [
+      "Architecture 1990 年 2 月 · 第 35 页",
+      "https://www.usmodernist.org/AJ/A-1990-02.pdf#page=35"
+    ],
+    [
+      "幕墙承建方",
+      "https://www.permasteelisagroup.com/historic-project/bank-of-china-tower/"
+    ],
+    [
+      "双桅及低面实景",
+      "https://commons.wikimedia.org/wiki/File:Back_of_China%28Hong_Kong%29_tower_10-07-2015_%28cropped%29.jpg"
+    ],
+    [
+      "折角与斜撑实景",
+      "https://commons.wikimedia.org/wiki/File:Bank_of_China_Tower_%28Hong_Kong%29_20170808.jpg"
+    ],
+    [
+      "双菱面实景",
+      "https://commons.wikimedia.org/wiki/File:Bank_of_China_Tower_%28Hong_Kong%29%2C_2019.jpg"
+    ],
+    [
+      "高棱背面实景",
+      "https://commons.wikimedia.org/wiki/File:Hongkong_Bank_of_China.JPG"
+    ],
+    [
+      "拱门实景",
+      "https://commons.wikimedia.org/wiki/File:Bank_of_China_Entrance_2.jpg"
+    ],
+    [
+      "车行入口实景",
+      "https://commons.wikimedia.org/wiki/File:Bank_of_China_tower_south_entrance.JPG"
+    ],
+    [
+      "叠水实景",
+      "https://commons.wikimedia.org/wiki/File:Bank_of_China_Tower_Outside_Fountain_2008.jpg"
+    ],
+    [
+      "壁柱与格栅实景",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_footbridge_view_Bank_of_China_Tower_facade_Sept-2010.JPG"
+    ]
+  ],
+  "shotGroups": {
+    "四面轮廓": [
+      "hero",
+      "turn",
+      "street",
+      "garden",
+      "rear",
+      "skyline",
+      "survey"
+    ],
+    "塔身与双桅": [
+      "lantern",
+      "cap",
+      "joint",
+      "low",
+      "facade"
+    ],
+    "入口": [
+      "arch",
+      "queensway",
+      "sign",
+      "door",
+      "car",
+      "grid"
+    ],
+    "庭园": [
+      "pond",
+      "stairs",
+      "cascade"
+    ]
+  }
+}
