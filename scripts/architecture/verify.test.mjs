@@ -5,6 +5,32 @@ import { readFile } from 'node:fs/promises'
 import { assemblies } from './assemblies.mjs'
 import { catalogue, checkComponents, digest, directory, inspect, io } from './verify.mjs'
 
+test('each assembly carries its own helpers with shared dependencies in source order', () => {
+  const lifecycle = 'start()\nbuild(root)\nexport_scene()'
+  const design = `HEIGHT=45
+# Assembly helpers
+def course(s):
+    return HEIGHT
+def cornice(s):
+    return course(s)
+def dial(s):
+    return s
+# Assembly: wall
+def wall(root):
+    cornice(root)
+# Assembly: tower
+def tower(root):
+    dial(root)`
+  const {scripts,archive} = assemblies(design, lifecycle, 'b')
+  assert.match(scripts[0], /^HEIGHT=45[\s\S]*def course[\s\S]*def cornice[\s\S]*def wall/)
+  assert.doesNotMatch(scripts[0], /def dial/)
+  assert.match(scripts[1], /^HEIGHT=45[\s\S]*def dial[\s\S]*def tower/)
+  assert.doesNotMatch(scripts[1], /def course|def cornice/)
+  assert.ok(archive.startsWith(design))
+  assert.throws(() => assemblies(design.replace('def dial', 'def course'), lifecycle, 'b'))
+  assert.throws(() => assemblies(design.replace('def dial', 'H=3\ndef dial'), lifecycle, 'b'))
+})
+
 test('Blender assemblies use one ordered scene, one export and the same archive order', () => {
   const lifecycle = 'start()\nbuild(root)\nexport_scene()'
   const parts = 'common()\n# Assembly: podium\ndef podium(root): pass\n# Assembly: tower\ndef tower(root): pass'

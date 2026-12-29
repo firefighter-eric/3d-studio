@@ -1,3 +1,37 @@
+// An opt-in block of plain Python functions lets large models share
+// details without sending every helper in every Blender MCP request.
+// Keep the original order and include transitive references. Scanning
+// identifiers conservatively can also keep helpers mentioned in comments.
+function assemblyPrelude(common) {
+  const [prelude, ...blocks] = common.split(/^# Assembly helpers *$/m)
+  if (!blocks.length) return () => common
+  if (blocks.length !== 1) throw Error('Expected one assembly helper block')
+  const definitions = new Map()
+  let name
+  for (const line of blocks[0].split('\n')) {
+    if (line && !/^[\s#]/.test(line)) {
+      const match = /^def ([A-Za-z_]\w*)\(/.exec(line)
+      if (!match || definitions.has(match[1])) throw Error('Expected a unique helper function on line ' + line)
+      name = match[1]
+      definitions.set(name, '')
+    }
+    if (name) definitions.set(name, definitions.get(name) + line + '\n')
+  }
+  return code => {
+    const used = new Set()
+    function include(text) {
+      for (const word of text.match(/[A-Za-z_]\w*/g) ?? []) {
+        if (definitions.has(word) && !used.has(word)) {
+          used.add(word)
+          include(definitions.get(word))
+        }
+      }
+    }
+    include(code)
+    return prelude + [...definitions].filter(([id]) => used.has(id)).map(([,fn]) => fn).join('')
+  }
+}
+
 // Large buildings are edited as independent assemblies in a separate editable
 // scene. Only the last assembly exports it. The background archive builds all
 // parts in order, with exactly the same source and material keys.
@@ -33,11 +67,13 @@ del scene["assembly_next"]
 del scene["assembly_token"]
 ${end}`
   const calls = names.map(name => name + '(root)')
+  const prelude = assemblyPrelude(common)
   const scripts = names.map((name,i) => {
     const code = parts[i*2+1]
     if (!code.includes('def ' + calls[i] + ':')) throw Error('Missing assembly ' + name)
-    return [common, code, i === 0 ? start : resume(i+1), calls[i],
+    const body = [code, i === 0 ? start : resume(i+1), calls[i],
       i === names.length-1 ? deliver : save(i+1)].join('\n')
+    return prelude(body) + '\n' + body
   })
   const archive = source + '\ndef build(root):\n    ' + calls.join('\n    ') + '\n' + lifecycle
   return { scripts, archive }

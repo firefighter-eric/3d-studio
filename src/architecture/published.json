@@ -440,5 +440,18 @@
     "bytes": 22582180,
     "sha256": "ab77f625592f0583e21683f21e25184b222bb01f62ed19057d62b5ce2f0a79c8",
     "previewSHA256": "977eb308e17531ad43390938eeadad35fbd28a71433c7a7688ed7cbcc8fa382f"
+  },
+  "neuschwanstein": {
+    "size": [
+      162.0822,
+      92.293,
+      59.5675
+    ],
+    "triangles": 8295697,
+    "instances": 250,
+    "meshes": 128,
+    "bytes": 42895112,
+    "sha256": "068c10b1b9cd34b758a2efcdf504af5cf537a4c3fd8a8914e88d7b8b3ea7d46e",
+    "previewSHA256": "f5be933f71be19ba42d0edcac86d5504fba795a71f27496ec3101a6ae5e12395"
   }
 }
