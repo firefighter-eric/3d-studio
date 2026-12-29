@@ -1,0 +1,1429 @@
+{
+  "name": "罗马万神殿",
+  "english": "Pantheon",
+  "city": false,
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "visitor": [
+    0.357,
+    -45.572,
+    0.7415
+  ],
+  "sun": [
+    -0.78,
+    -0.61,
+    1.023
+  ],
+  "shots": {
+    "hero": {
+      "label": "圆厅与八柱门廊",
+      "eye": [
+        -86.7,
+        -126,
+        66.28
+      ],
+      "at": [
+        4.32,
+        -14.15,
+        12.26
+      ],
+      "lens": 46.7,
+      "frame": [
+        1389,
+        1073
+      ]
+    },
+    "front": {
+      "label": "从广场看门廊",
+      "eye": [
+        2,
+        -102,
+        8.91
+      ],
+      "at": [
+        0.412,
+        -30,
+        15.76
+      ],
+      "lens": 37.31,
+      "frame": [
+        1256,
+        917
+      ]
+    },
+    "rear": {
+      "label": "南侧筒墙与卸荷拱",
+      "eye": [
+        89,
+        84,
+        45
+      ],
+      "at": [
+        -2,
+        0,
+        20
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "bird": {
+      "label": "圆厅外轮廓",
+      "eye": [
+        -48,
+        85,
+        107
+      ],
+      "at": [
+        -1.7,
+        -0.68,
+        15.571
+      ],
+      "lens": 40.2,
+      "frame": [
+        1270,
+        972
+      ]
+    },
+    "lead": {
+      "label": "铅板拼缝与检修踏步",
+      "eye": [
+        -30,
+        12,
+        58
+      ],
+      "at": [
+        -10,
+        2,
+        43
+      ],
+      "lens": 39,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "eye": {
+      "label": "天窗包边",
+      "eye": [
+        -5.606,
+        -4.852,
+        48.05
+      ],
+      "at": [
+        0.4,
+        0.55,
+        44.71
+      ],
+      "lens": 33,
+      "frame": [
+        1141,
+        851
+      ]
+    },
+    "outside": {
+      "label": "穹顶与七重阶环",
+      "eye": [
+        2,
+        139,
+        41
+      ],
+      "at": [
+        0,
+        0,
+        38.94
+      ],
+      "lens": 71,
+      "frame": [
+        1260,
+        613
+      ]
+    },
+    "eaves": {
+      "label": "外墙上部托石",
+      "eye": [
+        -31,
+        -22,
+        20
+      ],
+      "at": [
+        -22,
+        -15,
+        24.23
+      ],
+      "lens": 32,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "columns": {
+      "label": "门廊的三排柱列",
+      "eye": [
+        -11.598,
+        -58.3,
+        4.41
+      ],
+      "at": [
+        -5.3,
+        -41.5,
+        7.46
+      ],
+      "lens": 28,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "cap": {
+      "label": "科林斯柱头",
+      "eye": [
+        -6.778,
+        -52.17,
+        13.09
+      ],
+      "at": [
+        -6.99,
+        -48.9,
+        14.041
+      ],
+      "lens": 34,
+      "frame": [
+        1110,
+        877
+      ]
+    },
+    "stone": {
+      "label": "花岗岩与柱脚",
+      "eye": [
+        -14.063,
+        -51.298,
+        1.476
+      ],
+      "at": [
+        -16.015,
+        -48.66,
+        1.504
+      ],
+      "lens": 30,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "dome": {
+      "label": "抬头看天窗",
+      "eye": [
+        0,
+        -0.047,
+        2.36
+      ],
+      "at": [
+        0,
+        0,
+        44.02
+      ],
+      "lens": 13.5,
+      "frame": [
+        1216,
+        1216
+      ]
+    },
+    "niche": {
+      "label": "穹顶的凹格",
+      "eye": [
+        -0.041,
+        -0.624,
+        19.132
+      ],
+      "at": [
+        1,
+        18,
+        33
+      ],
+      "lens": 34,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "reveal": {
+      "label": "阶梯形凹格",
+      "eye": [
+        -2,
+        12,
+        25
+      ],
+      "at": [
+        0.05,
+        19.91,
+        32
+      ],
+      "lens": 36,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "altar": {
+      "label": "主祭坛与穹顶",
+      "eye": [
+        0.031,
+        -16.2,
+        2.78
+      ],
+      "at": [
+        0,
+        13,
+        12.28
+      ],
+      "lens": 19,
+      "frame": [
+        1340,
+        922
+      ]
+    },
+    "lintel": {
+      "label": "题铭侧面与檐口",
+      "eye": [
+        -12.22,
+        -54.81,
+        15.212
+      ],
+      "at": [
+        -8.129,
+        -49.2,
+        16.2
+      ],
+      "lens": 48,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "west": {
+      "label": "过渡墙西侧",
+      "eye": [
+        43.1,
+        -56,
+        10.331
+      ],
+      "at": [
+        11,
+        -32,
+        16.5
+      ],
+      "lens": 30,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "fresco": {
+      "label": "从门廊内看柱列",
+      "eye": [
+        2,
+        -36,
+        3.189
+      ],
+      "at": [
+        -9.24,
+        -46.1,
+        10.326
+      ],
+      "lens": 27,
+      "frame": [
+        1056,
+        959
+      ]
+    },
+    "door": {
+      "label": "铜门与透空格栅",
+      "eye": [
+        0,
+        -41.63,
+        3.29
+      ],
+      "at": [
+        0,
+        -28.9,
+        6.955
+      ],
+      "lens": 30,
+      "frame": [
+        981,
+        1246
+      ]
+    },
+    "bronze": {
+      "label": "青铜门楣",
+      "eye": [
+        2.051,
+        -33.2,
+        7.499
+      ],
+      "at": [
+        0,
+        -28.8,
+        9.28
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "annex": {
+      "label": "入口拱顶与屋架",
+      "eye": [
+        0,
+        -39,
+        5.3
+      ],
+      "at": [
+        4,
+        -39.02,
+        18.741
+      ],
+      "lens": 22,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "through": {
+      "label": "门厅里的视线",
+      "eye": [
+        -0.576,
+        -31.923,
+        2.471
+      ],
+      "at": [
+        0,
+        8.3,
+        9.3
+      ],
+      "lens": 31,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "truss": {
+      "label": "木桁架与砖拱",
+      "eye": [
+        -0.24,
+        -35.844,
+        16.702
+      ],
+      "at": [
+        4,
+        -44,
+        19.632
+      ],
+      "lens": 21,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "relief": {
+      "label": "门侧石框卷草与花环",
+      "eye": [
+        2.859,
+        -32.724,
+        7.947
+      ],
+      "at": [
+        4.88,
+        -29.364,
+        9.117
+      ],
+      "lens": 31,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "choir": {
+      "label": "祭坛半穹顶",
+      "eye": [
+        1.2,
+        10.51,
+        4.18
+      ],
+      "at": [
+        0,
+        22.508,
+        12.24
+      ],
+      "lens": 22,
+      "frame": [
+        990,
+        1100
+      ]
+    },
+    "gallery": {
+      "label": "高窗与大理石镶板",
+      "eye": [
+        -3.63,
+        5.15,
+        10.37
+      ],
+      "at": [
+        11.13,
+        16.47,
+        16.409
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "back": {
+      "label": "从殿内回看铜门",
+      "eye": [
+        0.04,
+        3.145,
+        2.014
+      ],
+      "at": [
+        0,
+        -20.981,
+        11.342
+      ],
+      "lens": 22,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "aisle": {
+      "label": "壁龛与圆厅柱列",
+      "eye": [
+        -6.11,
+        3.178,
+        2.472
+      ],
+      "at": [
+        7.92,
+        17.71,
+        6.641
+      ],
+      "lens": 26,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "plan": {
+      "label": "揭顶俯瞰",
+      "eye": [
+        0.001,
+        -9.48,
+        120
+      ],
+      "at": [
+        0,
+        -9.4,
+        3
+      ],
+      "lens": 41,
+      "frame": [
+        1208,
+        1208
+      ],
+      "roll": 0,
+      "hide": [
+        "dome",
+        "attic",
+        "cover",
+        "transition"
+      ]
+    },
+    "marble": {
+      "label": "方圆相间的石材铺地",
+      "eye": [
+        3.714,
+        -13.24,
+        5.864
+      ],
+      "at": [
+        0,
+        -2.35,
+        0.739
+      ],
+      "lens": 32,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "drains": {
+      "label": "排水孔与紫纹石",
+      "eye": [
+        0.188,
+        -5.224,
+        1.738
+      ],
+      "at": [
+        0,
+        -3.868,
+        0.914
+      ],
+      "lens": 42,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "shrine": {
+      "label": "小龛的三角山花",
+      "eye": [
+        4.836,
+        12.642,
+        5.743
+      ],
+      "at": [
+        8.17,
+        18.973,
+        6.379
+      ],
+      "lens": 28,
+      "frame": [
+        865,
+        1018
+      ]
+    },
+    "lunette": {
+      "label": "小龛的弧形山花",
+      "eye": [
+        -11.873,
+        4.621,
+        6.21
+      ],
+      "at": [
+        -19.103,
+        7.929,
+        7.373
+      ],
+      "lens": 31,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "open": {
+      "label": "圆厅剖视",
+      "eye": [
+        -31,
+        -58,
+        102
+      ],
+      "at": [
+        1.418,
+        -16.233,
+        3.306
+      ],
+      "lens": 32.78,
+      "frame": [
+        1206,
+        990
+      ],
+      "roll": 0,
+      "hide": [
+        "dome",
+        "attic",
+        "cover",
+        "transition"
+      ]
+    },
+    "void": {
+      "label": "从天窗看地面",
+      "eye": [
+        0.013,
+        -0.223,
+        44.922
+      ],
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "lens": 28,
+      "frame": [
+        1076,
+        1076
+      ]
+    },
+    "bema": {
+      "label": "木制唱诗席与祭台",
+      "eye": [
+        2.787,
+        14.402,
+        2.768
+      ],
+      "at": [
+        0,
+        22.021,
+        3.178
+      ],
+      "lens": 37,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "ambulatory": {
+      "label": "穿过两根凹槽石柱",
+      "eye": [
+        14.172,
+        16.419,
+        2.45
+      ],
+      "at": [
+        -4.03,
+        -8.22,
+        12.98
+      ],
+      "lens": 18,
+      "frame": [
+        1176,
+        1005
+      ]
+    },
+    "hinge": {
+      "label": "门环与铜门扇",
+      "eye": [
+        0.49,
+        -27.208,
+        2.602
+      ],
+      "at": [
+        1.976,
+        -26.535,
+        3.151
+      ],
+      "lens": 36,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "sketch": {
+      "label": "圆厅彩石与主祭坛",
+      "eye": [
+        0.26,
+        -18.767,
+        2.528
+      ],
+      "at": [
+        0.304,
+        21,
+        11.793
+      ],
+      "lens": 13.6,
+      "frame": [
+        1326,
+        885
+      ]
+    },
+    "anchoring": {
+      "label": "山花上的固定孔",
+      "eye": [
+        -1.01,
+        -56.337,
+        21.171
+      ],
+      "at": [
+        0.017,
+        -49.635,
+        21.205
+      ],
+      "lens": 38,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "brick": {
+      "label": "卸荷拱与修补痕迹",
+      "eye": [
+        10.332,
+        37,
+        7.711
+      ],
+      "at": [
+        6.782,
+        26.982,
+        16.543
+      ],
+      "lens": 27,
+      "frame": [
+        1120,
+        762
+      ]
+    },
+    "square": {
+      "label": "从广场正看门廊",
+      "eye": [
+        -0.293,
+        -83.423,
+        10.691
+      ],
+      "at": [
+        -0.23,
+        -48.039,
+        12.919
+      ],
+      "lens": 30.2874,
+      "roll": -0.1789,
+      "frame": [
+        1306,
+        1000
+      ]
+    },
+    "rotunda": {
+      "label": "由东北看筒墙与山花",
+      "eye": [
+        -34.158,
+        -86.995,
+        5.106
+      ],
+      "at": [
+        -6.992,
+        -36.001,
+        14.516
+      ],
+      "lens": 29.4328,
+      "roll": -1.7528,
+      "frame": [
+        1316,
+        940
+      ]
+    },
+    "east": {
+      "label": "东面灰柱与粉红色花岗岩柱",
+      "eye": [
+        -33.001,
+        -77.653,
+        4.176
+      ],
+      "at": [
+        -6.972,
+        -35.834,
+        16.167
+      ],
+      "lens": 30.0189,
+      "roll": -0.5085,
+      "frame": [
+        1163,
+        937
+      ]
+    },
+    "lane": {
+      "label": "东侧巷口的双层山花",
+      "eye": [
+        -34.287,
+        -84.708,
+        3.833
+      ],
+      "at": [
+        -6.399,
+        -34.011,
+        12.741
+      ],
+      "lens": 25.9648,
+      "roll": -1.4361,
+      "frame": [
+        1315,
+        738
+      ]
+    },
+    "sunset": {
+      "label": "西侧门柱与墙体交接",
+      "eye": [
+        37.944,
+        -59.761,
+        0.6
+      ],
+      "at": [
+        17.576,
+        -36.813,
+        11.517
+      ],
+      "lens": 31.0327,
+      "roll": -2.0699,
+      "frame": [
+        1174,
+        880
+      ]
+    },
+    "words": {
+      "label": "山花中央铭文与檐托",
+      "eye": [
+        -0.436,
+        -76.644,
+        2.758
+      ],
+      "at": [
+        -0.131,
+        -48.059,
+        16.774
+      ],
+      "lens": 42.3201,
+      "roll": -0.662,
+      "frame": [
+        1032,
+        681
+      ]
+    },
+    "portale": {
+      "label": "外侧门框、铜门与格栅",
+      "eye": [
+        0.16,
+        -35.092,
+        6.239
+      ],
+      "at": [
+        0.08,
+        -17.998,
+        7.474
+      ],
+      "lens": 15.0417,
+      "roll": 0.2014,
+      "frame": [
+        899,
+        1198
+      ]
+    },
+    "soffit": {
+      "label": "从圆厅看檐口与五圈凹格",
+      "eye": [
+        0.719,
+        -18.303,
+        5.86
+      ],
+      "at": [
+        0.452,
+        17.912,
+        29.661
+      ],
+      "lens": 21.7442,
+      "roll": 0.4639,
+      "frame": [
+        1205,
+        799
+      ]
+    },
+    "skylight": {
+      "label": "天窗内壁与顶圈凹格",
+      "eye": [
+        0.351,
+        -0.491,
+        2.197
+      ],
+      "at": [
+        0.348,
+        0.438,
+        43.99
+      ],
+      "lens": 25.6935,
+      "roll": 0.0952,
+      "frame": [
+        1204,
+        783
+      ]
+    },
+    "terraces": {
+      "label": "远看七道穹顶阶环",
+      "eye": [
+        -53.362,
+        426.568,
+        43.584
+      ],
+      "at": [
+        -0.42,
+        -0.057,
+        41.6
+      ],
+      "lens": 292.3622,
+      "roll": -0.0947,
+      "frame": [
+        1233,
+        924
+      ]
+    }
+  },
+  "reviewLights": [
+    [
+      [
+        -8,
+        -8,
+        8
+      ],
+      [
+        6.673,
+        6,
+        37
+      ],
+      4.615,
+      4576,
+      [
+        0.91,
+        0.941,
+        1
+      ]
+    ],
+    [
+      [
+        -1,
+        0,
+        28
+      ],
+      [
+        0,
+        5,
+        2
+      ],
+      6.382,
+      4224,
+      [
+        0.83,
+        0.93,
+        1
+      ]
+    ],
+    [
+      [
+        -1,
+        -39,
+        3
+      ],
+      [
+        3,
+        -42,
+        18
+      ],
+      4,
+      1132,
+      [
+        0.98,
+        0.93,
+        0.86
+      ]
+    ],
+    [
+      [
+        1,
+        -36,
+        10
+      ],
+      [
+        0,
+        -24,
+        6
+      ],
+      5,
+      503,
+      [
+        1,
+        0.857,
+        0.743
+      ]
+    ],
+    [
+      [
+        -2,
+        12.197,
+        8.2
+      ],
+      [
+        1,
+        22.874,
+        2.34
+      ],
+      2.393,
+      1061,
+      [
+        1,
+        0.898,
+        0.781
+      ]
+    ]
+  ],
+  "control": {
+    "size": [
+      61.23971,
+      46.16628,
+      86.24
+    ],
+    "tolerance": 0.022,
+    "counts": {
+      "plinth": 1,
+      "setts": 1,
+      "drum-base": 1,
+      "drum-crown": 1,
+      "blind-arches": 1,
+      "patches": 1,
+      "rotunda-piers": 1,
+      "revetment": 1,
+      "intermediate": 1,
+      "porch-wall": 1,
+      "bronze-grille": 1,
+      "bronze-door": 2,
+      "portal-carving": 1,
+      "drapery": 4,
+      "frame-ornament": 4,
+      "anteroom": 1,
+      "main-order": 1,
+      "portal-arches": 1,
+      "conch": 1,
+      "coffers": 28,
+      "oculus": 1,
+      "upper-knee": 1,
+      "lead-skin": 112,
+      "cap-flashing": 1,
+      "cupola-stair": 1,
+      "attic-base": 16,
+      "monolith": 16,
+      "chapel-shaft": 14,
+      "corinthian": 16,
+      "chapel-capital": 14,
+      "pilaster-capital": 4,
+      "aedicule-capital": 16,
+      "tympanum": 1,
+      "modillion": 203,
+      "agrippa": 1,
+      "timber": 1,
+      "roof-underlay": 1,
+      "pronaos-tiles": 112,
+      "ridge": 1,
+      "pronaos-pavement": 1,
+      "opus-sectile": 1,
+      "aedicule": 8,
+      "pier-capital": 16,
+      "attic-band": 1,
+      "attic-windows": 1,
+      "high-altar": 1,
+      "pew": 10
+    },
+    "meshSizes": {
+      "oculus": [
+        23.87982,
+        4.61824,
+        23.87982
+      ],
+      "monolith": [
+        33.628,
+        11.784,
+        11.278
+      ],
+      "attic-base": [
+        34.058,
+        0.781,
+        11.708
+      ],
+      "corinthian": [
+        34.27381,
+        1.752,
+        11.92382
+      ],
+      "coffers": [
+        45.45465,
+        18.23423,
+        45.45465
+      ],
+      "bronze-door": [
+        4.69793,
+        7.53,
+        2.22139
+      ],
+      "rotunda-piers": [
+        53.954,
+        13.117,
+        54.0035
+      ],
+      "chapel-shaft": [
+        46.03398,
+        9.3915,
+        39.56939
+      ],
+      "drum-base": [
+        57.14187,
+        12.503,
+        56.02758
+      ],
+      "tympanum": [
+        36.12655,
+        10.86039,
+        28.24
+      ],
+      "agrippa": [
+        20.74602,
+        0.92233,
+        0.045
+      ],
+      "lead-skin": [
+        50.53775,
+        11.18021,
+        50.53775
+      ],
+      "opus-sectile": [
+        50.02,
+        0.20372,
+        50.02
+      ],
+      "aedicule": [
+        41.99335,
+        10.4225,
+        41.99335
+      ],
+      "attic-windows": [
+        43.38615,
+        6.23786,
+        41.43468
+      ]
+    }
+  },
+  "parts": [
+    "plinth",
+    "setts",
+    "drum-base",
+    "drum-crown",
+    "blind-arches",
+    "patches",
+    "rotunda-piers",
+    "revetment",
+    "intermediate",
+    "porch-wall",
+    "bronze-grille",
+    "bronze-door",
+    "portal-carving",
+    "drapery",
+    "frame-ornament",
+    "anteroom",
+    "main-order",
+    "portal-arches",
+    "conch",
+    "coffers",
+    "oculus",
+    "upper-knee",
+    "lead-skin",
+    "cap-flashing",
+    "cupola-stair",
+    "attic-base",
+    "monolith",
+    "chapel-shaft",
+    "corinthian",
+    "chapel-capital",
+    "pilaster-capital",
+    "aedicule-capital",
+    "tympanum",
+    "modillion",
+    "agrippa",
+    "timber",
+    "roof-underlay",
+    "pronaos-tiles",
+    "ridge",
+    "pronaos-pavement",
+    "opus-sectile",
+    "aedicule",
+    "pier-capital",
+    "attic-band",
+    "attic-windows",
+    "high-altar",
+    "pew"
+  ],
+  "place": "意大利 · 罗马",
+  "author": "哈德良时期重建",
+  "about": "从阿格里帕题铭下走过三排花岗岩柱，穿过敞开的铜门。抬头能逐圈数出 140 个穹顶凹格，揭顶后可沿方圆相间的石材地面辨认主轴、七处大壁龛和八座小龛。",
+  "grade": 0.306,
+  "sizing": "广场为标高零点，殿内铺地基面高约 0.43 米。圆厅内径与名义内高均取 43.30 米，内柱轴圈直径 44.54 米，外筒基准直径 56.12 米。穹顶按测绘拟合半径 22.03 米、球心低于起拱檐口 0.37 米放样，天窗净口约 8.9 米。门廊首排端柱轴距 32.03 米，柱高约 14.15 米。总高度含屋面、栏杆及地层。",
+  "limits": "按现存建筑、测绘研究和公开照片重建。名义净空、饰面和拟合球面取自不同基准。铜门采用 4.45 × 7.53 米的门扇口径，另有宽约 4.90 米的文献记录。穹顶变形、铺地起伏及 22 个排水孔的位置、修补痕迹、木构、龛内陈设、人物衣褶与祭坛均为近似。未复刻画作、细小碑文、暗道、附属遗迹和周围街区。",
+  "aliases": [
+    "万神庙",
+    "万神殿",
+    "罗马万神庙",
+    "潘提翁",
+    "Pantheon",
+    "Pantheon di Roma",
+    "Basilica di Santa Maria ad Martyres",
+    "Rome",
+    "Roma",
+    "Agrippa"
+  ],
+  "sources": [
+    [
+      "意大利文化部 · 圆厅的名义尺寸",
+      "https://direzionemuseiroma.cultura.gov.it//pantheon"
+    ],
+    [
+      "几何研究 · 外筒与内柱轴圈",
+      "https://link.springer.com/article/10.1007/s00004-025-00843-x"
+    ],
+    [
+      "激光扫描研究 · 球面拟合与凹格",
+      "https://isprs-archives.copernicus.org/articles/XL-5-W4/291/2015/isprsarchives-XL-5-W4-291-2015.pdf#page=3"
+    ],
+    [
+      "门廊轴距与过渡体",
+      "https://erenow.org/ancient/the-pantheon-from-antiquity-to-the-present/5.php"
+    ],
+    [
+      "柱高及檐口标高",
+      "https://moodle2.units.it/pluginfile.php/392819/mod_folder/content/0/Pantheon-Triumph%20of%20Rome%20or%20Triumph%20of%20compromise%20%281987-Davies-Hemsoll-Wilson%20Jones%29.pdf#page=19"
+    ],
+    [
+      "Topoi · 花岗岩柱身测量",
+      "https://www.topoi.org/wp-content/uploads/2014/07/Decoding-the-Pantheon-Columns.pdf#page=5"
+    ],
+    [
+      "剑桥大学出版社 · 铺装模数、石材与山花",
+      "https://api.pageplace.de/preview/DT0400.9781316121054_A24851427/preview-9781316121054_A24851427.pdf#page=39"
+    ],
+    [
+      "罗马第三大学 · 地坪排水",
+      "https://iris.uniroma3.it/bitstream/11590/422974/2/223313_Metta_Estratto.pdf#page=17"
+    ],
+    [
+      "建筑五金期刊 · 古罗马铜门",
+      "https://theaij.co.uk/wp-content/uploads/2022/03/AIJ-SPRING-2022.pdf#page=34"
+    ],
+    [
+      "门宽不同记录",
+      "https://www.estateromana.com/en/rome/trip-planner/pantheon/?pdf=1&print=1"
+    ],
+    [
+      "芝加哥大学 · 壁龛及拱券",
+      "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP%2A/Pantheon.html"
+    ],
+    [
+      "圆厅与门廊平面",
+      "https://commons.wikimedia.org/wiki/File:Dehio_1_Pantheon_Floor_plan.jpg"
+    ],
+    [
+      "门廊正面",
+      "https://commons.wikimedia.org/wiki/File:Pantheon_of_Roma.jpg"
+    ],
+    [
+      "东北面外墙",
+      "https://commons.wikimedia.org/wiki/File:2024_Pantheon_Rome_04_2024_1318.jpg"
+    ],
+    [
+      "三排柱列",
+      "https://commons.wikimedia.org/wiki/File:Pantheon_%28Rome%29_-_Right_side_and_front.jpg"
+    ],
+    [
+      "门廊与过渡墙",
+      "https://commons.wikimedia.org/wiki/File:Italia_-_Roma_2013_-_panoramio_%2842%29.jpg"
+    ],
+    [
+      "西侧柱头",
+      "https://commons.wikimedia.org/wiki/File:2019_03_12_AIDA_Rom_%2845%29_Pantheon.jpg"
+    ],
+    [
+      "山花与题铭",
+      "https://commons.wikimedia.org/wiki/File:IT_Roma_0711_073_%2817070543519%29_%28cropped%29.jpg"
+    ],
+    [
+      "铜门与透空格栅",
+      "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_-_Rome_%28IT62%29_-_2021-08-30_-_3.jpg"
+    ],
+    [
+      "主轴与彩色石材",
+      "https://commons.wikimedia.org/wiki/File:Pantheon11111.jpg"
+    ],
+    [
+      "祭坛和半穹顶",
+      "https://commons.wikimedia.org/wiki/File:Inside_the_Pantheon_%28492457968%29.jpg"
+    ],
+    [
+      "穹顶与窗带",
+      "https://commons.wikimedia.org/wiki/File:10_2023_-_Pantheon%3BSanta_Maria_dei_Martiri%2C_Piazza_della_Rotonda%2C_Colonna%2C_Municipio_Roma_I%2C_Roma%2C_Lazio%2C_00186%2C_Italia_-_Arte_Romana_%28Cupola%2C_Corinzio%2C_Cassettoni%2C_Lacunari_Colonne_trabeazioni%29_Photo_Paolo_Villa_FO232079.jpg"
+    ],
+    [
+      "天窗内圈",
+      "https://commons.wikimedia.org/wiki/File:%27Pantheon%27_Rome_%286240685930%29.jpg"
+    ],
+    [
+      "外部阶环和检修踏步",
+      "https://commons.wikimedia.org/wiki/File:Pantheon_dome.jpg"
+    ],
+    [
+      "排水孔近景",
+      "https://commons.wikimedia.org/wiki/File:Pantheon_floor_drainage_2.jpg"
+    ],
+    [
+      "外墙修补及卸荷拱",
+      "https://commons.wikimedia.org/wiki/File:Pantheon_wall_in_Rome%2C_Italy.jpg"
+    ]
+  ],
+  "shotGroups": {
+    "广场与外墙": [
+      "hero",
+      "square",
+      "front",
+      "rotunda",
+      "east",
+      "lane",
+      "sunset",
+      "west",
+      "rear",
+      "bird",
+      "eaves",
+      "brick"
+    ],
+    "门廊与铜门": [
+      "words",
+      "lintel",
+      "anchoring",
+      "columns",
+      "cap",
+      "stone",
+      "fresco",
+      "annex",
+      "truss",
+      "door",
+      "portale",
+      "bronze",
+      "hinge",
+      "relief",
+      "through"
+    ],
+    "圆厅与壁龛": [
+      "sketch",
+      "altar",
+      "choir",
+      "bema",
+      "aisle",
+      "shrine",
+      "lunette",
+      "ambulatory",
+      "back",
+      "gallery",
+      "marble",
+      "drains"
+    ],
+    "穹顶内外": [
+      "soffit",
+      "niche",
+      "reveal",
+      "dome",
+      "skylight",
+      "void",
+      "eye",
+      "lead",
+      "outside",
+      "terraces"
+    ],
+    "剖视": [
+      "plan",
+      "open"
+    ]
+  }
+}
