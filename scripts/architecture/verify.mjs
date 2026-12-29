@@ -46,6 +46,8 @@ export async function inspect(id, study) {
   const bounds = new Map(Object.keys(study.control.meshSizes ?? {}).map(part =>
     [part, { min: [...min], max: [...max] }]))
   let triangles = 0, instances = 0
+  const exteriorMask = study.exteriorBase == null ? null : new Set(study.shots.hero.hide)
+  let exteriorBase = Infinity
   // Inspect the exported vertices, with all ancestor transformations applied.
   scene.traverse(node => {
     const { part, display_layer: layer } = node.getExtras()
@@ -55,6 +57,12 @@ export async function inspect(id, study) {
     const mesh = node.getMesh()
     if (!mesh) return
     instances++
+    let exterior = !!exteriorMask
+    if (exteriorMask) {
+      for (let p = node; p; p = p.getParentNode()) {
+        if (exteriorMask.has(p.getExtras().display_layer)) { exterior = false; break }
+      }
+    }
     const m = node.getWorldMatrix(), v = []
     for (const p of mesh.listPrimitives()) {
       const positions = p.getAttribute('POSITION')
@@ -65,6 +73,7 @@ export async function inspect(id, study) {
         positions.getElement(i,v)
         for (let k=0;k<3;k++) {
           const a = v[0]*m[k] + v[1]*m[4+k] + v[2]*m[8+k] + m[12+k]
+          if (exterior && k === 1) exteriorBase = Math.min(exteriorBase,a)
           min[k] = Math.min(a,min[k])
           max[k] = Math.max(a,max[k])
           if (box) {
@@ -76,6 +85,16 @@ export async function inspect(id, study) {
     }
   })
   checkComponents(id, study.control, parts, bounds)
+  if (exteriorMask) {
+    const { layer, level } = study.exteriorBase
+    assert.ok(exteriorMask.size && layers.has(layer) && !exteriorMask.has(layer), id + ' exterior plinth')
+    assert.ok(level >= 0 && level <= study.grade, id + ' exterior datum')
+    assert.ok(Math.abs(exteriorBase - level) <= study.control.tolerance,
+      id + ' exterior shadow floor measured ' + exteriorBase)
+  }
+  for (const layer of study.metricHide ?? []) {
+    assert.ok(layers.has(layer), id + ' / scale unknown display layer ' + layer)
+  }
   for (const [key, view] of Object.entries(study.shots)) {
     for (const layer of view.hide ?? []) {
       assert.ok(layers.has(layer), id + ' / ' + key + ' unknown display layer ' + layer)

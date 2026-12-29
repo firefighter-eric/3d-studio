@@ -6,7 +6,7 @@ import { arrange, measure, streetView } from '../scale/layout'
 import { comparisonHash } from '../scale/links'
 import { readRoute } from '../data/navigation'
 import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById } from '../data/model-library'
-import { buildings, envelope, study } from './specs'
+import { buildings, envelope, shadowFloor, study } from './specs'
 import { batchBuilding } from './Building'
 import { poolMirror } from './LakeReflection'
 import { frameShot } from './framing'
@@ -43,6 +43,45 @@ test('building links, photo credits and camera presets are available for the exa
     assert.equal(multi.street,undefined)
     assert.ok(multi.width>width*2)
   }
+})
+
+test('the exterior shadow follows the plinth and returns to the shaft bottom in section', () => {
+  const m = study('great-pyramid-giza')
+  assert.equal(shadowFloor(m, m.shots.hero.hide), 40.329)
+  assert.equal(shadowFloor(m, m.shots.north.hide), 40.329)
+  assert.equal(shadowFloor(m, m.shots.meridian.hide), 0)
+  assert.equal(shadowFloor(m, m.shots.horizon.hide), null)
+  assert.equal(shadowFloor(m), 0)
+  assert.equal(shadowFloor(study('colosseum')), 0)
+})
+
+test('the Giza section drawing stays out of scale comparisons while the shaft fixes the datum', () => {
+  const id = 'great-pyramid-giza'
+  const model = study(id)
+  const ground = model.grade!
+  const scene = new Group()
+  const underground = new Mesh(new BoxGeometry(2,ground,2))
+  underground.position.y = ground / 2
+  underground.userData.display_layer = 'underground'
+  const summit = new Mesh(new BoxGeometry(10,1,10))
+  summit.position.y = ground + 137
+  const drawing = new Mesh(new BoxGeometry(80,12,.02))
+  drawing.userData.display_layer = 'earth'
+  const section = new Mesh(new BoxGeometry(.02,12,120))
+  section.userData.display_layer = 'section-wall'
+  scene.add(underground, summit, drawing, section)
+  const batch = batchBuilding(scene)
+  batch.setHidden(model.metricHide)
+  const bounds = measure(batch.root)
+  assert.equal(bounds.max.x, 5)
+  assert.equal(bounds.max.z, 5)
+  assert.ok(Math.abs(bounds.min.y) < .001)
+  const row = arrange([{ subject:id, bounds }])
+  assert.ok(row.street && Math.abs(row.street.y) < .001)
+  assert.equal(row.floor, -41.6)
+  batch.setHidden(model.shots.meridian.hide)
+  assert.equal(measure(batch.root).max.z, 60)
+  batch.dispose()
 })
 
 test('the theatre reflection follows both water meshes without changing the shared geometry', () => {
