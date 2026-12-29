@@ -9,7 +9,7 @@ import { exteriorNear, rememberOrbit } from '../components/orbitFraming'
 import { ModelStage, type OnVRReady } from '../components/ModelStage'
 import { Building } from './Building'
 import { frameShot } from './framing'
-import { buildingPath, envelope, study, type BuildingId, type Shot } from './specs'
+import { buildingPath, envelope, shadowFloor, study, type BuildingId, type Shot } from './specs'
 import './building.css'
 
 const fromZUp = ([x,y,z]:number[]) => new Vector3(x,z,-y)
@@ -70,13 +70,14 @@ function Pavilion({ id, span, hidden }: { id: BuildingId; span: number; hidden?:
   }, [id, hidden, invalidate])
   useEffect(() => () => texture.dispose(), [texture])
   const r = span * .79
+  const floor = shadowFloor(spec, hidden)
   return <>
     <hemisphereLight args={['#e0ebff','#5f5952',.31]}/>
     <directionalLight ref={light} position={p.add(center)} color="#fff1dc" intensity={4.64}
       castShadow shadow-mapSize={[2048,2048]} shadow-normalBias={span*.00036} shadow-bias={-.00012}
       shadow-camera-left={-r} shadow-camera-right={r} shadow-camera-top={r} shadow-camera-bottom={-r}
       shadow-camera-near={span*.1} shadow-camera-far={span*4} />
-    <mesh position-y={-span*.00018} rotation-x={-Math.PI/2} receiveShadow>
+    <mesh visible={floor != null} position-y={(floor ?? 0) - span*.00018} rotation-x={-Math.PI/2} receiveShadow>
       <planeGeometry args={[span*8,span*8]}/>
       <shadowMaterial transparent opacity={.145} color="#254059" depthWrite={false}/>
     </mesh>

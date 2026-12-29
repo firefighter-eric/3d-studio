@@ -505,5 +505,18 @@
     "bytes": 72361720,
     "sha256": "2335d796d504b704615ec8a57ee22f115a94a5828d8df11a560e54648fdc8ce2",
     "previewSHA256": "023ee6c52a1f3faeeb5728696ae961b575ed4292ae1ff81bb84023d367f3d67f"
+  },
+  "great-pyramid-giza": {
+    "size": [
+      239.7433,
+      183.3522,
+      241.8922
+    ],
+    "triangles": 12003760,
+    "instances": 9765,
+    "meshes": 371,
+    "bytes": 43095880,
+    "sha256": "b973b80ef6fabc1a6757a14cebfe1da535ebbb641d6b1b96a7b82b23b7630ed7",
+    "previewSHA256": "47060fbdc9edc0cf2a701c151932b7caacd63ca565fc7480c61161fe8e9c54c2"
   }
 }
