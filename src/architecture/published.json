@@ -414,5 +414,18 @@
     "bytes": 31256744,
     "sha256": "8aa6664596d852e4354cfa7ea583649e5093e2b9d8fd2a045b697932149d3d5d",
     "previewSHA256": "1c6793c871acdb1fc555788c56d7d2216e552cde71d3721803f1ddf0f243c8ac"
+  },
+  "pantheon-rome": {
+    "size": [
+      61.2397,
+      46.1663,
+      86.24
+    ],
+    "triangles": 9019188,
+    "instances": 625,
+    "meshes": 67,
+    "bytes": 21160220,
+    "sha256": "2464ad6235da91817ba5a8b7a9066d9e4eed19077caf2bb0c4f82ebd1e47e089",
+    "previewSHA256": "578851cd404a89074d6e85d652a7ac3350c077e47050e26dc0ff720d255e0536"
   }
 }
