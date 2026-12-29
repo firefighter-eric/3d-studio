@@ -453,5 +453,18 @@
     "bytes": 42895112,
     "sha256": "068c10b1b9cd34b758a2efcdf504af5cf537a4c3fd8a8914e88d7b8b3ea7d46e",
     "previewSHA256": "f5be933f71be19ba42d0edcac86d5504fba795a71f27496ec3101a6ae5e12395"
+  },
+  "elizabeth-tower": {
+    "size": [
+      18,
+      96.3,
+      18
+    ],
+    "triangles": 9008524,
+    "instances": 224,
+    "meshes": 98,
+    "bytes": 18050392,
+    "sha256": "c6f58a13d568313689affb35605d34dc51b5e06d55d047fc7e6ddde82749f185",
+    "previewSHA256": "30d6bf612c880c3005c4690f1e28f9faaa067824c94e0d33e5b038f2daec4578"
   }
 }
