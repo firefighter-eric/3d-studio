@@ -36,6 +36,7 @@ import s33 from '../../scripts/architecture/notre-dame-paris.json'
 import s34 from '../../scripts/architecture/neuschwanstein.json'
 import s35 from '../../scripts/architecture/elizabeth-tower.json'
 import s36 from '../../scripts/architecture/empire-state-building.json'
+import s37 from '../../scripts/architecture/us-capitol.json'
 
 export const studies = {
   'apple-park': s0,
@@ -75,4 +76,5 @@ export const studies = {
   'neuschwanstein': s34,
   'elizabeth-tower': s35,
   'empire-state-building': s36,
+  'us-capitol': s37,
 }
