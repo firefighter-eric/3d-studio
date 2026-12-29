@@ -466,5 +466,18 @@
     "bytes": 18050392,
     "sha256": "c6f58a13d568313689affb35605d34dc51b5e06d55d047fc7e6ddde82749f185",
     "previewSHA256": "30d6bf612c880c3005c4690f1e28f9faaa067824c94e0d33e5b038f2daec4578"
+  },
+  "empire-state-building": {
+    "size": [
+      144,
+      443.1792,
+      74
+    ],
+    "triangles": 9600134,
+    "instances": 337,
+    "meshes": 107,
+    "bytes": 20862808,
+    "sha256": "4f2b0fcf8a33ed361d23fecd39b78903074b09c4533fefb53960d68752d61f24",
+    "previewSHA256": "1b16043c4d5b982b2b0df29bca5bc34df59c4458750141ecf2603d095c010ea9"
   }
 }
