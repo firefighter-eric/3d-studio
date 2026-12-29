@@ -427,5 +427,18 @@
     "bytes": 21160220,
     "sha256": "2464ad6235da91817ba5a8b7a9066d9e4eed19077caf2bb0c4f82ebd1e47e089",
     "previewSHA256": "578851cd404a89074d6e85d652a7ac3350c077e47050e26dc0ff720d255e0536"
+  },
+  "notre-dame-paris": {
+    "size": [
+      81.16,
+      97.4587,
+      133.47
+    ],
+    "triangles": 10727048,
+    "instances": 2111,
+    "meshes": 252,
+    "bytes": 22582180,
+    "sha256": "ab77f625592f0583e21683f21e25184b222bb01f62ed19057d62b5ce2f0a79c8",
+    "previewSHA256": "977eb308e17531ad43390938eeadad35fbd28a71433c7a7688ed7cbcc8fa382f"
   }
 }

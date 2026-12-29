@@ -1,0 +1,2637 @@
+{
+  "name": "巴黎圣母院",
+  "english": "Notre-Dame de Paris",
+  "city": false,
+  "draco": true,
+  "dense": true,
+  "texcoordBits": 17,
+  "visitor": [
+    -4.36,
+    -69.67,
+    0.499
+  ],
+  "grade": 0.56,
+  "sun": [
+    0.78,
+    -0.69,
+    0.94
+  ],
+  "reviewLights": [
+    [
+      [
+        0,
+        -27,
+        13
+      ],
+      [
+        3,
+        -20,
+        6
+      ],
+      5.6,
+      3795,
+      [
+        1,
+        0.886,
+        0.657
+      ]
+    ],
+    [
+      [
+        2,
+        2,
+        19
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      6.11,
+      4237,
+      [
+        1,
+        0.963,
+        0.901
+      ]
+    ],
+    [
+      [
+        0,
+        30,
+        14
+      ],
+      [
+        0,
+        25,
+        4
+      ],
+      6.4,
+      4136,
+      [
+        1,
+        0.874,
+        0.742
+      ]
+    ],
+    [
+      [
+        -14,
+        6,
+        9
+      ],
+      [
+        -11,
+        1,
+        4
+      ],
+      4.85,
+      3341,
+      [
+        0.95,
+        0.955,
+        1
+      ]
+    ],
+    [
+      [
+        13,
+        34,
+        7
+      ],
+      [
+        14,
+        27,
+        4
+      ],
+      3.8,
+      3126,
+      [
+        0.924,
+        0.945,
+        1
+      ]
+    ],
+    [
+      [
+        12.76,
+        -60.994,
+        54.91
+      ],
+      [
+        12.74,
+        -58,
+        49
+      ],
+      2.4,
+      633,
+      [
+        1,
+        0.926,
+        0.855
+      ]
+    ],
+    [
+      [
+        -1.035,
+        -42.95,
+        40.787
+      ],
+      [
+        0.167,
+        -39.08,
+        37.445
+      ],
+      2.2,
+      607,
+      [
+        1,
+        0.886,
+        0.68
+      ]
+    ],
+    [
+      [
+        1.6,
+        -32.146,
+        38.53
+      ],
+      [
+        0.111,
+        -26.511,
+        38.385
+      ],
+      2.767,
+      840,
+      [
+        1,
+        0.891,
+        0.774
+      ]
+    ],
+    [
+      [
+        -0.039,
+        -19.341,
+        42.901
+      ],
+      [
+        1,
+        -26.116,
+        35.58
+      ],
+      2,
+      573,
+      [
+        1,
+        0.886,
+        0.739
+      ]
+    ],
+    [
+      [
+        14.62,
+        -57.14,
+        53.321
+      ],
+      [
+        12.28,
+        -57.84,
+        50.313
+      ],
+      1.881,
+      373,
+      [
+        0.797,
+        0.865,
+        1
+      ]
+    ],
+    [
+      [
+        43.844,
+        24.665,
+        9.136
+      ],
+      [
+        46.826,
+        25.728,
+        4.723
+      ],
+      3.462,
+      1394,
+      [
+        1,
+        0.867,
+        0.746
+      ]
+    ],
+    [
+      [
+        46.04,
+        26.492,
+        6.638
+      ],
+      [
+        47,
+        26.739,
+        11.136
+      ],
+      2.451,
+      590,
+      [
+        1,
+        0.84,
+        0.62
+      ]
+    ],
+    [
+      [
+        -2.611,
+        -46.043,
+        19.108
+      ],
+      [
+        1,
+        -57.34,
+        18.269
+      ],
+      4.711,
+      1841,
+      [
+        0.821,
+        0.891,
+        1
+      ]
+    ],
+    [
+      [
+        1.53,
+        -53.68,
+        4.884
+      ],
+      [
+        -1,
+        -50.431,
+        0.146
+      ],
+      2.26,
+      378,
+      [
+        1,
+        0.906,
+        0.782
+      ]
+    ],
+    [
+      [
+        0,
+        -40.8,
+        6.818
+      ],
+      [
+        2,
+        -40.63,
+        0.14
+      ],
+      3.081,
+      697,
+      [
+        1,
+        0.898,
+        0.746
+      ]
+    ],
+    [
+      [
+        -2.567,
+        -7.6,
+        17.311
+      ],
+      [
+        -3.469,
+        1.718,
+        34.095
+      ],
+      7.8,
+      2179,
+      [
+        1,
+        0.898,
+        0.741
+      ]
+    ],
+    [
+      [
+        1.996,
+        53.217,
+        4.005
+      ],
+      [
+        0.135,
+        56.972,
+        2.537
+      ],
+      1.741,
+      401,
+      [
+        1,
+        0.836,
+        0.579
+      ]
+    ],
+    [
+      [
+        7.528,
+        40.026,
+        6.911
+      ],
+      [
+        6.862,
+        43.946,
+        2.923
+      ],
+      3.38,
+      837,
+      [
+        1,
+        0.801,
+        0.626
+      ]
+    ],
+    [
+      [
+        9.849,
+        12.454,
+        5.486
+      ],
+      [
+        7.588,
+        15.619,
+        3.171
+      ],
+      2.998,
+      293,
+      [
+        0.995,
+        0.936,
+        0.859
+      ]
+    ],
+    [
+      [
+        11.335,
+        51.147,
+        6.014
+      ],
+      [
+        12.551,
+        52.378,
+        1.221
+      ],
+      1.973,
+      471,
+      [
+        1,
+        0.83,
+        0.628
+      ]
+    ],
+    [
+      [
+        1.156,
+        2.1,
+        18
+      ],
+      [
+        0,
+        11,
+        29.25
+      ],
+      9.28,
+      3810,
+      [
+        1,
+        0.932,
+        0.862
+      ]
+    ],
+    [
+      [
+        1,
+        -29,
+        20
+      ],
+      [
+        0,
+        -28,
+        31.21
+      ],
+      7.4,
+      2720,
+      [
+        0.917,
+        0.95,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        -49,
+        22
+      ],
+      [
+        -3,
+        -54.827,
+        27.01
+      ],
+      6.29,
+      3064,
+      [
+        1,
+        0.96,
+        0.839
+      ]
+    ],
+    [
+      [
+        -0.46,
+        24,
+        19.8
+      ],
+      [
+        0,
+        29,
+        30.11
+      ],
+      7.49,
+      2772,
+      [
+        0.891,
+        0.932,
+        1
+      ]
+    ],
+    [
+      [
+        -0.11,
+        -51.2,
+        6.111
+      ],
+      [
+        0,
+        -59.773,
+        7.11
+      ],
+      4.577,
+      741,
+      [
+        1,
+        0.866,
+        0.682
+      ]
+    ]
+  ],
+  "shots": {
+    "hero": {
+      "label": "双塔与塞纳河侧翼",
+      "eye": [
+        162,
+        -189,
+        110
+      ],
+      "at": [
+        6,
+        -7,
+        39.347
+      ],
+      "lens": 48.72,
+      "frame": [
+        1435,
+        1218
+      ]
+    },
+    "front": {
+      "label": "西立面三联门",
+      "eye": [
+        -0.65,
+        -170,
+        25
+      ],
+      "at": [
+        0,
+        -62,
+        34.091
+      ],
+      "lens": 59,
+      "frame": [
+        884,
+        1258
+      ]
+    },
+    "profile": {
+      "label": "从河面看飞扶壁",
+      "eye": [
+        222,
+        -6,
+        42.751
+      ],
+      "at": [
+        0,
+        -5,
+        45.06
+      ],
+      "lens": 47.12,
+      "frame": [
+        1405,
+        948
+      ]
+    },
+    "back": {
+      "label": "东端放射状礼拜堂",
+      "eye": [
+        -58,
+        208,
+        66.1
+      ],
+      "at": [
+        -4,
+        13,
+        43.17
+      ],
+      "lens": 46.1,
+      "frame": [
+        1263,
+        1018
+      ]
+    },
+    "north": {
+      "label": "北侧街巷",
+      "eye": [
+        -119,
+        -86,
+        6.88
+      ],
+      "at": [
+        -4,
+        -12,
+        38.36
+      ],
+      "lens": 31,
+      "frame": [
+        1216,
+        947
+      ]
+    },
+    "plan": {
+      "label": "十字形平面",
+      "eye": [
+        10,
+        -6.2,
+        240
+      ],
+      "at": [
+        10,
+        -6,
+        0
+      ],
+      "lens": 55.16,
+      "frame": [
+        1012,
+        1421
+      ]
+    },
+    "nave": {
+      "label": "从中殿向东",
+      "eye": [
+        1,
+        -53,
+        2.24
+      ],
+      "at": [
+        0,
+        0,
+        12
+      ],
+      "lens": 24.8,
+      "frame": [
+        1140,
+        873
+      ]
+    },
+    "pillar": {
+      "label": "圆柱与叶饰柱头",
+      "eye": [
+        3.71,
+        -45,
+        6.07
+      ],
+      "at": [
+        7.24,
+        -39.5,
+        7.51
+      ],
+      "lens": 37,
+      "frame": [
+        1010,
+        870
+      ]
+    },
+    "triforium": {
+      "label": "侧廊上方的看台",
+      "eye": [
+        -4,
+        -12,
+        12.94
+      ],
+      "at": [
+        7,
+        -22,
+        15
+      ],
+      "lens": 34,
+      "frame": [
+        1134,
+        828
+      ]
+    },
+    "inside": {
+      "label": "交叉口仰望穹窿",
+      "eye": [
+        0.001,
+        -13,
+        2.23
+      ],
+      "at": [
+        0,
+        -12.16,
+        31.13
+      ],
+      "lens": 17,
+      "frame": [
+        1080,
+        998
+      ]
+    },
+    "apse": {
+      "label": "从侧廊望弧形回廊",
+      "eye": [
+        10.211,
+        33.362,
+        2.328
+      ],
+      "at": [
+        4.019,
+        42.461,
+        5.061
+      ],
+      "lens": 26.88,
+      "frame": [
+        1053,
+        835
+      ]
+    },
+    "flying": {
+      "label": "中殿飞扶壁",
+      "eye": [
+        38.56,
+        -53.12,
+        32.11
+      ],
+      "at": [
+        16,
+        -27,
+        21.16
+      ],
+      "lens": 39,
+      "frame": [
+        1170,
+        808
+      ]
+    },
+    "ring": {
+      "label": "东端双层飞拱",
+      "eye": [
+        31,
+        77,
+        22.69
+      ],
+      "at": [
+        3,
+        43,
+        20.72
+      ],
+      "lens": 43,
+      "frame": [
+        1264,
+        932
+      ]
+    },
+    "porch": {
+      "label": "北侧红门",
+      "eye": [
+        -35.68,
+        20.03,
+        2.74
+      ],
+      "at": [
+        -22.6,
+        20.7,
+        5.41
+      ],
+      "lens": 35,
+      "frame": [
+        947,
+        1144
+      ]
+    },
+    "portalglass": {
+      "label": "礼拜堂花窗",
+      "eye": [
+        -30,
+        -37,
+        4
+      ],
+      "at": [
+        -22.6,
+        -36.79,
+        7.1
+      ],
+      "lens": 29,
+      "frame": [
+        883,
+        1167
+      ]
+    },
+    "midi": {
+      "label": "南玫瑰窗外侧",
+      "eye": [
+        47.16,
+        -0.46,
+        26.2
+      ],
+      "at": [
+        22.87,
+        0,
+        27.81
+      ],
+      "lens": 48,
+      "frame": [
+        1090,
+        1066
+      ]
+    },
+    "nord": {
+      "label": "北玫瑰窗石窗棂",
+      "eye": [
+        -49,
+        2.19,
+        14.48
+      ],
+      "at": [
+        -22.87,
+        0.16,
+        26.54
+      ],
+      "lens": 51,
+      "frame": [
+        1027,
+        1029
+      ]
+    },
+    "roses": {
+      "label": "室内看南窗",
+      "eye": [
+        0.174,
+        1.01,
+        16
+      ],
+      "at": [
+        22.46,
+        0,
+        26.78
+      ],
+      "lens": 45.84,
+      "frame": [
+        1134,
+        997
+      ]
+    },
+    "westrose": {
+      "label": "西玫瑰窗",
+      "eye": [
+        -1.41,
+        -83.1,
+        23.7
+      ],
+      "at": [
+        0,
+        -63.72,
+        26.69
+      ],
+      "lens": 51,
+      "frame": [
+        1109,
+        944
+      ]
+    },
+    "croisillon": {
+      "label": "南翼圣斯德望门",
+      "eye": [
+        97.3,
+        -8.69,
+        10
+      ],
+      "at": [
+        20,
+        0,
+        24.6
+      ],
+      "lens": 42,
+      "frame": [
+        897,
+        1267
+      ]
+    },
+    "gothic": {
+      "label": "门楣与尖拱",
+      "eye": [
+        34.72,
+        1.35,
+        2.31
+      ],
+      "at": [
+        23,
+        0,
+        6.27
+      ],
+      "lens": 31.5,
+      "frame": [
+        953,
+        1057
+      ]
+    },
+    "finial": {
+      "label": "横翼尖塔与山花",
+      "eye": [
+        48.12,
+        -10.86,
+        42.51
+      ],
+      "at": [
+        22.87,
+        0.03,
+        40.97
+      ],
+      "lens": 39,
+      "frame": [
+        1184,
+        962
+      ]
+    },
+    "entry": {
+      "label": "西门三组雕刻",
+      "eye": [
+        1.47,
+        -117,
+        7.44
+      ],
+      "at": [
+        0,
+        -66,
+        9.28
+      ],
+      "lens": 37,
+      "frame": [
+        1339,
+        790
+      ]
+    },
+    "last": {
+      "label": "最后的审判门",
+      "eye": [
+        0.278,
+        -84.8,
+        3.19
+      ],
+      "at": [
+        0,
+        -65.39,
+        7.56
+      ],
+      "lens": 32,
+      "frame": [
+        914,
+        989
+      ]
+    },
+    "recess": {
+      "label": "侧壁圣人像",
+      "eye": [
+        2.15,
+        -71.351,
+        2.71
+      ],
+      "at": [
+        -3.69,
+        -65.572,
+        4.274
+      ],
+      "lens": 37.21,
+      "frame": [
+        1039,
+        921
+      ]
+    },
+    "queen": {
+      "label": "圣母门浮雕",
+      "eye": [
+        -12.93,
+        -74.213,
+        3.97
+      ],
+      "at": [
+        -12.916,
+        -64.511,
+        9.272
+      ],
+      "lens": 29,
+      "frame": [
+        1122,
+        936
+      ]
+    },
+    "statues": {
+      "label": "国王廊近看",
+      "eye": [
+        -3.288,
+        -79.317,
+        14.53
+      ],
+      "at": [
+        0.12,
+        -66.914,
+        18.637
+      ],
+      "lens": 37.3,
+      "frame": [
+        1312,
+        808
+      ]
+    },
+    "chime": {
+      "label": "南塔钟窗",
+      "eye": [
+        37.61,
+        -89.274,
+        57.31
+      ],
+      "at": [
+        12.74,
+        -58.19,
+        56.24
+      ],
+      "lens": 37.47,
+      "frame": [
+        1030,
+        926
+      ]
+    },
+    "high": {
+      "label": "从屋顶看双塔",
+      "eye": [
+        -0.05,
+        -8.014,
+        61
+      ],
+      "at": [
+        0,
+        -58.18,
+        55.3
+      ],
+      "lens": 33.12,
+      "frame": [
+        1138,
+        936
+      ]
+    },
+    "colonettes": {
+      "label": "镂空拱廊",
+      "eye": [
+        7.353,
+        -83.721,
+        38.181
+      ],
+      "at": [
+        -0.37,
+        -66.1,
+        39.833
+      ],
+      "lens": 44.3,
+      "frame": [
+        1120,
+        869
+      ]
+    },
+    "northern": {
+      "label": "北塔翼侧",
+      "eye": [
+        -65.917,
+        -56.013,
+        11.523
+      ],
+      "at": [
+        -10.7,
+        -52.44,
+        29.728
+      ],
+      "lens": 28.91,
+      "frame": [
+        963,
+        1209
+      ]
+    },
+    "bells": {
+      "label": "南塔木钟架与双钟",
+      "eye": [
+        12.627,
+        -61.326,
+        50.12
+      ],
+      "at": [
+        12.74,
+        -57.65,
+        51.522
+      ],
+      "lens": 16.4,
+      "frame": [
+        1081,
+        745
+      ]
+    },
+    "loft": {
+      "label": "拆下屋面看橡木屋架",
+      "eye": [
+        28,
+        -7,
+        57.6
+      ],
+      "at": [
+        0,
+        -27,
+        39.4
+      ],
+      "lens": 42.5,
+      "frame": [
+        1184,
+        937
+      ],
+      "roll": 0,
+      "hide": [
+        "lead",
+        "needle"
+      ]
+    },
+    "forest": {
+      "label": "屋面下的橡木桁架",
+      "eye": [
+        0.96,
+        -47.22,
+        37.59
+      ],
+      "at": [
+        0.12,
+        -23.05,
+        38.951
+      ],
+      "lens": 26.31,
+      "frame": [
+        1184,
+        861
+      ]
+    },
+    "spire": {
+      "label": "双层镂空塔廊",
+      "eye": [
+        12.45,
+        -19.61,
+        54.08
+      ],
+      "at": [
+        0,
+        0,
+        54.08
+      ],
+      "lens": 41.24,
+      "frame": [
+        954,
+        1192
+      ]
+    },
+    "dial": {
+      "label": "横翼屋顶钟盘",
+      "eye": [
+        16.939,
+        -16.223,
+        38.117
+      ],
+      "at": [
+        15.23,
+        -7.63,
+        38.128
+      ],
+      "lens": 47.47,
+      "frame": [
+        979,
+        909
+      ]
+    },
+    "arrow": {
+      "label": "尖塔与铜像",
+      "eye": [
+        -72,
+        -49,
+        52.92
+      ],
+      "at": [
+        0,
+        0,
+        67.125
+      ],
+      "lens": 47.4,
+      "frame": [
+        904,
+        1333
+      ]
+    },
+    "pinnacles": {
+      "label": "铅皮尖顶近看",
+      "eye": [
+        5.871,
+        -10.915,
+        60.08
+      ],
+      "at": [
+        0,
+        0,
+        61.752
+      ],
+      "lens": 45.71,
+      "frame": [
+        988,
+        1153
+      ]
+    },
+    "campanile": {
+      "label": "南塔钟架吊梁",
+      "eye": [
+        16.111,
+        -57.11,
+        51.634
+      ],
+      "at": [
+        10.799,
+        -58.19,
+        51.589
+      ],
+      "lens": 23.43,
+      "frame": [
+        1156,
+        889
+      ]
+    },
+    "rooster": {
+      "label": "金鸡与仿火羽",
+      "eye": [
+        -1.819,
+        -2.817,
+        96.911
+      ],
+      "at": [
+        0,
+        0,
+        96.84
+      ],
+      "lens": 67.12,
+      "frame": [
+        1202,
+        947
+      ]
+    },
+    "cross": {
+      "label": "冠篮与十字架",
+      "eye": [
+        6.43,
+        -9.927,
+        94.67
+      ],
+      "at": [
+        0,
+        0,
+        93.847
+      ],
+      "lens": 39.6,
+      "frame": [
+        877,
+        1174
+      ]
+    },
+    "hooks": {
+      "label": "尖塔棱线上的钩饰",
+      "eye": [
+        8.791,
+        -8.422,
+        81.101
+      ],
+      "at": [
+        0,
+        0,
+        80.547
+      ],
+      "lens": 51.56,
+      "frame": [
+        952,
+        1244
+      ]
+    },
+    "saints": {
+      "label": "铜像与四福音象征",
+      "eye": [
+        11.521,
+        -24.388,
+        47.417
+      ],
+      "at": [
+        4.087,
+        -4.819,
+        43.769
+      ],
+      "lens": 42.75,
+      "frame": [
+        1128,
+        977
+      ]
+    },
+    "treasury": {
+      "label": "圣器室东立面",
+      "eye": [
+        45.7,
+        60.391,
+        2.933
+      ],
+      "at": [
+        44.774,
+        32,
+        8.84
+      ],
+      "lens": 30,
+      "frame": [
+        1170,
+        953
+      ]
+    },
+    "sacristy": {
+      "label": "宝库与西侧配楼",
+      "eye": [
+        70.855,
+        -4.541,
+        3.831
+      ],
+      "at": [
+        44.229,
+        18.915,
+        10.162
+      ],
+      "lens": 34.2,
+      "frame": [
+        1155,
+        838
+      ]
+    },
+    "courtyard": {
+      "label": "圣器室与小院",
+      "eye": [
+        92.729,
+        28.707,
+        54.126
+      ],
+      "at": [
+        32.914,
+        21.36,
+        8.827
+      ],
+      "lens": 41.5,
+      "frame": [
+        1115,
+        929
+      ]
+    },
+    "hall": {
+      "label": "宝库十字拱顶",
+      "eye": [
+        38.382,
+        25.992,
+        4.183
+      ],
+      "at": [
+        49.61,
+        25.76,
+        8.722
+      ],
+      "lens": 24,
+      "frame": [
+        965,
+        999
+      ]
+    },
+    "well": {
+      "label": "小院与回廊",
+      "eye": [
+        32.449,
+        22.322,
+        3.246
+      ],
+      "at": [
+        28.751,
+        17.491,
+        3.139
+      ],
+      "lens": 23,
+      "frame": [
+        1133,
+        859
+      ]
+    },
+    "organ": {
+      "label": "西端大管风琴",
+      "eye": [
+        0,
+        -27,
+        3.881
+      ],
+      "at": [
+        0,
+        -55.83,
+        18.145
+      ],
+      "lens": 35.4,
+      "frame": [
+        889,
+        1213
+      ]
+    },
+    "balcony": {
+      "label": "西端音管与雕饰托座",
+      "eye": [
+        5.877,
+        -36.293,
+        19.46
+      ],
+      "at": [
+        0,
+        -57.805,
+        20.996
+      ],
+      "lens": 35.32,
+      "frame": [
+        1106,
+        1027
+      ]
+    },
+    "sanctum": {
+      "label": "横翼与北玫瑰窗",
+      "eye": [
+        -7.649,
+        0.45,
+        2.821
+      ],
+      "at": [
+        -22.87,
+        0,
+        19.541
+      ],
+      "lens": 24,
+      "frame": [
+        843,
+        1134
+      ]
+    },
+    "keystone": {
+      "label": "横翼四分拱与六分拱",
+      "eye": [
+        8.293,
+        0.231,
+        2.44
+      ],
+      "at": [
+        8.568,
+        0.286,
+        33
+      ],
+      "lens": 19,
+      "frame": [
+        1253,
+        896
+      ]
+    },
+    "table": {
+      "label": "祭台与读经台",
+      "eye": [
+        -4.15,
+        -2.72,
+        2.026
+      ],
+      "at": [
+        0.21,
+        3.93,
+        1.862
+      ],
+      "lens": 40.25,
+      "frame": [
+        1164,
+        857
+      ]
+    },
+    "crossing": {
+      "label": "三层棋盘石台",
+      "eye": [
+        4.186,
+        -8.679,
+        12.926
+      ],
+      "at": [
+        0,
+        2.87,
+        0.894
+      ],
+      "lens": 27.54,
+      "frame": [
+        1234,
+        778
+      ]
+    },
+    "seat": {
+      "label": "中殿浅色木椅",
+      "eye": [
+        -0.214,
+        -42.647,
+        1.718
+      ],
+      "at": [
+        1.816,
+        -40.619,
+        0.871
+      ],
+      "lens": 43.2,
+      "frame": [
+        1006,
+        742
+      ]
+    },
+    "font": {
+      "label": "入口洗礼池",
+      "eye": [
+        -2.432,
+        -54.34,
+        1.934
+      ],
+      "at": [
+        0,
+        -51.69,
+        1.266
+      ],
+      "lens": 42,
+      "frame": [
+        1007,
+        835
+      ]
+    },
+    "stalls": {
+      "label": "木雕唱诗席",
+      "eye": [
+        1.174,
+        12.057,
+        3.813
+      ],
+      "at": [
+        5.676,
+        16.831,
+        3.791
+      ],
+      "lens": 28.4,
+      "frame": [
+        1166,
+        877
+      ]
+    },
+    "ambulatory": {
+      "label": "唱诗班围屏浮雕",
+      "eye": [
+        11.13,
+        12.74,
+        3.04
+      ],
+      "at": [
+        7.982,
+        15.623,
+        3.113
+      ],
+      "lens": 31.07,
+      "frame": [
+        1136,
+        869
+      ]
+    },
+    "choir": {
+      "label": "唱诗席和高祭台",
+      "eye": [
+        -0.019,
+        4.036,
+        3.284
+      ],
+      "at": [
+        0,
+        29.738,
+        5.462
+      ],
+      "lens": 23.9,
+      "frame": [
+        1189,
+        843
+      ]
+    },
+    "vow": {
+      "label": "后殿大理石群像",
+      "eye": [
+        -1.117,
+        21.665,
+        4.233
+      ],
+      "at": [
+        0,
+        34.016,
+        5.211
+      ],
+      "lens": 35.16,
+      "frame": [
+        1164,
+        913
+      ]
+    },
+    "relic": {
+      "label": "东端礼拜堂圣髑龛",
+      "eye": [
+        1.026,
+        51.151,
+        2.347
+      ],
+      "at": [
+        0,
+        56.6,
+        2.628
+      ],
+      "lens": 36.7,
+      "frame": [
+        941,
+        1159
+      ]
+    },
+    "light": {
+      "label": "柱旁双层烛灯",
+      "eye": [
+        2.74,
+        -37.745,
+        5.717
+      ],
+      "at": [
+        5.689,
+        -34.13,
+        5.873
+      ],
+      "lens": 48.7,
+      "frame": [
+        963,
+        920
+      ]
+    },
+    "pulpit": {
+      "label": "木雕讲坛",
+      "eye": [
+        -0.34,
+        -17.504,
+        2.62
+      ],
+      "at": [
+        5.84,
+        -12.936,
+        5.214
+      ],
+      "lens": 24.2,
+      "frame": [
+        918,
+        1145
+      ]
+    },
+    "belfries": {
+      "label": "卸下钟塔外墙",
+      "eye": [
+        51.874,
+        -122.644,
+        85.93
+      ],
+      "at": [
+        0,
+        -58,
+        55.33
+      ],
+      "lens": 47.3,
+      "frame": [
+        1159,
+        801
+      ],
+      "roll": 0,
+      "hide": [
+        "towers",
+        "needle",
+        "timber"
+      ]
+    },
+    "structure": {
+      "label": "拱肋和拱顶外侧",
+      "eye": [
+        0,
+        -9.3,
+        103
+      ],
+      "at": [
+        0,
+        -9.259,
+        31
+      ],
+      "lens": 27.96,
+      "frame": [
+        915,
+        1329
+      ],
+      "roll": 0,
+      "hide": [
+        "needle",
+        "lead",
+        "timber",
+        "backing"
+      ]
+    },
+    "cut": {
+      "label": "从屋顶俯看中殿",
+      "eye": [
+        0,
+        -8.881,
+        66.758
+      ],
+      "at": [
+        0,
+        -8.776,
+        0
+      ],
+      "lens": 23.27,
+      "frame": [
+        847,
+        1343
+      ],
+      "roll": 0,
+      "hide": [
+        "needle",
+        "lead",
+        "timber",
+        "webs",
+        "backing"
+      ]
+    },
+    "empty": {
+      "label": "不带家具看柱廊",
+      "eye": [
+        -2.379,
+        -40.864,
+        2.671
+      ],
+      "at": [
+        -0.24,
+        -3.156,
+        11.57
+      ],
+      "lens": 28.2,
+      "frame": [
+        1206,
+        912
+      ],
+      "roll": 0,
+      "hide": [
+        "fittings",
+        "seats"
+      ]
+    },
+    "chapel": {
+      "label": "小礼拜堂祭坛",
+      "eye": [
+        11.031,
+        50.267,
+        2.297
+      ],
+      "at": [
+        12.594,
+        52.682,
+        2.349
+      ],
+      "lens": 24.782,
+      "frame": [
+        946,
+        1171
+      ]
+    },
+    "south": {
+      "label": "塞纳河对岸看南侧",
+      "eye": [
+        350.636,
+        30.949,
+        11.73
+      ],
+      "at": [
+        0.214,
+        -12.391,
+        51.368
+      ],
+      "lens": 78.3436,
+      "roll": 0.1557,
+      "frame": [
+        1251,
+        939
+      ]
+    },
+    "square": {
+      "label": "广场正看双塔",
+      "eye": [
+        0.626,
+        -121.47,
+        5.283
+      ],
+      "at": [
+        0.608,
+        -64.591,
+        32.248
+      ],
+      "lens": 39.8501,
+      "roll": -0.2014,
+      "frame": [
+        926,
+        1251
+      ]
+    },
+    "sunny": {
+      "label": "西南角仰望雕花廊",
+      "eye": [
+        38.252,
+        -119.626,
+        1.62
+      ],
+      "at": [
+        5.017,
+        -67.227,
+        33.752
+      ],
+      "lens": 41.6444,
+      "roll": 1.8237,
+      "frame": [
+        834,
+        1251
+      ]
+    },
+    "skyline": {
+      "label": "远眺屋架与飞扶壁",
+      "eye": [
+        1958.244,
+        -1135.937,
+        113.824
+      ],
+      "at": [
+        -2.272,
+        -11.523,
+        44.049
+      ],
+      "lens": 592.0119,
+      "roll": -0.8491,
+      "frame": [
+        1251,
+        849
+      ]
+    },
+    "plomb": {
+      "label": "近看修复后的尖塔",
+      "eye": [
+        56.771,
+        -86.027,
+        7.852
+      ],
+      "at": [
+        1.858,
+        1.181,
+        66.841
+      ],
+      "lens": 126.0641,
+      "roll": -1.0361,
+      "frame": [
+        834,
+        1251
+      ]
+    },
+    "roofline": {
+      "label": "从西塔俯看铜像与钟窗",
+      "eye": [
+        7.871,
+        -51.448,
+        69.92
+      ],
+      "at": [
+        1.705,
+        -0.058,
+        49.238
+      ],
+      "lens": 35.9019,
+      "roll": -0.5181,
+      "frame": [
+        1251,
+        937
+      ]
+    },
+    "glassfront": {
+      "label": "南玫瑰窗与下排长窗",
+      "eye": [
+        76.088,
+        0.955,
+        1.62
+      ],
+      "at": [
+        23.106,
+        -0.19,
+        24.819
+      ],
+      "lens": 101.2345,
+      "roll": 0.2887,
+      "frame": [
+        1122,
+        1122
+      ]
+    },
+    "glasshall": {
+      "label": "从北翼仰望南玫瑰窗",
+      "eye": [
+        -18.912,
+        0.296,
+        2
+      ],
+      "at": [
+        22.467,
+        -1.646,
+        26.169
+      ],
+      "lens": 62.507,
+      "roll": -1.2548,
+      "frame": [
+        834,
+        1251
+      ]
+    },
+    "quai": {
+      "label": "从西南看南塔侧廊",
+      "eye": [
+        83.018,
+        -79.767,
+        1.62
+      ],
+      "at": [
+        9.561,
+        -38.454,
+        49.267
+      ],
+      "lens": 32.7322,
+      "roll": -5.0042,
+      "frame": [
+        1251,
+        834
+      ]
+    },
+    "east": {
+      "label": "河岸望后殿",
+      "eye": [
+        -6.219,
+        269.301,
+        2.829
+      ],
+      "at": [
+        -5.823,
+        1.189,
+        47.148
+      ],
+      "lens": 79.8363,
+      "roll": -0.1646,
+      "frame": [
+        1251,
+        936
+      ]
+    },
+    "seine": {
+      "label": "从东南看交叉厅与圣器室",
+      "eye": [
+        138.786,
+        73.028,
+        1.62
+      ],
+      "at": [
+        1.848,
+        -6.99,
+        39.041
+      ],
+      "lens": 36.1292,
+      "roll": -2.2906,
+      "frame": [
+        1251,
+        641
+      ]
+    },
+    "vestry": {
+      "label": "从东侧看圣器室高窗",
+      "eye": [
+        44.986,
+        48.58,
+        3.11
+      ],
+      "at": [
+        42.026,
+        33.999,
+        7.158
+      ],
+      "lens": 18.7677,
+      "roll": -0.8178,
+      "frame": [
+        1251,
+        833
+      ]
+    },
+    "buffet": {
+      "label": "西玫瑰窗下的大管风琴",
+      "eye": [
+        0.227,
+        -34.475,
+        1.62
+      ],
+      "at": [
+        -0.487,
+        -56.869,
+        15.596
+      ],
+      "lens": 28.1555,
+      "roll": 0.0966,
+      "frame": [
+        1004,
+        1251
+      ]
+    },
+    "boss": {
+      "label": "十字交叉厅仰望东端",
+      "eye": [
+        0.064,
+        -8.327,
+        1.62
+      ],
+      "at": [
+        0.063,
+        7.775,
+        26.35
+      ],
+      "lens": 39.4024,
+      "roll": -1.6883,
+      "frame": [
+        833,
+        1251
+      ]
+    },
+    "aisle": {
+      "label": "从椅子之间看祭台",
+      "eye": [
+        -0.07,
+        -47.945,
+        1.016
+      ],
+      "at": [
+        -0.121,
+        -2.763,
+        30.268
+      ],
+      "lens": 39.0459,
+      "roll": 0.1251,
+      "frame": [
+        910,
+        1212
+      ]
+    }
+  },
+  "control": {
+    "size": [
+      81.16,
+      97.45868,
+      133.47
+    ],
+    "tolerance": 0.022,
+    "counts": {
+      "pavement-bed": 1,
+      "transept-sills": 1,
+      "west-abutments": 1,
+      "virgin-portal": 1,
+      "judgement-portal": 1,
+      "anne-portal": 1,
+      "west-doors": 3,
+      "archivolt-angel": 262,
+      "jamb-saints": 3,
+      "tympanum": 3,
+      "judean-king": 28,
+      "west-bifora": 2,
+      "gallery-tracery": 70,
+      "open-gallery": 5,
+      "north-seat": 1,
+      "south-seat": 1,
+      "belfry-face": 8,
+      "sound-shutters": 8,
+      "north-belfry": 1,
+      "south-belfry": 1,
+      "oak-belfry": 2,
+      "cast-bell": 10,
+      "yoke-frame": 10,
+      "crossing-pier": 4,
+      "nave-pier": 32,
+      "aisle-pier": 41,
+      "nave-window": 28,
+      "chevet-bay": 5,
+      "transept-bay": 12,
+      "flying-buttress": 14,
+      "radiating-flyer": 6,
+      "apsidal-spur": 6,
+      "chevet-pinnacle": 16,
+      "ray-chapel": 15,
+      "radial-septum": 15,
+      "chapel-window": 23,
+      "red-door": 1,
+      "cross-gable": 2,
+      "south-transept": 1,
+      "south-rose": 1,
+      "south-spoke": 12,
+      "north-spoke": 16,
+      "west-spoke": 12,
+      "south-vitrail": 12,
+      "north-vitrail": 16,
+      "west-vitrail": 12,
+      "organ-web": 1,
+      "six-web": 6,
+      "crossing-web": 5,
+      "choir-fan": 1,
+      "inner-aisle": 28,
+      "outer-aisle": 28,
+      "chapel-vault": 24,
+      "tribune-web": 28,
+      "turning-ogives": 1,
+      "principal": 28,
+      "chevron": 96,
+      "tabouret": 1,
+      "standing-seams": 2,
+      "cresting": 120,
+      "cadrans": 4,
+      "fleche-cornices": 1,
+      "fut": 1,
+      "openwork": 8,
+      "fleche-grotesques": 8,
+      "fleche-point": 8,
+      "crochet": 112,
+      "iron-cross": 1,
+      "coq": 1,
+      "statue-shelves": 4,
+      "disciples": 4,
+      "tetramorph": 4,
+      "sacristy-high": 6,
+      "sacristy-west": 8,
+      "treasury-light": 3,
+      "treasury-hall": 1,
+      "cloister-well": 1,
+      "plateau": 1,
+      "altar": 1,
+      "font": 1,
+      "cathedral-chairs": 85,
+      "cross-chairs": 22,
+      "aisle-chairs": 86,
+      "short-chairs": 9,
+      "choir-stall": 78,
+      "oval-panel": 20,
+      "choir-canopy": 2,
+      "enclosure-relief": 44,
+      "choir-organ": 1,
+      "chapel-altar": 26,
+      "high-altar": 1,
+      "organ-tower": 5,
+      "organ-flat": 4,
+      "lustre": 27,
+      "pulpit": 1
+    },
+    "meshSizes": {
+      "pavement-bed": [
+        45.74,
+        0.153,
+        127
+      ],
+      "transept-sills": [
+        48,
+        0.1475,
+        13.904
+      ],
+      "west-abutments": [
+        43.5,
+        22.2035,
+        8.25067
+      ],
+      "north-seat": [
+        14.91,
+        0.448,
+        13.76
+      ],
+      "south-seat": [
+        13.69,
+        0.448,
+        13.76
+      ],
+      "north-belfry": [
+        15.182,
+        28.387,
+        13.99
+      ],
+      "south-belfry": [
+        13.962,
+        28.387,
+        13.99
+      ],
+      "oak-belfry": [
+        35.62331,
+        24.196,
+        9.89331
+      ],
+      "south-rose": [
+        1.402,
+        14.172,
+        14.172
+      ],
+      "west-rose": [
+        10.772,
+        10.772,
+        1.402
+      ],
+      "altar": [
+        1.85,
+        1,
+        1.15
+      ],
+      "iron-cross": [
+        2.18556,
+        12,
+        1.19381
+      ],
+      "coq": [
+        1.10725,
+        0.93268,
+        0.36315
+      ],
+      "plateau": [
+        24.998,
+        0.77,
+        8.0005
+      ]
+    }
+  },
+  "parts": [
+    "pavement-bed",
+    "transept-sills",
+    "west-abutments",
+    "virgin-portal",
+    "judgement-portal",
+    "anne-portal",
+    "west-doors",
+    "archivolt-angel",
+    "jamb-saints",
+    "tympanum",
+    "judean-king",
+    "west-bifora",
+    "gallery-tracery",
+    "open-gallery",
+    "north-seat",
+    "south-seat",
+    "belfry-face",
+    "sound-shutters",
+    "north-belfry",
+    "south-belfry",
+    "oak-belfry",
+    "cast-bell",
+    "yoke-frame",
+    "crossing-pier",
+    "nave-pier",
+    "aisle-pier",
+    "nave-window",
+    "chevet-bay",
+    "transept-bay",
+    "flying-buttress",
+    "radiating-flyer",
+    "apsidal-spur",
+    "chevet-pinnacle",
+    "ray-chapel",
+    "radial-septum",
+    "chapel-window",
+    "red-door",
+    "cross-gable",
+    "south-transept",
+    "south-rose",
+    "south-spoke",
+    "north-spoke",
+    "west-spoke",
+    "south-vitrail",
+    "north-vitrail",
+    "west-vitrail",
+    "organ-web",
+    "six-web",
+    "crossing-web",
+    "choir-fan",
+    "inner-aisle",
+    "outer-aisle",
+    "chapel-vault",
+    "tribune-web",
+    "turning-ogives",
+    "principal",
+    "chevron",
+    "tabouret",
+    "standing-seams",
+    "cresting",
+    "cadrans",
+    "fleche-cornices",
+    "fut",
+    "openwork",
+    "fleche-grotesques",
+    "fleche-point",
+    "crochet",
+    "iron-cross",
+    "coq",
+    "statue-shelves",
+    "disciples",
+    "tetramorph",
+    "sacristy-high",
+    "sacristy-west",
+    "treasury-light",
+    "treasury-hall",
+    "cloister-well",
+    "plateau",
+    "altar",
+    "font",
+    "cathedral-chairs",
+    "cross-chairs",
+    "aisle-chairs",
+    "short-chairs",
+    "choir-stall",
+    "oval-panel",
+    "choir-canopy",
+    "enclosure-relief",
+    "choir-organ",
+    "chapel-altar",
+    "high-altar",
+    "organ-tower",
+    "organ-flat",
+    "lustre",
+    "pulpit"
+  ],
+  "place": "法国 · 巴黎",
+  "author": "中世纪多代工匠，19 世纪由拉叙斯与维奥莱-勒-迪克主持修复",
+  "about": "从西立面三座大门，沿六分拱顶走到唱诗班与后殿。可以卸下双塔外墙看十口钟的木架，或揭开铅皮屋面，沿橡木桁架找到交叉厅上方的八角尖塔。",
+  "aliases": [
+    "巴黎聖母院",
+    "巴黎圣母大教堂",
+    "巴黎圣母教堂",
+    "巴黎圣母院大教堂",
+    "Notre Dame",
+    "Cathédrale Notre-Dame de Paris",
+    "Paris",
+    "Île de la Cité",
+    "哥特式",
+    "Gothic",
+    "塞纳河",
+    "圣母院",
+    "玫瑰窗",
+    "飞扶壁",
+    "卡西莫多"
+  ],
+  "sizing": "以教堂地坪为零。沿主轴取长 127 米，横翼两端门槛间 48 米，西立面端部宽 43.5 米，国王廊上方镂空长廊至 45 米，双塔石栏顶 69 米。尖塔十字架顶标高 96 米，金鸡另计。主拱顶净高约 33 米。西玫瑰窗直径 9.70 米，南北两窗各 13.10 米。展示外廓另含圣器室、外伸石饰、铺地与 0.56 米地台。",
+  "limits": "按 2025 年铜像回装后的状态重建，部分参照为火灾前照片。西面以教堂公布的 43.5 米为准，部分资料所列 41 米的量取边界不详。飞扶壁曲线、屋脊、梁架节点、附楼与钟位按图估算。彩窗、雕塑、琴柜、钟盘、家具与石材表面近似表现，座椅为示例排布。未重建琴内机件、宝物、地下遗址、完整配楼或周边街区。",
+  "sources": [
+    [
+      "西立面 · 宽度与三组门",
+      "https://cellar-c2.services.clever-cloud.com/s3.notredamedeparis.fr/uploads/2026/01/DP-Facade-de-Notre-Dame.pdf#page=16"
+    ],
+    [
+      "总长、横翼与双塔",
+      "https://www.citedelarchitecture.fr/sites/default/files/documents/2024-03/dossieraccomp_relaischampsohandicap_notredame2024.pdf#page=27"
+    ],
+    [
+      "平面和立面 · 玫瑰窗与净高",
+      "https://www.notredamedeparis.fr/comprendre/architecture/plans/"
+    ],
+    [
+      "建筑平面与部位",
+      "https://cellar-c2.services.clever-cloud.com/s3.notredamedeparis.fr/uploads/2025/01/Dossier-pedagogique-FR-VD.pdf#page=13"
+    ],
+    [
+      "修复工程 · 十字交叉厅与尖塔",
+      "https://rebatirnotredamedeparis.fr/actualites/lancement-de-la-reconstruction-de-la-fleche"
+    ],
+    [
+      "修复工程 · 木芯",
+      "https://rebatirnotredamedeparis.fr/actualites/achevement-du-fut"
+    ],
+    [
+      "铜像的回装",
+      "https://rebatirnotredamedeparis.fr/actualites/statues-fleche-reposees"
+    ],
+    [
+      "法国文化部 · 钩饰与冠顶",
+      "https://www.culture.gouv.fr/actualites/special-notre-dame-de-paris-4-6-le-jour-ou-la-cathedrale-a-retrouve-sa-fleche"
+    ],
+    [
+      "铜像的尺寸与四福音象征",
+      "https://dioceseparis.fr/les-statues-de-notre-dame-sont.html"
+    ],
+    [
+      "金鸡与火焰状羽翼",
+      "https://www.leparisien.fr/paris-75/cest-un-phenix-le-nouveau-coq-de-notre-dame-veille-desormais-sur-le-chantier-a-96-m-de-hauteur-16-12-2023-EVVDEWIH4NGYBIIHILKPNF7QVM.php"
+    ],
+    [
+      "中殿橡木屋架",
+      "https://rebatirnotredamedeparis.fr/restauration/la-reconstruction-des-charpentes-et-de-la-fleche"
+    ],
+    [
+      "屋面钟盘",
+      "https://fr.linkedin.com/posts/etablissement-public-charg%C3%A9-de-la-restauration-de-la-cath%C3%A9drale-notre-dame-de-paris_en-direct-du-chantier-la-reconstruction-activity-7123233790642020352-ge-2"
+    ],
+    [
+      "南玫瑰窗",
+      "https://www.friendsofnotredamedeparis.org/cathedral/artifacts/rose-windows/"
+    ],
+    [
+      "钟楼构造与悬钟分布",
+      "https://notre-dame-de-paris.culture.gouv.fr/fr/les-tours-nord-et-sud-et-leurs-beffrois"
+    ],
+    [
+      "Emmanuel 钟口直径",
+      "https://www.notredamedeparis.fr/comprendre/architecture/les-cloches/"
+    ],
+    [
+      "十口大钟 · 各自尺寸",
+      "https://fr.wikipedia.org/wiki/Cloches_de_Notre-Dame_de_Paris"
+    ],
+    [
+      "礼仪台范围",
+      "https://rebatirnotredamedeparis.fr/actualites/achevement-du-plateau-liturgique"
+    ],
+    [
+      "Chevalier · 三级踏步装配",
+      "https://hchevalier.com/plateau-liturgique-pour-notre-dame-de-paris/"
+    ],
+    [
+      "现代祭台尺寸",
+      "https://www.culture.gouv.fr/ar/actualites/special-notre-dame-6-6-un-amenagement-interieur-entre-modernite-et-simplicite"
+    ],
+    [
+      "唱诗席",
+      "https://www.notredamedeparis.fr/comprendre/sculptures/le-voeu-de-louis-xiii/"
+    ],
+    [
+      "座椅",
+      "https://revivre-notre-dame.fr/wp-content/uploads/2023/06/dossier-de-presse-cathedrale-23-juin-2023.pdf#page=12"
+    ],
+    [
+      "唱诗班管风琴",
+      "https://www.notredamedeparis.fr/oeuvre/orgue-de-choeur/"
+    ],
+    [
+      "圣器室宝库",
+      "https://www.notredamedeparis.fr/oeuvre/le-tresor/"
+    ],
+    [
+      "图像 · 十字形平面与拱肋",
+      "https://commons.wikimedia.org/wiki/File:Plan.cathedrale.Paris.png"
+    ],
+    [
+      "图像 · 西立面石雕",
+      "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_de_la_Cath%C3%A9drale_Notre-Dame_de_Paris_%282025%29.jpg"
+    ],
+    [
+      "图像 · 北塔细部",
+      "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_-_Paris_-_North_Tower_-_02.jpg"
+    ],
+    [
+      "图像 · 尖塔与屋面",
+      "https://commons.wikimedia.org/wiki/File:Notre-dame-paris-top-facing-east_2.jpg"
+    ],
+    [
+      "图像 · 飞扶壁",
+      "https://commons.wikimedia.org/wiki/File:Buttresses_at_Notre-Dame%2C_Paris_%283588801310%29.jpg"
+    ],
+    [
+      "图像 · 钟盘",
+      "https://commons.wikimedia.org/wiki/File:Clock_on_Notre-Dame_Tower%2C_Paris_%283588808446%29.jpg"
+    ],
+    [
+      "图像 · 东侧飞拱",
+      "https://commons.wikimedia.org/wiki/File:Notre-Dame-Paris_east_2.jpg"
+    ],
+    [
+      "图像 · 北玫瑰窗",
+      "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_Paris_north_rose_window_exterior.jpg"
+    ],
+    [
+      "图像 · 祭台",
+      "https://commons.wikimedia.org/wiki/File:Autel_de_la_Cath%C3%A9drale_Notre-Dame_de_Paris_%282025%29.jpg"
+    ],
+    [
+      "图像 · 唱诗席浮雕",
+      "https://commons.wikimedia.org/wiki/File:Notre_Dame_Dec_2024_South_choir_screen_of_Notre-Dame_de_Paris.jpg"
+    ],
+    [
+      "图像 · 西端与中殿",
+      "https://commons.wikimedia.org/wiki/File:Nave_of_Notre-Dame_de_Paris_towards_the_portal%2C_2024_%281%29.jpg"
+    ],
+    [
+      "对照 · 塞纳河对岸看南侧",
+      "https://commons.wikimedia.org/wiki/File:South_facade_of_Notre-Dame_de_Paris%2C_14_August_2008.jpg"
+    ],
+    [
+      "对照 · 广场正看双塔",
+      "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg"
+    ],
+    [
+      "对照 · 西南角仰望雕花廊",
+      "https://commons.wikimedia.org/wiki/File:West_facade_of_Notre-Dame_de_Paris_in_2025_-_001.jpg"
+    ],
+    [
+      "对照 · 远眺屋架与飞扶壁",
+      "https://commons.wikimedia.org/wiki/File:Notre_dame_de_Paris_vue_de_la_tour_montparnasse.JPG"
+    ],
+    [
+      "对照 · 近看修复后的尖塔",
+      "https://commons.wikimedia.org/wiki/File:Fl%C3%A8che_de_Notre-Dame_de_Paris%2C_novembre_2025_03.jpg"
+    ],
+    [
+      "对照 · 从西塔俯看铜像与钟窗",
+      "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_roof_apostels_evangelists.jpg"
+    ],
+    [
+      "对照 · 南玫瑰窗与下排长窗",
+      "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_exterior_south_rose_window.jpg"
+    ],
+    [
+      "对照 · 从北翼仰望南玫瑰窗",
+      "https://commons.wikimedia.org/wiki/File:South_rose_window_of_Notre-Dame_de_Paris_%28interior%29%2C_December_2024_%281%29.jpg"
+    ],
+    [
+      "对照 · 从西南看南塔侧廊",
+      "https://commons.wikimedia.org/wiki/File:Catedral_de_Notre_Dame%2C_Par%C3%ADs%2C_Francia%2C_2026-04-05%2C_DD_58.jpg"
+    ],
+    [
+      "对照 · 河岸望后殿",
+      "https://commons.wikimedia.org/wiki/File:Notre_Dame%2C_Parigi%2C_vista_Est.jpg"
+    ],
+    [
+      "对照 · 从东南看交叉厅与圣器室",
+      "https://commons.wikimedia.org/wiki/File:Catedral_de_Notre_Dam.jpg"
+    ],
+    [
+      "对照 · 从东侧看圣器室高窗",
+      "https://commons.wikimedia.org/wiki/File:Partie_sud-est_de_la_cath%C3%A9drale_Notre-Dame_de_Paris_le_6_ao%C3%BBt_2014_05.jpg"
+    ],
+    [
+      "对照 · 西玫瑰窗下的大管风琴",
+      "https://commons.wikimedia.org/wiki/File:Paris%2C_Cath%C3%A9drale_Notre-Dame%2C_Grand_Orgue_Cavaill%C3%A9-Coll_de_la_tribune_%282%29.jpg"
+    ],
+    [
+      "对照 · 十字交叉厅仰望东端",
+      "https://commons.wikimedia.org/wiki/File:Nave_of_Notre-Dame_de_Paris_towards_the_chancel%2C_2024_%281%29.jpg"
+    ],
+    [
+      "对照 · 从椅子之间看祭台",
+      "https://commons.wikimedia.org/wiki/File:Nef_de_Notre_Dame_de_Paris_en_2025.jpg"
+    ]
+  ],
+  "shotGroups": {
+    "总览": [
+      "hero",
+      "front",
+      "profile",
+      "back",
+      "north",
+      "plan"
+    ],
+    "广场与河岸实拍机位": [
+      "square",
+      "sunny",
+      "south",
+      "quai",
+      "skyline",
+      "east",
+      "seine"
+    ],
+    "西立面细节": [
+      "entry",
+      "last",
+      "recess",
+      "queen",
+      "statues",
+      "westrose",
+      "colonettes",
+      "chime",
+      "northern",
+      "high"
+    ],
+    "双塔与屋架": [
+      "bells",
+      "campanile",
+      "belfries",
+      "loft",
+      "forest",
+      "dial",
+      "roofline"
+    ],
+    "中央尖塔": [
+      "arrow",
+      "spire",
+      "pinnacles",
+      "hooks",
+      "cross",
+      "rooster",
+      "saints",
+      "plomb"
+    ],
+    "南北横翼": [
+      "croisillon",
+      "gothic",
+      "finial",
+      "midi",
+      "nord",
+      "glassfront",
+      "roses",
+      "glasshall",
+      "sanctum",
+      "keystone"
+    ],
+    "飞扶壁与附楼": [
+      "flying",
+      "ring",
+      "porch",
+      "portalglass",
+      "courtyard",
+      "treasury",
+      "sacristy",
+      "vestry",
+      "hall",
+      "well"
+    ],
+    "中殿与楼座": [
+      "nave",
+      "aisle",
+      "font",
+      "seat",
+      "pillar",
+      "light",
+      "pulpit",
+      "triforium",
+      "inside",
+      "buffet",
+      "organ",
+      "balcony"
+    ],
+    "交叉厅与唱诗班": [
+      "boss",
+      "table",
+      "crossing",
+      "stalls",
+      "choir",
+      "vow",
+      "ambulatory",
+      "apse",
+      "chapel",
+      "relic"
+    ],
+    "分层查看": [
+      "structure",
+      "cut",
+      "empty"
+    ]
+  }
+}
