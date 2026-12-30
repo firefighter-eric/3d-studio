@@ -58,3 +58,17 @@
 以 2022 年长春航空开放活动中的 62103 号机为涂装参考，结合珠海和长春地面展示的同型机照片重建外观。翼身曲面、迷彩图形、座舱、轮舱和喷口细节按照片估形。起落架固定放下，舱盖与舵面的活动角度仅供展示。
 
 [《紫荆》· 第十三届中国航展展板尺寸](https://zijing.com.cn/article/2021-10/27/content_926232419356020736.html) · [维基共享资源 · 长春航展 62103 号机与着陆姿态](https://commons.wikimedia.org/wiki/File:Two_J-20s_at_CCAS2022_%2820220827103223%29.jpg) · [维基共享资源 · 鸭翼、翼面机徽与灰色迷彩](https://commons.wikimedia.org/wiki/File:J-20_at_CCAS2022_%2820220827103424%29.jpg) · [新浪图片 · 珠海航展地面展示与开启的舱盖](https://photo.sina.cn/album_8_193_137480.htm) · [维基共享资源 · 左前方的进气口和主起落架](https://commons.wikimedia.org/wiki/File:J-20_at_China%27s_Air_Force_Aviation_Open_Activity_20250921.jpg) · [维基共享资源 · 右前方的机鼻与前轮舱门](https://commons.wikimedia.org/wiki/File:J-20_at_Changchun_Air_Show_20250921.jpg) · [维基共享资源 · 双喷口与尾部整流罩](https://commons.wikimedia.org/wiki/File:J-20_%28cropped%29.jpg)
+
+## 安-225 梦想号 · Antonov An-225 Mriya
+
+84 × 88.4 × 18.2 米 · 2,663,005 个三角面 · 21.60 MiB · 20 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/antonov-an-225) · [参数与参考](../../scripts/aviation/antonov-an-225.json) · [建模脚本](../../scripts/aviation/antonov-an-225.py)
+
+采用 UR-82060 的白色机身和乌克兰蓝黄飘带涂装。抬起机鼻能看到驾驶舱下方的货舱、吊车和地板滚道。两侧高翼各挂三台 D-18T，主起落架每侧排开七组双轮。
+
+按安东诺夫机型资料取机长 84 米、翼展 88.4 米、机高 18.2 米。运输手册的三视图标高 18.1 米，此处取机型页数据。按手册剖面图设置货舱长 43.32 米、最大宽度 6.4 米、舱体高度 4.4 米。 模型以 UR-82060 停机姿态为基准，共 28 个主轮和 4 个前轮。
+
+按厂方尺寸、公开三视图和实机照片重建外观。机身截面、翼面挠度、进气道、起落架附件及货舱内部按照片估形，部分细字和标志简化。按正常停机高度展示，前起落架不下跪，未展开装卸坡道。机鼻、舵面和风扇动作仅演示机构运动。
+
+[安东诺夫 · 安-225 外廓尺寸和机翼面积](https://antonov.com/en/history/an-225-mriya) · [安东诺夫航空 · 安-225 三视图及技术规格](https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=5) · [安东诺夫航空 · 货舱剖面和装卸尺寸](https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=6) · [马达西奇 · D-18T 涡扇发动机](https://motorsich.com/files/92-D-18T.pdf#page=1) · [涡轮发动机数据手册 · D-18T 风扇直径](https://ptabdata.blob.core.windows.net/files/2017/IPR2017-00999/v20_GE-1019%20Turbofan%20and%20Turbojet%20Engines%20Database%20Handbook.pdf#page=154) · [Tokyo Express · 前轮与主轮规格](https://tokyoexpress.info/2014/02/16/%E4%B8%96%E7%95%8C%E6%9C%80%E5%A4%A7%E3%81%AE%E8%B2%A8%E7%89%A9%E8%BC%B8%E9%80%81%E6%A9%9F%E3%80%81%E3%82%A2%E3%83%B3%E3%83%88%E3%83%8E%E3%83%95an-225%E3%83%A0%E3%83%AA%E3%83%A4%E3%81%AE%E5%86%99/) · [维基共享资源 · 蓝黄涂装与左侧轮廓](https://commons.wikimedia.org/wiki/File:Antonov_An-225_front_left_view.jpg) · [维基共享资源 · 机鼻和六发布局](https://commons.wikimedia.org/wiki/File:Antonov_AN-225_UR-82060_%289144582918%29.jpg) · [维基共享资源 · 主翼与双垂尾俯视](https://commons.wikimedia.org/wiki/File:Above_Antonov_An-225_Mriya.jpg) · [维基共享资源 · 尾翼与徽记](https://commons.wikimedia.org/wiki/File:The_Antonov_An-225_Mriya_-_back.JPG) · [维基共享资源 · 上翻机鼻与货舱入口](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_%2814219244720%29.jpg) · [维基共享资源 · 短舱、挂架和注册号](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_%2814426024123%29.jpg) · [维基共享资源 · D-18T 风扇正面](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_%2814402454771%29.jpg) · [维基共享资源 · 主起落架](https://commons.wikimedia.org/wiki/File:Antono_An-225_undercarriages.JPG) · [维基共享资源 · 机腹和前起落架](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya%2C_Antonov_Design_Bureau_AN1886670.jpg)
