@@ -87,3 +87,56 @@ test('nested hinges preserve mounted axes, local spin, parent translation and im
   a.dispose()
   b.dispose()
 })
+
+test('the visor moves first, rides the nose through both droop settings and returns last', () => {
+  const nose = new Group(), visor = new Group()
+  nose.position.set(.01, 3.683, 24.404)
+  nose.userData = {
+    motion:'nose', axis:[1,0,0], degrees:12.5,
+    sequence:[0,0, .295,0, .512,.4, .606,.4, .916,1, 1,1],
+  }
+  visor.position.set(0,1.547,2.284)
+  visor.userData = {
+    motion:'visor', axis:[1,0,0], degrees:-3.745, travel:[0,-.817,-.474],
+    sequence:[0,0, .263,1, 1,1],
+  }
+  nose.add(visor)
+  const rest = visor.position.clone(), delta = new Vector3(0,-.474,.817)
+  const setTime = linkMechanisms([nose,visor])
+  function check(stroke: number, angle: number, travel: number, returning = false) {
+    const time = 4*Math.acos(1-2*stroke)/Math.PI
+    setTime(returning ? 8-time : time)
+    const point = rest.clone().addScaledVector(delta,travel)
+      .applyAxisAngle(new Vector3(1,0,0), angle*Math.PI/180)
+      .add(nose.position)
+    assert.ok(visor.getWorldPosition(new Vector3()).distanceTo(point) < 1e-7)
+    assert.ok(Math.abs(visor.rotation.x + 3.745*travel*Math.PI/180) < 1e-7)
+  }
+  check(0,0,0)
+  check(.263/4,0,.15625)
+  check(.28,0,1)
+  check(.55,5,1)
+  check(1,12.5,1)
+  check((.606+.916)/2,8.75,1,true)
+  check(.54,5,1,true)
+  check(.28,0,1,true)
+  check(0,0,0,true)
+})
+
+test('a sequenced joint can hold full travel and close before the end of the stroke', () => {
+  const cover = new Group()
+  cover.userData = {
+    motion:'gear', axis:[0,1,0], degrees:90, travel:[0,0,.25],
+    sequence:[0,0, .09,1, .412,1, .587,0, 1,0],
+  }
+  const setTime = linkMechanisms([cover])
+  const poses = [[0,0],[.045,.5],[.1,1],[.4,1],[.4995,.5],[.8,0],[1,0]]
+  for (const [stroke,fraction] of poses) {
+    const t = 4*Math.acos(1-2*stroke)/Math.PI
+    for (const at of [t,8-t]) {
+      setTime(at)
+      assert.ok(Math.abs(cover.rotation.z + fraction*Math.PI/2) < 1e-7)
+      assert.ok(Math.abs(cover.position.y - .25*fraction) < 1e-7)
+    }
+  }
+})
