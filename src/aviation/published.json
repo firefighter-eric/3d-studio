@@ -131,5 +131,27 @@
     "sourceBytes": 51834880,
     "sourceSHA256": "2d389cf15c7c042ebbf61dfd00c9dd9ff1376480997e8717d6e83485c6dacbc3",
     "previewSHA256": "ef4a3929767c4c4331c675e908feaa5b71edbd2252e655304c00162970d0556e"
+  },
+  "northrop-b-2a": {
+    "size": [
+      52.4256,
+      5.1813,
+      21.0312
+    ],
+    "triangles": 1622587,
+    "instances": 49,
+    "meshes": 41,
+    "bytes": 19662848,
+    "sha256": "f2bd7eae667cdc901911f9b76d6d607e3c8872ec693d195a9ae5a2f3a6504367",
+    "motions": {
+      "elevator": 5,
+      "lift": 2,
+      "hatch": 4,
+      "aileron": 2,
+      "brake": 4
+    },
+    "sourceBytes": 38088676,
+    "sourceSHA256": "9ce250febb3518f6696a8a23c2cf5f6ef172036e5383edc5be6785ee5747078e",
+    "previewSHA256": "5106b8ccfb8eaa402a1b6f4ac522d68f9c285982f26d1149102c987617d4d51c"
   }
 }
