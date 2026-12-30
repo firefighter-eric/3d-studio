@@ -7,7 +7,7 @@ import { readRoute } from '../data/navigation'
 import { comparisonHash } from '../scale/links'
 import { measure } from '../scale/layout'
 import { linkMechanisms } from './motion'
-import { aircraft, airAsset, airframe, aircraftPath } from './specs'
+import { aircraft, airAsset, airframe, aircraftPath, motionLabel } from './specs'
 import published from './published.json'
 
 test('the aviation catalogue connects each measured model to its own views and references', () => {
@@ -17,6 +17,7 @@ test('the aviation catalogue connects each measured model to its own views and r
   for (const id of aircraft) {
     const study = airframe(id), spec = airAsset(id)
     const model = libraryModelById[id]
+    for (const key of Object.keys(spec.motions)) assert.ok(motionLabel(id, key), id + ' / ' + key)
     assert.equal(model.triangles, spec.triangles)
     assert.equal(model.download, aircraftPath(id) + '.glb')
     assert.equal(model.preview, aircraftPath(id) + '.webp')
@@ -32,6 +33,14 @@ test('the aviation catalogue connects each measured model to its own views and r
     assert.deepEqual(readRoute(comparisonHash([id])).comparison?.ids,[id])
     assert.ok(filterModels({ ...DEFAULT_MODEL_FILTERS, query: study.english }).some(m => m.id === id))
   }
+})
+
+test('leading-edge panels and the boarding ladder have distinct display labels', () => {
+  assert.equal(published['northrop-b-2a'].motions.lift, 2)
+  assert.equal(published['sukhoi-su-57'].motions.leadingEdge, 4)
+  assert.equal(motionLabel('northrop-b-2a', 'lift'), '登机梯')
+  assert.equal(motionLabel('sukhoi-su-57', 'leadingEdge'), '可动边条与前缘翼面')
+  assert.equal(motionLabel('chengdu-j-20', 'elevator'), '鸭翼')
 })
 
 test('an aircraft registration is searchable without matching the B9 booster query', () => {
