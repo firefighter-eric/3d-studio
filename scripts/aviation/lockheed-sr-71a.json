@@ -1,0 +1,162 @@
+{
+  "name": "洛克希德 SR-71A 黑鸟",
+  "english": "Lockheed SR-71A Blackbird",
+  "maker": "洛克希德",
+  "category": "高空侦察机",
+  "aliases": ["SR71", "SR71A", "SR-71", "Blackbird", "Lockheed", "黑鸟", "61-7976", "17976", "Skunk Works", "臭鼬工厂"],
+  "about": "美国空军国家博物馆收藏的 61-7976 号机。两条机身边条从尖鼻延伸到三角翼，机背红线围住波纹翼面。内倾的双垂尾上绘有虎头和红色编号 17976。",
+  "sizing": "按博物馆标注的 107 英尺 5 英寸机长、55 英尺 7 英寸翼展和 18 英尺 6 英寸高度换算。长度含机鼻探管，主轮组中心距约 5.09 米，前后轮轴距约 11.55 米。轮胎按停放受压状态塑形。",
+  "limits": "依据公开三视图与馆藏照片重建外观。机身曲率、盖板分缝、钛合金蒙皮色差、座舱仪表和喷口深处按照片估形。双舱盖、双垂尾及四片升降副翼的活动范围仅用于展示。省略展台、展品旁单独陈列的发动机和临时撑杆。",
+  "sources": [
+    ["美国空军国家博物馆 · SR-71A 机号与尺寸", "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/198054/AFmuseum/lockheed-sr-71a/"],
+    ["美国国防部 · 展机左前侧", "https://media.defense.gov/2020/Feb/25/2002254557/2000/2000/0/200225-F-IO108-016.JPG"],
+    ["美国国防部 · 串列双座舱与警示字样", "https://media.defense.gov/2020/Feb/05/2002244431/2000/2000/0/200205-F-IO108-015.JPG"],
+    ["美国国防部 · 垂尾 17976 与虎头近照", "https://media.defense.gov/2020/Feb/05/2002244430/2000/2000/0/200205-F-IO108-014.JPG"],
+    ["维基共享资源 · SR-71A 三视图", "https://commons.wikimedia.org/wiki/File:Lockheed_SR-71A_3view.png"],
+    ["美国陆军工程兵团 · 起落架轮距与轴距", "https://transportation.erdc.dren.mil/tsmcx/downloads/Military%20Aircraft%20Characteristics%20TSC%2013-2%20Dec%2013%20Rev%202.pdf#page=361"],
+    ["米其林 · 航空轮胎规格表，第 70 页", "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Michelin+Tire+Databook-Master.PDF&ID=40416923#page=36"],
+    ["维基共享资源 · 短舱与翼面细节", "https://commons.wikimedia.org/wiki/File%3ASr-71_Blackbird_top-down_view.jpg"],
+    ["维基共享资源 · 起落架及舱门", "https://commons.wikimedia.org/wiki/File%3ASR-71_Landing_Gear_and_Entry_Door_%2849071408071%29.jpg"],
+    ["维基共享资源 · 后视轮廓", "https://commons.wikimedia.org/wiki/File:SR-71_Blackbird_rear_view_%2848993867391%29.jpg"]
+  ],
+  "parts": ["chine", "probe", "spine", "dorsal", "nose-panels", "canopy", "windscreen", "rescue", "gauges", "spike", "vent", "nozzle", "walkways", "inner-elevon", "outer-elevon", "rudder", "fin-art", "wheel-wells", "main-wheel", "nose-wheel"],
+  "control": {
+    "size": [16.9418, 5.6388, 32.7406],
+    "tolerance": 0.003,
+    "counts": {
+      "chine": 1,
+      "spine": 1,
+      "tail-cone": 1,
+      "probe": 1,
+      "inner-wing": 2,
+      "inner-elevon": 2,
+      "outer-wing": 2,
+      "outer-elevon": 2,
+      "nacelle": 2,
+      "intake": 2,
+      "spike": 2,
+      "vent": 2,
+      "nozzle": 2,
+      "exhaust": 2,
+      "fin-root": 2,
+      "rudder": 2,
+      "sills": 1,
+      "windscreen": 1,
+      "canopy": 2,
+      "side-glass": 2,
+      "main-wheel": 6,
+      "nose-wheel": 2,
+      "wheel-wells": 1,
+      "doors": 1,
+      "main-gear": 1,
+      "nose-gear": 1,
+      "cockpit": 1,
+      "seats": 1,
+      "gauges": 1,
+      "fin-art": 2,
+      "dorsal": 1,
+      "nose-panels": 1,
+      "hull-panels": 1,
+      "rescue": 1,
+      "elevon-seams": 4,
+      "walkways": 1
+    },
+    "meshSizes": {
+      "spike": [9.76214, 1.26904, 3.34],
+      "nacelle": [10.36679, 1.99531, 10.263],
+      "nozzle": [10.29046, 1.70537, 1.828],
+      "main-wheel": [5.8554, 0.67789, 0.6985],
+      "nose-wheel": [0.53936, 0.62071, 0.635],
+      "rudder": [8.41234, 1.91522, 4.88718],
+      "inner-elevon": [6.65, 0.24302, 2.60878],
+      "outer-elevon": [16.156, 0.25956, 1.73375],
+      "canopy": [1.09, 0.76482, 3.07593],
+      "probe": [0.1419, 0.10909, 1.07836]
+    }
+  },
+  "shots": {
+    "hero": {"label": "全景", "eye": [11.431,-30.105,8.469], "at": [0.4456,-2.1811,1.85506], "lens": 52.64, "frame": [1680,950]},
+    "rear": {"label": "左后方", "eye": [17.043,31.485,11.01], "at": [-2.08421,5.6661,1.04064], "lens": 54.37, "frame": [1320,782]},
+    "side": {"label": "正侧面", "eye": [126,0,3.05], "at": [-0.00026,0.0072,2.82226], "lens": 129.48, "frame": [1650,620]},
+    "front": {"label": "正面", "eye": [0,-58,2.649], "at": [0,0.00045,2.40585], "lens": 136.26, "frame": [1370,706]},
+    "top": {"label": "俯视", "eye": [0,-0.022,129], "at": [0,0,2.63], "lens": 128.73, "frame": [1500,865], "roll": 90},
+    "taxi": {"label": "滑行姿态", "eye": [-9.61,-41.275,1.496], "at": [-1.39854,0.32873,2.26113], "lens": 93.34, "frame": [1420,740]},
+    "beneath": {"label": "机腹", "eye": [-14.761,-26.104,-11.415], "at": [-0.62598,-2.50916,3.28062], "lens": 43.39, "frame": [1240,812]},
+    "outline": {"label": "后视", "eye": [0.027,44.6,3.693], "at": [-0.00832,-0.01639,2.94931], "lens": 61.77, "frame": [1230,687]},
+    "fore": {"label": "风挡与座舱", "eye": [3.434,-12.836,4.524], "at": [0.085,-9.824,2.649], "lens": 37, "frame": [1220,806]},
+    "warning": {"label": "救援标记", "eye": [2.973,-10.065,3.842], "at": [0.645,-10.044,2.368], "lens": 34, "frame": [1100,707]},
+    "pilot": {"label": "驾驶员仪表", "eye": [0,-10.267,2.658], "at": [0,-11.044,2.415], "lens": 26.2, "frame": [1072,743]},
+    "rearoffice": {"label": "后座仪表", "eye": [0,-8.787,2.642], "at": [0,-9.421,2.461], "lens": 20.8, "frame": [1072,743]},
+    "dorsal": {"label": "机背开口", "eye": [1.702,-5.8,5.06], "at": [0,-4.94,3.018], "lens": 51, "frame": [944,780]},
+    "inlet": {"label": "进气锥", "eye": [6.792,-2.106,3.579], "at": [4.117,2.089,2.02], "lens": 45, "frame": [1150,763]},
+    "grille": {"label": "短舱百叶", "eye": [6.6,2.614,4.54], "at": [4.265,4.353,2.832], "lens": 43, "frame": [1152,704]},
+    "exhaust": {"label": "尾喷口", "eye": [-5.55,18.003,3.06], "at": [-4.274,13.61,2.398], "lens": 53, "frame": [1080,710]},
+    "tiger": {"label": "虎头尾徽", "eye": [10,12.68,5.674], "at": [4,12,4.2], "lens": 35, "frame": [1180,720]},
+    "rib": {"label": "波纹翼面", "eye": [3.864,7.5,5.517], "at": [1.86,6.928,2.262], "lens": 20, "frame": [1077,731]},
+    "main": {"label": "主起落架", "eye": [4.495,2.533,0.753], "at": [2.439,5.721,0.814], "lens": 37, "frame": [1232,864]},
+    "nose": {"label": "前起落架", "eye": [1.39,-8.645,0.79], "at": [0.01,-5.965,0.754], "lens": 42, "frame": [1150,801]}
+  },
+  "shotGroups": {
+    "整机": ["hero", "rear", "side", "front", "top", "taxi", "outline"],
+    "座舱": ["fore", "warning", "pilot", "rearoffice"],
+    "翼面与机尾": ["rib", "tiger", "dorsal"],
+    "发动机": ["inlet", "grille", "exhaust"],
+    "机腹与起落架": ["beneath", "main", "nose"]
+  },
+  "sun": [0.64, -0.677, 1.18],
+  "sunEnergy": 4.3,
+  "heroSamples": 30,
+  "samples": 14,
+  "reviewLights": [
+    [
+      [0.231, -10.29, 2.904],
+      [0.018, -11.06, 2.383],
+      0.207,
+      4.27,
+      [1, 0.95, 0.89]
+    ],
+    [
+      [-0.244, -8.88, 2.9],
+      [0, -9.65, 2.422],
+      0.214,
+      4.21,
+      [1, 0.95, 0.91]
+    ],
+    [
+      [0.5, 1.8, -6.47],
+      [0, 1, 2.1],
+      13.475,
+      1490,
+      [0.93, 0.92, 0.9]
+    ],
+    [
+      [-0.24, 1.6, -0.55],
+      [0.02, 5.78, 1.05],
+      2.15,
+      213,
+      [0.966, 0.909, 0.78]
+    ],
+    [
+      [1.06, -7.27, -0.285],
+      [0, -5.88, 1.26],
+      1.9,
+      61,
+      [0.919, 0.955, 0.991]
+    ],
+    [
+      [-4.49, 18.673, 2.333],
+      [-4.26, 13.8, 2.441],
+      2.24,
+      114,
+      [1, 0.91, 0.83]
+    ],
+    [
+      [4.49, 18.673, 2.333],
+      [4.26, 13.8, 2.441],
+      2.24,
+      114,
+      [1, 0.91, 0.83]
+    ]
+  ],
+  "vertexColors": true
+}

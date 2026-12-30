@@ -20,5 +20,26 @@
     "sourceBytes": 33633896,
     "sourceSHA256": "bbecb45d90ba43ca8faa51a8fa193b6325970d3eecef4ea6ac57acdf3ac9df93",
     "previewSHA256": "6436244ab88cf0c537bbc48415bb27d1f2f0483df537a2c26280eb2649e4fe28"
+  },
+  "lockheed-sr-71a": {
+    "size": [
+      16.9418,
+      5.6388,
+      32.7406
+    ],
+    "triangles": 1740973,
+    "instances": 60,
+    "meshes": 54,
+    "bytes": 26197888,
+    "sha256": "8cb438c328262073e2e2c7d95f06f72f9f20536bce2926fefe602ee02a7d9298",
+    "motions": {
+      "canopy": 2,
+      "rudder": 2,
+      "elevator": 2,
+      "aileron": 2
+    },
+    "sourceBytes": 47325212,
+    "sourceSHA256": "d19ecd912c0f25ee20b12849aebb7f5a386f147122fbee9c8cc0c8bf29c22016",
+    "previewSHA256": "320121d83770f61b48d324cc4a3410956e08f69261acfe9b84e58c1ec429523a"
   }
 }
