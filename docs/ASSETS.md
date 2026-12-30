@@ -4,7 +4,7 @@
 
 ## 当前收录
 
-按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对，现收录 **248 个模型、18 个品牌与专题、24 种类型**。以下数量按模型卡片计算，构型不重复计数。
+按 [共享目录](../src/data/catalog.ts) 和 [模型库分类](../src/data/model-library.ts) 核对，现收录 **249 个模型、19 个品牌与专题、25 种类型**。以下数量按模型卡片计算，构型不重复计数。
 
 | 品牌 | 数量 | 收录范围 | 来源 |
 | --- | ---: | --- | --- |
@@ -24,10 +24,11 @@
 | Valve | 1 | Steam Deck OLED | 外观重建 |
 | Meta | 2 | Quest 3、Ray-Ban Meta Wayfarer Gen 2 | 外观重建 |
 | Unitree | 2 | G1、Go2 | 官方网格改编 |
+| 航空 | 1 | [米制飞机与逐机校核记录](modeling/AIRCRAFT.md) | 外观重建 |
 | 建筑地标 | 40 | [米制建筑与逐件校核记录](modeling/BUILDINGS.md) | 外观重建 |
 | 原创 | 8 | 探索者 01、玄武岩、发射平台、信号天线、赤焰 R1、潮汐 R2、流星 R3、[圣诞树 · 5 米](modeling/CHRISTMAS_TREE.md) | 原创设计 |
 
-合计 12 个「官网展示」、2 个「官方网格改编」、226 个「外观重建」、8 个「原创设计」。244 个模型有下载入口。前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
+合计 12 个「官网展示」、2 个「官方网格改编」、227 个「外观重建」、8 个「原创设计」。245 个模型有下载入口。前四种基础原创资产为实时组件，未单独交付 GLB。DJI 的额外构型另有文件，因此 GLB 文件数不等于卡片数。型号清单表示项目收录的版本，不表示市场上的所有产品或持续更新的“最新款”。
 
 `NV72` 是 NVL72 的搜索别名；本项目将 `NV Studio` 作为 DGX Station 的检索别名，没有另一个同名硬件模型。RTX 系列采用明确记录的 Founders Edition 外观，不能泛化为所有非公版显卡。
 
@@ -48,6 +49,7 @@
 | 下载 GLB | 米制、Y 轴向上；包围盒包括附件、支架、底座或伸出的结构 |
 | Apple / DJI / NVIDIA / 主机 | X/Z 居中，最低点在 Y=0；具体来源模型的尺度精度见对应清单 |
 | SpaceX | 整箭以喷口或固定支脚最低点接地。卫星以交付姿态的最低点接地。级段、关节、侧助推器保留自己的相对变换 |
+| 航空 | 停放构型，+Z 为机头，Y=0 为地面。包围盒包含探管、翼尖、尾翼及其他外露附件 |
 | Tesla | 米制、Y 向上，+Z 为车头，车轮最低点在 Y=0。整车宽度含后视镜 |
 | 原创赛车 | 米制、Y 向上、+Z 前进，保留可转向 / 自转的车轮节点 |
 | 模型查看器 | 根据家族、包围盒和观察位置适配取景，不代表统一实物比例 |
@@ -69,7 +71,7 @@
 标准导出命令负责打包、更新交付信息和归档本次使用的本地中间文件。日常建模无需单独执行压缩命令。归档与网站打包各有用途。
 
 - **本地制作。** [归档工具](../scripts/assets/archive.mjs) 只处理 `output/` 下的中间 GLB 和第 16 飞指定的旧网格、像素与音频缓冲。它在原文件旁写入带校验和的 Zstandard 归档，完整解压并核对长度和 SHA-256，确认原文件未变化且压缩后更小，才移除未压缩的中间文件。可编辑的 `.blend`、`.blend1`、源图片和脚本原样保留。已存在的不同版本按内容指纹留存。归档与源文件在同一磁盘，重要工程仍需独立备份。
-- **继续建模。** 航天、建筑、独立产品和 DJI 重建脚本优先读取刚导出的 GLB，缺少时直接读取同名 `.glb.zst`。建筑在 `publish` 后归档，比例参照人物在 `prepare` 后归档。NVIDIA、主机与 Tesla 在制作时重新输出中间文件，完成后归档。赛车直接在内存导出。Apple 转换目录和官方源缓存留在各自的制作目录。
+- **继续建模。** 航天、建筑、独立产品和 DJI 重建脚本优先读取刚导出的 GLB，缺少时直接读取同名 `.glb.zst`。飞机先归档原始 GLB，再无损打包。用网站文件解包复核后，`publish` 再次归档临时副本。建筑在 `publish` 后归档，比例参照人物在 `prepare` 后归档。NVIDIA、主机与 Tesla 在制作时重新输出中间文件，完成后归档。赛车直接在内存导出。Apple 转换目录和官方源缓存留在各自的制作目录。
 - **网站模型。** [打包工具](../scripts/assets/meshopt.mjs) 对新增型号默认使用 `EXT_meshopt_compression`，只压缩有收益的顶点和索引缓冲。保留浮点数据、索引顺序、节点、关节、纹理和材质。每次打包都要完整还原并逐字节比较，体积没有减小则保留原文件。网站加载器自带 Meshopt 解码。新增导出器也应在写文件和生成清单前调用 `packGlb`，完成后只对本次的中间文件调用 `archiveIntermediate`。
 - **原有交付。** [历史 Draco 型号](../scripts/assets/legacy-draco.json) 沿用各自原有的几何和纹理处理设置，已有压缩文件不做二次转码。无损保证对应新增的打包步骤，基准是进入这一步的完整 GLB。新型号不加入旧清单。若超出体积预算，检查重复资源和实例复用，保留精度。
 
@@ -94,6 +96,7 @@
 | NVIDIA | [products.ts](../src/nvidia/products.ts)、[模块说明](../src/nvidia/README.md) | [manifest.json](../src/nvidia/manifest.json) |
 | Xbox / PS5 | [products.ts](../src/consoles/products.ts)、[模块说明](../src/consoles/README.md) | [manifest.json](../src/consoles/manifest.json) |
 | SpaceX | [specs.ts](../src/spacecraft/specs.ts)、[建模脚本](../scripts/spacecraft/) | [manifest.json](../src/spacecraft/manifest.json)：字节数、几何统计、尺寸、瓦片数和单位 |
+| 航空 | [各机型参数与参考](../scripts/aviation/) | [源文件及网页指纹](../src/aviation/published.json) 与 [网格测试](../scripts/aviation/verify.test.mjs) |
 | Tesla | [车型与尺寸出处](../src/tesla/products.ts) | [清单](../src/tesla/manifest.json) 与 [解码测试](../src/tesla/tesla.test.ts) |
 | 原创赛车 | [cars.ts](../src/racing/cars.ts)、[赛车设计](design/racing.md) | [实际 GLB 测试](../src/racing/race.test.ts)，当前没有独立 manifest |
 

@@ -1,0 +1,32 @@
+# 飞机模型
+
+[模型资产](../ASSETS.md) · [在线航空模型](https://3d-studio-hazel.vercel.app/#models?type=aircraft) · [交付指纹](../../src/aviation/published.json)
+
+本系列用 Blender MCP 按公开尺寸、三面图和实机照片制作。网页与下载保留米制坐标。独立查看器提供机位切换、部件演示、暂停与复位。进入真实比例对比可按同一米尺观察飞机与其他实物。普通组合场景按展位适配大小。
+
+## 可复查的制作流程
+
+1. 每架飞机的建模参数、涂装和几何在 `scripts/aviation/<id>.py`，相机、尺寸检查项、照片出处和估算范围在同名 JSON。采用 Blender XYZ，+X 为左舷，机头指向 −Y，Z 向上。交付 GLB 采用 Y 向上，机头指向 +Z。
+2. 运行 `node scripts/aviation/prepare.mjs <id>`，把列出的文件在同一个 Blender MCP 会话中依次执行。每次准备会生成新的装配标记，勿在装配途中重新准备。最后一段从独立场景导出。另用 `node scripts/aviation/prepare.mjs <id> archive` 在后台生成可编辑的 `.blend` 副本。中间成果保留在 `output/aviation/<id>/`。
+3. 运行 `node scripts/aviation/package.mjs <id> prepare`，先完成 Zstandard 归档，再用 Meshopt 无损打包。复原数据须逐字节等于原始导出。运行 `blender -b --factory-startup --python-exit-code 1 -P scripts/aviation/review.py -- <id>` 从复原文件生成灰模、反射与细节检查图。对照照片只供本地核验。
+4. 核对后运行 `node scripts/aviation/package.mjs <id> publish` 更新模型清单、预览与校验记录。用 `npm test` 和 `npm run build` 检查三角面、层级和实际尺寸，再在浏览器中核对近景、动态、全屏和真实比例。每架单独提交与发布。
+
+## 数据含义
+
+- 下列长 × 宽 × 高取自解码后、活动部件位于初始姿态时的全部网格。三角面含所有重复实例。尺寸检查的容差用于发现导出偏差，不能表示整个曲面的测绘精度。
+- 具名零件使用 `part` 标签。活动节点的 `motion` 标记机构，`axis` 是 Blender 局部轴，`travel` 是父坐标系中的位移，单位为米。旋转件的 `degrees` 表示演示角速度，其他部件为全程转角。网页根据原点和静止姿态实时求值。角速度、行程和动作次序只供观察。
+- 下载文件可用 `npm run models:unpack -- aviation/comac-c919` 一类命令还原成未打包的 GLB。原文件与网页文件的 SHA-256 均在清单内。
+
+## 中国商飞 C919 · COMAC C919
+
+38.9 × 35.8 × 11.95 米 · 1,969,250 个三角面 · 18.40 MiB · 18 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/comac-c919) · [参数与参考](../../scripts/aviation/comac-c919.json) · [建模脚本](../../scripts/aviation/comac-c919.py)
+
+首架交付中国东航的 B-919A。四片弧形风挡沿机头包向两侧，垂尾上是红蓝相间的飞燕。两台 LEAP-1C 发动机各有 18 片弯掠风扇叶片。
+
+采用中国商飞机场规划手册的 38.90 米机长、35.80 米翼展和 11.95 米高度。停机姿态下主轮轮距 7.62 米，前后轮轴距约 13.47 米，短舱距地约 0.67 米。 四组实机对照覆盖机头右前方、机场展示位、右后侧与进近视角。主轮外缘宽 8.979 米，两侧合计 76 扇客舱舷窗。两台风扇、四段襟翼、两侧副翼、两侧升降舵和方向舵分别保留转轴。
+
+依据公开三面图与实机照片重建首架交付涂装。翼身过渡、玻璃曲率、机身字样及起落架附件按照片估形。驾驶舱与发动机仅表现外部可见结构，未重建客舱。活动部件用于观察机构位置和运动方向。
+
+[中国商飞 · C919 飞机机场规划手册](https://www.comac.cc/fujian/c919acap_cn.pdf#page=31) · [中国商飞 · C919 飞机三面图](https://www.comac.cc/cpyzr/jszl/jszl/) · [中国商飞 · 首架交付](https://m.comac.cc/cp/c919/202212/09/t20221209_7353393.shtml) · [赛峰 · LEAP-1C 发动机](https://www.safran-group.com/products-services/leap-1c-new-generation-engine-single-aisle-commercial-jets) · [维基共享资源 · B-919A 实机照片](https://commons.wikimedia.org/wiki/Category:B-919A_%28aircraft%29)

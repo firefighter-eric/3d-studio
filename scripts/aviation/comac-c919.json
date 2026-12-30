@@ -1,0 +1,78 @@
+{
+  "name": "中国商飞 C919",
+  "english": "COMAC C919",
+  "maker": "中国商飞",
+  "category": "单通道客机",
+  "aliases": ["商飞", "C-919", "C 919", "东方航空", "中国东航", "China Eastern", "B-919A", "国产大飞机"],
+  "about": "首架交付中国东航的 B-919A。四片弧形风挡沿机头包向两侧，垂尾上是红蓝相间的飞燕。两台 LEAP-1C 发动机各有 18 片弯掠风扇叶片。",
+  "sizing": "采用中国商飞机场规划手册的 38.90 米机长、35.80 米翼展和 11.95 米高度。停机姿态下主轮轮距 7.62 米，前后轮轴距约 13.47 米，短舱距地约 0.67 米。",
+  "limits": "依据公开三面图与实机照片重建首架交付涂装。翼身过渡、玻璃曲率、机身字样及起落架附件按照片估形。驾驶舱与发动机仅表现外部可见结构，未重建客舱。活动部件用于观察机构位置和运动方向。",
+  "sources": [
+    ["中国商飞 · C919 飞机机场规划手册", "https://www.comac.cc/fujian/c919acap_cn.pdf#page=31"],
+    ["中国商飞 · C919 飞机三面图", "https://www.comac.cc/cpyzr/jszl/jszl/"],
+    ["中国商飞 · 首架交付", "https://m.comac.cc/cp/c919/202212/09/t20221209_7353393.shtml"],
+    ["赛峰 · LEAP-1C 发动机", "https://www.safran-group.com/products-services/leap-1c-new-generation-engine-single-aisle-commercial-jets"],
+    ["维基共享资源 · B-919A 实机照片", "https://commons.wikimedia.org/wiki/Category:B-919A_(aircraft)"]
+  ],
+  "parts": ["leap-1c", "spinner", "first-delivery-seal", "swallow", "swallow-rudder", "instrument-cowl", "rudder", "elevator", "wing-identity"],
+  "control": {
+    "size": [35.8, 11.95, 38.9],
+    "tolerance": 0.003,
+    "counts": {
+      "fan-blade": 36,
+      "fan-hub": 2,
+      "nacelle": 2,
+      "winglet": 2,
+      "flap-axis": 4,
+      "aileron-axis": 2,
+      "elevator-axis": 2,
+      "rudder-axis": 1,
+      "main-wheel": 4,
+      "nose-wheel": 2,
+      "cabin-pane": 76,
+      "cabin-door": 4,
+      "cargo-door": 2,
+      "overwing-exit": 4,
+      "flap-track": 6,
+      "flap-canoe": 6
+    },
+    "meshSizes": {
+      "fuselage": [3.96, 4.166, 38.9],
+      "main-wheel": [8.9789, 1.0902, 1.1684],
+      "nose-wheel": [0.72401, 0.709, 0.762],
+      "fan-blade": [14.11977, 1.9558, 0.44622],
+      "nacelle": [14.88192, 2.49232, 3.74],
+      "winglet": [35.8, 1.0712, 2.44864]
+    }
+  },
+  "shots": {
+    "hero": {"label": "全景", "eye": [47.56,-56.37,8.41], "at": [2.56,-0.87,5.45], "lens": 69, "frame": [1680,922]},
+    "apron": {"label": "左前上方", "eye": [42.9,-55.8,23.05], "at": [2.6,-0.54,5.29], "lens": 66, "frame": [1392,802]},
+    "chase": {"label": "左后方", "eye": [30,49,10], "at": [0,2.73,5], "lens": 51, "frame": [1240,750]},
+    "side": {"label": "正侧面", "eye": [155,0,6], "at": [0,0,6], "lens": 129, "frame": [1650,620]},
+    "front": {"label": "正面", "eye": [0,-145,6], "at": [0,0,6], "lens": 128, "frame": [1554,660]},
+    "top": {"label": "俯视", "eye": [0,-0.12,140], "at": [0,0,5], "lens": 106, "frame": [1248,1248]},
+    "arrival": {"label": "滑行", "eye": [18.22,-65.5,8.45], "at": [2.08,0.2,5.75], "lens": 64, "frame": [1430,774]},
+    "nose": {"label": "驾驶舱", "eye": [7.6,-23.8,4.8], "at": [0,-16.95,3.75], "lens": 47, "frame": [1240,760]},
+    "fore": {"label": "前风挡", "eye": [0,-26,4.5], "at": [0,-17,3.85], "lens": 47, "frame": [1090,690]},
+    "paint": {"label": "东航涂装", "eye": [13,-13,6.43], "at": [1.9,-7.65,4.19], "lens": 32, "frame": [1270,580]},
+    "fin": {"label": "垂尾", "eye": [16,16,8.129], "at": [0,15.42,8.351], "lens": 48, "frame": [1004,743]},
+    "nozzle": {"label": "尾锥", "eye": [4.11,23.931,5.399], "at": [0,17.846,4.89], "lens": 51, "frame": [969,605]},
+    "fan": {"label": "风扇", "eye": [6.09,-12.41,1.94], "at": [6.09,-6.11,1.92], "lens": 55, "frame": [1080,906]},
+    "engine": {"label": "短舱", "eye": [11.7,-11.19,2.514], "at": [6.1,-5.73,2.1], "lens": 49, "frame": [1152,763]},
+    "hot": {"label": "尾喷口", "eye": [8.8,1.5,1.68], "at": [6.11,-3.76,1.87], "lens": 49, "frame": [960,640]},
+    "belly": {"label": "机腹", "eye": [13,-12,-4.9], "at": [0.7,-2,1.68], "lens": 39, "frame": [1080,764]},
+    "wheel": {"label": "主起落架", "eye": [6.722,1.813,0.66], "at": [3.75,-0.71,1.12], "lens": 39, "frame": [972,783]},
+    "nosewheel": {"label": "前起落架", "eye": [2.37,-15.53,0.801], "at": [0,-14.31,0.912], "lens": 32, "frame": [900,750]}
+  },
+  "shotGroups": {
+    "整机": ["hero", "apron", "chase", "side", "front", "top", "arrival"],
+    "机身": ["nose", "fore", "paint", "fin", "nozzle"],
+    "动力": ["fan", "engine", "hot"],
+    "机腹与起落架": ["belly", "wheel", "nosewheel"]
+  },
+  "sun": [0.64, -0.6, 1.32],
+  "sunEnergy": 4,
+  "heroSamples": 32,
+  "samples": 14
+}

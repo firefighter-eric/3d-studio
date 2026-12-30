@@ -1,0 +1,23 @@
+.aircraft-motion {
+  display:flex;
+  flex:none;
+  gap:2px;
+  padding-right:4px;
+  border-right:1px solid #dce0e4;
+}
+.model-view-options .aircraft-motion button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding-inline:10px;
+  min-width:34px;
+  background:#e6f2ed;
+  color:#165a49;
+}
+.model-view-options .aircraft-motion button:hover { background:#d4eae1; }
+.model-view-options .aircraft-motion button[aria-pressed=true] { background:#165a49; color:white; }
+@container viewer (max-width: 480px) {
+  .aircraft-motion button span { display:none; }
+  .model-view-options .aircraft-motion button { min-width:40px; }
+}
