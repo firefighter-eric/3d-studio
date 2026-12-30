@@ -63,5 +63,29 @@
     "sourceBytes": 32908260,
     "sourceSHA256": "c31ca3907f1745a26018f61d2e62a777f5592ecef29cae92acb047973d073466",
     "previewSHA256": "adaca0af3ff9308e126229748e60dd245b6df288ce22b27b89bbd9aefb6d18ce"
+  },
+  "antonov-an-225": {
+    "size": [
+      88.4,
+      18.2,
+      84
+    ],
+    "triangles": 2663005,
+    "instances": 156,
+    "meshes": 83,
+    "bytes": 22654340,
+    "sha256": "e5fa76d6868ebec5442b6cb704e1b8e7f1859a34538e0bbacca0af75cc13d726",
+    "motions": {
+      "fan": 6,
+      "nose": 1,
+      "aileron": 2,
+      "brake": 4,
+      "elevator": 2,
+      "flap": 6,
+      "rudder": 4
+    },
+    "sourceBytes": 39454140,
+    "sourceSHA256": "2e278cbed634f5fe9675a151f3f431fb7738fdc2b7be198c4bc509ab143caee6",
+    "previewSHA256": "4a0997a8d2488eb7889329853402cbb273dc7a70e395e510ea8c3a4d2d55b12c"
   }
 }
