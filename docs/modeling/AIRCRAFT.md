@@ -86,3 +86,17 @@
 依据空客三视图、发动机资料和实机照片重建外观。翼身曲面、座舱、舱门附件、设备整流罩和涂装细节为估形。保留停机翼形和放下的起落架，风扇转速与舵面行程仅作演示。未制作客舱内部和后续广告涂装。
 
 [空客 · A380 机场规划手册，第 34–37、56–61、107、287–288 页](https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A380_20251201.pdf) · [阿联酋航空 · A6-EOE 新涂装及翼尖照片](https://www.emirates.com/media-centre/emirates-unveils-new-signature-livery-for-its-fleet/) · [Engine Alliance · GP7200 风扇与发动机](https://enginealliance.com/gp7200/) · [Wikimedia Commons · A6-EOE 多角度实机照片](https://commons.wikimedia.org/wiki/Category:A6-EOE_%28aircraft%29)
+
+## 波音 787-9 梦想客机 · Boeing 787-9 Dreamliner
+
+62.81 × 60.12 × 17.02 米 · 3,027,221 个三角面 · 27.47 MiB · 24 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/boeing-787-9) · [参数与参考](../../scripts/aviation/boeing-787-9.json) · [建模脚本](../../scripts/aviation/boeing-787-9.py)
+
+以试飞机 N789EX 在 2014 年范堡罗航展时的蓝白涂装为参考。四片驾驶舱风挡下方是流线形的机鼻，细长的机翼向后掠起。两台 Trent 1000 各有 20 片风扇叶，短舱后缘呈锯齿状。切换到垂尾机位，可以看到「9」字随方向舵分开。
+
+按照波音机场规划手册的机长 62.81 米、翼展 60.12 米、机高 17.02 米校准。机身最大宽度 5.77 米，前轮轴距机鼻 5.41 米，主起落架轮距 9.8 米。机长量至水平尾翼后缘，机翼保持地面停放时的弯曲程度。 以同一架试飞机的四张照片校对侧面、右前方、机尾和机鼻，兼顾地面姿态和舱门、轮轴的位置。
+
+依据波音的初步三视图、手册截面和多角度实机照片重建外观。翼根曲面、座舱、舱门附件、发动机内部及细小标识为估绘。采用航展时的白色注册号，首飞照片中的临时标牌未保留。起落架固定放下，未建客舱内部。舵面、襟翼和风扇动作仅作演示。
+
+[波音 · 787 机场规划手册，第 22、25、32–35、158 页](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf) · [波音 · 787-9 机场规划三视图](https://www.boeing.com/commercial/airports/3-view) · [罗尔斯·罗伊斯 · Trent 1000 剖面及风扇规格](https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster-trent-1000.pdf#page=1) · [波音 · 首架 787-9 试飞与动力配置](https://boeing.mediaroom.com/2013-09-17-Boeing-Flies-First-787-9-Dreamliner) · [Wikimedia Commons · N789EX 不同阶段的实机照片](https://commons.wikimedia.org/wiki/Category:N789EX_%28aircraft%29) · [Wikimedia Commons · 2014 年范堡罗航展近照](https://commons.wikimedia.org/wiki/Category:Boeing_787-9_at_the_2014_Farnborough_Airshow)
