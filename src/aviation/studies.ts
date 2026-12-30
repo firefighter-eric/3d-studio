@@ -5,6 +5,7 @@ import s2 from '../../scripts/aviation/chengdu-j-20.json'
 import s3 from '../../scripts/aviation/antonov-an-225.json'
 import s4 from '../../scripts/aviation/airbus-a380-800.json'
 import s5 from '../../scripts/aviation/boeing-787-9.json'
+import s6 from '../../scripts/aviation/northrop-b-2a.json'
 
 export const studies = {
   'comac-c919': s0,
@@ -13,4 +14,5 @@ export const studies = {
   'antonov-an-225': s3,
   'airbus-a380-800': s4,
   'boeing-787-9': s5,
+  'northrop-b-2a': s6,
 }
