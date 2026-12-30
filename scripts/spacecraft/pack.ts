@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { NodeIO } from '@gltf-transform/core'
-import { KHRMaterialsEmissiveStrength, KHRMaterialsSpecular } from '@gltf-transform/extensions'
+import { EXTMeshoptCompression, KHRMaterialsEmissiveStrength, KHRMaterialsSpecular } from '@gltf-transform/extensions'
+import { MeshoptDecoder } from 'meshoptimizer'
 import { dedup, getBounds, prune, weld } from '@gltf-transform/functions'
 import { prepare } from './prepare.mjs'
+import { readIntermediate } from '../assets/archive.mjs'
+import { packGlb } from '../assets/meshopt.mjs'
 import type { SPACECRAFT } from '../../src/spacecraft/specs.ts'
 
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
@@ -12,9 +15,10 @@ export async function pack(spec: typeof SPACECRAFT[number], replay: boolean) {
   const { id } = spec
   if (replay) await prepare(id, 'build')
   const raw = 'output/spacecraft/' + id + '/' + id
-  const io = new NodeIO().registerExtensions([KHRMaterialsEmissiveStrength])
+  const io = new NodeIO().registerExtensions([KHRMaterialsEmissiveStrength, EXTMeshoptCompression])
+    .registerDependencies({ 'meshopt.decoder': MeshoptDecoder })
   if (id === 'flight16-earth') io.registerExtensions([KHRMaterialsSpecular])
-  const document = await io.read(raw + '.glb')
+  const document = await io.readBinary(await readIntermediate(raw + '.glb'))
   const root = document.getRoot(), [scene] = root.listScenes()
   if (root.listScenes().length !== 1 || scene.getName().replace(/\.\d+$/, '') !== 'Flight | ' + id ||
       scene.listChildren().length !== 1 || scene.listChildren()[0].getExtras().part !== id) {
@@ -44,9 +48,9 @@ export async function pack(spec: typeof SPACECRAFT[number], replay: boolean) {
   for (const mat of root.listMaterials()) {
     mat.setName(mat.getName().replace(/^Space\./, '').replace(/\.\d+$/, ''))
   }
-  // Preserve hinge origins and linked engine meshes for both the viewer and film.
+  // Preserve hinge origins and linked engine meshes for both the viewer and animation.
   await document.transform(weld(), dedup(), prune({ keepLeaves: true, keepAttributes: true }))
-  const bytes = await io.writeBinary(document)
+  const bytes = await packGlb(await io.writeBinary(document))
   const output = (await io.readBinary(bytes)).getRoot()
   const bounds = getBounds(output.listScenes()[0])
   const dimensions = bounds.max.map((x, i) => x - bounds.min[i])

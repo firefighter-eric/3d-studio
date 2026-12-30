@@ -9,9 +9,9 @@
 1. 使用 Node 24 执行 `node scripts/spacecraft/prepare.mjs falcon-9`。请将示例中的型号替换成要制作的模型 ID。
 2. 在 Blender MCP 中运行生成的 `output/spacecraft/falcon-9/falcon-9.py`。脚本在独立场景建模，导出该场景的 GLB。它保留米制尺寸、独立支点与链接网格。
 3. 用 `node scripts/spacecraft/prepare.mjs falcon-9 archive` 在干净的后台 Blender 中从同一脚本保存可编辑工程。文件位于同一输出目录。可通过 `BLENDER_PATH` 指定 Blender。
-4. 执行 `npm run models:spacecraft -- falcon-9` 打包，检查尺寸并记录 SHA-256。没有本地中间文件时，可使用 `npm run models:spacecraft -- --rebuild falcon-9` 从随版本保存的脚本重放制作。
+4. 执行 `npm run models:spacecraft -- falcon-9` 打包，检查尺寸并记录 SHA-256。导出器自动进行可逆 Meshopt 压缩，将本地中间 GLB 归档为 `.glb.zst`，下次打包可直接读取。没有本地中间文件时，可使用 `npm run models:spacecraft -- --rebuild falcon-9` 从随版本保存的脚本重放制作。
 5. 由实际交付的 GLB 渲染预览和同机位灰模。下例视角依次为名称、方位角、仰角、取景参数、灰模开关、画面转角、宽和高。取景参数为 Blender 坐标系中的中心点与正交视野跨度，单位为米。卡片也可通过名为 `card` 的机位单独指定。
-6. 执行 `npm run check`、`npm test`、`npm run build`，在已登录的 Chrome 检查缩放、特写、展开状态与场景放置。涉及动画时另查关节与回收姿态。猎鹰重型须同步刷新本地短片及其线上海报与校验记录。
+6. 执行 `npm run check`、`npm test`、`npm run build`，在已登录的 Chrome 检查缩放、特写、展开状态与场景放置。涉及动画时另查关节与回收姿态。猎鹰重型直接在网页核对双芯回收。涉及第 16 飞时按[实时模型动画指南](../ANIMATIONS.md)核对远景和封面。
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P scripts/spacecraft/review.py -- falcon-9 \
@@ -27,7 +27,7 @@ node scripts/spacecraft/thumbnail.mjs falcon-9
 
 ## 猎鹰重型 Block 5
 
-[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-heavy) · [SpaceX 一级、级间和整流罩参考](https://www.spacex.com/vehicles/falcon-heavy/) · [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf) · [双芯回收短片](../ANIMATIONS.md)
+[查看模型](https://3d-studio-hazel.vercel.app/#models/falcon-heavy) · [SpaceX 一级、级间和整流罩参考](https://www.spacex.com/vehicles/falcon-heavy/) · [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf) · [双芯回收动画](../ANIMATIONS.md)
 
 采用 70 米标准整流罩构型。三根直径 3.7 米的芯级相距 4.25 米，对应 12.2 米的公称箭体总宽。含收拢机构的模型包围盒约 12.67 米。侧芯的白色鼻锥与中芯黑色级间段分开制作。按一级正面、级间近景与底视对照 27 台发动机、栅格翼和连接处。两个上连接点靠近鼻锥底座，底部双耳座位于发动机承力结构上。侧芯顶点高度沿用回收场景的 47.8 米，鼻锥曲率、卡销尺寸、连杆和标识取自可见轮廓估算。
 

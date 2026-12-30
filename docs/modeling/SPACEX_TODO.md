@@ -8,7 +8,7 @@
 - [x] [星舰 S26 无翼试车舰](https://3d-studio-hazel.vercel.app/#models/starship-s26) · [PR #188](https://github.com/firefighter-eric/3d-studio/pull/188) · `8168cd59`。已保存工程和三个机位对照图，验证整船与 [S26.1 尾段试验罐](https://3d-studio-hazel.vercel.app/#models/starship-s26-1) 独立检索、六角孔、侧舱口、管线、霜层、六台发动机、场景放置和手机显示。1,411,636 个三角面，10.49 MiB。
 - [x] 两款均已通过 CI、合并、生产部署和本机 Chrome 验收。正式站 GLB 与 WebP 的 SHA-256 及文件内容均与合并版本一致。参考影像与估算范围见 [SpaceX 建模记录](SPACEX.md)。
 - [x] [第 16 飞模型](https://3d-studio-hazel.vercel.app/#models?q=IFT-16) 已发布至[星基地猛禽展厅 PR #217](https://github.com/firefighter-eric/3d-studio/pull/217)。镜头、装配位置与近似范围见[第 16 飞建模记录](STARSHIP_FLIGHT_16.md)。
-- [x] [星舰双回收 · 第 16 飞](https://3d-studio-hazel.vercel.app/#animations/starship-flight-16) 已上线。升空、一级和二级返回共用同一画面，复用轨迹、模型和导出成片见[动画与视频](../ANIMATIONS.md)。
+- [x] [星舰双回收 · 第 16 飞](https://3d-studio-hazel.vercel.app/#animations/starship-flight-16) 已上线。升空、一级和二级返回共用同一画面，复用轨迹、模型和远景资源见[实时模型动画](../ANIMATIONS.md)。
 
 ## 待查证的候选型号
 

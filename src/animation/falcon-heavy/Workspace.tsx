@@ -11,7 +11,6 @@ export default function FalconHeavyWorkspace({ back }: { back: () => void }) {
   const [player] = useState(() => new FlightPlayer()), [snapshot,setSnapshot] = useState(() => sampleFlight(0))
   const [playing,setPlaying] = useState(false), [ready,setReady] = useState(false), [mode,setMode] = useState<CameraMode>('director')
   const [speed,setSpeed] = useState(1), [fullscreen,setFullscreen] = useState(false), [notice,setNotice] = useState(''), shell = useRef<HTMLDivElement>(null)
-  const exporting = import.meta.env.DEV && new URLSearchParams(location.search).get('render') === 'falcon-heavy'
   const sync = useCallback(() => { setSnapshot(sampleFlight(player.time)); setPlaying(player.playing) }, [player])
   const seek = useCallback((time: number) => { player.seek(time); sync() }, [player,sync])
   const toggle = useCallback(() => { if (ready) { player.toggle(); sync() } }, [player,ready,sync])
@@ -35,18 +34,17 @@ export default function FalconHeavyWorkspace({ back }: { back: () => void }) {
       else setNotice('此浏览器暂不支持全屏，可横置设备观看。')
     } catch { setNotice('此浏览器未能进入全屏，可继续在当前窗口观看。') }
   }
-  if (exporting) return <div className="fh-export" data-rendered={ready}><FalconHeavyCanvas player={player} mode="director" onReady={() => setReady(true)} onTick={sync} exporting /></div>
   const phaseIndex = phases.findIndex(p => p.id === snapshot.phase.id)
   return <>
     <div className="workspace-heading"><BackButton onClick={back}>返回动画</BackButton><span>FLIGHT ARCHIVE / 002</span></div>
-    <div className="mission-heading"><div><h1>猎鹰重型：双芯归来</h1><p>一同出发，各自落地。两枚侧助推器返回海岸。</p></div><span className="mission-reference-tag">56 秒短片 · 现有模型重建</span></div>
+    <div className="mission-heading"><div><h1>猎鹰重型：双芯归来</h1><p>一同出发，各自落地。两枚侧助推器返回海岸。</p></div><span className="mission-reference-tag">56 秒实时三维动画</span></div>
     <div className="mission-layout fh-layout" data-animation="falcon-heavy-recovery" data-time={snapshot.time.toFixed(2)} data-phase={snapshot.phase.id} data-playing={playing} data-rendered={ready} data-landed-left={snapshot.boosters[0].landed} data-landed-right={snapshot.boosters[1].landed} data-camera={mode}>
       <div className="mission-player" ref={shell}>
         <div className="mission-viewport fh-viewport">
           <FalconHeavyCanvas player={player} mode={mode} onReady={() => setReady(true)} onTick={sync} />
           {!ready && <div className="canvas-loading" role="status"><span />准备猎鹰重型与海岸着陆区…</div>}
           <div className="mission-overlay-title"><span><i className={playing ? 'live' : ''} />{playing ? '飞行中' : snapshot.complete ? '回放结束' : '已暂停'}</span><strong>{snapshot.phase.title}</strong><small>FALCON HEAVY / DUAL RETURN</small></div>
-          {ready && snapshot.time===0 && !playing && <button className="mission-start" onClick={toggle}><Play size={18} fill="currentColor" />开始回收短片</button>}
+          {ready && snapshot.time===0 && !playing && <button className="mission-start" onClick={toggle}><Play size={18} fill="currentColor" />开始回收动画</button>}
           <div className="fh-landing-status">{snapshot.boosters.map((booster,i) => <span key={i} className={booster.landed ? 'landed' : ''}>{booster.landed && <Check size={12} />}LZ-{i+1}<b>{booster.landed ? '已着陆' : `${Math.round(booster.altitude).toLocaleString()} m`}</b></span>)}</div>
           <span className="mission-view-note">三维视觉重建 · 非实际遥测</span>
         </div>
@@ -70,6 +68,6 @@ export default function FalconHeavyWorkspace({ back }: { back: () => void }) {
       </aside>
     </div>
     <div className="mission-help"><span>空格 播放 / 暂停<span>·</span>← → 跳转 5 秒<span>·</span>Home 回到起点</span><a href="#models/falcon-heavy">查看猎鹰重型模型<ArrowUpRight size={14} /></a></div>
-    <details className="mission-sources"><summary><span>关于这次重建<span>参考影片、复用模型与精度范围</span></span><ChevronDown size={16} /></summary><div><p>构图参考 SpaceX 2018 年官方短片《Falcon Heavy & Starman》中的海岸双芯着陆。使用本项目猎鹰 9 号细化建模，补出 Block 5 风格的中央芯级、侧芯鼻锥和分离机构，再用同一个猎鹰重型 GLB 制作动画与视频。</p><p>这是剪辑为 56 秒的回收过程可视化，前半段压缩了分离、返场和再入阶段，后半段突出两枚侧助推器独立接地。侧芯落到两个地面着陆区；中央芯级继续上升。轨迹、时间、场地、烟尘及外观细节为近似重建，不代表某次任务的准确遥测或工程 CAD。视频画面完全来自本项目三维渲染，无原片画面和音乐。</p><div>{references.map(ref => <a key={ref.url} href={ref.url} target="_blank" rel="noreferrer">{ref.label}<ArrowUpRight size={13} /></a>)}</div></div></details>
+    <details className="mission-sources"><summary><span>关于这次重建<span>参考影片、复用模型与精度范围</span></span><ChevronDown size={16} /></summary><div><p>构图参考 SpaceX 2018 年官方短片《Falcon Heavy & Starman》中的海岸双芯着陆。使用本项目猎鹰 9 号细化建模，补出 Block 5 风格的中央芯级、侧芯鼻锥和分离机构，动画与模型库共用同一个猎鹰重型 GLB。</p><p>这段回收动画长 56 秒，前半段压缩了分离、返场和再入阶段，后半段突出两枚侧助推器独立接地。侧芯落到两个地面着陆区；中央芯级继续上升。轨迹、时间、场地、烟尘及外观细节为近似重建，不代表某次任务的准确遥测或工程 CAD。火箭、海岸和烟尘都由浏览器实时绘制。</p><div>{references.map(ref => <a key={ref.url} href={ref.url} target="_blank" rel="noreferrer">{ref.label}<ArrowUpRight size={13} /></a>)}</div></div></details>
   </>
 }

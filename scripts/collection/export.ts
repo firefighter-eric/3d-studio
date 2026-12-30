@@ -2,12 +2,12 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from '../assets/gltf.ts'
+import { packGlb, usesLegacyDraco } from '../assets/meshopt.mjs'
 import { dedup, draco, flatten, getBounds, instance, join, prune, textureCompress, uninstance } from '@gltf-transform/functions'
-import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import { addNormalMapTangents } from '../normal-map-tangents.ts'
+import { archiveIntermediate, readIntermediate } from '../assets/archive.mjs'
 import { products, modelPath } from '../../src/collection/products.ts'
 import { standingHero, standingProduct } from '../../src/collection/views.ts'
 
@@ -15,10 +15,7 @@ const requested = process.argv.slice(2)
 if (!requested.length || requested.some(key => !products.some(p => p.id === key))) {
   throw Error('Pass one or more known collection IDs')
 }
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco3d.createDecoderModule(),
-  'draco3d.encoder': await draco3d.createEncoderModule(),
-})
+const io = await createModelIO({ encodeDraco: true })
 const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
 const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
 const manifestPath = 'src/collection/manifest.json'
@@ -31,7 +28,7 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   const { id, name, source, photos } = item
   const raw = 'output/collection/' + id + '/' + id
   const target = 'public' + modelPath(id)
-  const document = await io.read(raw + '.glb')
+  const document = await io.readBinary(await readIntermediate(raw + '.glb'))
   const root = document.getRoot(), [scene] = root.listScenes()
   const fir = id === 'christmas-tree-5m'
   if (root.listScenes().length !== 1 || stripSuffix(scene.getName()) !== name + ' | ' + id ||
@@ -82,10 +79,11 @@ for (const item of products.filter(p => requested.includes(p.id))) {
     origin.setExtras({product: name, provenance: 'reconstructed', source, photos, engineeringAccuracy: false, authoring: 'Blender MCP'})
     root.getAsset().copyright = '3D Studio exterior reconstruction. Product designs and marks belong to their respective owners.'
   }
-  await document.transform(dedup(), prune({ keepLeaves: true }),
+  await document.transform(dedup(), prune({ keepLeaves: true }))
+  if (usesLegacyDraco('collection/' + id)) await document.transform(
     textureCompress({encoder: sharp, targetFormat: 'webp', resize: [4096,4096], quality: 96}),
     draco({quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14, encodeSpeed: 4, decodeSpeed: 4}))
-  const output = await io.writeBinary(document)
+  const output = await packGlb(await io.writeBinary(document))
   const check = await io.readBinary(output)
   const delivered = check.getRoot()
   const drawCalls = delivered.listNodes().reduce((n, node) => n + (node.getMesh()?.listPrimitives().length ?? 0), 0)
@@ -112,4 +110,7 @@ for (const item of products.filter(p => requested.includes(p.id))) {
   await writeFile(target + '.webp', preview)
   manifest[id] = {...summary, previewSha256: digest(preview)}
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
+  await archiveIntermediate(raw + '.glb')
+  if (fir) await archiveIntermediate(raw + '-detail.glb')
+  if ('meshSource' in item) await archiveIntermediate('output/collection/' + id + '/visuals.glb')
 }

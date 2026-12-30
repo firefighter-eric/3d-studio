@@ -12,7 +12,7 @@ float fbm(vec2 p){return noise(p)*.5+noise(p*2.03)*.25+noise(p*4.01)*.125+noise(
 const v = (p: readonly number[]) => new THREE.Vector3(p[0], p[1], p[2])
 const rand = (n: number) => { const x = Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x) }
 
-/** One scene is shared by the interactive player and frame-by-frame film export. */
+/** Both boosters and all four cameras use the same model as the library. */
 export function createRecoveryWorld(source: THREE.Group) {
   const root = new THREE.Group(), geometry = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>(), textures = new Set<THREE.Texture>()
   const ownGeometry = <T extends THREE.BufferGeometry>(value: T) => { geometry.add(value); return value }

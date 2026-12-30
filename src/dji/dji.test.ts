@@ -3,10 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { Box3, Matrix4, Ray, Vector3 } from 'three'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-// @ts-expect-error The Draco package does not ship TypeScript declarations.
-import draco3d from 'draco3dgltf'
+import { createModelIO } from '../../scripts/assets/gltf'
 import { getBounds } from '@gltf-transform/functions'
 import { DJI_PRODUCTS, djiFile, djiReference, filterDjiProducts, isDjiId } from './specs'
 import reconstructions from './reconstructions.json'
@@ -454,7 +451,7 @@ function checkMechanisms(scene: import('@gltf-transform/core').Scene, slug: stri
 }
 
 test('every shipped DJI variant decodes, is self-contained, and agrees with its manifest', async () => {
-  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule() })
+  const io = await createModelIO()
   for (const product of DJI_PRODUCTS) {
     const digests = new Set<string>()
     for (const variant of product.variants) {

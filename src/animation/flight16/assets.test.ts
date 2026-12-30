@@ -11,10 +11,10 @@ import { cycle, duration, fps, frames, groups, maxExposures, origin, pose, strid
 import { clampFrame, timecode } from './playback'
 import { sampleRate, synthesize } from './sound'
 import tracks from './tracks.json'
-import manifest from '../../../public/videos/flight16/manifest.json'
+import manifest from '../../../public/animations/flight16/manifest.json'
 
 const root = new URL('../../../', import.meta.url)
-const folder = new URL('public/videos/flight16/',root)
+const folder = new URL('public/animations/flight16/',root)
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 
 test('the calibrated gate coordinates are reconstructed at every exposure knot', () => {
@@ -70,7 +70,7 @@ test('the tower stays put as the ship pitches through upright and both stages co
   assert.deepEqual(pose(877)[0],cues[0])
 })
 
-test('web meshes, all six editable sources, shared shaders and the poster have recorded provenance', async () => {
+test('web meshes, all six models, shared shaders and the poster have recorded provenance', async () => {
   assert.equal(readRoute('#animations/starship-flight-16').detail, 'starship-flight-16')
   assert.equal(cast.length,6)
   const inputs: Record<string,string> = manifest.inputs
@@ -82,7 +82,7 @@ test('web meshes, all six editable sources, shared shaders and the poster have r
     }
   }
   for (const [name,hash] of Object.entries(inputs)) {
-    assert.equal(digest(await readFile(new URL(name,root))),hash,name+' has changed, rerender with --web')
+    assert.equal(digest(await readFile(new URL(name,root))),hash,name+' has changed, run npm run animation:flight16')
   }
   const names = Object.keys(manifest.assets)
   assert.deepEqual((await readdir(folder)).sort(),['manifest.json',...names].sort())
@@ -131,22 +131,4 @@ test('synthesized audio fills one loop and has headroom', () => {
   assert.ok(peak>.3 && peak<1)
   assert.ok(Math.sqrt(power/pcm.length)>.05)
   assert.ok(Math.abs(pcm[pcm.length-1]-pcm[0])<.15)
-})
-
-test('the local render, when present, matches the 900-frame portrait master', async context => {
-  assert.equal(manifest.distribution,'local-only')
-  assert.equal(manifest.file,'output/videos/flight16-double-catch.mp4')
-  assert.deepEqual([manifest.width,manifest.height,manifest.fps,manifest.frames,manifest.duration],
-    [1080,1920,fps,frames,duration])
-  assert.deepEqual(manifest.audio,{codec:'aac',rate:sampleRate,channels:2,type:'synthesized'})
-  let data: Buffer
-  try { data = await readFile(new URL(manifest.file,root)) }
-  catch (e) {
-    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e
-    context.skip('Only the render workstation retains the local MP4')
-    return
-  }
-  assert.equal(data.toString('ascii',4,8),'ftyp')
-  assert.equal(data.length,manifest.bytes)
-  assert.equal(digest(data),manifest.sha256)
 })

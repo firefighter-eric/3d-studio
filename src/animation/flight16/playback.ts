@@ -17,7 +17,7 @@ export type State = {
 export const initial: State = { frame: 0, layer: 'all', speed: 1, playing: false, sound: 'off' }
 
 // The rAF callback obtains time from the audio clock when the user has opted
-// into sound. It never advances the film by counting display refreshes.
+// into sound. It never advances the animation by counting display refreshes.
 export class Playback {
   private state = { ...initial }
   private animation = 0

@@ -2,19 +2,16 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from '../assets/gltf.ts'
+import { packGlb, usesLegacyDraco } from '../assets/meshopt.mjs'
 import { dedup, draco as dracoCompression, getBounds, prune, weld } from '@gltf-transform/functions'
-import draco from 'draco3dgltf'
 import sharp from 'sharp'
 import { TESLA, isTesla } from '../../src/tesla/products.ts'
+import { archiveIntermediate } from '../assets/archive.mjs'
 
 const mac = '/Applications/Blender.app/Contents/MacOS/Blender'
 const blender = process.env.BLENDER_PATH || (existsSync(mac) ? mac : 'blender')
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco.createDecoderModule(),
-  'draco3d.encoder': await draco.createEncoderModule(),
-})
+const io = await createModelIO({ encodeDraco: true })
 const master = process.argv.includes('--master')
 const requested = process.argv.slice(2).filter(arg => arg !== '--master')
 if (master && (requested.length !== 1 || requested[0] !== 'tesla-model-3')) {
@@ -42,10 +39,11 @@ for (const spec of TESLA) {
   // Spend more time on connectivity compression for the million-triangle
   // sedan. Retain the same position and normal precision as the other cars.
   const speed = id === 'tesla-model-3' ? 3 : 5
-  await doc.transform(weld(), dedup(), prune(), dracoCompression({
+  await doc.transform(weld(), dedup(), prune())
+  if (usesLegacyDraco('tesla/' + id)) await doc.transform(dracoCompression({
     quantizePosition: 16, quantizeNormal: 12, encodeSpeed: speed, decodeSpeed: speed,
   }))
-  const bytes = await io.writeBinary(doc)
+  const bytes = await packGlb(await io.writeBinary(doc))
   await writeFile(target + '.glb', bytes)
   const root = (await io.readBinary(bytes)).getRoot()
   const { min, max } = getBounds(root.listScenes()[0])
@@ -60,4 +58,9 @@ for (const spec of TESLA) {
     '--azimuth', '50', '--elevation', '12', '--exposure', '.55', '--samples', '24')
   await sharp(base + '.png').resize(900, 600).webp({ quality: 96 }).toFile(target + '.webp')
 }
-if (!master) await writeFile(path, JSON.stringify(manifest, null, 2) + '\n')
+if (!master) {
+  await writeFile(path, JSON.stringify(manifest, null, 2) + '\n')
+  for (const { id } of TESLA) {
+    if (!requested.length || requested.includes(id)) await archiveIntermediate(`output/tesla/${id}.glb`)
+  }
+}

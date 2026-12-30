@@ -118,8 +118,8 @@ export default function Flight16({ back }: { back: () => void }) {
       data-time={(frame / fps).toFixed(3)} data-playing={playing} data-layer={layer}>
       <div ref={shell} className="f16-player" data-expanded={expanded}>
         <div className="f16-gate">
-          <img className="f16-poster" alt="多重曝光构图下的星舰升空与两级回收" src="/videos/flight16/poster.webp" />
-          <canvas key={attempt} ref={canvas} aria-label="第 16 飞双回收三维短片" role="img"
+          <img className="f16-poster" alt="多重曝光构图下的星舰升空与两级回收" src="/animations/flight16/poster.webp" />
+          <canvas key={attempt} ref={canvas} aria-label="第 16 飞双回收三维动画" role="img"
             style={{ visibility: ready ? 'visible' : 'hidden' }} onClick={() => player.current?.toggle()} />
           {!ready && <div className="f16-message" role="status">
             {status === 'loading' ? '正在载入飞行镜头…' : <>未能载入三维画面，请检查网络和 WebGL 2 支持。
@@ -128,7 +128,7 @@ export default function Flight16({ back }: { back: () => void }) {
         </div>
         <div className="f16-controls">
           <input className="f16-scrub" type="range" min={0} max={frames - 1} step={1} value={frame}
-            disabled={!ready} aria-label="短片进度" aria-valuetext={`第 ${frame + 1} 帧，共 ${frames} 帧`}
+            disabled={!ready} aria-label="动画进度" aria-valuetext={`第 ${frame + 1} 帧，共 ${frames} 帧`}
             style={{ '--progress': `${frame / (frames - 1) * 100}%` } as CSSProperties}
             onPointerDown={() => { scrubbing.current = playing; player.current?.pause() }}
             onChange={e => player.current?.seek(e.target.valueAsNumber)}

@@ -3,31 +3,33 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dedup, draco, prune, weld } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import { catalogue, directory, digest, inspect, io } from './verify.mjs'
+import { archiveIntermediate, readIntermediate } from '../assets/archive.mjs'
+import { packGlb, usesLegacyDraco } from '../assets/meshopt.mjs'
 
 const [, , id, mode] = process.argv
 if (!/^[a-z0-9-]+$/.test(id ?? '')) throw Error('Missing model id')
 const out = 'output/architecture/' + id
-const source = JSON.parse(await readFile('scripts/architecture/' + id + '.json', 'utf8'))
+const figure = id === 'scale-figure'
+const source = figure ? {} : JSON.parse(await readFile('scripts/architecture/' + id + '.json', 'utf8'))
 const path = directory + '/' + id
 await mkdir(directory, { recursive: true })
 await mkdir('src/architecture', { recursive: true })
 
 if (mode === 'prepare') {
-  let bytes = await readFile(out + '/' + id + '.glb')
-  if (source.draco || bytes.length > 10 * 1024 ** 2) {
+  let bytes = await readIntermediate(out + '/' + id + '.glb')
+  if (usesLegacyDraco('architecture/' + id) && source.draco !== false) {
     const doc = await io.readBinary(bytes)
     await doc.transform(weld(), dedup(), prune({ keepLeaves: true }))
-    if (source.draco || (await io.writeBinary(doc)).length > 10 * 1024 ** 2) {
-      await doc.transform(draco({
-        quantizePosition: 20, quantizeNormal: 14, quantizeTexcoord: source.texcoordBits ?? 12,
-        encodeSpeed: source.dense ? 3 : 7, decodeSpeed: source.dense ? 4 : 8,
-      }))
-    }
+    await doc.transform(draco({
+      quantizePosition: 20, quantizeNormal: 14, quantizeTexcoord: source.texcoordBits ?? 12,
+      encodeSpeed: source.dense ? 3 : 7, decodeSpeed: source.dense ? 4 : 8,
+    }))
     bytes = await io.writeBinary(doc)
   }
-  await writeFile(path + '.glb', bytes)
-  console.log(await inspect(id, source))
-} else if (mode === 'publish') {
+  await writeFile(path + '.glb', await packGlb(bytes))
+  if (figure) await archiveIntermediate(out + '/' + id + '.glb')
+  else console.log(await inspect(id, source))
+} else if (mode === 'publish' && !figure) {
   const record = await inspect(id, source)
   const preview = await sharp(out + '/hero.png').trim({ threshold: 5 })
     .resize(840, 576, { fit: 'contain', background: '#fff0' }).webp({ quality: 93, alphaQuality: 96 }).toBuffer()
@@ -42,4 +44,5 @@ if (mode === 'prepare') {
     '', 'export const studies = {', ...entries.map((key,i) => "  '" + key + "': s" + i + ","), '}', '',
   ].join('\n'))
   console.log(published[id])
+  await archiveIntermediate(out + '/' + id + '.glb')
 } else throw Error('Choose prepare before inspection, then publish after rendering hero.png')

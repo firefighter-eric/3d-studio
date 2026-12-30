@@ -1,14 +1,9 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import draco from 'draco3dgltf'
+import { createModelIO } from '../assets/gltf.ts'
 
-export const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco.createDecoderModule(),
-  'draco3d.encoder': await draco.createEncoderModule(),
-})
+export const io = await createModelIO({ encodeDraco: true })
 export const digest = data => createHash('sha256').update(data).digest('hex')
 export const directory = 'public/models/architecture'
 export const catalogue = 'src/architecture/published.json'

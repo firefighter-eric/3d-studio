@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'meshoptimizer'
 import { Matrix3, Matrix4, Vector3 } from 'three'
 import { applyInspectionPose } from '../../src/spacecraft/assemblies.ts'
 
@@ -11,7 +12,8 @@ const { placements } = JSON.parse(readFileSync('src/spacecraft/flight16-layout.j
 const whiteStage = 'super-heavy-b23', darkStage = 'starship-s43'
 const model = async (id, pose, location) => {
   const b = readFileSync('public/models/' + id + '.glb')
-  const { scene } = await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), '')
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+    .parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), '')
   if (pose) applyInspectionPose(scene, id)
   if (id === 'starbase-ship-qd' && pose) {
     // Mid-swing, seen nearly end-on in the fixed camera.

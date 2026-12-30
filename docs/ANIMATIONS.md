@@ -1,4 +1,4 @@
-# 动画与视频制作
+# 实时模型动画
 
 [文档总览](README.md) · [模型制作](ASSETS.md) · [使用指南](USER_GUIDE.md) · [测试指南](TESTING.md)
 
@@ -8,7 +8,7 @@
 
 [打开 30 秒竖屏演示](https://3d-studio-hazel.vercel.app/#animations/starship-flight-16) · [Andrew McCarthy 原作](https://x.com/AJamesMcCarthy/status/2136474020480794878) · [X 参考片段](https://x.com/elonmusk/status/2136486906045030598) · [SpaceX 任务记录](https://www.spacex.com/launches/starship-flight-16/) · [模型与镜头记录](modeling/STARSHIP_FLIGHT_16.md)
 
-从海岸固定机位看三条航迹。中间是叠装箭升空，右边是 B23 返场，左边是 S43 横向下降、翻身点火和归塔。多重曝光叠放了不同时间的动作。每条航迹上的多个影像属于同一次飞行。参考作品用于判读构图与节奏，导出过程完全使用本项目模型、程序效果和合成音轨。
+从海岸固定机位看三条航迹。中间是叠装箭升空，右边是 B23 返场，左边是 S43 横向下降、翻身点火和归塔。多重曝光叠放了不同时间的动作。每条航迹上的多个影像属于同一次飞行。参考作品用于判读构图与节奏，动画使用本项目模型、程序效果和合成音轨。
 
 直接打开 `/#animations/starship-flight-16`。默认静音循环，开启减少动态效果偏好时停在首帧。选「升空」「一级回收」「二级回收」单独看一条航迹，选「全部航迹」恢复合成。时间线上可暂停、拖动、回到起点，也可用 0.25×、0.5× 慢放。空格播放或暂停，方向键逐帧，Shift 加方向键跳一秒，Home 回到起点。原生控件保留自身按键。离开标签页自动暂停。
 
@@ -17,25 +17,18 @@
 - [tracks.json](../src/animation/flight16/tracks.json) 记录 540 × 960 参考画幅，左上角为原点。每行依次是曝光间隔数、箭顶的 X 与 Y、投影长度、偏角（度）、尾焰长度、焰宽和可见度。三条轨迹按参考画面人工配准，采用保形三次插值。高度、角度及曝光为镜头近似。
 - 30 fps 下，首个对齐点位于从零起第 7 帧。同一路径上相邻位置相隔 90 帧。塔架持续固定，烟尘在 900 帧内演化并回到初始状态。坐标与发射、返回两种姿态来自 [第 16 飞装配基准](../src/spacecraft/flight16-layout.json) 和模型库的具名节点。
 - [实时播放器](../src/animation/flight16/) 从四份远景网格按曝光时间绘制实例。叠装箭、两个返航级段和 2 号塔组采用深度测试。每条尾焰在对应喷口的局部坐标里计算。前景由海岸模型在 Cycles 中渲染，体积云每五帧采样一次，用相邻样本插值。软件按需解码云层，GPU 仅保留开场和相邻的纹理页。
-- [离线导出](../scripts/flight16/) 使用完整模型与四倍多重采样，逐帧计算三维密度、透光和散射。网页与离线导出共用姿态曲线、金属光照、喷焰、雾层和 48 kHz 音效。远景简化、实时采样率、抗锯齿与压缩使两版有少量细节差异。烟尘、火焰、地面和反射均为视觉近似。
+- 烟尘、火焰、地面和反射均为视觉近似。48 kHz 音效由浏览器按时间线合成。保留可检查的完整 GLB 和已有固定远景网格，模型打包不改变这两套几何。
 
-### 本地重建
+### 重建网页资源
 
-在支持 Metal 的 macOS 上使用 Node 24、Xcode 命令行工具、Blender 5、FFmpeg 和 ffprobe。可通过 `BLENDER` 指定 Blender 可执行文件。普通网站构建用仓库内的已有资源，无需离线渲染工具。
+[资源生成器](../scripts/flight16/assets.mjs) 读取模型库中的六个模型，写入 [网页动画目录](../public/animations/flight16/)。交付物为四个远景网格、云层图集、海岸贴图、静态封面与[校验清单](../public/animations/flight16/manifest.json)。轨迹和控制逻辑在浏览器执行，不录制或导出视频。
 
 ```sh
-npm run film:flight16 -- --preview
-npm run film:flight16 -- --web
+npm run animation:flight16
+npm run animation:flight16 -- --textures
 ```
 
-第一条命令只更新 720 × 1280 的预览。第二条会重建网页远景和大气资源，导出 `output/videos/flight16-double-catch.mp4`，完整解码后更新海报与[文件清单](../public/videos/flight16/manifest.json)。直接运行 `npm run film:flight16` 复用已有的网页远景与云层，适合只调整音轨。模型、云层或机位变化时须使用 `--web`。重新渲染可能受 GPU 驱动与编码器版本影响。
-
-| 文件 | 交付范围 |
-| --- | --- |
-| `output/videos/flight16-double-catch.mp4` | 本地，1080 × 1920，H.264，30 fps，900 帧，AAC 双声道 |
-| `output/videos/flight16-double-catch-preview.mp4` | 本地，720 × 1280，30 fps，900 帧 |
-| `public/videos/flight16/` | 远景网格、云层和海岸纹理、海报与校验清单 |
-| `output/spacecraft/flight16/` | 本地参考、构图核对和渲染中间文件，不参加构建 |
+第一条命令以 Node 24 重建远景网格，并核对和复用现有贴图。只改变 GLB 的无损封装时使用这条命令，检查网格与贴图的 SHA-256 保持不变。若修改了机位、外观、云层或影响封面的姿态，使用第二条命令同时重算贴图和一张静态封面。它需要支持 Metal 的 macOS、Xcode 命令行工具和 Blender 5，可用 `BLENDER` 指定路径。临时网格与像素缓冲只在生成期间存在。普通网站构建直接使用仓库内的资源。
 
 ## 两部可切换镜头的动画
 
@@ -47,8 +40,8 @@ npm run film:flight16 -- --web
 | 时间线 | T−10 秒至 T+425 秒，跨度 435 秒 | 剪辑时间 0–56 秒 |
 | 播放速度 | 导演节奏、1×、4×、8× | 0.5×、1×、2× |
 | 镜头 | 导演、自由跟随、塔架、特写 | 导演、双芯全景、LZ-1 / LZ-2 特写 |
-| 成片文件 | 目前只有实时播放器 | 可在本地导出 1080p MP4；网站交付实时动画、海报和清单 |
-| 音频 | 无音轨 | 实时演示与 MP4 均无音轨 |
+| 绘制方式 | 具名级段与塔架实时装配 | 三个芯级、海岸与着陆区实时绘制 |
+| 音频 | 无音轨 | 无音轨 |
 
 上表两部演示共用空格播放 / 暂停、左右方向键跳转 5 秒、Home 回到起点、阶段列表和时间滑块。原生控件获得焦点时保留自己的键盘行为。后台暂停，结束后可重新开始；浏览器不支持全屏时继续在原窗口操作。
 
@@ -62,7 +55,7 @@ npm run film:flight16 -- --web
 
 ## 猎鹰重型：双芯归来
 
-构图参考已记录的 [SpaceX《Falcon Heavy & Starman》01:22 双芯着陆镜头](https://www.youtube.com/watch?v=A0FZIwabctw&t=82s)，结构参考 [Falcon Heavy 产品说明](https://www.spacex.com/vehicles/falcon-heavy/) 和 [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf)。视频画面完全由项目自己的模型、场地、镜头和特效渲染，不包含原片画面或音乐。
+构图参考已记录的 [SpaceX《Falcon Heavy & Starman》01:22 双芯着陆镜头](https://www.youtube.com/watch?v=A0FZIwabctw&t=82s)，结构参考 [Falcon Heavy 产品说明](https://www.spacex.com/vehicles/falcon-heavy/) 和 [Falcon 用户指南](https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf)。网页用项目内的三维场景、镜头和特效实时绘制。
 
 使用现有 Block 5 风格建模，不是 2018 年某两枚飞行器的精确复制。中央芯级带上面级继续上升，回收镜头只跟随侧芯。LZ-1 / LZ-2 的地形、间距、设施、轨迹与烟尘都是视觉近似。
 
@@ -86,36 +79,13 @@ npm run film:flight16 -- --web
 | --- | --- |
 | [mission.ts](../src/animation/falcon-heavy/mission.ts) | 阶段、轨迹、部件采样、播放器、镜头计算 |
 | [world.ts](../src/animation/falcon-heavy/world.ts) | 复用 GLB、场地、平台、腿与支柱、发动机、尾焰和烟尘 |
-| [Canvas.tsx](../src/animation/falcon-heavy/Canvas.tsx) | R3F 场景接入、逐帧更新、开发模式的视频导出接口 |
+| [Canvas.tsx](../src/animation/falcon-heavy/Canvas.tsx) | R3F 场景接入与逐帧更新 |
 | [Workspace.tsx](../src/animation/falcon-heavy/Workspace.tsx) | 实时播放控件、状态、镜头与参考 |
-| [render-falcon-heavy-film.mjs](../scripts/render-falcon-heavy-film.mjs) | 确定性逐帧取图、ffmpeg 编码、海报与清单 |
+| [poster.jpg](../public/animations/falcon-heavy/poster.jpg) | 动画库静态封面 |
 | [mission.test.ts](../src/animation/falcon-heavy/mission.test.ts) | 姿态、触地、播放控制与镜头取景回归 |
-| [film.test.ts](../src/animation/falcon-heavy/film.test.ts) | 视频、模型、直接渲染源与海报的一致性 |
+| [assets.test.ts](../src/animation/assets.test.ts) | 验证动画入口、静态封面和网站资源类型 |
 
-### 重新渲染 MP4
-
-先按 [开发指南](DEVELOPMENT.md) 准备 Chrome 与 ffmpeg。只改镜头 / 轨迹时无需重新导出模型；修改了航天几何才先重建对应 GLB。
-
-```sh
-npm run models:spacecraft -- falcon-heavy
-npm run film:falcon-heavy
-```
-
-在本机已登录的 Google Chrome 中打开终端显示的本地地址，点击「开始渲染」，输出完成前保留此页。脚本通过仅绑定回环地址的 Vite 启动页访问开发服务 `/?render=falcon-heavy#animations/falcon-heavy-recovery`，等待模型与字体就绪，按 `frame / 30` 采样 1,680 帧，将 PNG 流交给 ffmpeg，以 H.264 / yuv420p 编码并启用 faststart。视频先写临时 `.partial.mp4`，编码结束后替换最终文件。该接口受 `import.meta.env.DEV` 限制，不在生产网页开放。
-
-MP4 输出到本地 `output/videos/`；海报与制作清单保留在 [public/videos](../public/videos)：
-
-| 文件 | 内容 |
-| --- | --- |
-| `output/videos/falcon-heavy-dual-landing.mp4` | 本地导出；1920 × 1080，30 fps，56 秒，无音轨；Git 与部署忽略 |
-| [falcon-heavy-dual-landing.jpg](../public/videos/falcon-heavy-dual-landing.jpg) | 45.2 秒画面，去除字幕的海报 |
-| [falcon-heavy-dual-landing.json](../public/videos/falcon-heavy-dual-landing.json) | 本地成片路径、`local-only` 分发标记、时长、分辨率、帧数、来源、字节数及视频 / 模型 / 渲染源指纹 |
-
-渲染工具独占本地端口 5194，编码器可通过 `FFMPEG_PATH` 指定。录制前后会核对模型与渲染源码指纹。
-
-MP4 与临时 `.partial.mp4` 都保存在 `output/videos/`，不会复制到 `dist/`。`.gitignore` 和 `.vercelignore` 同时忽略 `output/` 与 `*.mp4`；网页不显示 MP4 播放或下载入口。清单记录的 `file` 是仓库根目录下的本地路径，不是网站 URL。
-
-视频测试直接追踪 `mission.ts`、`world.ts`、`Canvas.tsx` 的拼接指纹与模型指纹，不穷尽共享依赖、字体、Three.js 版本或 GPU 驱动差异。相关依赖、材质或字体变化时仍需判断是否重渲染并看画面；“确定性采样”不承诺跨 GPU 得到逐字节相同的视频。元数据测试也不等于视频完整解码和浏览器播放已通过，二者需按 [测试指南](TESTING.md) 另验。
+修改模型后运行 `npm run models:spacecraft -- falcon-heavy`，在动画页验证两枚侧芯的独立运动与接地。轨迹和镜头修改在浏览器直接生效。封面需要更新时，取同一模型在 45.2 秒附近的无界面静帧。
 
 ## 星舰：发射与回收
 
@@ -153,4 +123,4 @@ MP4 与临时 `.partial.mp4` 都保存在 `output/videos/`，不会复制到 `di
 
 先运行相关采样 / 资产测试，再在真实浏览器检查起始、中段、分离、进近、结束和反向跳转。双芯需要检验第一枚已着陆而第二枚未着陆的短暂状态，最终两枚腿脚都落在平台；塔架捕获需检验支点与承托面接触、发动机关机及上面级独立飞行。切换全部镜头，覆盖桌面和窄屏，不只看一张结尾截图。
 
-本地导出的 MP4 另需确认完整解码、实际可播放、画面正确且指纹与清单一致。网站只验证实时三维播放、海报与模型下载，并确认没有 MP4 请求或失效下载入口。
+在本机已登录的 Chrome 验证动画封面、实时画面和模型下载，确认三维内容可交互且没有视频请求。

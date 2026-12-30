@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createHash } from 'node:crypto'
-import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS, type InstancedMesh } from '@gltf-transform/extensions'
+import { createModelIO } from '../../scripts/assets/gltf'
+import type { InstancedMesh } from '@gltf-transform/extensions'
 import { getBounds, uninstance } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import { PerspectiveCamera, Vector3 } from 'three'
@@ -14,8 +13,7 @@ import { products, modelPath } from './products'
 import { firDetails, firViews, frameFir, frameProduct, productViews, type FirView, type ProductView } from './views'
 import manifest from './manifest.json'
 
-const decoder = await createRequire(import.meta.url)('draco3dgltf').createDecoderModule()
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'draco3d.decoder': decoder})
+const io = await createModelIO()
 const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
 
 test('each exhibit has a unique delivery, searchable card and grounded scene instance', () => {

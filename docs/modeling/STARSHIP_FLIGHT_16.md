@@ -2,9 +2,9 @@
 
 任务以 [SpaceX 第 16 飞记录](https://www.spacex.com/launches/starship-flight-16/) 和 [SpaceX 完整直播回放](https://x.com/i/broadcasts/2YRrVkRznZoApm) 为准。2026 年 12 月 21 日至 22 日，B23 和 S43 先后由星基地 2 号塔回收。一级返回后，二级继续入轨并释放 24 颗星链 V3。两个回收动作相隔约 22 小时。
 
-[Andrew McCarthy 的固定机位合成](https://x.com/AJamesMcCarthy/status/2136474020480794878) 和 [用户指定的转发片段](https://x.com/elonmusk/status/2136486906045030598) 是竖屏短片的构图参考。多重曝光把不同时间的三个动作放在同一画面。取景时保留中央的发射、左边的飞船返回和右边的助推器返回。原片、直播帧和参考照片仅供本地比对，不随项目分发。
+[Andrew McCarthy 的固定机位合成](https://x.com/AJamesMcCarthy/status/2136474020480794878) 和 [用户指定的转发片段](https://x.com/elonmusk/status/2136486906045030598) 是竖屏动画的构图参考。多重曝光把不同时间的三个动作放在同一画面。取景时保留中央的发射、左边的飞船返回和右边的助推器返回。原片、直播帧和参考照片仅供本地比对，不随项目分发。
 
-[播放 30 秒竖屏短片](https://3d-studio-hazel.vercel.app/#animations/starship-flight-16) · [导出与画幅说明](../ANIMATIONS.md)。海岸镜头复用 B23、S43、2 号塔、捕获臂、飞船快断臂与近景围栏。远处的发射台底部被地平线和烟尘遮挡，完整直播中的航拍、在轨与过场按下表另行核对。
+[播放 30 秒竖屏动画](https://3d-studio-hazel.vercel.app/#animations/starship-flight-16) · [远景与画幅说明](../ANIMATIONS.md)。海岸镜头复用 B23、S43、2 号塔、捕获臂、飞船快断臂与近景围栏。远处的发射台底部被地平线和烟尘遮挡，完整直播中的航拍、在轨与过场按下表另行核对。
 
 ## 逐镜核对范围
 

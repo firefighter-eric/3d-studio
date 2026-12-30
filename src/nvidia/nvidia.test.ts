@@ -3,17 +3,13 @@ import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import { test } from 'node:test'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from '../../scripts/assets/gltf'
 import { getBounds } from '@gltf-transform/functions'
 import { NVIDIA_PRODUCTS, GEFORCE_PRODUCTS, nvidiaModelInfo, nvidiaModelUrl, isNvidiaProductId } from './specs'
 import { assetById, createInstances } from '../data/catalog'
 
-const require = createRequire(import.meta.url)
-const draco = require('draco3dgltf') as { createDecoderModule: () => Promise<unknown> }
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco.createDecoderModule() })
+const io = await createModelIO()
 
 test('NVIDIA products resolve through the shared catalog and scene placement contract', () => {
   assert.equal(new Set(NVIDIA_PRODUCTS.map(p => p.id)).size, NVIDIA_PRODUCTS.length)

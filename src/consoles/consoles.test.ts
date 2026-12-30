@@ -2,18 +2,14 @@ import { Float32BufferAttribute, BufferGeometry, Mesh, Raycaster, Vector3 } from
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import { test } from 'node:test'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from '../../scripts/assets/gltf'
 import { getBounds } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import { CONSOLE_PRODUCTS, consoleModelInfo, consoleModelUrl, consolePreviewUrl, isConsoleProductId } from './specs'
 import { assetById, createInstances } from '../data/catalog'
 
-const require = createRequire(import.meta.url)
-const draco = require('draco3dgltf') as { createDecoderModule: () => Promise<unknown> }
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco.createDecoderModule() })
+const io = await createModelIO()
 
 test('Xbox and PlayStation models have unique products and fit the shared scene contract', () => {
   assert.equal(new Set(CONSOLE_PRODUCTS.map(p => p.id)).size, 4)
@@ -96,7 +92,7 @@ for (const { id, name, dimensions } of CONSOLE_PRODUCTS.filter(p => p.brand === 
   }
 })
 
-function probeGeometry(doc: Awaited<ReturnType<NodeIO['read']>>, axis: 'front' | 'left' | 'top' = 'front') {
+function probeGeometry(doc: Awaited<ReturnType<typeof io.read>>, axis: 'front' | 'left' | 'top' = 'front') {
   const nodes = doc.getRoot().listNodes()
   // Probe the actual delivered geometry, including any chassis in front of the sockets.
   const meshes = nodes.flatMap(node => (node.getMesh()?.listPrimitives() ?? []).map(primitive => {

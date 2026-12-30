@@ -2,17 +2,14 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from './assets/gltf.ts'
+import { packGlb, usesLegacyDraco } from './assets/meshopt.mjs'
 import { dedup, draco, getBounds, prune, weld } from '@gltf-transform/functions'
-import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import { NVIDIA_PRODUCTS, isNvidiaProductId } from '../src/nvidia/products.ts'
+import { archiveIntermediate } from './assets/archive.mjs'
 
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco3d.createDecoderModule(),
-  'draco3d.encoder': await draco3d.createEncoderModule(),
-})
+const io = await createModelIO({ encodeDraco: true })
 const requested = process.argv.slice(2)
 for (const id of requested) if (!isNvidiaProductId(id)) throw new Error(`Unknown NVIDIA product: ${id}`)
 const products = NVIDIA_PRODUCTS.filter(product => !requested.length || requested.includes(product.id))
@@ -41,14 +38,14 @@ for (const product of products) {
   const document = await source(product)
   document.getRoot().getAsset().copyright = '3D Studio exterior reconstruction. NVIDIA product designs and trademarks belong to NVIDIA. Not an official NVIDIA CAD asset.'
   document.getRoot().listScenes()[0].setName(product.name)
-  // Embedded textures and Draco geometry; the runtime decoder ships locally.
-  await document.transform(weld(), dedup(), prune({ keepLeaves: true, keepAttributes: true }), draco({ quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14 }))
+  await document.transform(weld(), dedup(), prune({ keepLeaves: true, keepAttributes: true }))
+  if (usesLegacyDraco('nvidia/' + product.id)) await document.transform(draco({ quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14 }))
   const scene = document.getRoot().listScenes()[0], bounds = getBounds(scene)
   let triangles = 0, meshes = 0
   for (const node of document.getRoot().listNodes()) for (const primitive of node.getMesh()?.listPrimitives() || []) {
     triangles += (primitive.getIndices()?.getCount() || primitive.getAttribute('POSITION')!.getCount()) / 3; meshes++
   }
-  const output = await io.writeBinary(document)
+  const output = await packGlb(await io.writeBinary(document))
   await writeFile(`public/models/nvidia/${product.id}.glb`, output)
   manifest[product.id] = {
     bytes: output.length, triangles, meshes, materials: document.getRoot().listMaterials().length,
@@ -60,3 +57,4 @@ for (const product of products) {
   console.log(`${product.name}: ${(output.length / 1048576).toFixed(2)} MB, ${Math.round(triangles)} triangles, ${meshes} meshes`)
 }
 await writeFile('src/nvidia/manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+for (const { id } of products) await archiveIntermediate(`output/nvidia/${id}.glb`)

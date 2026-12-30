@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, DataTexture, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'meshoptimizer'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
 import manifest from './manifest.json'
@@ -89,7 +90,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   assert.ok(bytes.length < 12 * 1024 * 1024, 'Avoid accidental unbounded asset growth')
   const json = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
-  const loader = new GLTFLoader()
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   const coatings: Record<string, Record<string, number[]>> = {
     'flight16-webcast-studio': { 'mcc-simulation': [2304, 1296], 'webcast-legends': [2048, 768] },
     'starbase-raptor-gallery': {
@@ -2655,7 +2656,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const up = new Vector3(0, 1, 0)
     const down = new Vector3(0, -1, 0)
     const article = await readFile(new URL('../../public/models/super-heavy-b23.glb', import.meta.url))
-    const { scene: booster } = await new GLTFLoader().parseAsync(
+    const { scene: booster } = await loader.parseAsync(
       article.buffer.slice(article.byteOffset, article.byteOffset + article.byteLength) as ArrayBuffer, '')
     booster.position.y = offset
     booster.updateMatrixWorld(true)

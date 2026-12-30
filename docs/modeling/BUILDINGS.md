@@ -8,8 +8,8 @@
 
 - 原始编辑参数在 `scripts/architecture/<id>.py`。同名 JSON 记录来源、估算范围、检查维度、楼前站位和相机。坐标为 X 向右、−Y 正面、Z 向上。导出的 glTF 采用 Y 向上。层级中的 `part` 字段保留构件名称。
 - 运行 `node scripts/architecture/prepare.mjs <id>`，若命令列出了 `MCP` 文件，在同一 Blender 会话按列出的顺序逐个执行，最后一个部件负责导出。否则用 Blender MCP 执行 `output/architecture/<id>/<id>.py`。两种流程都在独立场景中生成米制 GLB，导出后切回原场景并保留新场景。建议先用 `node scripts/architecture/prepare.mjs <id> archive` 在独立后台进程保存同源的 `.blend`，便于分开编辑和复核。可用 `BLENDER_PATH` 指定本机 Blender 路径。
-- 运行 `node scripts/architecture/package.mjs <id> prepare`，再用 `blender -b --factory-startup --python-exit-code 1 -P scripts/architecture/review.py -- <id>` 检查发布文件的灰模、反射与各机位细部。在同名 JSON 里设置 `"draco": true` 可让尺寸较小、重复构件较多的建筑也启用几何压缩。参考照片留在本地校核目录，未嵌入模型或发布资源。
-- 确认后运行 `node scripts/architecture/package.mjs <id> publish`，从模型渲染图生成 WebP，更新 [文件校验清单](../../src/architecture/published.json)。`npm test` 验证层级、锚点、每个实例的世界坐标、三角面数与图像校验值。另用浏览器检查机位、真实比例与楼前视角。开发版在 `/?stats=1#models/<id>` 启用自动旋转后显示实时绘制次数和帧率。
+- 运行 `node scripts/architecture/package.mjs <id> prepare`，再用 `blender -b --factory-startup --python-exit-code 1 -P scripts/architecture/review.py -- <id>` 检查发布文件的灰模、反射与各机位细部。保留既有 Draco 交付设置。其他网格采用可逆 Meshopt 打包。参考照片留在本地校核目录，未嵌入模型或发布资源。
+- 确认后运行 `node scripts/architecture/package.mjs <id> publish`，从模型渲染图生成 WebP，归档本地中间 GLB 并更新 [文件校验清单](../../src/architecture/published.json)。`npm test` 验证层级、锚点、每个实例的世界坐标、三角面数与图像校验值。另用浏览器检查机位、真实比例与楼前视角。开发版在 `/?stats=1#models/<id>` 启用自动旋转后显示实时绘制次数和帧率。
 - [楼前位置](../../src/scale/layout.ts)按各建筑的局部坐标选取，人物和镜头相对地面分别高 1.75 米和 1.62 米。打开多个模型时按统一尺度重新排列。发射基地继续采用适配展台的缩放。
 
 ## 逐件记录
@@ -18,7 +18,7 @@
 
 ### 01 · [Apple Park](https://3d-studio-hazel.vercel.app/#models/apple-park)
 
-469.748 × 22.86 × 469.748 米 · 5,351,648 个三角面 · 8.31 MiB · [参数与参考](../../scripts/architecture/apple-park.json) · [可编辑建模脚本](../../scripts/architecture/apple-park.py)
+469.748 × 22.86 × 469.748 米 · 5,351,648 个三角面 · 4.99 MiB · [参数与参考](../../scripts/architecture/apple-park.json) · [可编辑建模脚本](../../scripts/architecture/apple-park.py)
 
 报审图的外墙与内墙半径分别为 231.826 和 177.063 米。层高 4.115 米，屋面中央顶标高取 22.86 米。沿环楼校对 104 段结构节距、四道遮阳檐、双坡光伏区和中央采光带。餐厅两扇滑门分别按供应商公布的 28 × 16 米制作。匹配 2022 年东侧航拍的屋顶前后缘和餐厅位置，调整果园行向、树冠、天窗与面板接缝。
 
