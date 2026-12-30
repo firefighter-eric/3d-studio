@@ -199,5 +199,27 @@
     "sourceBytes": 37930464,
     "sourceSHA256": "9431981208b1cc576728d27b48473a5a9312f7114d45e2775af4c37a92fd22b5",
     "previewSHA256": "cb7e304e66564c6d14c658eec3525d0cf5b8bc0d0113fb5fb5b42ea0c2d5d518"
+  },
+  "airbus-a350-1000": {
+    "size": [
+      64.7502,
+      17.26,
+      73.78
+    ],
+    "triangles": 4086961,
+    "instances": 311,
+    "meshes": 252,
+    "bytes": 36669972,
+    "sha256": "8da85206f01153076f43f6e6b03203ff7f7d2ed048fa2f487d6e1c64fbfb4d69",
+    "motions": {
+      "aileron": 4,
+      "flap": 6,
+      "rudder": 1,
+      "elevator": 2,
+      "fan": 2
+    },
+    "sourceBytes": 64519472,
+    "sourceSHA256": "907886cf0fa87377594df8bdc2909f457cddce3c0dd0e5cd6bbe9ea5503c8d86",
+    "previewSHA256": "b5c1b3af82e58abc7f4f15c5c69c42c755bc07043e14ef888addfa26fc1a2a0d"
   }
 }
