@@ -1,7 +1,7 @@
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { StudyCanvas, type StudyControls } from '../components/StudyCanvas'
 import { Aircraft } from './Aircraft'
-import { airAsset, aircraftPath, airframe, type AircraftId } from './specs'
+import { airAsset, aircraftPath, airframe, motionLabel, type AircraftId } from './specs'
 import type { Playback } from './motion'
 import './aviation.css'
 
@@ -27,11 +27,6 @@ export function MotionControls({ playback, set }: { playback: Playback; set: (st
   </div>
 }
 
-const actions: Record<string,string> = {
-  fan:'风扇', propeller:'螺旋桨', rotor:'旋翼', sweep:'机翼后掠', tilt:'短舱倾转', canopy:'座舱盖',
-  flap:'襟翼', brake:'减速板', gear:'起落架', rudder:'方向舵', hatch:'舱门', elevator:'升降舵',
-  aileron:'副翼', nozzle:'喷口', visor:'风挡罩', nose:'机头', lift:'升力系统',
-}
 export function AircraftDetails({ id }: { id: AircraftId }) {
   const spec = airframe(id), asset = airAsset(id)
   const [width, height, length] = asset.size
@@ -40,7 +35,7 @@ export function AircraftDetails({ id }: { id: AircraftId }) {
       <div><dt>制造商</dt><dd>{spec.maker}</dd></div>
       <div><dt>类型</dt><dd>{spec.category}</dd></div>
       <div><dt>长 × 宽 × 高</dt><dd>{[length,width,height].map(m=>Number(m.toFixed(3))).join(' × ')} m</dd></div>
-      <div><dt>活动部件</dt><dd>{Object.keys(asset.motions).map(key => actions[key] ?? key).join('、')}</dd></div>
+      <div><dt>活动部件</dt><dd>{Object.keys(asset.motions).map(key => motionLabel(id, key) ?? key).join('、')}</dd></div>
       <div><dt>模型文件</dt><dd>GLB · {(asset.bytes / 1048576).toFixed(2)} MiB · 米制</dd></div>
     </dl>
     <p className="sidebar-footnote">{spec.limits}</p>

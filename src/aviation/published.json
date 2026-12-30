@@ -289,5 +289,29 @@
     "sourceBytes": 47992936,
     "sourceSHA256": "e9c8efb802fb47145aaaa171d05bd651a271ced5b1cf0e3100360ec83ab22e42",
     "previewSHA256": "6f59eae11d1e262124deeca2133cd6fc0af8df7f63c6ddda86a2fc9cb84168c4"
+  },
+  "sukhoi-su-57": {
+    "size": [
+      14,
+      4.5,
+      19.7
+    ],
+    "triangles": 1849840,
+    "instances": 83,
+    "meshes": 79,
+    "bytes": 31244152,
+    "sha256": "f9708e0050d80f79c3137ceb6f6914d05915ea995140fbc5b70ea97556cc1ac5",
+    "motions": {
+      "aileron": 2,
+      "leadingEdge": 4,
+      "canopy": 1,
+      "nozzle": 2,
+      "flap": 2,
+      "elevator": 2,
+      "rudder": 2
+    },
+    "sourceBytes": 50447092,
+    "sourceSHA256": "e5720d5aaa48d621083bef70be74131f8a0b84a83ae3296424e967ed828969e5",
+    "previewSHA256": "df4f5cc4f31298801e2e837d1e431e366c09a1ea74c6fdd40a016a8475d1d838"
   }
 }
