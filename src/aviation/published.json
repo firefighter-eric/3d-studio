@@ -87,5 +87,27 @@
     "sourceBytes": 39454140,
     "sourceSHA256": "2e278cbed634f5fe9675a151f3f431fb7738fdc2b7be198c4bc509ab143caee6",
     "previewSHA256": "4a0997a8d2488eb7889329853402cbb273dc7a70e395e510ea8c3a4d2d55b12c"
+  },
+  "airbus-a380-800": {
+    "size": [
+      79.75,
+      24.17,
+      72.73
+    ],
+    "triangles": 4464166,
+    "instances": 516,
+    "meshes": 385,
+    "bytes": 34189008,
+    "sha256": "061ca0df6d5d15438d504b7e8d1c132669260efd5aa676f8805150a2b0bb411f",
+    "motions": {
+      "fan": 4,
+      "elevator": 4,
+      "rudder": 2,
+      "aileron": 6,
+      "flap": 6
+    },
+    "sourceBytes": 57217940,
+    "sourceSHA256": "e8df4f2d9149c582db1781b87014798926a1700c35833c70e6e4be48f8590441",
+    "previewSHA256": "4b519162b30602d4fe422d39b1bd7fff871f021732dcd47b8737c2ff2672668e"
   }
 }
