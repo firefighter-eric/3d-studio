@@ -265,5 +265,29 @@
     "sourceBytes": 47594504,
     "sourceSHA256": "1ca9ae10cf9b4e7aaf14565aca5ee4804e75b64dc2674158da193ef7b853d504",
     "previewSHA256": "d5e5d040f2cbc5c6ed12d200168009de7830ac6fab8787ea5ba435adb33134db"
+  },
+  "xian-y-20": {
+    "size": [
+      50,
+      15,
+      47
+    ],
+    "triangles": 2904807,
+    "instances": 177,
+    "meshes": 136,
+    "bytes": 28100076,
+    "sha256": "0a71c0b0e42c65226a163c340839ebc0a7daa80bce5689e0d1c2800fc96c1cea",
+    "motions": {
+      "fan": 4,
+      "elevator": 2,
+      "flap": 20,
+      "hatch": 4,
+      "brake": 12,
+      "rudder": 2,
+      "aileron": 2
+    },
+    "sourceBytes": 47992936,
+    "sourceSHA256": "e9c8efb802fb47145aaaa171d05bd651a271ced5b1cf0e3100360ec83ab22e42",
+    "previewSHA256": "6f59eae11d1e262124deeca2133cd6fc0af8df7f63c6ddda86a2fc9cb84168c4"
   }
 }
