@@ -30,3 +30,17 @@
 依据公开三面图与实机照片重建首架交付涂装。翼身过渡、玻璃曲率、机身字样及起落架附件按照片估形。驾驶舱与发动机仅表现外部可见结构，未重建客舱。活动部件用于观察机构位置和运动方向。
 
 [中国商飞 · C919 飞机机场规划手册](https://www.comac.cc/fujian/c919acap_cn.pdf#page=31) · [中国商飞 · C919 飞机三面图](https://www.comac.cc/cpyzr/jszl/jszl/) · [中国商飞 · 首架交付](https://m.comac.cc/cp/c919/202212/09/t20221209_7353393.shtml) · [赛峰 · LEAP-1C 发动机](https://www.safran-group.com/products-services/leap-1c-new-generation-engine-single-aisle-commercial-jets) · [维基共享资源 · B-919A 实机照片](https://commons.wikimedia.org/wiki/Category:B-919A_%28aircraft%29)
+
+## 洛克希德 SR-71A 黑鸟 · Lockheed SR-71A Blackbird
+
+32.7406 × 16.9418 × 5.6388 米 · 1,740,973 个三角面 · 24.98 MiB · 20 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/lockheed-sr-71a) · [参数与参考](../../scripts/aviation/lockheed-sr-71a.json) · [建模脚本](../../scripts/aviation/lockheed-sr-71a.py)
+
+美国空军国家博物馆收藏的 61-7976 号机。两条机身边条从尖鼻延伸到三角翼，机背红线围住波纹翼面。内倾的双垂尾上绘有虎头和红色编号 17976。
+
+按博物馆标注的 107 英尺 5 英寸机长、55 英尺 7 英寸翼展和 18 英尺 6 英寸高度换算。长度含机鼻探管，主轮组中心距约 5.09 米，前后轮轴距约 11.55 米。轮胎按停放受压状态塑形。
+
+依据公开三视图与馆藏照片重建外观。机身曲率、盖板分缝、钛合金蒙皮色差、座舱仪表和喷口深处按照片估形。双舱盖、双垂尾及四片升降副翼的活动范围仅用于展示。省略展台、展品旁单独陈列的发动机和临时撑杆。
+
+[美国空军国家博物馆 · SR-71A 机号与尺寸](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/198054/AFmuseum/lockheed-sr-71a/) · [美国国防部 · 展机左前侧](https://media.defense.gov/2020/Feb/25/2002254557/2000/2000/0/200225-F-IO108-016.JPG) · [美国国防部 · 串列双座舱与警示字样](https://media.defense.gov/2020/Feb/05/2002244431/2000/2000/0/200205-F-IO108-015.JPG) · [美国国防部 · 垂尾 17976 与虎头近照](https://media.defense.gov/2020/Feb/05/2002244430/2000/2000/0/200205-F-IO108-014.JPG) · [维基共享资源 · SR-71A 三视图](https://commons.wikimedia.org/wiki/File:Lockheed_SR-71A_3view.png) · [美国陆军工程兵团 · 起落架轮距与轴距](https://transportation.erdc.dren.mil/tsmcx/downloads/Military%20Aircraft%20Characteristics%20TSC%2013-2%20Dec%2013%20Rev%202.pdf#page=361) · [米其林 · 航空轮胎规格表，第 70 页](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Michelin+Tire+Databook-Master.PDF&ID=40416923#page=36) · [维基共享资源 · 短舱与翼面细节](https://commons.wikimedia.org/wiki/File%3ASr-71_Blackbird_top-down_view.jpg) · [维基共享资源 · 起落架及舱门](https://commons.wikimedia.org/wiki/File%3ASR-71_Landing_Gear_and_Entry_Door_%2849071408071%29.jpg) · [维基共享资源 · 后视轮廓](https://commons.wikimedia.org/wiki/File:SR-71_Blackbird_rear_view_%2848993867391%29.jpg)
