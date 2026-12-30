@@ -244,5 +244,26 @@
     "sourceBytes": 65359572,
     "sourceSHA256": "bf050b01d2fe991a748f9d4a7353ac691bd8d9a35d517d0a0be56bf4e591d447",
     "previewSHA256": "f7cea45e468f27b6ab96943281f2e4292a4bdcb8b798fc70aef6517e05e07949"
+  },
+  "grumman-f-14d": {
+    "size": [
+      19.5326,
+      4.8768,
+      19.1008
+    ],
+    "triangles": 1989450,
+    "instances": 62,
+    "meshes": 59,
+    "bytes": 26281704,
+    "sha256": "8dab04ddb6d00587df2d43ce5880d713c9457009f7f299d80fb284698772d312",
+    "motions": {
+      "canopy": 1,
+      "elevator": 2,
+      "sweep": 4,
+      "rudder": 2
+    },
+    "sourceBytes": 47594504,
+    "sourceSHA256": "1ca9ae10cf9b4e7aaf14565aca5ee4804e75b64dc2674158da193ef7b853d504",
+    "previewSHA256": "d5e5d040f2cbc5c6ed12d200168009de7830ac6fab8787ea5ba435adb33134db"
   }
 }
