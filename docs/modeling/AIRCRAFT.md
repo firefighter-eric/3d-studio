@@ -72,3 +72,17 @@
 按厂方尺寸、公开三视图和实机照片重建外观。机身截面、翼面挠度、进气道、起落架附件及货舱内部按照片估形，部分细字和标志简化。按正常停机高度展示，前起落架不下跪，未展开装卸坡道。机鼻、舵面和风扇动作仅演示机构运动。
 
 [安东诺夫 · 安-225 外廓尺寸和机翼面积](https://antonov.com/en/history/an-225-mriya) · [安东诺夫航空 · 安-225 三视图及技术规格](https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=5) · [安东诺夫航空 · 货舱剖面和装卸尺寸](https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=6) · [马达西奇 · D-18T 涡扇发动机](https://motorsich.com/files/92-D-18T.pdf#page=1) · [涡轮发动机数据手册 · D-18T 风扇直径](https://ptabdata.blob.core.windows.net/files/2017/IPR2017-00999/v20_GE-1019%20Turbofan%20and%20Turbojet%20Engines%20Database%20Handbook.pdf#page=154) · [Tokyo Express · 前轮与主轮规格](https://tokyoexpress.info/2014/02/16/%E4%B8%96%E7%95%8C%E6%9C%80%E5%A4%A7%E3%81%AE%E8%B2%A8%E7%89%A9%E8%BC%B8%E9%80%81%E6%A9%9F%E3%80%81%E3%82%A2%E3%83%B3%E3%83%88%E3%83%8E%E3%83%95an-225%E3%83%A0%E3%83%AA%E3%83%A4%E3%81%AE%E5%86%99/) · [维基共享资源 · 蓝黄涂装与左侧轮廓](https://commons.wikimedia.org/wiki/File:Antonov_An-225_front_left_view.jpg) · [维基共享资源 · 机鼻和六发布局](https://commons.wikimedia.org/wiki/File:Antonov_AN-225_UR-82060_%289144582918%29.jpg) · [维基共享资源 · 主翼与双垂尾俯视](https://commons.wikimedia.org/wiki/File:Above_Antonov_An-225_Mriya.jpg) · [维基共享资源 · 尾翼与徽记](https://commons.wikimedia.org/wiki/File:The_Antonov_An-225_Mriya_-_back.JPG) · [维基共享资源 · 上翻机鼻与货舱入口](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_%2814219244720%29.jpg) · [维基共享资源 · 短舱、挂架和注册号](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_%2814426024123%29.jpg) · [维基共享资源 · D-18T 风扇正面](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_%2814402454771%29.jpg) · [维基共享资源 · 主起落架](https://commons.wikimedia.org/wiki/File:Antono_An-225_undercarriages.JPG) · [维基共享资源 · 机腹和前起落架](https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya%2C_Antonov_Design_Bureau_AN1886670.jpg)
+
+## 空客 A380-800 · Airbus A380-800
+
+72.73 × 79.75 × 24.17 米 · 4,464,166 个三角面 · 32.61 MiB · 22 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/airbus-a380-800) · [参数与参考](../../scripts/aviation/airbus-a380-800.json) · [建模脚本](../../scripts/aviation/airbus-a380-800.py)
+
+阿联酋航空 A6-EOE 换上 2023 年新涂装时的样子。两排客舱窗一路延伸到机尾，金色字标绕过舱门，尾部旗帜横跨机身和两段方向舵。可从翼下近看四台 GP7200 和 22 个机轮。
+
+采用空客机场规划手册所列的前重心、最大停机重量姿态。机长量至水平尾翼后缘，翼展量至两侧翼尖灯，垂尾顶端高 24.17 米。机身宽 7.14 米，前轮轴距机鼻 4.97 米。
+
+依据空客三视图、发动机资料和实机照片重建外观。翼身曲面、座舱、舱门附件、设备整流罩和涂装细节为估形。保留停机翼形和放下的起落架，风扇转速与舵面行程仅作演示。未制作客舱内部和后续广告涂装。
+
+[空客 · A380 机场规划手册，第 34–37、56–61、107、287–288 页](https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A380_20251201.pdf) · [阿联酋航空 · A6-EOE 新涂装及翼尖照片](https://www.emirates.com/media-centre/emirates-unveils-new-signature-livery-for-its-fleet/) · [Engine Alliance · GP7200 风扇与发动机](https://enginealliance.com/gp7200/) · [Wikimedia Commons · A6-EOE 多角度实机照片](https://commons.wikimedia.org/wiki/Category:A6-EOE_%28aircraft%29)

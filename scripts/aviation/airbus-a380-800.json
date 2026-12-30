@@ -1,0 +1,78 @@
+{
+  "name": "空客 A380-800",
+  "english": "Airbus A380-800",
+  "maker": "空中客车",
+  "category": "双层宽体客机",
+  "aliases": ["A380", "Airbus", "A6-EOE", "Emirates", "空客", "阿联酋航空", "GP7200", "A380-861"],
+  "about": "阿联酋航空 A6-EOE 换上 2023 年新涂装时的样子。两排客舱窗一路延伸到机尾，金色字标绕过舱门，尾部旗帜横跨机身和两段方向舵。可从翼下近看四台 GP7200 和 22 个机轮。",
+  "sizing": "采用空客机场规划手册所列的前重心、最大停机重量姿态。机长量至水平尾翼后缘，翼展量至两侧翼尖灯，垂尾顶端高 24.17 米。机身宽 7.14 米，前轮轴距机鼻 4.97 米。",
+  "limits": "依据空客三视图、发动机资料和实机照片重建外观。翼身曲面、座舱、舱门附件、设备整流罩和涂装细节为估形。保留停机翼形和放下的起落架，风扇转速与舵面行程仅作演示。未制作客舱内部和后续广告涂装。",
+  "sources": [
+    ["空客 · A380 机场规划手册，第 34–37、56–61、107、287–288 页", "https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A380_20251201.pdf"],
+    ["阿联酋航空 · A6-EOE 新涂装及翼尖照片", "https://www.emirates.com/media-centre/emirates-unveils-new-signature-livery-for-its-fleet/"],
+    ["Engine Alliance · GP7200 风扇与发动机", "https://enginealliance.com/gp7200/"],
+    ["Wikimedia Commons · A6-EOE 多角度实机照片", "https://commons.wikimedia.org/wiki/Category:A6-EOE_(aircraft)"]
+  ],
+  "parts": ["fuselage", "windshield", "bridge", "wing", "fin", "nacelle", "fan-blade", "core-exhaust", "main-wheel", "nose-wheel", "main-exit", "upper-exit", "hold-door", "winglet", "apu-exhaust", "aft-pennant", "rudder-colours"],
+  "control": {
+    "size": [79.75, 24.17, 72.73],
+    "tolerance": 0.004,
+    "counts": {
+      "fan-blade": 96,
+      "fan-hub": 4,
+      "nacelle": 4,
+      "reverser": 2,
+      "winglet": 2,
+      "flap-axis": 6,
+      "aileron-axis": 6,
+      "elevator-axis": 4,
+      "rudder-axis": 2,
+      "main-wheel": 20,
+      "nose-wheel": 2,
+      "cabin-pane": 204,
+      "main-exit": 10,
+      "upper-exit": 6,
+      "hold-door": 3,
+      "flap-track": 10,
+      "aft-canoe": 10,
+      "rudder-colours": 2
+    },
+    "meshSizes": {
+      "fuselage": [7.14, 8.49194, 70.5],
+      "nose-wheel": [1.505, 1.167, 1.27],
+      "main-wheel": [14.336, 1.303, 7.226],
+      "nacelle": [55.2, 4.7574, 13.941],
+      "tail-end": [30.37, 1.24617, 9.38429]
+    }
+  },
+  "shots": {
+    "hero": {"label": "双层客机", "eye": [91,-110,35.5], "at": [2.802,8.053,8.44], "lens": 61, "frame": [1540,924]},
+    "back": {"label": "斜后方", "eye": [95,96,32], "at": [0,8.4,8.7], "lens": 57, "frame": [1432,885]},
+    "broadside": {"label": "正侧面", "eye": [326,0,11.98], "at": [0,0,11.98], "lens": 141, "frame": [1620,633]},
+    "arrival": {"label": "迎面", "eye": [0,-361,7.14], "at": [0,0,10.85], "lens": 150, "frame": [1656,626]},
+    "overhead": {"label": "俯视", "eye": [0,-0.013,355], "at": [0,0,6.9], "lens": 132, "frame": [1280,1118]},
+    "low": {"label": "右前下方", "eye": [-48,-94,-12], "at": [-6.8,6.6,6.09], "lens": 43, "frame": [1424,805]},
+    "cockpit": {"label": "机鼻", "eye": [8,-45,7.96], "at": [0,-33.514,6.558], "lens": 72, "frame": [1308,806]},
+    "crew": {"label": "六片风挡", "eye": [-4,-42.65,7.38], "at": [0,-33.98,7.16], "lens": 54, "frame": [1232,670]},
+    "door": {"label": "登机门", "eye": [10,-30.7,6.56], "at": [2.94,-30.044,6.251], "lens": 62, "frame": [1024,739]},
+    "carrier": {"label": "双层舷窗", "eye": [47,3.4,13.81], "at": [0.06,-12.8,7.28], "lens": 47, "frame": [1296,673]},
+    "cargo": {"label": "后货舱门", "eye": [-15,12,3.1], "at": [-2.53,12,4.39], "lens": 62, "frame": [1024,639]},
+    "beneath": {"label": "机腹字标", "eye": [0,-9.82,-28], "at": [0,-9.81,2.227], "lens": 63, "frame": [980,980]},
+    "turbines": {"label": "翼下双发", "eye": [45,-38,3], "at": [19.38,-9.617,4.925], "lens": 49, "frame": [1260,744]},
+    "engine": {"label": "内侧 GP7200", "eye": [32,-29,6.33], "at": [14.8,-11.36,3.064], "lens": 69, "frame": [1152,712]},
+    "fan": {"label": "24 片风扇", "eye": [15.1,-23.84,3.1], "at": [14.8,-12.58,2.968], "lens": 53, "frame": [1152,778]},
+    "outlet": {"label": "排气锥", "eye": [22,10.25,5.33], "at": [25.7,0.84,3.86], "lens": 49, "frame": [1152,758]},
+    "axle": {"label": "前起落架", "eye": [3.4,-37.8,1.11], "at": [0,-31.38,1.587], "lens": 42, "frame": [1100,780]},
+    "bogies": {"label": "主轮组", "eye": [15,-10,1.04], "at": [3.6,-1.95,1.298], "lens": 46, "frame": [1280,820]},
+    "tip": {"label": "翼尖围栏", "eye": [47,6,5.49], "at": [39.814,13.966,6.495], "lens": 71, "frame": [1120,748]},
+    "wingtop": {"label": "襟翼与扰流板", "eye": [18,-5,36], "at": [17,-1,5.16], "lens": 38, "frame": [1200,826]},
+    "pennant": {"label": "尾翼旗帜", "eye": [102,24.89,13.38], "at": [0,23.56,13.35], "lens": 115, "frame": [1170,835]},
+    "apu": {"label": "尾锥与排气口", "eye": [4,39.8,9], "at": [0,32.93,8.16], "lens": 68, "frame": [1100,732]}
+  },
+  "shotGroups": {
+    "整机": ["hero", "back", "broadside", "arrival", "overhead", "low"],
+    "双层机身": ["cockpit", "crew", "door", "carrier", "cargo", "beneath"],
+    "发动机和起落架": ["turbines", "engine", "fan", "outlet", "axle", "bogies"],
+    "翼面和尾部": ["tip", "wingtop", "pennant", "apu"]
+  }
+}
