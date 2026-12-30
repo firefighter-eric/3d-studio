@@ -156,3 +156,17 @@
 依据空客三视图、机场规划手册和 F-WLXV 照片重建外观。翼身过渡、发动机内部、座舱、文字与编织图案为估绘。采用地面姿态，未模拟空中机翼变形或起落架收放，未建客舱内部。风扇及操纵面运动用于展示。
 
 [空客 · A350-1000 尺寸](https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000) · [空客 · A350 机场规划手册，PDF 第 52–53、65、112、171–173、187、476 页](https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf?fileName=a350-aircraft-characteristics-airport-and-maintenance-planning.pdf) · [空客 · A350-1000 机场规划三视图](https://www.aircraft.airbus.com/en/customer-care/fleet-wide-care/airport-operations-and-aircraft-characteristics/autocad-3-view-aircraft-drawings) · [空客 · MSN 065 的碳纤维涂装](https://www.airbus.com/en/newsroom/news/2016-09-a-carbon-copy-the-no-2-a350-1000-rolls-out-sporting-the-a350-xwb-familys) · [罗尔斯·罗伊斯 · Trent XWB 风扇参数与剖面](https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster_Trent-XWB.pdf#page=1) · [Wikimedia Commons · F-WLXV 的地面及飞行照片](https://commons.wikimedia.org/wiki/Category:F-WLXV_%28aircraft%29)
+
+## 协和式客机 · Concorde 102
+
+62.1 × 25.56 × 11.4 米 · 3,879,613 个三角面 · 36.47 MiB · 31 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/concorde) · [参数与参考](../../scripts/aviation/concorde.json) · [建模脚本](../../scripts/aviation/concorde.py)
+
+采用英航 G-BOAG 退役时的红白蓝涂装。从上方能看到双曲线三角翼的弧形前缘，四台奥林巴斯 593 发动机分两组挂在翼下。切到「下垂机鼻」播放动作，遮风罩先滑入机鼻，随后机鼻下垂到 5°，短暂停留后继续降至 12.5°。从「驾驶舱」可以看到并排的四列发动机仪表和油门杆。
+
+机长 62.10 米，含机头探针。按 Heritage Concorde 的尺寸图取翼展 25.56 米、地面机高 11.40 米。英航概览列出的翼展为 25.5 米、机高为 11.3 米。机身最宽约 2.88 米，主轮架中心相距 7.72 米，前后轮架相距 18.19 米。
+
+外形和涂装参考尺寸图与 G-BOAG 的照片。起落架的管路、轮罩与支柱参考 G-BOAA 等同型机的近照估形。沿用地面姿态，起落架固定放下，翼身曲面、舵面缝隙、喷口内部和部分标识按照片估形。驾驶舱只复原前部与中央操纵台，玻璃以着色表面表现，仪表读数为静态示意。机鼻、风挡、舵面与喷口动作展示各自机构，未模拟实际联动及液压速度。
+
+[英国航空 · 协和机队与主要尺寸](https://www.britishairways.com/content/information/about-ba/history-and-heritage/celebrating-concorde) · [西雅图飞行博物馆 · G-BOAG](https://www.museumofflight.org/Exhibits-and-Events/Aircraft/concorde) · [Heritage Concorde · 机身、机翼与起落架尺寸](https://www.heritageconcorde.com/airframe-dimensions) · [BEA · 协和三视图，附录一，第 188 页](https://www.baaa-acro.com/sites/default/files/2021-02/F-BTSC.pdf#page=188) · [Heritage Concorde · 机鼻与遮风罩动作次序](https://www.heritageconcorde.com/nose-and-visor-operations) · [Heritage Concorde · 升降副翼与分段方向舵](https://www.heritageconcorde.com/concorde-elevons-and-rudder) · [Heritage Concorde · 可变喷口](https://www.heritageconcorde.com/variable-exhaust-nozzles) · [Heritage Concorde · 主起落架](https://www.heritageconcorde.com/mainlandinggear) · [Heritage Concorde · 前轮与转向](https://www.heritageconcorde.com/nose-landing-gear-steering) · [Wikimedia Commons · G-BOAG 历年外观](https://commons.wikimedia.org/wiki/Category:G-BOAG_%28aircraft%29) · [Wikimedia Commons · 西雅图馆藏机细节](https://commons.wikimedia.org/wiki/Category:Concorde_at_Museum_of_Flight,_Seattle) · [Wikimedia Commons · G-BOAG 驾驶舱实拍](https://commons.wikimedia.org/wiki/File:Cockpit._Concorde_G-BOAG._Museum_of_Flight._%286663908967%29_%282%29.jpg) · [Wikimedia Commons · G-BOAA 前轮支柱与转向机构](https://commons.wikimedia.org/wiki/File:Museum_of_Flight_Concorde_13.jpg) · [Wikimedia Commons · 右主起落架照片](https://commons.wikimedia.org/wiki/File:Concorde_right_main_landing_gear.jpg)

@@ -221,5 +221,28 @@
     "sourceBytes": 64519472,
     "sourceSHA256": "907886cf0fa87377594df8bdc2909f457cddce3c0dd0e5cd6bbe9ea5503c8d86",
     "previewSHA256": "b5c1b3af82e58abc7f4f15c5c69c42c755bc07043e14ef888addfa26fc1a2a0d"
+  },
+  "concorde": {
+    "size": [
+      25.56,
+      11.4,
+      62.1
+    ],
+    "triangles": 3879613,
+    "instances": 135,
+    "meshes": 117,
+    "bytes": 38242264,
+    "sha256": "0ba8955970c71a95894b84a2c8255e9ec8e7deb0908f07e2de20e26f691336f8",
+    "motions": {
+      "aileron": 4,
+      "nozzle": 8,
+      "elevator": 2,
+      "visor": 1,
+      "nose": 1,
+      "rudder": 2
+    },
+    "sourceBytes": 65359572,
+    "sourceSHA256": "bf050b01d2fe991a748f9d4a7353ac691bd8d9a35d517d0a0be56bf4e591d447",
+    "previewSHA256": "f7cea45e468f27b6ab96943281f2e4292a4bdcb8b798fc70aef6517e05e07949"
   }
 }
