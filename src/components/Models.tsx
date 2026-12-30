@@ -1,3 +1,5 @@
+import { Aircraft } from '../aviation/Aircraft'
+import { isAircraft } from '../aviation/specs'
 import { Building } from '../architecture/Building'
 import { isBuilding } from '../architecture/specs'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
@@ -219,6 +221,7 @@ export function Antenna() {
 }
 
 export function AssetModel({ id, separated = false, stowed = false, daylight }: { id: AssetId; separated?: boolean; stowed?: boolean; daylight?: boolean }) {
+  if (isAircraft(id)) return <Aircraft id={id} />
   if (isBuilding(id)) return <Building id={id} />
   if (isConsoleProductId(id)) return <ConsoleModel id={id} />
   if (isProduct(id)) return <ProductModel id={id} daylight={daylight} />

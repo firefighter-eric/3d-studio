@@ -42,13 +42,15 @@ npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 
 | 入口 | 已实现能力 |
 | --- | --- |
-| 模型 `/#models` | 248 个模型、18 个品牌与专题。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
+| 模型 `/#models` | 249 个模型、19 个品牌与专题。中文 / 英文 / 别名搜索；品牌、类型、来源组合筛选；排序、多选和统一详情 |
 | 场景 `/#scenes/moonbase` | 静海发射基地；16 个基础实例，最多新增 12 个；环绕查看、撤销、清空新增和本机保存 |
 | [真实比例](https://3d-studio-hazel.vercel.app/#scenes/moonbase?scale=real) | 以米为单位并排比较最多 12 件模型，支持身高 1.75 米的人物、点选测距、独立全屏与等身 VR |
 | 动画 `/#animations` | 第 16 飞多重曝光双回收、第五飞首次塔架捕获、猎鹰重型双芯归来。支持回放、慢放和进度跳转 |
 | 游戏 `/#games` | 《星际穿行》三维纵向射击；《湛蓝大奖赛》三圈海滨竞速；键盘 / 触屏、本地成绩和音效 |
 
 模型涵盖 SpaceX、Apple、DJI、NVIDIA、Microsoft、Sony 与原创作品。包括 [SpaceX 火箭、飞船和星链卫星](docs/modeling/SPACEX.md)，NVL72 / B300 / DGX Spark / DGX Station，GTX 1080 Ti 至 RTX 5090 的五代公版显卡，以及 Xbox 与 PS5。完整数量、型号范围与来源见 [资产指南](docs/ASSETS.md)。
+
+在[航空模型](https://3d-studio-hazel.vercel.app/#models?type=aircraft)中打开一架飞机，选择「部件演示」观察机构运动。可以暂停后切换机位，或在「真实比例对比」中并排量尺寸。参见[飞机制作记录](docs/modeling/AIRCRAFT.md)。
 
 在[建筑地标](https://3d-studio-hazel.vercel.app/#models?type=building)中，可以打开单栋建筑切换机位，再点「真实比例对比 → 楼前」，站到入口附近看建筑与人的比例。参见[建筑制作记录](docs/modeling/BUILDINGS.md)。
 

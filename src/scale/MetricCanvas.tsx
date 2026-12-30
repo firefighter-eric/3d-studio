@@ -1,3 +1,5 @@
+import { Aircraft } from '../aviation/Aircraft'
+import { isAircraft } from '../aviation/specs'
 import { Building } from '../architecture/Building'
 import { isBuilding, study } from '../architecture/specs'
 import { Suspense, useCallback, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
@@ -23,6 +25,7 @@ function MetricGLB({ url }: { url: string }) {
 function SubjectModel({ id }: { id: Subject }) {
   if (id === 'person') return <MetricGLB url="/models/architecture/scale-figure.glb" />
   // Keep below-grade geometry even when it is hidden in the exterior shot.
+  if (isAircraft(id)) return <Aircraft id={id} />
   if (isBuilding(id)) return <Building id={id} hidden={study(id).metricHide} />
   if (isSpacecraftId(id)) return <SpacecraftModel id={id} />
   return <MetricGLB url={libraryModelById[id].download!} />

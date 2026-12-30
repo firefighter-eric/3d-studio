@@ -14,8 +14,9 @@ import { TESLA, type TeslaId } from '../tesla/products'
 import { products, type ProductId } from '../collection/products'
 import { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
 import { buildings, envelope, study, type BuildingId } from '../architecture/specs'
+import { aircraft, airAsset, airframe, type AircraftId } from '../aviation/specs'
 
-export type AssetId = BuildingId | ProductId | TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
+export type AssetId = AircraftId | BuildingId | ProductId | TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId
 export type Vec3 = [number, number, number]
 
 export interface ModelAsset {
@@ -30,6 +31,11 @@ export interface ModelAsset {
 }
 
 export const assets: ModelAsset[] = [
+  ...aircraft.map(id => {
+    const plane = airframe(id), span = Math.max(...airAsset(id).size)
+    return { id, name: plane.name, english: plane.english, category: plane.category, description: plane.about,
+      detail: plane.sizing, viewScale: 6 / span, sceneScale: 2.5 / span }
+  }),
   ...buildings.map(id => {
     const b = study(id), span = Math.max(...envelope(id).size)
     return { id, name: b.name, english: b.english, category: '建筑地标', description: b.about,

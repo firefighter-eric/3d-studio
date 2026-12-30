@@ -1,3 +1,4 @@
+import { aircraft, isAircraft, aircraftPath, airAsset, airframe } from '../aviation/specs'
 import { buildings, isBuilding, buildingPath, study, envelope } from '../architecture/specs'
 import { findProduct, isProduct, modelPath } from '../collection/products'
 import collection from '../collection/manifest.json'
@@ -42,6 +43,7 @@ export interface LibraryModel extends ModelAsset {
 }
 
 const brandAliases: Record<ModelBrand, string> = {
+  aviation: '航空 航空器 aviation',
   architecture: '建筑地标 architecture landmarks',
   porsche: 'Porsche 保时捷', tesla: 'Tesla 特斯拉', spacex: 'SpaceX 太空探索技术公司', apple: 'Apple 苹果', dji: 'DJI 大疆', nvidia: 'NVIDIA 英伟达 辉达 NV', original: '原创 3D Studio',
   bmw: 'BMW 宝马 巴伐利亚',
@@ -55,6 +57,7 @@ const brandAliases: Record<ModelBrand, string> = {
   microsoft: 'Microsoft 微软', sony: 'Sony 索尼',
 }
 const typeAliases: Record<ModelType, string> = {
+  aircraft: '飞机 plane aircraft airplane aeroplane',
   building: '建筑 地标 landmark architecture building',
   rocket: 'rocket spacecraft 航天 太空', spacecraft: 'spacecraft spaceship 航天 太空 飞船', satellite: 'satellite 卫星 航天 太空',
   computer: 'computer desktop laptop 计算机 笔记本 台式机 工作站',
@@ -75,6 +78,12 @@ const originalTriangles = {
 }
 
 function describeModel(asset: ModelAsset): LibraryModel {
+  if (isAircraft(asset.id)) {
+    const model = airframe(asset.id), path = aircraftPath(asset.id)
+    return { ...asset, triangles: airAsset(asset.id).triangles, type: 'aircraft', brand:'aviation',
+      source: 'reconstructed', aliases: [model.maker, model.category, ...model.aliases],
+      preview: path + '.webp', download: path + '.glb' }
+  }
   if (isBuilding(asset.id)) {
     const model = study(asset.id), path = buildingPath(asset.id)
     return { ...asset, triangles: envelope(asset.id).triangles, type: 'building', brand:'architecture',
@@ -129,6 +138,7 @@ function describeModel(asset: ModelAsset): LibraryModel {
 }
 
 const featured: AssetId[] = [
+  ...aircraft.slice(-1),
   ...buildings.slice(-1),
   'christmas-tree-5m',
   'bmw-m4-competition', 'dji-mavic-4-pro', 'apple-iphone-17-pro', 'nvidia-rtx-5090',
@@ -194,9 +204,10 @@ export function filterModels(state: ModelLibraryState): LibraryModel[] {
     // Match standalone variants as words. Xbox contains X, while both
     // spacecraft and Microsoft end in FT, obscuring Falcon 9 Full Thrust.
     // IFA identifies Dragon's in-flight abort, and is also the end of Khalifa.
-    // A single-digit booster number is a complete serial at SpaceX. Keep NVIDIA B3 prefix searches.
+    // Single-digit identifiers are whole words for aircraft and boosters.
+    // B-919A must not match B9. Keep NVIDIA B3 prefix searches.
     && terms.every(term => (/^(?:[a-z]|ft|ifa|dragonv?[12]|(?:s|sn|ift|tt|tank|edome)\d+)$/.test(term)
-      || (model.brand === 'spacex' && /^b\d$/.test(term)))
+      || ((model.brand === 'spacex' || model.brand === 'aviation') && /^b\d$/.test(term)))
       ? searchIndex.get(model.id)!.words.has(term)
       : searchIndex.get(model.id)!.compact.some(field => field.includes(term)))
     && (!serial || (/^(booster|助推器)$/.test(serial[1]) ? ['b'] : ['s', 'sn'])
