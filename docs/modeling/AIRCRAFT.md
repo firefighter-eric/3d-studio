@@ -44,3 +44,17 @@
 依据公开三视图与馆藏照片重建外观。机身曲率、盖板分缝、钛合金蒙皮色差、座舱仪表和喷口深处按照片估形。双舱盖、双垂尾及四片升降副翼的活动范围仅用于展示。省略展台、展品旁单独陈列的发动机和临时撑杆。
 
 [美国空军国家博物馆 · SR-71A 机号与尺寸](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/198054/AFmuseum/lockheed-sr-71a/) · [美国国防部 · 展机左前侧](https://media.defense.gov/2020/Feb/25/2002254557/2000/2000/0/200225-F-IO108-016.JPG) · [美国国防部 · 串列双座舱与警示字样](https://media.defense.gov/2020/Feb/05/2002244431/2000/2000/0/200205-F-IO108-015.JPG) · [美国国防部 · 垂尾 17976 与虎头近照](https://media.defense.gov/2020/Feb/05/2002244430/2000/2000/0/200205-F-IO108-014.JPG) · [维基共享资源 · SR-71A 三视图](https://commons.wikimedia.org/wiki/File:Lockheed_SR-71A_3view.png) · [美国陆军工程兵团 · 起落架轮距与轴距](https://transportation.erdc.dren.mil/tsmcx/downloads/Military%20Aircraft%20Characteristics%20TSC%2013-2%20Dec%2013%20Rev%202.pdf#page=361) · [米其林 · 航空轮胎规格表，第 70 页](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Michelin+Tire+Databook-Master.PDF&ID=40416923#page=36) · [维基共享资源 · 短舱与翼面细节](https://commons.wikimedia.org/wiki/File%3ASr-71_Blackbird_top-down_view.jpg) · [维基共享资源 · 起落架及舱门](https://commons.wikimedia.org/wiki/File%3ASR-71_Landing_Gear_and_Entry_Door_%2849071408071%29.jpg) · [维基共享资源 · 后视轮廓](https://commons.wikimedia.org/wiki/File:SR-71_Blackbird_rear_view_%2848993867391%29.jpg)
+
+## 歼-20 · Chengdu J-20
+
+21.2 × 13.01 × 4.69 米 · 1,429,816 个三角面 · 16.32 MiB · 20 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/chengdu-j-20) · [参数与参考](../../scripts/aviation/chengdu-j-20.json) · [建模脚本](../../scripts/aviation/chengdu-j-20.py)
+
+这架单座歼-20 采用 62103 号机的灰色迷彩和浅色轮廓机徽。三角翼前方是一对上反鸭翼，机尾的双垂尾向外倾斜。掀起舱盖，能看到弧形舱框、绿色平显玻璃和座椅织带。
+
+按第十三届中国航展展板公布的机长 21.20 米、翼展 13.01 米和高度 4.69 米建模。长度从机鼻量至尾部整流罩末端，高度从轮胎接地面量至垂尾尖。
+
+以 2022 年长春航空开放活动中的 62103 号机为涂装参考，结合珠海和长春地面展示的同型机照片重建外观。翼身曲面、迷彩图形、座舱、轮舱和喷口细节按照片估形。起落架固定放下，舱盖与舵面的活动角度仅供展示。
+
+[《紫荆》· 第十三届中国航展展板尺寸](https://zijing.com.cn/article/2021-10/27/content_926232419356020736.html) · [维基共享资源 · 长春航展 62103 号机与着陆姿态](https://commons.wikimedia.org/wiki/File:Two_J-20s_at_CCAS2022_%2820220827103223%29.jpg) · [维基共享资源 · 鸭翼、翼面机徽与灰色迷彩](https://commons.wikimedia.org/wiki/File:J-20_at_CCAS2022_%2820220827103424%29.jpg) · [新浪图片 · 珠海航展地面展示与开启的舱盖](https://photo.sina.cn/album_8_193_137480.htm) · [维基共享资源 · 左前方的进气口和主起落架](https://commons.wikimedia.org/wiki/File:J-20_at_China%27s_Air_Force_Aviation_Open_Activity_20250921.jpg) · [维基共享资源 · 右前方的机鼻与前轮舱门](https://commons.wikimedia.org/wiki/File:J-20_at_Changchun_Air_Show_20250921.jpg) · [维基共享资源 · 双喷口与尾部整流罩](https://commons.wikimedia.org/wiki/File:J-20_%28cropped%29.jpg)
