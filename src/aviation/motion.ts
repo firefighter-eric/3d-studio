@@ -4,7 +4,7 @@ import { MathUtils, Quaternion, Vector3, type Group } from 'three'
 // coordinates from Z-up to Y-up during glTF export.
 const fromBlender = ([x,y,z]: number[]) => new Vector3(x,z,-y)
 const rotating = new Set(['fan', 'propeller', 'rotor'])
-export type Playback = 'rest' | 'play' | 'pause'
+export type { Playback } from '../components/StudyCanvas'
 
 export function linkMechanisms(joints: Group[]) {
   const links = joints.map(joint => {

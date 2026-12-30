@@ -14,7 +14,6 @@ import { TESLA, type TeslaId } from '../tesla/products'
 import { products, type ProductId } from '../collection/products'
 import { MODEL_BRANDS, MODEL_TYPES } from './model-labels'
 import { buildings, envelope, study, type BuildingId } from '../architecture/specs'
-
 import { aircraft, airAsset, airframe, type AircraftId } from '../aviation/specs'
 
 export type AssetId = AircraftId | BuildingId | ProductId | TeslaId | 'rocket' | 'basalt' | 'launchpad' | 'antenna' | CarId | SpacecraftId | AppleProductId | DjiId | NvidiaProductId | ConsoleProductId

@@ -42,11 +42,13 @@ function daylight(city = false) {
   return tex
 }
 
+export type Playback = 'rest' | 'play' | 'pause'
+
 type Lighting = {
   city?: boolean; sun?: number[]; sunEnergy?: number
-  floor: number | null; height: number; span: number; view: Shot; playing: boolean
+  floor: number | null; height: number; span: number; view: Shot; playback: Playback
 }
-function Pavilion({ city, sun, sunEnergy, height, span, floor, view, playing }: Lighting) {
+function Pavilion({ city, sun, sunEnergy, height, span, floor, view, playback }: Lighting) {
   const texture = useMemo(() => daylight(city), [city])
   const light = useRef<DirectionalLight>(null)
   const { scene, invalidate } = useThree()
@@ -62,19 +64,19 @@ function Pavilion({ city, sun, sunEnergy, height, span, floor, view, playing }: 
     invalidate()
     return () => { scene.environment = null }
   }, [scene, texture, invalidate, center])
-  // A cutaway changes the shadow casters. Rebuild once on a layer change,
-  // keeping the map static during ordinary orbit and zoom.
+  // A cutaway changes the shadow casters. A paused joint can also be
+  // reset without resuming playback. Redraw for both state transitions.
   useLayoutEffect(() => {
     light.current!.shadow.needsUpdate = true
     invalidate()
-  }, [view, playing, invalidate])
+  }, [view, playback, invalidate])
   useEffect(() => () => texture.dispose(), [texture])
   const r = span * .79
   // Keep moving shadows legible without repainting a 2k shadow map on
   // every frame of a high-refresh display. Refresh once more on pause.
   const untilRefresh = useRef(0)
   useFrame((_,dt) => {
-    if (!playing) return
+    if (playback !== 'play') return
     untilRefresh.current -= dt
     if (untilRefresh.current <= 0) {
       light.current!.shadow.needsUpdate = true
@@ -163,11 +165,12 @@ export type StudyControls = {
 type Props = StudyControls & {
   id: string; path: string; label: string; asset: { size: number[]; bytes: number }
   spec: { shots: Record<string, Shot>; sun?: number[]; sunEnergy?: number; city?: boolean }
-  floor?: number | null; underside?: boolean; playing?: boolean
+  floor?: number | null; underside?: boolean; playback?: Playback
   children: (bounds: Box3, view: Shot) => ReactNode
 }
 export function StudyCanvas({ id, shot, rotate, actions, onVRReady, path, label, asset, spec,
-  floor = 0, playing = false, underside = false, children }: Props) {
+  floor = 0, playback = 'rest', underside = false, children }: Props) {
+  const playing = playback === 'play'
   const [ready,setReady] = useState(false)
   const [rate,setRate] = useState('')
   const stats = import.meta.env.DEV && new URLSearchParams(location.search).has('stats')
@@ -181,7 +184,7 @@ export function StudyCanvas({ id, shot, rotate, actions, onVRReady, path, label,
       <ContextLossGuard onLost={() => setReady(false)} onRestored={() => setReady(true)} />
       <Suspense fallback={null}>
         <Pavilion span={span} view={view} city={spec.city} sun={spec.sun} sunEnergy={spec.sunEnergy}
-          height={asset.size[1]} floor={floor} playing={playing} />
+          height={asset.size[1]} floor={floor} playback={playback} />
         <ModelStage onVRReady={onVRReady}>{children(bounds,view)}</ModelStage>
         <Framing underside={underside} bounds={bounds} view={view} span={span} rotate={rotate} actions={actions} hero={shot==='hero'}/>
         {stats && (rotate || playing) && <Performance report={setRate} />}
