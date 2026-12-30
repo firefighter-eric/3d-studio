@@ -7,6 +7,7 @@ import s4 from '../../scripts/aviation/airbus-a380-800.json'
 import s5 from '../../scripts/aviation/boeing-787-9.json'
 import s6 from '../../scripts/aviation/northrop-b-2a.json'
 import s7 from '../../scripts/aviation/lockheed-f-22a.json'
+import s8 from '../../scripts/aviation/boeing-747-8i.json'
 
 export const studies = {
   'comac-c919': s0,
@@ -17,4 +18,5 @@ export const studies = {
   'boeing-787-9': s5,
   'northrop-b-2a': s6,
   'lockheed-f-22a': s7,
+  'boeing-747-8i': s8,
 }

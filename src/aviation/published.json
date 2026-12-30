@@ -176,5 +176,28 @@
     "sourceBytes": 39405744,
     "sourceSHA256": "51aa9d80f6445678d79e34040b602716348462439eb3413205d3060d33527cec",
     "previewSHA256": "9daa730a1e9591b650bb2cd5bee5f389db9c052c502db6f8b31f56717ac81b5c"
+  },
+  "boeing-747-8i": {
+    "size": [
+      68.4,
+      19.4,
+      76.25
+    ],
+    "triangles": 2635976,
+    "instances": 136,
+    "meshes": 96,
+    "bytes": 22704656,
+    "sha256": "5f566a853b956f9917e521923710e495d88b2902f0627bced7271256499a19b1",
+    "motions": {
+      "flap": 20,
+      "elevator": 4,
+      "fan": 4,
+      "aileron": 4,
+      "rudder": 2,
+      "brake": 12
+    },
+    "sourceBytes": 37930464,
+    "sourceSHA256": "9431981208b1cc576728d27b48473a5a9312f7114d45e2775af4c37a92fd22b5",
+    "previewSHA256": "cb7e304e66564c6d14c658eec3525d0cf5b8bc0d0113fb5fb5b42ea0c2d5d518"
   }
 }
