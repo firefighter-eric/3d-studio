@@ -1,17 +1,13 @@
 import { addNormalMapTangents } from './normal-map-tangents.ts'
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from './assets/gltf.ts'
+import { packGlb, usesLegacyDraco } from './assets/meshopt.mjs'
 import { dedup, draco, flatten, join, prune, weld, getBounds, textureCompress } from '@gltf-transform/functions'
-import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import products from '../src/apple/products.json'
 
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.encoder': await draco3d.createEncoderModule(),
-  'draco3d.decoder': await draco3d.createDecoderModule(),
-})
+const io = await createModelIO({ encodeDraco: true })
 const manifest: Record<string, unknown> = {}
 await mkdir('public/models/apple', { recursive: true })
 await mkdir('public/vendor/draco', { recursive: true })
@@ -26,7 +22,7 @@ for (const product of products) {
   // material while preserving the original surfaces, UVs and embedded textures.
   await document.transform(weld(), dedup(), flatten(), join(), prune())
   await addNormalMapTangents(document)
-  await document.transform(
+  if (usesLegacyDraco('apple/' + product.id)) await document.transform(
     textureCompress({ encoder: sharp, targetFormat: 'webp', slots: /^(baseColor|emissive)Texture$/, quality: 92, effort: 70 }),
     textureCompress({ encoder: sharp, targetFormat: 'webp', formats: /png|jpeg/, lossless: true, effort: 70 }),
     draco({ method: 'edgebreaker', quantizePosition: 16, quantizeTexcoord: 14 }),
@@ -38,7 +34,7 @@ for (const product of products) {
     primitives++
     triangles += (primitive.getIndices()?.getCount() ?? primitive.getAttribute('POSITION')!.getCount()) / 3
   }
-  const binary = await io.writeBinary(document)
+  const binary = await packGlb(await io.writeBinary(document))
   // Draco drops unused vertices. Frame the exact shipped, decoded geometry.
   const decoded = await io.readBinary(binary)
   const bounds = getBounds(decoded.getRoot().getDefaultScene()!)

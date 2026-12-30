@@ -1,20 +1,17 @@
 import { addNormalMapTangents } from './normal-map-tangents.ts'
+import { archiveIntermediate, readIntermediate } from './assets/archive.mjs'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join as joinPath } from 'node:path'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from './assets/gltf.ts'
+import { packGlb, usesLegacyDraco } from './assets/meshopt.mjs'
 import { dedup, draco, getBounds, join, prune, textureCompress } from '@gltf-transform/functions'
-import draco3d from 'draco3dgltf'
 import sharp from 'sharp'
 import products from '../src/dji/products.json'
 import reconstructions from '../src/dji/reconstructions.json'
 
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco3d.createDecoderModule(),
-  'draco3d.encoder': await draco3d.createEncoderModule(),
-})
+const io = await createModelIO({ encodeDraco: true })
 const cache = process.env.DJI_SOURCE_CACHE || joinPath(tmpdir(), '3d-studio-dji-sources')
 await mkdir(cache, { recursive: true }); await mkdir('public/models/dji', { recursive: true })
 await mkdir('public/vendor/draco', { recursive: true })
@@ -54,7 +51,7 @@ for (const product of selected) {
         throw new Error('Missing DJI source or Blender reconstruction for ' + product.slug)
       }
       const path = joinPath('output/dji', product.slug + '-' + variant.key + '.glb')
-      document = await io.read(path)
+      document = await io.readBinary(await readIntermediate(path))
       const root = document.getRoot()
       if (root.listScenes().length !== 1 || root.listScenes()[0].getName().replace(/\.\d{3}$/, '') !== product.name + ' | ' + variant.key)
         throw new Error('Unexpected Blender scene in ' + path)
@@ -84,8 +81,11 @@ for (const product of selected) {
     document.getRoot().getAsset().copyright = product.quality === 'official' ? 'DJI. Public product-viewer asset; no separate redistribution license supplied.' : '3D Studio exterior reconstruction. DJI product design and trademarks belong to DJI.'
     origin.setExtras({ product: product.name, provenance: product.quality, source: product.source, engineeringAccuracy: false,
       ...(Object.hasOwn(reconstructions, product.slug) ? { authoring: 'Blender MCP', variant: variant.key } : {}) })
-    await document.transform(dedup(), prune({ keepLeaves: true }), textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [4096, 4096], quality: 95 }), draco({ quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14 }))
-    const output = await io.writeBinary(document)
+    await document.transform(dedup(), prune({ keepLeaves: true }))
+    if (usesLegacyDraco('dji/' + product.slug + '-' + variant.key)) await document.transform(
+      textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [4096, 4096], quality: 95 }),
+      draco({ quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14 }))
+    const output = await packGlb(await io.writeBinary(document))
     // Measure the encoded delivery, since Draco removes zero-area triangles.
     const delivery = await io.readBinary(output)
     const bounds = getBounds(delivery.getRoot().listScenes()[0]), dimensions = bounds.max.map((value, i) => value - bounds.min[i])
@@ -103,3 +103,8 @@ for (const product of selected) {
 const ordered: Record<string, unknown> = {}
 for (const product of products) if (Object.hasOwn(manifest, product.id)) ordered[product.id] = manifest[product.id]
 await writeFile('src/dji/manifest.json', JSON.stringify(ordered, null, 2) + '\n')
+for (const { slug, variants } of selected) {
+  for (const variant of variants) {
+    if (!('source' in variant && variant.source)) await archiveIntermediate(`output/dji/${slug}-${variant.key}.glb`)
+  }
+}

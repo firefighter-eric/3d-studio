@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { getBounds, NodeIO } from '@gltf-transform/core'
+import { EXTMeshoptCompression } from '@gltf-transform/extensions'
+import { MeshoptDecoder } from 'meshoptimizer'
 import { Box3, BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
   Mesh, MeshBasicMaterial, PerspectiveCamera, Quaternion, Raycaster, ShapeGeometry, Vector3 } from 'three'
 import { createInstances, MAX_ADDITIONS } from '../data/catalog'
@@ -30,7 +32,9 @@ test('metric links preserve repeats and do not edit the stage or admit unscaled 
 })
 
 test('Blender reference really runs from the floor to 1.750 metres', async () => {
-  const doc = await new NodeIO().read('public/models/architecture/scale-figure.glb')
+  await MeshoptDecoder.ready
+  const doc = await new NodeIO().registerExtensions([EXTMeshoptCompression])
+    .registerDependencies({ 'meshopt.decoder': MeshoptDecoder }).read('public/models/architecture/scale-figure.glb')
   const { min, max } = getBounds(doc.getRoot().listScenes()[0])
   assert.ok(Math.abs(min[1]) < 1e-5 && Math.abs(max[1] - 1.75) < 1e-5)
 })

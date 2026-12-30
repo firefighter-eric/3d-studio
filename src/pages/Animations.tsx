@@ -30,16 +30,16 @@ function AnimationLibrary({ enter }: { enter: (id: string) => void }) {
         <button className="button primary" onClick={() => enter('starship-flight-16')}>
           <Play size={18} fill="currentColor" />观看双回收<ArrowRight size={18} />
         </button>
-        <small>30 秒竖屏短片 · 合成音效<br />单独查看三条航迹，慢放或逐帧比较。</small>
+        <small>30 秒竖屏动画 · 合成音效<br />单独查看三条航迹，慢放或逐帧比较。</small>
       </div>
       <a className="f16-cover" href="#animations/starship-flight-16" aria-label="观看星舰第 16 飞双回收">
-        <img src="/videos/flight16/poster.webp" alt="海岸机位下，升空与返航的三条航迹同时出现在发射塔上方" />
+        <img src="/animations/flight16/poster.webp" alt="海岸机位下，升空与返航的三条航迹同时出现在发射塔上方" />
         <span className="f16-cover-left">S43</span><span className="f16-cover-right">B23</span>
       </a>
     </section>
     <section className="animation-feature">
-      <div className="animation-feature-copy"><span className="catalog-id">飞行档案 002 / CAPE CANAVERAL</span><h2>一同出发，<br />各自落地。</h2><p>猎鹰重型，两枚侧助推器。<br />一起飞过海岸，分别回到各自的着陆区。</p><div className="animation-tags"><span>实时 3D</span><span>双芯回收</span><span>四种镜头</span></div><button className="button primary" onClick={() => enter('falcon-heavy-recovery')}><Play size={18} fill="currentColor" />打开双芯回收<ArrowRight size={18} /></button><small>复用猎鹰建模 · 56 秒回收短片<br />支持阶段跳转、特写镜头与慢速回放。</small></div>
-      <a className="fh-preview-link" href="#animations/falcon-heavy-recovery" aria-label="观看猎鹰重型双芯归来"><img className="fh-library-preview" src="/videos/falcon-heavy-dual-landing.jpg" alt="两枚猎鹰重型侧助推器展开着陆腿，降落至海边两个着陆区" /><div className="preview-caption"><span className="status-dot" />FALCON HEAVY · DUAL RETURN<span>00:56</span></div></a>
+      <div className="animation-feature-copy"><span className="catalog-id">飞行档案 002 / CAPE CANAVERAL</span><h2>一同出发，<br />各自落地。</h2><p>猎鹰重型，两枚侧助推器。<br />一起飞过海岸，分别回到各自的着陆区。</p><div className="animation-tags"><span>实时 3D</span><span>双芯回收</span><span>四种镜头</span></div><button className="button primary" onClick={() => enter('falcon-heavy-recovery')}><Play size={18} fill="currentColor" />打开双芯回收<ArrowRight size={18} /></button><small>复用猎鹰建模 · 56 秒回收动画<br />支持阶段跳转、特写镜头与慢速回放。</small></div>
+      <a className="fh-preview-link" href="#animations/falcon-heavy-recovery" aria-label="观看猎鹰重型双芯归来"><img className="fh-library-preview" src="/animations/falcon-heavy/poster.jpg" alt="两枚猎鹰重型侧助推器展开着陆腿，降落至海边两个着陆区" /><div className="preview-caption"><span className="status-dot" />FALCON HEAVY · DUAL RETURN<span>00:56</span></div></a>
     </section>
     <section className="animation-feature">
       <div className="animation-feature-copy"><span className="catalog-id">飞行档案 001 / STARBASE</span><h2>从发射台，<br />回到发射塔。</h2><p>星舰升空，助推器返航。<br />跟随超级重型，重走首次塔架捕获的关键阶段。</p><div className="animation-tags"><span>实时 3D</span><span>9 个阶段</span><span>可拖动时间线</span></div><button className="button primary" onClick={() => enter('starship-recovery')}><Play size={18} fill="currentColor" />打开动画<ArrowRight size={18} /></button><small>参考第五次试飞 · 飞行过程约 7 分钟<br />导演节奏会加快巡航，并放慢最后进近。</small></div>

@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { buildFormulaCar, CAR_SPECS } from '../src/racing/cars.ts'
+import { packGlb } from './assets/meshopt.mjs'
 
 // GLTFExporter uses FileReader even when all assets are geometry-only.
 class NodeFileReader {
@@ -13,6 +14,7 @@ Object.defineProperty(globalThis, 'FileReader', { value: NodeFileReader, configu
 await mkdir('public/models', { recursive: true })
 for (const car of CAR_SPECS) {
   const result=await new GLTFExporter().parseAsync(buildFormulaCar(car.id), { binary:true }) as ArrayBuffer
-  await writeFile(`public/models/${car.id}.glb`,Buffer.from(result))
-  console.log(`${car.id}.glb: ${(result.byteLength/1024).toFixed(1)} KB`)
+  const packed = await packGlb(Buffer.from(result))
+  await writeFile(`public/models/${car.id}.glb`, packed)
+  console.log(`${car.id}.glb: ${(packed.byteLength/1024).toFixed(1)} KB`)
 }

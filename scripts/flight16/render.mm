@@ -1,10 +1,8 @@
-// Apple Silicon offline renderer. 4x MSAA geometry passes are cached by exposure phase.
-// Keep stdout strictly raw RGBA8 so a partial render can also be piped to ffmpeg.
+// Bake cloud texture layers or a single cover image for the real-time scene.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include <algorithm>
 #include <array>
-#include <chrono>
 #include <cstdio>
 #include <fstream>
 #include <stdexcept>
@@ -41,7 +39,7 @@ struct Mesh {
     }
 };
 static void fail(NSString *msg) { throw runtime_error(msg.UTF8String ?: "Metal error"); }
-struct Film {
+struct Renderer {
     Device device;
     id<MTLCommandQueue> queue;
     id<MTLLibrary> shaders;
@@ -49,7 +47,7 @@ struct Film {
     id<MTLRenderPipelineState> draw;
     array<Mesh, 4> models;
     Texture z, color, ground, result;
-    array<array<Texture, 2>, period> cached = {};
+    array<Texture, 2> layer = {};
     array<Exposures, period> cues;
     Pipeline composite, optics;
     Texture negative, shore;
@@ -159,7 +157,7 @@ struct Film {
         [enc dispatchThreads:MTLSizeMake(width, height, 1) threadsPerThreadgroup:MTLSizeMake(16, 8, 1)];
         [enc endEncoding];
     }
-    Film(int w, string data, string src, bool fields) : width(w), height(w * 16 / 9) {
+    Renderer(int w, string data, string src, bool fields) : width(w), height(w * 16 / 9) {
         device = MTLCreateSystemDefaultDevice();
         if (!device || ![device supportsTextureSampleCount:samples])
             fail(@"Metal MSAA unavailable");
@@ -265,7 +263,6 @@ struct Film {
     void render(int index, unsigned char *bytes) {
         auto buffer = [queue commandBuffer];
         auto &frame = cues.at(index % period);
-        auto &layer = cached.at(index % period);
         raster(buffer, ground, frame, 0, 0);
         raster(buffer, layer[0], frame, 1, 1);
         raster(buffer, layer[1], frame, 2, 3);
@@ -308,31 +305,27 @@ struct Film {
 };
 int main(int argc, char **argv) {
     @autoreleasepool {
-        if (argc != 7 && argc != 8) {
-            fprintf(stderr, "Usage: render width first count step mesh-dir shader.metal [clouds]\n");
+        if (argc != 4) {
+            fprintf(stderr, "Usage: render high|near|poster mesh-dir shader.metal\n");
             return 2;
         }
         try {
-            int width = stoi(argv[1]), first = stoi(argv[2]), count = stoi(argv[3]), step = stoi(argv[4]);
-            bool fields = argc == 8 && string(argv[7]) == "clouds";
-            if (width < 144 || width > 2160 || width % 9 || first < (fields ? -1 : 0) || count < 1 ||
-                step < 1)
-                throw runtime_error("Invalid frame range or width");
-            auto start = chrono::steady_clock::now();
-            Film film(width, argv[5], argv[6], fields);
-            vector<unsigned char> data(film.width * film.height * 4);
+            string asset = argv[1];
+            if (asset != "high" && asset != "near" && asset != "poster")
+                throw runtime_error("Unknown texture");
+            bool poster = asset == "poster";
+            int count = asset == "near" ? 180 : 1;
+            int width = poster ? 1080 : asset == "high" ? 720 : 360;
+            Renderer renderer(width, argv[2], argv[3], !poster);
+            vector<unsigned char> data(renderer.width * renderer.height * 4);
             for (int k = 0; k < count; k++)
                 @autoreleasepool {
-                    int f = first + k * step;
-                    if (fields)
-                        film.renderLayer(f, data.data());
+                    if (poster)
+                        renderer.render(367, data.data());
                     else
-                        film.render(f, data.data());
+                        renderer.renderLayer(asset == "high" ? -1 : k * 5, data.data());
                     if (fwrite(data.data(), 1, data.size(), stdout) != data.size())
                         return 1;
-                    if (k < 3 || k % 30 == 29 || k + 1 == count)
-                        fprintf(stderr, "%d/%d (f%d)  %.3fs\n", k + 1, count, f,
-                                chrono::duration<double>(chrono::steady_clock::now() - start).count());
                 }
             return 0;
         } catch (const exception &e) {

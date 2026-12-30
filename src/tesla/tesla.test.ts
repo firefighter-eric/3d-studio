@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from '../../scripts/assets/gltf'
 import { getBounds } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import { PerspectiveCamera, Vector3 } from 'three'
@@ -14,8 +12,7 @@ import { DEFAULT_MODEL_FILTERS, filterModels } from '../data/model-library'
 import { TESLA, teslaPath } from './products'
 import manifest from './manifest.json'
 
-const draco = createRequire(import.meta.url)('draco3dgltf')
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco.createDecoderModule() })
+const io = await createModelIO()
 const near = (m: number, mm: number, tolerance = 1) => assert.ok(Math.abs(m * 1000 - mm) < tolerance, `${m} m vs ${mm} mm`)
 
 test('Tesla exhibits are individually searchable, downloadable and placeable', () => {

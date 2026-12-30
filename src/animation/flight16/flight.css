@@ -12,7 +12,7 @@
   z-index: -1;
   inset: -45px;
   content: "";
-  background: url("/videos/flight16/poster.webp") center / 100% 100% no-repeat;
+  background: url("/animations/flight16/poster.webp") center / 100% 100% no-repeat;
   filter: blur(30px) saturate(.76) brightness(.65);
 }
 .f16-cover { min-height: 458px; color: white; container-type: inline-size; }

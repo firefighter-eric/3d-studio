@@ -119,7 +119,7 @@ interface SceneInstance {
 
 射击和赛车使用 120 Hz 固定模拟步长并限制异常长帧；输入由页面采集，Three.js 场景读模拟状态，DOM HUD 分别约每 100 ms / 80 ms 同步。暂停冻结模拟，后台切换清理输入并暂停。玩法平衡与碰撞可在无 WebGL 的测试中验证，最终画面和输入方向仍要在浏览器验证。
 
-回收动画按绝对时间采样位置、姿态、发动机、关节和镜头。回退时间后重建对应状态，避免只有顺序播放才正确的累积动画。[第 16 飞](../src/animation/flight16/) 的实时 WebGL 2 和离线 Metal 导出共用姿态、材质和合成音效。Falcon Heavy 实时与视频导出共用 `mission.ts`、`world.ts`、`Canvas.tsx`；详情见 [动画与视频](ANIMATIONS.md)。详情工作台、场景库、动画与两款游戏均通过 React `lazy` 按路由拆包加载。
+回收动画按绝对时间采样位置、姿态、发动机、关节和镜头。回退时间后重建对应状态。[第 16 飞](../src/animation/flight16/) 使用 WebGL 2 绘制远景网格，按轨迹计算姿态、着色和合成音效。Falcon Heavy 在 Three.js 场景中直接使用模型库的 GLB。详见 [实时模型动画](ANIMATIONS.md)。详情工作台、场景库、动画与两款游戏均通过 React `lazy` 按路由拆包加载。
 
 ## 错误处理与运行边界
 
@@ -127,4 +127,4 @@ interface SceneInstance {
 
 浏览器运行资源来自本地静态路径，没有产品 CDN 运行依赖；外部来源链接由用户主动打开。没有 Service Worker 或离线安装流程，因此“资产随包交付”不等于已经提供离线 PWA。
 
-当前构建把 Three.js 相关依赖单独分组，具体规则见 [vite.config.ts](../vite.config.ts)。`dist/` 是构建结果，`public/` 中的已导出文件是构建输入。MP4 位于被忽略的 `output/videos/`，不属于构建输入；Vercel 不会替开发者自动运行 Blender 或重录视频。
+当前构建把 Three.js 相关依赖单独分组，具体规则见 [vite.config.ts](../vite.config.ts)。`dist/` 是构建结果，`public/` 中的已导出文件是构建输入。Meshopt 解码随 Three.js 加载器打包，Draco 使用本地解码器。Vercel 构建直接复用网站模型和实时动画资源。

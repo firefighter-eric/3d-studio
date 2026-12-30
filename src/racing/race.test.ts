@@ -6,6 +6,7 @@ import { TRACK_LENGTH, ROAD_HALF_WIDTH, trackAt, nearestTrack } from './track.ts
 import { CAR_SPECS } from './cars.ts'
 import { Box3, PerspectiveCamera, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'meshoptimizer'
 import { BARRIER_INNER, CAR_FOOTPRINT, carBarrierClearance, resolveCarBarriers } from './barriers.ts'
 
 function started(){const race=new RaceSimulation('formula-r2','sport');race.autoThrottle=false;race.status='racing';return race}
@@ -104,7 +105,7 @@ test('all exported cars contain visible meshes, four independent wheel pivots an
 test('exported nose paint follows the outward-facing body along its full length', async () => {
   for (const car of CAR_SPECS) {
     const bytes = readFileSync(new URL(`../../public/models/${car.id}.glb`, import.meta.url))
-    const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(bytes).buffer, '')
+    const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(new Uint8Array(bytes).buffer, '')
     const chassis = scene.getObjectByName('body-0')!, paint = scene.getObjectByName('body-1')!
     for (const z of [1.02, 1.24, 1.64, 1.66, 1.86, 2.21]) {
       const ray = new Raycaster(new Vector3(.012, 2, z), new Vector3(0, -1, 0))
@@ -119,7 +120,7 @@ test('exported nose paint follows the outward-facing body along its full length'
 test('the collision hull contains all three actual GLBs at full wheel steer and body roll',async()=>{
   for(const car of CAR_SPECS){
     const bytes=readFileSync(new URL(`../../public/models/${car.id}.glb`,import.meta.url))
-    const {scene}=await new GLTFLoader().parseAsync(new Uint8Array(bytes).buffer,'')
+    const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(new Uint8Array(bytes).buffer,'')
     for(const steer of [-.34,0,.34])for(const roll of [-.05,0,.05]){
       scene.traverse(node=>{if(node.name.startsWith('wheel-front'))node.rotation.y=steer});scene.rotation.z=roll
       const bounds=new Box3().setFromObject(scene)

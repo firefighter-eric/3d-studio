@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
+import { readIntermediate } from '../assets/archive.mjs'
 import { resolve } from 'node:path'
 import { MeshoptSimplifier as simplify } from 'meshoptimizer'
 
@@ -6,10 +7,10 @@ import { MeshoptSimplifier as simplify } from 'meshoptimizer'
 // Layout: vertex/index counts, six float32s (P,N) + five normalized bytes
 // (diffuse RGB, metallic, roughness) padded to 32 bytes, then 16-bit indices.
 const dir=resolve(process.argv[2]??'output/spacecraft/flight16/production/build')
-const dest=resolve(process.argv[3]??'public/videos/flight16')
+const dest=resolve(process.argv[3]??'public/animations/flight16')
 await simplify.ready
 for (const [name,target] of [['ground',48000],['stack',17700],['ship',8200],['booster',11200]]) {
-  const mesh=readFileSync(resolve(dir,name+'.mesh'))
+  const mesh=await readIntermediate(resolve(dir,name+'.mesh'))
   const count=mesh.readUInt32LE(0)
   const v=new Float32Array(mesh.buffer,mesh.byteOffset+8,count*11)
   const i=new Uint32Array(mesh.buffer,mesh.byteOffset+8+v.byteLength,mesh.readUInt32LE(4))

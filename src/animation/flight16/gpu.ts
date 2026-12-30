@@ -2,7 +2,7 @@ import { groups, maxExposures, pose, stride, type Layer } from './motion'
 import { fieldsAt, readMesh, sheets } from './mesh'
 import * as shader from './programs'
 
-const base = '/videos/flight16/'
+const base = '/animations/flight16/'
 
 export async function prepareFilm(canvas: HTMLCanvasElement, signal: AbortSignal, onFailure: (e: unknown) => void) {
   const context = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false })

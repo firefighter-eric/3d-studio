@@ -12,7 +12,7 @@
 | 产品与设计 | [设计理念与产品规范](design/overview.md) → [战斗设计](design/combat.md) / [赛车设计](design/racing.md) |
 | 接手开发 | [开发指南](DEVELOPMENT.md) → [架构说明](ARCHITECTURE.md) → [测试指南](TESTING.md) |
 | 制作模型 | [资产指南](ASSETS.md) → 对应品牌专项说明 → [测试指南](TESTING.md) |
-| 制作动画 / 视频 | [动画与视频](ANIMATIONS.md) → [资产契约](ASSETS.md) → [媒体验证](TESTING.md) |
+| 制作模型动画 | [实时模型动画](ANIMATIONS.md) → [资产契约](ASSETS.md) → [动画验证](TESTING.md) |
 | 准备交付 | [测试指南](TESTING.md) → [发布指南](RELEASE.md) |
 
 ## 当前规范
@@ -24,7 +24,7 @@
 | [架构说明](ARCHITECTURE.md) | 数据从哪里来？谁保存状态？渲染、模拟、生成器如何分工？ |
 | [开发指南](DEVELOPMENT.md) | 如何安装、启动、构建、使用工具、定位常见故障与维护文档？ |
 | [资产指南](ASSETS.md) | 收录了什么？模型的单位、原点、来源、层级和交付流程是什么？ |
-| [动画与视频](ANIMATIONS.md) | 三部回收动画如何制作？哪些时间为编排？如何重新导出短片？ |
+| [实时模型动画](ANIMATIONS.md) | 三部回收动画如何制作？哪些时间为编排？如何更新远景和贴图？ |
 | [测试指南](TESTING.md) | 什么由自动测试证明？什么必须在浏览器里操作和看画面？ |
 | [发布指南](RELEASE.md) | 如何让源代码、交付文件与 Production 一致？如何验证和回退？ |
 

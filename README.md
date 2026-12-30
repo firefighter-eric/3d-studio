@@ -20,7 +20,7 @@ npm run dev
 
 ```sh
 npm run check    # TypeScript 检查
-npm test         # 玩法、模型、模型库、动画与视频一致性检查
+npm test         # 检查玩法、模型、模型库与实时动画
 npm run build    # TypeScript 检查并生成 dist/
 npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 ```
@@ -54,9 +54,9 @@ npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 
 [五米圣诞树](https://3d-studio-hazel.vercel.app/#models/christmas-tree-5m) 支持昼夜切换。近看针叶、彩球、蝴蝶结和树顶星，或转到背面查看灯线和挂饰。几何精度与可编辑工程见[制作记录](docs/modeling/CHRISTMAS_TREE.md)。
 
-星舰双回收提供 **30 秒竖屏实时三维短片**。可单独查看升空、B23 返回或 S43 翻身，逐帧对照或开启合成音效。本地 1080 × 1920 导出方法见 [动画与视频](docs/ANIMATIONS.md)。
+星舰双回收提供 **30 秒竖屏实时三维动画**。可单独查看升空、B23 返回或 S43 翻身，逐帧对照或开启合成音效。
 
-猎鹰重型「双芯归来」提供 **56 秒实时三维回收动画**，支持四种镜头、阶段跳转与慢速回放。同一套模型还能在本地导出 1080p、30 fps、无音轨 MP4；成片保存到被忽略的 `output/videos/`，不随 Git 或网站发布。参考、近似范围与导出命令见 [动画与视频](docs/ANIMATIONS.md)。
+猎鹰重型「双芯归来」提供 **56 秒实时三维回收动画**，支持四种镜头、阶段跳转与慢速回放。三部动画均由模型与轨迹驱动。参见 [实时模型动画](docs/ANIMATIONS.md) 和 [无损归档与网站压缩](docs/ASSETS.md#无损归档与网站压缩)。
 
 ## 设计方向
 
@@ -73,7 +73,7 @@ npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 | 理解模块、数据流、资产契约与本机存储 | [架构说明](docs/ARCHITECTURE.md) |
 | 安装、运行、使用 Codex 按钮与排障 | [开发指南](docs/DEVELOPMENT.md) |
 | 新增模型、导入 / 导出、生成预览与记录来源 | [资产指南](docs/ASSETS.md) |
-| 修改回收动画、镜头或重建 MP4 | [动画与视频](docs/ANIMATIONS.md) |
+| 修改回收动作、镜头或动画资源 | [实时模型动画](docs/ANIMATIONS.md) |
 | 选择测试范围、验证真实交互与媒体 | [测试指南](docs/TESTING.md) |
 | 发布、区分 Preview / Production、回退 | [发布指南](docs/RELEASE.md) |
 

@@ -2,7 +2,7 @@
 
 [文档总览](README.md) · [开发指南](DEVELOPMENT.md) · [发布指南](RELEASE.md)
 
-测试分为源码 / 资产检查、实际浏览器交互、媒体检查与部署核对。它们证明不同的事：构建成功不能证明模型看得清，视频清单通过也不能证明浏览器播放正常。
+测试覆盖源码、模型文件、实时动画、浏览器交互与部署。自动校验与网页实测分别记录。
 
 ## 根据变更选择检查
 
@@ -11,7 +11,7 @@
 | 文档 | 路径、链接、命令与源码一致；`git diff --check` | 必要时阅读渲染后的 Markdown，不要求重跑全部游戏 |
 | 文案、布局、搜索 / 筛选 | TypeScript；相关模型库测试；构建 | 桌面 / 窄屏、焦点、空结果、返回列表上下文 |
 | GLB、预览、型号或来源 | 对应资产测试、模型库测试、构建 | 实际解码、近看、构型、下载、加入场景与刷新 |
-| 动画轨迹、关节、镜头 | 动画与相关模型测试；受影响视频重建 | 关键阶段、所有镜头、暂停、回退、接触与结束 |
+| 动画轨迹、关节、镜头 | 动画与相关模型测试，按需更新远景资源 | 关键阶段、所有镜头、暂停、回退、接触与结束 |
 | 游戏模拟或输入 | 玩法测试、相关完整平衡模拟、构建 | 普通输入、暂停 / 恢复、多指操作、完整受影响流程 |
 | 共享渲染 / 依赖 | `npm test`、构建 | 模型、场景、两种动画及两款游戏的受影响流程 |
 | 准备发布 | 完成相应范围检查，确认交付文件齐全 | Preview 与 canonical Production 分别验证 |
@@ -35,9 +35,9 @@ git diff --check
 | [racing/race.test.ts](../src/racing/race.test.ts) | 驾驶、方向、圈数与检查点、漂移 / 氮气 / 道具、碰撞与实际赛车 GLB |
 | [spacecraft/spacecraft.test.ts](../src/spacecraft/spacecraft.test.ts) | 实际 GLB、层级、发动机、尺寸、资源及实例化后几何完整性 |
 | [animation/mission.test.ts](../src/animation/mission.test.ts) | 星舰热分级、上面级独立飞行、抛环、发动机、塔架捕获与连续性 |
-| [flight16/film.test.ts](../src/animation/flight16/film.test.ts) | 检查 900 帧、轨迹分离、网格与纹理、合成音轨和本地成片指纹 |
+| [flight16/assets.test.ts](../src/animation/flight16/assets.test.ts) | 检查 900 帧姿态、轨迹分离、网格与纹理、合成音效和六个模型的指纹 |
 | [falcon-heavy/mission.test.ts](../src/animation/falcon-heavy/mission.test.ts) | 双侧分离、腿脚接地、独立触地时刻、回放与双芯镜头取景 |
-| [falcon-heavy/film.test.ts](../src/animation/falcon-heavy/film.test.ts) | 始终检查模型 / 渲染源指纹、时长清单和海报；本地 MP4 存在时另查容器与文件指纹 |
+| [animation/assets.test.ts](../src/animation/assets.test.ts) | 检查交互动画路由、封面和静态资源，阻止视频文件进入网站 |
 | [apple/apple.test.ts](../src/apple/apple.test.ts) | 九款 GLB 解码、纹理、尺寸与原点、预览、本地解码器及场景保存 |
 | [dji/dji.test.ts](../src/dji/dji.test.ts) | 产品 / 构型清单、实际 Draco 解码、指纹、来源与场景兼容 |
 | [nvidia/nvidia.test.ts](../src/nvidia/nvidia.test.ts) | 型号区别、结构、指纹、解码、包围盒和文件预算 |
@@ -92,21 +92,14 @@ node_modules/.bin/tsx scripts/check-combat-balance.ts
 
 涉及平衡或流程结束判定的改动，应在普通控制下完成受影响的完整比赛 / 战斗。若仅验证到中途，记录到达状态，不写“完整通关”。已有历史完整通关证据在 [QA 索引](README.md)，不自动覆盖后续代码。
 
-## MP4 验证
+## 无损打包检查
 
-第 16 飞导出程序在写入成片前用 ffprobe 核对 H.264、1080 × 1920、30 fps、900 帧、30 秒与 48 kHz AAC，并用 FFmpeg 完整解码。`npm test` 还会检查网页资源、音效和六个模型来源的指纹。
-
-MP4 是被忽略的本地制作输出，干净 checkout 和部署环境没有此文件。测试仅在文件缺失时跳过 MP4 二进制检查；权限、读取错误或指纹不一致仍然失败，海报和模型 / 渲染源检查始终运行。元数据测试没有运行 ffprobe 或逐帧解码。导出后另查视频流与完整文件：
-
-```sh
-ffprobe -v error -show_entries stream=codec_name,codec_type,width,height,pix_fmt,r_frame_rate,nb_frames:format=duration -of json output/videos/falcon-heavy-dual-landing.mp4
-ffmpeg -v error -i output/videos/falcon-heavy-dual-landing.mp4 -f null -
-```
-
-猎鹰重型预期为 H.264、yuv420p、1920 × 1080、30 fps、1,680 帧、56 秒且无音频流。随后用本地播放器查看下降和着陆片段，并对照清单指纹。网站验证实时动画的时间推进、状态、镜头与画面；确认 `dist/` 不含 MP4，网页没有请求 MP4 或显示对应下载入口。
+- [归档测试](../scripts/assets/archive.test.mjs) 在隔离目录中验证归档、还原、冲突保护和损坏处理。对本地已有归档另运行 `npm run models:archive -- --verify`。
+- [模型打包测试](../scripts/assets/meshopt.test.mjs) 遍历网站 GLB，解码 Meshopt 数据并重建原文件，核对 SHA-256。抽测带贴图、关节与共享网格的模型再次打包的结果。
+- 在已登录的 Chrome 打开模型，检查近景细节、材质、活动部件、场景放置与下载。检查三部动画能够回放和跳转，网页不加载视频。
 
 ## 记录结果
 
-验证记录包含日期、checkout / commit 或工作树范围、环境 / 视口、操作、预期与实际、错误、截图 / 媒体和剩余问题。技术检查与人对外观 / 成片的审阅分别记录；自动通过不能代替审美判断或准确度声明。
+记录日期、checkout 或工作树范围、环境、视口、操作、预期与实际、错误、截图和剩余问题。将技术检查与外观、动作和准确度的人工审阅分开记录。
 
 文档修改使用 [本次文档核对记录](qa/documentation-audit.md)；游戏历史证据保留原文件。当前已知 `THREE.Clock` 弃用提示需与阻断错误分开，不能为了得到空日志忽略全部警告。代码改变后只有相关的新验证能支持交付结论。

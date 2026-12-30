@@ -2,17 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { NodeIO } from '@gltf-transform/core'
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { createModelIO } from '../../scripts/assets/gltf'
 import { getBounds } from '@gltf-transform/functions'
-// @ts-expect-error draco3dgltf exposes no TypeScript declarations.
-import draco3d from 'draco3dgltf'
 import { APPLE_PRODUCTS, appleModelInfo, appleModelUrl } from './specs'
 import { assets, createInstances, readAdditions, saveAdditions } from '../data/catalog'
 
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
-  'draco3d.decoder': await draco3d.createDecoderModule(),
-})
+const io = await createModelIO()
 
 for (const product of APPLE_PRODUCTS) test(`${product.name}: shipped GLB decodes with complete local resources and a grounded metre-space origin`, async () => {
   const data = readFileSync(new URL(`../../public${appleModelUrl(product.id)}`, import.meta.url))
