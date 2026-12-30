@@ -1,0 +1,160 @@
+{
+  "name": "F-22A 猛禽",
+  "english": "Lockheed Martin F-22A Raptor",
+  "maker": "洛克希德·马丁",
+  "category": "隐身战斗机",
+  "aliases": ["F-22", "F22", "F22A", "Raptor", "猛禽", "Lockheed Martin", "Tyndall", "TY", "05-099"],
+  "about": "两片外倾的垂尾下方是并列的矩形喷口，四片折角金属调节板上留有深浅不一的热斑。绕到左侧可以看到 TY 尾码、099 机号和机翼上的星条机徽。掀开舱盖还能看到座椅织带和仪表遮光罩。",
+  "sizing": "按美国空军公布的英制尺寸换算，翼展 44 英尺 6 英寸，机高 16 英尺 8 英寸，机长 62 英尺 1 英寸。模型全长从机鼻量至平尾后缘，机高从轮胎接地面量至垂尾尖。",
+  "limits": "以 2014 年 Sun ’n Fun 航展上尾码 TY、机号 05-099 的 F-22A 为涂装参考，结合多架同型机的公开照片重建外观。起落架固定放下，座舱无人，省略临时防护罩和地勤附件。涂层、座舱、轮舱、进气道及喷口细节按照片估形，活动部件的转轴与行程仅供展示。",
+  "sources": [
+    ["美国空军 · F-22 概览与外廓尺寸", "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104506/f-22-raptor/"],
+    ["维基共享资源 · 2014 年 Sun ’n Fun 航展 · 05-099 左前方", "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_LSideFront_Dawn_SNF_04April2014_%2814399750798%29.jpg"],
+    ["维基共享资源 · 同一架飞机的尾码、机号和垂尾涂装", "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_LSideRear_Dawn_SNF_04April2014_%2814399676690%29.jpg"],
+    ["维基共享资源 · 机尾轮廓和停放时的平尾姿态", "https://commons.wikimedia.org/wiki/File:Lockheed-Martin_F-22A-30-LM_Raptor_05-099_Rear_Dawn_SNF_04April2014_%2814586358585%29.jpg"],
+    ["维基共享资源 · 起落架和轮毂近景", "https://commons.wikimedia.org/wiki/File:02-4032_Lockheed_Martin_F-22A_Raptor_1st_Fighter_Wing_at_Joint_Base_Langley-Eustis_%2854039443744%29.jpg"],
+    ["维基共享资源 · 开启的舱盖与座舱侧面", "https://commons.wikimedia.org/wiki/File:Cope_Taufan_140610-F-XT249-079.jpg"],
+    ["维基共享资源 · 舱框、机身侧板和机鼻轮廓", "https://commons.wikimedia.org/wiki/File:Capt._Michael_Broch_performs_his_preflight_inspection_at_Peterson_Air_Force_Base_%2829215362090%29.jpg"],
+    ["维基共享资源 · 翼面分区、前缘和机徽", "https://commons.wikimedia.org/wiki/File:154th_Wing_Hawaii_Air_National_Guard_F-22_Raptor_during_the_RIMPAC_2018.jpg"],
+    ["维基共享资源 · 机背、翼根与平尾的色块", "https://commons.wikimedia.org/wiki/File:180305-Z-FF470-154_%2838978273700%29.jpg"],
+    ["维基共享资源 · 机腹与翼下整流罩", "https://commons.wikimedia.org/wiki/File:09-4173-FF_YMAV_20130227_0301_%2812692677785%29.jpg"],
+    ["维基共享资源 · 矩形喷口与尾部金属表面", "https://commons.wikimedia.org/wiki/File:F-22_thrust_vectoring_nozzles_at_SIAF-2022.jpg"]
+  ],
+  "parts": [
+    "nose_cap",
+    "nose_joint",
+    "forebody",
+    "intake_lip",
+    "intake_liner",
+    "canopy_glazing",
+    "canopy_frame",
+    "canopy_inner",
+    "cockpit",
+    "seat",
+    "restraints",
+    "instrument_hood",
+    "blended_body",
+    "main_wing",
+    "wing_markings",
+    "tail_markings",
+    "exhaust_cheeks",
+    "exhaust_sidewalls",
+    "exhaust_bead",
+    "dorsal_detail",
+    "belly_detail",
+    "main_doors",
+    "nose_doors"
+  ],
+  "control": {
+    "size": [13.5636, 5.08, 18.923],
+    "tolerance": 0.003,
+    "counts": {
+      "intake_fairing": 2,
+      "canopy_hinge": 1,
+      "main_wing": 2,
+      "flap_hinge": 2,
+      "flap": 2,
+      "aileron_hinge": 2,
+      "aileron": 2,
+      "tailplane_hinge": 2,
+      "stabilator": 2,
+      "vertical_tail": 2,
+      "rudder_pin": 2,
+      "rudder": 2,
+      "nozzle_hinge": 4,
+      "exhaust_petal": 4,
+      "main_tire": 2,
+      "main_rim": 2,
+      "nose_tire": 1,
+      "nose_rim": 1
+    },
+    "meshSizes": {
+      "nose_cap": [1.0828, 0.87691, 1.47738],
+      "intake_lip": [3.772, 1.0968, 1.436],
+      "canopy_glazing": [0.99098, 0.81708, 3.15039],
+      "main_wing": [13.5636, 0.37409, 7.42462],
+      "vertical_tail": [6.04979, 2.963, 4.18255],
+      "stabilator": [8.852, 0.21184, 3.91592],
+      "exhaust_petal": [2.364, 1.59116, 0.7737],
+      "main_tire": [3.54493, 0.88012, 0.89623],
+      "nose_tire": [0.18018, 0.55944, 0.57087]
+    }
+  },
+  "vertexColors": true,
+  "sun": [0.875, -0.48, 0.411],
+  "sunEnergy": 2.247,
+  "reviewLights": [
+    [
+      [-7.398, 9.969, 5.78],
+      [0.533, 5.03, 2.151],
+      4.122,
+      193,
+      [1, 0.867, 0.765]
+    ],
+    [
+      [0.04, 10.98, 2.336],
+      [0, 6.79, 1.957],
+      3.28,
+      347,
+      [1, 0.884, 0.741]
+    ],
+    [
+      [4.199, -3.917, -1.406],
+      [0.412, -3.395, 1.59],
+      3.2,
+      248,
+      [1, 0.954, 0.918]
+    ],
+    [
+      [3.256, 4.366, -3.13],
+      [2.4, 3.737, 1.517],
+      5.136,
+      432,
+      [0.955, 0.939, 0.878]
+    ],
+    [
+      [-3.763, 0.591, -2.171],
+      [-2.5, 0.365, 1.761],
+      4.537,
+      359,
+      [0.859, 0.934, 1]
+    ],
+    [
+      [-1.02, -6.223, 4.792],
+      [1.36, -2.084, 1.598],
+      1.933,
+      53,
+      [1, 0.932, 0.923]
+    ]
+  ],
+  "heroSamples": 32,
+  "samples": 14,
+  "shots": {
+    "hero": {"label": "全景", "eye": [15.3486,-22.3785,12.2506], "at": [0.3886,0.2615,2.2006], "lens": 60.75, "frame": [1640,1012]},
+    "rear": {"label": "左后方", "eye": [8.783,17.3352,6.3965], "at": [-0.906,2.3432,1.7375], "lens": 36.63, "frame": [1320,850]},
+    "side": {"label": "左侧面", "eye": [42.0733,0.0247,3.0525], "at": [0.0003,0.3197,2.5545], "lens": 69.05, "frame": [1491,771]},
+    "front": {"label": "正面", "eye": [0,-37.4117,3.244], "at": [0,-0.002,2.25], "lens": 96.2, "frame": [1380,782]},
+    "top": {"label": "俯视", "eye": [0,-0.0005,71.461], "at": [0,0.0195,2.14], "lens": 111.3, "frame": [1540,1080], "roll": 90},
+    "aft": {"label": "正后方", "eye": [0,35.3294,2.908], "at": [0,-0.0036,2.668], "lens": 73.47, "frame": [1356,747]},
+    "bottom": {"label": "机腹", "eye": [0,0.002,-68.731], "at": [0,-0.019,2.206], "lens": 113.01, "frame": [1540,1080], "roll": -90},
+    "lineup": {"label": "跑道视角", "eye": [7.1393,-13.1519,1.5577], "at": [-0.7627,-0.4809,2.0467], "lens": 26.99, "frame": [1486,899]},
+    "nose": {"label": "机鼻与机号", "eye": [6.89,-9.332,2.954], "at": [0.204,-6.633,2.435], "lens": 35, "frame": [1316,810]},
+    "canopy": {"label": "座舱", "eye": [6.114,-8.348,4.555], "at": [0,-5.637,3.029], "lens": 58.7, "frame": [1360,861]},
+    "intake": {"label": "左进气口", "eye": [3.319,-8.748,2.139], "at": [1.217,-3.836,1.656], "lens": 92.6, "frame": [1294,813]},
+    "vent": {"label": "进气口上方格栅", "eye": [3.226,-5.395,4.691], "at": [1.139,-3.361,2.429], "lens": 57, "frame": [1224,866]},
+    "spine": {"label": "机背", "eye": [0.76,-1.765,8.853], "at": [0,0.947,2.46], "lens": 39.4, "frame": [1268,841]},
+    "wing": {"label": "左翼与机徽", "eye": [8.408,0.495,6.191], "at": [5.016,3.562,1.853], "lens": 46.9, "frame": [1367,873]},
+    "art": {"label": "尾码与徽章", "eye": [7.286,6.116,4.157], "at": [2.452,5.248,3.868], "lens": 39.3, "frame": [1248,1058]},
+    "pair": {"label": "双喷口", "eye": [0.072,12.937,2.353], "at": [0,6.892,1.945], "lens": 60, "frame": [1386,827]},
+    "detail": {"label": "喷口调节板", "eye": [-0.168,10.334,2.291], "at": [0.544,6.99,2.337], "lens": 92.6, "frame": [1247,865]},
+    "mainwheel": {"label": "主起落架", "eye": [4.513,4.314,1.071], "at": [1.714,2.216,0.929], "lens": 46.3, "frame": [1194,962]},
+    "gearbay": {"label": "主轮舱", "eye": [2.892,3.357,-1.221], "at": [1.493,2.141,0.869], "lens": 38.1, "frame": [1140,897]},
+    "nosewheel": {"label": "前轮与滑行灯", "eye": [1.383,-6.949,0.397], "at": [0,-3.75,0.693], "lens": 53.7, "frame": [1140,883]}
+  },
+  "shotGroups": {
+    "整机": ["hero", "rear", "side", "front", "top", "aft", "bottom", "lineup"],
+    "机首与座舱": ["nose", "canopy", "intake", "vent"],
+    "机翼与尾部": ["spine", "wing", "art", "pair", "detail"],
+    "起落架": ["mainwheel", "gearbay", "nosewheel"]
+  }
+}
