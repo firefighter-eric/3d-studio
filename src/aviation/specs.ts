@@ -30,6 +30,7 @@ const specificLabels: Partial<Record<AircraftId, Record<string, string>>> = {
   'avic-ag600': { hatch:'投水舱门' },
   'north-american-p-51d': { hatch:'轮舱内门与着陆灯' },
   'shenyang-j-35a': { elevator:'全动平尾' },
+  'airbus-belugaxl': { hatch:'主货舱门与举升臂', lift:'登机梯与扶手' },
 }
 export function motionLabel(id: AircraftId, key: string) {
   return specificLabels[id]?.[key] ?? motionLabels[key]
