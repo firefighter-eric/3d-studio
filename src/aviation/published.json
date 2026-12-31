@@ -337,5 +337,29 @@
     "sourceBytes": 33049936,
     "sourceSHA256": "04f2e4e2cdda6995e4d1c4a8e1715b603062a832e3742a50ceee5147bf2cf5c2",
     "previewSHA256": "f40d648cc29311cf555f3ef5a6302f3ee6c4bef06376e4aea9df7475279879d7"
+  },
+  "north-american-p-51d": {
+    "size": [
+      11.2776,
+      4.0767,
+      9.6942
+    ],
+    "triangles": 1628324,
+    "instances": 87,
+    "meshes": 80,
+    "bytes": 21905944,
+    "sha256": "d1f51bddf5605bf8d99ddd0e07f07e6f0bcf6db6e6695b497f03a199a762cbf2",
+    "motions": {
+      "propeller": 1,
+      "aileron": 2,
+      "elevator": 2,
+      "flap": 2,
+      "hatch": 7,
+      "rudder": 1,
+      "canopy": 1
+    },
+    "sourceBytes": 38249692,
+    "sourceSHA256": "2a41b364b3c54a493635ccf34054d83124a7b90282e3b96629c75a0a33c8937c",
+    "previewSHA256": "a95f79c67d7520b1f6adf1925bffb8a91b52681fc9eda8e0c750d0201c590621"
   }
 }
