@@ -384,5 +384,25 @@
     "sourceBytes": 50399156,
     "sourceSHA256": "787f7cf1086f49e5f0557c6b9672514bac6c0998efb3235b56d97cf1b7683a40",
     "previewSHA256": "a179308e34688e49b040074cfd8bc2a1a8bc5c760b22d6828a6020a87ebfc419"
+  },
+  "airbus-belugaxl": {
+    "size": [
+      60.3,
+      18.95,
+      63.12
+    ],
+    "triangles": 2322805,
+    "instances": 104,
+    "meshes": 90,
+    "bytes": 25774600,
+    "sha256": "459569a2a3aa3701c17c32bdaca64572a5e844db54f75031796f2323054ef57b",
+    "motions": {
+      "lift": 6,
+      "hatch": 9,
+      "fan": 2
+    },
+    "sourceBytes": 44134104,
+    "sourceSHA256": "26907d111ef7f7a10fd1eb65acd6758544a558a08d301b874db2d8cbffc50485",
+    "previewSHA256": "7c3e15afa9c396a80edccdd6e1d8bf1068a7a974be47671093f53a6790de84f1"
   }
 }
