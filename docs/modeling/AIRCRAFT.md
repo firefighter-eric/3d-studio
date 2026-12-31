@@ -212,3 +212,17 @@
 按 2024 年赴华参展的 T-50-4 原型机 054 号重建外观，机翼和机腹细节参考同机早期照片及其他原型机。未找到厂商公布的 054 号停机尺寸。约 4.5 米的高度来自照片拟合，资料所列 4.8 米的测量状态不详。座舱无人，起落架固定放下，省略外部挂架和地勤附件。座舱、轮舱、进气道、喷口、局部色块及磨损按照片估形，转轴与行程仅供展示。
 
 [《论据与事实》· T-50 外廓尺寸估计](https://aif.ru/dontknows/file/chto_predstavlyaet_rossiyskiy_istrebitel_pak_fa_t-50) · [The Aviationist · 2024 年来华的 T-50-4 原型机](https://theaviationist.com/2024/11/04/prototypes-of-su-57-zhuhai-airshow/) · [维基共享资源 · 太原 · 054 号地面姿态、机号和起落架](https://commons.wikimedia.org/wiki/File:Su-57_054%40TYN_%2820241104112740%29.jpg) · [维基共享资源 · 太原 · 进气口、主轮舱门与前轮](https://commons.wikimedia.org/wiki/File:Su-57_054%40TYN_%2820241121145841%29.jpg) · [维基共享资源 · 太原 · 垂尾与后机身涂装](https://commons.wikimedia.org/wiki/File:Su-57_054%40TYN_%2820241121145845b%29.jpg) · [维基共享资源 · 太原 · 双喷口与尾锥轮廓](https://commons.wikimedia.org/wiki/File:Su-57_054%40TYN_%2820241121145848%29.jpg) · [维基共享资源 · 054 号 · 机背、翼面与像素迷彩](https://commons.wikimedia.org/wiki/File:Sukhoi_Design_Bureau%2C_054%2C_Sukhoi_Su-57_%2849580577193%29.jpg) · [维基共享资源 · 054 号 · 机腹、后缘与翼下整流罩](https://commons.wikimedia.org/wiki/File:Sukhoi_Design_Bureau%2C_054%2C_Sukhoi_Su-57_%2849581306132%29.jpg) · [维基共享资源 · 054 号 · 翼根、机背曲面与机翼轮廓](https://commons.wikimedia.org/wiki/File:Sukhoi_Design_Bureau%2C_054%2C_Sukhoi_Su-57_%2849581306507%29.jpg) · [维基共享资源 · 印度航展 · 舱盖开启姿态](https://commons.wikimedia.org/wiki/File:F-35_%26_Su-57_Aero_India_2025.jpg) · [维基共享资源 · T-50 · 风挡、舱框与座舱侧面](https://commons.wikimedia.org/wiki/File:Sukhoi_T-50_PAK_FA_canopy.jpg) · [维基共享资源 · T-50 · 进气口和轮舱](https://commons.wikimedia.org/wiki/File:Sukhoi_T-50%2C_Russia_-_Air_Force_AN2311351.jpg) · [维基共享资源 · T-50 · 喷口前金属蒙皮](https://commons.wikimedia.org/wiki/File:Sukhoi_T-50_in_2011_%284%29.jpg) · [维基共享资源 · T-50 · 正面轮廓与垂尾高度](https://commons.wikimedia.org/wiki/File:Sukhoi_T-50_in_2012_%281%29.jpg)
+
+## AG600M 鲲龙 · AVIC AG600M Kunlong
+
+38.9 × 38.8 × 11.7 米 · 2,109,729 个三角面 · 18.48 MiB · 21 个机位
+
+[查看模型](https://3d-studio-hazel.vercel.app/#models/avic-ag600) · [参数与参考](../../scripts/aviation/avic-ag600.json) · [建模脚本](../../scripts/aviation/avic-ag600.py)
+
+按中航通航 B-130P 的涂装重建改进型灭火机。船形机腹中段有一道断阶，两侧机翼下各悬一只浮筒。演示中，主轮向后收进机身两侧的轮舱，襟翼放至 17°，随后四个水箱下方的八扇投水舱门同时打开。
+
+按生产许可报道取机长 38.9 米、翼展 38.8 米、高 11.7 米。长度从雷达罩前端量到尾翼后缘，高度从接地面量到垂尾顶端。采用 AG600M 新构型的上单翼、T 形尾翼和悬臂式主起落架。
+
+根据公开照片重建外观，机鼻、观察窗下方和垂尾的字样参照 B-130P。翼面编号位置、桨叶截面、短舱内部、轮舱及水箱结构按照片估形。桨叶等处小字只表现色彩和行距。起落架、襟翼和投水舱门的行程与时序仅为展示。未模拟水流、驾驶舱内饰和飞行载荷引起的形变。
+
+[南方日报 · 生产许可证与三向外廓尺寸](https://pc.nfnews.com/85/11387176.html) · [极目新闻 · AG600M 新构型灭火机](https://www.ctdsb.net/c1716_202504/2426547.html) · [广州日报 · 量产与悬臂式主起落架](https://newspaper.gzdaily.cn/pc/html/2025-06/12/content_873_888790.htm) · [中国民航局 · SC-25-058 投水状态与襟翼角度](https://www.caac.gov.cn/XXGK/XXGK/BZGF/ZYTJHHM/202504/P020250415381988908895.pdf) · [南方日报 · 四个水箱与八扇投水舱门](https://static.nfnews.com/content/202612/08/c13061129.html) · [南方日报 · 两个机腹汲水斗](https://static.nfnews.com/content/202512/26/c12028875.html?enterColumnId=43983) · [航空工业 · B-130P 韶关驻防、主轮舱与短舱特写](https://thirdpage.thepaper.cn/h5/jrtt/33176700) · [JetPhotos · B-130P 右舷、机鼻、垂尾与机号](https://www.jetphotos.com/photo/12101533) · [JetPhotos · B-130P 左舷滑行与垂尾标志](https://www.jetphotos.com/photo/12122475) · [Flightradar24 · B-130P 型别与机身编号 1101](https://www.flightradar24.com/data/aircraft/B-130P) · [掌上梅州 · B-0CUS 正面、螺旋桨、主轮和浮筒特写](https://y.meizhou.cn/meizhou/p/231277.html) · [航空工业 · 广东驻防时的起飞、投水与尾部视角](https://m.thepaper.cn/newsDetail_forward_33085392) · [力报 · 量产机侧视](https://www.exmoo.com/article/249189.html)

@@ -27,6 +27,7 @@ const specificLabels: Partial<Record<AircraftId, Record<string, string>>> = {
   'grumman-f-14d': { elevator:'全动平尾' },
   'xian-y-20': { flap:'缝翼与襟翼', hatch:'货舱尾门与平台', brake:'扰流板' },
   'sukhoi-su-57': { elevator:'全动平尾', rudder:'全动垂尾', leadingEdge:'可动边条与前缘翼面', nozzle:'矢量喷口' },
+  'avic-ag600': { hatch:'投水舱门' },
 }
 export function motionLabel(id: AircraftId, key: string) {
   return specificLabels[id]?.[key] ?? motionLabels[key]

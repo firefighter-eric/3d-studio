@@ -313,5 +313,29 @@
     "sourceBytes": 50447092,
     "sourceSHA256": "e5720d5aaa48d621083bef70be74131f8a0b84a83ae3296424e967ed828969e5",
     "previewSHA256": "df4f5cc4f31298801e2e837d1e431e366c09a1ea74c6fdd40a016a8475d1d838"
+  },
+  "avic-ag600": {
+    "size": [
+      38.8,
+      11.7,
+      38.9
+    ],
+    "triangles": 2109729,
+    "instances": 146,
+    "meshes": 107,
+    "bytes": 19373888,
+    "sha256": "a93428a3a77c5d4668feccd56d78e0f8a7d14e44e0649e7d724a32ca13070a6f",
+    "motions": {
+      "gear": 9,
+      "aileron": 2,
+      "hatch": 8,
+      "elevator": 2,
+      "flap": 4,
+      "propeller": 4,
+      "rudder": 1
+    },
+    "sourceBytes": 33049936,
+    "sourceSHA256": "04f2e4e2cdda6995e4d1c4a8e1715b603062a832e3742a50ceee5147bf2cf5c2",
+    "previewSHA256": "f40d648cc29311cf555f3ef5a6302f3ee6c4bef06376e4aea9df7475279879d7"
   }
 }
