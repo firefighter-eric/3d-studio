@@ -429,5 +429,30 @@
     "sourceBytes": 45184552,
     "sourceSHA256": "118c378d654d33f2ecd6f339885aa71e3b99d7a4bd811eeff639893409635a93",
     "previewSHA256": "6070a5bc89c8a1c1f3080d9826dc988798c9d7a616fb1c77c800a3c9558a3ec1"
+  },
+  "lockheed-f-35b": {
+    "size": [
+      10.7,
+      4.36,
+      15.6
+    ],
+    "triangles": 1998067,
+    "instances": 152,
+    "meshes": 127,
+    "bytes": 31746884,
+    "sha256": "8722afde61b5ad0fc40748f5cf2793364e1b63f6a209134d1ac51276bfbf8f42",
+    "motions": {
+      "hatch": 2,
+      "canopy": 2,
+      "rudder": 2,
+      "liftFan": 13,
+      "fan": 1,
+      "flap": 2,
+      "nozzle": 5,
+      "elevator": 2
+    },
+    "sourceBytes": 57838908,
+    "sourceSHA256": "53449e1bb4fb45b54ecd6b3ea33ece8dd0c18ad2aff119f4212a10070174e560",
+    "previewSHA256": "3a1ec0fe5248370e146a5151deb8c643c3d32c0659633f46921a45d2c1df4895"
   }
 }
