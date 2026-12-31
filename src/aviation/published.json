@@ -361,5 +361,28 @@
     "sourceBytes": 38249692,
     "sourceSHA256": "2a41b364b3c54a493635ccf34054d83124a7b90282e3b96629c75a0a33c8937c",
     "previewSHA256": "a95f79c67d7520b1f6adf1925bffb8a91b52681fc9eda8e0c750d0201c590621"
+  },
+  "shenyang-j-35a": {
+    "size": [
+      12,
+      4.55,
+      17.3
+    ],
+    "triangles": 1676735,
+    "instances": 66,
+    "meshes": 64,
+    "bytes": 26313988,
+    "sha256": "8b94fdeace2b2c3b054b129817aa49f7324614a7b8ac3b82fb3ff3dec1fd6eea",
+    "motions": {
+      "flap": 4,
+      "canopy": 1,
+      "leadingEdge": 2,
+      "aileron": 2,
+      "rudder": 2,
+      "elevator": 2
+    },
+    "sourceBytes": 50399156,
+    "sourceSHA256": "787f7cf1086f49e5f0557c6b9672514bac6c0998efb3235b56d97cf1b7683a40",
+    "previewSHA256": "a179308e34688e49b040074cfd8bc2a1a8bc5c760b22d6828a6020a87ebfc419"
   }
 }

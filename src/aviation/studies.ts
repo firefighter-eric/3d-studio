@@ -15,6 +15,7 @@ import s12 from '../../scripts/aviation/xian-y-20.json'
 import s13 from '../../scripts/aviation/sukhoi-su-57.json'
 import s14 from '../../scripts/aviation/avic-ag600.json'
 import s15 from '../../scripts/aviation/north-american-p-51d.json'
+import s16 from '../../scripts/aviation/shenyang-j-35a.json'
 
 export const studies = {
   'comac-c919': s0,
@@ -33,4 +34,5 @@ export const studies = {
   'sukhoi-su-57': s13,
   'avic-ag600': s14,
   'north-american-p-51d': s15,
+  'shenyang-j-35a': s16,
 }
