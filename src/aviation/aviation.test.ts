@@ -1,12 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { BoxGeometry, Group, Mesh, Quaternion, Vector3 } from 'three'
+import { BoxGeometry, Group, Mesh, PerspectiveCamera, Quaternion, Vector3 } from 'three'
 import { batchStudy } from '../components/batchStudy'
 import { DEFAULT_MODEL_FILTERS, filterModels, libraryModelById } from '../data/model-library'
 import { readRoute } from '../data/navigation'
 import { comparisonHash } from '../scale/links'
 import { measure } from '../scale/layout'
 import { linkMechanisms } from './motion'
+import { followJoints } from './follow'
 import { aircraft, airAsset, airframe, aircraftPath, motionLabel } from './specs'
 import published from './published.json'
 
@@ -95,6 +96,43 @@ test('nested hinges preserve mounted axes, local spin, parent translation and im
   expectRest(a.root)
   a.dispose()
   b.dispose()
+})
+
+test('detail tracking uses current joint position and preserves pan, orbit and reset', () => {
+  const scene = new Group(), airframe = new Group(), support = new Group(), pod = new Group()
+  scene.add(airframe)
+  airframe.add(support)
+  support.add(pod)
+  airframe.position.set(2, 1, 0)
+  airframe.userData = { part:'body', motion:'rise' }
+  support.position.set(1, 0, 0)
+  pod.position.set(0, 1, -2)
+  pod.userData = { part:'tilt', motion:'tilt' }
+  const model = batchStudy(scene, true)
+  const [body, tilt] = model.joints
+  const track = followJoints(model.joints)
+  const at = [3, 2, 3]
+  const camera = new PerspectiveCamera()
+  const target0 = new Vector3(3, 3, -2), position0 = target0.clone().add(new Vector3(3, 4, 0))
+  const target = target0.clone().add(new Vector3(0, 0, 1))
+  camera.position.copy(target).add(new Vector3(-4, 0, -3))
+  const orbit = { target0, position0, target, object: camera, enabled: true }
+  const before = [camera.position, target, position0, target0].map(p => p.clone())
+  body.position.y += 2
+  tilt.rotation.x = Math.PI/2
+  for (let i = 0; i < 3; ++i) track(orbit, 'tilt', at)
+  const delta = new Vector3(0, 1, 1)
+  const changed = () => [camera.position, target, position0, target0].map((p, i) => p.clone().sub(before[i]))
+  for (const v of changed()) assert.ok(v.distanceTo(delta) < 1e-8)
+  body.position.y = 1
+  tilt.rotation.x = 0
+  orbit.enabled = false
+  track(orbit, 'tilt', at)
+  for (const v of changed()) assert.ok(v.distanceTo(delta) < 1e-8)
+  orbit.enabled = true
+  track(orbit, 'tilt', at)
+  for (const v of changed()) assert.ok(v.length() < 1e-8)
+  model.dispose()
 })
 
 test('the visor moves first, rides the nose through both droop settings and returns last', () => {

@@ -13,9 +13,11 @@ const vec = value => Array.isArray(value) && value.length === 3 && value.every(N
 export async function inspect(id, study) {
   const { root, record } = await measure(io, directory, id, study)
   const motions = {}
+  const joints = new Map()
   for (const node of root.listNodes()) {
     const { motion, axis, degrees, travel, part, sequence } = node.getExtras()
     if (!motion) continue
+    joints.set(part, (joints.get(part) ?? 0) + 1)
     const label = id + ' / ' + part
     assert.ok(vec(axis) && Math.abs(Math.hypot(...axis)-1) < .001, label + ' hinge direction')
     assert.ok(Number.isFinite(degrees) && (degrees || travel), label + ' motion range')
@@ -38,6 +40,10 @@ export async function inspect(id, study) {
     motions[motion] = (motions[motion] ?? 0) + 1
   }
   assert.ok(Object.keys(motions).length > 0, id + ' missing motion')
+  for (const [key, part] of Object.entries(study.follow ?? {})) {
+    assert.ok(Object.hasOwn(study.shots, key), id + ' unknown tracking view ' + key)
+    assert.equal(joints.get(part), 1, id + ' unique camera joint ' + part)
+  }
   if (study.vertexColors) {
     assert.ok(root.listMeshes().some(mesh => mesh.listPrimitives().some(p =>
       p.getAttribute('COLOR_0'))), id + ' missing vertex colors')

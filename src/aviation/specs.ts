@@ -7,10 +7,12 @@ export type AircraftStudy = {
   name: string; english: string; maker: string; category: string; aliases: string[]
   about: string; sizing: string; limits: string; sources: string[][]
   shots: Record<string, Shot>; shotGroups: Record<string, string[]>
+  /** View name to the unique moving part carrying its focal point. */
+  follow?: Record<string, string>
   sun?: number[]; sunEnergy?: number
 }
 const motionLabels: Record<string,string> = {
-  fan:'风扇', propeller:'螺旋桨', rotor:'旋翼', sweep:'机翼后掠', tilt:'短舱倾转', canopy:'座舱盖',
+  fan:'风扇', propeller:'螺旋桨', rotor:'旋翼', rise:'整机抬升', sweep:'机翼后掠', tilt:'短舱倾转', canopy:'座舱盖',
   flap:'襟翼', brake:'减速板', gear:'起落架', rudder:'方向舵', hatch:'舱门', elevator:'升降舵',
   aileron:'副翼', nozzle:'喷口', visor:'风挡罩', nose:'机头', lift:'登机梯', leadingEdge:'前缘增升面',
 }
@@ -31,6 +33,7 @@ const specificLabels: Partial<Record<AircraftId, Record<string, string>>> = {
   'north-american-p-51d': { hatch:'轮舱内门与着陆灯' },
   'shenyang-j-35a': { elevator:'全动平尾' },
   'airbus-belugaxl': { hatch:'主货舱门与举升臂', lift:'登机梯与扶手' },
+  'bell-boeing-v-22': { hatch:'装卸坡道与支杆', gear:'起落架与轮舱门' },
 }
 export function motionLabel(id: AircraftId, key: string) {
   return specificLabels[id]?.[key] ?? motionLabels[key]
