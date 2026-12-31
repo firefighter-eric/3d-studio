@@ -404,5 +404,30 @@
     "sourceBytes": 44134104,
     "sourceSHA256": "26907d111ef7f7a10fd1eb65acd6758544a558a08d301b874db2d8cbffc50485",
     "previewSHA256": "7c3e15afa9c396a80edccdd6e1d8bf1068a7a974be47671093f53a6790de84f1"
+  },
+  "bell-boeing-v-22": {
+    "size": [
+      25.8,
+      6.7,
+      17.47
+    ],
+    "triangles": 2125800,
+    "instances": 124,
+    "meshes": 116,
+    "bytes": 25154104,
+    "sha256": "14626f3bada2b2c5dd331f2aea0cc7ad481cf80a4bc876aec46e297bdae572a9",
+    "motions": {
+      "hatch": 3,
+      "elevator": 2,
+      "flap": 4,
+      "gear": 28,
+      "rotor": 2,
+      "tilt": 2,
+      "rudder": 2,
+      "rise": 1
+    },
+    "sourceBytes": 45184552,
+    "sourceSHA256": "118c378d654d33f2ecd6f339885aa71e3b99d7a4bd811eeff639893409635a93",
+    "previewSHA256": "6070a5bc89c8a1c1f3080d9826dc988798c9d7a616fb1c77c800a3c9558a3ec1"
   }
 }

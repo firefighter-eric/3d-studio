@@ -10,7 +10,7 @@ export function AircraftCanvas({ id, playback, ...controls }: Props) {
   const spec = airframe(id)
   return <StudyCanvas {...controls} id={id} path={aircraftPath(id)} label={spec.name + '飞机三维视图'}
     spec={spec} asset={airAsset(id)} playback={playback} underside>
-    {bounds => <Aircraft id={id} bounds={bounds} playback={playback} />}
+    {bounds => <Aircraft id={id} bounds={bounds} playback={playback} shot={controls.shot} />}
   </StudyCanvas>
 }
 
