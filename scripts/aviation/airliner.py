@@ -505,7 +505,7 @@ def impeller(blades,R,sweep):
     return blade
 
 
-def stator(radius, count, depth):
+def stator(radius, count, depth, shroud=0.):
     b = blank()
     for j in range(count):
         t = j*tau/count
@@ -517,18 +517,40 @@ def stator(radius, count, depth):
                           r*sin(q+.057*x+.014*z)) for x,z in ring_angles(10)])
         surface(b,"Steel",rows,flip=True,caps=True)
     turn(b,"Dark",[(depth*radius+.09,.38*radius),(depth*radius+.12,1.004*radius)],80)
+    if shroud:
+        # Rear face of the guide-vane support. The annular backing is
+        # also visible looking forward from the bypass outlet.
+        front=depth*radius
+        inner,outer=.38*radius,1.004*radius
+        lip=front+.12
+        turn(b,"Dark",[(lip,outer),(lip+.71*shroud,outer),
+                       (lip+shroud,outer-.28*shroud),
+                       (front+.09+shroud,inner+.28*shroud),
+                       (front+.09+.71*shroud,inner),(front+.09,inner)],80)
+        # Shallow reinforcing ribs across the aft face follow its taper.
+        for j in range(count):
+            rows=[]
+            for t in (.17,.25,.61,.92,.97):
+                r=inner+t*(outer-inner)
+                a=tau*j/count+.088*t
+                y=front+.09+.03*t+shroud
+                section=[(-.60,-.24),(-.46,.63),(-.31,.79),
+                         (.31,.79),(.46,.63),(.60,-.24)]
+                rows.append([(r*cos(a)-u*shroud*sin(a),y+v*shroud,
+                              r*sin(a)+u*shroud*cos(a)) for u,v in section])
+            surface(b,"Steel",rows,flip=True,caps=True)
     return b
 
 
-def fan_set(parent,xyz,blades,r,sweep=1,speed=158):
+def fan_set(parent,xyz,blades,r,sweep=1,speed=158,shroud=0.):
     centre = pivot(parent,"fan-hub",xyz,"fan",(0.,1.,0.),speed)
-    family = "fan-"+str(blades)+"-"+str(r)
+    family = "fan-"+str(blades)+"-"+str(r)+"-"+str(shroud)
     if family not in workshop:
         cone = blank()
         spinner(cone,r)
         cap = finish(centre,"spinner",cone)
         b = finish(centre,"fan-blade",impeller(blades,r,sweep))
-        guide = finish(parent,"outlet-guide",stator(r,blades*2,.49),xyz)
+        guide = finish(parent,"outlet-guide",stator(r,blades*2,.49,shroud),xyz)
         workshop[family] = (cap.data,b.data,guide.data)
     else:
         cap_mesh,blade_mesh,guide_mesh = workshop[family]
@@ -615,7 +637,7 @@ def tyre(b,width,R,bore,h,grooves):
             b[0][index] = (x,y,-.93*h+.16*(z+.93*h))
 
 
-def casting(b,width,bore,vents,main):
+def casting(b,width,bore,vents,main,axle=0.):
     w = width/2
     r = bore
     lip = [(-1.03,.84),(-1.02,.972),(-.94,1.024),(-.86,1.045),(-.79,1.04),(-.744,.995),
@@ -623,6 +645,21 @@ def casting(b,width,bore,vents,main):
            (.812,.973),(.791,.929),(.717,.918),(.542,.852),(.483,.787),
            (.511,.643),(.578,.485),(.646,.431),(.673,.031),(.65,.001)]
     rim(b,"Hub",[(k*w,a*r) for k,a in lip],96)
+    if axle:
+        # Dished inboard casting and the raised inner bearing on an
+        # unbraked nose wheel. Match the axle and the original bead seat.
+        inner=[(-1.048*w,.93*axle),(-1.048*w,axle+.009),
+               (-1.033*w,axle+.013),(-.912*w,axle+.015),
+               (-.864*w,.618*r),(-.848*w,.712*r),(-.903*w,.766*r),
+               (-1.015*w,.809*r),(-1.03*w,.84*r)]
+        rim(b,"Hub",inner,96)
+        rim(b,"Steel",[(-1.049*w,axle),(-1.069*w,axle+.004),
+                       (-1.069*w,axle+.008),(-1.047*w,axle+.011)],96)
+        for j in range(vents):
+            t=(j+.5)*tau/vents
+            y,z=.663*r*sin(t),.663*r*cos(t)
+            ram(b,"Titanium",(-.84*w,y,z),(-.916*w,y,z),.034*r,.034*r,8)
+            ram(b,"Silver",(-.915*w,y,z),(-.928*w,y,z),.023*r,.021*r,8)
     for k in (-1,1):
         rim(b,"Silver",[(k*w*.799,r*1.078),(k*w*.819,r*1.078)])
     bell = [(.657,.418),(.706,.41),(.747,.32),(.76,.264),(.985,.226),
@@ -653,13 +690,13 @@ def casting(b,width,bore,vents,main):
     stroke(b,"Wine",[(.673*w,.813*r*sin(t),.813*r*cos(t)) for t in spacing(-.24,.077,11)],.023*r)
 
 
-def wheel(parent,pos,outward,main,spec):
+def wheel(parent,pos,outward,main,spec,axle=0.):
     width,R,bore,h,vents,grooves = spec
     style = "main-wheel" if main else "nose-wheel"
     if style not in workshop:
         b = blank()
         tyre(b,width,R,bore,h,grooves)
-        casting(b,width,bore,vents,main)
+        casting(b,width,bore,vents,main,axle)
         o = finish(parent,style,b,pos)
         workshop[style] = o.data
     else:

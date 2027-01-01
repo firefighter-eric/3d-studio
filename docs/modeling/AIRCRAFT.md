@@ -19,7 +19,7 @@
 
 ## 中国商飞 C919 · COMAC C919
 
-38.9 × 35.8 × 11.95 米 · 1,969,250 个三角面 · 18.40 MiB · 18 个机位
+38.9 × 35.8 × 11.95 米 · 2,104,926 个三角面 · 19.71 MiB · 18 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/comac-c919) · [参数与参考](../../scripts/aviation/comac-c919.json) · [建模脚本](../../scripts/aviation/comac-c919.py)
 

@@ -290,6 +290,35 @@ def c919_sign(b,slot,x,z,w,h,style,thick,depth):
     brush(b,style,slot,[(x+w*.642,z),(x+w*.642,z+h)],thick,depth)
 
 
+def nose_code(titles, d):
+    # The taper at station 3.2 exposes the back of a floating decal in
+    # the windscreen view. Set the paint close to the skin and return
+    # the outlines just inside it. Leave the lettering faces smooth.
+    mark = blank()
+    c919_sign(mark, ("body",d), 3.199 if d==1 else -4.274, 3.158,
+              1.074, .271, "Ink", .042, .00056)
+    vertices, faces, _, _ = mark
+    out, panels, keys, flat = titles
+    start, count = len(out), len(vertices)
+    out.extend(vertices)
+    out.extend((x-d*.0016,y,z) for x,y,z in vertices)
+    boundary = {}
+    for face in faces:
+        panels.append(tuple(start+i for i in face))
+        panels.append(tuple(start+count+i for i in reversed(face)))
+        keys.extend(("Ink","Ink"))
+        for j,b in enumerate(face):
+            a = face[j-1]
+            if (b,a) in boundary:
+                boundary.pop((b,a))
+            else:
+                boundary[(a,b)] = True
+    for a,b in boundary:
+        flat.append(len(panels))
+        panels.append((start+b,start+a,start+a+count,start+b+count))
+        keys.append("Ink")
+
+
 def swallow():
     # A stack of horizontal paint strips. Both colours split at the
     # rudder gap, so the right-hand crescents follow the rudder.
@@ -307,6 +336,95 @@ def swallow():
     ]
     return [(vermilion,"Vermilion"),(indigo,"Sapphire")]
 
+
+def fairing_section(d,section,y,t,offset=.0):
+    center,lower,upper,width,fullness = profile(section,y)
+    u,v = cos(t),sin(t)
+    # Round the corners while retaining the broad, nearly flat heat shield.
+    k = (1.-2.*fullness*u*u*v*v)**(-.25)
+    return (d*center+(width+offset)*u*k,y-MID,
+            (lower+upper)*.5+((upper-lower)*.5+offset)*v*k)
+
+
+def fairing_shell(b,mat,d,stations,segments):
+    rows = []
+    for i,r in enumerate(stations[1:]):
+        for s in spacing(stations[i][0],r[0],segments)[:-1]:
+            rows.append([fairing_section(d,stations,s,tau*j/96) for j in range(96)])
+    rows.append([fairing_section(d,stations,stations[-1][0],tau*j/96) for j in range(96)])
+    surface(b,mat,rows,caps=True)
+
+
+def pylon_mark(d,sections,face,y,t,off=.001):
+    return fairing_section(d,sections,y,t if face>0 else pi-t,off)
+
+
+def aft_pylon(d,engine):
+    # The white fairing steps up just behind the nacelle. Read the
+    # lower edge separately from the wing fillet, especially where the
+    # bare-metal sleeve and plug remain visible below the fairing.
+    sections = [
+        (12.93,6.060,3.106,3.152,.029,.03),
+        (13.114,6.064,3.091,3.255,.209,.10),
+        (13.503,6.081,3.003,3.345,.276,.31),
+        (14.002,6.091,2.978,3.350,.288,.43),
+        (14.600,6.102,2.928,3.353,.290,.64),
+        (15.280,6.118,2.896,3.355,.287,.78),
+        (15.601,6.122,2.871,3.348,.282,.81),
+        (15.726,6.124,2.849,3.343,.279,.89),
+        (15.817,6.125,2.818,3.340,.273,.92),
+        (16.125,6.130,2.687,3.289,.256,.92),
+        (16.244,6.133,2.660,3.264,.247,.94),
+        (16.279,6.135,2.622,3.260,.243,.94),
+        (16.313,6.137,2.601,3.261,.243,.94),
+        (16.540,6.145,2.594,3.296,.229,.96),
+        (16.737,6.152,2.617,3.325,.213,.95),
+        (17.181,6.169,2.713,3.358,.191,.91),
+        (17.591,6.180,2.817,3.381,.163,.86),
+        (17.839,6.187,2.892,3.356,.139,.76),
+        (18.086,6.190,2.989,3.275,.117,.53),
+        (18.266,6.190,3.047,3.167,.061,.29),
+        (18.332,6.190,3.069,3.120,.019,.03),
+    ]
+    cover = blank()
+    fairing_shell(cover,"Pylon",d,sections,7)
+    # Dark inner shroud between the cold stream duct and the core.
+    # Its underside stays clear of the outlet and central cone.
+    web = [
+        (13.76,6.097,2.395,3.02,.064,.52),
+        (13.98,6.101,2.544,3.05,.112,.61),
+        (14.13,6.102,2.578,3.06,.127,.66),
+        (14.54,6.111,2.626,3.04,.161,.70),
+        (14.96,6.118,2.696,3.01,.167,.82),
+        (15.34,6.120,2.692,2.99,.169,.84),
+        (15.55,6.122,2.625,2.98,.179,.83),
+        (15.70,6.123,2.592,2.96,.181,.88),
+        (15.78,6.124,2.592,2.93,.180,.87),
+        (15.96,6.127,2.555,2.88,.171,.86),
+        (16.14,6.131,2.520,2.79,.165,.85),
+        (16.24,6.133,2.522,2.73,.156,.91),
+        (16.36,6.138,2.536,2.701,.148,.91),
+        (16.78,6.153,2.564,2.70,.133,.86),
+        (17.11,6.166,2.623,2.752,.114,.79),
+        (17.23,6.170,2.672,2.824,.106,.63),
+        (17.29,6.172,2.748,2.852,.091,.39),
+    ]
+    fairing_shell(cover,"Steel",d,web,7)
+    for face in (-1,1):
+        # Trace the joints on the same curved section as the skin.
+        for t,a,b in ((.38,13.206,17.729),(-.606,15.31,17.771)):
+            stroke(cover,"Score",[pylon_mark(d,sections,face,s,t) for s in spacing(a,b,128)],.0033)
+        for s,slope in ((14.216,.018),(15.178,.074),(16.401,.124),(17.215,.031)):
+            stroke(cover,"Score",[pylon_mark(d,sections,face,s-slope*sin(t),t) for t in spacing(-1.569,1.569,80)],.0033)
+        for s in (15.25,15.812,16.454,17.104,17.283):
+            for t in (-.474,-.251,-.003,.231):
+                oval(cover,"Rivet",pylon_mark(d,sections,face,s,t,.0013),(.0021,.0054,.0054),12,6)
+        path = rounded(17.573,-.117,.103,.192,.016,.033,7,4)
+        stroke(cover,"Steel",[pylon_mark(d,sections,face,y,t,.0018) for y,t in path],.003,7,True)
+        rows = [[pylon_mark(d,sections,face,17.573+f*(s-17.573),-.117+f*(t+.117),.002) for s,t in path]
+                for f in (.008,.32,.71,.99)]
+        surface(cover,"Liner",rows,flip=face<0)
+    finish(engine,"pylon",cover)
 
 # Assembly: cabin_shell
 def cabin_shell(root):
@@ -451,7 +569,7 @@ def turbofans(root):
         engine = link(root,"leap-1c")
         cowl(d,engine)
         xc = d*(ENGINE-.044)
-        fan_set(engine,(xc,13.24-MID,1.909),18,77*.0254*.5,1.16)
+        fan_set(engine,(xc,13.24-MID,1.909),18,77*.0254*.5,1.16,shroud=.014)
         inner = blank()
         rear_duct(inner,[(13.736,.181),(13.768,.367),(13.844,.456),(14.03,.674),
                          (14.52,.727),(14.986,.821),(15.284,.809),(15.42,.78),
@@ -500,28 +618,7 @@ def turbofans(root):
                 p = inlet(d,s,j*tau/56,.004)
                 oval(b,"Rivet",p,(.0061,.0061,.0061),8,4)
         finish(engine,"cowl-latches",b)
-        pylon = blank()
-        # Chordwise sections over the cowl, faired into the underside of
-        # the wing. Vertical relief follows the nacelle's downward taper.
-        sections = [
-            (12.93,d*6.06,3.129,.029,.023),(13.114,d*6.064,3.173,.209,.082),
-            (13.503,d*6.081,3.174,.276,.171),(14.002,d*6.091,3.09,.288,.26),
-            (14.6,d*6.102,2.944,.29,.409),(15.28,d*6.118,2.77,.287,.585),
-            (15.805,d*6.123,2.664,.279,.673),(16.227,d*6.132,2.642,.244,.623),
-            (16.737,d*6.152,2.838,.213,.487),(17.625,d*6.181,2.951,.163,.431),
-            (18.086,d*6.19,2.996,.117,.279),(18.332,d*6.19,3.055,.019,.053),
-        ]
-        pod(pylon,"Pylon",sections,68,76)
-        for angle in (.38,pi-.38):
-            run = []
-            for s in spacing(13.206,17.729,49):
-                x,z,w,h = profile(sections,s)
-                run.append((x+d*(w+.001)*cos(angle),s-MID,z+h*sin(angle)))
-            stroke(pylon,"Score",run,.005)
-        for y in (14.216,15.178,16.401):
-            x,z,w,h = profile(sections,y)
-            stroke(pylon,"Score",[(x+(w+.001)*u,y-MID,z+h*v) for u,v in ring_angles(64)],.004,7,True)
-        finish(engine,"pylon",pylon)
+        aft_pylon(d,engine)
 
 # Assembly: landing_gear
 def landing_gear(root):
@@ -571,7 +668,7 @@ def landing_gear(root):
     b = blank()
     for d in (-1,1):
         x = d*.25
-        wheel(nose,(x,y,.328),d,False,spec)
+        wheel(nose,(x,y,.328),d,False,spec,axle=.084)
         side_panel(b,"Porcelain",d*.336,[(4.444,1.85),(5.43,1.839),(5.471,1.412),
                                            (4.51,1.396)],.034)
         side_panel(b,"Wine",d*.354,[(5.289,1.829),(5.31,1.832),(5.347,1.419),
@@ -837,7 +934,7 @@ def china_eastern(root):
         legend(titles,"Ink",slot,"B-919A",26.44 if d==1 else -29.063,4.982,2.623,.262,.121,.0)
         legend(titles,"Ink",slot,"COMAC",31.567 if d==1 else -33.89,4.922,1.146,.163,.167)
         c919_sign(titles,slot,32.978 if d==1 else -32.574,4.919,.863,.153,"Ink",.022,.007)
-        c919_sign(titles,slot,3.199 if d==1 else -4.274,3.158,1.074,.271,"Ink",.042,.007)
+        nose_code(titles,d)
         legend(titles,"Ink",("plate",d,.355),"19A",4.668 if d==1 else -5.137,1.541,.452,.141,.131,0,.003)
         for x,z,s in [(4.055,4.536,.263),(5.83,5.292,.122)]:
             x *= d
