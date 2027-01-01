@@ -19,9 +19,7 @@ npm run dev
 打开 [http://localhost:5180/](http://localhost:5180/)。开发端口固定为 **5180**，构建预览固定为 **5181**；重复启动会核对服务所属目录和响应，确认是本项目后复用。服务默认监听 `0.0.0.0`，可使用终端显示的局域网地址。完整环境要求、端口冲突处理见 [开发指南](docs/DEVELOPMENT.md)。
 
 ```sh
-npm run check    # TypeScript 检查
-npm test         # 检查玩法、模型、模型库与实时动画
-npm run build    # TypeScript 检查并生成 dist/
+npm run verify   # 运行全套测试、检查类型并构建 dist/
 npm run preview  # 提供已经构建的 dist/，不会自行重新构建
 ```
 

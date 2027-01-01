@@ -22,7 +22,9 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Vite 开发服务，固定 `http://localhost:5180/` |
 | `npm run check` | TypeScript 项目检查，不产生网站构建 |
-| `npm test` | `tsx --test` 运行 package.json 明确列出的测试文件 |
+| `npm test` | 自动发现并运行 `src/` 和 `scripts/` 中的测试 |
+| `npm run verify` | 全套测试、类型检查和生产构建，与合入主分支前的 CI 一致 |
+| `npm run verify:aircraft` | 飞机批次内检查模型、资产、模型库和真实比例，再执行生产构建 |
 | `npm run build` | TypeScript 检查，再执行 Vite 构建，输出 `dist/` |
 | `npm run preview` | 提供现有 `dist/`，固定 `http://localhost:5181/` |
 
@@ -48,7 +50,7 @@ curl -i -H 'Accept: text/x-vite-ping' http://127.0.0.1:5180/
 5. 按 [测试指南](TESTING.md) 选择自动与实际浏览器验证；在同一项变更中更新相应文档。
 6. 查看实际 diff，只有准备发布时才执行 [发布流程](RELEASE.md)。本地运行或测试不等于发布。
 
-新增测试文件需要加入 `package.json` 的 `test` 列表；目前不是扫描全部测试文件的自动发现配置。简单文案或文档修改不必新增镜像测试，重点是事实和链接。
+新增测试放在 `src/` 或 `scripts/` 下，文件名以 `.test.ts`、`.test.tsx`、`.test.js` 或 `.test.mjs` 结尾。临时检查文件放在 `output/`，避免进入自动测试。
 
 ## 制作工具与再生命令
 
