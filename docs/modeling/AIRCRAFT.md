@@ -131,7 +131,7 @@
 
 ## 波音 747-8I · Boeing 747-8 Intercontinental
 
-76.25 × 68.4 × 19.4 米 · 2,635,976 个三角面 · 21.65 MiB · 20 个机位
+76.25 × 68.4 × 19.4 米 · 2,783,972 个三角面 · 23.07 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/boeing-747-8i) · [参数与参考](../../scripts/aviation/boeing-747-8i.json) · [建模脚本](../../scripts/aviation/boeing-747-8i.py)
 

@@ -200,6 +200,18 @@ def skin(g, col, rows, loop=False, rev=False, caps=False, smooth=True):
         g[3].extend([False,False])
 
 
+def crown(g,col,start,n,center,rev=False):
+    # Share the entire border of the last curved strip. A single n-gon would
+    # force a planar tessellation of the long, nearly collinear glass edges.
+    hub = len(g[0])
+    g[0].append(center)
+    for k in range(n):
+        a,b = start+k,start+(k+1)%n
+        g[1].append((b,a,hub) if rev else (a,b,hub))
+    g[2].extend([col]*n)
+    g[3].extend([True]*n)
+
+
 def quadgrid(g, col, a, b, d, e, rev=False):
     patch(g, col, [a,b,e,d], rev)
 
@@ -850,7 +862,7 @@ def aperture(g,s,y,z,w,h,cover,tint="c",lift=.0,blind=False):
     # Coordinates wrap the noncircular forebody rather than sit on a chord.
     def power(a):
         return (abs(a)**.753)*(1 if a>0 else -1)
-    path = [(power(cos(a))*.5*w,power(sin(a))*.5*h) for a in circle(28)]
+    path = [(power(cos(a))*.5*w,power(sin(a))*.5*h) for a in circle(48)]
     def point(u,v,d):
         return barrel_x(y+u,z+v,s,d+lift)
     if blind:
@@ -858,7 +870,7 @@ def aperture(g,s,y,z,w,h,cover,tint="c",lift=.0,blind=False):
     else:
         band = "P" if cover=="B" else "I"
         profile = [(1.,.001,band),(.965,.006,"P"),(.915,.009,"T"),(.887,.011,"G"),
-                   (.837,.009,"K"),(.807,.007,tint),(.712,.008,tint)]
+                   (.837,.009,"K"),(.807,.007,tint)]
     for j,(size,offset,colour) in enumerate(profile):
         loop = [point(u*size,v*size,offset) for u,v in path]
         if j:
@@ -866,11 +878,14 @@ def aperture(g,s,y,z,w,h,cover,tint="c",lift=.0,blind=False):
         old,prev = colour,loop
     if blind:
         return
-    for size in (.38,.127):
-        loop = [point(u*size,v*size,.0083) for u,v in path]
-        skin(g,tint,[prev,loop],True,s<0)
-        prev = loop
-    patch(g,tint,loop,s<0)
+    # The acrylic pane has a shallow rise towards the middle. All inner rings
+    # share vertices, giving the reflected sky a continuous surface.
+    rows = [prev]
+    for size in (.712,.38,.127):
+        depth = .00831-.00131*(size/.807)**6
+        rows.append([point(u*size,v*size,depth) for u,v in path])
+    skin(g,tint,rows,True,s<0)
+    crown(g,tint,len(g[0])-len(path),len(path),point(.0,.0,.00831),s<0)
 
 
 def crane_art(radius):
@@ -941,14 +956,23 @@ def vane_disc(g,s,direction,z0,z1):
         points = clip_arm(points,.0,-1.,z1)
         gap = -.012 if direction<0 else .008
         points = clip_arm(points,direction,-.652*direction,-(fin_hinge(0.)+gap)*direction)
-        if len(points)>2:
-            loop = []
-            for y,z in points:
-                d = .005
-                if direction>0:
-                    d -= .015*max(0.,1.-(y-fin_hinge(z))/.175)
-                loop.append(fin_xyz(y,z,s,d))
-            patch(g,"W",loop,s<0,True)
+        if len(points)<3:
+            continue
+        strips = [points]
+        if direction>0:
+            # At this break the sloped film over the hinge socket meets the
+            # normal rudder surface. No printed trapezoid can span both.
+            edge = fin_hinge(0.)+.175
+            strips = [clip_arm(points,side,-.652*side,-edge*side) for side in (-1.,1.)]
+        for strip in strips:
+            if len(strip)>2:
+                loop = []
+                for y,z in strip:
+                    d = .005
+                    if direction>0:
+                        d -= .015*max(0.,1.-(y-fin_hinge(z))/.175)
+                    loop.append(fin_xyz(y,z,s,d))
+                patch(g,"W",loop,s<0,True)
 
 
 def wing_profile(x):
@@ -1059,11 +1083,18 @@ def roller_cover(g,s,x,k,aft):
         rows.append(ringrow)
     skin(g,"F",rows,True,s<0)
     patch(g,"P",rows[-1 if aft else 0],(s<0)==aft)
-    if aft:
-        patch(g,"G",rows[13],s>0)
-    else:
-        patch(g,"G",rows[15],s<0)
+    # The split reveals the inside of both halves of the fairing.
+    # Turn each shell back from the opening to its recessed rib. The rim
+    # and the cavity wall remain separate smoothing regions.
     end = rows[0 if aft else -1]
+    inner_sections = rows[:14] if aft else rows[15:][::-1]
+    lining = []
+    for row in inner_sections:
+        center = (Vector(row[0])+Vector(row[len(row)//2]))*.5
+        lining.append([Vector(pt).lerp(center,.044) for pt in row])
+    skin(g,"G",[end,lining[0]],True,(s>0)==aft,False,False)
+    skin(g,"G",lining,True,(s>0)==aft)
+    patch(g,"G",lining[-1],(s>0)==aft)
     tube(g,"I",end,.009,7,True)
     if aft:
         y = h+.176
@@ -1244,11 +1275,23 @@ def bearing_pin(g,p,ax,w,r,dark=False):
         cylinder(g,"G" if dark else "T",a+s*v*.004,a+s*v*.012,.44*r,8)
 
 
-def hardline(g,color,points,r=.008):
+def hardline(g,color,points,r=.008,elbows=False):
     # Fair the elbows of a hydraulic line without changing its end fittings.
     vs = [Vector(points[0])]
     for k in range(1,len(points)-1):
         a,b,c = Vector(points[k-1]),Vector(points[k]),Vector(points[k+1])
+        if elbows:
+            # The short return over the brake body needs a constant-radius
+            # elbow tangent to both runs, even where their lengths differ.
+            u,v = norm(b-a),norm(c-b)
+            d = min(.049,.416*(b-a).length,.416*(c-b).length)
+            axis = norm(u.cross(v))
+            angle = acos(max(-1.,min(1.,u.dot(v))))
+            center = b-d*u+axis.cross(u)*(d/tan(.5*angle))
+            arm = b-d*u-center
+            for t in fracs(6):
+                vs.append(center+Quaternion(axis,t*angle)@arm)
+            continue
         u,v = b+(a-b)*.294,b+(c-b)*.294
         for t in fracs(4):
             vs.append(u*(1.-t)**2+2.*b*t*(1.-t)+v*t*t)
@@ -1273,9 +1316,22 @@ def hydraulic_ram(g,p,q,r):
 
 def bevel_plate(g,col,outline,d,rev=False):
     q = Vector(d)
-    path = [Vector(v) for v in outline]
-    skin(g,col,[path,[p+q for p in path]],True,rev,True,False)
-    tube(g,col,path,.007,7,True)
+    path = rounded_loop(outline,.026,5)
+    wall = [p+q for p in path]
+    start,n = len(g[0]),len(path)
+    skin(g,col,[path,wall],True,rev,False,False)
+    center = sum(path,Vector(ZERO))/n
+    crown(g,col,start,n,center,not rev)
+    crown(g,col,start+n,n,center+q,rev)
+    # Clock each rolled edge section to the plate thickness, so that a long
+    # straight edge followed by a short return cannot turn the rim inside out.
+    rim = []
+    for i,p in enumerate(path):
+        tangent = norm(norm(path[(i+1)%n]-p)+norm(p-path[i-1]))
+        side = norm(tangent.cross(q))
+        axis = side.cross(tangent)
+        rim.append([p+.007*(side*sin(t)+axis*cos(t)) for t in circle(9)])
+    skin(g,col,rim+[rim[0]],True)
 
 
 def line_clamp(g,pos,ax,r):
@@ -1440,6 +1496,15 @@ def windshield(side,j,u,v,d=0.):
 def glazed_band(g,s,j,w,h,mx,my):
     def section(u,v,d):
         return windshield(s,j,u,v,d)
+    def seat(u,v,d,weight=1.):
+        # The metal retainer follows the curved fuselage, but the laminate
+        # sits on a nearly planar seat. Ease the difference through the seal.
+        x,y,z = section(u,v,d)
+        if j==0:
+            plane = 8.367+.892*(y-4.416)-.623*(abs(x)-.024)
+        else:
+            plane = 8.458+.476*(y-5.211)-1.541*(abs(x)-.965)
+        return (x,y,lerp(z,plane+.017+d,weight))
     # Perimeter strip, compression seal and the slightly dished glass.
     for a,b,c,r,col in [(0.,0.,.010,.003,"D"),(.005,.004,.013,.005,"I"),
                         (.009,.008,.015,.005,"M"),(mx-.003,my-.003,.015,.012,"L"),
@@ -1454,18 +1519,26 @@ def glazed_band(g,s,j,w,h,mx,my):
             x,y = loop[-1]
             n = 29 if q%2==0 and j==0 else 15
             loop.extend([(lerp(x,u1/w,t),lerp(y,v1/h,t)) for t in fracs(n)[1:-1]])
-        row = [section(u,v,c) for u,v in loop]
+        row = [seat(u,v,c,ease((a-mx)/.011)) for u,v in loop]
         if a:
             skin(g,previous_col,[prev,row],True,s<0)
         prev = row
         previous_col = col
     rows = [prev]
+    # Slight biaxial camber, tangent at the centre of each pane. Keep the
+    # outer reveal on the seal, including its four small corner radii.
+    hu = max(abs(u-.5) for u,v in loop)
+    hv = max(abs(v-.5) for u,v in loop)
     for factor in [.918,.80,.67,.53,.4,.29,.20,.12,.06,.01]:
-        rows.append([section(.5+(u-.5)*factor,.5+(v-.5)*factor,.014+.002*(1.-factor))
-                     for u,v in loop])
+        row = []
+        for u,v in loop:
+            a,b = (u-.5)*factor,(v-.5)*factor
+            rise = .002*(1.-(a/hu)**2)*(1.-(b/hv)**2)
+            row.append(seat(.5+a,.5+b,.014+rise))
+        rows.append(row)
     tone = "V" if j!=1 else "C"
     skin(g,tone,rows,True,s<0)
-    patch(g,tone,rows[-1],s<0)
+    crown(g,tone,len(g[0])-len(loop),len(loop),seat(.5,.5,.016),s<0)
     for vertical in (True,False):
         if vertical:
             total = 17
@@ -2563,7 +2636,7 @@ def composite_blades(g):
         r = .357+(1.32969-.357)*v
         theta,y0,w,c,f,twist = fan_blade(r)
         face,back = [],[]
-        for u in [0.,.019,.094,f+.022,.259,.385,.52,.676,.82,.932,.986,1.]:
+        for u in [0.,.0018,.019,.094,f+.022,.259,.385,.52,.676,.82,.932,.986,1.]:
             # Chordwise camber, the short-radius titanium wrap, and a
             # tapered blunt exit edge in axial view.
             dy = c*u*(1.+.187*sin(u*pi))
@@ -2579,10 +2652,10 @@ def composite_blades(g):
         skin(g,"t",rows,True,True,True)
         for j in range(len(rows)-1):
             i = start+n*j
-            g[2][i:i+3] = ["i"]*3
-            g[2][i+n-3:i+n] = ["i"]*3
+            g[2][i:i+4] = ["i"]*4
+            g[2][i+n-4:i+n] = ["i"]*4
         for t in [1,3]:
-            p = rows[t][1]
+            p = rows[t][2]
             bead(g,"i",p,(.003,.005,.004),8,4)
 
 
@@ -2628,7 +2701,7 @@ def vane_ring(g,label,r0,r1,y0,dy,chord,angle,sweep,thickness,count):
             y = y0+dy*t
             r = lerp(r0,r1,t)
             top,base = [],[]
-            for u in [.0,.063,.297,.644,.91,1.]:
+            for u in [.0,.004,.063,.297,.644,.91,.995,1.]:
                 p = a+sweep*t+angle*u+.031*sin(u*pi)
                 w = thickness*(1.-.487*u)*sqrt(4.*u*(1.-u))/r
                 top.append(polar(y+chord*u,r,p+w))
@@ -3058,7 +3131,7 @@ def articulated_truck(g):
         for j in range(3):
             x = (.082+.019*j)*f
             hardline(g,"G",[(x,.47,.073),(x,.51,.117),(x,.188,.227),(x*1.4,.062,.285),
-                     (x*1.4,-.103,.27),(x,-.268,.204),(x,-.612,.151),(x,-.689,.067)],.007)
+                     (x*1.4,-.103,.27),(x,-.268,.204),(x,-.612,.151),(x,-.689,.067)],.007,True)
 
 
 def truck_beams(root):
@@ -3329,13 +3402,75 @@ def wheel_well(g,s,under_wing):
         tube(g,"T",[face(a0,y,.013) for y in interval(start,end,14)],.007,6)
 
 
+def inner_door(g,s):
+    # Small inboard body-gear door. The tie rod runs from the reinforced
+    # inner face of the panel to a bearing on the shock strut.
+    def at(u,t,d=.0):
+        y = lerp(lerp(38.619,39.603,u),lerp(38.638,39.524,u),t)
+        z = lerp(1.79,1.431-.019*u,t)
+        return Vector((s*(lerp(.704,.638,t)+d),y,z))
+    bevel_plate(g,"F",[at(a,b) for a,b in [(0.,0.),(1.,0.),(1.,1.),(0.,1.)]],
+                (-s*.035,.0,.0),s<0)
+    # Rolled stiffeners and rivets sit on the rear face, below the top hinge.
+    for u in [.037,.253,.609,.959]:
+        moulding(g,"k",at(u,.137,.001),at(u,.943,.001),.012,.006,.0025,AX)
+        for t in interval(.191,.837,7):
+            cylinder(g,"T",at(u+.013,t,-.002),at(u+.013,t,.0025),.0036,7,.0029)
+    for t in [.166,.924]:
+        for u in interval(.065,.928,20):
+            cylinder(g,"T",at(u,t,-.002),at(u,t,.0025),.0036,7,.0029)
+    for u in (.127,.862):
+        cylinder(g,"k",at(u-.068,.113,.013),at(u+.068,.113,.013),.021,15)
+        p = at(u,.205,.006)
+        moulding(g,"k",at(u,.106,.006),p,.045,.023,.005,AX)
+        bearing_pin(g,p,AX,.017,.012)
+    u,t = .568,.658
+    base = at(u,t,.002)
+    a = at(u,t,.054)
+    b = Vector((s*1.723,38.951,1.538))
+    p = at(u,t-.143,.004)
+    q = at(u,t+.143,.004)
+    moulding(g,"k",p,q,.112,.015,.006,AX)
+    for delta in (-1.,1.):
+        for z in (p,q):
+            tip = z+Vector((s*.008,delta*.041,.0))
+            cylinder(g,"T",vec(tip,AX,-s*.009),vec(tip,AX,s*.005),.007,6)
+        dy = delta*.024
+        for pivot,v in [(a,base),(b,Vector((s*1.849,38.95,1.538)))]:
+            moulding(g,"k",vec(v,AY,dy),vec(pivot,AY,dy),.013,.045,.006)
+            cylinder(g,"k",vec(pivot,AY,dy-.006),vec(pivot,AY,dy+.006),.023,16)
+    for pivot in (a,b):
+        bearing_pin(g,pivot,AY,.069,.016)
+    cylinder(g,"L",a,b,.0114,16)
+    for p,q in [(a,b),(b,a)]:
+        axis = norm(q-p)
+        cylinder(g,"T",p,vec(p,axis,.058),.016,15,.013)
+        cylinder(g,"k",vec(p,axis,.056),vec(p,axis,.074),.0167,6)
+        cylinder(g,"k",vec(p,axis,.087),vec(p,axis,.118),.0132,14)
+
+
 def main_gear_door(g,s,wing):
     rows = []
     for t in interval(.0,1.,20):
         row = [gate_point(s,u,t,wing,.0) for u in fracs(8)]
         row += [gate_point(s,u,t,wing,-.054) for u in interval(1.,.0,8)]
         rows.append(row)
-    skin(g,"F",rows,True,s>0,True)
+    # Close the root and free end in pairs across the actual folded sheet.
+    # Both caps follow the wing underside, including its chordwise camber.
+    start = len(g[0])
+    first = len(g[1])
+    skin(g,"F",rows,True,s>0)
+    for j in range(len(rows)-1):
+        # Sharp returns do not share their normals with the broad outer sheet.
+        g[3][first+18*j+8] = False
+        g[3][first+18*j+17] = False
+    for j in (0,len(rows)-1):
+        k = start+j*18
+        for i in range(8):
+            face = (k+i,k+i+1,k+16-i,k+17-i)
+            g[1].append(face if (j==0)==(s>0) else face[::-1])
+            g[2].append("F")
+            g[3].append(False)
     for n in [0,8]:
         tube(g,"L",[row[n] for row in rows],.009,6)
     for n in [6,16]:
@@ -3345,8 +3480,8 @@ def main_gear_door(g,s,wing):
         path = [gate_point(s,u,t,wing,-.067) for t in interval(.037,.963,20)]
         tube(g,"k",path,.018,7)
         for t in interval(.058,.923,13):
-            p = gate_point(s,u,t,wing,-.074)
-            bead(g,"D",p,(.009,.008,.009),7,4)
+            p = gate_point(s,u,t,wing,-.085)
+            bead(g,"D",p,(.006,.008,.009),7,4)
     for t in [.102,.344,.796]:
         path = [gate_point(s,u,t,wing,-.083) for u in interval(.035,.961,12)]
         tube(g,"L",path,.018,8)
@@ -3364,10 +3499,14 @@ def main_gear_door(g,s,wing):
         section = []
         for t in interval(.016,.987,24):
             x,y,z = gate_point(s,side,t,wing,-.013)
+            # The folded edge sits proud of the door. A coplanar flange here
+            # would flicker against the sidewall when viewed from behind.
+            y -= .0035*(1.-2.*side)
             d = thickness*(.59+.57*sin(t*pi))
             q = [(x,y,z),(x-s*d,y,z),(x-s*d,y+.023*(1.-2.*side),z),(x,y+.023*(1.-2.*side),z)]
             section.append(q)
-        skin(g,"k",section,True,(side>.5)==(s>0),True)
+        skin(g,"k",[rounded_loop(profile,.004,3) for profile in section],
+             True,(side>.5)==(s>0),True)
         for points in section[::3]:
             cylinder(g,"T",points[1],vec(points[1],AX,-s*.005),.008,7)
         for i in [0,1]:
@@ -3380,10 +3519,7 @@ def main_gear_door(g,s,wing):
         skin(g,"P",[[vec(v,AZ,-.015) for v in row] for row in lip],False,s>0)
         tube(g,"T",lip[-1],.015,7)
     else:
-        p = [(s*a,b,c) for a,b,c in [(.704,38.619,1.79),(.704,39.603,1.79),
-             (.638,39.524,1.412),(.638,38.638,1.431)]]
-        bevel_plate(g,"F",p,(-s*.035,.0,.0),s<0)
-        cylinder(g,"L",(s*.675,39.31,1.523),(s*.98,39.302,1.833),.018,9)
+        inner_door(g,s)
         for u in [.05,.31,.75,.96]:
             p = gate_point(s,u,.115,False,-.133)
             cylinder(g,"k",p,(s*3.047,p[1],2.426),.027,12)
