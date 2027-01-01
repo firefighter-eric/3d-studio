@@ -75,7 +75,7 @@
 
 ## 空客 A380-800 · Airbus A380-800
 
-72.73 × 79.75 × 24.17 米 · 4,464,166 个三角面 · 32.61 MiB · 22 个机位
+72.73 × 79.75 × 24.17 米 · 4,484,742 个三角面 · 32.71 MiB · 22 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/airbus-a380-800) · [参数与参考](../../scripts/aviation/airbus-a380-800.json) · [建模脚本](../../scripts/aviation/airbus-a380-800.py)
 

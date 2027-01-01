@@ -1023,7 +1023,7 @@ def powerplant(root):
             else:
                 link(e,"reverser" if i==0 else "fan-case",latches)
                 link(e,"pylon",mount)
-            fan_set(e,(0,1.76,0),24,116*.0254/2,.945,124+11*i+3*d)
+            fan_set(e,(0,1.76,0),24,116*.0254/2,.945,124+11*i+3*d,shroud=.020)
 
 # Assembly: belly
 def belly(root):
@@ -1125,7 +1125,7 @@ def nose_leg(root):
     for z,r in ((.805,.184),(1.45,.189),(1.542,.201),(1.922,.223),(2.286,.227),(2.592,.237)):
         ram(b,"Steel",(0,y,z-.03),(0,y,z+.027),r,r,28)
     for d in (1,-1):
-        wheel(group,(.525*d,y,h),d,False,(.455,.635,.2794,h,10,4))
+        wheel(group,(.525*d,y,h),d,False,(.455,.635,.2794,h,10,4),axle=.13)
         x = .085*d
         for p,q in [((x,y+.091,.704),(x,y+.502,1.22)),((x,y+.502,1.22),(x,y+.145,1.647))]:
             ram(b,"Hub",p,q,.055,.051)
