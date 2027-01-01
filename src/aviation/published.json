@@ -5,11 +5,11 @@
       11.95,
       38.9
     ],
-    "triangles": 1969250,
+    "triangles": 2104926,
     "instances": 222,
     "meshes": 181,
-    "bytes": 19291552,
-    "sha256": "b1f12494c4e9cc55b2bd4b6c5062a71b03f184bdcb64938fa8bafd7c37ee3ad9",
+    "bytes": 20663340,
+    "sha256": "ff23f5b359fc849e9a4a7af5b651f55b3b1ac2ae86fdfc0d29dc7c650f75cc22",
     "motions": {
       "elevator": 2,
       "rudder": 1,
@@ -17,9 +17,9 @@
       "aileron": 2,
       "flap": 4
     },
-    "sourceBytes": 33633896,
-    "sourceSHA256": "bbecb45d90ba43ca8faa51a8fa193b6325970d3eecef4ea6ac57acdf3ac9df93",
-    "previewSHA256": "6436244ab88cf0c537bbc48415bb27d1f2f0483df537a2c26280eb2649e4fe28"
+    "sourceBytes": 35913264,
+    "sourceSHA256": "96ed14e7f44a68e170b667dba8d270000b234b8612a95ff0e76f03d3fcb37cdc",
+    "previewSHA256": "d984ffe67277b73c239c4131faca9eb7486d2d61ebd2dd9d33c23fffdfbe853f"
   },
   "lockheed-sr-71a": {
     "size": [
