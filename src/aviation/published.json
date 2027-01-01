@@ -228,11 +228,11 @@
       11.4,
       62.1
     ],
-    "triangles": 3879613,
+    "triangles": 3916965,
     "instances": 135,
     "meshes": 117,
-    "bytes": 38242264,
-    "sha256": "0ba8955970c71a95894b84a2c8255e9ec8e7deb0908f07e2de20e26f691336f8",
+    "bytes": 38601992,
+    "sha256": "25dbd023e053e7d1ae72bb10defa36c83ed831d80ac991d0f5c7f73bdebc6335",
     "motions": {
       "aileron": 4,
       "nozzle": 8,
@@ -241,9 +241,9 @@
       "nose": 1,
       "rudder": 2
     },
-    "sourceBytes": 65359572,
-    "sourceSHA256": "bf050b01d2fe991a748f9d4a7353ac691bd8d9a35d517d0a0be56bf4e591d447",
-    "previewSHA256": "f7cea45e468f27b6ab96943281f2e4292a4bdcb8b798fc70aef6517e05e07949"
+    "sourceBytes": 66047188,
+    "sourceSHA256": "2590ac4436ceeef2b65bcac9184093e3c33f10425d33680a12871b779a7892eb",
+    "previewSHA256": "ea3f3dffffda937146421a8e6475f654f363af33d64102741f8e8b6a2821c6b7"
   },
   "grumman-f-14d": {
     "size": [
