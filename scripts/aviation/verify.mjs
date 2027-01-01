@@ -10,8 +10,33 @@ export const catalogue = 'src/aviation/published.json'
 
 const vec = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite)
 
+// Blender can triangulate a cap with collinear rim vertices into empty
+// faces. Inspect the exported coordinates once per mesh, including shared
+// meshes. Small hardware has valid sub-millimetre faces, so use no epsilon.
+export function checkFaces(label, positions, indices) {
+  assert.ok(positions.length > 0 && positions.length % 3 === 0, label + ' incomplete vertex')
+  const count = indices?.length ?? positions.length / 3
+  assert.ok(count > 0 && count % 3 === 0, label + ' incomplete triangle')
+  for (let i = 0; i < count; i += 3) {
+    const a = indices ? 3 * indices[i] : 3 * i
+    const b = indices ? 3 * indices[i + 1] : a + 3
+    const c = indices ? 3 * indices[i + 2] : a + 6
+    const x = positions[b] - positions[a], u = positions[c] - positions[a]
+    const y = positions[b+1] - positions[a+1], v = positions[c+1] - positions[a+1]
+    const z = positions[b+2] - positions[a+2], w = positions[c+2] - positions[a+2]
+    const nx = y*w - z*v, ny = z*u - x*w, nz = x*v - y*u
+    if (!Number.isFinite(nx) || !Number.isFinite(ny) || !Number.isFinite(nz)) assert.fail(label + ' invalid vertex at triangle ' + i / 3)
+    if (nx === 0 && ny === 0 && nz === 0) assert.fail(label + ' zero area at triangle ' + i / 3)
+  }
+}
+
 export async function inspect(id, study) {
   const { root, record } = await measure(io, directory, id, study)
+  for (const mesh of root.listMeshes()) {
+    for (const p of mesh.listPrimitives()) {
+      checkFaces(id + ' / ' + mesh.getName(), p.getAttribute('POSITION').getArray(), p.getIndices()?.getArray())
+    }
+  }
   const motions = {}
   const joints = new Map()
   for (const node of root.listNodes()) {
