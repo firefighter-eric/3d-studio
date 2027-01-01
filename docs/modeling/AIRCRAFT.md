@@ -145,7 +145,7 @@
 
 ## 空客 A350-1000 · Airbus A350-1000
 
-73.78 × 64.7502 × 17.26 米 · 4,086,961 个三角面 · 34.97 MiB · 27 个机位
+73.78 × 64.7502 × 17.26 米 · 4,100,177 个三角面 · 35.07 MiB · 27 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/airbus-a350-1000) · [参数与参考](../../scripts/aviation/airbus-a350-1000.json) · [建模脚本](../../scripts/aviation/airbus-a350-1000.py)
 

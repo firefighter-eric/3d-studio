@@ -206,11 +206,11 @@
       17.26,
       73.78
     ],
-    "triangles": 4086961,
+    "triangles": 4100177,
     "instances": 311,
     "meshes": 252,
-    "bytes": 36669972,
-    "sha256": "8da85206f01153076f43f6e6b03203ff7f7d2ed048fa2f487d6e1c64fbfb4d69",
+    "bytes": 36777000,
+    "sha256": "650e184f73e3b7e9b0ddcf7fcb9a9547a59170ef8ef2c150f56ac29d1af09421",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -218,9 +218,9 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 64519472,
-    "sourceSHA256": "907886cf0fa87377594df8bdc2909f457cddce3c0dd0e5cd6bbe9ea5503c8d86",
-    "previewSHA256": "b5c1b3af82e58abc7f4f15c5c69c42c755bc07043e14ef888addfa26fc1a2a0d"
+    "sourceBytes": 64694496,
+    "sourceSHA256": "8df394e52e2216ecca8e762df600c1ad0c23d0d3ffec45207282688a4118a5fb",
+    "previewSHA256": "506faa999b03fad5a1c98b1af15beb210a602eef7bf8849cc85e44f780cca0a4"
   },
   "concorde": {
     "size": [
