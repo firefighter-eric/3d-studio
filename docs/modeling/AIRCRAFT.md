@@ -173,7 +173,7 @@
 
 ## F-14D 雄猫 · Grumman F-14D Tomcat
 
-19.1008 × 19.5326 × 4.8768 米 · 1,989,450 个三角面 · 25.06 MiB · 20 个机位
+19.1008 × 19.5326 × 4.8768 米 · 2,028,998 个三角面 · 25.52 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/grumman-f-14d) · [参数与参考](../../scripts/aviation/grumman-f-14d.json) · [建模脚本](../../scripts/aviation/grumman-f-14d.py)
 
