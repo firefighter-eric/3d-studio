@@ -1422,15 +1422,35 @@ def nozzle_sheet(s,side):
             for q in (29.044,30.045):
                 r = .013 if q<30. else -.001
                 pin(s,'alu',nac_point(side,q,t,r),(side*sin(t),0,cos(t)),.009,.008,10)
-        nac_ring_part(s,side,a,b)
+        nac_ring_part(s,side,a,b,base)
     nac_ring(s,'nickel',side,[(30.104,.759),(30.111,.757),(30.113,.752),
              (30.108,.745),(30.101,.742)],192,absolute=True)
     nac_ring(s,'steel',side,[(28.956,-.003),(28.97,.005),(28.99,.008),(29.007,.006)],144)
 
-def nac_ring_part(s,side,a,b):
+def folded_liner_seam(s,side,a,rail,gap):
+    # Turn both edges of neighbouring sheets into a shallow channel
+    # under the raised joint strip. Match the section endpoints exactly
+    # so no sightline can escape between the strap and either sheet.
+    profile = [(-1.,.0),(-.806,.159),(-.68,.82),(-.465,1.),
+               (.465,1.),(.68,.82),(.806,.159),(1.,.0)]
+    rows = []
+    for q,r in rail:
+        cx,cz,_ = pod_center(q)
+        depth = .0037*fade(q,30.106,29.985)
+        row = []
+        for t,v in profile:
+            angle = a+gap*t
+            rad = r+depth*v
+            row.append((side*(cx+rad*sin(angle)),q,cz+rad*cos(angle)))
+        rows.append(row)
+    surface(s,'graphite',rows,flip=side>0)
+
+def nac_ring_part(s,side,a,b,liner):
     angles = seq(a+.012,b-.012,18)
-    surface(s,'black',[nac_circle(side,q,angles,size=r) for q,r in (
-        (28.285,.543),(28.449,.570),(28.865,.612),(28.971,.629))],flip=side>0)
+    throat = [(28.285,.543),(28.449,.570),(28.865,.612),(28.971,.629)]
+    surface(s,'black',[nac_circle(side,q,angles,size=r) for q,r in throat],flip=side>0)
+    folded_liner_seam(s,side,a,throat,.012)
+    folded_liner_seam(s,side,a,liner,.0025)
     angles = seq(a-.016,a+.016,3)
     surface(s,'rub',[nac_circle(side,q,angles,size=r) for q,r in (
         (28.44,.56),(28.985,.614),(29.198,.651),(29.918,.718),(30.112,.735))],flip=side>0)
@@ -1469,15 +1489,54 @@ def exhaust_petals(root):
 
 # Assembly: inclined_fins
 
+def fin_saddle(t,u):
+    # Fit the fixed fillet around the circular shroud where it crosses
+    # the aft lip. Keep the forward seat buried in the fixed nacelle.
+    # The aft underside curves away over the individual metal petals.
+    if t<=.28:
+        return 2.994
+    lo,hi = 2.994,3.314
+    for j in range(19):
+        h = mix(lo,hi,.5)
+        a,b,_ = fin_limits(h)
+        q = mix(a,b,t)
+        if t==.0 or t==1.:
+            q += (t-.5)*.008*(1.-u*u)
+        x,station,z = fin_base(1,q,h,u*fin_offset(h,t))
+        cx,cz,r = pod_center(station)
+        # Ease into the trailing radius without a sharp corner at t = 1.
+        sweep = clamp((t-.866)/.134)
+        stand = -.005+.028*fade(q,28.651,28.957)
+        stand += .022*fade(q,29.467,30.185)+.078*sweep*(1.-sqrt(1.-sweep))
+        seat = cz+sqrt((r+stand)**2-(x-cx)**2)
+        if h < mix(2.994,seat-(z-h),fade(t,.28,.5)):
+            lo = h
+        else:
+            hi = h
+    return hi
+
 def fin_mesh(s,side,moving):
     vs = span(0.,[(.025,3),(.16,6),(.84,21),(.971,6),(1.,4)])
     chords = steps(0.,1.,92)
+    widths = seq(-1.,1.,6)
+    sill = {}
+    if not moving:
+        # Extra stations at the curved break over the shingle band.
+        chords = sorted(chords+[mix(a,b,.5) for a,b in zip(chords,chords[1:]) if a>.53])
+        for t in chords:
+            for u in widths:
+                sill[(t,u)] = fin_saddle(t,u)
+    def height(t,u,v):
+        if moving:
+            return mix(3.756,fin_tip(t),v)
+        # All points above the fairing stay on the original loft.
+        return mix(2.994,3.74,v)+(sill[(t,u)]-2.994)*max(.0,1.-v/.447)
     for face in SIDES:
         rows = []
         for v in vs:
             row = []
             for t in chords:
-                h = mix(3.756,fin_tip(t),v) if moving else mix(2.994,3.74,v)
+                h = height(t,face,v)
                 a,b,_ = fin_limits(h)
                 row.append(fin_base(side,mix(a,b,t),h,face*fin_offset(h,t)))
             rows.append(row)
@@ -1485,16 +1544,33 @@ def fin_mesh(s,side,moving):
     for t in (0.,1.):
         rows = []
         for v in vs:
-            h = mix(3.756,fin_tip(t),v) if moving else mix(2.994,3.74,v)
-            a,b,_ = fin_limits(h)
-            edge = mix(a,b,t)
-            rows.append([fin_base(side,edge+(t-.5)*.008*(1-u*u),h,.009*u)
-                         for u in seq(-1,1,6)])
+            row = []
+            for u in widths:
+                h = height(t,u,v)
+                a,b,_ = fin_limits(h)
+                edge = mix(a,b,t)
+                row.append(fin_base(side,edge+(t-.5)*.008*(1-u*u),h,.009*u))
+            rows.append(row)
         surface(s,'iron',rows,flip=(t>.5)==(side>0))
     for j in (0,1):
         rows = []
+        if not moving and not j:
+            # Six strips follow the curved underside, including the rolled
+            # edges. Wind their normals down and away from the fin.
+            for t in chords:
+                row = []
+                for u in widths:
+                    h = sill[(t,u)]
+                    a,b,_ = fin_limits(h)
+                    q = mix(a,b,t)
+                    if t==.0 or t==1.:
+                        q += (t-.5)*.008*(1.-u*u)
+                    row.append(fin_base(side,q,h,u*fin_offset(h,t)))
+                rows.append(row)
+            surface(s,'iron',rows,flip=side>0)
+            continue
         for t in chords:
-            h = (fin_tip(t) if j else 3.756) if moving else (3.74 if j else 2.994)
+            h = (fin_tip(t) if j else 3.756) if moving else 3.74
             a,b,_ = fin_limits(h)
             d = fin_offset(h,t)
             rows.append([fin_base(side,mix(a,b,t),h,-d),fin_base(side,mix(a,b,t),h,d)])

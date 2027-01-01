@@ -27,20 +27,20 @@
       5.6388,
       32.7406
     ],
-    "triangles": 1740973,
+    "triangles": 1761149,
     "instances": 60,
     "meshes": 54,
-    "bytes": 26197888,
-    "sha256": "8cb438c328262073e2e2c7d95f06f72f9f20536bce2926fefe602ee02a7d9298",
+    "bytes": 26577588,
+    "sha256": "adf44693257529465f0a7d2af7674179809cb2bdd92aab71420904128cf1af32",
     "motions": {
       "canopy": 2,
       "rudder": 2,
       "elevator": 2,
       "aileron": 2
     },
-    "sourceBytes": 47325212,
-    "sourceSHA256": "d19ecd912c0f25ee20b12849aebb7f5a386f147122fbee9c8cc0c8bf29c22016",
-    "previewSHA256": "320121d83770f61b48d324cc4a3410956e08f69261acfe9b84e58c1ec429523a"
+    "sourceBytes": 48037220,
+    "sourceSHA256": "5260e6d57a4f68c55ae439d8e6652242436453ec9ea510bc28fea4d6e5c01965",
+    "previewSHA256": "ee01ca7a186c937c8e95cb2338be5568e95d9644d4ea01e8158d903f80446fd5"
   },
   "chengdu-j-20": {
     "size": [

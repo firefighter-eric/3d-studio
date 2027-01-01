@@ -33,7 +33,7 @@
 
 ## 洛克希德 SR-71A 黑鸟 · Lockheed SR-71A Blackbird
 
-32.7406 × 16.9418 × 5.6388 米 · 1,740,973 个三角面 · 24.98 MiB · 20 个机位
+32.7406 × 16.9418 × 5.6388 米 · 1,761,149 个三角面 · 25.35 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/lockheed-sr-71a) · [参数与参考](../../scripts/aviation/lockheed-sr-71a.json) · [建模脚本](../../scripts/aviation/lockheed-sr-71a.py)
 
