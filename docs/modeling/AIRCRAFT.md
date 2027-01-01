@@ -187,7 +187,7 @@
 
 ## 运-20A 鲲鹏 · Xi'an Y-20A Kunpeng
 
-47 × 50 × 15 米 · 2,904,807 个三角面 · 26.80 MiB · 22 个机位
+47 × 50 × 15 米 · 2,940,859 个三角面 · 27.24 MiB · 22 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/xian-y-20) · [参数与参考](../../scripts/aviation/xian-y-20.json) · [建模脚本](../../scripts/aviation/xian-y-20.py)
 

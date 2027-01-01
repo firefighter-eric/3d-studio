@@ -272,11 +272,11 @@
       15,
       47
     ],
-    "triangles": 2904807,
+    "triangles": 2940859,
     "instances": 177,
     "meshes": 136,
-    "bytes": 28100076,
-    "sha256": "0a71c0b0e42c65226a163c340839ebc0a7daa80bce5689e0d1c2800fc96c1cea",
+    "bytes": 28560864,
+    "sha256": "24137fbbea66be6d137d7d38429e9106f4f022a48ea5962706ee13535c0e5771",
     "motions": {
       "fan": 4,
       "elevator": 2,
@@ -286,9 +286,9 @@
       "rudder": 2,
       "aileron": 2
     },
-    "sourceBytes": 47992936,
-    "sourceSHA256": "e9c8efb802fb47145aaaa171d05bd651a271ced5b1cf0e3100360ec83ab22e42",
-    "previewSHA256": "6f59eae11d1e262124deeca2133cd6fc0af8df7f63c6ddda86a2fc9cb84168c4"
+    "sourceBytes": 48795268,
+    "sourceSHA256": "25bcc74f362d31c5c6381dd0b6c750a2dd69db8d865e8bf37a79dfa05c6fd9e6",
+    "previewSHA256": "2b75e22ba4dc253090a50a774617860c7618b4d9ca16adb7e8eb28a36b76111a"
   },
   "sukhoi-su-57": {
     "size": [
