@@ -116,11 +116,11 @@
       17.02,
       62.81
     ],
-    "triangles": 3027221,
+    "triangles": 3039925,
     "instances": 278,
     "meshes": 227,
-    "bytes": 28802916,
-    "sha256": "492118d64ed02afbe8fe203f64df2d220f3dc8a2c6d2a91d11d1c168c18adc7d",
+    "bytes": 28905596,
+    "sha256": "8f10da3842dd622859e29e3e7f786aa10db03d860e1c4931d270b825ceda686b",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -128,9 +128,9 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 51834880,
-    "sourceSHA256": "2d389cf15c7c042ebbf61dfd00c9dd9ff1376480997e8717d6e83485c6dacbc3",
-    "previewSHA256": "ef4a3929767c4c4331c675e908feaa5b71edbd2252e655304c00162970d0556e"
+    "sourceBytes": 52001216,
+    "sourceSHA256": "f96f35398979dd674ee280d36aad80b3db8819e14e41ebf7ebb8d841aeb91009",
+    "previewSHA256": "b814d2b19f3814c59b0fad5a97898fad4c9a61f3d12c7eafd06dbf8e9e688123"
   },
   "northrop-b-2a": {
     "size": [

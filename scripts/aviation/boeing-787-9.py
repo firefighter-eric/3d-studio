@@ -979,7 +979,7 @@ def propulsion(root):
             link(engine,"nacelle",shell)
             link(engine,"core-exhaust",core)
         finish(engine,"fan-cowl",chevron_panels(d))
-        fan_set(engine,(0,1.685,0),20,112*.0254*.5,1.1,148+6*d)
+        fan_set(engine,(0,1.685,0),20,112*.0254*.5,1.1,148+6*d,shroud=.018)
         mount = blank()
         # Inlet fillet, fanned pylon, hot section fairing and boat tail.
         x = d*9.91
@@ -1076,7 +1076,7 @@ def steering(root):
                 (1.26,.138,"Hub"),(1.461,.134,"Hub"),(1.702,.131,"Hub"),(2.124,.15,"Hub")],1)
     ram(b,"Steel",(-.36,y,h),(.36,y,h),.09,.09,28)
     for d in (1,-1):
-        wheel(g,(d*.36,y,h),d,False,(.4064,.508,.2032,h,10,4))
+        wheel(g,(d*.36,y,h),d,False,(.4064,.508,.2032,h,10,4),axle=.09)
         ram(b,"Hub",(0,y,1.115),(d*.442,y,1.115),.059,.054,19)
         ram(b,"Chrome",(d*.392,y,1.115),(d*.154,y+.422,1.286),.032,.037,16)
         ram(b,"Hub",(d*.154,y+.422,1.286),(d*.12,y+.117,1.419),.041,.039,16)
