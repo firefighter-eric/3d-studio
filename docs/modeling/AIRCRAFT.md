@@ -47,7 +47,7 @@
 
 ## 歼-20 · Chengdu J-20
 
-21.2 × 13.01 × 4.69 米 · 1,429,816 个三角面 · 16.32 MiB · 20 个机位
+21.2 × 13.01 × 4.69 米 · 1,431,672 个三角面 · 16.35 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/chengdu-j-20) · [参数与参考](../../scripts/aviation/chengdu-j-20.json) · [建模脚本](../../scripts/aviation/chengdu-j-20.py)
 
