@@ -89,7 +89,7 @@
 
 ## 波音 787-9 梦想客机 · Boeing 787-9 Dreamliner
 
-62.81 × 60.12 × 17.02 米 · 3,027,221 个三角面 · 27.47 MiB · 24 个机位
+62.81 × 60.12 × 17.02 米 · 3,039,925 个三角面 · 27.57 MiB · 24 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/boeing-787-9) · [参数与参考](../../scripts/aviation/boeing-787-9.json) · [建模脚本](../../scripts/aviation/boeing-787-9.py)
 
