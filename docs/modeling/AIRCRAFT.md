@@ -159,7 +159,7 @@
 
 ## 协和式客机 · Concorde 102
 
-62.1 × 25.56 × 11.4 米 · 3,879,613 个三角面 · 36.47 MiB · 31 个机位
+62.1 × 25.56 × 11.4 米 · 3,916,965 个三角面 · 36.81 MiB · 31 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/concorde) · [参数与参考](../../scripts/aviation/concorde.json) · [建模脚本](../../scripts/aviation/concorde.py)
 
