@@ -1,9 +1,13 @@
 name: CI
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -15,6 +19,4 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run check
-      - run: npm test
-      - run: npm run build
+      - run: npm run ${{ startsWith(github.base_ref, 'codex/aircraft-batch-') && 'verify:aircraft' || 'verify' }}

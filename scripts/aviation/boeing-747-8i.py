@@ -888,7 +888,7 @@ def aperture(g,s,y,z,w,h,cover,tint="c",lift=.0,blind=False):
     crown(g,tint,len(g[0])-len(path),len(path),point(.0,.0,.00831),s<0)
 
 
-def crane_art(radius):
+def crane_paths(radius):
     # The wings sweep aft in station space, hence no negative object scale is
     # needed when printing opposite sides of the vertical stabilizer.
     path = [(-.866,.243),(-.858,.268),(-.732,.224),(-.703,.251),
@@ -904,7 +904,12 @@ def crane_art(radius):
     path += bezier2((.478,-.431),(-.055,-.337),(-.315,-.003),(-.857,.236),16)
     bird = [(u*radius,v*radius) for u,v in path]
     rim = [arc2(.0,.0,radius*k,radius*k,n=144)[:-1] for k in [1.,.973]]
-    return cut_contours(rim,.061)+cut_contours([bird],.056)
+    return rim+[bird]
+
+
+def crane_art(radius):
+    outer,inner,bird = crane_paths(radius)
+    return cut_contours([outer,inner],.061)+cut_contours([bird],.056)
 
 
 def fin_station(z):
@@ -949,30 +954,152 @@ def clip_arm(points,ky,kz,b):
     return result
 
 
-def vane_disc(g,s,direction,z0,z1):
-    for cut in crane_art(2.404):
-        points = [(69.882+u,12.426+v) for u,v in cut]
-        points = clip_arm(points,.0,1.,-z0)
-        points = clip_arm(points,.0,-1.,z1)
-        gap = -.012 if direction<0 else .008
-        points = clip_arm(points,direction,-.652*direction,-(fin_hinge(0.)+gap)*direction)
-        if len(points)<3:
-            continue
-        strips = [points]
-        if direction>0:
-            # At this break the sloped film over the hinge socket meets the
-            # normal rudder surface. No printed trapezoid can span both.
-            edge = fin_hinge(0.)+.175
-            strips = [clip_arm(points,side,-.652*side,-edge*side) for side in (-1.,1.)]
-        for strip in strips:
-            if len(strip)>2:
-                loop = []
-                for y,z in strip:
-                    d = .005
-                    if direction>0:
-                        d -= .015*max(0.,1.-(y-fin_hinge(z))/.175)
-                    loop.append(fin_xyz(y,z,s,d))
-                patch(g,"W",loop,s<0,True)
+def vane_shade(rows,i,j):
+    # Use the corner angles of the original loft before cutting the paint.
+    # The hinge lip and the return into the bearing have very unequal widths.
+    center = Vector(rows[i][j])
+    total = Vector(ZERO)
+    for dz in (-1,1):
+        if 0<=i+dz<len(rows):
+            b = Vector(rows[i+dz][j])-center
+            for dy in (-1,1):
+                a = Vector(rows[i][j+dy])-center
+                c = Vector(rows[i+dz][j+dy])-center
+                total += norm((a-b).cross(c))*(a.angle(b)*dy*dz)
+    return norm(total)
+
+
+def crane_inlay(g,rows,first,begin,flap,normals):
+    # Cut the enamel directly into the fin and each moving rudder. Keep the
+    # original section edges as constraints, including the hinge recess.
+    sign = 1 if flap else -1
+    gap = .008 if flap else -.012
+    z0,z1 = (rows[0][0][2]+.013,rows[-1][0][2]-.013) if flap else (9.02,18.30)
+    # Rows start with the 16 bearing samples on a rudder or the 28
+    # leading-edge intervals on the fixed fin. Use only the blue panels.
+    j0,j1 = (16,44) if flap else (28,74)
+    i0 = max(0,sum(row[0][2]<10. for row in rows)-1)
+    i1 = min(len(rows)-1,sum(row[0][2]<14.85 for row in rows))
+    stride = len(rows[0])
+    sites = [(i,j) for i in range(i0,i1+1) for j in range(j0,j1+1)]
+    xyz = [Vector(rows[i][j]) for i,j in sites]
+    chart = [Vector((y-70,z-12)) for x,y,z in xyz]
+    panels = [(i,j) for i in range(i0,i1) for j in range(j0,j1)]
+    w = j1-j0+1
+    paths,edges = [],[]
+    for path in crane_paths(2.404):
+        line = [(69.882+u,12.426+v) for u,v in path]
+        line = clip_arm(line,.0,1.,-z0)
+        line = clip_arm(line,.0,-1.,z1)
+        line = clip_arm(line,sign,-.652*sign,-(fin_hinge(0.)+gap)*sign)
+        start = len(chart)
+        chart.extend(Vector((y-70,z-12)) for y,z in line)
+        for j,p in enumerate(line):
+            edges.append((start+(j-1)%len(line),start+j))
+            paths.append((*line[j-1],*p))
+    def scan(z):
+        return [a+(y-a)*(z-b)/(v-b) for a,b,y,v in paths if (b>z)!=(v>z)]
+    # Sample the printed field independently of the underlying panel pitch.
+    # The domain includes the inner counter and the gaps between the feathers.
+    pitch = .0205
+    for z in interval(10.018,14.834,235):
+        cuts = sorted(scan(z))
+        for a,b in zip(cuts[::2],cuts[1::2]):
+            n = int((b-a)/pitch)
+            chart.extend(Vector((a+(b-a)*(i+.5)/n-70,z-12)) for i in range(n))
+    # Interpolate both position and normal on the same parent triangle.
+    # The two separately editable colours share a continuous reflection.
+    shades = [vane_shade(rows,i,j) for i,j in sites]
+    grid = [p.to_3d() for p in chart[:len(sites)]]
+    def project(a,tri,field):
+        return mathutils.geometry.barycentric_transform(
+            uv[a].to_3d(),*(grid[k] for k in tri),*(field[k] for k in tri))
+    drop = set()
+    for s in (-1.,1.):
+        # The station loop returns on the opposite side, so the original
+        # quad diagonals also reverse in the projected drawing.
+        source = []
+        for i,j in panels:
+            k = (i-i0)*w+j-j0
+            if s>0:
+                source.extend([(k,k+1,k+w+1),(k,k+w+1,k+w)])
+            else:
+                source.extend([(k,k+1,k+w),(k+1,k+w+1,k+w)])
+        uv,_,faces,ids,_,owners = mathutils.geometry.delaunay_2d_cdt(
+            chart,edges,source,1,.000012,True)
+        old = {a:i for a,v in enumerate(ids) for i in v if i<len(sites)}
+        new,changed = [],set()
+        for face,tags in zip(faces,owners):
+            owner, = tags
+            cell = owner//2
+            y,z = sum((uv[i] for i in face),Vector((0.,0.)))/3
+            white = sum(c>y+70 for c in scan(z+12))%2
+            if white or any(i not in old for i in face):
+                changed.add(cell)
+            new.append((face,owner,cell,"W" if white else "B"))
+        indices = {}
+        for f,parent,cell,col in new:
+            if cell not in changed:
+                continue
+            i,j = panels[cell]
+            drop.add(begin+i*stride+(j if s>0 else stride-2-j))
+            for a in f:
+                if a in indices:
+                    continue
+                tri = source[parent]
+                if a in old:
+                    u,v = sites[old[a]]
+                    index = first+stride*u+(v if s>0 else stride-1-v)
+                    direction = shades[old[a]]
+                else:
+                    index = len(g[0])
+                    g[0].append((s*project(a,tri,xyz).x,uv[a].x+70,uv[a].y+12))
+                    direction = norm(project(a,tri,shades))
+                normals[index] = (s*direction.x,direction.y,direction.z)
+                indices[a] = index
+            g[1].append(tuple(indices[a] for a in (f if s>0 else reversed(f))))
+            g[2].append(col)
+            g[3].append(True)
+    for values in g[1:]:
+        values[:] = [v for i,v in enumerate(values) if i not in drop]
+
+
+def finish_vane(parent,name,g,mark,normals,pivot=ZERO):
+    layers = []
+    for white in (False,True):
+        group = sheet()
+        remap = {}
+        for f,col,smooth in zip(*g[1:]):
+            if (col=="W")!=white:
+                continue
+            for i in f:
+                if i not in remap:
+                    remap[i] = len(group[0])
+                    group[0].append(g[0][i])
+            group[1].append(tuple(remap[i] for i in f))
+            group[2].append(col)
+            group[3].append(smooth)
+        if white:
+            # Keep the fixed crest on the fuselage root and each moving
+            # section on its own rudder, preserving the original pivots.
+            obj = finish(parent if pivot==ZERO else host,mark,group,pivot=pivot)
+        else:
+            host = obj = finish(parent,name,group,pivot,pivot)
+        layers.append((obj.data,list(remap)))
+    # Each colour stores split normals in its own local frame. Pass the
+    # decoded rim directions from blue to white and back so they agree
+    # even at grazing angles alongside the hinge. Keep the end caps flat.
+    rim = set(layers[0][1]).intersection(layers[1][1])
+    for step,(mesh,keys) in enumerate([*layers,layers[0]]):
+        vectors = [normals.get(i,ZERO) for i in keys]
+        mesh.normals_split_custom_set([vectors[i] if face.use_smooth else ZERO
+                                       for face in mesh.polygons for i in face.vertices])
+        if step<2:
+            for loop,corner in zip(mesh.loops,mesh.corner_normals):
+                i = keys[loop.vertex_index]
+                if i in rim:
+                    normals[i] = corner.vector.copy()
+    return host
 
 
 def wing_profile(x):
@@ -1411,6 +1538,30 @@ def daylight_coatings(root):
 
 # Assembly: pressure_shell
 
+def tail_lamp(g,side):
+    # Anchor the saddle to the annular shoulder, clear of the exhaust.
+    # Each section gives depth, radial centre, half-height and angular span.
+    rings = [(0.,.307,.0025,.264,"T"),(.003,.355,.047,.304,"T"),
+             (.006,.358,.053,.324,"T"),(.011,.358,.053,.324,"T"),
+             (.015,.358,.051,.318,"T"),(.017,.358,.047,.293,"T"),
+             (.017,.358,.041,.271,"S"),(.017,.358,.035,.237,"k"),
+             (.015,.358,.033,.231,"w"),(.017,.358,.030,.219,"w"),
+             (.019,.358,.024,.176,"w"),(.020,.358,.017,.127,"w"),
+             (.0205,.358,.008,.061,"w")]
+    rows = []
+    for depth,r,h,width,col in rings:
+        row = []
+        for a in circle(64):
+            t = radians(142.)+width*sin(a)
+            q = r+h*cos(a)
+            row.append((side*q*sin(t),74.2+depth,7.954+q*cos(t)))
+        rows.append(row)
+    first = len(g[2])
+    skin(g,"T",rows,True,side<0)
+    g[2][first:] = [v[-1] for v in rings[:-1] for pt in range(64)]
+    patch(g,"w",rows[-1],side<0)
+
+
 def pressure_shell(root):
     g = sheet()
     # The diagonal field and APU break are baked into the shell surface.
@@ -1467,13 +1618,20 @@ def pressure_shell(root):
     finish(root,"radome_bonds_and_splices",trim)
     exhaust = sheet()
     p = (0.,74.2,7.954)
-    lathe(exhaust,"L",p,AY,[(0.,.302),(.016,.301),(.02,.29),(.018,.248)],90)
-    lathe(exhaust,"E",p,AY,[(.018,.248),(.006,.24),(-.17,.236),(-.35,.191)],90)
-    cylinder(exhaust,"K",(0.,73.80,7.954),(0.,73.86,7.954),.21,54)
-    ring(exhaust,"S",p,AY,.251,.011,64,8)
+    # The last fuselage frame is deeper below the centreline. Return its
+    # asymmetric edge to a round APU collar using the same angular stations.
+    seat = [Vector(p)+Vector((s,0.,c))*.302 for s,c in angles]
+    skin(exhaust,"L",[rows[-1],seat],True,smooth=False)
+    lathe(exhaust,"L",p,AY,[(0.,.302),(.016,.301),(.02,.29),(.018,.248)],len(angles))
+    # Carry the steel roll into the hot liner and terminate the recess on
+    # the last ring. The dark insert uses the liner's own edge vertices.
+    n = len(angles)
+    lip = [(.006+.012*cos(a),.248-.008*sin(a)) for a in interval(0.,pi*.5,12)]
+    lathe(exhaust,"S",p,AY,lip,n)
+    lathe(exhaust,"E",p,AY,[lip[-1],(-.17,.236),(-.35,.191)],n)
+    crown(exhaust,"K",len(exhaust[0])-n,n,(0.,73.85,7.954))
     for side in (-1.,1.):
-        bead(exhaust,"T",(side*.205,74.153,7.675),(.133,.066,.075),32)
-        bead(exhaust,"w",(side*.215,74.175,7.675),(.084,.042,.048),28)
+        tail_lamp(exhaust,side)
     finish(root,"tailcone_apu",exhaust)
 
 
@@ -1988,7 +2146,7 @@ def communications(root):
 
 # Assembly: vertical_stabilizer
 
-def make_vane(g,low,high,flap,full):
+def make_vane(g,low,high,flap,full,normals=None):
     # Each section travels from the upper (port) side across the nose and
     # returns along the starboard side, producing one continuous loft.
     rows = []
@@ -2021,7 +2179,7 @@ def make_vane(g,low,high,flap,full):
                     x = half*cos(a)
                     rowside.append((x,hy-.009-1.19387*(half+.019)*sin(a),z))
         rows.append(rowside+[(-x,u,v) for x,u,v in reversed(rowside)])
-    begin = len(g[2])
+    first,begin = len(g[0]),len(g[2])
     skin(g,"B",rows,True,False,True)
     if not flap:
         n = len(rows[0])
@@ -2030,16 +2188,17 @@ def make_vane(g,low,high,flap,full):
                 g[2][begin+j*n+k] = "F"
                 g[2][begin+j*n+n-1-k] = "F"
             g[2][begin+j*n+n-29] = "F"
+    if normals is not None:
+        crane_inlay(g,rows,first,begin,flap,normals)
 
 
 def vertical_stabilizer(root):
     blade = sheet()
-    printwork = sheet()
+    normals = {}
     make_vane(blade,8.39,8.998,False,True)
-    make_vane(blade,9.,18.336,False,False)
+    make_vane(blade,9.,18.336,False,False,normals)
     make_vane(blade,18.338,19.4,False,True)
     for s in (-1.,1.):
-        vane_disc(printwork,s,-1.,9.02,18.30)
         for top in [12.041,18.299]:
             tube(blade,"b",[fin_xyz(y,top,s,.002)
                             for y in interval(fin_hinge(top)-.596,fin_hinge(top)-.055,13)],.0065,6)
@@ -2062,18 +2221,16 @@ def vertical_stabilizer(root):
     for z in (16.44,16.596):
         y = fin_station(z)[0]
         bead(blade,"L",(.0,y+.016,z),(.037,.066,.036),16,8)
-    finish(root,"swept_fin_and_dorsal_fillet",blade)
-    print_mesh(root,"crane_fin",printwork)
+    finish_vane(root,"swept_fin_and_dorsal_fillet",blade,"crane_fin",normals)
     vertical_controls(root)
 
 
 def rudder_segment(root,lo,hi,name):
     vane = sheet()
-    printwork = sheet()
-    make_vane(vane,lo,hi,True,False)
+    normals = {}
+    make_vane(vane,lo,hi,True,False,normals)
     pivot = (.0,fin_hinge(lo),lo)
     for s in (-1.,1.):
-        vane_disc(printwork,s,1.,lo+.013,hi-.013)
         if lo<10.:
             path = [fin_xyz(70.452+.534*(z-9.),z,s,.002) for z in interval(lo+.02,hi-.02,40)]
             tube(vane,"K",path,.011,7)
@@ -2085,8 +2242,8 @@ def rudder_segment(root,lo,hi,name):
             z = lerp(lo,hi,(k+.55)/4.)
             y = fin_station(z)[1]
             cylinder(vane,"D",fin_xyz(y-.061,z,s),(.0,y+.138,z),.009,7,.004)
-    control = animate(finish(root,name,vane,pivot,pivot),"rudder",(.0,.652,1.),12.)
-    print_mesh(control,name+"_crane",printwork,pivot)
+    control = finish_vane(root,name,vane,name+"_crane",normals,pivot)
+    animate(control,"rudder",(.0,.652,1.),12.)
 
 
 def vertical_controls(root):
@@ -3449,14 +3606,38 @@ def inner_door(g,s):
         cylinder(g,"k",vec(p,axis,.087),vec(p,axis,.118),.0132,14)
 
 
+def wing_door_hem(g,s,edge):
+    # Join the outer and inner skins of the tapered door to the rolled
+    # aluminium shoe. Share the door's last chordwise row across the fold.
+    rails = []
+    for i,y in enumerate(interval(35.051,36.068,8)):
+        first = len(g[0])
+        for a in interval(.0,pi,16):
+            g[0].append((s*(6.81+.015*sin(a)),y,1.369+.015*cos(a)))
+        rails.append([edge+i]+list(range(first,first+17))+[edge+17-i])
+    for a,b in zip(rails,rails[1:]):
+        for i in range(18):
+            face = (a[i],a[i+1],b[i+1],b[i])
+            g[1].append(face if s>0 else face[::-1])
+        g[2].extend(["L"]+["T"]*16+["P"])
+        g[3].extend([False]+[True]*16+[False])
+    # Close the splayed ends independently of the planar half-round caps.
+    for j in (0,-1):
+        a = rails[j]
+        for face in [(a[0],a[1],a[-2]),(a[0],a[-2],a[-1]),tuple(a[1:-1])]:
+            g[1].append(face[::-1] if (j==0)==(s>0) else face)
+            g[2].append("T")
+            g[3].append(False)
+
+
 def main_gear_door(g,s,wing):
     rows = []
     for t in interval(.0,1.,20):
         row = [gate_point(s,u,t,wing,.0) for u in fracs(8)]
         row += [gate_point(s,u,t,wing,-.054) for u in interval(1.,.0,8)]
         rows.append(row)
-    # Close the root and free end in pairs across the actual folded sheet.
-    # Both caps follow the wing underside, including its chordwise camber.
+    # The hinge cap follows the chordwise camber. The wing-gear panel
+    # continues into a rolled shoe where the body-gear panel ends flat.
     start = len(g[0])
     first = len(g[1])
     skin(g,"F",rows,True,s>0)
@@ -3464,7 +3645,7 @@ def main_gear_door(g,s,wing):
         # Sharp returns do not share their normals with the broad outer sheet.
         g[3][first+18*j+8] = False
         g[3][first+18*j+17] = False
-    for j in (0,len(rows)-1):
+    for j in ((0,) if wing else (0,len(rows)-1)):
         k = start+j*18
         for i in range(8):
             face = (k+i,k+i+1,k+16-i,k+17-i)
@@ -3472,7 +3653,12 @@ def main_gear_door(g,s,wing):
             g[2].append("F")
             g[3].append(False)
     for n in [0,8]:
-        tube(g,"L",[row[n] for row in rows],.009,6)
+        path = [row[n] for row in rows]
+        if wing:
+            # Stop the edge moulding just above the fold instead of running
+            # its tilted end cap through the aluminium return.
+            path[-1] = gate_point(s,n/8,.994,True,.0)
+        tube(g,"L",path,.009,6)
     for n in [6,16]:
         tube(g,"I",rows[n][:9],.0048,6)
     # Rolled inner edges, stiffeners, inspection panels and fastener runs.
@@ -3512,12 +3698,7 @@ def main_gear_door(g,s,wing):
         for i in [0,1]:
             tube(g,"L",[row[i] for row in section],.008,7)
     if wing:
-        lip = []
-        for d in [0.,1.]:
-            lip.append([(s*(6.689+d*.121),y,1.42-.051*d) for y in interval(35.051,36.068,9)])
-        skin(g,"L",lip,False,s<0)
-        skin(g,"P",[[vec(v,AZ,-.015) for v in row] for row in lip],False,s>0)
-        tube(g,"T",lip[-1],.015,7)
+        wing_door_hem(g,s,start+18*(len(rows)-1))
     else:
         inner_door(g,s)
         for u in [.05,.31,.75,.96]:

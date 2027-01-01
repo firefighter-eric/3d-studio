@@ -215,6 +215,25 @@ def skin(g, col, rows, loop=False, rev=False, caps=False, smooth=True):
         g[3].extend([False,False])
 
 
+def folded_return(g,col,face,lining,reverse):
+    # Hidden backing and gasket profiles are visual estimates.
+    # Keep both shaped faces smooth and all the narrow folds crisp. Share
+    # their boundary indices so the backing and end caps meet exactly.
+    a=len(g[0])
+    skin(g,col,face,False,reverse)
+    b=len(g[0])
+    skin(g,col,lining,False,not reverse)
+    width=len(face[0])
+    span=b-a
+    border=list(range(width))+list(range(2*width-1,span,width))
+    border+=list(range(span-2,span-width-1,-1))+list(range(span-2*width,0,-width))
+    for i,j in zip(border,border[1:]+border[:1]):
+        strip=(a+j,a+i,b+i,b+j)
+        g[1].append(strip[::-1] if reverse else strip)
+        g[2].append(col)
+        g[3].append(False)
+
+
 def lathe(g, col, origin, axis, profile, n=48, caps=False, flip=False):
     u,v,w = triad(axis)
     o = Vector(origin)
@@ -1215,6 +1234,89 @@ def lip_closure(g,y,w,facing):
     skin(g,"o",[cut,liner],False,facing>0)
 
 
+def gate_with_insignia(root,shell,gate):
+    # Lay the star and bars into the hull itself. The paint object and
+    # the surrounding metal meet at shared positions with no overlay.
+    cy,cz=30.289,3.832
+    mid=len(gate[0])//2
+    start=next(i for i,row in enumerate(gate) if row[mid][1]>=28.5)
+    stop=next(i for i,row in enumerate(gate) if row[mid][1]>=32.)
+    lo,hi=60,103
+    # Keep the curved panel's complete rim and the original loft samples.
+    rim=[(j,hi) for j in range(start,stop)]
+    rim+=[(stop,k) for k in range(hi,lo,-1)]
+    rim+=[(j,lo) for j in range(stop,start,-1)]
+    rim+=[(start,k) for k in range(lo,hi)]
+    panel=rim+[(j,k) for j in range(start+1,stop) for k in range(lo+1,hi)]
+    points=[]
+    for j,k in panel:
+        x,y,z=gate[j][mid+k]
+        points.append(Vector((y-cy,z-cz)))
+    regions=[list(range(len(rim)))]
+    colours=["F"]
+
+    def stencil(colour,outline):
+        area=sum(a*d-b*c for (a,b),(c,d) in zip(outline,outline[1:]+outline[:1]))
+        if area<0:
+            outline=outline[::-1]
+        start=len(points)
+        for (a,b),(c,d) in zip(outline,outline[1:]+outline[:1]):
+            count=1+int(max(abs(c-a),abs(d-b))/.025)
+            points.extend(Vector((lerp(a,c,u),lerp(b,d,u))) for u in fracs(count)[:-1])
+        regions.append(list(range(start,len(points))))
+        colours.append(colour)
+
+    for sign in (-1,1):
+        for a,b,c,d,col in [(1.516,.691,.364,.223,"y"),(1.467,.712,.401,.166,"f")]:
+            stencil(col,[(sign*h,v) for h,v in [(a,d),(b,d),(c,-.061),(c,-d),(a,-d)]])
+    for r,col in [(.681,"y"),(.536,"f")]:
+        stencil(col,flag_star(0.,0.,r))
+    for sign in (-1,1):
+        glyph=[(.021,.124),(.078,.124),(.091,.048),(.122,.023),(.099,-.02),(.051,.012)]
+        stencil("y",[(a*sign,b) for a,b in glyph])
+    stencil("y",[(-.112,-.104),(.112,-.104),(.112,-.055),(-.112,-.055)])
+
+    # Support the paint over the tapering fuselage, including the two
+    # concave corners of each bar. Coordinates here are local to the star.
+    points.extend(Vector((.028*i+.005,.026*j+.002))
+                  for i in range(-54,55) for j in range(-23,26))
+    uv,_,faces,sources,_,layers=mathutils.geometry.delaunay_2d_cdt(points,[],regions,0,.00004)
+    paint=sheet()
+    metal_index,paint_index={},{}
+    def emit(corners,col):
+        block,lookup=(shell,metal_index) if col=="F" else (paint,paint_index)
+        ids=[]
+        for p in corners:
+            if p not in lookup:
+                lookup[p]=len(block[0])
+                block[0].append(p)
+            ids.append(lookup[p])
+        block[1].append(tuple(ids))
+        block[2].append(col)
+        block[3].append(True)
+
+    # Retain the rest of the loft as quads, down to the cargo-door lip.
+    for j,(a,b) in enumerate(zip(gate,gate[1:])):
+        for i in range(len(a)-1):
+            if start<=j<stop and lo<abs(i+.5-mid)<hi:
+                continue
+            emit((a[i],a[i+1],b[i+1],b[i]),"F")
+    for side in (-1,1):
+        sample=[]
+        for (u,v),source in zip(uv,sources):
+            if source and min(source)<len(panel):
+                j,k=panel[min(source)]
+                sample.append(gate[j][mid+side*k])
+            else:
+                sample.append(kun_side(side,cy+u,cz+v))
+        for tri,ids in zip(faces,layers):
+            if 0 in ids:
+                order=tri if side>0 else tri[::-1]
+                emit((sample[i] for i in order),colours[max(ids)])
+    rim_indices={i:metal_index[p] for p,i in paint_index.items() if p in metal_index}
+    return finish(root,"august_first_insignia",paint).data,rim_indices
+
+
 def pressure_hull(root):
     # A continuous loft with two real openings. These and the cargo doors
     # are evaluated from the same set of keel and side contours.
@@ -1261,8 +1363,14 @@ def pressure_hull(root):
     for y in schedule([(25.1,23),(27.4,20),(29.4,20),(31.4,18),(33.2,21),
                        (35.3,15),(36.8,23),(38.7,0)]):
         gate.append(edge_section(y,cargo_lip(y)))
-    skin(shell,"F",gate)
-    lip_closure(shell,25.1,cargo_lip(25.1),1)
+    badge,seam=gate_with_insignia(root,shell,gate)
+    # At the forward edge of the cargo opening the exposed face points
+    # aft. Fold its lining forward into the fixed side of the joint.
+    upper=kun_floor_t(kun_section(25.1),cargo_lip(25.1))
+    turns=interval(upper,2.*pi-upper,62)
+    lip=[[kun_point(25.1,t,d) for t in turns] for d in (0.,-.092)]
+    back=[[kun_point(25.09,t,d) for t in turns] for d in (-.004,-.088)]
+    folded_return(shell,"o",lip,back,False)
     tail=[]
     upper=kun_floor_t(kun_section(38.7),1.384)
     angles=interval(-pi,-upper,43)[:-1]+interval(-upper,upper,188)[:-1]+interval(upper,pi,43)
@@ -1270,7 +1378,11 @@ def pressure_hull(root):
         tail.append([hood_base(y,t) for t in angles])
     skin(shell,"F",tail)
     patch(shell,"F",tail[-1][:-1])
-    finish(root,"transport_hull",shell)
+    hull=finish(root,"transport_hull",shell).data
+    # Keep specular reflections continuous across the two editable meshes.
+    normals=[hull.vertices[seam[v.index]].normal if v.index in seam else v.normal
+             for v in badge.vertices]
+    badge.normals_split_custom_set_from_vertices(normals)
 
     sill=sheet()
     for side,i in [(-1,0),(1,-1)]:
@@ -1344,6 +1456,91 @@ def ramp_and_doors(root):
 
 # Assembly: threshold_and_tracks
 
+def horseshoe_flange(bed):
+    # The back of the opening curves around the raised centre leaf.
+    # Bridge the actual hull and lining rings (43 and 31 steps per half)
+    # without a T-junction. Return the flange inside the fixed tail.
+    upper=kun_floor_t(kun_section(38.7),1.384)
+    def rim(n,y,d):
+        arc=interval(upper,pi,n)[:-1]+interval(-pi,-upper,n)
+        start=len(bed[0])
+        bed[0].extend(hood_base(y,t,d) for t in arc)
+        return list(range(start,start+len(arc)))
+    def face(v,smooth):
+        bed[1].append(tuple(v))
+        bed[2].append("D")
+        bed[3].append(smooth)
+    def band(a,b,smooth):
+        # Advance at segment midpoints so the diagonals stay short.
+        m,n=len(a)-1,len(b)-1
+        i,j=0,0
+        while i<m or j<n:
+            u=(2*i+1)*n
+            v=(2*j+1)*m
+            panel=[a[i],b[j]]
+            if u>=v:
+                j+=1
+                panel.append(b[j])
+            if u<=v:
+                i+=1
+                panel.append(a[i])
+            face(panel,smooth)
+    def join_rings(a,b,c,d):
+        band(a,b,True)
+        band(b,c,False)
+        band(c,d,True)
+        band(d,a,False)
+        face([a[0],d[0],c[0],b[0]],False)
+        face([a[-1],b[-1],c[-1],d[-1]],False)
+    join_rings(rim(43,38.7,0.),rim(31,38.7,-.087),
+               rim(31,38.726,-.082),rim(43,38.726,-.005))
+    # Complete the upper joint where the transverse cargo lining and
+    # the tapered tail lining stop at different depths in the same plane.
+    def crown(n,y,d):
+        start=len(bed[0])
+        for t in interval(-upper,upper,n):
+            x,_,z=hood_base(38.7,t,d)
+            bed[0].append((x,y,z))
+        return list(range(start,start+n+1))
+    join_rings(crown(44,38.7,-.093),crown(111,38.7,-.087),
+               crown(111,38.694,-.085),crown(44,38.694,-.094))
+
+
+def sill_elbow(bed,side):
+    # Moulded graphite corner joining the horizontal and sloping seals.
+    # The narrow toe lies between the ramp end and the side door.
+    boot=[]
+    for x in interval(1.79,1.938,22):
+        z=min(2.751,kun_rail(31.376,x)[2]-.006)
+        curl=ease((x-1.79)/.067)
+        shape=[(31.329,2.953),(31.329,2.862),(31.363,2.829),
+               (31.372,z+.017),(31.375,z),(31.411,z+.004),
+               (31.42,z+.024),(31.422,2.899),(31.471,2.942),
+               (31.471,2.967),(31.393,2.973)]
+        line=rounded_loop(shape,.005,4)
+        boot.append([(side*x,y,lerp(2.927+.229*(h-z),h,curl)) for y,h in line])
+    skin(bed,"G",boot,True,side<0,True)
+
+
+def arch_seal(bed,side):
+    # Inclined inner stop along each cheek of the scallop. Its overlap
+    # is on the cabin side, out of the path of both the centre and side doors.
+    stops=[]
+    contour=[(-.035,.031),(-.008,.017),(.001,.022),(.001,.078),
+             (-.009,.095),(-.109,.142),(-.149,.14),(-.148,.121),
+             (-.066,.102),(-.035,.081)]
+    section=rounded_loop(contour,.004,3)
+    for x in interval(.863,1.432,46):
+        a=side*kun_floor_t(kun_section(38.7),x)
+        y=38.7+tail_scallop(x)
+        row=[]
+        for u,d in section:
+            sweep=ease((x-1.011)/.367)*ease((-u-.035)/.109)
+            row.append(kun_point(y+u-.119*sweep,a,-d-.011*sweep))
+        stops.append(row)
+    skin(bed,"G",stops,True,side<0,True)
+
+
 def threshold(root):
     # Interleaved knuckles, red edge strips and narrow rubber bellows.
     bed=sheet()
@@ -1353,7 +1550,9 @@ def threshold(root):
             edge.append([kun_rail(y,side*x,depth) for x,depth in (
                 (2.024,-.021),(2.011,.001),(1.984,.0),(1.966,-.005),
                 (1.954,-.013),(1.946,-.014),(1.94,-.01),(1.937,-.009))])
-        skin(bed,"W",edge,False,side<0)
+        # The underside remains visible past the end of the rubber return.
+        back=[[(x-side*.003,y,z+.003) for x,y,z in row] for row in edge]
+        folded_return(bed,"W",edge,back,side<0)
         # A graphite return on the fixed threshold sits above the clearance
         # for the lowering deck, keeping a dark joint when seen from inside.
         rail=[]
@@ -1385,15 +1584,28 @@ def threshold(root):
         for y in interval(31.47,38.615,64):
             x=cargo_lip(y)
             z=kun_rail(y,x)[2]
+            # Flare the last part of the seal into the arched stop.
+            flare=ease((y-38.14)/.314)
             gasket.append([(side*(x-d),y,z+h) for d,h in
-                           [(.019,.042),(.021,.108),(.086,.14),(.148,.089),
-                            (.153,.07),(.131,.059),(.066,.085),(.047,.043)]])
+                           [(.019,.042),(.021,.108),(.086,.14),(.148+.024*flare,.089),
+                            (.153+.03*flare,.07-.014*flare),(.131+.016*flare,.059-.018*flare),
+                            (.066,.085),(.047,.043)]])
         skin(bed,"G",gasket,True,side>0,True)
+        # Seat the folded lower lip on the same station lines as the
+        # aperture. Roll it back under the round weather strip, leaving
+        # the original exposed section clear of the swinging door.
+        stations=schedule([(31.4,18),(33.2,21),(35.3,15),(36.8,23),(38.7,0)])
+        stations[0]=31.416
         under=[]
-        for y in interval(31.416,38.687,64):
-            under.append([kun_rail(y,side*(cargo_lip(y)-d),of) for d,of in
-                          [(0.,0.),(.009,-.008),(.013,-.011),(.014,-.014)]])
-        skin(bed,"D",under,False,side<0)
+        for y in stations:
+            x=cargo_lip(y)
+            h=kun_rail(y,x)[2]
+            lip=[kun_rail(y,side*(x-d),of) for d,of in
+                 [(0.,0.),(.009,-.008),(.013,-.011),(.014,-.014)]]
+            lip.extend((side*(x-d),y,h+z) for d,z in (
+                (.025,.0005),(.022,.005),(.015,.008),(.006,.008),(.002,.005)))
+            under.append(lip)
+        skin(bed,"D",under,True,side<0,True)
     ts=interval(-.969,.969,64)
     rows=[]
     for u in fracs(6):
@@ -1403,10 +1615,13 @@ def threshold(root):
             end=25.102+.162*(1.59-z)
             row.append(kun_door_point(lerp(25.1,end,u),t,u*(.009+.048*(1.-t*t))))
         rows.append(row)
-    skin(bed,"D",rows,False,True)
-    upper=kun_floor_t(kun_section(38.7),1.384)
-    arc=interval(upper,pi,43)[:-1]+interval(-pi,-upper,43)
-    skin(bed,"D",[[hood_base(38.7,t,d) for t in arc] for d in (0.,-.088)])
+    # Back the curved nose of the threshold above the swept platform.
+    backing=[[(x,y+.001,z+.003) for x,y,z in row] for row in rows]
+    folded_return(bed,"D",rows,backing,True)
+    horseshoe_flange(bed)
+    for side in (-1,1):
+        sill_elbow(bed,side)
+        arch_seal(bed,side)
     finish(root,"hinge_sills",bed)
 
 def deck_paths(deck,y0,y1,z0,slope):
@@ -1910,28 +2125,9 @@ def service_titles(root):
             flank_bar(g,side,"N",c-.038,2.79,c+.038,3.274,.005)
     finish(root,"service_titles",g)
 
-def air_force_roundels(root):
-    g=sheet()
-    y,z=30.289,3.832
-    for side in (-1,1):
-        for sign in (-1,1):
-            for a,b,c,d,col,height in [
-                    (1.516,.691,.364,.223,"y",.007),
-                    (1.467,.712,.401,.166,"f",.011)]:
-                outline=[(y+sign*h,z+v) for h,v in [(a,d),(b,d),(c,-.061),(c,-d),(a,-d)]]
-                foil_region(g,col,side,outline,height,7)
-        for r,col,height in [(.681,"y",.008),(.536,"f",.013)]:
-            foil_region(g,col,side,flag_star(y,z,r),height,8)
-        for sign in (-1,1):
-            glyph=[(.021,.124),(.078,.124),(.091,.048),(.122,.023),(.099,-.02),(.051,.012)]
-            foil_region(g,"y",side,[(y+a*sign,z+b) for a,b in glyph],.019,2)
-        flank_bar(g,side,"y",y-.112,z-.104,y+.112,z-.055,.021)
-    finish(root,"august_first_insignia",g)
-
 
 def service_markings(root):
     service_titles(root)
-    air_force_roundels(root)
 
 
 # Assembly: carry_through
@@ -3431,7 +3627,8 @@ def rivet_and_frame(g,side):
         [(14.317,66.),(17.803,66.),(21.436,68.),(23.816,63.7)],
         [(24.725,51.),(26.819,53.),(30.263,58.),(33.643,63.),(36.788,77.)],
         [(25.753,.0),(25.753,22.),(25.753,73.),(25.753,109.)],
-        [(28.971,.0),(28.971,14.),(28.976,64.),(28.976,90.)],
+        # End the frame under the reflector, clear of the painted bar.
+        [(28.971,.0),(28.971,14.),(28.976,64.),(28.976,86.)],
         [(33.563,24.),(33.565,63.),(33.566,104.),(33.569,123.)],
         [(37.631,31.),(37.631,68.),(37.631,102.),(37.631,118.)],
         [(41.973,.0),(41.973,37.),(41.973,61.),(41.973,115.),(41.973,180.)]

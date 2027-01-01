@@ -381,6 +381,37 @@ def deck_cut(s):
                    (5.841,.342),(5.915,.144),(5.94,0.)),s)[0]
 
 
+def cone_joint(k, u):
+    # Stepped insulating edge around the removable grey nose cone.
+    if k == 0:
+        if u>.741:
+            return 1.846+.462*(1-u)
+        if u>.527:
+            return 1.878+.316*(.741-u)
+        return 1.856+.186*(.527-u)
+    if k == 1:
+        if u<.159:
+            return 1.846
+        if u<.511:
+            return 1.846-.584*(u-.159)
+        if u<.677:
+            return 1.641
+        return 1.641-.481*(u-.677)
+    if k == 2:
+        return 1.486+.051*u
+    return 1.537
+
+
+def nose_stations():
+    return intervals((0.,.08,.74,1.375,2.054,2.616,2.675,2.81,3.31,3.4,3.7,4.823,4.9,5.604,5.679,5.841,5.915,5.94,6.16),.036)
+
+
+def nose_station(t,k,u,start):
+    fit=ease(1.18,1.84,t)*ease(2.71,1.84,t)
+    offset=(.003 if start else -.003) + cone_joint(k,u)-1.84
+    return t+fit*offset
+
+
 def fore_sections(s):
     # Half breadth, upper centre, chine, lower arris (x,z), keel, keel breadth.
     return spline((
@@ -999,33 +1030,12 @@ def colours(root):
     material("screen", "20313b", .46, .153)
 
 
-def cone_joint(k, u):
-    # Stepped insulating edge around the removable grey nose cone.
-    if k == 0:
-        if u>.741:
-            return 1.846+.462*(1-u)
-        if u>.527:
-            return 1.878+.316*(.741-u)
-        return 1.856+.186*(.527-u)
-    if k == 1:
-        if u<.159:
-            return 1.846
-        if u<.511:
-            return 1.846-.584*(u-.159)
-        if u<.677:
-            return 1.641
-        return 1.641-.481*(u-.677)
-    if k == 2:
-        return 1.486+.051*u
-    return 1.537
-
-
 def forebody(root):
     cone = batch(root, "radome")
     hull = batch(root, "forebody")
     for sign in (-1,1):
         for k, cols in enumerate((64,63,18,24)):
-            nodes = intervals((0.,.08,.74,1.375,2.054,2.616,2.675,2.81,3.31,3.4,3.7,4.823,4.9,5.604,5.679,5.841,5.915,5.94,6.16),.036)
+            nodes = nose_stations()
             for start, end, target in ((0.,1.84,cone),(1.84,6.16,hull)):
                 for a,b in zip((start,4.823) if k==3 and start else (start,),
                                (4.823,end) if k==3 and start else (end,)):
@@ -1034,9 +1044,7 @@ def forebody(root):
                     for t in [a]+[p for p in nodes if a<p<b]+[b]:
                         row = []
                         for u in line(0.,1.,cols):
-                            fit = ease(1.18,1.84,t)*ease(2.71,1.84,t)
-                            offset = (.003 if start else -.003) + cone_joint(k,u)-1.84
-                            y = t+fit*offset
+                            y = nose_station(t,k,u,start)
                             g = fore_sections(y)
                             if k==0:
                                 x = lerp(deck_cut(y),g[0],u)
@@ -1113,6 +1121,53 @@ def centrebody(root):
     paint_finish(skin)
 
 
+def liner_end(s, edge, first, sign):
+    # Two open arcs run between the same upper and lower corners. Connect
+    # them in sample order, retaining every point of the planar dark end.
+    # This avoids ears entirely within one of the straight rim segments.
+    n = len(edge)
+    i, j = 0, n - 1
+    faces = []
+    while j - i > 1:
+        advance = (i + 1) * (n - first) < (n - j + 1) * first
+        k = i + 1 if advance else j - 1
+        faces.append((i, k, j))
+        if advance:
+            i = k
+        else:
+            j = k
+    mesh(s, "dark", edge, faces, False, sign > 0)
+
+
+def liner_seal(s, rim, first):
+    # Follow the collar with a closed moving frame. Distribute the small
+    # remaining twist around the loop instead of folding the last quad.
+    path = [vec(p) for p in rim]
+    steps = [b - a for a, b in zip(path, path[1:] + path[:1])]
+    axes = [(steps[j-1].normalized() + v.normalized()).normalized()
+            for j, v in enumerate(steps)]
+    u = basis(axes[0], Y)[0]
+    start = u.copy()
+    axes.append(axes[0])
+    lengths = [0.]
+    frames = [u]
+    for j, delta in enumerate(steps):
+        u = axes[j].rotation_difference(axes[j+1]) @ u
+        frames.append(u)
+        lengths.append(lengths[-1] + delta.length)
+    angle = math.atan2(axes[0].dot(u.cross(start)), u.dot(start))
+    rows = []
+    for j, p in enumerate(path):
+        turn = angle * lengths[j] / lengths[-1]
+        x = mathutils.Quaternion(axes[j], turn) @ frames[j]
+        y = axes[j].cross(x)
+        gap = min((p - path[0]).length, (p - path[first]).length)
+        radius = lerp(.0021, .007, ease(.003, .035, gap))
+        rows.append([p + (math.cos(a)*x + math.sin(a)*y)*radius
+                     for a in line(0., TAU, 8)[:-1]])
+    grid(s, "groove", rows + [rows[0]], True)
+
+
 def shoulders(root):
     inside = batch(root,"inlet_liner")
     for sign in (-1,1):
@@ -1133,9 +1188,19 @@ def shoulders(root):
                           (.438,.125),(.745,.161),(.98,.248),(1.29,.38),(1.61,.549),(1.95,.768)):
             row = []
             for i,(x,s,z) in enumerate(border):
-                scale = .35 if i>=first else 1.
+                # Ease the cheek into the same corner tangent as the lip.
+                # Farther inside, finish the swept opening on a single plane.
+                t = (i-first)/(len(border)-first)
+                end = ease(.438,1.95,d)
+                scale = 1. - .65*ease(0.,.33,t)*ease(1.,.67,t)*(1.-end)
                 mix = ease(0.,.725,d)
                 yr = s+d+.056*mix*(1.751-x)
+                if d<0.:
+                    # The rolled lip returns directly aft where its edges
+                    # meet the shallow cheek. Keep the rim itself fixed.
+                    yr += .006*max(ease(first-9,first,i),ease(9.,0.,i))
+                stop = border[first][1]+d+.056*(1.751-border[first][0])
+                yr = lerp(yr,stop,end)
                 xr = lerp(x,1.147,shrink*scale)-.089*mix
                 zr = lerp(z,2.043,shrink*scale)-.071*mix
                 row.append((sign*xr,yr,zr))
@@ -1146,9 +1211,9 @@ def shoulders(root):
             inner = "satin" if j<5 else "grey" if j<6 else "throat" if j<7 else "dark"
             keys = [outer]*first + [inner]*(len(a)-first)
             grid(casing if j<4 else inside,keys,[a,b],True,False,sign>0)
-        plate(inside, "dark", rings[-1], sign>0)
+        liner_end(inside, rings[-1], first, sign)
         # Fine secondary seal around the throat.
-        conduit(inside,"groove",rings[6],.007,8,False,True)
+        liner_seal(inside, rings[6], first)
         # The pale inlet blister has a pointed, swept leading seam.
         cover = []
         for f in line(0.,1.,34):
@@ -1197,13 +1262,43 @@ def canopy_stiffener(trim,sign):
     y=2.846
     edge,z=hood_edge(y)
     a=vec((sign*(edge-.057),y,z-.015))
-    b=a+vec((-.071*sign,-.09,.02))
-    c=b+vec((-.16*sign,-.012,-.002))
-    conduit(trim,"ceramic",[a,b,c],.021,16)
+    # Neck down the elbow and collars under the shallow front fairing.
+    # Keep both outer ends and the line of the attachment unchanged.
+    b=a+vec((-.071*sign,-.09,.016))
+    c=a+vec((-.231*sign,-.102,.018))
+    conduit(trim,"ceramic",[a,b,c],[.021,.0135,.021],16)
     rod(trim,"ceramic",a,a+vec((0.,.047,-.021)),.024,20,.003)
     for t in (.056,.235,.882):
         pt=b.lerp(c,t)
-        rod(trim,"alloy",pt-vec(X)*.003,pt+vec(X)*.003,.024,16)
+        radius=lerp(.016,.024,t)
+        rod(trim,"alloy",pt-vec(X)*.003,pt+vec(X)*.003,radius,16)
+
+
+def hood_lands(rail, rows, sign):
+    # At each narrow tip fix the diagonals of the seven tapering quads,
+    # so the underside cannot fold through the skin on triangulation.
+    faces=[]
+    mats=[]
+    panels=("pewter","pewter","service","seal","gunmetal","seal","seal")
+    n=len(panels)
+    last=len(rows)-2
+    for j in range(last+1):
+        for i,mat in enumerate(panels):
+            a=n*j+i
+            b=n*j+(i+1)%n
+            quad=(a,b,b+n,a+n)
+            if j in (0,last):
+                if (i in (0,n-1)) != (j==last):
+                    quad=quad[1:]+quad[:1]
+                faces.extend((quad[:3],(quad[0],quad[2],quad[3])))
+                mats.extend((mat,mat))
+            else:
+                faces.append(quad)
+                mats.append(mat)
+    smooth=[True]*len(faces)
+    faces.extend((tuple(reversed(range(n))),tuple(range(n*(last+1),n*(last+2)))))
+    mesh(rail,mats+[panels[0],panels[-1]],[p for row in rows for p in row],
+         faces,smooth+[False,False],sign<0)
 
 
 def hood(root):
@@ -1219,6 +1314,7 @@ def hood(root):
         glass_rows.append([hood_point(s,t) for t in ts])
     grid(glass,"canopy",glass_rows)
     flush(glass)
+    returns=[]
     for a,b in ((2.619,2.808),(5.389,5.938)):
         rows=[]
         inner=[]
@@ -1226,6 +1322,15 @@ def hood(root):
             row=[hood_point(s,t) for t in ts]
             rows.append(row)
             inner.append([(x*.987,y,z-.019)for x,y,z in row])
+        # Return the two tray skins at both longitudinal edges. Share
+        # the skin vertices to keep the edge closed even at the taper.
+        n=len(ts)
+        d=n*len(rows)
+        for k in (0,n-1):
+            for j in range(len(rows)-1):
+                i=len(rail["pts"])+j*n+k
+                face=(i,i+n,i+n+d,i+d)
+                returns.append(tuple(reversed(face)) if k else face)
         grid(rail,"pewter",rows)
         grid(rail,"seal",inner,reverse=True)
         grid(rail,"gunmetal",[rows[-1],inner[-1]])
@@ -1236,21 +1341,33 @@ def hood(root):
         rows=[]
         nodes=intervals((2.619,2.675,2.808,3.028,3.17,3.33,3.386,4.382,
                          5.389,5.604,5.679,5.841,5.915,5.938),.021)
+        seal=[]
         for s in nodes:
             edge,z=hood_edge(s)
             x,y,h=hood_point(s,1.)
             d=min(1.,edge/.2)
             path=bez((x,h),(x+(edge-x)*.238,h-.009*d),
                      (edge-(edge-x)*.247,z+.006+(h-z)*.268),(edge-d*.002,z+.005),.43)
-            rows.append([(sign*x,s,h),(sign*path[0],s,path[1]),(sign*(edge-d*.002),s,z+.005),
-                         (sign*(edge-d*.009),s,z+.002),(sign*(edge-d*.041),s,z+.007),
-                         (sign*(edge-d*.062),s,z+.013),(sign*(x-.009*d),s,h-.017)])
-        mats=[m for row in rows[:-1] for m in
-              ("pewter","pewter","service","seal","gunmetal","seal","seal")]
-        grid(rail,mats,rows,True,True,sign<0)
+            # On the end tapers the outside skin is only 12 mm high.
+            # Limit the two inner lands to the space below that skin.
+            rim,lip=edge-d*.002,edge-d*.009
+            def land(xp,zp,f):
+                xp=max(xp,lerp(lip,x,f))
+                a,b=path
+                if xp<a:
+                    top=lerp(h,b,(xp-x)/(a-x))
+                else:
+                    top=lerp(b,z+.005,(xp-a)/(rim-a))
+                lower=lerp(z+.0014+.0025*f,zp,ease(.016,.045,edge))
+                return (sign*xp,s,min(lower,top-.0037))
+            rows.append([(sign*x,s,h),(sign*path[0],s,path[1]),(sign*rim,s,z+.005),
+                         (sign*lip,s,z+.002),land(edge-d*.041,z+.007,.39),
+                         land(edge-d*.062,z+.013,.68),(sign*(x-.009*d),s,h-.017)])
+            seal.append(lerp(.132,1.,ease(.012,.064,h-z))*lerp(.228,1.,ease(0.,.09,edge)))
+        hood_lands(rail,rows,sign)
         conduit(trim,"seal",[hood_point(s,sign)for s in ss],.0067,10)
-        conduit(trim,"groove",[row[4]for row in rows],.0073,8)
-        conduit(trim,"harness",[row[5]for row in rows[3:-5]],.0048,8)
+        conduit(trim,"groove",[row[4]for row in rows],[r*.0073 for r in seal],8)
+        conduit(trim,"harness",[row[5]for row in rows[3:-5]],[r*.0048 for r in seal[3:-5]],8)
         for s in line(3.026,5.617,24):
             edge,z=hood_edge(s)
             x,y,h=hood_point(s,1.)
@@ -1261,11 +1378,23 @@ def hood(root):
         canopy_stiffener(trim,sign)
         rod(rail,"gunmetal",(sign*.061,5.826,3.176),(sign*.141,5.968,3.192),.021,16)
         rod(rail,"steel",(sign*.087,5.965,3.197),(sign*.178,5.965,3.197),.026,18,.004)
-    bands=[]
-    for shift in (-.033,-.0235,.0235,.033):
-        bands.append([hood_point(3.73+.284*t*t+shift,t,-.005) for t in ts])
-    for j in range(3):
-        grid(trim,("gunmetal","seal","gunmetal")[j],bands[j:j+2])
+    # The full arch is exposed from below when the hood is raised.
+    # Seat a 1.5 mm strap under the glazing, clear of the tube and side seals.
+    start=len(rail["pts"])
+    n=len(ts)
+    shifts=(-.033,-.0235,.0235,.033)
+    d=n*len(shifts)
+    stripes=[key for key in ("gunmetal","seal","gunmetal") for _ in ts[:-1]]
+    # The slight bevel on the feet follows the curved rubber rail.
+    for offset,end,inside in ((-.001,.99317,False),(-.0025,.99334,True)):
+        arch=line(-end,end,n-1)
+        bands=[[hood_point(3.73+.284*t*t+u,t,offset) for t in arch] for u in shifts]
+        grid(rail,stripes,bands,reverse=inside)
+    # Fold the metal around both long edges and close the feet at the rails.
+    for edge in (range(n),range(n-1,d,n),range(d-1,d-n-1,-1),range(d-n,-1,-n)):
+        for i,j in zip(edge,edge[1:]):
+            a,b=start+i,start+j
+            returns.append((a,a+d,b+d,b))
     conduit(trim,"seal",[hood_point(3.73+.284*t*t,t,-.028) for t in ts],.023,14)
     for sign in (-1,1):
         # Paired serpentine filaments in the overhead transparency.
@@ -1276,7 +1405,59 @@ def hood(root):
         conduit(trim,"harness",lead,.0027,7)
         lead=[hood_point(5.294+.064*math.cos(4.43*u),u*sign,-.0053) for u in line(.071,.93,33)]
         conduit(trim,"gunmetal",lead,.0033,8)
+    rail["faces"].extend(returns)
+    rail["indices"].extend([rail["slots"]["gunmetal"]]*len(returns))
+    rail["smooth"].extend([False]*len(returns))
     flush(rail)
+
+
+def sill_return(cockpit, foot, sign):
+    # The cut in the dorsal skin and the cockpit sill have different
+    # station spacing. Join their actual edge samples, including the
+    # two small triangular openings where the cut meets the centreline.
+    deck=[]
+    for t in nose_stations():
+        y=nose_station(t,0,0.,1.84)
+        w,z=hood_edge(y)
+        if y<2.618:
+            deck=[(0.,y,z)]
+        else:
+            deck.append((sign*w,y,z))
+            if y>=5.94:
+                break
+    # Seat the reveal on the inner lip of the sill. Its outer rim is
+    # allowed to sit underneath the skin and would expose a reversed
+    # sliver on the steepest part of the crown.
+    lower=[row[1] for row in foot]
+    # Leave room for the hinge arm beneath its fixed side cover.
+    def hinge_gap(edge):
+        def sample(y):
+            for a,b in zip(edge,edge[1:]):
+                if a[1]<=y<=b[1]:
+                    t=(y-a[1])/(b[1]-a[1])
+                    return tuple(lerp(p,q,t) for p,q in zip(a,b))
+        return ([p for p in edge if p[1]<5.912]+[sample(5.912)],
+                [sample(5.925)]+[p for p in edge if p[1]>5.925])
+
+    for top,base in zip(hinge_gap(deck),hinge_gap(lower)):
+        n=len(top)
+        i,j=0,0
+        faces=[]
+        while i<n-1 or j<len(base)-1:
+            if j==len(base)-1 or (i<n-2 and
+               (vec(top[i+1])-vec(base[j])).length < (vec(top[i])-vec(base[j+1])).length):
+                faces.append((i,i+1,n+j))
+                i+=1
+            else:
+                faces.append((i,n+j+1,n+j))
+                j+=1
+        mesh(cockpit,"gunmetal",top+base,faces,False,sign<0)
+    if sign>0:
+        for k in (0,-1):
+            x,y,z=lower[k]
+            plate(cockpit,"seal",[deck[k],(x,y,z),(-x,y,z)],k<0)
+            w=deck_cut(y)
+            plate(cockpit,"seal",[(-x,y,z),(x,y,z),(w,y,2.05),(-w,y,2.05)],k<0)
 
 
 def tub(root):
@@ -1292,11 +1473,13 @@ def tub(root):
             d=min(w/.16,1.)
             inner.append([(sign*(w-d*.091),s,t-.041),(sign*(w-d*.09),s,t-.159),
                           (sign*(w*.815),s,2.053),(0.,s,2.05)])
-            foot.append([(sign*(w+.003*d),s,t-.004),(sign*(w-.02*d),s,t-.008),
+            bevel=lerp(.008,.004,ease(.007,.029,w))
+            foot.append([(sign*(w+.003*d),s,t-bevel),(sign*(w-.02*d),s,t-.008),
                          (sign*(w-.058*d),s,t-.012),(sign*(w-.089*d),s,t-.013),
                          (sign*(w-.091*d),s,t-.041)])
         grid(cockpit,"throat",inner,reverse=sign>0)
         grid(cockpit,"gunmetal",foot,reverse=sign>0)
+        sill_return(cockpit,foot,sign)
         conduit(straps,"seal",[row[1]for row in foot],.009,11)
         conduit(straps,"brushed",[row[3]for row in foot],.0037,9)
         for s in line(3.142,5.595,30):
@@ -1309,9 +1492,6 @@ def tub(root):
         rod(straps,"gunmetal",(.067*sign,5.96,3.201),(.211*sign,5.96,3.201),.028,32,.006)
         rod(straps,"piston",(.107*sign,5.96,3.201),(.103*sign,5.96,3.201),.031,26,.002)
         block(straps,"pewter",(sign*.155,5.988,3.167),(.171,.139,.132),.037)
-    for y,side in ((2.618,-1),(5.939,1)):
-        x,z=hood_edge(y)
-        plate(cockpit,"seal",[(-x,y,z),(x,y,z),(x,y,2.05),(-x,y,2.05)],side>0)
     # Forward glare shield, sloping cheeks and flat light combiner shelf.
     rows=[]
     for y,r,h in ((2.945,.18,2.872),(3.029,.247,2.896),(3.141,.289,2.944),
@@ -1337,6 +1517,8 @@ def tub(root):
         h=2.862+.014*math.cos(5.2*(y-2.693))
         bridge.append([(min(.212,w*.47)*t,y,h-.044*t*t)for t in line(-1.,1.,25)])
     grid(cockpit,"throat",bridge)
+    # Turn the forward edge down behind the narrow gap under the seal.
+    grid(cockpit,"throat",[[(x,y,z-.032) for x,y,z in bridge[0]],bridge[0]])
     tilt=(0.,-.178,.984)
     block(cockpit,"gunmetal",(0.,3.366,2.993),(.282,.472,.056),.011,tilt)
     rod(cockpit,"groove",(0.,3.318,3.004),(0.,3.318,3.021),.081,36,.005)
@@ -1369,6 +1551,12 @@ def tub(root):
         grid(cockpit,"groove",line1,reverse=sign>0)
         a=line1[0]
         grid(cockpit,"seal",[a,[(p[0],p[1],2.185)for p in a]],reverse=sign<0)
+        aft=line1[-1]
+        grid(cockpit,"seal",[aft,[(p[0],p[1],2.185)for p in aft]],reverse=sign>0)
+        # Close the thin side visible through the gap beside the sill.
+        # Meet both end panels at their existing base height.
+        side=[row[0] for row in line1]
+        grid(cockpit,"seal",[side,[(x,y,2.185)for x,y,z in side]],reverse=sign>0)
         conduit(cockpit,"throat",[p[1] for p in line1],.013,10)
         for i in range(9):
             s = 5.276+i*.038
@@ -2230,28 +2418,47 @@ def forewell(root):
          (.265,.204),(.286,.249),(.286,.757),(.265,.8)),
         ((.338,.74),(.356,.802),(.451,.802),(.469,.76),(.469,.554),
          (.451,.51),(.47,.463),(.47,.248),(.451,.204),(.356,.204),(.333,.26)),
-        ((.38,.51),(.462,.51))
     )
-    for points in segments:
-        track=[]
-        for a,b in zip(points,points[1:]):
-            for t in line(0.,1.,12)[:-1]:
-                track.append(vec((.975*lerp(a[0],b[0],t),.53*lerp(a[1],b[1],t),0.)))
-        track.append(vec((points[-1][0]*.975,points[-1][1]*.53,0.)))
-        rows=[]
-        for j,p in enumerate(track):
-            tangent=track[min(len(track)-1,j+1)]-track[max(0,j-1)]
-            across=tangent.normalized().cross(vec(Z))
-            row=[]
-            for d in (-.017,.017):
-                pos=p+across*d
-                y=4.989+pos.x
-                v=pos.y/.53
-                lower=4.518+.321*abs(2*v-1)
-                upper=6.636-.263*abs(2*v-1)
-                row.append(skinpoint((y-lower)/(upper-lower),v,.0436))
-            rows.append(row)
-        grid(door,"scarlet",rows)
+    # Mitre the two edges of a stroke at each change of direction, then
+    # sample along the straight edges. A tangent taken independently at
+    # each sample lets the inside of the stroke double back at the corner.
+    def stamp(p):
+        y = 4.989 + p.x
+        v = p.y / .53
+        width = abs(2*v-1)
+        lower = 4.518 + .321*width
+        upper = 6.636 - .263*width
+        return skinpoint((y-lower)/(upper-lower), v, .0436)
+
+    for digit, points in enumerate(segments):
+        path = [vec((u*.975, v*.53, 0.)) for u,v in points]
+        links = [(q-p).normalized() for p,q in zip(path, path[1:])]
+        closed = points[0] == points[-1]
+        corners = []
+        for j,p in enumerate(path):
+            a = links[j-1] if j or closed else links[0]
+            b = links[j] if j<len(links) else links[0] if closed else links[-1]
+            bisector = (a+b).normalized()
+            edge = bisector.cross(vec(Z))*(.017/bisector.dot(a))
+            left, right = p-edge, p+edge
+            if digit==0 and j==1:
+                left.y = p.y+.017
+            corners.append((left, right))
+        rows = []
+        for j,(p,q) in enumerate(zip(corners, corners[1:])):
+            steps = line(0.,1.,12)
+            if digit==2 and j in (4,5):
+                # Share the short side of the 3 with the horizontal stroke.
+                level = path[5].y + (.017 if j==4 else -.017)
+                cut = (level-p[1].y)/(q[1].y-p[1].y)
+                steps = line(0.,cut,6)[:-1] + line(cut,1.,6)
+            rows.extend([[a.lerp(b,t) for a,b in zip(p,q)] for t in steps[:-1]])
+        rows.append(corners[-1])
+        grid(door,"scarlet",[[stamp(p) for p in row] for row in rows])
+        if digit==2:
+            join = [row[1] for row in rows[54:67]]
+            grid(door,"scarlet",[[stamp(vec((.38*.975,p.y,0.))),stamp(p)]
+                                 for p in reversed(join)])
     flush(cavity)
     flush(door)
 

@@ -9,6 +9,7 @@ from mathutils import Vector
 MID = 31.05
 HINGE = (0,6.646-MID,3.683)
 CUT = .542
+BROW_CORNER = 27
 PAINT = {
     "Pearl": ("f7f7f5",.104,.241,.45), "Porcelain2": ("eceded",.143,.255,.42),
     "White": ("fffdfb",.138,.249,.46), "Sky": ("bccce2",.42,.288,.4),
@@ -101,9 +102,25 @@ def divide(t):
     return 6.334+.973*f**2.552
 
 
+def sill_angles():
+    return spacing(-pi*.5,CUT,88)
+
+
+def brow_angles():
+    # Share the upper half-ring between the fixed windshield and the hull.
+    return spacing(CUT,pi*.5,70)
+
+
 def barrel(d,u,t):
     s = divide(t)+.011
     return skin(d,s+(9.693-s)*u,t)
+
+
+def forward_rim(d,t):
+    # Carry the 19 mm cheek setback into the leading ring. It tapers
+    # to zero at the roof corner and four stations below the sill.
+    sweep = brow_angles()[BROW_CORNER]-CUT if t>=CUT else (pi*.5+CUT)*4/88
+    return barrel(d,.008*max(0,1-abs(t-CUT)/sweep),t)
 
 
 def mouth(d,u,offset=0):
@@ -176,6 +193,31 @@ def screen_rail(d,t,f):
     a = y-HINGE[1]
     h = z-HINGE[2]
     return Vector((x,HINGE[1]+a*cos(r)-h*sin(r),HINGE[2]+a*sin(r)+h*cos(r)-.248*max(0,f)*max(0,sin(t)/sin(CUT))))
+
+
+def guide_lip(b,d):
+    # The hull has 88 spans below the cheek and the guide lining has 108.
+    # Join both curves vertex for vertex with a narrow return between them.
+    rim = [forward_rim(d,t) for t in sill_angles()]
+    lip = []
+    for t in spacing(-pi*.5,CUT,108):
+        rail = screen_rail(d,t,0)
+        lip.append([rail.lerp(Vector(forward_rim(d,t)),.5),rail])
+    start = len(b[0])
+    b[0].extend(rim)
+    surface(b,"Bellows",lip,False,d<0)
+    i = j = 0
+    m,n = len(rim)-1,len(lip)-1
+    while i<m or j<n:
+        a,c = start+i,start+len(rim)+2*j
+        if (2*i+1)*n <= (2*j+1)*m:
+            face = (a,a+1,c)
+            i += 1
+        else:
+            face = (a,c+2,c)
+            j += 1
+        b[1].append(face[::-1] if d<0 else face)
+        b[2].append("Bellows")
 
 
 def side_quarter(b,d,key,lo,hi,off,end):
@@ -359,7 +401,10 @@ def jet_pipe():
     b = blank()
     # Aft end of each hot section. Visible structure through the
     # nozzle is an external visual estimate, not a section drawing.
-    turn(b,"Liner",[(-1.022,.522),(-1.021,.072),(-1.034,.072),(-1.034,.522)])
+    # Match the 96 stations of the inner jet-pipe skin. Cover the
+    # annular gap at the guide-vane seat when viewed from the rear.
+    turn(b,"Liner",[(-1.042,.531),(-1.022,.522),(-1.021,.072),
+                    (-1.034,.072),(-1.034,.522),(-1.047,.531),(-1.042,.531)])
     turn(b,"Trail",[(.085,.639),(-.554,.557),(-.806,.546),(-1.042,.531)])
     turn(b,"Hot",[(.173,.666),(.092,.642),(.078,.632),(-.029,.621)])
     for y,r in ((-.944,.532),(-.578,.552),(-.13,.6),(.048,.626)):
@@ -770,11 +815,12 @@ def desk_dial(b,x,s,z,r):
 # Assembly: fuselage
 def fuselage(root):
     b = blank()
-    angles = spacing(-pi*.5,CUT,88)[:-1]+spacing(CUT,pi*.5,70)
+    angles = sill_angles()[:-1]+brow_angles()
     tail = spacing(9.693,15.44,68)[1:]+spacing(15.44,42.6,88)[1:]
     tail += spacing(42.6,61.697,160)[1:]+spacing(61.697,62.1,36)[1:]
     for d in (1,-1):
-        rows = [[barrel(d,u,t) for t in angles] for u in spacing(0,1,55)]
+        rows = [[forward_rim(d,t) for t in angles]]
+        rows.extend([barrel(d,u,t) for t in angles] for u in spacing(0,1,55)[1:])
         rows.extend([skin(d,s,t) for t in angles] for s in tail)
         surface(b,"Pearl",rows,False,d<0)
         fan_cap(b,"Titanium",rows[-1],d>0)
@@ -820,7 +866,17 @@ def outer_screen(root):
     slide["sequence"] = [0.,0.,.263,1.,1.,1.]
     surround = blank()
     for d in (-1,1):
-        pane_grid(surround,d,"Pearl",0,1,0,1,0,112,67)
+        # A stiffened shell slides beneath the nose. Close both ends
+        # and the outboard edge, leaving the centre seam shared.
+        front_skin = [[screen_point(d,h,v) for h in spacing(0,1,67)]
+                      for v in spacing(0,1,112)]
+        under = [[screen_point(d,h,v,-.006) for h in spacing(0,1,67)]
+                 for v in spacing(0,1,112)]
+        surface(surround,"Pearl",front_skin,False,d>0)
+        surface(surround,"Liner",under,False,d<0)
+        for j in (0,-1):
+            surface(surround,"Mullion",[front_skin[j],under[j]],False,(d>0)==(j<0))
+        surface(surround,"Mullion",[[r[-1] for r in g] for g in [front_skin,under]],False,d<0)
         metal = blank()
         for a in (.0,.35,.709,.976):
             t = 0.11 if a==0 else .202 if a<.7 else .409 if a<.91 else .672
@@ -845,18 +901,21 @@ def flightdeck(root):
         deck = blank()
         rows = [[fixed_screen(d,u,v) for u in spacing(0,1,30)] for v in spacing(0,1,36)]
         surface(deck,"Pearl",rows,False,d>0)
+        # Both strips seat on the first barrel ring, meeting on a common
+        # line through the outer corner of the windshield at 0.939 rad.
+        brow = brow_angles()
+        across = spacing(0,1,17)
         roof = []
-        for u in spacing(0,1,34):
-            h = 1.571-.632*u
-            p = fixed_screen(d,u,1)
-            q = Vector(barrel(d,.0,h))
-            roof.append([p.lerp(q,f) for f in spacing(0,1,14)])
+        for i,h in enumerate(reversed(brow[BROW_CORNER:])):
+            p = fixed_screen(d,i/(len(brow)-1-BROW_CORNER),1)
+            q = Vector(forward_rim(d,h))
+            roof.append([p.lerp(q,f) for f in across])
         surface(deck,"Pearl",roof,False,d<0)
         cheek = []
-        for v in spacing(0,1,27):
-            p = fixed_screen(d,1,v)
-            q = Vector(barrel(d,.008*(1-v),CUT+(.939-CUT)*v))
-            cheek.append([p.lerp(q,f) for f in spacing(0,1,17)])
+        for i,h in enumerate(brow[:BROW_CORNER+1]):
+            p = fixed_screen(d,1,i/BROW_CORNER)
+            q = Vector(forward_rim(d,h))
+            cheek.append([p.lerp(q,f) for f in across])
         surface(deck,"Porcelain",cheek,False,d>0)
         finish(root,"windshield-frame",deck)
         wing = blank()
@@ -884,7 +943,7 @@ def flightdeck(root):
         for f in (.05,.28,.56,.871):
             stroke(b,"Score",[screen_rail(d,t,f) for t in path[14:]],.004,7)
         q = fixed_screen(d,1,0)
-        last = [Vector(barrel(d,.008,CUT)),screen_rail(d,CUT,0),screen_rail(d,CUT,1)]
+        last = [Vector(forward_rim(d,CUT)),screen_rail(d,CUT,0),screen_rail(d,CUT,1)]
         for i in range(2):
             polygon(b,"Porcelain",[q,last[i],last[i+1]],d<0)
         ledge = []
@@ -951,10 +1010,7 @@ def fairing_details(root):
                 row.append(skin(d,s+(7.496-s)*w,t,-.036))
             interior.append(row)
         surface(casing,"Inside",interior,False,d>0)
-        lip = []
-        for t in spacing(-pi/2,CUT,108):
-            lip.append([Vector(barrel(d,0,t)),screen_rail(d,t,0)])
-        surface(casing,"Bellows",lip,False,d<0)
+        guide_lip(casing,d)
         # Inward return just under the white exterior of the track.
         bands = []
         for f in spacing(.0,1,65):
@@ -965,7 +1021,7 @@ def fairing_details(root):
             bands.append(row)
         surface(casing,"Bellows",bands,False,d<0)
         q = fixed_screen(d,1,0)
-        last = [Vector(barrel(d,.008,CUT)),screen_rail(d,CUT,0),screen_rail(d,CUT,1)]
+        last = [Vector(forward_rim(d,CUT)),screen_rail(d,CUT,0),screen_rail(d,CUT,1)]
         for i in range(2):
             polygon(casing,"Gasket",[q,last[i],last[i+1]],d>0)
         row = [q,Vector((.907*d,6.832-MID,5.166)),Vector((.754*d,6.984-MID,4.217))]
@@ -1032,9 +1088,17 @@ def chines(root):
                 p = 7.49+2.236*j
                 pts.append(cabin(d,p,4.76-.064*j-.038*sin(pi*j)-.038*sin(pi*j)**.536,.003))
             stroke(c,"Edge",pts,.0039,7)
-        for scale,depth,mat in [(1,.003,"Steel"),(.893,.009,"Liner"),(.738,.014,"Lamp")]:
+        # Roll the recess and glass back to the cheek, keeping the lens
+        # seated in its gasket when sighting down the side of the nose.
+        surround = None
+        for scale,depth,mat in [(1,-.004,"Steel"),(1,.003,"Steel"),(.893,.009,"Liner"),(.738,.014,"Lamp")]:
             line = rounded(7.351,4.23,.274*scale,.191*scale,.083*scale,.081*scale,8,6)
-            bin_panel(c,d,mat,line,depth)
+            rim = [cabin(d,y,h,depth) for y,h in line]
+            if surround:
+                surface(c,mat,[surround,rim],flip=d>0)
+            if depth>0:
+                bin_panel(c,d,mat,line,depth)
+            surround = rim
         for s,z in ((7.144,4.078),(8.21,4.292),(10.122,4.144)):
             seam_line(c,d,"Score",rounded(s,z,.136,.097,.037,.027,7,3),.0025,.003)
         for s,z,w,h in [(11.39,4.303,.123,.128),(12.51,4.214,.367,.204),(13.43,4.211,.572,.211)]:
@@ -1215,11 +1279,13 @@ def intakes(root):
                 lo,hi = mouth_lip(d,j,-1,v),mouth_lip(d,j,1,v)
                 y = 37.448-MID
                 rows.append([(lo[0],y,lo[2]),lo,hi,(hi[0],y,hi[2])])
-            for k in (0,1,2):
+            # The mouths share a solid centre splitter. Wind each lip
+            # towards the air path and close its return inside the duct.
+            for k in (0,1,2,3):
                 surface(trunk,"Edge" if k==1 else "Porcelain",
-                        [r[k:k+2] for r in rows],False,d<0)
-            polygon(trunk,"Steel",rows[0],d<0)
-            polygon(trunk,"Steel",rows[-1],d>0)
+                        [[r[k],r[(k+1)%4]] for r in rows],False,d>0)
+            polygon(trunk,"Steel",rows[0],d>0)
+            polygon(trunk,"Steel",rows[-1],d<0)
             for face in (-1,1):
                 if (j==0 and face<0) or (j==2 and face>0):
                     continue
@@ -1244,7 +1310,13 @@ def intakes(root):
             cap = [[(d*u,s-MID,h) for u in spacing(a0-.01,c0+.01,22)]
                    for s,h in ((35.253,3.611),(35.29,3.51),(35.364,3.487),
                                (35.495,3.487),(35.506,3.602),(37.533,3.66))]
-            surface(trunk,"Gasket",cap,False,d<0)
+            # The top return is visible at the parting line beneath the
+            # wing. Roll it down to the same forward lip on both intakes.
+            for s,h in ((37.533,3.671),(35.496,3.631),(35.278,3.623),(35.256,3.619)):
+                cap.append([(d*u,s-MID,h) for u in spacing(a0-.01,c0+.01,22)])
+            surface(trunk,"Gasket",cap+[cap[0]],False,d<0)
+            for j in (0,-1):
+                polygon(trunk,"Gasket",[row[j] for row in cap],(j==0)==(d>0))
             stroke(trunk,"Titanium",cap[1],.0085,9)
         finish(root,"intake",trunk)
 
@@ -1422,6 +1494,7 @@ def fairing_panels(root):
                 f = sin(pi*u*.842)**1.514
                 rows.append([(d*(x+side*t*f),s-MID,z+h*f-.011) for t,h in ((-.016,0),(.027,.201),(.048,.216),(.053,.2),(.012,0))])
             surface(b,"Titanium",rows[1:],False,d*side>0)
+            polygon(b,"Titanium",rows[-1],d*side<0)
     finish(root,"nacelle-hardware",b)
 
 # Assembly: wheels
@@ -1630,6 +1703,12 @@ def roots(root):
             rows = [[root_flow(d,s,f,t) for t in spacing(.0,1,51)]
                     for s in spacing(17.794,45.207,223)]
             surface(b,"Porcelain" if f<0 else "Pearl",rows,False,d*f>0)
+            if f<0:
+                lower = rows
+            else:
+                # End ribs join the fillets at the two fuselage stations.
+                for i in (0,-1):
+                    surface(b,"Porcelain",[lower[i],rows[i]],False,(d>0)==(i==0))
         # Exposed well margins, dark seals and reinforcing strips
         # between the lower wing and the protruding main gears.
         grid = [[wing_at(d,x,s,-1,.015) for s in spacing(35.993,38.751,46)]

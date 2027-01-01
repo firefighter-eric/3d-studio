@@ -2,75 +2,42 @@
 
 [文档总览](README.md) · [开发指南](DEVELOPMENT.md) · [测试指南](TESTING.md)
 
-项目使用 GitHub 仓库 [firefighter-eric/3d-studio](https://github.com/firefighter-eric/3d-studio) 与 Vercel 静态部署。canonical 站点为 [3d-studio-hazel.vercel.app](https://3d-studio-hazel.vercel.app/)。本文是发布操作规范，不表示当前工作树已经发布。
+日常发布只需一个 PR。需要分件审查时，先把各件合入汇总分支，最后一次合入 `main`。两条路线都由 Vercel 的 Git 集成部署，合并后无需再手动发布。
 
-## 仓库中的构建契约
+## 合并前
 
-| 设置 | 来源 / 值 |
-| --- | --- |
-| Node | [package.json](../package.json) 的 `24.x` 与 [.nvmrc](../.nvmrc) 的 `24` |
-| 框架 | [vercel.json](../vercel.json) 的 `vite` |
-| 安装 | `npm ci` |
-| 构建 | `npm test && npm run build` |
-| 输出 | `dist` |
-| 应用环境变量 | 当前不需要 |
-| 地址 | hash 路由，详情刷新无需服务端路径 rewrite |
-
-Vercel Git 集成采用 `main` 为 Production 的项目约定，但该绑定是远端项目设置，不由 `vercel.json` 完整表达；实际发布前核对仓库、分支、项目和域名。分支 Preview 与 canonical Production 分别检查，不能拿前者的成功代替后者。
-
-`public/` 中的模型、图片、实时动画网格、清单和解码器随 Vite 输出。构建不生成缺失 GLB 或导入 USDZ。项目不产出 MP4，测试会拒绝放入 `public/` 的视频文件。`docs/` 不进入普通 Vite 输出，[.vercelignore](../.vercelignore) 也将它排除于 CLI 上传。
-
-## 本地交付检查
-
-先确认所需内容是否已经合入 / 发布，避免重复导入和空 PR。检查工作树并确认发布范围：
+使用 Node.js 24。首次安装或锁文件变化时运行 `npm ci`。保留工作区已有改动，只暂存本次相关文件。
 
 ```sh
 git status --short
-git diff --stat
 git diff --check
-git log -5 --oneline
+npm run verify
+git diff --cached --check
+npm run preview
 ```
 
-查看远端状态时可 `git fetch origin`，比较当前分支与目标分支。已有未提交的其他任务改动不能为了清理状态而覆盖、删除或混入当前发布。提交应包含同一变更的建模源、交付 GLB、预览、清单和文档；不包含 MP4、`output/`、缓存、凭据、临时导出文件或 `dist/`。排除已暂存或已提交的 MP4 时，还要核对本次将推送的提交历史；仅加入忽略规则不能移除已跟踪文件。
+`verify` 自动运行测试、检查类型并构建 `dist/`。`preview` 使用现有构建，按[测试指南](TESTING.md)用本机已登录的 Chrome 验收。模型 PR 应包含建模源、交付 GLB、预览、清单与说明。构建直接使用 `public/` 中的资产和解码器。不要提交 `output/`、`dist/`、凭据、缓存或临时导出文件。项目只交付三维模型与实时动画，不生成 MP4。
 
-按 [测试指南](TESTING.md) 完成与范围相符的检查。准备发布功能变更时至少通过自动测试与构建，再对实际体验做验证。使用 `npm run build` 后的 `npm run preview` 检查生产包；不要只检查带热更新的开发服务。
+- **普通 PR**　从最新 `main` 分出工作分支，直接向 `main` 提交 PR。说明改动、验收结果和未覆盖范围。检查实际 diff、CI 和预览，评审通过后合并。
+- **飞机批次**　从最新 `main` 建立汇总分支，例如 `codex/aircraft-batch-polish`。每架从汇总分支最新提交分出，使用同一 `codex/aircraft-batch-` 前缀，单独提 PR 回汇总分支。批次内用 `npm run verify:aircraft` 和本地预览逐架验收。全部通过后，从汇总分支向 `main` 提一个发布 PR，运行完整的 `npm run verify`。用合并提交保留逐架记录。
 
-## 提交与 PR
+[GitHub Actions](../.github/workflows/ci.yml) 按 PR 目标分支选取检查范围。同一 PR 有新提交时取消过期检查。直接推送 `main` 不经过 PR 检查，请走上述 PR 流程。
 
-发布任务中使用可审阅分支，默认命名 `codex/<简短变更名>`。显式暂存本次文件，检查暂存 diff，再提交和推送；有混合改动时不要直接 `git add .`。通过团队当前使用的 GitHub 界面或 CLI 创建 PR。
-
-PR 说明应让没看过对话的人理解：
-
-1. 具体问题与修改后的行为，新增什么可用入口。
-2. 资产来源、精度、交付文件或兼容性变化。
-3. 已执行的检查与结果，以及未覆盖的真实限制。
-
-以实际 PR 最终 diff 为准编写标题和说明，范围变化后同步更新。多行正文使用真实换行；若用 `gh`，写入临时正文文件并用 `--body-file` 传入。检查和评审通过后，按照本次发布任务完成合并；不要将草稿 PR、构建排队或 Preview 就绪当作正式发布。
+[vercel.json](../vercel.json) 按[分支规则](https://vercel.com/docs/project-configuration/git-configuration) 跳过飞机批次分支的自动部署。其他分支沿用项目设置。Vercel 使用 `npm ci` 和 `npm run build`，不重复执行全套测试。项目采用 Vite、hash 路由，无需应用环境变量。
 
 ## Production 核对
 
-合并后核对部署的仓库、commit、目标环境与成功状态，并确认 canonical 域名实际指向该版本。`main` 有新提交不证明部署已经成功。
+合并后核对 [GitHub 仓库](https://github.com/firefighter-eric/3d-studio) 的 `main` 和 Vercel 项目绑定。同步本地 `main` 时保留未提交改动。以下项目全部通过后才能记为已发布。
 
-| 检查对象 | 需要的证据 |
+| 检查项 | 通过条件 |
 | --- | --- |
-| 源代码 | 本次合并对应的准确 commit，远端 `main` 包含它 |
-| 部署 | 该 commit 的 Production 构建成功，canonical 域名指向它 |
-| 页面 | 实际打开受影响库 / 详情，直接刷新路由正常，数量、名称和操作正确 |
-| 静态资源 | 新模型、预览与解码器加载成功，下载与交付文件相符。实时动画正常，构建与网页无视频文件 |
-| 体验 | 真实渲染 / 播放 / 游戏交互正常，无新增阻断错误；需要时复验手机 |
+| 部署 | 团队、项目、仓库和目标提交 SHA 一致，Production 为 `READY`，[正式站](https://3d-studio-hazel.vercel.app/) 及其他正式域名均指向该部署 |
+| 页面 | 从列表进入受影响的详情，直接刷新后名称、数量、面数、操作和实际渲染均正常 |
+| 文件 | 逐项取回正式站的模型与预览，和交付文件逐字节比对，解码器和动画资源可用 |
+| 交互 | 按改动检查旋转、近看、动作、场景接入和窄屏。动画改动还应测试暂停、回退、镜头、接触、重播与音效 |
 
-当前发布含三部实时回收动画。检查时间推进、着陆状态与镜头，第 16 飞另测逐帧回退、四种航迹显示、音效和循环衔接。模型发布要检查旋转、近看和场景接入。按[测试指南](TESTING.md)核对模型与动画资源。测试结果、版本与可访问地址一起报告，尚未完成的步骤明确写出。
-
-合并后在保留其他任务工作的前提下同步本地。清理或切换分支前先检查工作树；干净的 `main` 可使用 `git pull --ff-only`。只有本地与远端范围一致、Production 已验证，才将本次发布记为完成。
+核验完成后，按 [AGENTS.md](../AGENTS.md) 仅保留最新正式部署，再检查域名和线上功能。把日期、PR、合并提交、测试、网址、保留及删除的部署 ID 和未验证范围记录在 `output/`。同批各件引用同一份部署记录。
 
 ## 发布失败与回退
 
-构建失败时先读失败日志，区分 TypeScript、玩法、模型或动画资源一致性问题。缺交付文件时回到对应制作流程补齐。完整保留测试与固定指纹校验。
-
-若生产出现回归，先确定最近一个确实验证过的正常部署与 commit，再在 Vercel 的回退 / 部署管理中恢复该版本，随后核对 canonical 站点。源码也应通过针对问题提交的 revert 或修复 PR 恢复一致；避免强推改写共享分支历史。不要在不知道父提交语义时盲目回退 merge commit。
-
-回退仍要验证模型与媒体、页面路由和本机存储兼容。资产和 manifest 应作为同一版本恢复；只恢复代码而保留新 GLB 或旧海报可能产生混合版本。本项目没有数据库迁移，但浏览器本机数据可能来自更高版本，读取兼容仍需考虑。
-
-## 发布记录的最低内容
-
-记录日期、PR / commit、Production 结果、canonical URL、执行过的自动与浏览器验证、资源一致性和剩余限制。记录与证据可以在 PR 或专项 QA 文档中保存；不要把一次成功状态写成永远有效的 README 保证。
+检查失败日志和域名指向，保留已验证版本。需要回退时，优先恢复仍可用的已验证部署。清理完成后，从已验证的历史提交重新部署，再逐项核对正式站。源码通过回退 PR 恢复，保留共享分支历史和其他任务的改动。

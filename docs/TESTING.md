@@ -14,18 +14,18 @@
 | 动画轨迹、关节、镜头 | 动画与相关模型测试，按需更新远景资源 | 关键阶段、所有镜头、暂停、回退、接触与结束 |
 | 游戏模拟或输入 | 玩法测试、相关完整平衡模拟、构建 | 普通输入、暂停 / 恢复、多指操作、完整受影响流程 |
 | 共享渲染 / 依赖 | `npm test`、构建 | 模型、场景、两种动画及两款游戏的受影响流程 |
-| 准备发布 | 完成相应范围检查，确认交付文件齐全 | Preview 与 canonical Production 分别验证 |
+| 准备发布 | `npm run verify`，确认交付文件齐全 | 合并前检查预览，合并后检查正式域名 |
 
 常规命令：
 
 ```sh
-npm run check
-npm test
-npm run build
+npm run verify
 git diff --check
 ```
 
-`build` 自带 TypeScript 检查。当前 `npm test` 显式列出测试文件，见 [package.json](../package.json)；新增文件必须注册。最近一次功能工作产生的 97 项通过记录是一个版本快照，不是固定的测试数量要求。每次执行以当前结果为准。
+`npm run verify` 依次执行 `npm test` 和 `npm run build`。构建包含 TypeScript 检查。测试按 [package.json](../package.json) 的文件名规则自动发现。
+
+合入飞机汇总分支的 PR 用 `npm run verify:aircraft`。它运行 `src/` 和 `scripts/` 下 `aviation`、`assets`、`data`、`scale` 目录中的测试，再执行同样的构建。合入 `main` 前运行全套检查。
 
 ## 自动测试覆盖地图
 
@@ -59,7 +59,7 @@ node_modules/.bin/tsx scripts/check-combat-balance.ts
 
 ## 浏览器验证
 
-先按 [开发指南](DEVELOPMENT.md) 确认端口属于本 checkout。可以使用实际浏览器或 Playwright；仓库目前没有 `test:e2e` 脚本、完整浏览器测试套件或独立 GitHub Actions 配置，不能声称 `npm test` 自动执行了下面的全部交互。
+先按 [开发指南](DEVELOPMENT.md) 确认端口属于本 checkout，连接本机已登录的 Chrome。浏览器交互需要单独验证并记录结果。[GitHub Actions](../.github/workflows/ci.yml) 负责自动测试与构建。
 
 桌面可采用 1440 × 1000，窄屏至少检查 390 × 844 和 320 × 844。等待画布就绪、字体和必要资源后截图，同时收集 `pageerror`、控制台错误及失败请求。实际 GPU 渲染结果应可见，不能用无 WebGL 的 DOM 截图代替。
 

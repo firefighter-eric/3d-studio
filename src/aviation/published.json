@@ -27,20 +27,20 @@
       5.6388,
       32.7406
     ],
-    "triangles": 1740973,
+    "triangles": 1761149,
     "instances": 60,
     "meshes": 54,
-    "bytes": 26197888,
-    "sha256": "8cb438c328262073e2e2c7d95f06f72f9f20536bce2926fefe602ee02a7d9298",
+    "bytes": 26577588,
+    "sha256": "adf44693257529465f0a7d2af7674179809cb2bdd92aab71420904128cf1af32",
     "motions": {
       "canopy": 2,
       "rudder": 2,
       "elevator": 2,
       "aileron": 2
     },
-    "sourceBytes": 47325212,
-    "sourceSHA256": "d19ecd912c0f25ee20b12849aebb7f5a386f147122fbee9c8cc0c8bf29c22016",
-    "previewSHA256": "320121d83770f61b48d324cc4a3410956e08f69261acfe9b84e58c1ec429523a"
+    "sourceBytes": 48037220,
+    "sourceSHA256": "5260e6d57a4f68c55ae439d8e6652242436453ec9ea510bc28fea4d6e5c01965",
+    "previewSHA256": "ee01ca7a186c937c8e95cb2338be5568e95d9644d4ea01e8158d903f80446fd5"
   },
   "chengdu-j-20": {
     "size": [
@@ -48,11 +48,11 @@
       4.69,
       21.2
     ],
-    "triangles": 1429816,
+    "triangles": 1431672,
     "instances": 67,
     "meshes": 63,
-    "bytes": 17110324,
-    "sha256": "20952df8ec40546b1fbd555f44438c396929e4620a1f7100511c2989a2f6e501",
+    "bytes": 17144648,
+    "sha256": "026e1f25e730c7bd759ceaf322e7babd634601d7d6704f13f7f473e37b255860",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -60,9 +60,9 @@
       "elevator": 2,
       "rudder": 2
     },
-    "sourceBytes": 32908260,
-    "sourceSHA256": "c31ca3907f1745a26018f61d2e62a777f5592ecef29cae92acb047973d073466",
-    "previewSHA256": "adaca0af3ff9308e126229748e60dd245b6df288ce22b27b89bbd9aefb6d18ce"
+    "sourceBytes": 32964680,
+    "sourceSHA256": "906dae15f33c2fa7fdf850c364909db23c1635ac880cd63519be42f1f575a906",
+    "previewSHA256": "ee53d853c920bde2bd05f716b6277426d475f0b08a6774af85d5078d55b77053"
   },
   "antonov-an-225": {
     "size": [
@@ -94,11 +94,11 @@
       24.17,
       72.73
     ],
-    "triangles": 4464166,
+    "triangles": 4484742,
     "instances": 516,
     "meshes": 385,
-    "bytes": 34189008,
-    "sha256": "061ca0df6d5d15438d504b7e8d1c132669260efd5aa676f8805150a2b0bb411f",
+    "bytes": 34299380,
+    "sha256": "01faf7c75bce3f089ba3af1b2d8604daee5ebbcdb88951fcaa19e914bbd442fa",
     "motions": {
       "fan": 4,
       "elevator": 4,
@@ -106,9 +106,9 @@
       "aileron": 6,
       "flap": 6
     },
-    "sourceBytes": 57217940,
-    "sourceSHA256": "e8df4f2d9149c582db1781b87014798926a1700c35833c70e6e4be48f8590441",
-    "previewSHA256": "4b519162b30602d4fe422d39b1bd7fff871f021732dcd47b8737c2ff2672668e"
+    "sourceBytes": 57394832,
+    "sourceSHA256": "2ac84b00eb77d9f3400249719e01a0eae67554d12551384348495aaea3bc1853",
+    "previewSHA256": "38731f25ddd92e0b85aae3e836707a22a7e4896ed0ac7b09b070aabf88a66f15"
   },
   "boeing-787-9": {
     "size": [
@@ -116,11 +116,11 @@
       17.02,
       62.81
     ],
-    "triangles": 3027221,
+    "triangles": 3039925,
     "instances": 278,
     "meshes": 227,
-    "bytes": 28802916,
-    "sha256": "492118d64ed02afbe8fe203f64df2d220f3dc8a2c6d2a91d11d1c168c18adc7d",
+    "bytes": 28905596,
+    "sha256": "8f10da3842dd622859e29e3e7f786aa10db03d860e1c4931d270b825ceda686b",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -128,9 +128,9 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 51834880,
-    "sourceSHA256": "2d389cf15c7c042ebbf61dfd00c9dd9ff1376480997e8717d6e83485c6dacbc3",
-    "previewSHA256": "ef4a3929767c4c4331c675e908feaa5b71edbd2252e655304c00162970d0556e"
+    "sourceBytes": 52001216,
+    "sourceSHA256": "f96f35398979dd674ee280d36aad80b3db8819e14e41ebf7ebb8d841aeb91009",
+    "previewSHA256": "b814d2b19f3814c59b0fad5a97898fad4c9a61f3d12c7eafd06dbf8e9e688123"
   },
   "northrop-b-2a": {
     "size": [
@@ -183,11 +183,11 @@
       19.4,
       76.25
     ],
-    "triangles": 2783972,
+    "triangles": 2803640,
     "instances": 136,
     "meshes": 96,
-    "bytes": 24195340,
-    "sha256": "ed7e266671a26ce4f680529e870acba6e7a022a3f253072c1d0f82a403cd7281",
+    "bytes": 24443068,
+    "sha256": "50582c7443ef0e1362d35c7064a8e511303ba701a28640ba34551abe85e3e9d3",
     "motions": {
       "flap": 20,
       "elevator": 4,
@@ -196,9 +196,9 @@
       "rudder": 2,
       "brake": 12
     },
-    "sourceBytes": 40318384,
-    "sourceSHA256": "9f3ba8d77abb797215e80b5880aa0a35e13d21a43d85ea84615800096a4c8ecb",
-    "previewSHA256": "34707dbb1175943e83375c11faa7776e3453793c073fdc0c8c25241efb3b2ea6"
+    "sourceBytes": 40656996,
+    "sourceSHA256": "266fba3a3638265ad975d25055f992e9718087c25b0af195c760f9400046bca0",
+    "previewSHA256": "05a56d0dceb504c8d3d3835ad9a9f95279270f2423c847068d908f0af14e5a17"
   },
   "airbus-a350-1000": {
     "size": [
@@ -206,11 +206,11 @@
       17.26,
       73.78
     ],
-    "triangles": 4086961,
+    "triangles": 4100177,
     "instances": 311,
     "meshes": 252,
-    "bytes": 36669972,
-    "sha256": "8da85206f01153076f43f6e6b03203ff7f7d2ed048fa2f487d6e1c64fbfb4d69",
+    "bytes": 36777000,
+    "sha256": "650e184f73e3b7e9b0ddcf7fcb9a9547a59170ef8ef2c150f56ac29d1af09421",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -218,9 +218,9 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 64519472,
-    "sourceSHA256": "907886cf0fa87377594df8bdc2909f457cddce3c0dd0e5cd6bbe9ea5503c8d86",
-    "previewSHA256": "b5c1b3af82e58abc7f4f15c5c69c42c755bc07043e14ef888addfa26fc1a2a0d"
+    "sourceBytes": 64694496,
+    "sourceSHA256": "8df394e52e2216ecca8e762df600c1ad0c23d0d3ffec45207282688a4118a5fb",
+    "previewSHA256": "506faa999b03fad5a1c98b1af15beb210a602eef7bf8849cc85e44f780cca0a4"
   },
   "concorde": {
     "size": [
@@ -228,11 +228,11 @@
       11.4,
       62.1
     ],
-    "triangles": 3879613,
+    "triangles": 3916965,
     "instances": 135,
     "meshes": 117,
-    "bytes": 38242264,
-    "sha256": "0ba8955970c71a95894b84a2c8255e9ec8e7deb0908f07e2de20e26f691336f8",
+    "bytes": 38601992,
+    "sha256": "25dbd023e053e7d1ae72bb10defa36c83ed831d80ac991d0f5c7f73bdebc6335",
     "motions": {
       "aileron": 4,
       "nozzle": 8,
@@ -241,9 +241,9 @@
       "nose": 1,
       "rudder": 2
     },
-    "sourceBytes": 65359572,
-    "sourceSHA256": "bf050b01d2fe991a748f9d4a7353ac691bd8d9a35d517d0a0be56bf4e591d447",
-    "previewSHA256": "f7cea45e468f27b6ab96943281f2e4292a4bdcb8b798fc70aef6517e05e07949"
+    "sourceBytes": 66047188,
+    "sourceSHA256": "2590ac4436ceeef2b65bcac9184093e3c33f10425d33680a12871b779a7892eb",
+    "previewSHA256": "ea3f3dffffda937146421a8e6475f654f363af33d64102741f8e8b6a2821c6b7"
   },
   "grumman-f-14d": {
     "size": [
@@ -251,20 +251,20 @@
       4.8768,
       19.1008
     ],
-    "triangles": 1989450,
+    "triangles": 2028998,
     "instances": 62,
     "meshes": 59,
-    "bytes": 26281704,
-    "sha256": "8dab04ddb6d00587df2d43ce5880d713c9457009f7f299d80fb284698772d312",
+    "bytes": 26762200,
+    "sha256": "ca111ed610055c9f1e6c92f9abc51bd4a4086a2d10615e8aac86e3c07d30e18c",
     "motions": {
       "canopy": 1,
       "elevator": 2,
       "sweep": 4,
       "rudder": 2
     },
-    "sourceBytes": 47594504,
-    "sourceSHA256": "1ca9ae10cf9b4e7aaf14565aca5ee4804e75b64dc2674158da193ef7b853d504",
-    "previewSHA256": "d5e5d040f2cbc5c6ed12d200168009de7830ac6fab8787ea5ba435adb33134db"
+    "sourceBytes": 48543048,
+    "sourceSHA256": "16e5b36dfd550809f7443348ab249c64bec051fca50e2dcedf9349f5ecd9b0a3",
+    "previewSHA256": "e9dbe4586a798c6ca6928a9a7f1dafad3da87eff3d4bee617727087d4b26ee2f"
   },
   "xian-y-20": {
     "size": [
@@ -272,11 +272,11 @@
       15,
       47
     ],
-    "triangles": 2904807,
+    "triangles": 2940859,
     "instances": 177,
     "meshes": 136,
-    "bytes": 28100076,
-    "sha256": "0a71c0b0e42c65226a163c340839ebc0a7daa80bce5689e0d1c2800fc96c1cea",
+    "bytes": 28560864,
+    "sha256": "24137fbbea66be6d137d7d38429e9106f4f022a48ea5962706ee13535c0e5771",
     "motions": {
       "fan": 4,
       "elevator": 2,
@@ -286,9 +286,9 @@
       "rudder": 2,
       "aileron": 2
     },
-    "sourceBytes": 47992936,
-    "sourceSHA256": "e9c8efb802fb47145aaaa171d05bd651a271ced5b1cf0e3100360ec83ab22e42",
-    "previewSHA256": "6f59eae11d1e262124deeca2133cd6fc0af8df7f63c6ddda86a2fc9cb84168c4"
+    "sourceBytes": 48795268,
+    "sourceSHA256": "25bcc74f362d31c5c6381dd0b6c750a2dd69db8d865e8bf37a79dfa05c6fd9e6",
+    "previewSHA256": "2b75e22ba4dc253090a50a774617860c7618b4d9ca16adb7e8eb28a36b76111a"
   },
   "sukhoi-su-57": {
     "size": [

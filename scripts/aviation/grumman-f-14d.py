@@ -931,9 +931,16 @@ def glove(x,q,up,dh=.0):
         edge_x = mix(1.703,1.943,u)
         rail = mix(.954,.908,u)
         rz = mix(2.355+.141*clamp((x-rail)/(edge_x-rail)),2.431,u)
-        wt = fade(x,edge_x+.098,edge_x-.042)*fade(q,9.731,9.169)
+        # Hold the clearance over the throat crown at station 9.438.
+        # Taper the relief within its .469 m half-width, keeping the
+        # inboard seam and the start of the truck well unchanged.
+        relief = .089*fade(abs(x-1.425),.469,.227)
+        wt = fade(x,edge_x+.098,edge_x-.042)*fade(q,9.731,9.169+relief)
         bottom = mix(bottom,max(bottom,rz+.017),wt)
-        bottom = min(top-.013,bottom)
+        # Taper only the lower return of the inboard lip where it rides
+        # over the tilted roof. Keep the crown and the rolled edge intact.
+        lip = fade(abs(x-1.143),.235,0.)*fade(q,6.512,6.374)
+        bottom = min(top-mix(.013,.0076,lip),bottom)
     bottom = mix(bottom,max(bottom,wing_plane(x,q)-.192),
                  fade(x,1.906,2.688)*fade(q,6.866,8.671))
     if q>10.258:
@@ -1037,6 +1044,44 @@ def pod_line(s,key,k,pts,w=.008,h=.003,closed=False):
 def collar(q):
     return loft(q,((17.053,.654),(17.162,.646),(17.36,.631),(17.557,.618),
               (17.746,.611),(17.928,.602),(18.329,.569)))
+
+def exhaust_stations(stations):
+    # Sample both lips of the sleeve, the four circumferential bands and
+    # the transition to the lapped petals in each of the mating parts.
+    steps = [16.912,17.044,17.051,17.063,17.089,17.107,17.368,17.474,
+             17.513,17.536,17.549,17.564,17.583,17.604,18.299,18.309]
+    for y in (17.081,17.269,17.421,17.526):
+        steps.extend(y+d for d in (-.021,-.011,-.006,.0,.006,.011,.021))
+    for y in (17.107,17.474):
+        steps.extend(y+d for d in (-.029,-.013,.013,.029))
+    return sorted(set(stations+[v for v in steps if stations[0]<v<stations[-1]
+                                and all(abs(v-q)>.0003 for q in stations)]))
+
+def exhaust_seat(q,d):
+    # In a plane normal to the pipe axis, d measures lateral offset from
+    # the top of the nozzle (or height above its axis on the side cheeks).
+    # The retained cover follows the collar, then the crowns of the petals.
+    c = collar(q)
+    arc = pi/6.
+    a = asin(abs(d)/c)
+    sector = abs((a+.5*arc)%arc-.5*arc)
+    u = .5-sector/arc
+    sleeve = piece(q,[(y,collar(y)+h) for y,h in (
+              (17.051,.001),(17.063,.003),(17.089,.002),
+              (17.368,.0),(17.513,.003),(17.536,.0))])
+    # Allow for the axial seams, screw heads and the ring crowns. The
+    # offset at either edge of each ring eases the return into the skin.
+    sleeve = max(sleeve,c+.005*fade(abs(sector-.063),.075,.022))
+    for y,r in ((17.081,.0039),(17.269,.0054),(17.421,.0031),(17.526,.0043)):
+        sleeve = max(sleeve,c+(.003+r)*fade(abs(q-y),.021,.006))
+    for y in (17.107,17.474):
+        boss = fade(abs(q-y),.029,.013)*fade(abs(sector-.11),.06,.026)
+        sleeve = max(sleeve,c+.005*boss)
+    t = (q-17.509)/.798
+    blade = c-.011*(2*u)**2+.004*fade(t,.024,.953)*cos(tau*u)
+    blade += .0031*fade(t,.18,.26)*fade(abs(u),.337,.417)
+    radius = .0023+mix(sleeve,blade,fade(q,17.536,17.604))
+    return sqrt(radius*radius-d*d)
 
 def can(k,q,a,r):
     return (NOZZLE*k+r*cos(a),q,1.611+r*sin(a))
@@ -1570,17 +1615,24 @@ def glove_surface(s,k):
     ring = [(glove_start(q),q) for q in qs]
     ring.extend([(x,qs[-1]) for x in seq(glove_start(qs[-1]),glove_width(qs[-1]),6)[1:-1]])
     ring.extend([(glove_width(q),q) for q in qs[::-1]])
-    ring.extend([(x,qs[0]) for x in seq(glove_width(qs[0]),glove_start(qs[0]),21)[1:-1]])
+    # Match every point of the leading return to its underside.
+    front = [(k*x,q) for x,q,z in tops[0]]
+    ring.extend(front[-2:0:-1])
     hole = follow(truck_opening(),.029,True)
     uv,tris = constrained(ring,[hole],[(x,q) for x,q in bottom if qs[0]<q<qs[-1]])
+    # Restore the original stations after triangulation rounds the UVs.
+    stations = {tuple(Vector(p)):p for p in front}
+    uv = [stations.get(tuple(p),p) for p in uv]
     layer(s,'paint',[glove_pt(k,x,q,False) for x,q in uv],tris,k>0)
     inner = [[glove_pt(k,glove_start(q),q,up) for q in qs] for up in (True,False)]
-    surface(s,'paint',inner,flip=k>0)
+    # The inner return faces the fuselage, opposite the outboard rim.
+    surface(s,'paint',inner,flip=k<0)
     high = []
     for j in (0,-1):
         row = tops[j]
         lower = [glove_pt(k,x*k,q,False) for x,q,z in row]
-        surface(s,'edge',[row,lower],flip=(j==0)==(k<0))
+        # The flat forward face looks out towards the nose, along -Y.
+        surface(s,'edge',[row,lower],flip=k>0,smooth=j!=0)
     rim = []
     for q in qs:
         if q>10.566:
@@ -1672,7 +1724,7 @@ def wing_shell(s,k):
         a,b = (levels[up][j] for up in (True,False))
         surface(s,'edge',[a,b],flip=(k<0)==(j==0))
         rail = [[levels[up][n][j] for up in (True,False)] for n in range(len(xs))]
-        surface(s,'edge',rail,flip=(k>0)==(j==0))
+        surface(s,'edge',rail,flip=(k<0)==(j==0))
 
 def variable_geometry(root):
     for k in SIDES:
@@ -1856,7 +1908,7 @@ def lamella(s,k,j,count):
     surface(s,'steel',[top[-1],inner[-1]],flip=True)
     for i in (0,-1):
         rail = [[blade(stages[i],t,h) for h in (.0,-.014)] for t in seq(.0,1.,16)]
-        surface(s,'steel',rail,flip=i==0)
+        surface(s,'steel',rail,flip=i==-1)
     for u in (-.452,.436):
         tube(s,'tint',[blade(u,t,.0008) for t in seq(.267,.952,18)],.0019,6)
     strip = seq(.142,.567,10)
@@ -1903,15 +1955,31 @@ def shoulder_plate(s,k):
     stations = ((14.529,2.188,.049),(14.944,2.308,.097),(15.818,2.308,.12),
          (16.778,2.298,.143),(17.412,2.29,.106),(18.126,2.286,.077),
          (18.642,2.288,.022),(18.665,2.286,.009))
+    qs = exhaust_stations(qs)
+    # A rolled inside edge carries a curved return over the outside
+    # of the casing. The hinge pads stay on the original outer rail.
+    profile = [(1.,0.),(.991,.789),(.944,.972),(.816,1.),(.471,.982),
+               (.065,.905),(.012,.875)]
+    profile.extend((.0,h) for h in seq(.831,-.831,22))
+    profile.extend([(.012,-.875),(.065,-.905),(.478,-.977),(.827,-1.),(.964,-.924),(.994,-.729)])
     for q in qs:
         x = loft(q,stations)
         d = loft(q,stations,2)
         z = 1.738-.014*(q-16.441)
-        inside = loft(q,((14.529,2.023),(16.551,1.979),(17.714,1.962),
+        inside = loft(q,((14.529,2.023),(16.551,1.987),(17.714,1.962),
                         (18.237,1.961),(18.665,2.225)))
-        outline.append([(k*mix(inside,x,u),q,z+d*h) for u,h in
-                       ((1.,0.),(.991,.789),(.944,.972),(.816,1.),(.471,.982),
-                        (.0,.831),(.0,-.831),(.478,-.977),(.827,-1.),(.964,-.924),(.994,-.729))])
+        nest = fade(q,16.66,17.044)*fade(q,18.627,18.309)
+        row = []
+        for u,h in profile:
+            level = z+d*h
+            offset = level-1.611
+            seat = NOZZLE+exhaust_seat(q,offset)
+            # Carry the clearances on the inside return. The aerodynamic
+            # cheek above it has a fair loft across the ring positions.
+            skin = NOZZLE+sqrt((collar(q)+.011-.004*fade(q,17.537,17.68))**2-offset*offset)
+            inner = mix(inside,mix(seat,skin,fade(abs(h),.613,.879)),nest)
+            row.append((k*mix(inner,x,u),q,level))
+        outline.append(row)
     surface(s,'paint',outline,True,k>0)
     for i in (0,-1):
         poly(s,'edge',outline[i],(k>0)==(i==-1))
@@ -1936,7 +2004,7 @@ def plane_skin(s,k):
         a,b = (levels[up][j] for up in (True,False))
         surface(s,'edge' if j else 'drain',[a,b],flip=(k<0)==(j==0))
         rail = [[levels[up][n][j] for up in (True,False)] for n in range(len(xs))]
-        surface(s,'edge',rail,flip=(k>0)==(j==0))
+        surface(s,'edge',rail,flip=(k<0)==(j==0))
 
 def detail_planes(s,k):
     for up in (True,False):
@@ -1993,7 +2061,17 @@ def foil(k,heights,kind,cap=False):
         rows = []
         for z in heights:
             rail = fin_rail(k,z,moving,cap)
-            rows.append([fin_pt(k,q,z,side) for q in rail])
+            row = []
+            for q in rail:
+                x,y,h = fin_pt(k,q,z,side)
+                if not moving and not cap and z<2.344:
+                    # Shorten only the buried foot. It remains inside the
+                    # dorsal socket, above the pipe and its retaining rings.
+                    lift = loft(q,((15.77,.0),(16.256,.094),(16.68,.127),
+                                   (17.051,.167),(17.361,.147)))
+                    h += lift*clamp((2.344-z)/.207)
+                row.append((x,y,h))
+            rows.append(row)
         surface(s,kind,rows,flip=k!=side)
         skins[side] = rows
     for ix in (0,-1):
@@ -2018,32 +2096,67 @@ def foil(k,heights,kind,cap=False):
 def root_blister(s,k):
     # Long tapered shoulder below the fin and a narrow blue tail tab.
     rows = []
-    for q in span(14.712,((15.378,17),(16.997,34),(17.42,12))):
+    qs = span(14.712,((15.378,17),(16.997,34),(17.42,12)))
+    breaks = [qs[38],qs[56]]
+    qs = exhaust_stations(qs)
+    angles = seq(.0,tau,51)[:-1]
+    angles = sorted(angles+[(j+.5)*tau/51 for j in range(25,51)])
+    data = ((14.712,2.276,.019),(15.104,2.501,.109),(15.42,2.549,.171),
+            (16.083,2.521,.17),(16.71,2.495,.165),(17.42,2.468,.147))
+    for q in qs:
         a = 1.419+.006*(q-15.54)
-        data = ((14.712,2.276,.019),(15.104,2.501,.109),(15.42,2.549,.171),
-                (16.083,2.521,.17),(16.71,2.495,.165),(17.42,2.468,.147))
         h = loft(q,data)
         r = loft(q,data,2)
+        relief = .078*fade(q,15.763,16.311)
+        nest = fade(q,16.66,17.044)
         row = []
-        for u in seq(.0,tau,51)[:-1]:
+        for u in angles:
             dx = r*signpow(cos(u),.773)
             z = h-.199+.199*signpow(sin(u),.796)
-            row.append((k*(a+dx+.034*(z-2.379)),q,z))
+            x = a+dx+.034*(z-2.379)
+            z += relief*fade(z,2.259,2.092)
+            if sin(u)<0. and nest>0.:
+                # Round the exposed shoulder under the fin and form the
+                # socket over the graphite sleeve. Retain the roof line.
+                x = mix(x,a+dx+.034*(h-.199-2.379),nest)
+                d = x-NOZZLE
+                seat = 1.611+exhaust_seat(q,d)
+                lip = 1.611+sqrt((collar(q)+.011)**2-d*d)
+                bottom = mix(lip,seat,fade(-sin(u),.413,.649))
+                blend = clamp(-sin(u)/.491)
+                z = mix(z,mix(h-.199,bottom,blend*(2.-blend)),nest)
+            row.append((k*x,q,z))
         rows.append(row)
     surface(s,'paint',rows,True,k>0)
     poly(s,'edge',rows[0],k<0)
-    poly(s,'edge',rows[-1],k>0)
+    # Seat the enamelled tail tab in a matching aperture at the rear
+    # bulkhead. The two pieces share a single perimeter at that station.
     tab = []
-    for q in seq(17.261,18.267,36):
+    for q in exhaust_stations(seq(17.42,18.267,42)):
         f = (q-17.261)/1.006
         dz = .073-.017*f
-        tab.append([(k*(1.429+.097*signpow(cos(a),.679)*(1.-.824*f)),q,
-               2.228+.042*f+dz*signpow(sin(a),.763)) for a in seq(0.,tau,28)[:-1]])
+        z0 = 2.228+.042*f
+        # Ease over the fixed sleeve, then taper away from the petal
+        # joint at the top of the pipe. Keep the crown and tip intact.
+        seat = 1.611+collar(q)+.011-.016*fade(q,17.536,17.707)
+        seat += .005*fade(q,17.544,17.42)
+        difference = seat-(z0-dz)
+        low = max(seat,z0-dz)+max(.0,.012-abs(difference))**2/.048
+        row = []
+        for a in seq(.0,tau,44)[:-1]:
+            d = .097*signpow(cos(a),.679)*(1.-.824*f)
+            rise = signpow(sin(a),.763)
+            z = mix(low,z0+dz,.5+.5*rise)
+            row.append((k*(NOZZLE+d),q,z))
+        tab.append(row)
     surface(s,'blue',tab,True,k>0)
     poly(s,'blue',tab[-1],k>0)
+    outside,inside = [[(x,z) for x,y,z in loop] for loop in (rows[-1],tab[0])]
+    points,tris = constrained(outside,[inside],[])
+    layer(s,'edge',[(x,17.42,z) for x,z in points],tris,True,False)
     for side in SIDES:
-        for q in (16.39,17.228):
-            row = rows[56 if q>17. else 38]
+        for q in breaks:
+            row = rows[qs.index(q)]
             strip = [p for p in row if side*(k*p[0]-1.422)>.029 and p[2]>2.337]
             tube(s,'caulk',strip,.0032,6)
     # Exposed hinge knuckles live in the shadowline, clear of the moving skin.

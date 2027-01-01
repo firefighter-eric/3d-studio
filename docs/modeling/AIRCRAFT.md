@@ -33,7 +33,7 @@
 
 ## 洛克希德 SR-71A 黑鸟 · Lockheed SR-71A Blackbird
 
-32.7406 × 16.9418 × 5.6388 米 · 1,740,973 个三角面 · 24.98 MiB · 20 个机位
+32.7406 × 16.9418 × 5.6388 米 · 1,761,149 个三角面 · 25.35 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/lockheed-sr-71a) · [参数与参考](../../scripts/aviation/lockheed-sr-71a.json) · [建模脚本](../../scripts/aviation/lockheed-sr-71a.py)
 
@@ -47,7 +47,7 @@
 
 ## 歼-20 · Chengdu J-20
 
-21.2 × 13.01 × 4.69 米 · 1,429,816 个三角面 · 16.32 MiB · 20 个机位
+21.2 × 13.01 × 4.69 米 · 1,431,672 个三角面 · 16.35 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/chengdu-j-20) · [参数与参考](../../scripts/aviation/chengdu-j-20.json) · [建模脚本](../../scripts/aviation/chengdu-j-20.py)
 
@@ -75,7 +75,7 @@
 
 ## 空客 A380-800 · Airbus A380-800
 
-72.73 × 79.75 × 24.17 米 · 4,464,166 个三角面 · 32.61 MiB · 22 个机位
+72.73 × 79.75 × 24.17 米 · 4,484,742 个三角面 · 32.71 MiB · 22 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/airbus-a380-800) · [参数与参考](../../scripts/aviation/airbus-a380-800.json) · [建模脚本](../../scripts/aviation/airbus-a380-800.py)
 
@@ -89,7 +89,7 @@
 
 ## 波音 787-9 梦想客机 · Boeing 787-9 Dreamliner
 
-62.81 × 60.12 × 17.02 米 · 3,027,221 个三角面 · 27.47 MiB · 24 个机位
+62.81 × 60.12 × 17.02 米 · 3,039,925 个三角面 · 27.57 MiB · 24 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/boeing-787-9) · [参数与参考](../../scripts/aviation/boeing-787-9.json) · [建模脚本](../../scripts/aviation/boeing-787-9.py)
 
@@ -131,7 +131,7 @@
 
 ## 波音 747-8I · Boeing 747-8 Intercontinental
 
-76.25 × 68.4 × 19.4 米 · 2,783,972 个三角面 · 23.07 MiB · 20 个机位
+76.25 × 68.4 × 19.4 米 · 2,803,640 个三角面 · 23.31 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/boeing-747-8i) · [参数与参考](../../scripts/aviation/boeing-747-8i.json) · [建模脚本](../../scripts/aviation/boeing-747-8i.py)
 
@@ -145,7 +145,7 @@
 
 ## 空客 A350-1000 · Airbus A350-1000
 
-73.78 × 64.7502 × 17.26 米 · 4,086,961 个三角面 · 34.97 MiB · 27 个机位
+73.78 × 64.7502 × 17.26 米 · 4,100,177 个三角面 · 35.07 MiB · 27 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/airbus-a350-1000) · [参数与参考](../../scripts/aviation/airbus-a350-1000.json) · [建模脚本](../../scripts/aviation/airbus-a350-1000.py)
 
@@ -159,7 +159,7 @@
 
 ## 协和式客机 · Concorde 102
 
-62.1 × 25.56 × 11.4 米 · 3,879,613 个三角面 · 36.47 MiB · 31 个机位
+62.1 × 25.56 × 11.4 米 · 3,916,965 个三角面 · 36.81 MiB · 31 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/concorde) · [参数与参考](../../scripts/aviation/concorde.json) · [建模脚本](../../scripts/aviation/concorde.py)
 
@@ -173,7 +173,7 @@
 
 ## F-14D 雄猫 · Grumman F-14D Tomcat
 
-19.1008 × 19.5326 × 4.8768 米 · 1,989,450 个三角面 · 25.06 MiB · 20 个机位
+19.1008 × 19.5326 × 4.8768 米 · 2,028,998 个三角面 · 25.52 MiB · 20 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/grumman-f-14d) · [参数与参考](../../scripts/aviation/grumman-f-14d.json) · [建模脚本](../../scripts/aviation/grumman-f-14d.py)
 
@@ -187,7 +187,7 @@
 
 ## 运-20A 鲲鹏 · Xi'an Y-20A Kunpeng
 
-47 × 50 × 15 米 · 2,904,807 个三角面 · 26.80 MiB · 22 个机位
+47 × 50 × 15 米 · 2,940,859 个三角面 · 27.24 MiB · 22 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/xian-y-20) · [参数与参考](../../scripts/aviation/xian-y-20.json) · [建模脚本](../../scripts/aviation/xian-y-20.py)
 

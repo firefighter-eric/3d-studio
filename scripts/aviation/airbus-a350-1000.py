@@ -969,7 +969,7 @@ def propulsion(root):
             link(engine,"nacelle",shell)
             link(engine,"core-exhaust",core)
         finish(engine,"fan-cowl",trent_panels(d))
-        centre = fan_set(engine,(0,1.734,0),22,1.4986,1.18,136+6*d)
+        centre = fan_set(engine,(0,1.734,0),22,1.4986,1.18,136+6*d,shroud=.021)
         if d>0:
             for obj in centre.children:
                 if obj.get("part")=="spinner":
@@ -977,12 +977,14 @@ def propulsion(root):
                         if m==pigment("Porcelain"):
                             obj.data.materials[i] = pigment("OldGold")
         mount = blank()
+        # Lift only the lower pylon contour over the hot section. Keep
+        # the upper attachment heights and follow the same panel curves.
         rows = [(27.187,x,4.563,.02,.018),(27.481,x,4.598,.128,.091),
                 (27.8,x,4.621,.346,.157),(28.362,x,4.664,.409,.216),
                 (29.686,x,4.67,.426,.287),(31.154,x,4.611,.421,.438),
-                (31.952,x,4.397,.396,.739),(32.315,x,4.287,.358,.801),
-                (32.906,x,4.155,.316,.808),(33.846,x,4.044,.281,.779),
-                (34.867,x,4.089,.234,.647),(35.902,x,4.295,.189,.493),
+                (31.952,x,4.453,.396,.683),(32.315,x,4.375,.358,.713),
+                (32.906,x,4.276,.316,.687),(33.846,x,4.126,.281,.697),
+                (34.867,x,4.117,.234,.619),(35.902,x,4.295,.189,.493),
                 (36.943,x,4.428,.151,.317),(37.621,x,4.529,.112,.196),
                 (37.973,x,4.66,.019,.067)]
         pod(mount,"Pylon",rows,72,122)
@@ -996,9 +998,10 @@ def propulsion(root):
                 a,z,w,h = profile(rows,y)
                 stroke(mount,"Score",[(x+sign*(w+.002)*cos(t),y-MID,z+(h+.002)*sin(t))
                        for t in spacing(-.326,1.407,33)],.005,7)
-        heat = [(31.706,x,3.902,.139,.094),(31.817,x,3.882,.337,.297),
-                (32.724,x,3.799,.281,.345),(33.648,x,3.581,.243,.326),
-                (34.439,x,3.519,.179,.253),(35.211,x,3.657,.139,.174),
+        # The steel shoe lands on the nozzle casing, outside the bore.
+        heat = [(31.706,x,3.902,.139,.094),(31.817,x,3.902,.337,.248),
+                (32.724,x,3.839,.281,.316),(33.648,x,3.613,.243,.321),
+                (34.439,x,3.543,.179,.251),(35.211,x,3.657,.139,.174),
                 (36.061,x,3.866,.095,.148),(36.7,x,4.079,.043,.048)]
         pod(mount,"Steel",heat,54,74)
         finish(root,"engine-pylon",mount)
@@ -1091,7 +1094,7 @@ def steering(root):
                 (1.928,.136,"Hub"),(2.516,.14,"Hub")],1)
     ram(b,"Steel",(-.374,y,h),(.374,y,h),.088,.088,32)
     for d in (1,-1):
-        wheel(g,(d*.374,y,h),d,False,(.395,.525,.2032,h,8,4))
+        wheel(g,(d*.374,y,h),d,False,(.395,.525,.2032,h,8,4),axle=.088)
         ram(b,"Hub",(0,y,1.245),(d*.396,y,1.245),.079,.067,19)
         ram(b,"Chrome",(d*.392,y,1.245),(d*.193,y+.43,1.362),.032,.037,16)
         ram(b,"Hub",(d*.193,y+.43,1.362),(d*.114,y+.113,1.482),.044,.042,16)
@@ -1391,11 +1394,14 @@ def wipers(root):
 def apu(root):
     b = blank()
     # Titanium tail ring and nested outlet under the rudder.
-    rear_duct(b,[(70.653,.732),(71.223,.623),(71.805,.498),(72.256,.377),
+    # The rolled forward edge meets the oval tail skin all the way
+    # around, including the lower and upper meridians.
+    rear_duct(b,[(70.628,.654),(70.636,.709),(70.653,.732),
+                 (71.223,.623),(71.805,.498),(72.256,.377),
                  (72.275,.367),(72.281,.347),(72.259,.335),(72.222,.331),
                  (72.06,.329),(71.953,.312),(71.927,.265),(71.735,.244),
                  (71.516,.242),(71.511,.003)],
-              ["Titanium","Titanium","Hot","Steel","Titanium","Edge",
+              ["Titanium","Titanium","Titanium","Titanium","Hot","Steel","Titanium","Edge",
                "Steel","Hot","Trail","Steel","Mouth","Trail","Mouth"],136)
     for i,(x,s,z) in enumerate(b[0]):
         b[0][i] = (x,s-MID,z+7.074+.038*(72.25-s))
