@@ -1638,7 +1638,7 @@
     "builder": "Blender MCP"
   },
   "starship-pez-dispenser": {
-    "bytes": 2631468,
+    "bytes": 5017456,
     "triangles": 666904,
     "meshes": 2040,
     "hullTiles": 0,
@@ -1648,7 +1648,7 @@
       7.014000172908204
     ],
     "units": "metres",
-    "sha256": "739b8fce9b4ee25d1809bfd2619e0adc5e5a1d77226173d9c9b14e42b3386abf",
+    "sha256": "09790e221f0a487753f80e57f0599ba1ec56e0a12064aba9b3d5b3cfb75f2be6",
     "builder": "Blender MCP"
   },
   "starbase-coast": {

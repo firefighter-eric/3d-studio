@@ -1,0 +1,33 @@
+{
+  "study": "从星链分发器的双排滚子链和卷扬机构区分接触面。轴销与导柱保留窄高光，链条暗部有油膜反射，铸造爪座、沉孔和线束逐层变哑。",
+  "files": ["starship-pez-dispenser"],
+  "groups": {
+    "brushed": ["pez-clear","sb-rail","pez-chain","sb-cap","pez-cord"],
+    "iron": ["sb-flange","pez-cast","pez-pocket"],
+    "milled": ["pez-nut","pez-pin","pez-edge"],
+    "bronze": ["pez-grease"],
+    "anodised": ["pez-drive","pez-graphite"],
+    "paintedSteel": ["pez-blue"],
+    "rubber": ["pez-lead"],
+    "zinc": ["sb-zinc"],
+    "linen": ["pez-sock"]
+  },
+  "tune": {
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.312,"pitch":0.614,"metal":0.812,"bump":0.593},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-cap": {"rough":0.335,"metal":0.738,"bump":0.61,"pitch":0.365},
+    "pez-clear": {"rough":0.218,"metal":0.782,"bump":0.555,"pitch":0.164},
+    "pez-chain": {"rough":0.264,"metal":0.787,"coat":0.238,"clear":0.186,"pitch":0.096},
+    "pez-grease": {"rough":0.247,"metal":0.536,"coat":0.379,"clear":0.155,"pitch":0.073,"gain":[1.044,0.954,0.847]},
+    "pez-cast": {"rough":0.443,"metal":0.612,"pitch":0.186,"bump":1.16},
+    "pez-drive": {"rough":0.273,"metal":0.558,"coat":0.211,"pitch":0.17},
+    "pez-graphite": {"rough":0.433,"metal":0.293,"pitch":0.164},
+    "pez-pocket": {"rough":0.522,"metal":0.545,"pitch":0.133},
+    "pez-cord": {"rough":0.398,"metal":0.699,"pitch":0.069},
+    "pez-sock": {"pitch":0.071,"rough":0.617},
+    "pez-nut": {"rough":0.225,"metal":0.819,"bump":0.519,"pitch":0.111},
+    "pez-pin": {"rough":0.225,"metal":0.819,"bump":0.519,"pitch":0.111},
+    "pez-edge": {"rough":0.225,"metal":0.819,"bump":0.519,"pitch":0.111}
+  }
+}
