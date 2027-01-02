@@ -254,6 +254,11 @@ export async function finishGlb(bytes, recipe) {
       pbr.baseColorTexture = embed(pattern,'tint',png.tint)
     }
   }
+  if (recipe.armPrint) {
+    const { printMavicArm } = await import('./arm-mark.mjs')
+    const io = await createModelIO()
+    await printMavicArm((await io.readBinary(raw)).getRoot(),payload,embed)
+  }
   const result = payload.encode()
   const before = raw.subarray(28+raw.readUInt32LE(12))
   const after = result.subarray(28+result.readUInt32LE(12))

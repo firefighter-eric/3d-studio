@@ -17,8 +17,7 @@ const planes = [
   return { n, u, v:cross(n,u) }
 })
 
-export function project(position, indices, scale, pitch, radius = 0) {
-  const count = position.length/3
+export function components(count, indices) {
   const parent = new Uint32Array(count)
   for (let i=0; i<count; i++) parent[i] = i
   function find(i) {
@@ -36,6 +35,14 @@ export function project(position, indices, scale, pitch, radius = 0) {
     parent[find(at(i+2))] = a
   }
 
+  return find
+}
+
+export function project(position, indices, scale, pitch, radius = 0) {
+  const count = position.length/3
+  const find = components(count, indices)
+  const length = indices?.length ?? count
+  const at = i => indices ? indices[i] : i
   // Linked components often include many thousands of tiny isolated quads.
   // Keep only the best score per island rather than a vertices × planes table.
   const which = new Uint8Array(count)
