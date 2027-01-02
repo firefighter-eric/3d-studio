@@ -1,0 +1,33 @@
+{
+  "study": "BN2.1 侧舱口和竖筋周围的钢板保持连续反光，表面点焊略暗。台架区分活塞杆、暗漆支柱与锈褐色边缘，拆去底盖可见加劲板。",
+  "files": ["super-heavy-bn2-1"],
+  "groups": {
+    "stainless": ["test-rolled","test-grey","test-alloy"],
+    "weld": ["test-tack","fixture-edge","fixture-weld","test-weld","test-shade"],
+    "milled": ["fixture-stroke","rim"],
+    "brushed": ["steel","titanium","stand-edge"],
+    "paintedSteel": ["test-blue","fixture-plating","pad-yellow","ladder"],
+    "iron": ["fixture-post","gusset-steel","fixture-rust"],
+    "temper": ["engine-alloy","oxide"],
+    "enamel": ["ivory"],
+    "composite": ["carbon"],
+    "linen": ["harness"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "stand-edge": {"rough":0.413},
+    "engine-alloy": {"rough":0.43},
+    "fixture-post": {"metal":0.49,"rough":0.473},
+    "fixture-stroke": {"rough":0.239,"metal":0.856,"bump":0.432},
+    "fixture-rust": {"rough":0.638,"metal":0.253,"pitch":0.154,"bump":1.153},
+    "fixture-weld": {"rough":0.423,"bump":0.831,"metal":0.645,"pitch":0.221},
+    "gusset-steel": {"rough":0.515,"metal":0.514,"bump":0.696},
+    "fixture-edge": {"rough":0.49,"bump":0.831,"metal":0.602},
+    "harness": {"pitch":0.072,"rough":0.584},
+    "test-alloy": {"pitch":1.527,"bump":0.664,"rough":0.257},
+    "test-weld": {"rough":0.415,"bump":0.831}
+  }
+}
