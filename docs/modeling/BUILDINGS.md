@@ -108,7 +108,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 10 · [北京大兴国际机场](https://3d-studio-hazel.vercel.app/#models/daxing-airport)
 
-1232.38 × 50 × 1077.554 米 · 8,117,638 个三角面 · 18.62 MiB · [参数与参考](../../scripts/architecture/daxing-airport.json) · [可编辑建模脚本](../../scripts/architecture/daxing-airport.py)
+1232.38 × 50 × 1077.554 米 · 8,117,638 个三角面 · 39.01 MiB · [参数与参考](../../scripts/architecture/daxing-airport.json) · [可编辑建模脚本](../../scripts/architecture/daxing-airport.py) · [材质分配](../../scripts/surfaces/recipes/daxing-airport.json)
 
 混凝土结构东西宽 1,144 米、南北长 996 米。中央采光顶直径约 80 米，顶点标高约 50 米。外廓另计出挑屋檐和接机设备。79 个登机口、104 座登机桥与 168 个桥头分别计数。用首层和屋顶平面分别放样楼板、檐口和花园开口，再以北京建院斜俯视、北侧航拍及正上方特写核对指廊端点、中央六向肋条和气泡窗。保留双层出发平台、八根 C 形柱、值机岛、连桥、三种接机组合和五座庭院。检查压缩后楼板网格的实际边界和接机设备实例数。
 
