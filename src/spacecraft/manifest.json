@@ -476,7 +476,7 @@
     "builder": "Blender MCP"
   },
   "its-2016": {
-    "bytes": 3377716,
+    "bytes": 6145540,
     "triangles": 1831228,
     "meshes": 680,
     "hullTiles": 0,
@@ -486,7 +486,7 @@
       14.523407213680631
     ],
     "units": "metres",
-    "sha256": "83ea6d9da482dcc24cad7e3263a0abfeeea4fd8ed66697cce991dc12c1795e30",
+    "sha256": "8519a4f8d8c38d28a61165932f94c8a03b348c12b3d0942a44330cb0e50f4108",
     "builder": "Blender MCP"
   },
   "its-spaceship": {

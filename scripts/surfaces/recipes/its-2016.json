@@ -1,0 +1,28 @@
+{
+  "study": "2016 年 ITS 发射概念的复材外壳以浅色胶衣和窄边条分层，观景窗与小舷窗保持冷色反射。腹部防热层和翼根封边降低亮度。",
+  "files": ["its-2016"],
+  "groups": {
+    "enamel": ["composite","enamel","white-gel"],
+    "brushed": ["titanium","brushed-aluminium","white-edge","steel"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "weld": ["seam"],
+    "well": ["shadow"],
+    "composite": ["carbon","carbon-satin"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "sign": ["navy","red"],
+    "rubber": ["tile-gasket"],
+    "lowE": ["ship-glass","sky-glass"],
+    "tile": ["pica","pica-lip"]
+  },
+  "tune": {
+    "composite": {"bump":0.592,"pitch":0.712,"rough":0.308,"gain":[1.035,1.033,1.021],"coat":0.316},
+    "white-edge": {"metal":0.388,"rough":0.317},
+    "white-gel": {"bump":0.592,"pitch":0.712,"rough":0.384,"coat":0.186},
+    "pica-lip": {"pitch":0.271,"bump":0.914,"rough":0.543,"metal":0.148},
+    "pica": {"pitch":0.271,"bump":0.914,"rough":0.637,"metal":0.084},
+    "sky-glass": {"bump":0.36,"pitch":1.131,"rough":0.133,"gain":[0.873,1.008,1.122]},
+    "enamel": {"bump":0.592,"pitch":0.712},
+    "ship-glass": {"bump":0.36,"pitch":1.131}
+  }
+}
