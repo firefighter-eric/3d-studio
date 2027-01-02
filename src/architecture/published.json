@@ -476,9 +476,9 @@
     "triangles": 9600134,
     "instances": 337,
     "meshes": 107,
-    "bytes": 20862808,
-    "sha256": "4f2b0fcf8a33ed361d23fecd39b78903074b09c4533fefb53960d68752d61f24",
-    "previewSHA256": "1b16043c4d5b982b2b0df29bca5bc34df59c4458750141ecf2603d095c010ea9"
+    "bytes": 38626852,
+    "sha256": "eda3fc27fa16eeaf0b05d09d77067577a900178abf757c034881d28675edbed1",
+    "previewSHA256": "083912ec7316ec495bc351a56e3dfc88339308be264e024d63ebc2bfb4d355d2"
   },
   "us-capitol": {
     "size": [
