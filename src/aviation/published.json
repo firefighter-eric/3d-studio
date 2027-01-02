@@ -277,8 +277,8 @@
     "triangles": 1674859,
     "instances": 79,
     "meshes": 77,
-    "bytes": 30527260,
-    "sha256": "2b21487b45862ea609f4e959720c97acff9da0fe0c599735aef17176ebc51666",
+    "bytes": 30527172,
+    "sha256": "5e33915ffafb1ce8a0a93431701a0f44604b203b560beaaed26b10857f075725",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -303,9 +303,9 @@
         "weave"
       ]
     },
-    "sourceBytes": 53092080,
-    "sourceSHA256": "f814162417764b3fb46f60b82d7f868bc7f24d3d5596c80590cb4ff57dc678d5",
-    "previewSHA256": "9c2502629ea79e727eb76e6b62d54d6ca01e08855f609865217f7bfeaf9d8f85"
+    "sourceBytes": 53092592,
+    "sourceSHA256": "e7f73deac13384c95ec29190031264fcc595065b245ad308e89caa4bc7501269",
+    "previewSHA256": "5a0921d9e0db15981de296354c5c0695c649d68f7aa42416094f4b79cc666a58"
   },
   "boeing-747-8i": {
     "size": [
