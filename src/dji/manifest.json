@@ -498,16 +498,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/rs-5-default.glb",
-        "bytes": 2583428,
+        "bytes": 3721572,
         "triangles": 607390,
         "meshes": 25,
-        "textures": 3,
+        "textures": 8,
         "dimensions": [
           0.26972857117652893,
           0.5102100372314453,
           0.3195294290781021
         ],
-        "sha256": "dc23c5461866bade44d224533655effe053c97fb98d6ad5c88f3ee0d0b68d1c1"
+        "sha256": "49ab15bf4423003b545c918244e4c3d59e9d3f9632fde9a4bd549af65d88fd5a"
       }
     }
   },
