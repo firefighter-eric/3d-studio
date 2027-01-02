@@ -1,0 +1,29 @@
+{
+  "study": "SN1 卷钢搭接缝压暗并带少量暖色。线束的银灰包覆层与胶带和红色缚带使用不同纹理，开口内侧保留暗部层次。",
+  "files": ["starship-sn1"],
+  "groups": {
+    "brushed": ["brushed-steel","titanium","steel"],
+    "weld": ["weld","sn1-lap","weld-gold"],
+    "stainless": ["sn1-stock","sheen-steel","tinted-steel","mill-steel"],
+    "temper": ["bell-alloy","heat","engine-alloy"],
+    "milled": ["rim"],
+    "rubber": ["sn1-boot"],
+    "foil": ["sn1-wrapping"],
+    "thermal": ["sn1-tape"],
+    "linen": ["sn1-strap"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.527,"bump":0.664,"rough":0.221},
+    "weld-gold": {"rough":0.395,"bump":0.831,"gain":[1.097,1.012,0.864]},
+    "tinted-steel": {"pitch":1.527,"bump":0.664,"rough":0.279,"gain":[0.958,1.024,1.132]},
+    "bell-alloy": {"rough":0.362},
+    "engine-alloy": {"rough":0.43},
+    "sn1-stock": {"pitch":1.417,"bump":0.681,"rough":0.286},
+    "sn1-lap": {"rough":0.355,"bump":0.61,"metal":0.788},
+    "sn1-wrapping": {"rough":0.441,"metal":0.429,"pitch":0.204,"bump":0.581},
+    "sn1-tape": {"pitch":0.126,"bump":0.482,"rough":0.492},
+    "sn1-strap": {"pitch":0.073,"rough":0.628},
+    "weld": {"rough":0.415,"bump":0.831},
+    "mill-steel": {"pitch":1.527,"bump":0.664}
+  }
+}
