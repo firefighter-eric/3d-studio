@@ -1,0 +1,24 @@
+{
+  "study": "猎鹰 9 v1.1 按早期白箭体、深色级间段与蓝红识别标记分别处理。八角布局的喷管用热变色和较亮的唇口突出内外壁。",
+  "files": ["falcon-9-v1-1"],
+  "groups": {
+    "sign": ["navy","early-blue","falcon-red","red","blizzard"],
+    "enamel": ["enamel","ivory","ceramic-white"],
+    "bronze": ["brass","copper"],
+    "rubber": ["seal"],
+    "brushed": ["titanium","steel"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "temper": ["engine-alloy","heat","bell-alloy"],
+    "milled": ["rim"],
+    "well": ["shadow"],
+    "tile": ["ceramic-black"]
+  },
+  "tune": {
+    "ivory": {"rough":0.359,"bump":0.495},
+    "ceramic-white": {"rough":0.361,"bump":0.45},
+    "early-blue": {"gain":[0.949,0.992,1.077]},
+    "heat": {"rough":0.542},
+    "rim": {"rough":0.21}
+  }
+}
