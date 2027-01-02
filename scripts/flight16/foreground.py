@@ -87,5 +87,9 @@ for mat in bpy.data.materials:
     bump.inputs["Distance"].default_value = 0.0082
     bump.inputs["Strength"].default_value = 0.75
     links.new(grain.outputs["Fac"], bump.inputs["Height"])
-    links.new(bump.outputs["Normal"], shader.inputs["Normal"])
+    # Keep the authored tangent-space finish under the finer shore grain.
+    normal = shader.inputs["Normal"]
+    if normal.is_linked:
+        links.new(normal.links[0].from_socket, bump.inputs["Normal"])
+    links.new(bump.outputs["Normal"], normal)
 bpy.ops.render.render(write_still=True)
