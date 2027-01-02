@@ -1610,7 +1610,7 @@
     "builder": "Blender MCP"
   },
   "starbase-trench-1": {
-    "bytes": 2600640,
+    "bytes": 5406908,
     "triangles": 706676,
     "meshes": 756,
     "hullTiles": 0,
@@ -1620,7 +1620,7 @@
       58.41861574363939
     ],
     "units": "metres",
-    "sha256": "a990c5643c1ffea628c347d57495eb86b3a2a6113d0c69b21a1cc3e2878509f0",
+    "sha256": "f7f0751c894f23bca4e0ef67bbb0c8f98a9558ddc2c5600f5cbadc376497dbd0",
     "builder": "Blender MCP"
   },
   "starlink-group-31-3": {
