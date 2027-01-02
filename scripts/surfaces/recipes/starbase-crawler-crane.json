@@ -1,0 +1,37 @@
+{
+  "study": "履带吊的黄色面漆区分新漆、旧漆和磨亮的转台边。驾驶室玻璃、钢丝绳、销轴、油泥和履带板分别调节，保留移开履带后的轮组细节。",
+  "files": ["starbase-crawler-crane"],
+  "groups": {
+    "brushed": ["cc-wire","cc-pivot","sb-rail"],
+    "paintedSteel": ["cc-yellow","cc-light","cc-honey","sb-primer","sb-ivory","cc-marker","cc-red","cc-stripe"],
+    "weld": ["cc-edge"],
+    "iron": ["cc-iron","cc-dark","sb-warm","sb-shoe","cc-net","sb-flange"],
+    "earth": ["cc-dirt"],
+    "lowE": ["cc-window"],
+    "rubber": ["cc-rubber"],
+    "zinc": ["sb-zinc"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.312,"pitch":0.614,"metal":0.812,"bump":0.593},
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-ivory": {"metal":0.296,"rough":0.43,"coat":0.133},
+    "cc-wire": {"rough":0.381,"pitch":0.076,"bump":0.857,"metal":0.814},
+    "cc-pivot": {"rough":0.312,"pitch":0.254,"metal":0.838},
+    "cc-yellow": {"rough":0.369,"metal":0.245,"coat":0.291,"pitch":0.976},
+    "cc-light": {"rough":0.342,"metal":0.259,"coat":0.279},
+    "cc-honey": {"rough":0.513,"metal":0.331,"coat":0.093},
+    "cc-edge": {"rough":0.465,"metal":0.632,"bump":0.681,"pitch":0.089},
+    "cc-iron": {"rough":0.481,"metal":0.68,"pitch":0.398},
+    "cc-dark": {"rough":0.463,"metal":0.612,"pitch":0.287},
+    "cc-dirt": {"rough":0.652,"metal":0.281,"pitch":0.317,"bump":0.839},
+    "cc-window": {"rough":0.15,"metal":0.407,"coat":0.588,"pitch":0.527,"bump":0.371,"clear":0.071},
+    "cc-rubber": {"rough":0.785,"bump":0.841,"pitch":0.127},
+    "cc-net": {"rough":0.415,"metal":0.665,"pitch":0.128},
+    "cc-stripe": {"rough":0.414,"metal":0.138},
+    "cc-marker": {"rough":0.347,"coat":0.275}
+  }
+}
