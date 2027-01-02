@@ -3023,3 +3023,36 @@ def exterior_detail(root):
     cheek_panels(root)
     dorsal_detail(root)
     ventral_skin(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # 62103. Keep the painted islands continuous across the canards and wing.
+    # Metallic and coating values describe only the colour in daylight.
+    apply_finishes(root, [
+        layer("dorsal", "satin", .33, .552, .36, pitch=2.17),
+        layer("pewter", "satin", .26, .564, .32),
+        layer("belly grey", "satin", .21, .654, .31),
+        layer("satin service", "satin", .27, .578, .29),
+        layer("radome", "satin", .065, .68, .26, colour="54606a"),
+        layer("lip", "paint", .15, .453, .31, colour="b4bec3"),
+        layer("outline scarlet ochre", "trim", .045, .55),
+        layer("canopy", "glass", .39, .077, coat=(.68,.057), colour="725564"),
+        layer("hud", "glass", .31, .083, coat=(.39,.061)),
+        layer("seal groove", "trim", .015, .72),
+        layer("seat cloth", "weave", .006, .903, .55),
+        layer("belt harness", "weave", .032, .756, .52, pitch=.046),
+        layer("ceramic", "paint", .062, .423, .26, coat=(.21,.217)),
+        layer("fastener steel alloy", "alloy", .86, .426, .43, pitch=.48),
+        layer("brushed", "alloy", .91, .375, .55),
+        layer("gunmetal", "alloy", .77, .512, .39),
+        layer("piston", "chrome", .97, .128),
+        layer("heat", "temper", .87, .462, .61, colour="918077", pitch=.69),
+        layer("oxide", "temper", .79, .527, .64, colour="695e60", pitch=.7),
+        layer("tungsten", "alloy", .82, .51, .52, colour="575457"),
+        layer("inside burnt", "temper", .58, .719, .7, pitch=.77),
+        layer("rubber", "rubber", 0., .87, .71, colour="292a2b"),
+        layer("contact", "rubber", 0., .746, .8, colour="323336"),
+    ])

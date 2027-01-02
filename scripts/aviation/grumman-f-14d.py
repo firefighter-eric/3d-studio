@@ -4608,3 +4608,49 @@ def weathered_skin(root):
         values = me.color_attributes.new(name='Patina',type='BYTE_COLOR',domain='CORNER')
         values.data.foreach_set('color',shades)
         me.update()
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # The VF-213 stripes are glossier than the weathered grey panels.
+    # Moving wing gloves carry their own soft finish. Leave the panel patina intact.
+    apply_finishes(root, [
+        layer("worn-paint paint", "satin", .144, .593, .369, pitch=1.773),
+        layer("worn-patch patch", "satin", .126, .682, .362, pitch=1.773),
+        layer("worn-cone", "paint", .08, .485, .264, coat=(.187,.22)),
+        layer("worn-fresh fresh", "paint", .117, .467, .296, coat=(.205,.246)),
+        layer("worn-edge edge", "paint", .154, .532, .299, coat=(.167,.287)),
+        layer("worn-light light", "paint", .107, .577, .336, coat=(.171,.226)),
+        layer("worn-band", "alloy", .712, .485, .354),
+        layer("worn-bag", "rubber", .044, .91, .547, pitch=.32),
+        layer("blue golden", "paint", .083, .331, .257, coat=(.512,.159)),
+        layer("navy ink white stripe", "paint", .064, .423, .221, coat=(.312,.181)),
+        layer("steel spun metalrim alloy brass", "alloy", .867, .413, .414),
+        layer("black graphite stage", "alloy", .479, .601, .415),
+        layer("glass", "glass", .328, .075, coat=(.694,.049)),
+        layer("glass2", "glass", .355, .103, coat=(.628,.064)),
+        layer("lens tip screen sapphire", "glass", .398, .117, coat=(.556,.08)),
+        layer("lamp mirror", "chrome", .873, .135),
+        layer("frit window", "trim", .125, .378),
+        layer("mat cabin wire", "trim", .071, .694),
+        layer("drain seal hose boot joint caulk", "trim", .047, .737),
+        layer("walk", "satin", .06, .916, .604, pitch=.394),
+        layer("mesh", "liner", .44, .694, .632),
+        layer("void", "trim", .024, .862),
+        layer("dark-ring", "alloy", .76, .511, .433),
+        layer("petal petal-warm", "temper", .816, .481, .572, pitch=.768),
+        layer("oxide tint iron gold", "temper", .761, .573, .62, pitch=.768),
+        layer("pipe char tile", "temper", .414, .81, .632),
+        layer("liner", "temper", .162, .879, .571),
+        layer("rubber", "rubber", .012, .827, .714, colour="26282b"),
+        layer("grooves", "rubber", .014, .9, .785),
+        layer("sidewall", "trim", .019, .584),
+        layer("plug wheel", "alloy", .614, .583, .498),
+        layer("strut hub hatch", "paint", .115, .471, .355, coat=(.277,.208)),
+        layer("lining", "paint", .104, .618, .347, coat=(.134,.267)),
+        layer("shock", "chrome", .967, .117),
+        layer("cushion canvas", "weave", .039, .946, .68),
+        layer("harness webbing", "weave", .054, .844, .593, pitch=.052),
+    ])

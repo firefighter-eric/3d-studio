@@ -3727,3 +3727,38 @@ def dorsal_fittings(root):
 def exterior(root):
     wing_details(root)
     dorsal_fittings(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # The fin and fuselage carry different pearlescent vertex gradients.
+    # Keep the warm outer petals distinct from the cooler collar.
+    apply_finishes(root, [
+        layer("alloy", "satin", .343, .50, .32, pitch=1.93),
+        layer("alloy_gloss", "satin", .431, .451, .322, pitch=1.93),
+        layer("radome", "satin", .122, .629, .257),
+        layer("veil lid panel grey lateral wing", "satin", .203, .59, .28),
+        layer("dark slate cap", "satin", .283, .536, .26),
+        layer("fog primer", "satin", .095, .713, .316),
+        layer("seal groove slot belt", "trim", .022, .735),
+        layer("tinted", "glass", .526, .088, coat=(.698,.059)),
+        layer("reflector visor", "glass", .448, .113, coat=(.6,.08)),
+        layer("landing", "glass", .215, .087, coat=(.68,.06)),
+        layer("silver steel fastener", "alloy", .867, .432, .384),
+        layer("nickel", "alloy", .906, .372, .464, pitch=.49),
+        layer("deep_metal", "temper", .738, .571, .518),
+        layer("warm_metal", "temper", .81, .46, .554, pitch=.748),
+        layer("char bronze", "temper", .782, .528, .584, pitch=.748),
+        layer("smoked inside", "temper", .502, .702, .63),
+        layer("hub cast", "paint", .139, .5, .36, coat=(.269,.18)),
+        layer("charcoal cable", "trim", .032, .699),
+        layer("chrome", "chrome", .976, .13),
+        layer("rubber", "rubber", .013, .855, .643, colour="292b2e"),
+        layer("contact", "rubber", .023, .767, .783, colour="393a3b"),
+        layer("console coal glove bezel", "trim", .096, .66),
+        layer("foam fabric olive", "weave", .012, .903, .557),
+        layer("strap plum", "weave", .04, .826, .532, pitch=.041),
+        layer("mark light", "satin", .148, .66, .196),
+    ])

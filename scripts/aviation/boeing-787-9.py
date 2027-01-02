@@ -1484,3 +1484,47 @@ def fin_branding(root):
     for d in (1,-1):
         tail_nine(bank,d)
     apply_paint(root,bank,"numeral")
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Carry the Boeing demonstrator shades under a high gloss clear layer.
+    # Preserve the separate metal leading edges on the twenty swept blades.
+    apply_finishes(root, [
+        layer("Porcelain Snow Pearl", "paint", .048, .302, .272, coat=(.618,.133), pitch=3.16),
+        layer("Ocean Midnight Marine OceanPlate InkBlue", "paint", .122, .277, .255, coat=(.644,.122), pitch=3.16),
+        layer("Azul River Brilliant Blaze Swell Azure", "paint", .091, .296, .264, coat=(.611,.129), pitch=3.16),
+        layer("Vapour Cloud Lining", "paint", .149, .332, .278, coat=(.493,.152), pitch=3.16),
+        layer("Charcoal", "satin", .463, .492, .281),
+        layer("Shade", "glass", .172, .225, coat=(.389,.115)),
+        layer("Liner", "liner", .432, .647, .664, pitch=.169),
+        layer("Silence", "liner", .187, .719, .636, pitch=.164),
+        layer("Carbon", "alloy", .703, .431, .327, pitch=.524),
+        layer("Radome", "paint", .034, .389, .293, coat=(.371,.204), pitch=1.977),
+        layer("Fairing Pylon", "paint", .088, .388, .298, coat=(.422,.164)),
+        layer("Belly Flap", "paint", .173, .424, .313, coat=(.327,.186), pitch=3.09),
+        layer("Seam Score", "trim", .233, .469),
+        layer("Edge", "alloy", .575, .424, .335),
+        layer("Gasket Dark Mouth", "trim", .044, .689),
+        layer("Cockpit", "glass", .357, .076, coat=(.729,.047)),
+        layer("Heat", "glass", .479, .109, coat=(.682,.069)),
+        layer("Window", "glass", .376, .119, coat=(.633,.075)),
+        layer("Sheer", "glass", .286, .158, coat=(.482,.09)),
+        layer("Steel Rivet Amber", "alloy", .804, .446, .392),
+        layer("Mullion", "alloy", .713, .38, .317),
+        layer("Silver", "alloy", .926, .29, .367, pitch=.932),
+        layer("Titanium", "alloy", .884, .372, .407, pitch=.587),
+        layer("Chrome", "chrome", .976, .119),
+        layer("Spinner", "paint", .219, .341, .257, coat=(.376,.155), pitch=.735),
+        layer("Hot", "temper", .806, .485, .538, pitch=1.011),
+        layer("Trail", "temper", .772, .552, .592, pitch=.916),
+        layer("Rubber", "rubber", .016, .816, .644, colour="292b2e"),
+        layer("Tread", "rubber", .009, .858, .802, colour="363737"),
+        layer("Letter Grease", "trim", .04, .652),
+        layer("Hub", "paint", .314, .481, .327, coat=(.258,.198)),
+        layer("Brake", "alloy", .618, .658, .512),
+        layer("Cabin", "trim", .089, .676),
+        layer("Seat Silk", "weave", .036, .843, .481),
+    ])

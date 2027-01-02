@@ -3853,3 +3853,35 @@ def upper_and_lower(root):
     inlet_detail(root)
     dorsal_service(root)
     belly_finish(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Keep the golden canopy gradient and the heat spots on each paddle.
+    # The leading panels and nose cap break up the metallic sheen of the spine.
+    apply_finishes(root, [
+        layer("dorsal", "satin", .505, .506, .395, pitch=2.03),
+        layer("radome", "satin", .165, .612, .29, colour="7b858a"),
+        layer("edge satin mask", "satin", .255, .541, .26, pitch=1.18),
+        layer("medium darkcoat", "satin", .364, .636, .3),
+        layer("pewter grey belly", "satin", .297, .642, .33),
+        layer("canopy", "glass", .56, .083, coat=(.67,.058)),
+        layer("hud screen", "glass", .34, .122, coat=(.48,.075)),
+        layer("ceramic cover", "paint", .087, .466, .31, coat=(.22,.19)),
+        layer("coaming seal groove seam", "trim", .014, .71),
+        layer("carbon", "weave", .16, .726, .27, pitch=.073),
+        layer("seat cloth fabric", "weave", .012, .944, .67),
+        layer("harness belt", "weave", .041, .745, .54, pitch=.052),
+        layer("steel alloy fastener", "alloy", .87, .441, .42),
+        layer("piston", "chrome", .974, .124),
+        layer("annealed", "temper", .769, .533, .575, pitch=.95),
+        layer("smoke", "temper", .547, .616, .512, pitch=.95),
+        layer("inside lining", "temper", .48, .758, .68),
+        layer("tungsten heat", "temper", .816, .469, .55, pitch=.67),
+        layer("oxide ash", "temper", .72, .591, .615),
+        layer("brushed inox", "alloy", .89, .37, .54, pitch=.535),
+        layer("rubber", "rubber", .0, .83, .62, colour="29292b"),
+        layer("contact", "rubber", .0, .713, .8, colour="333539"),
+    ])

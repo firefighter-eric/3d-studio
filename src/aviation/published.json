@@ -8,8 +8,8 @@
     "triangles": 2104926,
     "instances": 222,
     "meshes": 181,
-    "bytes": 20663340,
-    "sha256": "ff23f5b359fc849e9a4a7af5b651f55b3b1ac2ae86fdfc0d29dc7c650f75cc22",
+    "bytes": 27634496,
+    "sha256": "81a17fbf7aa080911123fcf5bc552a4e17674bac1eb0cbaba43b6c972edef291",
     "motions": {
       "elevator": 2,
       "rudder": 1,
@@ -17,9 +17,26 @@
       "aileron": 2,
       "flap": 4
     },
-    "sourceBytes": 35913264,
-    "sourceSHA256": "96ed14e7f44a68e170b667dba8d270000b234b8612a95ff0e76f03d3fcb37cdc",
-    "previewSHA256": "d984ffe67277b73c239c4131faca9eb7486d2d61ebd2dd9d33c23fffdfbe853f"
+    "finishes": {
+      "materials": 33,
+      "mapped": 25,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 49339600,
+    "sourceSHA256": "a5f374e3a96870abed5c1cf8c520f6dc0b28631d20f5c3cb2ecb01aa119f2dd1",
+    "previewSHA256": "f0a8a86d164b09b15a7c693a07699c5188e30bc2ab519f114046d6bdf6b8ca93"
   },
   "lockheed-sr-71a": {
     "size": [
@@ -30,17 +47,33 @@
     "triangles": 1761149,
     "instances": 60,
     "meshes": 54,
-    "bytes": 26577588,
-    "sha256": "adf44693257529465f0a7d2af7674179809cb2bdd92aab71420904128cf1af32",
+    "bytes": 34744124,
+    "sha256": "b8f4ac06a6613768a0dabebbf9de343ccf44884bd5ae7cf34536ba8bd4121c01",
     "motions": {
       "canopy": 2,
       "rudder": 2,
       "elevator": 2,
       "aileron": 2
     },
-    "sourceBytes": 48037220,
-    "sourceSHA256": "5260e6d57a4f68c55ae439d8e6652242436453ec9ea510bc28fea4d6e5c01965",
-    "previewSHA256": "ee01ca7a186c937c8e95cb2338be5568e95d9644d4ea01e8158d903f80446fd5"
+    "finishes": {
+      "materials": 49,
+      "mapped": 39,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 65346880,
+    "sourceSHA256": "c1997ffdcac91903ff5a2d69746cc616997a299d58b72a227aa1c7e5566b2107",
+    "previewSHA256": "bec20f725e25f82e92ff99bd7fd6b3e333deb881744fc03eb23dec0ca42bc16f"
   },
   "chengdu-j-20": {
     "size": [
@@ -51,8 +84,8 @@
     "triangles": 1431672,
     "instances": 67,
     "meshes": 63,
-    "bytes": 17144648,
-    "sha256": "026e1f25e730c7bd759ceaf322e7babd634601d7d6704f13f7f473e37b255860",
+    "bytes": 23986388,
+    "sha256": "68a499adfa8c685f50b0be10e31484fe8e7756cf657ba2a2095b2e01b8189148",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -60,9 +93,25 @@
       "elevator": 2,
       "rudder": 2
     },
-    "sourceBytes": 32964680,
-    "sourceSHA256": "906dae15f33c2fa7fdf850c364909db23c1635ac880cd63519be42f1f575a906",
-    "previewSHA256": "ee53d853c920bde2bd05f716b6277426d475f0b08a6774af85d5078d55b77053"
+    "finishes": {
+      "materials": 33,
+      "mapped": 25,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 44614576,
+    "sourceSHA256": "baeaf62aef2bbf8a29b8dac54958ebcf72f0b5b0cc8792323a017c530077e4b2",
+    "previewSHA256": "8e23682a93655f1c24d901f95d237e8c2201a42defd4eda9048bdf2ba53bc7ca"
   },
   "antonov-an-225": {
     "size": [
@@ -73,8 +122,8 @@
     "triangles": 2663005,
     "instances": 156,
     "meshes": 83,
-    "bytes": 22654340,
-    "sha256": "e5fa76d6868ebec5442b6cb704e1b8e7f1859a34538e0bbacca0af75cc13d726",
+    "bytes": 30772328,
+    "sha256": "d90ea503830c0f42cdc207d60d496b3d6e72a59a783b57c85ec4d8a2f0c28a08",
     "motions": {
       "fan": 6,
       "nose": 1,
@@ -84,9 +133,24 @@
       "flap": 6,
       "rudder": 4
     },
-    "sourceBytes": 39454140,
-    "sourceSHA256": "2e278cbed634f5fe9675a151f3f431fb7738fdc2b7be198c4bc509ab143caee6",
-    "previewSHA256": "4a0997a8d2488eb7889329853402cbb273dc7a70e395e510ea8c3a4d2d55b12c"
+    "finishes": {
+      "materials": 36,
+      "mapped": 29,
+      "images": 12,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim"
+      ]
+    },
+    "sourceBytes": 54618004,
+    "sourceSHA256": "ee3a5c590d8af1bff2fc05d2cd168a5d66c14602721caad68d0e481c635bcbbd",
+    "previewSHA256": "01e938c648ab45772bc59e03f9e89450712a8ec550dab939ad7918e131aa2474"
   },
   "airbus-a380-800": {
     "size": [
@@ -97,8 +161,8 @@
     "triangles": 4484742,
     "instances": 516,
     "meshes": 385,
-    "bytes": 34299380,
-    "sha256": "01faf7c75bce3f089ba3af1b2d8604daee5ebbcdb88951fcaa19e914bbd442fa",
+    "bytes": 45186224,
+    "sha256": "3bbed02e91f9cab6f256604814a5943750cee5624fd421af553417b86dc273c4",
     "motions": {
       "fan": 4,
       "elevator": 4,
@@ -106,9 +170,25 @@
       "aileron": 6,
       "flap": 6
     },
-    "sourceBytes": 57394832,
-    "sourceSHA256": "2ac84b00eb77d9f3400249719e01a0eae67554d12551384348495aaea3bc1853",
-    "previewSHA256": "38731f25ddd92e0b85aae3e836707a22a7e4896ed0ac7b09b070aabf88a66f15"
+    "finishes": {
+      "materials": 51,
+      "mapped": 37,
+      "images": 16,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 80070908,
+    "sourceSHA256": "ce7a4761471934aa04efa082e487764bc43ee184d2f9fbd88ccc75e51a73bc1f",
+    "previewSHA256": "d3d5cd1631a1eadf37c221a36feef70a909219e6c345ccd2094b43f9e126e98d"
   },
   "boeing-787-9": {
     "size": [
@@ -119,8 +199,8 @@
     "triangles": 3039925,
     "instances": 278,
     "meshes": 227,
-    "bytes": 28905596,
-    "sha256": "8f10da3842dd622859e29e3e7f786aa10db03d860e1c4931d270b825ceda686b",
+    "bytes": 38556184,
+    "sha256": "994495b090d8426af5f85d820fbdc491431988b707a08565ed964136af2c7839",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -128,9 +208,26 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 52001216,
-    "sourceSHA256": "f96f35398979dd674ee280d36aad80b3db8819e14e41ebf7ebb8d841aeb91009",
-    "previewSHA256": "b814d2b19f3814c59b0fad5a97898fad4c9a61f3d12c7eafd06dbf8e9e688123"
+    "finishes": {
+      "materials": 56,
+      "mapped": 42,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 70550512,
+    "sourceSHA256": "441f899f55796eb754a05d09589cb5df0d34ffc2d76d7bcd3fbab78e9ec74f2f",
+    "previewSHA256": "b612143ecca937f7ddac6d2ee4341a9f6f180e9e581ded2039f75297b5876ae5"
   },
   "northrop-b-2a": {
     "size": [
@@ -141,8 +238,8 @@
     "triangles": 1622587,
     "instances": 49,
     "meshes": 41,
-    "bytes": 19662848,
-    "sha256": "f2bd7eae667cdc901911f9b76d6d607e3c8872ec693d195a9ae5a2f3a6504367",
+    "bytes": 26792968,
+    "sha256": "dde30851b305a7da00397c07aa4cd42c65535f5c53144b576c2e4aa851d98f86",
     "motions": {
       "elevator": 5,
       "lift": 2,
@@ -150,9 +247,26 @@
       "aileron": 2,
       "brake": 4
     },
-    "sourceBytes": 38088676,
-    "sourceSHA256": "9ce250febb3518f6696a8a23c2cf5f6ef172036e5383edc5be6785ee5747078e",
-    "previewSHA256": "5106b8ccfb8eaa402a1b6f4ac522d68f9c285982f26d1149102c987617d4d51c"
+    "finishes": {
+      "materials": 56,
+      "mapped": 38,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 49887956,
+    "sourceSHA256": "2fbc6b1ad96d9420622d6349c8be4479dd4ee97d61b4a0122d50dca3a150d204",
+    "previewSHA256": "748493beb05739912d55ed811ff78cdaf30edc5e929516118890d354853927e8"
   },
   "lockheed-f-22a": {
     "size": [
@@ -163,8 +277,8 @@
     "triangles": 1674859,
     "instances": 79,
     "meshes": 77,
-    "bytes": 23244752,
-    "sha256": "a20de5e62ae32ec36dc55abac8a06f84405b4495d79af15c96cd03aebd64b10f",
+    "bytes": 30527172,
+    "sha256": "5e33915ffafb1ce8a0a93431701a0f44604b203b560beaaed26b10857f075725",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -173,9 +287,25 @@
       "rudder": 2,
       "elevator": 2
     },
-    "sourceBytes": 39405744,
-    "sourceSHA256": "51aa9d80f6445678d79e34040b602716348462439eb3413205d3060d33527cec",
-    "previewSHA256": "9daa730a1e9591b650bb2cd5bee5f389db9c052c502db6f8b31f56717ac81b5c"
+    "finishes": {
+      "materials": 41,
+      "mapped": 33,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 53092592,
+    "sourceSHA256": "e7f73deac13384c95ec29190031264fcc595065b245ad308e89caa4bc7501269",
+    "previewSHA256": "5a0921d9e0db15981de296354c5c0695c649d68f7aa42416094f4b79cc666a58"
   },
   "boeing-747-8i": {
     "size": [
@@ -186,8 +316,8 @@
     "triangles": 2803640,
     "instances": 136,
     "meshes": 96,
-    "bytes": 24443068,
-    "sha256": "50582c7443ef0e1362d35c7064a8e511303ba701a28640ba34551abe85e3e9d3",
+    "bytes": 34808444,
+    "sha256": "f5b6a0e3131b7bc522ba0454f940a0ac1a455a591e4323948b3d4dbc328ac1c0",
     "motions": {
       "flap": 20,
       "elevator": 4,
@@ -196,9 +326,26 @@
       "rudder": 2,
       "brake": 12
     },
-    "sourceBytes": 40656996,
-    "sourceSHA256": "266fba3a3638265ad975d25055f992e9718087c25b0af195c760f9400046bca0",
-    "previewSHA256": "05a56d0dceb504c8d3d3835ad9a9f95279270f2423c847068d908f0af14e5a17"
+    "finishes": {
+      "materials": 38,
+      "mapped": 27,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 58524692,
+    "sourceSHA256": "66b98001d538244e59dd823c57a7e22615acdc542ea545d54a43df492d3a547f",
+    "previewSHA256": "2a3d89e0c87af653e3c40253e8a637ef242b8f0b13f889225b66abdc292eefd1"
   },
   "airbus-a350-1000": {
     "size": [
@@ -209,8 +356,8 @@
     "triangles": 4100177,
     "instances": 311,
     "meshes": 252,
-    "bytes": 36777000,
-    "sha256": "650e184f73e3b7e9b0ddcf7fcb9a9547a59170ef8ef2c150f56ac29d1af09421",
+    "bytes": 47409240,
+    "sha256": "a8014ba40f2fdbf0badcfd5f78426759c5c838d71f84f1aedd5b4d4bb9991127",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -218,9 +365,25 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 64694496,
-    "sourceSHA256": "8df394e52e2216ecca8e762df600c1ad0c23d0d3ffec45207282688a4118a5fb",
-    "previewSHA256": "506faa999b03fad5a1c98b1af15beb210a602eef7bf8849cc85e44f780cca0a4"
+    "finishes": {
+      "materials": 52,
+      "mapped": 39,
+      "images": 16,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 87459492,
+    "sourceSHA256": "219e0530befa037e00485ba6c00a3eff64ded5be6f3cc082559ad920c87c69d3",
+    "previewSHA256": "11d2509be8de0e4ff179a322f5a8d2e2151dd42c1ba2938d711ee96854a5cb8b"
   },
   "concorde": {
     "size": [
@@ -231,8 +394,8 @@
     "triangles": 3916965,
     "instances": 135,
     "meshes": 117,
-    "bytes": 38601992,
-    "sha256": "25dbd023e053e7d1ae72bb10defa36c83ed831d80ac991d0f5c7f73bdebc6335",
+    "bytes": 54097504,
+    "sha256": "4328bf93b2f52efe951bd9f50853f36faf6e11e1b5f70867b26535ba67a4e7f6",
     "motions": {
       "aileron": 4,
       "nozzle": 8,
@@ -241,9 +404,26 @@
       "nose": 1,
       "rudder": 2
     },
-    "sourceBytes": 66047188,
-    "sourceSHA256": "2590ac4436ceeef2b65bcac9184093e3c33f10425d33680a12871b779a7892eb",
-    "previewSHA256": "ea3f3dffffda937146421a8e6475f654f363af33d64102741f8e8b6a2821c6b7"
+    "finishes": {
+      "materials": 60,
+      "mapped": 43,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 95639504,
+    "sourceSHA256": "10bdba65979ba0e75bc3bedf0b8b48fb1b465de0703943657b5022032557dd68",
+    "previewSHA256": "8d23f517669299cdc69eba6e3b27409176f59b9efa0d4f1d9abea2a54357a26a"
   },
   "grumman-f-14d": {
     "size": [
@@ -254,17 +434,34 @@
     "triangles": 2028998,
     "instances": 62,
     "meshes": 59,
-    "bytes": 26762200,
-    "sha256": "ca111ed610055c9f1e6c92f9abc51bd4a4086a2d10615e8aac86e3c07d30e18c",
+    "bytes": 36033188,
+    "sha256": "c2666006e12de038f8e8c0f119c64a06016bc0ee136a16134d66d49c91973248",
     "motions": {
       "canopy": 1,
       "elevator": 2,
       "sweep": 4,
       "rudder": 2
     },
-    "sourceBytes": 48543048,
-    "sourceSHA256": "16e5b36dfd550809f7443348ab249c64bec051fca50e2dcedf9349f5ecd9b0a3",
-    "previewSHA256": "e9dbe4586a798c6ca6928a9a7f1dafad3da87eff3d4bee617727087d4b26ee2f"
+    "finishes": {
+      "materials": 74,
+      "mapped": 52,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 65999548,
+    "sourceSHA256": "21cbdb6fb0c128ccaaabc9462989d715960ea4220b745f14a7ddc44cd53ccb94",
+    "previewSHA256": "237c0f17a3371e54a3457d37cfecc4e282d6444c09ae6c4c0867cb3cd20a9483"
   },
   "xian-y-20": {
     "size": [
@@ -275,8 +472,8 @@
     "triangles": 2940859,
     "instances": 177,
     "meshes": 136,
-    "bytes": 28560864,
-    "sha256": "24137fbbea66be6d137d7d38429e9106f4f022a48ea5962706ee13535c0e5771",
+    "bytes": 40786604,
+    "sha256": "afc4ddfed430d1fef3ff8b01cf83ca7e383ebae776acee14a53aa205032877cc",
     "motions": {
       "fan": 4,
       "elevator": 2,
@@ -286,9 +483,24 @@
       "rudder": 2,
       "aileron": 2
     },
-    "sourceBytes": 48795268,
-    "sourceSHA256": "25bcc74f362d31c5c6381dd0b6c750a2dd69db8d865e8bf37a79dfa05c6fd9e6",
-    "previewSHA256": "2b75e22ba4dc253090a50a774617860c7618b4d9ca16adb7e8eb28a36b76111a"
+    "finishes": {
+      "materials": 40,
+      "mapped": 30,
+      "images": 12,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim"
+      ]
+    },
+    "sourceBytes": 71316264,
+    "sourceSHA256": "8cfa920f07e6c1c2519139327c94757abb0466e6d730ce8464ef8cf413afab4d",
+    "previewSHA256": "a26f5c3546357c50454aa56b8c39cb43668c7d9fb8a175afbf70a0b35a2c6084"
   },
   "sukhoi-su-57": {
     "size": [
@@ -299,8 +511,8 @@
     "triangles": 1849840,
     "instances": 83,
     "meshes": 79,
-    "bytes": 31244152,
-    "sha256": "f9708e0050d80f79c3137ceb6f6914d05915ea995140fbc5b70ea97556cc1ac5",
+    "bytes": 40331176,
+    "sha256": "155fb039cd79a45288a380182c487a07e99b913377ed5cf1870096cc8b126cec",
     "motions": {
       "aileron": 2,
       "leadingEdge": 4,
@@ -310,9 +522,25 @@
       "elevator": 2,
       "rudder": 2
     },
-    "sourceBytes": 50447092,
-    "sourceSHA256": "e5720d5aaa48d621083bef70be74131f8a0b84a83ae3296424e967ed828969e5",
-    "previewSHA256": "df4f5cc4f31298801e2e837d1e431e366c09a1ea74c6fdd40a016a8475d1d838"
+    "finishes": {
+      "materials": 47,
+      "mapped": 34,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 64820088,
+    "sourceSHA256": "8b900fa65fc11397a4d883d150aa837886ae2e60847b3d6833212e0d33eddf1d",
+    "previewSHA256": "983cc3c97fa934f71ff168f4256de38ee89df05ac322b2338bbbe087d1ce2e3e"
   },
   "avic-ag600": {
     "size": [
@@ -323,8 +551,8 @@
     "triangles": 2109729,
     "instances": 146,
     "meshes": 107,
-    "bytes": 19373888,
-    "sha256": "a93428a3a77c5d4668feccd56d78e0f8a7d14e44e0649e7d724a32ca13070a6f",
+    "bytes": 28245424,
+    "sha256": "f1cd4da2e731c67b91ba22f3b306b05c76092217c42b4c67e787ed62b4603849",
     "motions": {
       "gear": 9,
       "aileron": 2,
@@ -334,9 +562,25 @@
       "propeller": 4,
       "rudder": 1
     },
-    "sourceBytes": 33049936,
-    "sourceSHA256": "04f2e4e2cdda6995e4d1c4a8e1715b603062a832e3742a50ceee5147bf2cf5c2",
-    "previewSHA256": "f40d648cc29311cf555f3ef5a6302f3ee6c4bef06376e4aea9df7475279879d7"
+    "finishes": {
+      "materials": 36,
+      "mapped": 28,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 48636072,
+    "sourceSHA256": "010fcdc35ec4394d849bb4dd01dd09bb0342c6a786d8336ec32495cb316997ed",
+    "previewSHA256": "12603710277eb7cee9cf49ff0c41d92c08b7413238005998ef81860c13dfca39"
   },
   "north-american-p-51d": {
     "size": [
@@ -347,8 +591,8 @@
     "triangles": 1628324,
     "instances": 87,
     "meshes": 80,
-    "bytes": 21905944,
-    "sha256": "d1f51bddf5605bf8d99ddd0e07f07e6f0bcf6db6e6695b497f03a199a762cbf2",
+    "bytes": 30631264,
+    "sha256": "6aeeee6af26d9b353b320b9652077be328a81035bdbe08b79dfec18941271dab",
     "motions": {
       "propeller": 1,
       "aileron": 2,
@@ -358,9 +602,26 @@
       "rudder": 1,
       "canopy": 1
     },
-    "sourceBytes": 38249692,
-    "sourceSHA256": "2a41b364b3c54a493635ccf34054d83124a7b90282e3b96629c75a0a33c8937c",
-    "previewSHA256": "a95f79c67d7520b1f6adf1925bffb8a91b52681fc9eda8e0c750d0201c590621"
+    "finishes": {
+      "materials": 71,
+      "mapped": 57,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 52606280,
+    "sourceSHA256": "5124f68fc1f10653bb10c29cf000afc065959712886462c4366f3aa871dcf828",
+    "previewSHA256": "16cb5dadc014a0c2cc40ac14a3201175fc7ab693c541299194695c30cd807244"
   },
   "shenyang-j-35a": {
     "size": [
@@ -371,8 +632,8 @@
     "triangles": 1676735,
     "instances": 66,
     "meshes": 64,
-    "bytes": 26313988,
-    "sha256": "8b94fdeace2b2c3b054b129817aa49f7324614a7b8ac3b82fb3ff3dec1fd6eea",
+    "bytes": 36400372,
+    "sha256": "59ced714cc4026bf4bce657cd424a716491ce5e11acf2a2f70a58400fc7105a6",
     "motions": {
       "flap": 4,
       "canopy": 1,
@@ -381,9 +642,25 @@
       "rudder": 2,
       "elevator": 2
     },
-    "sourceBytes": 50399156,
-    "sourceSHA256": "787f7cf1086f49e5f0557c6b9672514bac6c0998efb3235b56d97cf1b7683a40",
-    "previewSHA256": "a179308e34688e49b040074cfd8bc2a1a8bc5c760b22d6828a6020a87ebfc419"
+    "finishes": {
+      "materials": 50,
+      "mapped": 35,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 66781912,
+    "sourceSHA256": "6dba7de45cc66aeb4e7c4b10872e3454466de545d8153e99d64fb7f2f2066d1c",
+    "previewSHA256": "6006279e723ddd2e46f2d04e1fb564f6a260060806000d376fb6d8669c667045"
   },
   "airbus-belugaxl": {
     "size": [
@@ -394,16 +671,31 @@
     "triangles": 2322805,
     "instances": 104,
     "meshes": 90,
-    "bytes": 25774600,
-    "sha256": "459569a2a3aa3701c17c32bdaca64572a5e844db54f75031796f2323054ef57b",
+    "bytes": 36041388,
+    "sha256": "7119a2d0092c71bc0defcd53d5288bb2eb3993b860cdc15772fa27ed67231583",
     "motions": {
       "lift": 6,
       "hatch": 9,
       "fan": 2
     },
-    "sourceBytes": 44134104,
-    "sourceSHA256": "26907d111ef7f7a10fd1eb65acd6758544a558a08d301b874db2d8cbffc50485",
-    "previewSHA256": "7c3e15afa9c396a80edccdd6e1d8bf1068a7a974be47671093f53a6790de84f1"
+    "finishes": {
+      "materials": 50,
+      "mapped": 41,
+      "images": 12,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim"
+      ]
+    },
+    "sourceBytes": 61853804,
+    "sourceSHA256": "86dbcf28aec016c315541ed9852eb6ed605727818c5525fe7e6b5a783a50ec19",
+    "previewSHA256": "6796bb2de2b780f82cd3907043303f02aa493297df5594f445a5ac3d5b126b26"
   },
   "bell-boeing-v-22": {
     "size": [
@@ -414,8 +706,8 @@
     "triangles": 2125800,
     "instances": 124,
     "meshes": 116,
-    "bytes": 25154104,
-    "sha256": "14626f3bada2b2c5dd331f2aea0cc7ad481cf80a4bc876aec46e297bdae572a9",
+    "bytes": 34053376,
+    "sha256": "bd26f3bba8590618cb180a5baf524c8a3d123fdbc67f6c29ce82c5616ec038ad",
     "motions": {
       "hatch": 3,
       "elevator": 2,
@@ -426,9 +718,26 @@
       "rudder": 2,
       "rise": 1
     },
-    "sourceBytes": 45184552,
-    "sourceSHA256": "118c378d654d33f2ecd6f339885aa71e3b99d7a4bd811eeff639893409635a93",
-    "previewSHA256": "6070a5bc89c8a1c1f3080d9826dc988798c9d7a616fb1c77c800a3c9558a3ec1"
+    "finishes": {
+      "materials": 69,
+      "mapped": 49,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 62064712,
+    "sourceSHA256": "c33e38a7b926a10c7fa7298796738163c9b5e57ec6d7778c14dc2b78497e518f",
+    "previewSHA256": "16790fd228204b4058d7b589cf49a6038e75652bcbb856e234e645e0b684d85d"
   },
   "lockheed-f-35b": {
     "size": [
@@ -439,8 +748,8 @@
     "triangles": 1998067,
     "instances": 152,
     "meshes": 127,
-    "bytes": 31746884,
-    "sha256": "8722afde61b5ad0fc40748f5cf2793364e1b63f6a209134d1ac51276bfbf8f42",
+    "bytes": 43625180,
+    "sha256": "b7216cbd628ef77913d3f609a6d5fe2190891310218a03d888298a0dd35ce8f6",
     "motions": {
       "hatch": 2,
       "canopy": 2,
@@ -451,8 +760,24 @@
       "nozzle": 5,
       "elevator": 2
     },
-    "sourceBytes": 57838908,
-    "sourceSHA256": "53449e1bb4fb45b54ecd6b3ea33ece8dd0c18ad2aff119f4212a10070174e560",
-    "previewSHA256": "3a1ec0fe5248370e146a5151deb8c643c3d32c0659633f46921a45d2c1df4895"
+    "finishes": {
+      "materials": 45,
+      "mapped": 29,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 76660100,
+    "sourceSHA256": "c65e92691be5146da04bde3e8482c33f88819a16b15272edf638263f59e572f3",
+    "previewSHA256": "a1a6ad8f8c71edf31fd0141fbe559e0ee26f9146aeda7b96ffbb392bc2aca2a3"
   }
 }

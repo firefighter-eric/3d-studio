@@ -1032,3 +1032,38 @@ def rudder_mark(root):
     finish(root,"swallow",fixed)
     finish(hinge,"swallow-rudder",moving)
     finish(root,"winglet-titles",winglets)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # B-919A. The radome has a softer, warmer return than the top-coated barrel.
+    # Leave the bronze side panes and the blue front windscreen transparent.
+    apply_finishes(root, [
+        layer("Porcelain", "paint", .025, .264, .33, coat=(.62,.116), colour="e8ebef"),
+        layer("Radome", "paint", .012, .393, .23, coat=(.24,.223), colour="e2e1dc"),
+        layer("Fairing", "paint", .046, .343, .31, coat=(.37,.17), colour="d5dce2"),
+        layer("Flap", "satin", .18, .432, .22, colour="bac4cd"),
+        layer("Pylon", "paint", .095, .368, .39, coat=(.28,.19), colour="cfd5d9"),
+        layer("Carmine Vermilion Indigo Sapphire Wine Ink", "paint", .018, .286, .25, coat=(.49,.132)),
+        layer("Cockpit", "glass", .29, .075, coat=(.74,.048), colour="192d3a"),
+        layer("Heat", "glass", .31, .097, coat=(.69,.067), colour="49342a"),
+        layer("Window", "glass", .28, .107, coat=(.67,.074), colour="102233"),
+        layer("Shade Sheer", "glass", .145, .168, coat=(.4,.13)),
+        layer("Silver", "alloy", .96, .246, .36, colour="c5cbd2"),
+        layer("Titanium", "alloy", .92, .355, .51, colour="99999b"),
+        layer("Steel Rivet", "alloy", .87, .451, .48),
+        layer("Chrome", "chrome", .985, .103),
+        layer("Hot", "temper", .90, .398, .57, colour="a99a8d"),
+        layer("Trail", "temper", .76, .561, .68, colour="706969"),
+        layer("Carbon", "weave", .14, .435, .18, colour="353c44", pitch=.108),
+        layer("Spinner", "paint", .11, .285, .19, coat=(.31,.12)),
+        layer("Silence", "liner", .18, .745, .69),
+        layer("Liner", "satin", .42, .594, .49, pitch=.84),
+        layer("Hub", "satin", .23, .462, .32, colour="c9c6b9", pitch=.42),
+        layer("Brake", "alloy", .63, .626, .66),
+        layer("Rubber", "rubber", 0., .842, .67, colour="2d2c2c"),
+        layer("Tread", "rubber", 0., .728, .76, colour="393737"),
+        layer("Gasket Grease", "trim", .01, .74),
+    ])
