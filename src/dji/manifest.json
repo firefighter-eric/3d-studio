@@ -132,16 +132,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/nano-default.glb",
-        "bytes": 892552,
+        "bytes": 1745344,
         "triangles": 219548,
         "meshes": 21,
-        "textures": 2,
+        "textures": 7,
         "dimensions": [
           0.0590800940990448,
           0.0690305083990097,
           0.028524894267320633
         ],
-        "sha256": "517604f3543f8127bbfafd96550641e7150b1a5c3e3360f430a5538829bd7928"
+        "sha256": "162830bbdde5814bcdcc73a9d3c003447b318269a098592be664d7b45ac3bfc6"
       }
     }
   },

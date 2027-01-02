@@ -1,0 +1,40 @@
+{
+  "study": "Nano 相机和图传模块分开配色，深灰透光层保留内部深度。前镜组沿非球面环带调整绿紫色镀膜和暗边，光瞳随环绕移动，保留软胶接缝和暖色充电触点。",
+  "files": ["dji/nano-default"],
+  "groups": {
+    "well": ["Recess"],
+    "milled": ["Turned edge"],
+    "anodised": ["Hard anodised"],
+    "sign": ["Pad print","Laser mark"],
+    "grip": ["Elastomer"],
+    "shell": ["Translucent insert","Granite PC","Dock graphite","Smoked Nano PC"],
+    "optic": ["Nano front glass","Balsam coating","AR coating","Iris","Under glass","Smoked glass"],
+    "enamel": ["Cinnabar"],
+    "powder": ["Carbon satin"],
+    "emitter": ["Green signal"],
+    "bronze": ["Contact"],
+    "screen": ["Vision Dock OLED"]
+  },
+  "tune": {
+    "Iris": {"rough":0.228,"metal":0.179,"coat":0.294,"clear":0.128},
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Cinnabar": {"rough":0.381,"metal":0.129,"coat":0.247,"pitch":0.018},
+    "Granite PC": {"metal":0.121,"rough":0.482,"coat":0.088,"normalGain":1.187,"gain":[0.918,0.936,0.97]},
+    "AR coating": {"metal":0.292,"rough":0.079,"coat":0.404,"clear":0.057,"gain":[0.914,1.083,1.161]},
+    "Translucent insert": {"rough":0.311,"metal":0.132,"coat":0.214,"clear":0.146,"normalGain":1.097},
+    "Nano front glass": {"rough":0.148,"metal":0.154,"coat":0.302,"clear":0.103},
+    "Balsam coating": {"metal":0.128,"rough":0.138,"coat":0.153,"clear":0.091,"gain":[1.16,1.82,2.11],"filmIor":1.278,"radialTint":[[0,0.084,0.14,0.22],[0.27,0.132,0.24,0.34],[0.315,0.51,0.71,0.98],[0.369,0.51,0.83,0.9],[0.49,0.17,0.356,0.379],[0.562,0.22,0.41,0.39],[0.687,0.4,0.731,0.624],[0.756,0.343,0.59,0.583],[0.838,0.23,0.25,0.43],[0.91,0.17,0.14,0.26],[0.967,0.07,0.064,0.13],[1,0.055,0.061,0.09]]},
+    "Dock graphite": {"rough":0.478,"metal":0.092,"coat":0.088,"normalGain":1.253,"gain":[0.972,0.976,0.989]},
+    "Green signal": {"metal":0.008,"rough":0.209,"coat":0.291},
+    "Vision Dock OLED": {"metal":0.087,"rough":0.154,"coat":0.294,"clear":0.084},
+    "Smoked Nano PC": {"rough":0.341,"metal":0.158,"coat":0.237,"clear":0.144,"normalGain":1.151},
+    "Under glass": {"metal":0.174,"rough":0.307,"coat":0.112,"clear":0.166}
+  }
+}
