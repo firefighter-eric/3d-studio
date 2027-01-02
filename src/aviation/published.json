@@ -341,8 +341,8 @@
     "triangles": 4100177,
     "instances": 311,
     "meshes": 252,
-    "bytes": 36777000,
-    "sha256": "650e184f73e3b7e9b0ddcf7fcb9a9547a59170ef8ef2c150f56ac29d1af09421",
+    "bytes": 47409240,
+    "sha256": "a8014ba40f2fdbf0badcfd5f78426759c5c838d71f84f1aedd5b4d4bb9991127",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -350,9 +350,25 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 64694496,
-    "sourceSHA256": "8df394e52e2216ecca8e762df600c1ad0c23d0d3ffec45207282688a4118a5fb",
-    "previewSHA256": "506faa999b03fad5a1c98b1af15beb210a602eef7bf8849cc85e44f780cca0a4"
+    "finishes": {
+      "materials": 52,
+      "mapped": 39,
+      "images": 16,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 87459492,
+    "sourceSHA256": "219e0530befa037e00485ba6c00a3eff64ded5be6f3cc082559ad920c87c69d3",
+    "previewSHA256": "11d2509be8de0e4ff179a322f5a8d2e2151dd42c1ba2938d711ee96854a5cb8b"
   },
   "concorde": {
     "size": [

@@ -1634,3 +1634,48 @@ def xwb(root):
                 rows.append(tmp)
             surface(mark,"White",rows,False,d>0)
     finish(root,"sharklet-logos",mark)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # The carbon pattern is a painted graphic on F-WLXV. Avoid exposed weave at that scale.
+    # Reserve the sharpest reflection for the windscreen, not the dark surround.
+    apply_finishes(root, [
+        layer("Porcelain White", "paint", .046, .311, .289, coat=(.582,.137), pitch=3.426),
+        layer("Twill Fibre Tow Tape Graphite", "paint", .23, .341, .269, coat=(.535,.152), pitch=3.426),
+        layer("Titles Onyx", "paint", .123, .306, .241, coat=(.523,.145)),
+        layer("Visor", "paint", .108, .261, .199, coat=(.596,.13), pitch=1.04),
+        layer("MaskEdge Lining", "paint", .358, .337, .283, coat=(.497,.158)),
+        layer("OldGold", "paint", .612, .319, .247, coat=(.414,.169)),
+        layer("Liner", "liner", .49, .609, .659, pitch=.163),
+        layer("Silence", "liner", .205, .738, .709, pitch=.159),
+        layer("Carbon", "alloy", .685, .438, .32, pitch=.592),
+        layer("HeatShield Core", "temper", .718, .518, .551, pitch=1.205),
+        layer("Radome", "paint", .034, .389, .293, coat=(.371,.204), pitch=1.977),
+        layer("Fairing Pylon", "paint", .088, .388, .298, coat=(.422,.164)),
+        layer("Belly Flap", "paint", .173, .424, .313, coat=(.327,.186), pitch=3.09),
+        layer("Seam Score", "trim", .233, .469),
+        layer("Edge", "alloy", .575, .424, .335),
+        layer("Gasket Dark Mouth", "trim", .044, .689),
+        layer("Cockpit", "glass", .357, .076, coat=(.729,.047)),
+        layer("Heat", "glass", .479, .109, coat=(.682,.069)),
+        layer("Window", "glass", .376, .119, coat=(.633,.075)),
+        layer("Sheer", "glass", .286, .158, coat=(.482,.09)),
+        layer("Steel Rivet Amber", "alloy", .804, .446, .392),
+        layer("Mullion", "alloy", .713, .38, .317),
+        layer("Silver", "alloy", .926, .29, .367, pitch=1.094),
+        layer("Titanium", "alloy", .884, .372, .407, pitch=.587),
+        layer("Chrome", "chrome", .976, .119),
+        layer("Spinner", "paint", .219, .341, .257, coat=(.376,.155), pitch=.735),
+        layer("Hot", "temper", .813, .476, .538, pitch=1.226),
+        layer("Trail", "temper", .772, .552, .592, pitch=.916),
+        layer("Rubber", "rubber", .016, .816, .644, colour="292b2e"),
+        layer("Tread", "rubber", .009, .858, .802, colour="363737"),
+        layer("Letter Grease", "trim", .04, .652),
+        layer("Hub", "paint", .314, .481, .327, coat=(.258,.198)),
+        layer("Brake", "alloy", .618, .658, .512),
+        layer("Cabin", "trim", .089, .676),
+        layer("Seat Silk", "weave", .036, .843, .481),
+    ])
