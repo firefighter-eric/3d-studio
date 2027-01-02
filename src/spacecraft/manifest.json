@@ -1540,7 +1540,7 @@
     "builder": "Blender MCP"
   },
   "starbase-pad-2": {
-    "bytes": 4511664,
+    "bytes": 8823916,
     "triangles": 1080444,
     "meshes": 543,
     "hullTiles": 0,
@@ -1550,7 +1550,7 @@
       45.69200336293894
     ],
     "units": "metres",
-    "sha256": "967738fe90924602fdd7b8b716212f79787a4123a5b1f185ebe2b3500b49ecad",
+    "sha256": "ac7ecf66bb3d3f73f7bec535b192e608b90591fa3030b5e77c5ba1e85d325aea",
     "builder": "Blender MCP"
   },
   "starbase-tank-farm": {
