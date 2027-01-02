@@ -1,0 +1,34 @@
+{
+  "study": "2016 年 ITS 巡航构型突出两组折扇状太阳翼，区分靛蓝电池、浅色导电线和背衬。船首玻璃采用低起伏反射，船腹防热层保留细颗粒。",
+  "files": ["its-spaceship"],
+  "groups": {
+    "weld": ["seam"],
+    "brushed": ["white-edge","titanium","steel","brushed-aluminium","pv-trace"],
+    "composite": ["carbon","carbon-satin"],
+    "tile": ["pica","pica-lip"],
+    "rubber": ["tile-gasket","seal"],
+    "enamel": ["white-gel","composite"],
+    "lowE": ["ship-glass","sky-glass"],
+    "temper": ["bell-alloy","engine-alloy","heat"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "anodised": ["pv-foil","pv-tape"],
+    "pvGlass": ["pv-cobalt","pv-sapphire","pv-ink","pv-graphite"]
+  },
+  "tune": {
+    "composite": {"bump":0.592,"pitch":0.712,"rough":0.308,"gain":[1.035,1.033,1.021],"coat":0.316},
+    "white-edge": {"metal":0.388,"rough":0.317},
+    "white-gel": {"bump":0.592,"pitch":0.712,"rough":0.384,"coat":0.186},
+    "pica-lip": {"pitch":0.271,"bump":0.914,"rough":0.543,"metal":0.148},
+    "pica": {"pitch":0.271,"bump":0.914,"rough":0.637,"metal":0.084},
+    "sky-glass": {"bump":0.36,"pitch":1.131,"rough":0.133,"gain":[0.873,1.008,1.122]},
+    "pv-ink": {"pitch":0.583,"bump":0.306,"rough":0.251},
+    "pv-sapphire": {"pitch":0.583,"bump":0.306,"rough":0.217},
+    "pv-graphite": {"pitch":0.583,"bump":0.306,"rough":0.304,"metal":0.293},
+    "pv-trace": {"rough":0.29,"bump":0.39},
+    "pv-foil": {"metal":0.386,"rough":0.389},
+    "ship-glass": {"bump":0.36,"pitch":1.131},
+    "pv-cobalt": {"pitch":0.583,"bump":0.306}
+  }
+}
