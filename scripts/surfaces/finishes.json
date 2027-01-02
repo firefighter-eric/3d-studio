@@ -46,6 +46,7 @@
   "composite": {"metal":0.196,"rough":0.389,"coat":0.247,"clear":0.222,"gain":[0.896,0.927,0.956],"pattern":"twill","pitch":0.14,"bump":0.81},
   "optic": {"metal":0.284,"rough":0.077,"coat":0.731,"clear":0.051,"gain":[0.714,0.988,1.201]},
   "screen": {"metal":0.13,"rough":0.153,"coat":0.4,"clear":0.088,"gain":[1,1,1]},
+  "frost": {"metal":0.018,"rough":0.829,"coat":0.024,"clear":0.431,"gain":[0.998,1.018,1.041],"pattern":"frost","pitch":3.671,"bump":1.031},
   "powder": {"metal":0.227,"rough":0.448,"coat":0.117,"clear":0.369,"gain":[0.949,0.969,1.012],"pattern":"cast","pitch":0.064,"bump":0.86},
   "shell": {"metal":0.096,"rough":0.396,"coat":0.204,"clear":0.344,"gain":[0.988,1.009,1.045],"pattern":"satin","pitch":0.047,"bump":0.89},
   "grip": {"metal":0.015,"rough":0.62,"gain":[0.864,0.882,0.912],"pattern":"elastomer","pitch":0.04,"bump":1.2},

@@ -114,7 +114,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     if (!image.name?.startsWith('finish-')) continue
     const match = /^finish-([a-z]+)-(mr|normal|tint)$/.exec(image.name)
     assert.ok(match && patterns.has(match[1]), image.name)
-    const size = ['fossil', 'grain', 'vein', 'anneal', 'mill'].includes(match[1]) ? 384 : 256
+    const size = ['fossil', 'grain', 'vein', 'anneal', 'mill', 'frost'].includes(match[1]) ? 384 : 256
     maps[image.name] = [size, size]
   }
   if (Object.keys(maps).length) {
