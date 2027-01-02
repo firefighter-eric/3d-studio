@@ -99,9 +99,9 @@
     "triangles": 3587632,
     "instances": 144,
     "meshes": 88,
-    "bytes": 12510552,
-    "sha256": "6688a1b88f6a9caef8aecdc42ce3f37a01bf7a916e559e930b68574eca5beaa6",
-    "previewSHA256": "223bdca0e003fb7c6978c5564680e9b3c8973a6d316761196a8e2306dd601db4"
+    "bytes": 30481768,
+    "sha256": "9dafb6d99fbc158084b41dd7f6cfb36b1784d4c2e5a8d049fd41b3aac6f7acd7",
+    "previewSHA256": "6bb65f1ccb7d74be0fecd23047a7fa3f7095acfbc1709ae16f1e457f9deb4ea4"
   },
   "beijing-national-stadium": {
     "size": [

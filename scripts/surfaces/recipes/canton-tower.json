@@ -1,0 +1,29 @@
+{
+  "study": "白色格构钢管以喷涂面为主，焊缝保留较粗的金属反光。观光舱、观景层和中筒的玻璃分别调节高光。",
+  "groups": {
+    "anodised": ["plate","cable","gunmetal","screen","sealed","wiper","seam","track-bed","keel"],
+    "paintedSteel": ["bridge","rail","slab","pipe","shell","access","milk","chalk","matt-white","scallop","case","vault","rib","weld","ash3","ash0","ash1","ash2"],
+    "emitter": ["opal","beacon"],
+    "enamel": ["signal","red","rust","watch"],
+    "pavement": ["walk"],
+    "lowE": ["glass-ring","night5","glaze","entry","night3","night4","night2","night0","night1"],
+    "brushed": ["steel","reflector"],
+    "slate": ["slate"],
+    "rubber": ["gum"],
+    "floatGlass": ["handrail-glass","display","tram-window"],
+    "polymer": ["round-seat"],
+    "stone": ["podium","stone-white"],
+    "granite": ["granite"],
+    "concrete": ["paving"],
+    "leaf": ["understory","foliage0","foliage1","foliage2","foliage3","foliage4","foliage5"],
+    "earth": ["bark"],
+    "wood": ["cedar"],
+    "iron": ["stipple","core-vent"]
+  },
+  "smooth": ["weld","rail","plate","steel","bridge"],
+  "tune": {
+    "weld": {"metal":0.472,"rough":0.428},
+    "pipe": {"metal":0.264,"coat":0.31,"rough":0.283,"pitch":1.7},
+    "chalk": {"rough":0.313,"gain":[1.023,1.009,0.977]}
+  }
+}

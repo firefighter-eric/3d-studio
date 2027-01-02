@@ -88,7 +88,7 @@
 
 ### 08 · [广州塔](https://3d-studio-hazel.vercel.app/#models/canton-tower)
 
-177 × 600 × 195 米 · 3,587,632 个三角面 · 11.93 MiB · [参数与参考](../../scripts/architecture/canton-tower.json) · [可编辑建模脚本](../../scripts/architecture/canton-tower.py)
+177 × 600 × 195 米 · 3,587,632 个三角面 · 29.07 MiB · [参数与参考](../../scripts/architecture/canton-tower.json) · [可编辑建模脚本](../../scripts/architecture/canton-tower.py) · [材质分配](../../scripts/surfaces/recipes/canton-tower.json)
 
 按广州市公布的 600 米总高和 450 米控制截面建模。外筒在 −10 米为 80 × 60 米，278.8 米腰部为 27.5 × 20.65 米，450 米处为 54 × 40.5 米。核心筒 17 × 14 米。主柱直径从 2 米过渡到 1.2 米，环梁直径 0.8 米，斜撑直径 0.85 至 0.7 米。依 2011 年公开信息布置 1,088 级云梯和 16 个直径约 3.2 米的球舱，轨道沿 15.5° 倾斜平面。按南面全塔照片、江对岸视图、塔脚仰视和塔顶斜轨俯视校对剪影。斜环和外筒柱用相交平面求交，主柱和斜撑按相邻节点相接。压缩文件重新导入后，云梯踏步、护栏和玻璃与外筒五组构件的 15 组网格相交检查均为零。
 
