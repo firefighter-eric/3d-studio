@@ -185,29 +185,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/air-3s-default.glb",
-        "bytes": 2201304,
+        "bytes": 3559216,
         "triangles": 547948,
         "meshes": 32,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.4259004592895508,
           0.127163827419281,
           0.4158792793750763
         ],
-        "sha256": "9365209c20247eeb3f47a6bbd5170dc0d54dcab0b2d0c7f69c843e39c25c85d2"
+        "sha256": "ba850625b673b721c72102ac827cd6469aaf1067a4db834b402fbef8823b31a2"
       },
       "folded": {
         "file": "/models/dji/air-3s-folded.glb",
-        "bytes": 2237048,
+        "bytes": 3594960,
         "triangles": 547948,
         "meshes": 32,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.10062533617019653,
           0.09501223545521498,
           0.2142046940088745
         ],
-        "sha256": "b5933ee6a4e0dc37efdfdc6b71492b8480e4366d5afe074a487c4e29ed6e9fba"
+        "sha256": "ff20b7fea3d80700fd3d59b7305c0cd5672681b06f68fc7feecb466bb7b36bdf"
       }
     }
   },
