@@ -630,7 +630,7 @@
     "builder": "Blender MCP"
   },
   "dragon-pad-abort": {
-    "bytes": 3515072,
+    "bytes": 6609660,
     "triangles": 349009,
     "meshes": 129,
     "hullTiles": 0,
@@ -640,7 +640,7 @@
       4.777999881813619
     ],
     "units": "metres",
-    "sha256": "f17d6bf24f95d097b36c56f22f23312427be352fc5b5dc943438b1a1b35bf2e2",
+    "sha256": "3f3052a95b892c681c812d3c6045bd56d2cb4588f9f523baf8825bdb67662570",
     "builder": "Blender MCP"
   },
   "dragon-cupola": {
