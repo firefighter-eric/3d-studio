@@ -1372,7 +1372,7 @@
     "builder": "Blender MCP"
   },
   "starship-s43-1": {
-    "bytes": 4203048,
+    "bytes": 7156028,
     "triangles": 1172696,
     "meshes": 2601,
     "hullTiles": 0,
@@ -1382,7 +1382,7 @@
       9.265999794006348
     ],
     "units": "metres",
-    "sha256": "4f73319d2fb6dfc3cd610bbce985151e8fb0f26d60d3dfea5fe26208ee8af796",
+    "sha256": "899e895f51af3f1c1f98b474d4dcc240a05c9fcc51d5ff88f479f4c044d8ffad",
     "builder": "Blender MCP"
   },
   "starship-nc12": {
