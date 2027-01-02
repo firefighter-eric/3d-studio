@@ -150,6 +150,27 @@ function shellPrints({ cylindricalPrints = [], printProfiles = {} }, root, {json
   if (cylindricalPrints.length) assert.ok(ink != null)
 }
 
+// Front-facing optical axis is Z in the exported model. The stops are
+// fractional radii and linear RGB factors, ordered from the pupil outward.
+function radialTint(position, stops) {
+  const [x0,y0] = position.getMin([]), [x1,y1] = position.getMax([])
+  const cx = (x1+x0)/2, cy = (y1+y0)/2, radius = (x1-x0)/2
+  assert.ok(radius > 0 && Math.abs(x1-x0-(y1-y0)) < radius*.001)
+  assert.ok(stops[0][0] === 0 && stops.at(-1)[0] === 1)
+  stops.forEach((s,i) => {
+    assert.ok(s.length === 4 && s.every(v => v>=0 && v<=1))
+    if (i) assert.ok(stops[i-1][0]<s[0])
+  })
+  const xyz = position.getArray(), rgb = new Float32Array(xyz.length)
+  for (let k=0; k<xyz.length; k+=3) {
+    const r = Math.min(1,Math.hypot(xyz[k]-cx, xyz[k+1]-cy)/radius)
+    const i = stops.findIndex(([u],index) => index>0 && u>=r)
+    const a = stops[i-1], b = stops[i], t = (r-a[0])/(b[0]-a[0])
+    for (let c=0; c<3; c++) rgb[k+c] = a[c+1]*(1-t) + b[c+1]*t
+  }
+  return rgb
+}
+
 export async function finishGlb(bytes, recipe) {
   // NodeIO returns a Uint8Array view. An uncompressed input passes through
   // unpackGlb unchanged, so retain the view boundaries and Buffer methods.
@@ -175,6 +196,23 @@ export async function finishGlb(bytes, recipe) {
     assert.ok(!material.extras?.studioFinish, 'Reapply only to the original export')
     const pbr = response(material,surface,json)
     const { pattern, pitch, bump } = surface
+    if (surface.radialTint) {
+      // Model the depth of a circular front element on its existing rings.
+      // Only tint the substrate. Specular highlights still follow the lights.
+      const parts = bindings[i]
+      assert.equal(surface.finish, 'optic')
+      assert.equal(parts.length, 1)
+      const [{prim, i:mesh, j:part}] = parts
+      assert.ok(prim.attributes.COLOR_0 == null && !pbr.baseColorTexture)
+      const io = await createModelIO()
+      const root = (await io.readBinary(raw)).getRoot()
+      const position = root.listMeshes()[mesh].listPrimitives()[part].getAttribute('POSITION')
+      const tint = radialTint(position, surface.radialTint)
+      prim.attributes.COLOR_0 = json.accessors.push({
+        bufferView:payload.append(Buffer.from(tint.buffer),34962), componentType:5126,
+        count:position.getCount(), type:'VEC3',
+      })-1
+    }
     if (!pattern || recipe.smooth?.includes(key) || pbr.metallicRoughnessTexture) continue
     const parts = bindings[i]
     const oldUV = parts.filter(({prim}) => prim.attributes.TEXCOORD_0 != null)

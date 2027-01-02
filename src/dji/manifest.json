@@ -72,16 +72,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/osmo-action-6-default.glb",
-        "bytes": 877652,
+        "bytes": 1736292,
         "triangles": 207708,
         "meshes": 20,
-        "textures": 3,
+        "textures": 8,
         "dimensions": [
           0.07280350849032402,
           0.047199683263897896,
           0.03311176458373666
         ],
-        "sha256": "126f6c8c8f633d8cd1d9ab04df1493da1ba42bbae14ac6b32e3ad0069cc2a740"
+        "sha256": "a44c24170b9ae66371494987f7e699f164743f555d3aa0a1ff99435665cda8db"
       }
     }
   },

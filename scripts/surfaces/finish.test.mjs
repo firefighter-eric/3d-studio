@@ -49,6 +49,23 @@ test('an unpacked NodeIO view and its Buffer slice produce identical finishes', 
   assert.deepEqual(storage.subarray(8,-8),new Uint8Array(bytes))
 })
 
+test('optical tint follows an offset lens radius without overriding vertex colours', async () => {
+  const doc = new Document()
+  const pos = doc.createAccessor().setType('VEC3').setBuffer(doc.createBuffer())
+    .setArray(new Float32Array([1,-2,0, 5,-2,0, 3,0,0, 3,-4,0, 3,-2,1, 4,-2,1]))
+  const face = doc.createPrimitive().setMaterial(doc.createMaterial('lens')).setAttribute('POSITION',pos)
+  doc.createScene().addChild(doc.createNode().setMesh(doc.createMesh().addPrimitive(face)))
+  const radialTint = [[0,1,1,1],[.5,.5,.25,.75],[1,0,0,0]]
+  const recipe = { groups:{ optic:['lens'] }, tune:{ lens:{ radialTint, coat:0 } } }
+  const io = new NodeIO()
+  const output = await io.readBinary(await finishGlb(await io.writeBinary(doc), recipe))
+  const prim = output.getRoot().listMeshes()[0].listPrimitives()[0]
+  assert.deepEqual(prim.getAttribute('POSITION').getArray(),pos.getArray())
+  assert.deepEqual([...prim.getAttribute('COLOR_0').getArray()], [...Array(12).fill(0),1,1,1,.5,.25,.75])
+  face.setAttribute('COLOR_0',pos)
+  await assert.rejects(finishGlb(await io.writeBinary(doc),recipe), /COLOR_0/)
+})
+
 test('periodic relief is normalized and roughness does not change metalness', async () => {
   for (const pattern of new Set(Object.values(finishes).map(f=>f.pattern).filter(Boolean))) {
     const {png,size,roughness} = await tile(pattern)

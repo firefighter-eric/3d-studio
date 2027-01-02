@@ -93,6 +93,29 @@ def shell_prints(meshes, cylinders, profiles):
         raise ValueError("Incomplete shell print selection")
 
 
+def radial_tint(meshes, mat, shader, stops):
+    """Match the web lens profile on the Z-up master without changing its topology."""
+    mesh, = [m for m in meshes if mat in list(m.materials)]
+    points = np.array([v.co.xz[:] for v in mesh.vertices])
+    lo, hi = points.min(axis=0), points.max(axis=0)
+    r = np.linalg.norm(points-(hi+lo)/2, axis=1) / ((hi[0]-lo[0])/2)
+    radii, *channels = np.array(stops).T
+    rgb = [np.interp(r, radii, channel) for channel in channels]
+    layer = mesh.color_attributes.new(name="Optical tint", type="FLOAT_COLOR", domain="POINT")
+    layer.data.foreach_set("color", np.column_stack([*rgb, np.ones(len(r))]).astype(np.float32).ravel())
+    nt = mat.node_tree
+    attr = nt.nodes.new("ShaderNodeVertexColor")
+    attr.layer_name = layer.name
+    attr.location = (shader.location.x-572, shader.location.y)
+    mix = nt.nodes.new("ShaderNodeMixRGB")
+    mix.location = (shader.location.x-298, shader.location.y)
+    mix.blend_type = "MULTIPLY"
+    mix.inputs[0].default_value = 1
+    mix.inputs[1].default_value = tuple(shader.inputs["Base Color"].default_value)
+    nt.links.new(attr.outputs["Color"], mix.inputs[2])
+    nt.links.new(mix.outputs[0], shader.inputs["Base Color"])
+
+
 def apply(master, glb, plan, output):
     if output.resolve() == master.resolve() or output.exists():
         raise ValueError("Use a new path for the surface edition")
@@ -139,6 +162,8 @@ def apply(master, glb, plan, output):
         bs["Roughness"].default_value = props.get("roughnessFactor",1)
         if "baseColorFactor" in props:
             bs["Base Color"].default_value = tuple(props["baseColorFactor"])
+        if "radialTint" in params:
+            radial_tint(meshes, mat, p, params["radialTint"])
         # GN/label geometry and all original image nodes remain in place.
         links = {"normal":record.get("normalTexture"), "mr":props.get("metallicRoughnessTexture"),
                  "tint":props.get("baseColorTexture")}
