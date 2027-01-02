@@ -1,0 +1,31 @@
+{
+  "study": "SN15 放大瓦阵时保留陶瓷与浅色垫层的反差。针对天线罩附近与前翼过渡位置降低纹理起伏，避免掩盖支座。",
+  "files": ["starship-sn15"],
+  "groups": {
+    "brushed": ["titanium","steel","brushed-steel"],
+    "stainless": ["mill-steel","sheen-steel","tinted-steel","crown-steel","panel-steel","scarf-steel"],
+    "temper": ["bell-alloy","engine-alloy","scorched","heat"],
+    "milled": ["rim"],
+    "thermal": ["thermal-pad"],
+    "rubber": ["seal"],
+    "tile": ["test-ceramic","test-carbon"],
+    "weld": ["weld","weld-gold","white-weld"],
+    "well": ["shadow"],
+    "bronze": ["copper","brass"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.563,"bump":0.647,"rough":0.228},
+    "tinted-steel": {"pitch":1.563,"bump":0.609,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"bump":0.749,"rough":0.361,"gain":[1.095,1.014,0.899]},
+    "scorched": {"rough":0.52,"metal":0.702},
+    "panel-steel": {"pitch":1.563,"bump":0.481,"rough":0.288},
+    "crown-steel": {"pitch":1.563,"bump":0.59,"rough":0.333},
+    "test-ceramic": {"rough":0.712,"pitch":0.226,"bump":0.899},
+    "test-carbon": {"rough":0.759,"pitch":0.179,"bump":0.949},
+    "thermal-pad": {"rough":0.737,"pitch":0.19,"bump":0.703},
+    "scarf-steel": {"pitch":1.563,"bump":0.451,"rough":0.326},
+    "white-weld": {"bump":0.749,"rough":0.441,"metal":0.598},
+    "mill-steel": {"pitch":1.563,"bump":0.609},
+    "weld": {"bump":0.749,"rough":0.397}
+  }
+}
