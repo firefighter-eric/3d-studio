@@ -1764,7 +1764,7 @@
     "builder": "Blender MCP"
   },
   "starbase-raptor-gallery": {
-    "bytes": 6881304,
+    "bytes": 11343244,
     "triangles": 340472,
     "meshes": 205,
     "hullTiles": 0,
@@ -1774,7 +1774,7 @@
       13.819379755531285
     ],
     "units": "metres",
-    "sha256": "086539d984d1ee20c4bc55827b05a12690ecbe43af05bc187d64d4f37e0cafee",
+    "sha256": "5be5092b12955bc2162ecd52cb5659034ddf2954dcb4dc3fb4f90ef2db4074bc",
     "builder": "Blender MCP"
   }
 }
