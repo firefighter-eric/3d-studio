@@ -1,0 +1,41 @@
+{
+  "study": "第一代 Neo 保留浅色桨保、深色三叶桨和包围式护罩的色差。桨毂车削面用较窄的反射，前摄镀膜配合原来的光瞳，灰色丝印保持哑光。",
+  "files": ["dji/neo-default"],
+  "groups": {
+    "optic": ["Curved sensor glass","Iris","Main objective","Smoked glass"],
+    "powder": ["Carbon satin"],
+    "anodised": ["Hard anodised","Propeller retainer","Satin rotor"],
+    "shell": ["Camera face","Folding arm finish","Lower case","Moulded upper shell","Gimbal cladding"],
+    "well": ["Recess"],
+    "composite": ["Composite blade"],
+    "milled": ["Milled rotor","Stainless"],
+    "sign": ["Silkscreen","Pad print"],
+    "abs": ["Pearl grey seam","First generation guard"],
+    "polymer": ["Frosted diffuser"],
+    "bronze": ["Contact"]
+  },
+  "tune": {
+    "Iris": {"rough":0.228,"metal":0.179,"coat":0.294,"clear":0.128},
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Lower case": {"rough":0.533,"metal":0.078,"coat":0.084,"normalGain":1.209,"gain":[0.908,0.918,0.947]},
+    "Folding arm finish": {"rough":0.46,"metal":0.143,"coat":0.118,"normalGain":1.24,"gain":[0.94,0.954,0.972]},
+    "Curved sensor glass": {"rough":0.107,"metal":0.214,"coat":0.349,"clear":0.067,"gain":[0.987,1.012,1.047]},
+    "Milled rotor": {"rough":0.244,"metal":0.766,"coat":0.111,"pitch":0.019},
+    "Satin rotor": {"rough":0.327,"metal":0.521,"coat":0.131,"normalGain":1.27},
+    "Composite blade": {"rough":0.43,"metal":0.127,"normalGain":1.213,"coat":0.109,"gain":[0.855,0.879,0.905]},
+    "Camera face": {"rough":0.405,"metal":0.197,"coat":0.099,"normalGain":1.14,"gain":[0.861,0.881,0.932]},
+    "Frosted diffuser": {"metal":0.107,"rough":0.351,"coat":0.147,"clear":0.239,"gain":[1.098,1.111,1.118]},
+    "Propeller retainer": {"metal":0.362,"rough":0.384,"pitch":0.012,"coat":0.137},
+    "Moulded upper shell": {"rough":0.429,"metal":0.091,"coat":0.129,"normalGain":1.216,"gain":[1.022,1.025,1.036]},
+    "Gimbal cladding": {"rough":0.446,"metal":0.177,"normalGain":1.181,"coat":0.136,"gain":[0.937,0.944,0.967]},
+    "Main objective": {"metal":0.203,"rough":0.112,"coat":0.315,"clear":0.067,"gain":[0.948,1,1.047],"filmIor":1.281},
+    "Silkscreen": {"rough":0.533,"metal":0.089,"gain":[0.902,0.919,0.956]},
+    "First generation guard": {"metal":0.052,"rough":0.446,"normalGain":1.22,"coat":0.137,"gain":[0.986,0.99,0.998]},
+    "Pearl grey seam": {"rough":0.59,"metal":0.062,"coat":0.049,"pitch":0.013,"gain":[0.902,0.915,0.949]}
+  }
+}
