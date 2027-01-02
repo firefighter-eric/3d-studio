@@ -196,8 +196,8 @@
     "triangles": 1674859,
     "instances": 79,
     "meshes": 77,
-    "bytes": 23244752,
-    "sha256": "a20de5e62ae32ec36dc55abac8a06f84405b4495d79af15c96cd03aebd64b10f",
+    "bytes": 30527260,
+    "sha256": "2b21487b45862ea609f4e959720c97acff9da0fe0c599735aef17176ebc51666",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -206,9 +206,25 @@
       "rudder": 2,
       "elevator": 2
     },
-    "sourceBytes": 39405744,
-    "sourceSHA256": "51aa9d80f6445678d79e34040b602716348462439eb3413205d3060d33527cec",
-    "previewSHA256": "9daa730a1e9591b650bb2cd5bee5f389db9c052c502db6f8b31f56717ac81b5c"
+    "finishes": {
+      "materials": 41,
+      "mapped": 33,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 53092080,
+    "sourceSHA256": "f814162417764b3fb46f60b82d7f868bc7f24d3d5596c80590cb4ff57dc678d5",
+    "previewSHA256": "9c2502629ea79e727eb76e6b62d54d6ca01e08855f609865217f7bfeaf9d8f85"
   },
   "boeing-747-8i": {
     "size": [
