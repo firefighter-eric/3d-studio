@@ -278,7 +278,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 27 · [滨海湾金沙酒店](https://3d-studio-hazel.vercel.app/#models/marina-bay-sands)
 
-389.6694 × 206.9 × 125.5482 米 · 5,027,972 个三角面 · 9.09 MiB · [参数与参考](../../scripts/architecture/marina-bay-sands.json) · [可编辑建模脚本](../../scripts/architecture/marina-bay-sands.py)
+389.6694 × 206.9 × 125.5482 米 · 5,027,972 个三角面 · 25.78 MiB · [参数与参考](../../scripts/architecture/marina-bay-sands.json) · [可编辑建模脚本](../../scripts/architecture/marina-bay-sands.py) · [材质分配](../../scripts/surfaces/recipes/marina-bay-sands.json)
 
 酒店按地面至屋顶 206.9 米建模，空中花园长向投影 340 米，标准横断面宽 38 米。北端从末排支座沿中线挑出 66.5 米。以设计方正文中的 151 米为池体全长，沿水面中线计入分隔平台。结构在第 23 层相连。模型外廓含酒店车道、入口和北翼。压缩后抽查 5 个方向共 74 个轮廓与楼板点，各图平均投影偏差约为图宽的 0.41% 至 1.21%。花园和南端仰视的离线复核另做了镜头移轴，网页可自由转动。此项只衡量视角与轮廓吻合程度。
 
