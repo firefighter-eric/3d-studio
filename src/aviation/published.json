@@ -434,8 +434,8 @@
     "triangles": 2028998,
     "instances": 62,
     "meshes": 59,
-    "bytes": 36032816,
-    "sha256": "1a5db3f14d9bc4701a86cdf9cbdc78f5b44254a007321f7ff286de76bb92b677",
+    "bytes": 36033188,
+    "sha256": "c2666006e12de038f8e8c0f119c64a06016bc0ee136a16134d66d49c91973248",
     "motions": {
       "canopy": 1,
       "elevator": 2,
@@ -459,9 +459,9 @@
         "weave"
       ]
     },
-    "sourceBytes": 65998908,
-    "sourceSHA256": "d2de8ea17a191f5585261220ffeb5daa6a066accef9ddda1662b06e2b23c751a",
-    "previewSHA256": "6765525a351790f8090fa5e7f7ef6a7675ae0bfc929d2c52cda9458b8571a4a2"
+    "sourceBytes": 65999548,
+    "sourceSHA256": "21cbdb6fb0c128ccaaabc9462989d715960ea4220b745f14a7ddc44cd53ccb94",
+    "previewSHA256": "237c0f17a3371e54a3457d37cfecc4e282d6444c09ae6c4c0867cb3cd20a9483"
   },
   "xian-y-20": {
     "size": [
