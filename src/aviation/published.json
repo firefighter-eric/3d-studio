@@ -122,8 +122,8 @@
     "triangles": 2663005,
     "instances": 156,
     "meshes": 83,
-    "bytes": 22654340,
-    "sha256": "e5fa76d6868ebec5442b6cb704e1b8e7f1859a34538e0bbacca0af75cc13d726",
+    "bytes": 30772328,
+    "sha256": "d90ea503830c0f42cdc207d60d496b3d6e72a59a783b57c85ec4d8a2f0c28a08",
     "motions": {
       "fan": 6,
       "nose": 1,
@@ -133,9 +133,24 @@
       "flap": 6,
       "rudder": 4
     },
-    "sourceBytes": 39454140,
-    "sourceSHA256": "2e278cbed634f5fe9675a151f3f431fb7738fdc2b7be198c4bc509ab143caee6",
-    "previewSHA256": "4a0997a8d2488eb7889329853402cbb273dc7a70e395e510ea8c3a4d2d55b12c"
+    "finishes": {
+      "materials": 36,
+      "mapped": 29,
+      "images": 12,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim"
+      ]
+    },
+    "sourceBytes": 54618004,
+    "sourceSHA256": "ee3a5c590d8af1bff2fc05d2cd168a5d66c14602721caad68d0e481c635bcbbd",
+    "previewSHA256": "01e938c648ab45772bc59e03f9e89450712a8ec550dab939ad7918e131aa2474"
   },
   "airbus-a380-800": {
     "size": [
