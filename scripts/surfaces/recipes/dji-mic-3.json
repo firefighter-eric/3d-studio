@@ -1,0 +1,41 @@
+{
+  "study": "Mic 3 的喷砂充电盒和钛灰发射器各保留一层细颗粒，内衬与接收器压低高光。略收窄屏幕盖板和金属旋轮反光，保留电量灯、绿色连接状态与橙色指示。",
+  "files": ["dji/mic-3-default"],
+  "groups": {
+    "milled": ["Turned edge","Stainless"],
+    "anodised": ["Hard anodised"],
+    "grip": ["Elastomer","Mic liner"],
+    "sign": ["Pad print","Laser mark"],
+    "powder": ["Carbon satin"],
+    "well": ["Recess"],
+    "zinc": ["Bead blasted case","Mic 3 titanium"],
+    "emitter": ["White battery lights","Mic link green"],
+    "bronze": ["Contact"],
+    "shell": ["Mic 3 charcoal"],
+    "brushed": ["Accessory satin"],
+    "optic": ["Smoked glass"],
+    "enamel": ["DJI signal orange","Cinnabar"],
+    "screen": ["Mic 3 receiver OLED"]
+  },
+  "tune": {
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Cinnabar": {"rough":0.381,"metal":0.129,"coat":0.247,"pitch":0.018},
+    "Mic liner": {"rough":0.576,"metal":0.042,"normalGain":1.232,"gain":[0.828,0.849,0.866]},
+    "Bead blasted case": {"rough":0.449,"metal":0.481,"normalGain":1.24,"coat":0.085,"gain":[0.915,0.921,0.934],"pitch":0.024},
+    "Accessory satin": {"rough":0.316,"metal":0.675,"normalGain":1.207,"coat":0.091,"gain":[0.969,0.983,1.017]},
+    "DJI signal orange": {"rough":0.328,"metal":0.046,"coat":0.252,"pitch":0.008,"gain":[1.092,0.975,0.883]},
+    "Mic link green": {"rough":0.209,"metal":0.018,"coat":0.224,"gain":[0.931,1,0.935]},
+    "Mic 3 titanium": {"rough":0.353,"metal":0.532,"normalGain":1.245,"coat":0.119,"pitch":0.013,"gain":[0.881,0.899,0.927]},
+    "Mic 3 charcoal": {"rough":0.464,"metal":0.136,"normalGain":1.246,"coat":0.078,"gain":[0.855,0.877,0.913]},
+    "Mic 3 receiver OLED": {"rough":0.149,"metal":0.086,"coat":0.328,"clear":0.114},
+    "White battery lights": {"rough":0.251,"metal":0.026,"coat":0.134,"gain":[0.976,0.994,1]}
+  }
+}
