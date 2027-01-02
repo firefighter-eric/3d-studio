@@ -58,8 +58,9 @@ def chart(mesh, obj, repeats):
     mesh.update()
 
 
-def cylindrical_prints(meshes, names):
-    """Match the GLB radial shading in Blender's Z-up frame."""
+def shell_prints(meshes, cylinders, profiles):
+    """Match the GLB barrel and shoulder normals in Blender's Z-up frame."""
+    names = set(cylinders) | set(profiles)
     ink = None
     seen = set()
     for mesh in meshes:
@@ -76,10 +77,20 @@ def cylindrical_prints(meshes, names):
         for face in mesh.polygons:
             face.use_smooth = True
         normals = [v.co.xy.normalized().to_3d() for v in mesh.vertices]
+        if name in profiles:
+            profile = profiles[name]
+            for normal, vertex in zip(normals, mesh.vertices):
+                for (r0, h0), (r1, h1) in zip(profile, profile[1:]):
+                    if h0 <= vertex.co.z <= h1:
+                        normal.z = (r0 - r1) / (h1 - h0)
+                        normal.normalize()
+                        break
+                else:
+                    raise ValueError("Print outside shell profile")
         mesh.normals_split_custom_set_from_vertices(normals)
         mesh.update()
-    if seen != set(names) or ink is None:
-        raise ValueError("Incomplete cylindrical print selection")
+    if seen != names or (cylinders and ink is None):
+        raise ValueError("Incomplete shell print selection")
 
 
 def apply(master, glb, plan, output):
@@ -99,8 +110,8 @@ def apply(master, glb, plan, output):
     found = set()
     images = {}
     meshes = {obj.data:obj for obj in scene.objects if obj.type=="MESH"}
-    if recipe.get("cylindricalPrints"):
-        cylindrical_prints(meshes, recipe["cylindricalPrints"])
+    if recipe.get("cylindricalPrints") or recipe.get("printProfiles"):
+        shell_prints(meshes, recipe.get("cylindricalPrints", []), recipe.get("printProfiles", {}))
     for mat in {m for mesh in meshes for m in mesh.materials if m}:
         name = key(mat.name)
         record = authored.get(name)

@@ -1708,7 +1708,7 @@
     "builder": "Blender MCP"
   },
   "dragon-c101": {
-    "bytes": 6180076,
+    "bytes": 8289212,
     "triangles": 259539,
     "meshes": 55,
     "hullTiles": 0,
@@ -1718,7 +1718,7 @@
       3.6603564023971558
     ],
     "units": "metres",
-    "sha256": "226b168f1897cf17fcd268e3e4772a9387b304ca637b84a40c820d672e009590",
+    "sha256": "df84b68cb0e7ab5233eb85b64df2e1b9b9f506e9e7f654aba315e16117a5cc00",
     "builder": "Blender MCP"
   },
   "hawthorne-mission-control": {

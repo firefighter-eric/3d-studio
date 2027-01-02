@@ -87,10 +87,19 @@ function chartBuilder(root, {json,append}) {
   }
 }
 
-// Flat triangles on the hand-drawn Falcon stencils should shade like the
-// underlying barrel. Only the painted sheets use radial normals. Their ink
-// was also shared with the carbon interstage in the original model.
-function cylindricalPrints(names, root, {json,append}) {
+// Keep stencil triangles and replace only their shading normals. For curved
+// shoulders use the same (radius, height) meridian as the Blender shell.
+function shellSlope(profile, y) {
+  if (!profile) return 0
+  const i = profile.findIndex(([,h], index) => index && h >= y)
+  assert.ok(i > 0 && y >= profile[0][1], 'Print outside shell profile')
+  const [r0,h0] = profile[i-1], [r1,h1] = profile[i]
+  assert.ok(h1 > h0)
+  return (r0-r1)/(h1-h0)
+}
+
+function shellPrints({ cylindricalPrints = [], printProfiles = {} }, root, {json,append}) {
+  const names = [...cylindricalPrints, ...Object.keys(printProfiles)]
   const seen = new Set()
   let ink
   const meshes = root.listMeshes()
@@ -106,8 +115,11 @@ function cylindricalPrints(names, root, {json,append}) {
       for (let k=0; k<xyz.length; k+=3) {
         const r = Math.hypot(xyz[k],xyz[k+2])
         assert.ok(r>0)
-        normal[k] = xyz[k]/r
-        normal[k+2] = xyz[k+2]/r
+        const slope = shellSlope(printProfiles[name],xyz[k+1])
+        const length = Math.hypot(1,slope)
+        normal[k] = xyz[k]/r/length
+        normal[k+1] = slope/length
+        normal[k+2] = xyz[k+2]/r/length
       }
       const bufferView = append(Buffer.from(normal.buffer),34962)
       prim.attributes.NORMAL = json.accessors.push({
@@ -121,7 +133,8 @@ function cylindricalPrints(names, root, {json,append}) {
     })
   })
   assert.deepEqual(seen, new Set(names))
-  assert.ok(ink != null)
+  // The Falcon stencil also needs its own copy of the interstage ink.
+  if (cylindricalPrints.length) assert.ok(ink != null)
 }
 
 export async function finishGlb(bytes, recipe) {
@@ -132,10 +145,10 @@ export async function finishGlb(bytes, recipe) {
   const { json } = payload
   const groups = assignments(recipe)
   let chart
-  if (recipe.cylindricalPrints) {
+  if (recipe.cylindricalPrints || recipe.printProfiles) {
     const io = await createModelIO()
     const root = (await io.readBinary(raw)).getRoot()
-    cylindricalPrints(recipe.cylindricalPrints,root,payload)
+    shellPrints(recipe,root,payload)
     chart = chartBuilder(root,payload)
   }
   const bindings = json.materials.map(() => [])
