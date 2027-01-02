@@ -1,0 +1,39 @@
+{
+  "study": "Tintin 试验星把通信面板的碳纤、背筋、暗红隔热层和金属箔分开。太阳翼打开后仍能分辨蓝色硅片与背布，光学头保留窄高光。",
+  "files": ["starlink-tintin"],
+  "groups": {
+    "composite": ["micron-carbon","carbon"],
+    "anodised": ["micron-veins","rivets","tin-back"],
+    "brushed": ["titanium","steel","brushed-aluminium"],
+    "rubber": ["micron-pitch"],
+    "bronze": ["brass","wire","micron-bronze"],
+    "pvGlass": ["tin-blue","tin-pv"],
+    "thermal": ["tin-fabric","tin-tape","micro-blanket","ceramic-cloth","thermal-red"],
+    "enamel": ["ivory","enamel"],
+    "foil": ["blanket","micron-foil"],
+    "optic": ["burgundy","relay"]
+  },
+  "tune": {
+    "micron-carbon": {"pitch":0.123,"bump":0.677,"rough":0.442},
+    "micron-foil": {"pitch":0.136,"bump":0.823,"rough":0.286},
+    "tin-fabric": {"pitch":0.156,"bump":0.763,"rough":0.493,"metal":0.143},
+    "relay": {"rough":0.128,"metal":0.489},
+    "burgundy": {"gain":[1.096,0.933,0.902],"rough":0.192},
+    "micron-veins": {"pitch":0.198,"bump":0.562},
+    "titanium": {"bump":0.644,"pitch":0.211},
+    "steel": {"bump":0.644,"pitch":0.211},
+    "rivets": {"pitch":0.198,"bump":0.562},
+    "carbon": {"pitch":0.123,"bump":0.714},
+    "brushed-aluminium": {"bump":0.644,"pitch":0.211},
+    "tin-back": {"pitch":0.198,"bump":0.562},
+    "tin-blue": {"pitch":0.255,"bump":0.273},
+    "tin-pv": {"pitch":0.255,"bump":0.273},
+    "tin-tape": {"pitch":0.156,"bump":0.763},
+    "micro-blanket": {"pitch":0.156,"bump":0.763},
+    "ivory": {"pitch":0.237,"bump":0.571},
+    "ceramic-cloth": {"pitch":0.156,"bump":0.763},
+    "thermal-red": {"pitch":0.156,"bump":0.763},
+    "enamel": {"pitch":0.237,"bump":0.571},
+    "blanket": {"pitch":0.136,"bump":0.823}
+  }
+}
