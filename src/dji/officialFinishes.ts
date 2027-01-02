@@ -26,6 +26,18 @@ const finishes: Partial<Record<DjiId, Finish>> = {
       '转轴': { roughness: 0.315, metalness: 0.681, tint: [0.028, 0.031, 0.036] },
     },
   },
+  'dji-rs-4-pro': {
+    atlas: 'ronin704', center: 0.429, body: 0.49, metal: 0.327, slope: 1.178,
+    normal: 1.258, tint: [0.979, 0.991, 1.019],
+    parts: {
+      '??': { roughness: 0.486, metalness: 0.035 },
+      'cam': { roughness: 0.328, metalness: 0.071, tint: [0.035, 0.041, 0.047] },
+      '材质.001': { roughness: 0.341, metalness: 0.75, tint: [0.084, 0.078, 0.071] },
+      '材质': { roughness: 0.151, metalness: 0.115, tint: [0.006, 0.009, 0.014] },
+      'usb': { roughness: 0.478, metalness: 0.067, tint: [0.018, 0.019, 0.022] },
+      'jinshu': { roughness: 0.25, metalness: 0.902, tint: [0.57, 0.592, 0.62] },
+    },
+  },
 }
 
 function grade(source: MeshStandardMaterial, finish: Finish) {

@@ -69,3 +69,18 @@ test('Inspire 3 separates the atlas highlights and keeps the optical cover trans
   assert.equal(applyOfficialFinish(model, 'dji-mavic-4-pro'), undefined)
   assert.equal(model.material[0], glass)
 })
+
+test('RS 4 Pro keeps the camera translucent, the grip matte and the connectors metallic', () => {
+  assert.notEqual(atlas('dji-rs-4-pro', 'ronin704'), atlas('dji-inspire-3', 'default'))
+  const camera = new MeshStandardMaterial({ name: 'cam', opacity: .5, transparent: true })
+  const cable = new MeshStandardMaterial({ name: 'usb' })
+  const plug = new MeshStandardMaterial({ name: 'jinshu' })
+  const model = new Mesh(undefined, [camera, cable, plug])
+  const cleanup = applyOfficialFinish(model, 'dji-rs-4-pro')
+  const [guide, sheath, connector] = model.material
+  assert.equal(guide.opacity, .5)
+  assert.equal(guide.transparent, true)
+  assert.ok(sheath.roughness > connector.roughness && sheath.metalness < connector.metalness)
+  cleanup!()
+  assert.equal(model.material[1], cable)
+})
