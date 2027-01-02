@@ -242,9 +242,9 @@
     "triangles": 7701513,
     "instances": 2006,
     "meshes": 131,
-    "bytes": 11807156,
-    "sha256": "7fb592cf13be7d1925dc2882f277034373b2242f198346d99ec02005a616fb07",
-    "previewSHA256": "4159f7ba44e6985170ab46d68f52bc550b562f10a4fbf7a0da075d4f3831ad13"
+    "bytes": 28983036,
+    "sha256": "b4374ae0a87de10305cfc251015f36cbc00d956980ba4a905edefb0ee2e520bc",
+    "previewSHA256": "1e03712ad5e806af5074c7d098de81fe762d27de30ec2d3293e2bbf5cb8d575c"
   },
   "sphere-las-vegas": {
     "size": [

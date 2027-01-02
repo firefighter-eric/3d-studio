@@ -198,7 +198,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 19 · [卢浮宫玻璃金字塔](https://3d-studio-hazel.vercel.app/#models/louvre-pyramid)
 
-110.2 × 30.74 × 99.1 米 · 7,701,513 个三角面 · 11.26 MiB · [参数与参考](../../scripts/architecture/louvre-pyramid.json) · [可编辑建模脚本](../../scripts/architecture/louvre-pyramid.py)
+110.2 × 30.74 × 99.1 米 · 7,701,513 个三角面 · 27.64 MiB · [参数与参考](../../scripts/architecture/louvre-pyramid.json) · [可编辑建模脚本](../../scripts/architecture/louvre-pyramid.py) · [材质分配](../../scripts/surfaces/recipes/louvre-pyramid.json)
 
 以庭院铺地为零点。主金字塔高 21.64 米，方形基座边长 35.42 米。展厅入口平台与大厅地面相差约 9 米，另计 0.10 米剖面底板。主塔分为 603 块菱形和 70 块三角形玻璃，加上三座小塔共 675 块菱形、118 块三角形。夹层总厚 21.52 毫米。主塔设 128 榀斜向桁架和 16 道水平索。地下部分在真实比例模式按广场标高下沉，地面网格在建筑占地处留空。用导出的网格核对五张参考图，四张外景共 49 个标定点，另有 31 个旋梯踏面角点。各图平均重投影偏差约为画幅宽度的 0.11% 至 0.54%，只反映同机位图像配准。三张远景的原始对照构图保存在 `alignmentFrames`，网页另收紧取景。入馆通道、旋梯、十段扶梯与夹层共做 8,612 次落脚及净空检查。
 
