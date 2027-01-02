@@ -359,9 +359,9 @@
     "triangles": 8658568,
     "instances": 1539,
     "meshes": 52,
-    "bytes": 4715012,
-    "sha256": "32fecc475bb1763a9c240ee188a64b28ddc308e1617ef094012b730c2db64543",
-    "previewSHA256": "ee3ba2047d62dad1b9064977dfa4c2e49511a849d96c36d01f405859068f7f64"
+    "bytes": 16319704,
+    "sha256": "098c1e459f5d9734953b694e63665358126d9d1a4f98ac5fa0c0947ee348b381",
+    "previewSHA256": "74eae0784905f9668c72d7a0d087d89bcb68fcab79a4e7569052a18f464bebc3"
   },
   "burj-al-arab": {
     "size": [

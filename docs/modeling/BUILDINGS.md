@@ -288,7 +288,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 28 · [吉隆坡双子塔](https://3d-studio-hazel.vercel.app/#models/petronas-twin-towers)
 
-196 × 451.9 × 148 米 · 8,658,568 个三角面 · 4.50 MiB · [参数与参考](../../scripts/architecture/petronas-twin-towers.json) · [可编辑建模脚本](../../scripts/architecture/petronas-twin-towers.py)
+196 × 451.9 × 148 米 · 8,658,568 个三角面 · 15.56 MiB · [参数与参考](../../scripts/architecture/petronas-twin-towers.json) · [可编辑建模脚本](../../scripts/architecture/petronas-twin-towers.py) · [材质分配](../../scripts/surfaces/recipes/petronas-twin-towers.json)
 
 高度取高层建筑数据库的 451.9 米，运营方常写作 452 米。主塔 88 层，圆形附楼 44 层。第 41 层桥面高 170 米，桥身长 58.44 米、宽 5.29 米、高 9.45 米。四根直径 1.10 米的斜撑从第 29 层球座升至桥底横梁。每座塔顶部 73.5 米包含阶梯状金属屋面、十四道环管组成的球体与尖杆。对压缩后的模型复查 7 张照片上的 136 个特征点。各图平均投影偏差约占图宽 0.33% 至 2.34%，其中入口街景的连桥与底座偏差较大。照片机位和畸变参数不全，结果只反映轮廓和取景吻合度。
 

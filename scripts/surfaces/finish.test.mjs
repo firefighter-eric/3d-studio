@@ -21,6 +21,18 @@ test('metric charts retain the front and perpendicular returns of indexed and se
   assert.deepEqual([...flat],[0,0,6,0,6,-4])
 })
 
+test('shallow floor-plate faces survive Float32 UV storage and a flipped texture origin', () => {
+  const positions = [-7,0,0, .125,0,-17, 1.125000238418579,0,-16, 2.125,0,-15]
+  const triangles = [0,1,2, 1,2,3]
+  const uv = project(positions,triangles,[1,1,1],1)
+  for (const flip of [false,true]) {
+    const v = i => flip ? Math.fround(1-uv[i]) : uv[i]
+    assert.notEqual((uv[4]-uv[2])*(v(7)-v(3)),(uv[6]-uv[2])*(v(5)-v(3)))
+  }
+  assert.deepEqual(triangles,[0,1,2, 1,2,3])
+  assert.deepEqual(positions,[-7,0,0, .125,0,-17, 1.125000238418579,0,-16, 2.125,0,-15])
+})
+
 test('periodic relief is normalized and roughness does not change metalness', async () => {
   for (const pattern of new Set(Object.values(finishes).map(f=>f.pattern).filter(Boolean))) {
     const {png,size,roughness} = await tile(pattern)
