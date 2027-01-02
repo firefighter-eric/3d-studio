@@ -1,0 +1,32 @@
+{
+  "study": "SN10 区分襟翼包边、接缝与桶身钢板的高光宽度。近看试验瓦可见烧结颗粒，发动机喷管内侧沿用深色热痕。",
+  "files": ["starship-sn10"],
+  "groups": {
+    "weld": ["weld","weld-gold","white-weld"],
+    "brushed": ["titanium","steel","brushed-steel"],
+    "well": ["shadow"],
+    "stainless": ["mill-steel","sheen-steel","tinted-steel","crown-steel","panel-steel","scarf-steel"],
+    "temper": ["engine-alloy","bell-alloy","scorched","heat"],
+    "milled": ["rim"],
+    "bronze": ["copper","brass"],
+    "rubber": ["seal"],
+    "thermal": ["thermal-pad"],
+    "tile": ["test-ceramic","test-carbon"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.563,"bump":0.647,"rough":0.228},
+    "tinted-steel": {"pitch":1.563,"bump":0.609,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"bump":0.749,"rough":0.361,"gain":[1.095,1.014,0.899]},
+    "scorched": {"rough":0.52,"metal":0.702},
+    "panel-steel": {"pitch":1.563,"bump":0.609,"rough":0.298,"metal":0.847},
+    "crown-steel": {"pitch":1.563,"bump":0.59,"rough":0.333},
+    "test-ceramic": {"rough":0.712,"pitch":0.226,"bump":0.899},
+    "test-carbon": {"rough":0.759,"pitch":0.179,"bump":0.949},
+    "thermal-pad": {"rough":0.737,"pitch":0.19,"bump":0.703},
+    "scarf-steel": {"pitch":1.563,"bump":0.609,"rough":0.328,"metal":0.855},
+    "white-weld": {"bump":0.749,"rough":0.422,"metal":0.548},
+    "heat": {"rough":0.561,"metal":0.66},
+    "weld": {"bump":0.749,"rough":0.397},
+    "mill-steel": {"pitch":1.563,"bump":0.609}
+  }
+}
