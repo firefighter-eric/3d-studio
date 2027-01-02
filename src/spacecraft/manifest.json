@@ -238,7 +238,7 @@
     "builder": "Blender MCP"
   },
   "starhopper": {
-    "bytes": 5164736,
+    "bytes": 8021488,
     "triangles": 293798,
     "meshes": 74,
     "hullTiles": 0,
@@ -248,7 +248,7 @@
       14.371363638917725
     ],
     "units": "metres",
-    "sha256": "7b37cf0189d8cdd3287d65d5a1a7c7f2582fa2f03f8daed7a3aabb372a897d42",
+    "sha256": "01c03c203e327e0aae9e143ae1720ed1f70f6d5e37fe80cac87d4990f45ecc4e",
     "builder": "Blender MCP"
   },
   "starhopper-nose": {

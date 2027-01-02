@@ -1,0 +1,23 @@
+{
+  "study": "短体星虫的原型钢壳保留卷板起伏，穹顶、外露焊缝和舱盖给出不同反光。腿架钛色与下部烟熏区刻意分开。",
+  "files": ["starhopper"],
+  "groups": {
+    "weld": ["silver-weld"],
+    "stainless": ["film-steel","bare-steel","rolled-steel","hopper-steel"],
+    "brushed": ["titanium","steel","brushed-aluminium"],
+    "milled": ["rim"],
+    "temper": ["engine-alloy","soot","bell-alloy","heat"],
+    "rubber": ["seal"],
+    "enamel": ["ivory"],
+    "bronze": ["brass"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "hopper-steel": {"pitch":1.38,"bump":0.761,"metal":0.914,"rough":0.217},
+    "bare-steel": {"pitch":1.38,"bump":0.761,"metal":0.914,"rough":0.259},
+    "film-steel": {"pitch":1.38,"bump":0.761,"metal":0.914,"rough":0.316,"gain":[1.084,1.012,0.956]},
+    "soot": {"rough":0.587,"metal":0.452},
+    "silver-weld": {"pitch":0.37,"bump":0.86,"rough":0.371},
+    "rolled-steel": {"pitch":1.38,"bump":0.761,"metal":0.914}
+  }
+}
