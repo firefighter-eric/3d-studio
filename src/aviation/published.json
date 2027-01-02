@@ -706,8 +706,8 @@
     "triangles": 2125800,
     "instances": 124,
     "meshes": 116,
-    "bytes": 34053084,
-    "sha256": "e93f5aef61fe6fd8cef68011e3cdf5286e816fc5d65115a90002a76202e64949",
+    "bytes": 34053376,
+    "sha256": "bd26f3bba8590618cb180a5baf524c8a3d123fdbc67f6c29ce82c5616ec038ad",
     "motions": {
       "hatch": 3,
       "elevator": 2,
@@ -735,9 +735,9 @@
         "weave"
       ]
     },
-    "sourceBytes": 62064456,
-    "sourceSHA256": "e5eacb18fa07088a1cbded2855a8a6ad502fb2650007c2fea9d6dea691381022",
-    "previewSHA256": "bd461d02fb836553c9106052f609bf496be93c59195e314884342b9cc80b10e9"
+    "sourceBytes": 62064712,
+    "sourceSHA256": "c33e38a7b926a10c7fa7298796738163c9b5e57ec6d7778c14dc2b78497e518f",
+    "previewSHA256": "16790fd228204b4058d7b589cf49a6038e75652bcbb856e234e645e0b684d85d"
   },
   "lockheed-f-35b": {
     "size": [
