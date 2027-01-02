@@ -1,0 +1,40 @@
+{
+  "study": "喷水系统保留储罐的奶白防护层与回弯管的冷灰镀层。独立校准阀组、支架和检修盖，在屏障内外检查墙脚与铺装的粗糙度。 在俯视强光下收敛白色漆层亮度，给焊圈和检修盖保留偏冷的金属灰。",
+  "files": ["starbase-deluge-yard"],
+  "groups": {
+    "concrete": ["sb-concrete","yard-path","yard-tan"],
+    "iron": ["sb-flange","sb-shoe","sb-warm","yard-blush","yard-iron"],
+    "paintedSteel": ["sb-primer","yard-wrap","yard-band","yard-grey","yard-sign","yard-cream","yard-white","yard-shell"],
+    "zinc": ["sb-zinc"],
+    "brushed": ["sb-rail","sb-cap","yard-seam","yard-lid"],
+    "rubber": ["yard-black","yard-mask"],
+    "earth": ["yard-grit"],
+    "anodised": ["sb-shadow"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.353,"pitch":0.305,"metal":0.747,"bump":0.676},
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-cap": {"rough":0.335,"metal":0.738,"bump":0.61,"pitch":0.365},
+    "sb-concrete": {"rough":0.817,"bump":1.037,"pitch":1.77},
+    "yard-wrap": {"rough":0.477,"coat":0.098,"metal":0.177,"pitch":1.171,"gain":[0.78,0.81,0.835]},
+    "yard-shell": {"rough":0.493,"metal":0.183,"coat":0.084,"pitch":1.919,"gain":[0.85,0.87,0.898]},
+    "yard-white": {"rough":0.491,"coat":0.113,"pitch":0.685,"gain":[0.816,0.847,0.861],"metal":0.215},
+    "yard-lid": {"rough":0.412,"metal":0.561,"pitch":0.24,"gain":[0.769,0.822,0.875],"bump":0.641},
+    "yard-seam": {"rough":0.401,"metal":0.571,"pitch":0.248,"gain":[0.623,0.691,0.758],"bump":0.649},
+    "yard-band": {"rough":0.427,"metal":0.43,"coat":0.096,"gain":[0.843,0.897,0.951]},
+    "yard-grey": {"rough":0.556,"metal":0.339,"coat":0.068},
+    "yard-iron": {"rough":0.653,"metal":0.444,"pitch":0.282},
+    "yard-blush": {"rough":0.663,"metal":0.261,"pitch":0.264,"gain":[1.076,0.958,0.887]},
+    "yard-sign": {"rough":0.423,"metal":0.193,"coat":0.204},
+    "yard-black": {"rough":0.694,"metal":0.11,"pitch":0.261},
+    "yard-grit": {"pitch":0.594,"bump":0.926},
+    "yard-tan": {"rough":0.866,"pitch":1.38},
+    "yard-path": {"rough":0.828,"pitch":1.084},
+    "yard-cream": {"rough":0.531,"metal":0.19,"coat":0.101,"gain":[0.933,0.886,0.825]}
+  }
+}
