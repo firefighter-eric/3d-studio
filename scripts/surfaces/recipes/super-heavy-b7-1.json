@@ -1,0 +1,41 @@
+{
+  "study": "B7.1 顶部工装分为喷漆框架、磨亮的吊点和有磨耗的深色铸件。紫色束带的织面与折叠处保留色差，拆下工装后露出卷板和底部焊缝。",
+  "files": ["super-heavy-b7-1"],
+  "groups": {
+    "weld": ["test-shade","test-weld","test-tack","b21-stripe","crown-wear"],
+    "stainless": ["test-rolled","test-alloy","test-grey"],
+    "brushed": ["titanium","steel"],
+    "paintedSteel": ["crown-hook","test-black","b21-enamel","b21-primer","b21-strut","b21-ochre","crown-navy","crown-enamel"],
+    "composite": ["carbon"],
+    "temper": ["engine-alloy"],
+    "milled": ["b21-fluid"],
+    "bronze": ["crown-bronze"],
+    "iron": ["b21-deck","b21-rust","crown-cast"],
+    "rubber": ["b21-hose"],
+    "anodised": ["crown-gunmetal"],
+    "sign": ["crown-chart"],
+    "linen": ["sling-purple","sling-fold","sling-weave"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "engine-alloy": {"rough":0.43},
+    "sling-weave": {"rough":0.68,"pitch":0.139},
+    "sling-purple": {"rough":0.642,"pitch":0.19},
+    "sling-fold": {"rough":0.762,"pitch":0.137,"bump":0.623},
+    "crown-wear": {"rough":0.486,"bump":0.691,"metal":0.644},
+    "crown-cast": {"rough":0.558,"metal":0.476},
+    "crown-gunmetal": {"rough":0.298},
+    "crown-enamel": {"rough":0.314,"coat":0.31},
+    "crown-bronze": {"rough":0.337},
+    "b21-rust": {"rough":0.627,"metal":0.311,"pitch":0.181},
+    "b21-deck": {"rough":0.466,"metal":0.571},
+    "b21-fluid": {"rough":0.212,"metal":0.847,"bump":0.345},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664},
+    "b21-stripe": {"rough":0.415,"bump":0.831}
+  }
+}

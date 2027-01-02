@@ -1190,7 +1190,7 @@
     "builder": "Blender MCP"
   },
   "super-heavy-b7-1": {
-    "bytes": 5292684,
+    "bytes": 8953248,
     "triangles": 1774378,
     "meshes": 1688,
     "hullTiles": 0,
@@ -1200,7 +1200,7 @@
       13.535241552587571
     ],
     "units": "metres",
-    "sha256": "561dfd38c7aaed1aa59fb067ad588e4e60417f6862210a759dce4d610c82bbac",
+    "sha256": "0bc3505b1fff139f61c6d075b56c18e41fe7e702cfc526439b9d1ce157a09520",
     "builder": "Blender MCP"
   },
   "starship-edome": {
