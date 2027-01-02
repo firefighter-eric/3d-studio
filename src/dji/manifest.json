@@ -39,29 +39,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/osmo-pocket-4-default.glb",
-        "bytes": 1591108,
+        "bytes": 2732392,
         "triangles": 377836,
         "meshes": 32,
-        "textures": 4,
+        "textures": 9,
         "dimensions": [
           0.053240664303302765,
           0.14419999718666077,
           0.04439804330468178
         ],
-        "sha256": "c9235c50e2ee44c52a923d5d90400e4df60ace7c4279b8ee38152715ad6d2e9f"
+        "sha256": "f6136f62665508cce9f280e3f91f6804da8cb54739b1d6e17c4da25844b0cc4a"
       },
       "alternate": {
         "file": "/models/dji/osmo-pocket-4-alternate.glb",
-        "bytes": 1592536,
+        "bytes": 2733820,
         "triangles": 377836,
         "meshes": 32,
-        "textures": 4,
+        "textures": 9,
         "dimensions": [
           0.03609955310821533,
           0.14419999718666077,
           0.04439804330468178
         ],
-        "sha256": "b1d876cf558ec4c0387a9db5f26ed88b98cbda5e0e2501e20e4407474805096e"
+        "sha256": "9dec1c60b85ee7e24544a7bc1d36aabe953f963cacd476d5d3b1fb726debaa8d"
       }
     }
   },
