@@ -1,0 +1,24 @@
+{
+  "study": "采用 2022 年厂房外观，压低白色夹芯板的镜面感。深色光伏片、金属压条和带窗分开调光，保留屋顶阵列与字样。",
+  "groups": {
+    "concrete": ["grout","dock","threshold"],
+    "polymer": ["tpo"],
+    "paintedSteel": ["cap","cladding","sandwich3","sandwich2","sandwich1","sandwich0","sandwich6","sandwich5","sandwich4","skirt","guard","traffic","slats","transit","doorwhite","conduit"],
+    "anodised": ["anodised","channel","carrier","bus","dark-aluminium","sill","slate","louvres"],
+    "brushed": ["flashing","steel"],
+    "rubber": ["sealant","seal","bellows","gasket"],
+    "pvGlass": ["module0","module3","module2","module1"],
+    "well": ["shade","mask"],
+    "emitter": ["fixture","signal"],
+    "floatGlass": ["open-door","laminate"],
+    "chrome": ["chrome"],
+    "ceramicFrit": ["frit"],
+    "lowE": ["band3","vision","band2","band1","band4","band5","band0","curtain"],
+    "granite": ["granite"],
+    "leaf": ["understory","foliage0","foliage1","foliage2","foliage3","foliage4","foliage5"],
+    "zinc": ["zinc"]
+  },
+  "tune": {
+    "tpo": {"rough":0.688,"coat":0.063,"pitch":3.77}
+  }
+}

@@ -38,7 +38,7 @@
 
 ### 03 · [特斯拉得州超级工厂](https://3d-studio-hazel.vercel.app/#models/giga-texas)
 
-1179.783 × 29.619 × 353.87 米 · 3,480,720 个三角面 · 4.47 MiB · [参数与参考](../../scripts/architecture/giga-texas.json) · [可编辑建模脚本](../../scripts/architecture/giga-texas.py)
+1179.783 × 29.619 × 353.87 米 · 3,480,720 个三角面 · 12.65 MiB · [参数与参考](../../scripts/architecture/giga-texas.json) · [可编辑建模脚本](../../scripts/architecture/giga-texas.py) · [材质分配](../../scripts/surfaces/recipes/giga-texas.json)
 
 主厂房长 3,826 英尺（1,166.16 米），外墙高 80 英尺（24.38 米）。据航拍反推宽约 344 米、四角各切去约 66 米。整件外廓包括收货平台、门廊和排气筒。按北端切角、墙脚与檐口反推横截面。采用 1,128 英尺宽、216 英尺等距切角，主体包络约 3.378 亿立方英尺，与投产活动公布的 3.38 亿立方英尺相符。西面航拍与校正后的顶视图用于对齐五组留白。模型中共有 25,078 块独立几何光伏板，数量仅描述本次复原。
 
