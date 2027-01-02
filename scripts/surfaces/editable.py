@@ -1,0 +1,177 @@
+"""Apply shipped surfaces to a copy of an editable Blender MCP master.
+
+Run in an isolated Blender background process only. Arguments after -- are one
+or more groups of master.blend, unpacked.glb, recipe.json and destination.blend.
+"""
+from pathlib import Path
+import json
+import re
+import sys
+
+import bpy
+import numpy as np
+
+if not bpy.app.background:
+    raise RuntimeError("Use Blender in background mode")
+
+UV = "Surface metres"
+
+
+def key(name):
+    return re.sub(r"\.\d+$", "", re.sub(r"^(Arc|Space)\.", "", name))
+
+
+def chart(mesh, obj, repeats):
+    """Keep the original quads, sharp edges, UV layers and modifiers editable."""
+    if not any(mat in repeats for mat in mesh.materials):
+        return
+    layer = mesh.uv_layers.new(name=UV, do_init=False)
+    if layer.name != UV:
+        raise ValueError("Surface layer already present")
+    points = np.empty(len(mesh.vertices)*3, np.float32)
+    mesh.vertices.foreach_get("co", points)
+    xyz = points.reshape((-1, 3)) * np.abs(np.array(obj.matrix_world.to_scale()))
+    corners = np.empty(len(mesh.loops), np.int32)
+    mesh.loops.foreach_get("vertex_index", corners)
+    n = len(mesh.polygons)
+    normal = np.empty(n*3, np.float32)
+    slot = np.empty(n, np.int32)
+    counts = np.empty(n, np.int32)
+    mesh.polygons.foreach_get("normal", normal)
+    mesh.polygons.foreach_get("material_index", slot)
+    mesh.polygons.foreach_get("loop_total", counts)
+    # Polygons on the master may become independent triangles at export.
+    # Map each original polygon on its dominant plane, in Blender's Z-up frame.
+    axis = np.repeat(np.abs(normal.reshape((-1,3))).argmax(axis=1), counts)
+    pitch = np.repeat(np.array([repeats.get(m,1) for m in mesh.materials])[slot], counts)
+    u = xyz[corners, np.where(axis == 0, 1, 0)]/pitch
+    v = xyz[corners, np.where(axis == 2, 1, 2)]/pitch
+    layer.data.foreach_set("uv", np.stack([u,v],axis=1).astype(np.float32).ravel())
+    mesh.update()
+
+
+def apply(master, glb, plan, output):
+    if output.resolve() == master.resolve() or output.exists():
+        raise ValueError("Use a new path for the surface edition")
+    bpy.ops.wm.open_mainfile(filepath=str(master.resolve()), load_ui=False, use_scripts=False)
+    scene = bpy.context.scene
+    data = glb.read_bytes()
+    end = 20+int.from_bytes(data[12:16],"little")
+    doc = json.loads(data[20:end])
+    if len(doc["buffers"]) != 1:
+        raise ValueError("Provide the restored intermediate")
+    authored = {key(m["name"]):m for m in doc["materials"]}
+    recipe = json.loads(plan.read_text())
+    palette = json.loads((Path(__file__).parent/"finishes.json").read_text())
+    repeats = {}
+    found = set()
+    images = {}
+    meshes = {obj.data:obj for obj in scene.objects if obj.type=="MESH"}
+    for mat in {m for mesh in meshes for m in mesh.materials if m}:
+        name = key(mat.name)
+        record = authored.get(name)
+        if not record:
+            continue
+        found.add(name)
+        finish = record["extras"]["studioFinish"]
+        params = {**palette[finish],**recipe.get("tune",{}).get(name,{})}
+        mat["studioFinish"] = finish
+        nt = mat.node_tree
+        p = next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
+        bs = p.inputs
+        coat = record.get("extensions",{}).get("KHR_materials_clearcoat",{})
+        props = record["pbrMetallicRoughness"]
+        bs["Coat Weight"].default_value = coat.get("clearcoatFactor",0)
+        bs["Coat Roughness"].default_value = coat.get("clearcoatRoughnessFactor",0)
+        bs["Metallic"].default_value = props.get("metallicFactor",1)
+        bs["Roughness"].default_value = props.get("roughnessFactor",1)
+        if "baseColorFactor" in props:
+            bs["Base Color"].default_value = tuple(props["baseColorFactor"])
+        # GN/label geometry and all original image nodes remain in place.
+        links = {"normal":record.get("normalTexture"), "mr":props.get("metallicRoughnessTexture"),
+                 "tint":props.get("baseColorTexture")}
+        details = {}
+        for channel, ref in links.items():
+            if not ref:
+                continue
+            tex = doc["textures"][ref["index"]]
+            if "source" not in tex:
+                continue
+            im = doc["images"][tex["source"]]
+            if not im.get("name","").startswith("finish-"):
+                continue
+            label = im["name"]
+            if label not in images:
+                view = doc["bufferViews"][im["bufferView"]]
+                start = end+8+view.get("byteOffset",0)
+                path = output.parent/"maps"/(label+".png")
+                path.parent.mkdir(exist_ok=True,parents=True)
+                png = data[start:start+view["byteLength"]]
+                if path.exists() and path.read_bytes()!=png:
+                    raise ValueError("Conflicting texture: "+label)
+                if not path.exists():
+                    path.write_bytes(png)
+                img = bpy.data.images.load(str(path.resolve()),check_existing=False)
+                if channel != "tint":
+                    img.colorspace_settings.name = "Non-Color"
+                img.pack()
+                images[label] = img
+            details[channel] = images[label]
+        uv = None
+        if "normal" in details:
+            repeats[mat] = params["pitch"]*recipe.get("scale",1)
+            uv = nt.nodes.new("ShaderNodeUVMap")
+            uv.uv_map = UV
+            uv.location = (p.location.x-1040,p.location.y-750)
+        elif links["normal"]:
+            for node in nt.nodes:
+                if node.type=="NORMAL_MAP":
+                    node.inputs["Strength"].default_value = links["normal"].get("scale",1)
+        for channel, image in details.items():
+            y = p.location.y-{"tint":620,"mr":970,"normal":1320}[channel]
+            tex = nt.nodes.new("ShaderNodeTexImage")
+            tex.image = image
+            tex.location = (p.location.x-836,y)
+            if uv:
+                nt.links.new(uv.outputs[0],tex.inputs["Vector"])
+            color = tex.outputs["Color"]
+            if channel=="normal":
+                n = nt.nodes.new("ShaderNodeNormalMap")
+                n.uv_map = UV
+                n.location = (p.location.x-320,y)
+                n.inputs["Strength"].default_value = links[channel]["scale"]
+                nt.links.new(color,n.inputs["Color"])
+                nt.links.new(n.outputs[0],bs["Normal"])
+            elif channel=="mr":
+                split = nt.nodes.new("ShaderNodeSeparateColor")
+                split.location = (p.location.x-522,y)
+                nt.links.new(color,split.inputs[0])
+                mul = nt.nodes.new("ShaderNodeMath")
+                mul.operation = "MULTIPLY"
+                mul.location = (p.location.x-313,y)
+                mul.inputs[1].default_value = props["roughnessFactor"]
+                nt.links.new(split.outputs[1],mul.inputs[0])
+                nt.links.new(mul.outputs[0],bs["Roughness"])
+            else:
+                mul = nt.nodes.new("ShaderNodeMixRGB")
+                mul.blend_type = "MULTIPLY"
+                mul.location = (p.location.x-313,y)
+                mul.inputs[0].default_value = 1
+                mul.inputs[1].default_value = tuple(bs["Base Color"].default_value)
+                nt.links.new(color,mul.inputs[2])
+                nt.links.new(mul.outputs[0],bs["Base Color"])
+    if set(authored)-found:
+        raise ValueError("Missing master materials: "+str(set(authored)-found))
+    for mesh,obj in meshes.items():
+        chart(mesh,obj,repeats)
+    scene["surfaceStudy"] = recipe["study"]
+    output.parent.mkdir(exist_ok=True,parents=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(output.resolve()),compress=True,copy=True)
+    print("Finished",glb.stem,len(found),len(images),len(meshes),flush=True)
+
+
+args = sys.argv[sys.argv.index("--")+1:]
+if not args or len(args)%4:
+    raise ValueError("Expected master.blend, unpacked.glb, recipe.json, copy.blend")
+for i in range(0,len(args),4):
+    apply(*(Path(s) for s in args[i:i+4]))

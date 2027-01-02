@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict'
+import { readFile, readdir } from 'node:fs/promises'
+import test from 'node:test'
+import sharp from 'sharp'
+import { assignments, finishGlb } from './finish.mjs'
+import { project } from './projection.mjs'
+import { tile } from './tiles.mjs'
+import finishes from './finishes.json' with { type: 'json' }
+
+test('metric charts retain the front and perpendicular returns of indexed and separate parts', () => {
+  const vertices = [1,0,0, 2,0,0, 2,1,0, 2,1,1, 9,0,2, 9,0,4, 9,3,2]
+  const indices = [0,1,2, 1,2,3, 4,5,6]
+  const uv = project(vertices,indices,[1,1,1],.5)
+  assert.equal(uv.length,14)
+  for (let i=0; i<indices.length; i+=3) {
+    const [a,b,c] = indices.slice(i,i+3).map(k => k*2)
+    const area = (uv[b]-uv[a])*(uv[c+1]-uv[a+1])-(uv[c]-uv[a])*(uv[b+1]-uv[a+1])
+    assert.ok(Math.abs(area)>.1)
+  }
+  const flat = project(vertices.slice(0,9),null,[3,2,1],.5)
+  assert.deepEqual([...flat],[0,0,6,0,6,-4])
+})
+
+test('periodic relief is normalized and roughness does not change metalness', async () => {
+  for (const pattern of new Set(Object.values(finishes).map(f=>f.pattern).filter(Boolean))) {
+    const {png,size,roughness} = await tile(pattern)
+    const normal = await sharp(png.normal).raw().toBuffer()
+    const mr = await sharp(png.mr).raw().toBuffer()
+    assert.equal(normal.length,size*size*3)
+    assert.equal(mr.length,normal.length)
+    assert.ok(roughness>.6 && roughness<.95)
+    let min=255, max=0, slope=0
+    for (let i=0; i<normal.length; i+=3) {
+      const x=normal[i]-127.5, y=normal[i+1]-127.5, z=normal[i+2]-127.5
+      if (z<=0 || Math.abs(Math.hypot(x,y,z)-127.5)>.9 || mr[i]!==255 || mr[i+2]!==255) assert.fail(pattern)
+      min = Math.min(min,mr[i+1])
+      max = Math.max(max,mr[i+1])
+      slope = Math.max(slope,Math.abs(x),Math.abs(y))
+    }
+    assert.ok(max-min>22 && slope>2,pattern)
+  }
+})
+
+test('each finish recipe matches the shipped materials and uses only embedded detail', async () => {
+  const dir = 'scripts/surfaces/recipes'
+  for (const file of await readdir(dir)) {
+    if (!file.endsWith('.json')) continue
+    const id = file.slice(0,-5)
+    const recipe = JSON.parse(await readFile(dir+'/'+file,'utf8'))
+    const groups = assignments(recipe)
+    const used = new Set()
+    for (const path of recipe.files ?? ['architecture/'+id]) {
+      assert.match(path,/^[a-z0-9-]+(\/[a-z0-9-]+)?$/)
+      const bytes = await readFile('public/models/'+path+'.glb')
+      const json = JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
+      assert.ok(json.materials.length)
+      for (const m of json.materials) {
+        const name = m.name.replace(/^Arc\./,'').replace(/\.\d+$/,'')
+        assert.ok(groups.has(name),path+' '+name)
+        assert.equal(m.extras.studioFinish,groups.get(name).finish)
+        used.add(name)
+        const p = m.pbrMetallicRoughness
+        for (const value of [p.metallicFactor??1,p.roughnessFactor??1,...(p.baseColorFactor??[])]) {
+          assert.ok(value>=0 && value<=1,path+' '+name)
+        }
+      }
+      for (const mesh of json.meshes) for (const prim of mesh.primitives) {
+        const mat = json.materials[prim.material]
+        for (const link of [mat.normalTexture,mat.pbrMetallicRoughness.metallicRoughnessTexture]) {
+          if (!link) continue
+          const uv = prim.attributes['TEXCOORD_'+(link.texCoord??0)]
+          assert.equal(json.accessors[uv].count,json.accessors[prim.attributes.POSITION].count)
+          const image = json.images[json.textures[link.index].source]
+          assert.ok(!image.uri && json.bufferViews[image.bufferView])
+        }
+      }
+      if (id==='apple-park') {
+        assert.ok(json.images.length>=30)
+        await assert.rejects(finishGlb(bytes,recipe),/original export/)
+      }
+    }
+    assert.deepEqual(used,new Set(groups.keys()),id)
+    for (const name of [...(recipe.smooth??[]),...Object.keys(recipe.tune??{})]) assert.ok(used.has(name),name)
+  }
+})

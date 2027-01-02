@@ -18,7 +18,7 @@
 
 ### 01 · [Apple Park](https://3d-studio-hazel.vercel.app/#models/apple-park)
 
-469.748 × 22.86 × 469.748 米 · 5,351,648 个三角面 · 4.99 MiB · [参数与参考](../../scripts/architecture/apple-park.json) · [可编辑建模脚本](../../scripts/architecture/apple-park.py)
+469.748 × 22.86 × 469.748 米 · 5,351,648 个三角面 · 8.98 MiB · [参数与参考](../../scripts/architecture/apple-park.json) · [可编辑建模脚本](../../scripts/architecture/apple-park.py) · [材质分配](../../scripts/surfaces/recipes/apple-park.json)
 
 报审图的外墙与内墙半径分别为 231.826 和 177.063 米。层高 4.115 米，屋面中央顶标高取 22.86 米。沿环楼校对 104 段结构节距、四道遮阳檐、双坡光伏区和中央采光带。餐厅两扇滑门分别按供应商公布的 28 × 16 米制作。匹配 2022 年东侧航拍的屋顶前后缘和餐厅位置，调整果园行向、树冠、天窗与面板接缝。
 
