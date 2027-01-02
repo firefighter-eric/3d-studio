@@ -924,7 +924,7 @@
     "builder": "Blender MCP"
   },
   "falcon-9-heavy-2010-study": {
-    "bytes": 4840016,
+    "bytes": 8444824,
     "triangles": 1061788,
     "meshes": 604,
     "hullTiles": 0,
@@ -934,7 +934,7 @@
       5.2499566078186035
     ],
     "units": "metres",
-    "sha256": "64b6c529d175e48b7948093185ee382d5dc0e77fc8b7add51a9535507803242c",
+    "sha256": "5bcd7c8dfa65e6bbfdb667d1140e1ca83a5f0e92d61bf0a8ea5c86556152fe32",
     "builder": "Blender MCP"
   },
   "starlink-simulator": {
