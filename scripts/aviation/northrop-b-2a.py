@@ -3109,3 +3109,42 @@ def surface_finish(root):
         values = me.color_attributes.new(name='Patina',type='BYTE_COLOR',domain='POINT')
         values.data.foreach_set('color',shades)
         me.update()
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Retain the mottled upper and lower wing. Keep the perimeter more burnished.
+    # Only the duct mesh gets a perforated lining, leaving seals and seams smooth.
+    apply_finishes(root, [
+        layer("worn-paint paint", "satin", .149, .682, .356, pitch=3.31),
+        layer("worn-dark dark", "satin", .128, .735, .325, pitch=3.31),
+        layer("worn-edge edge", "satin", .203, .559, .262, pitch=2.13),
+        layer("worn-band band", "satin", .172, .658, .344, pitch=2.38),
+        layer("graphite stage patch", "satin", .157, .592, .303, pitch=1.35),
+        layer("seal boot joint hose", "trim", .037, .746),
+        layer("steel spun metalrim", "alloy", .851, .43, .446),
+        layer("mesh", "liner", .443, .726, .627, pitch=.191),
+        layer("void", "trim", .016, .889),
+        layer("hub strut", "paint", .153, .484, .286, coat=(.294,.224)),
+        layer("lining hatch", "paint", .092, .629, .352, coat=(.127,.287)),
+        layer("worn-oxide oxide", "temper", .668, .603, .567, pitch=1.39),
+        layer("amber gold iron", "temper", .737, .569, .563, pitch=.936),
+        layer("pipe char", "temper", .352, .836, .679),
+        layer("rubber", "rubber", .012, .837, .695, colour="2a2b2b"),
+        layer("grooves", "rubber", .009, .938, .766),
+        layer("sidewall", "trim", .017, .57),
+        layer("plug black wheel lightmetal", "alloy", .563, .616, .513),
+        layer("shock", "chrome", .976, .128),
+        layer("brass alloy", "alloy", .874, .356, .45),
+        layer("lamp", "chrome", .84, .15),
+        layer("lens tip", "glass", .233, .1, coat=(.637,.077)),
+        layer("mat cabin wire", "trim", .072, .665),
+        layer("window frit", "trim", .189, .407),
+        layer("glass", "glass", .388, .091, coat=(.657,.047)),
+        layer("glass2", "glass", .416, .119, coat=(.641,.068)),
+        layer("screen", "glass", .279, .184, coat=(.389,.148)),
+        layer("canvas cushion", "weave", .018, .936, .654),
+        layer("webbing harness", "weave", .053, .82, .568, pitch=.052),
+    ])
