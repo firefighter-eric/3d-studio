@@ -551,8 +551,8 @@
     "triangles": 2109729,
     "instances": 146,
     "meshes": 107,
-    "bytes": 19373888,
-    "sha256": "a93428a3a77c5d4668feccd56d78e0f8a7d14e44e0649e7d724a32ca13070a6f",
+    "bytes": 28245424,
+    "sha256": "f1cd4da2e731c67b91ba22f3b306b05c76092217c42b4c67e787ed62b4603849",
     "motions": {
       "gear": 9,
       "aileron": 2,
@@ -562,9 +562,25 @@
       "propeller": 4,
       "rudder": 1
     },
-    "sourceBytes": 33049936,
-    "sourceSHA256": "04f2e4e2cdda6995e4d1c4a8e1715b603062a832e3742a50ceee5147bf2cf5c2",
-    "previewSHA256": "f40d648cc29311cf555f3ef5a6302f3ee6c4bef06376e4aea9df7475279879d7"
+    "finishes": {
+      "materials": 36,
+      "mapped": 28,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 48636072,
+    "sourceSHA256": "010fcdc35ec4394d849bb4dd01dd09bb0342c6a786d8336ec32495cb316997ed",
+    "previewSHA256": "12603710277eb7cee9cf49ff0c41d92c08b7413238005998ef81860c13dfca39"
   },
   "north-american-p-51d": {
     "size": [
