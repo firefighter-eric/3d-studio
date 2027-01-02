@@ -1,0 +1,25 @@
+{
+  "study": "猎鹰 5 概念方案按早期色板保留蓝色箭体和银灰色整流罩。用窄反光勾出分级接环，底部五喷口保留热氧化层与铜色管路。",
+  "files": ["falcon-5"],
+  "groups": {
+    "brushed": ["aluminium","titanium","steel"],
+    "enamel": ["ivory","cobalt","blue-collar","blue-rim","blue-panel"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "rubber": ["seal"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "temper": ["engine-alloy","bell-steel","bell-alloy","heat"],
+    "bronze": ["spun-copper","copper","brass"],
+    "milled": ["tarnished-silver","rim"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "blue-collar": {"metal":0.189,"rough":0.363,"bump":0.473,"gain":[0.93,0.958,1.038]},
+    "spun-copper": {"metal":0.832,"rough":0.302},
+    "aluminium": {"rough":0.289,"bump":0.615},
+    "ivory": {"metal":0.189,"rough":0.326,"bump":0.473},
+    "cobalt": {"metal":0.189,"rough":0.326,"bump":0.473},
+    "blue-rim": {"metal":0.189,"rough":0.326,"bump":0.473},
+    "blue-panel": {"metal":0.189,"rough":0.326,"bump":0.473}
+  }
+}
