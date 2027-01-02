@@ -545,8 +545,8 @@
     "triangles": 2125800,
     "instances": 124,
     "meshes": 116,
-    "bytes": 25154104,
-    "sha256": "14626f3bada2b2c5dd331f2aea0cc7ad481cf80a4bc876aec46e297bdae572a9",
+    "bytes": 34053084,
+    "sha256": "e93f5aef61fe6fd8cef68011e3cdf5286e816fc5d65115a90002a76202e64949",
     "motions": {
       "hatch": 3,
       "elevator": 2,
@@ -557,9 +557,26 @@
       "rudder": 2,
       "rise": 1
     },
-    "sourceBytes": 45184552,
-    "sourceSHA256": "118c378d654d33f2ecd6f339885aa71e3b99d7a4bd811eeff639893409635a93",
-    "previewSHA256": "6070a5bc89c8a1c1f3080d9826dc988798c9d7a616fb1c77c800a3c9558a3ec1"
+    "finishes": {
+      "materials": 69,
+      "mapped": 49,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 62064456,
+    "sourceSHA256": "e5eacb18fa07088a1cbded2855a8a6ad502fb2650007c2fea9d6dea691381022",
+    "previewSHA256": "bd461d02fb836553c9106052f609bf496be93c59195e314884342b9cc80b10e9"
   },
   "lockheed-f-35b": {
     "size": [
