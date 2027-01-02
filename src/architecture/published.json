@@ -437,9 +437,9 @@
     "triangles": 10727048,
     "instances": 2111,
     "meshes": 252,
-    "bytes": 22582180,
-    "sha256": "ab77f625592f0583e21683f21e25184b222bb01f62ed19057d62b5ce2f0a79c8",
-    "previewSHA256": "977eb308e17531ad43390938eeadad35fbd28a71433c7a7688ed7cbcc8fa382f"
+    "bytes": 30524356,
+    "sha256": "18c52c33586b2712e1ba92b37b70fb5ff14751361c64ea4e190bc94dfc3a6168",
+    "previewSHA256": "807f185a6f86acdb754bd13d4a02fa76337b6ae4a6569f1f5b78f196bd6833c3"
   },
   "neuschwanstein": {
     "size": [
