@@ -87,6 +87,43 @@ function chartBuilder(root, {json,append}) {
   }
 }
 
+// Flat triangles on the hand-drawn Falcon stencils should shade like the
+// underlying barrel. Only the painted sheets use radial normals. Their ink
+// was also shared with the carbon interstage in the original model.
+function cylindricalPrints(names, root, {json,append}) {
+  const seen = new Set()
+  let ink
+  const meshes = root.listMeshes()
+  json.meshes.forEach((mesh,i) => {
+    const name = mesh.name?.replace(/-mesh$/, '')
+    if (!names.includes(name)) return
+    seen.add(name)
+    mesh.primitives.forEach((prim,j) => {
+      const part = meshes[i].listPrimitives()[j]
+      const xyz = part.getAttribute('POSITION').getArray()
+      const normal = new Float32Array(xyz.length)
+      assert.ok(prim.attributes.NORMAL != null && prim.attributes.TANGENT == null)
+      for (let k=0; k<xyz.length; k+=3) {
+        const r = Math.hypot(xyz[k],xyz[k+2])
+        assert.ok(r>0)
+        normal[k] = xyz[k]/r
+        normal[k+2] = xyz[k+2]/r
+      }
+      const bufferView = append(Buffer.from(normal.buffer),34962)
+      prim.attributes.NORMAL = json.accessors.push({
+        bufferView, componentType:5126, count:normal.length/3, type:'VEC3',
+      })-1
+      const source = json.materials[prim.material]
+      if (source.name === 'carbon') {
+        ink ??= json.materials.push({ ...structuredClone(source), name:'carbon-ink' })-1
+        prim.material = ink
+      }
+    })
+  })
+  assert.deepEqual(seen, new Set(names))
+  assert.ok(ink != null)
+}
+
 export async function finishGlb(bytes, recipe) {
   // NodeIO returns a Uint8Array view. An uncompressed input passes through
   // unpackGlb unchanged, so retain the view boundaries and Buffer methods.
@@ -94,12 +131,18 @@ export async function finishGlb(bytes, recipe) {
   const payload = extendGlb(raw)
   const { json } = payload
   const groups = assignments(recipe)
+  let chart
+  if (recipe.cylindricalPrints) {
+    const io = await createModelIO()
+    const root = (await io.readBinary(raw)).getRoot()
+    cylindricalPrints(recipe.cylindricalPrints,root,payload)
+    chart = chartBuilder(root,payload)
+  }
   const bindings = json.materials.map(() => [])
   json.meshes.forEach((mesh,i) => mesh.primitives.forEach((prim,j) => {
     bindings[prim.material].push({prim,i,j})
   }))
   const embed = embedder(payload)
-  let chart
   for (const [i,material] of json.materials.entries()) {
     const key = keyOf(material.name), surface = groups.get(key)
     assert.ok(surface, 'Unassigned material ' + material.name)
