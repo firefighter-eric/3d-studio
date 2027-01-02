@@ -378,7 +378,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 37 · [帝国大厦](https://3d-studio-hazel.vercel.app/#models/empire-state-building)
 
-144 × 443.1792 × 74 米 · 9,600,134 个三角面 · 19.90 MiB · [参数与参考](../../scripts/architecture/empire-state-building.json) · [可编辑建模脚本](../../scripts/architecture/empire-state-building.py)
+144 × 443.1792 × 74 米 · 9,600,134 个三角面 · 36.84 MiB · [参数与参考](../../scripts/architecture/empire-state-building.json) · [可编辑建模脚本](../../scripts/architecture/empire-state-building.py) · [材质分配](../../scripts/surfaces/recipes/empire-state-building.json)
 
 以街面为零点，86 层步道高 320.04 米，建筑顶为 381 米，计入广播天线为 443.1792 米。街区主体按 424.95 × 197.5 英尺放样，约 129.52 × 60.20 米。30 层平面南北向主体约 41.40 米。102 层的 24 块全景窗高 2.4384 米。算入人行道的场景占地 144 × 74 米。 自地面逐级检查轮廓、楼前与观景台落脚面。用 24 张实拍和 980 个图像标记点核对压缩版三角面，按照片分别拟合透视和裁切。单张平均投影偏差为图宽的 0.34% 至 2.13%，仅用于检查对应视角。
 
