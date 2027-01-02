@@ -78,7 +78,7 @@
 
 ### 07 · [深圳平安金融中心](https://3d-studio-hazel.vercel.app/#models/ping-an-finance-centre)
 
-175.4 × 599.1 × 133 米 · 1,959,200 个三角面 · 2.69 MiB · [参数与参考](../../scripts/architecture/ping-an-finance-centre.json) · [可编辑建模脚本](../../scripts/architecture/ping-an-finance-centre.py)
+175.4 × 599.1 × 133 米 · 1,959,200 个三角面 · 13.39 MiB · [参数与参考](../../scripts/architecture/ping-an-finance-centre.json) · [可编辑建模脚本](../../scripts/architecture/ping-an-finance-centre.py) · [材质分配](../../scripts/surfaces/recipes/ping-an-finance-centre.json)
 
 以 CTBUH 收录的北塔建筑高度 599.1 米、地上 115 层为准。依 KPF 剖面布置七个办公区和两组空中大堂。地面至第 35 层外墙按约 2.7° 外撇，中段竖直，第 97 层起内收。用地南北长约 175.4 米，东西最宽约 133 米。八根巨柱分段放样，转角由小切角逐步收成深槽。按两个远景和 KPF 的塔冠、雨棚特写回推机位，检查塔顶开口、竖鳍下沿、斜撑落点及设备层位置。按总图重建中庭、裙房和落客区，保留独立玻璃索网、错层面板和屋面构件。
 

@@ -1,0 +1,28 @@
+{
+  "study": "不锈钢包边和银灰色竖向构件呈现拉丝，保留塔身深浅玻璃及门厅偏暖金属的差别。石阶和墙板分开调粗糙度。",
+  "groups": {
+    "well": ["shade","well","backing"],
+    "anodised": ["joint","frame","seam","ring","jamb","screen","shade-fin","grating","port","front"],
+    "brushed": ["linen","trim","alum","steel","satin","foil","cut-edge","edge","flashing","clerestory-edge"],
+    "iron": ["drain-grille"],
+    "stone": ["riser","beige","stone3","stone4","stone1","stone2","stone0","planter"],
+    "granite": ["granite","granite-grey"],
+    "emitter": ["fixture","indirect-light","office-light","beacon"],
+    "floatGlass": ["arcade","cable-glass","clerestory"],
+    "chrome": ["chrome"],
+    "bronze": ["rose-bronze","window-bronze"],
+    "paintedSteel": ["ceiling","coping","soffit"],
+    "lowE": ["glass-back","insulated4","insulated0","insulated1","insulated2","insulated3","insulated5","roof-glass","warm-glass"],
+    "concrete": ["walk","precast"],
+    "earth": ["bark"],
+    "wood": ["cedar"],
+    "leaf": ["foliage0","foliage1","foliage2","foliage3","foliage4","foliage5","understory"],
+    "zinc": ["zinc"],
+    "lawn": ["turf"],
+    "lake": ["water"]
+  },
+  "tune": {
+    "rose-bronze": {"metal":0.56,"gain":[1.085,0.984,0.983]},
+    "linen": {"pitch":0.88}
+  }
+}
