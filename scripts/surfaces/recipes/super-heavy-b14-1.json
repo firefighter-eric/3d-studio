@@ -1,0 +1,33 @@
+{
+  "study": "B14.1 的承力销和栅翼接口保留冷亮的镍色，局部磨亮条带与焊塞下调反差。三段分离后可见内筋、底环和接触件的粗糙度差异。",
+  "files": ["super-heavy-b14-1"],
+  "groups": {
+    "milled": ["b14-nickel","b14-pin","rim"],
+    "weld": ["b14-plug","test-tack","test-weld","b14-buckle","tt14-witness"],
+    "brushed": ["tt14-abraded","b14-grind","tt14-hem","titanium","b14-rub","b14-strip","steel"],
+    "stainless": ["tt14-bright","tt14-inner","b14-wall","tt14-finish","test-alloy","test-grey"],
+    "temper": ["engine-alloy","oxide"]
+  },
+  "tune": {
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "tt14-abraded": {"rough":0.451,"metal":0.703,"pitch":0.242},
+    "oxide": {"rough":0.572,"metal":0.397,"pitch":0.292},
+    "b14-nickel": {"metal":0.883,"rough":0.213,"bump":0.395},
+    "b14-pin": {"rough":0.274,"metal":0.866,"pitch":0.209},
+    "b14-plug": {"rough":0.401,"bump":0.831,"pitch":0.151},
+    "b14-wall": {"pitch":1.583,"bump":0.581,"rough":0.268},
+    "b14-strip": {"rough":0.324,"pitch":0.382},
+    "b14-rub": {"rough":0.345,"metal":0.786,"pitch":0.243},
+    "b14-grind": {"rough":0.483,"pitch":0.237},
+    "b14-buckle": {"rough":0.459,"bump":0.831,"metal":0.765},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}
