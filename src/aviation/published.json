@@ -420,8 +420,8 @@
     "triangles": 1676735,
     "instances": 66,
     "meshes": 64,
-    "bytes": 26313988,
-    "sha256": "8b94fdeace2b2c3b054b129817aa49f7324614a7b8ac3b82fb3ff3dec1fd6eea",
+    "bytes": 36400372,
+    "sha256": "59ced714cc4026bf4bce657cd424a716491ce5e11acf2a2f70a58400fc7105a6",
     "motions": {
       "flap": 4,
       "canopy": 1,
@@ -430,9 +430,25 @@
       "rudder": 2,
       "elevator": 2
     },
-    "sourceBytes": 50399156,
-    "sourceSHA256": "787f7cf1086f49e5f0557c6b9672514bac6c0998efb3235b56d97cf1b7683a40",
-    "previewSHA256": "a179308e34688e49b040074cfd8bc2a1a8bc5c760b22d6828a6020a87ebfc419"
+    "finishes": {
+      "materials": 50,
+      "mapped": 35,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 66781912,
+    "sourceSHA256": "6dba7de45cc66aeb4e7c4b10872e3454466de545d8153e99d64fb7f2f2066d1c",
+    "previewSHA256": "6006279e723ddd2e46f2d04e1fb564f6a260060806000d376fb6d8669c667045"
   },
   "airbus-belugaxl": {
     "size": [
