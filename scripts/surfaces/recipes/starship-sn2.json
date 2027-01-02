@@ -1,0 +1,30 @@
+{
+  "study": "SN2 的酸洗板与铸锻推力座比筒体更散光。点焊边缘局部发暗，台架黑漆、蓝阀与管线保持原色。",
+  "files": ["starship-sn2"],
+  "groups": {
+    "weld": ["test-weld","test-shade","test-tack"],
+    "rubber": ["seal"],
+    "stainless": ["test-alloy","test-grey","test-rolled"],
+    "brushed": ["titanium","sn2-pickled-steel","steel","stand-edge"],
+    "temper": ["bell-alloy","engine-alloy"],
+    "sign": ["test-pink","navy"],
+    "milled": ["rim"],
+    "paintedSteel": ["test-orange","test-blue","test-black"],
+    "iron": ["sn2-forged-steel"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "stand-edge": {"rough":0.413},
+    "bell-alloy": {"rough":0.362},
+    "engine-alloy": {"rough":0.43},
+    "sn2-pickled-steel": {"rough":0.423,"bump":0.676,"pitch":0.51,"metal":0.685},
+    "sn2-forged-steel": {"rough":0.477,"pitch":0.319,"bump":0.863,"metal":0.674},
+    "test-alloy": {"pitch":1.527,"bump":0.587,"rough":0.279},
+    "test-blue": {"rough":0.325,"coat":0.251},
+    "test-weld": {"rough":0.415,"bump":0.831}
+  }
+}
