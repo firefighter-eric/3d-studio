@@ -4763,3 +4763,43 @@ def enamel_shading(root):
         values = me.color_attributes.new(name='Lacquer',type='BYTE_COLOR',domain='CORNER')
         values.data.foreach_set('color',shades)
         me.update()
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Keep the glossy olive HMX-1 finish and the two white stripes intact.
+    # Use a finer-scale composite weave on the articulated proprotors.
+    apply_finishes(root, [
+        layer("rich-skin skin", "paint", .115, .264, .282, coat=(.688,.119), pitch=1.667),
+        layer("rich-patch patch field stud", "paint", .097, .318, .265, coat=(.56,.138), pitch=1.667),
+        layer("rich-cowling cowling lip", "paint", .143, .279, .312, coat=(.656,.116), pitch=1.31),
+        layer("rich-chine chine", "paint", .111, .301, .274, coat=(.553,.144)),
+        layer("rich-belly belly", "paint", .104, .354, .33, coat=(.478,.159)),
+        layer("cap cam edge", "paint", .166, .323, .297, coat=(.55,.137)),
+        layer("red white blue", "paint", .049, .329, .235, coat=(.524,.149)),
+        layer("carbon", "weave", .173, .507, .231, pitch=.073),
+        layer("blade", "weave", .21, .434, .189, pitch=.073),
+        layer("sleeve", "satin", .312, .543, .359),
+        layer("tape", "alloy", .557, .449, .393, pitch=.341),
+        layer("glass", "glass", .461, .074, coat=(.709,.056)),
+        layer("visor screen", "glass", .382, .103, coat=(.622,.072)),
+        layer("clear lens display", "glass", .395, .115, coat=(.49,.067)),
+        layer("frit joint line boot hose", "trim", .034, .72),
+        layer("bright clad alloy steel plug spun rim", "alloy", .857, .405, .473),
+        layer("gunmetal patina", "temper", .716, .541, .593, pitch=.71),
+        layer("char", "temper", .354, .813, .667),
+        layer("grille", "liner", .509, .76, .675),
+        layer("inner rib", "paint", .107, .624, .281, coat=(.204,.294)),
+        layer("floor strip", "satin", .192, .893, .59, pitch=.551),
+        layer("liner olive canvas", "weave", .028, .948, .564, pitch=.081),
+        layer("web stitch", "weave", .034, .859, .512, pitch=.048),
+        layer("hide", "satin", .045, .578, .422, coat=(.203,.356), pitch=.16),
+        layer("mat black flat dial panel", "trim", .089, .691),
+        layer("sidewall", "rubber", .017, .817, .633, colour="272a2d"),
+        layer("rubber", "rubber", .013, .771, .822, colour="333437"),
+        layer("wheel brass", "alloy", .768, .528, .467),
+        layer("strut", "paint", .394, .476, .292, coat=(.26,.188)),
+        layer("chrome shock mirror lamp", "chrome", .961, .131),
+    ])
