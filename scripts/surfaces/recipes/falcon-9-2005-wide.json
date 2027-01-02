@@ -1,0 +1,25 @@
+{
+  "study": "加宽整流罩构型沿用 2005 年蓝色漆面。肩部铝材降低高光粗糙度，箭体蓝色分带、接缝和喷管内壁分开处理。",
+  "files": ["falcon-9-2005-wide"],
+  "groups": {
+    "milled": ["rim","tarnished-silver"],
+    "rubber": ["seal"],
+    "brushed": ["aluminium","titanium","steel"],
+    "weld": ["seam"],
+    "enamel": ["ivory","cobalt","blue-collar","blue-rim","blue-panel"],
+    "composite": ["carbon","carbon-satin"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "temper": ["engine-alloy","bell-steel","bell-alloy","heat"],
+    "bronze": ["spun-copper","copper","brass"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "aluminium": {"metal":0.786,"rough":0.276,"bump":0.509},
+    "blue-rim": {"metal":0.178,"bump":0.472,"rough":0.288,"coat":0.366},
+    "seam": {"rough":0.461},
+    "ivory": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "cobalt": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-collar": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-panel": {"metal":0.178,"bump":0.472,"rough":0.328}
+  }
+}
