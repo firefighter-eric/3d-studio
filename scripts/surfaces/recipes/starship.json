@@ -1,0 +1,26 @@
+{
+  "study": "星舰与超级重型助推器逐圈保留不锈钢亮度差异，环焊缝改用较宽漫反射。迎风面四档隔热瓦和背衬保持哑光，区分喷管和外圈金属。",
+  "files": ["starship"],
+  "groups": {
+    "brushed": ["titanium","steel"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "stainless": ["steel-A","steel-C","steel-B"],
+    "weld": ["weld"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "tile": ["ceramic-black","tile-1","tile-underlay","tile-0","tile-2","tile-3"]
+  },
+  "tune": {
+    "steel-C": {"rough":0.321,"bump":0.637,"pitch":1.83},
+    "steel-B": {"rough":0.224,"bump":0.637,"pitch":1.83},
+    "tile-underlay": {"bump":0.938,"pitch":0.27,"rough":0.91,"gain":[0.757,0.806,0.829]},
+    "weld": {"metal":0.738,"rough":0.468,"pitch":0.301,"bump":0.809},
+    "steel-A": {"rough":0.256,"bump":0.637,"pitch":1.83},
+    "ceramic-black": {"bump":0.938,"pitch":0.27},
+    "tile-1": {"bump":0.938,"pitch":0.27},
+    "tile-0": {"bump":0.938,"pitch":0.27},
+    "tile-2": {"bump":0.938,"pitch":0.27},
+    "tile-3": {"bump":0.938,"pitch":0.27}
+  }
+}
