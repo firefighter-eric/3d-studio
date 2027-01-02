@@ -672,7 +672,7 @@
     "builder": "Blender MCP"
   },
   "dragon-usdv": {
-    "bytes": 4676696,
+    "bytes": 8235392,
     "triangles": 657395,
     "meshes": 618,
     "hullTiles": 0,
@@ -682,7 +682,7 @@
       3.9706777334213257
     ],
     "units": "metres",
-    "sha256": "25cc082a89a924cd958e842339587808003d67beced2f66ca35604719c8e1535",
+    "sha256": "d481395ee62ef36cdb064e8fde1d07773bd2d82b6ea5002227d4b188779174ad",
     "builder": "Blender MCP"
   },
   "starlink-tintin": {
