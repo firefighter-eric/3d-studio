@@ -251,16 +251,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/flip-default.glb",
-        "bytes": 3286604,
+        "bytes": 4259008,
         "triangles": 657543,
         "meshes": 26,
-        "textures": 3,
+        "textures": 8,
         "dimensions": [
           0.2800000011920929,
           0.07900014519691467,
           0.23299793899059296
         ],
-        "sha256": "f41f5dbae15106c4f9d2998adac4af91e5ac4b2fd647bf60659068fc89fe4975"
+        "sha256": "9c0b908935b22259af3549af816e072f94e14ba909f87fe4afc165ccbda3fa93"
       }
     }
   },
