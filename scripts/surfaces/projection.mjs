@@ -17,7 +17,7 @@ const planes = [
   return { n, u, v:cross(n,u) }
 })
 
-export function project(position, indices, scale, pitch) {
+export function project(position, indices, scale, pitch, radius = 0) {
   const count = position.length/3
   const parent = new Uint32Array(count)
   for (let i=0; i<count; i++) parent[i] = i
@@ -104,8 +104,31 @@ export function project(position, indices, scale, pitch) {
     for (let j=first[k]; j; j=next[j-1]) if (collapsed(3*(j-1))) return true
     return false
   }
+  // These cryogenic skins share welded vertices across the back of the
+  // cylinder. Fold two half-circumferences onto one chart to keep both
+  // joins continuous without splitting geometry. Offset V slightly around
+  // the shell to break bilateral repetition. Domes and fittings stay planar.
+  function wrapBand(k) {
+    for (let j=first[k]; j; j=next[j-1]) {
+      for (let t=3*(j-1); t<3*j; t++) {
+        const i = at(t)
+        const r = Math.hypot(position[3*i]*sx,position[3*i+2]*sz)
+        if (Math.abs(r-radius) > radius*.022) return
+      }
+    }
+    for (let j=first[k]; j; j=next[j-1]) {
+      for (let t=3*(j-1); t<3*j; t++) {
+        const i = at(t)
+        const x = position[3*i]*sx, y = position[3*i+1]*sy, z = position[3*i+2]*sz
+        uv[2*i] = radius*Math.atan2(Math.abs(z),x)/pitch
+        uv[2*i+1] = (.13*z-y)/pitch
+      }
+    }
+  }
   for (let k=0; k<count; k++) {
-    if (!first[k] || !needsRotation(k)) continue
+    if (!first[k]) continue
+    if (radius > 0) wrapBand(k)
+    if (!needsRotation(k)) continue
     for (let step=1; step<=64; step++) {
       const angle = step*.000911
       const cos = Math.cos(angle), sin = Math.sin(angle)

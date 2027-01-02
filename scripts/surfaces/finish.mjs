@@ -75,11 +75,11 @@ function chartBuilder(root, {json,append}) {
     if (mesh && !scales.has(mesh)) scales.set(mesh, node.getWorldScale().map(Math.abs))
   })
   const meshes = root.listMeshes()
-  return ({prim,i,j}, pitch) => {
+  return ({prim,i,j}, pitch, radius) => {
     const mesh = meshes[i], primitive = mesh.listPrimitives()[j]
     const positions = primitive.getAttribute('POSITION')
     assert.equal(positions.getCount(), json.accessors[prim.attributes.POSITION].count)
-    const uv = project(positions.getArray(), primitive.getIndices()?.getArray(), scales.get(mesh), pitch)
+    const uv = project(positions.getArray(), primitive.getIndices()?.getArray(), scales.get(mesh), pitch, radius)
     const bufferView = append(Buffer.from(uv.buffer),34962)
     prim.attributes.TEXCOORD_0 = json.accessors.push({
       bufferView, componentType:5126, count:positions.getCount(), type:'VEC2',
@@ -159,7 +159,7 @@ export async function finishGlb(bytes, recipe) {
         chart = chartBuilder((await io.readBinary(raw)).getRoot(),payload)
       }
       const repeat = pitch*(recipe.scale ?? 1)
-      for (const part of parts) chart(part,repeat)
+      for (const part of parts) chart(part,repeat,surface.radius)
     }
     // An existing map owns its UVs. Use those coordinates for gloss variation
     // and preserve the authored normal, tangent basis, decals and emission.

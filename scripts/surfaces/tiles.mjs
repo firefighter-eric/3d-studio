@@ -48,6 +48,16 @@ function sample(pattern, u, v) {
       return [.35*b+.144*m+.061*p+.088*g,.802+.101*p+.116*g+.078*m]
     case 'mill':
       return [.61*b+.11*r+.104*striation+.028*g,.782+.099*b+.174*striation+.081*r+.061*g]
+    case 'frost': {
+      // Uneven cryogenic deposits. A thin, colder film shows through the
+      // chalky blooms. Distort their boundaries with smaller ice crystals.
+      const patch = dune(u+.018*m+.007*p, v+.023*c)
+      const cover = smooth(Math.min(1,Math.max(0,.57+.39*patch+.25*m+.13*c+.11*p)))
+      const crystal = .46*g+.33*p+.21*c
+      const t = .868+.118*cover+.041*crystal+.018*m
+      return [.91*cover+.43*patch+.15*m+.246*crystal, .68+.186*cover+.113*crystal+.057*m,
+        t-.029*(1-cover), t, t+.042*(1-cover)]
+    }
     case 'cast':
       return [.19*m+.19*c+.113*p+.115*g,.81+.138*sand+.106*m+.081*g]
     case 'oxide': {
@@ -133,7 +143,7 @@ export function tile(pattern) {
 }
 
 async function generate(pattern) {
-  const size = ['fossil','grain','vein','anneal','mill'].includes(pattern) ? 384 : 256
+  const size = ['fossil','grain','vein','anneal','mill','frost'].includes(pattern) ? 384 : 256
   const n = size*size, height = new Float32Array(n)
   const images = { normal: Buffer.alloc(3*n), mr: Buffer.alloc(3*n,255) }
   let roughness = 0

@@ -46,6 +46,14 @@ def chart(mesh, obj, repeats):
     pitch = np.repeat(np.array([repeats.get(m,1) for m in mesh.materials])[slot], counts)
     u = xyz[corners, np.where(axis == 0, 1, 0)]/pitch
     v = xyz[corners, np.where(axis == 2, 1, 2)]/pitch
+    # The frozen barrel uses arc length. Mirror at the two meridians as in
+    # the glTF chart and account for Blender's Z-up axes and lower V origin.
+    radius = np.repeat(np.array([m.get("surfaceRadius",0) if m else 0 for m in mesh.materials])[slot], counts)
+    if radius.any():
+        x,y,z = xyz[corners].T
+        band = (radius>0) & (np.abs(np.hypot(x,y)-radius) <= radius*.022)
+        u[band] = (radius*np.arctan2(np.abs(y),x)/pitch)[band]
+        v[band] = ((z+.13*y)/pitch)[band]
     layer.data.foreach_set("uv", np.stack([u,v],axis=1).astype(np.float32).ravel())
     mesh.update()
 
@@ -102,6 +110,8 @@ def apply(master, glb, plan, output):
         finish = record["extras"]["studioFinish"]
         params = {**palette[finish],**recipe.get("tune",{}).get(name,{})}
         mat["studioFinish"] = finish
+        if "radius" in params:
+            mat["surfaceRadius"] = params["radius"]
         nt = mat.node_tree
         p = next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
         bs = p.inputs
