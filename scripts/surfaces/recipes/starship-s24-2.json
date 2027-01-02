@@ -1,0 +1,38 @@
+{
+  "study": "S24.2 的载荷开口保留加厚板和暗色唇边。三段分开后，输送架的冷灰导轨、黄铜色垫圈和褐色接板分别呈现不同高光。",
+  "files": ["starship-s24-2"],
+  "groups": {
+    "weld": ["test-shade","test-tack","test-weld","tt14-witness","s242-oxide"],
+    "stainless": ["s242-grey","test-rolled","tt14-inner","tt14-cold","tt14-bright","tt14-finish","test-grey","test-alloy"],
+    "composite": ["carbon-satin"],
+    "brushed": ["tt14-hem","titanium","s242-rail","tt14-abraded","steel"],
+    "rubber": ["seal"],
+    "temper": ["engine-alloy","bell-alloy"],
+    "milled": ["rim"],
+    "iron": ["s242-plate"],
+    "bronze": ["s242-washer"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "bell-alloy": {"rough":0.362},
+    "engine-alloy": {"rough":0.43},
+    "carbon-satin": {"rough":0.375,"bump":0.603},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "tt14-abraded": {"rough":0.451,"metal":0.703,"pitch":0.242},
+    "s242-grey": {"pitch":1.527,"bump":0.664,"rough":0.321,"metal":0.824},
+    "s242-rail": {"rough":0.302,"pitch":0.283,"metal":0.847},
+    "s242-oxide": {"rough":0.451,"bump":0.831,"metal":0.629,"gain":[1.073,0.984,0.838]},
+    "s242-plate": {"rough":0.479,"metal":0.63,"pitch":0.238},
+    "s242-washer": {"rough":0.297,"metal":0.824},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}
