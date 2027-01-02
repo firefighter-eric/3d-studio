@@ -87,6 +87,15 @@ test('each finish recipe matches the shipped materials and uses only embedded de
         assert.ok(groups.has(name),path+' '+name)
         assert.equal(m.extras.studioFinish,groups.get(name).finish)
         used.add(name)
+        const filmIor = groups.get(name).filmIor
+        if (filmIor != null) {
+          assert.ok(json.extensionsUsed.includes('KHR_materials_iridescence'))
+          const film = m.extensions.KHR_materials_iridescence
+          assert.equal(film.iridescenceFactor,1)
+          assert.equal(film.iridescenceIor,filmIor)
+          assert.equal(film.iridescenceThicknessMinimum,400)
+          assert.equal(film.iridescenceThicknessMaximum,400)
+        }
         const p = m.pbrMetallicRoughness
         for (const value of [p.metallicFactor??1,p.roughnessFactor??1,...(p.baseColorFactor??[])]) {
           assert.ok(value>=0 && value<=1,path+' '+name)
@@ -98,7 +107,8 @@ test('each finish recipe matches the shipped materials and uses only embedded de
           if (!link) continue
           const uv = prim.attributes['TEXCOORD_'+(link.texCoord??0)]
           assert.equal(json.accessors[uv].count,json.accessors[prim.attributes.POSITION].count)
-          const image = json.images[json.textures[link.index].source]
+          const texture = json.textures[link.index]
+          const image = json.images[texture.source ?? texture.extensions?.EXT_texture_webp?.source]
           assert.ok(!image.uri && json.bufferViews[image.bufferView])
         }
       }
