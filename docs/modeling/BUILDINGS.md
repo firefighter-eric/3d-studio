@@ -368,7 +368,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 36 · [伊丽莎白塔](https://3d-studio-hazel.vercel.app/#models/elizabeth-tower)
 
-18 × 96.3 × 18 米 · 9,008,524 个三角面 · 17.21 MiB · [参数与参考](../../scripts/architecture/elizabeth-tower.json) · [可编辑建模脚本](../../scripts/architecture/elizabeth-tower.py)
+18 × 96.3 × 18 米 · 9,008,524 个三角面 · 27.81 MiB · [参数与参考](../../scripts/architecture/elizabeth-tower.json) · [可编辑建模脚本](../../scripts/architecture/elizabeth-tower.py) · [材质分配](../../scripts/surfaces/recipes/elizabeth-tower.json)
 
 街面至塔尖 96.3 米，钟塔主体以边长 12 米的方形放样。连同局部铺地宽、深各 18 米。四面钟盘中轴标高 55 米，盘径 7 米。时针、分针连尾部分别长 2.7 米和 4.2 米。机芯底架 4.7 × 1.4 米，钟摆全长 4.4 米。大本钟高 2.2 米、口径 2.7 米，四口报刻钟口径依次为 1.1、1.2、1.4、1.8 米。导出后用 15 张实景照片核对 580 个投影点，逐图平均偏差约为画宽的 0.28% 至 1.06%。其中 13 张外景允许镜头移轴，机械室和灯室采用网页机位。该结果仅衡量同图取点与拟合后的投影差，无法替代实测。
 
