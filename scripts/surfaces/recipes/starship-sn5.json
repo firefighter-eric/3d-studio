@@ -1,0 +1,25 @@
+{
+  "study": "SN5 的卷板筒身保留环带冷暖变化，焊接热痕略偏黄。单台猛禽喷管内壁、瓶架与支腿采用三种光泽。",
+  "files": ["starship-sn5"],
+  "groups": {
+    "brushed": ["titanium","steel","brushed-steel"],
+    "stainless": ["mill-steel","tinted-steel"],
+    "temper": ["bell-alloy","engine-alloy","scorched","heat"],
+    "milled": ["rim"],
+    "enamel": ["ivory"],
+    "weld": ["weld","weld-gold"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "composite": ["carbon-satin"],
+    "rubber": ["seal"]
+  },
+  "tune": {
+    "tinted-steel": {"pitch":1.602,"bump":0.663,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"bump":0.813,"rough":0.361,"gain":[1.095,1.014,0.899]},
+    "scorched": {"rough":0.52,"metal":0.702},
+    "carbon-satin": {"rough":0.364,"bump":0.631},
+    "bell-alloy": {"rough":0.36},
+    "mill-steel": {"pitch":1.602,"bump":0.663},
+    "weld": {"bump":0.813,"rough":0.417}
+  }
+}
