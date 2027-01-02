@@ -36,15 +36,54 @@ export function instanceEngines(root: THREE.Object3D) {
   return { update, dispose: () => batches.forEach(({mesh})=>mesh.dispose()) }
 }
 
-/** Batch the rigid copies after posing the satellite. Changing pose creates a fresh clone. */
+// A GLB can reference the same chassis, wheels and lights from separate
+// vehicle meshes. A newly projected UV accessor gives each a new geometry
+// UUID even when the chart is identical. Never edit the loader's geometry.
+function sameChart(a: THREE.BufferGeometry, b: THREE.BufferGeometry) {
+  if (a.index !== b.index || a.groups.length || b.groups.length ||
+      a.drawRange.start !== b.drawRange.start || a.drawRange.count !== b.drawRange.count) return false
+  const keys = Object.keys(a.attributes)
+  if (keys.length !== Object.keys(b.attributes).length ||
+      keys.some(k => k !== 'uv' && a.attributes[k] !== b.attributes[k])) return false
+  const x = a.attributes.uv, y = b.attributes.uv
+  if (!(x instanceof THREE.BufferAttribute && y instanceof THREE.BufferAttribute) ||
+      !(x.array instanceof Float32Array && y.array instanceof Float32Array) ||
+      x.itemSize !== 2 || y.itemSize !== 2 || x.count !== y.count ||
+      x.normalized !== y.normalized || x.gpuType !== y.gpuType) return false
+  for (let i = 0; i < x.array.length; i++) if (x.array[i] !== y.array[i]) return false
+  return true
+}
+
+function chartKeys() {
+  const keys = new Map<THREE.BufferGeometry, string>()
+  const charts = new Map<THREE.BufferGeometry['attributes'][string], THREE.BufferGeometry[]>()
+  return (geometry: THREE.BufferGeometry) => {
+    const key = keys.get(geometry)
+    if (key) return key
+    const position = geometry.attributes.position
+    const candidates = charts.get(position) ?? []
+    const match = candidates.find(other => sameChart(geometry, other))
+    if (!match) {
+      candidates.push(geometry)
+      charts.set(position, candidates)
+    }
+    const id = (match ?? geometry).uuid
+    keys.set(geometry, id)
+    return id
+  }
+}
+
+/** Batch rigid copies after posing. Changing pose creates a fresh clone. */
 export function instanceRigidParts(root: THREE.Object3D) {
   const groups = new Map<string, THREE.Mesh[]>()
+  const chartKey = chartKeys()
   root.updateWorldMatrix(true, true)
   root.traverseVisible(part => {
     if (!(part instanceof THREE.Mesh) || part instanceof THREE.InstancedMesh || part instanceof THREE.SkinnedMesh ||
         part.morphTargetInfluences || Array.isArray(part.material) || part.material.transparent ||
         part.matrixWorld.determinant() <= 0) return
-    const key = part.geometry.uuid + '/' + part.material.uuid
+    const id = part.material.userData.studioFinish ? chartKey(part.geometry) : part.geometry.uuid
+    const key = [id, part.material.uuid, part.castShadow, part.receiveShadow].join('/')
     const list = groups.get(key) ?? []
     list.push(part)
     groups.set(key, list)
