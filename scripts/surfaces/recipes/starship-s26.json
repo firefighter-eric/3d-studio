@@ -1,0 +1,37 @@
+{
+  "study": "无翼 S26 按试车前的霜带与无霜吊装状态分别检查。冷轧板、抛磨边、纵向管槽与焊线分开调节，霜层保持可独立隐藏，喷管保留热色。 霜层按沉积疏密调整冷暖、颗粒与粗糙度。",
+  "files": ["starship-s26"],
+  "groups": {
+    "temper": ["s26-heat","engine-alloy","bell-alloy","heat"],
+    "brushed": ["tt14-abraded","s26-seat","tt14-hem","s26-clean","titanium","s26-raceway","steel"],
+    "bronze": ["s26-bronze","brass"],
+    "weld": ["s26-weld","tt14-witness","s26-rollmark","s26-tack"],
+    "stainless": ["tt14-cold","tt14-inner","s26-cold-steel","tt14-finish","s26-rolled-steel","tt14-bright","s26-satin-steel","s26-warm","s26-haze"],
+    "composite": ["carbon-satin"],
+    "anodised": ["s26-graphite"],
+    "well": ["shadow"],
+    "paintedSteel": ["s26-white"],
+    "frost": ["s26-haze-ice","s26-frost"],
+    "milled": ["rim"]
+  },
+  "tune": {
+    "s26-heat": {"rough":0.467,"pitch":0.275,"bump":0.762},
+    "s26-bronze": {"rough":0.35,"pitch":0.243},
+    "s26-weld": {"rough":0.382,"pitch":0.283,"bump":0.805},
+    "s26-cold-steel": {"pitch":1.688,"bump":0.649,"rough":0.269,"gain":[0.972,1.042,1.131]},
+    "s26-rolled-steel": {"pitch":1.688,"bump":0.58,"rough":0.233},
+    "s26-satin-steel": {"pitch":1.72,"bump":0.649,"rough":0.304},
+    "s26-clean": {"rough":0.261,"metal":0.869,"bump":0.521},
+    "s26-rollmark": {"rough":0.386,"metal":0.8,"bump":0.514},
+    "s26-tack": {"rough":0.471,"pitch":0.144,"bump":0.935},
+    "s26-raceway": {"rough":0.249,"bump":0.501,"pitch":0.291},
+    "s26-warm": {"pitch":1.688,"bump":0.649,"rough":0.331,"gain":[1.092,1.031,0.966]},
+    "s26-haze-ice": {"rough":0.674,"metal":0.176,"coat":0.047,"pitch":1.781,"bump":0.793,"gain":[0.917,0.967,1.039],"radius":4.53},
+    "s26-frost": {"rough":0.815,"metal":0.012,"coat":0.019,"pitch":3.531,"bump":1.039,"gain":[1.051,1.073,1.088],"radius":4.53},
+    "s26-haze": {"pitch":1.688,"bump":0.649,"rough":0.317,"metal":0.815},
+    "tt14-cold": {"pitch":1.688,"bump":0.649},
+    "tt14-inner": {"pitch":1.688,"bump":0.649},
+    "tt14-finish": {"pitch":1.688,"bump":0.649},
+    "tt14-bright": {"pitch":1.688,"bump":0.649}
+  }
+}
