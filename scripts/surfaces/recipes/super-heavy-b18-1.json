@@ -1,0 +1,37 @@
+{
+  "study": "B18.1 的支臂与安装座分开校色。支臂表面保留深色氧化层，活塞和受力接触面反光更窄，蓝色条带与红色标记沿用原色。",
+  "files": ["super-heavy-b18-1"],
+  "groups": {
+    "iron": ["b18-pad","b18-oxide"],
+    "brushed": ["titanium","steel","b18-side","b18-doubler","b18-iris","tt14-hem"],
+    "milled": ["rim","b18-milled"],
+    "temper": ["engine-alloy"],
+    "paintedSteel": ["b18-strap"],
+    "stainless": ["b18-crown","tt14-finish","test-alloy","tt14-inner","tt14-bright","tt14-cold"],
+    "weld": ["test-weld","b18-hot","b18-weld","b18-stamp","tt14-witness"],
+    "well": ["b18-shadow"],
+    "sign": ["b18-safety"]
+  },
+  "tune": {
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "b18-weld": {"rough":0.417,"bump":0.844,"pitch":0.271},
+    "b18-crown": {"pitch":1.527,"bump":0.548,"rough":0.239},
+    "b18-milled": {"rough":0.283,"metal":0.835,"bump":0.491},
+    "b18-iris": {"rough":0.398,"metal":0.739},
+    "b18-oxide": {"rough":0.531,"metal":0.534,"pitch":0.21},
+    "b18-stamp": {"rough":0.463,"bump":0.669},
+    "b18-hot": {"rough":0.426,"bump":0.831,"metal":0.74,"gain":[1.057,0.983,0.901]},
+    "b18-pad": {"rough":0.424,"metal":0.624},
+    "b18-doubler": {"rough":0.43,"pitch":0.312,"metal":0.775},
+    "b18-side": {"rough":0.365,"metal":0.792},
+    "b18-strap": {"rough":0.394,"coat":0.173},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}
