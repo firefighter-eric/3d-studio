@@ -1,0 +1,26 @@
+{
+  "study": "S5 概念方案按三芯涂装区分侧芯连接框、蓝色罐壁与银灰整流罩。侧芯五喷口采用低光泽内衬和高亮唇口。",
+  "files": ["falcon-9-s5"],
+  "groups": {
+    "milled": ["rim","tarnished-silver"],
+    "rubber": ["seal"],
+    "brushed": ["aluminium","titanium","steel"],
+    "weld": ["seam"],
+    "enamel": ["ivory","cobalt","blue-collar","blue-rim","blue-panel"],
+    "composite": ["carbon-satin","carbon"],
+    "temper": ["engine-alloy","bell-steel","bell-alloy","heat"],
+    "bronze": ["brass","spun-copper","copper"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "titanium": {"metal":0.822,"rough":0.357},
+    "blue-collar": {"metal":0.178,"bump":0.472,"rough":0.375},
+    "rim": {"rough":0.207},
+    "heat": {"rough":0.517},
+    "ivory": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "cobalt": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-rim": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-panel": {"metal":0.178,"bump":0.472,"rough":0.328}
+  }
+}
