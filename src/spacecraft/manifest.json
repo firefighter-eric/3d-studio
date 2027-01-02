@@ -1092,7 +1092,7 @@
     "builder": "Blender MCP"
   },
   "starship-sn7-2": {
-    "bytes": 2589012,
+    "bytes": 4833428,
     "triangles": 695688,
     "meshes": 1195,
     "hullTiles": 0,
@@ -1102,7 +1102,7 @@
       9.39798442011132
     ],
     "units": "metres",
-    "sha256": "e78c533b80db0615cf88f8fb929b7650b2faefaa69728b335d0181db0aaa0436",
+    "sha256": "2191abf5062fd19f479a7a39d16b0a6fc9eb7bbccf9b3c63e9fdae7e5322c0d3",
     "builder": "Blender MCP"
   },
   "starship-test-tank-1": {

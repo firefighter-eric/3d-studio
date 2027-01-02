@@ -1,0 +1,31 @@
+{
+  "study": "SN7.2 薄壁试验件在亮面和缎面间微调板带反光。内部板材弱反射，检修口和吊装合缝保留较暗焊道与蓝色标记。",
+  "files": ["starship-sn7-2"],
+  "groups": {
+    "paintedSteel": ["rail","test-black","test-orange"],
+    "rubber": ["ladder-grip"],
+    "brushed": ["titanium","brushed-aluminium","steel","stand-edge"],
+    "weld": ["test-tack","test-weld","test-shade"],
+    "stainless": ["inside-stock","test-grey","thin-bright","thin-satin","test-rolled","test-alloy","thin-haze"],
+    "sign": ["witness-blue"],
+    "enamel": ["ivory"],
+    "temper": ["bell-alloy"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "stand-edge": {"rough":0.413},
+    "bell-alloy": {"rough":0.362},
+    "thin-bright": {"pitch":1.527,"bump":0.538,"rough":0.209},
+    "thin-satin": {"pitch":1.527,"bump":0.587,"rough":0.304},
+    "thin-haze": {"pitch":1.319,"bump":0.687,"rough":0.337},
+    "inside-stock": {"pitch":1.527,"bump":0.664,"rough":0.491,"metal":0.755},
+    "rail": {"rough":0.452,"coat":0.113},
+    "ladder-grip": {"rough":0.741,"pitch":0.098},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}
