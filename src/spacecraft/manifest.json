@@ -1596,7 +1596,7 @@
     "builder": "Blender MCP"
   },
   "starbase-crawler-crane": {
-    "bytes": 2147968,
+    "bytes": 4226148,
     "triangles": 515360,
     "meshes": 1214,
     "hullTiles": 0,
@@ -1606,7 +1606,7 @@
       61.35714077209002
     ],
     "units": "metres",
-    "sha256": "d2652a7031261265077af9e2f2644b0ba462ba7efd12e55b0948eb9bd46d49ce",
+    "sha256": "84ed1a3249975790176b961d62c7e756d8a42645f9aba3d7e84152c24f26c968",
     "builder": "Blender MCP"
   },
   "starbase-trench-1": {
