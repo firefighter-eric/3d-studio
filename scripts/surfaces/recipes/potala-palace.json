@@ -1,0 +1,30 @@
+{
+  "study": "布达拉宫的红白墙保留原有手工色图及法线层次。金顶与氧化铜、深色窗棂和毛织帷幔分开校色，弱化刷浆墙面的高光。",
+  "groups": {
+    "earth": ["bark","loess","willow","brushwood"],
+    "wood": ["cedar","sill","redwood","lattice","taiga","shutter"],
+    "leaf": ["foliage0","foliage1","foliage2","foliage3","foliage4","foliage5"],
+    "concrete": ["paving"],
+    "stone": ["step","scree","arga","rock1","rock0","rock2","rock3"],
+    "lawn": ["grass"],
+    "plaster": ["wash","new-wash","terra","saffron","wine","haematite"],
+    "well": ["black","shade"],
+    "linen": ["silk","wool","robe"],
+    "oiledWood": ["oiled"],
+    "bronze": ["bronze","brass-trim"],
+    "gilt": ["goldleaf","gilding"],
+    "lowE": ["glass-brown"],
+    "patina": ["aged-copper","verdigris"],
+    "lacquer": ["lapis"]
+  },
+  "tune": {
+    "glass-brown": {"gain":[1.027,0.987,0.96]},
+    "goldleaf": {"rough":0.229,"pitch":0.53},
+    "wash": {"rough":0.843,"normalGain":1.24,"gain":[1.051,1.005,0.973]},
+    "new-wash": {"rough":0.843,"normalGain":1.24,"gain":[1.051,1.005,0.973]},
+    "terra": {"rough":0.843,"normalGain":1.24,"gain":[1.051,1.005,0.973]},
+    "saffron": {"rough":0.843,"normalGain":1.24,"gain":[1.051,1.005,0.973]},
+    "wine": {"rough":0.843,"normalGain":1.24,"gain":[1.051,1.005,0.973]},
+    "haematite": {"rough":0.843,"normalGain":1.24,"gain":[1.051,1.005,0.973]}
+  }
+}
