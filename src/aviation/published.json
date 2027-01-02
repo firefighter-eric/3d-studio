@@ -445,8 +445,8 @@
     "triangles": 1628324,
     "instances": 87,
     "meshes": 80,
-    "bytes": 21905944,
-    "sha256": "d1f51bddf5605bf8d99ddd0e07f07e6f0bcf6db6e6695b497f03a199a762cbf2",
+    "bytes": 30629160,
+    "sha256": "9eabe5166c33c34c0530665caed80fab396d7fe365795768200189dcf77f1689",
     "motions": {
       "propeller": 1,
       "aileron": 2,
@@ -456,9 +456,26 @@
       "rudder": 1,
       "canopy": 1
     },
-    "sourceBytes": 38249692,
-    "sourceSHA256": "2a41b364b3c54a493635ccf34054d83124a7b90282e3b96629c75a0a33c8937c",
-    "previewSHA256": "a95f79c67d7520b1f6adf1925bffb8a91b52681fc9eda8e0c750d0201c590621"
+    "finishes": {
+      "materials": 71,
+      "mapped": 57,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 52602440,
+    "sourceSHA256": "7fcc1628ae2fe30c16d3ebe6e65ec370e94bba8035c32551d7a2a99e3858268c",
+    "previewSHA256": "54d60fadd7490046c2daa6a9b29ef1fe524afcba86ae1556235c11e36ae36755"
   },
   "shenyang-j-35a": {
     "size": [
