@@ -3200,3 +3200,42 @@ def surface_finish(root):
         values = me.color_attributes.new(name='Patina',type='BYTE_COLOR',domain='POINT')
         values.data.foreach_set('color',shades)
         me.update()
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Preserve the exposed-skin vertex weathering and the original metallic tyre pigment.
+    # The rear rings have a coarser oxide than the intake spike.
+    apply_finishes(root, [
+        layer("worn-skin skin", "satin", .397, .617, .419, pitch=2.31),
+        layer("worn-chine", "satin", .299, .722, .347, pitch=2.31),
+        layer("worn-ridge worn-hood", "satin", .455, .529, .366, pitch=1.93),
+        layer("worn-iron iron", "satin", .466, .584, .376),
+        layer("worn-panel panel", "satin", .271, .704, .436),
+        layer("worn-cover cover", "satin", .379, .657, .343),
+        layer("worn-band", "temper", .468, .609, .411, pitch=1.187),
+        layer("worn-spike", "satin", .51, .443, .298, pitch=1.326),
+        layer("nose nickel alu", "alloy", .895, .366, .387),
+        layer("steel graphite screw rub", "alloy", .797, .449, .411),
+        layer("worn-graphite worn-steel", "temper", .767, .55, .57, pitch=1.096),
+        layer("worn-nickel", "alloy", .862, .419, .484),
+        layer("worn-bronze bronze", "temper", .762, .592, .677),
+        layer("black joint seal", "trim", .033, .762),
+        layer("lead bay liner", "satin", .264, .73, .349),
+        layer("film", "trim", .157, .551),
+        layer("brass", "alloy", .762, .438, .418),
+        layer("glass", "glass", .349, .092, coat=(.726,.055)),
+        layer("lamp reflect", "glass", .411, .107, coat=(.669,.073)),
+        layer("silver", "rubber", .371, .701, .725, pitch=.271),
+        layer("heat-tread", "rubber", .23, .785, .85, pitch=.271),
+        layer("flat", "rubber", .017, .826, .636),
+        layer("tread", "rubber", .026, .77, .786, colour="323234"),
+        layer("chrome", "chrome", .961, .143),
+        layer("ivory", "paint", .124, .469, .291, coat=(.293,.217)),
+        layer("seat carmine", "weave", .026, .947, .684),
+        layer("web", "weave", .042, .871, .607, pitch=.045),
+        layer("dull dial", "trim", .115, .583),
+        layer("red faded", "satin", .097, .74, .29),
+    ])
