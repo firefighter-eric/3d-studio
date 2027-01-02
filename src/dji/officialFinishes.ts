@@ -38,6 +38,13 @@ const finishes: Partial<Record<DjiId, Finish>> = {
       'jinshu': { roughness: 0.25, metalness: 0.902, tint: [0.57, 0.592, 0.62] },
     },
   },
+  'dji-rs-4-mini': {
+    atlas: 'jishen', center: 0.49, body: 0.527, metal: 0.383, slope: 1.153,
+    normal: 1.214, tint: [0.988, 1.004, 1.025], specular: 1.21,
+    parts: {
+      '材质.002': { roughness: 0.393, metalness: 0.059 },
+    },
+  },
 }
 
 function grade(source: MeshStandardMaterial, finish: Finish) {
