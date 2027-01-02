@@ -1554,7 +1554,7 @@
     "builder": "Blender MCP"
   },
   "starbase-tank-farm": {
-    "bytes": 2095492,
+    "bytes": 4298124,
     "triangles": 1689516,
     "meshes": 2249,
     "hullTiles": 0,
@@ -1564,7 +1564,7 @@
       94.94800186157227
     ],
     "units": "metres",
-    "sha256": "0d258d56249b738f0891f3910c4d93a1c110874e2f0ee939dd65a66023d608d3",
+    "sha256": "56b8d44dac2cc5ba3ee01351365e4dba284f21b383dd287660a892dcfc3b9305",
     "builder": "Blender MCP"
   },
   "starbase-deluge-yard": {
