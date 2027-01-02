@@ -112,7 +112,8 @@ def apply(master, glb, plan, output):
     meshes = {obj.data:obj for obj in scene.objects if obj.type=="MESH"}
     if recipe.get("cylindricalPrints") or recipe.get("printProfiles"):
         shell_prints(meshes, recipe.get("cylindricalPrints", []), recipe.get("printProfiles", {}))
-    for mat in {m for mesh in meshes for m in mesh.materials if m}:
+    # Lettering often stays editable as text or curves until glTF export.
+    for mat in {slot.material for obj in scene.objects for slot in obj.material_slots if slot.material}:
         name = key(mat.name)
         record = authored.get(name)
         if not record:
@@ -130,6 +131,10 @@ def apply(master, glb, plan, output):
         props = record["pbrMetallicRoughness"]
         bs["Coat Weight"].default_value = coat.get("clearcoatFactor",0)
         bs["Coat Roughness"].default_value = coat.get("clearcoatRoughnessFactor",0)
+        film = record.get("extensions",{}).get("KHR_materials_iridescence")
+        if film:
+            bs["Thin Film IOR"].default_value = film["iridescenceIor"]
+            bs["Thin Film Thickness"].default_value = film["iridescenceThicknessMaximum"]
         bs["Metallic"].default_value = props.get("metallicFactor",1)
         bs["Roughness"].default_value = props.get("roughnessFactor",1)
         if "baseColorFactor" in props:
@@ -165,7 +170,7 @@ def apply(master, glb, plan, output):
                 images[label] = img
             details[channel] = images[label]
         uv = None
-        if "normal" in details:
+        if "normal" in details or record["extras"].get("studioProjected"):
             repeats[mat] = params["pitch"]*recipe.get("scale",1)
             uv = nt.nodes.new("ShaderNodeUVMap")
             uv.uv_map = UV

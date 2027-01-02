@@ -497,6 +497,7 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
       assert.equal(triangles, info.triangles)
       assert.ok(triangles > 15000 && document.getRoot().listMaterials().length >= 2)
       assert.ok(document.getRoot().listTextures().length >= 1)
+      assert.equal(document.getRoot().listTextures().length, info.textures)
       assert.equal(document.getRoot().listNodes().find(node => node.getName() === product.id)!.getExtras().engineeringAccuracy, false)
       const study = djiReference(product.slug)
       if (study) {
@@ -528,7 +529,15 @@ test('every shipped DJI variant decodes, is self-contained, and agrees with its 
         assert.equal(draws.length, info.meshes)
         assert.ok(draws.some(p => p.getMaterial()?.getNormalTexture()), product.name + ' lost its surface finish')
         for (const primitive of draws) {
-          if (!primitive.getMaterial()?.getNormalTexture()) continue
+          const finish = primitive.getMaterial()!
+          if (finish.getMetallicRoughnessTexture()) {
+            assert.equal(primitive.getAttribute('TEXCOORD_0')?.getCount(), primitive.getAttribute('POSITION')?.getCount())
+          }
+          if (finish.getExtras().studioProjected) {
+            assert.ok(finish.getMetallicRoughnessTexture())
+            assert.equal(finish.getNormalTexture(), null)
+          }
+          if (!finish.getNormalTexture()) continue
           assert.equal(primitive.getAttribute('TANGENT')?.getCount(), primitive.getAttribute('POSITION')?.getCount())
         }
       }

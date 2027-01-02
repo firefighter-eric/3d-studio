@@ -43,6 +43,19 @@ function response(material, surface, json) {
     json.extensionsUsed ??= []
     if (!json.extensionsUsed.includes(coat)) json.extensionsUsed.push(coat)
   }
+  // Uniform optical coating on selected lens elements. No reflection or
+  // lighting is baked into the original pupil or image textures.
+  if (surface.filmIor != null) {
+    assert.ok(surface.finish === 'optic' && surface.filmIor >= 1 && surface.filmIor <= 2)
+    const film = 'KHR_materials_iridescence'
+    material.extensions ??= {}
+    material.extensions[film] = {
+      iridescenceFactor:1, iridescenceIor:surface.filmIor,
+      iridescenceThicknessMinimum:400, iridescenceThicknessMaximum:400,
+    }
+    json.extensionsUsed ??= []
+    if (!json.extensionsUsed.includes(film)) json.extensionsUsed.push(film)
+  }
   if (material.normalTexture) {
     const normal = material.normalTexture
     normal.scale = +((normal.scale ?? 1) * (surface.normalGain ?? 1.16)).toFixed(6)
@@ -191,7 +204,13 @@ export async function finishGlb(bytes, recipe) {
     pbr.metallicRoughnessTexture = embed(pattern,'mr',png.mr)
     pbr.roughnessFactor = unit(pbr.roughnessFactor/roughness)
     if (!material.normalTexture && !oldUV.length) {
-      material.normalTexture = { ...embed(pattern,'normal',png.normal), scale:bump }
+      // A new tangent basis on the archived Draco payload could require a
+      // vertex split. Keep these projections for roughness and colour only.
+      if (parts.some(({prim}) => prim.extensions?.KHR_draco_mesh_compression)) {
+        material.extras.studioProjected = true
+      } else {
+        material.normalTexture = { ...embed(pattern,'normal',png.normal), scale:bump }
+      }
     }
     if (png.tint && !pbr.baseColorTexture && !oldUV.length && !material.emissiveTexture) {
       pbr.baseColorTexture = embed(pattern,'tint',png.tint)
