@@ -1,0 +1,33 @@
+{
+  "study": "按埃菲尔铁塔的三段棕色油漆区分大梁、角铁、铆钉和支座，保留电梯红色和透明观景地板。底部石座与铁件分别风化。",
+  "groups": {
+    "limestone": ["dressed","block"],
+    "paintedSteel": ["brackets","brun0","angles","ombre","brun2","brun1"],
+    "wood": ["oak"],
+    "lacquer": ["wine","rouge","jaune","vermillon"],
+    "anodised": ["hot-rivet","anodised"],
+    "ceramicFrit": ["ceramic-white"],
+    "iron": ["seam","cable","walk-plate"],
+    "enamel": ["enamel"],
+    "zinc": ["zinc"],
+    "emitter": ["beacon","led"],
+    "lowE": ["bleu","warm-glass","vision","spandrel"],
+    "floatGlass": ["hall-glass","parapet","walkable","kiosk","fenetre"],
+    "well": ["reveal"],
+    "chrome": ["chrome"],
+    "bronze": ["brass-trim","nosings"],
+    "gilt": ["gilding"],
+    "concrete": ["walk"],
+    "rubber": ["gasket"]
+  },
+  "smooth": ["hot-rivet","gilding","cable","brackets"],
+  "tune": {
+    "hot-rivet": {"metal":0.508,"rough":0.372,"coat":0.172,"gain":[1.058,1.004,0.946]},
+    "brackets": {"metal":0.29,"rough":0.449,"pattern":"cast","pitch":0.78,"bump":0.98,"gain":[1.062,0.995,0.914],"coat":0.146},
+    "brun0": {"metal":0.29,"rough":0.449,"pattern":"cast","pitch":0.78,"bump":0.98,"gain":[1.062,0.995,0.914],"coat":0.146},
+    "angles": {"metal":0.29,"rough":0.449,"pattern":"cast","pitch":0.78,"bump":0.98,"gain":[1.062,0.995,0.914],"coat":0.146},
+    "ombre": {"metal":0.29,"rough":0.449,"pattern":"cast","pitch":0.78,"bump":0.98,"gain":[1.062,0.995,0.914],"coat":0.146},
+    "brun2": {"metal":0.29,"rough":0.449,"pattern":"cast","pitch":0.78,"bump":0.98,"gain":[1.062,0.995,0.914],"coat":0.146},
+    "brun1": {"metal":0.29,"rough":0.449,"pattern":"cast","pitch":0.78,"bump":0.98,"gain":[1.062,0.995,0.914],"coat":0.146}
+  }
+}
