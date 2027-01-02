@@ -1,0 +1,29 @@
+{
+  "study": "SN6 重点区分蓝色定位胶带、浅灰配重块与筒身钢带。支腿和气瓶采用较低光泽，舱盖焊道做淡金热变色。",
+  "files": ["starship-sn6"],
+  "groups": {
+    "brushed": ["titanium","steel","brushed-steel"],
+    "stainless": ["mill-steel","sheen-steel","tinted-steel"],
+    "temper": ["bell-alloy","engine-alloy","scorched","heat"],
+    "milled": ["rim"],
+    "weld": ["weld","weld-gold"],
+    "concrete": ["pale-block"],
+    "sign": ["blue-tape","navy"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "composite": ["carbon-satin"],
+    "enamel": ["ivory"],
+    "rubber": ["seal"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.602,"bump":0.647,"rough":0.228},
+    "tinted-steel": {"pitch":1.602,"bump":0.663,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"bump":0.813,"rough":0.361,"gain":[1.095,1.014,0.899]},
+    "scorched": {"rough":0.52,"metal":0.702},
+    "blue-tape": {"rough":0.53,"coat":0.041},
+    "pale-block": {"pitch":0.58,"bump":0.64},
+    "brushed-steel": {"rough":0.381},
+    "mill-steel": {"pitch":1.602,"bump":0.663},
+    "weld": {"bump":0.813,"rough":0.417}
+  }
+}
