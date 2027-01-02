@@ -489,9 +489,9 @@
     "triangles": 12922415,
     "instances": 3184,
     "meshes": 236,
-    "bytes": 33284428,
-    "sha256": "9c9944b764b22f29bc151286379e56042ee8affe52053957e94cf207bd967306",
-    "previewSHA256": "fa5a9a41de89278024c79ce718240f1512ede7ed9b19020c7ed589e8866d41e1"
+    "bytes": 40699564,
+    "sha256": "6a63836409b473f6c121c7a9684d8dbeb9d19780f7569b76a8e8a9167f28bd71",
+    "previewSHA256": "d147621a155e9a99d78b825ada2ca2786adbc75ab15610af909f79c61e6c330a"
   },
   "fallingwater": {
     "size": [
