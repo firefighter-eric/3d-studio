@@ -268,8 +268,8 @@
     "triangles": 2803640,
     "instances": 136,
     "meshes": 96,
-    "bytes": 24443068,
-    "sha256": "50582c7443ef0e1362d35c7064a8e511303ba701a28640ba34551abe85e3e9d3",
+    "bytes": 34808444,
+    "sha256": "f5b6a0e3131b7bc522ba0454f940a0ac1a455a591e4323948b3d4dbc328ac1c0",
     "motions": {
       "flap": 20,
       "elevator": 4,
@@ -278,9 +278,26 @@
       "rudder": 2,
       "brake": 12
     },
-    "sourceBytes": 40656996,
-    "sourceSHA256": "266fba3a3638265ad975d25055f992e9718087c25b0af195c760f9400046bca0",
-    "previewSHA256": "05a56d0dceb504c8d3d3835ad9a9f95279270f2423c847068d908f0af14e5a17"
+    "finishes": {
+      "materials": 38,
+      "mapped": 27,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 58524692,
+    "sourceSHA256": "66b98001d538244e59dd823c57a7e22615acdc542ea545d54a43df492d3a547f",
+    "previewSHA256": "2a3d89e0c87af653e3c40253e8a637ef242b8f0b13f889225b66abdc292eefd1"
   },
   "airbus-a350-1000": {
     "size": [

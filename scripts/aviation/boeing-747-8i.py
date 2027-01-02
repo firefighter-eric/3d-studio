@@ -3836,3 +3836,42 @@ def nose_doors(root):
         for face in inscription("YA",.436,.312,.0,.274):
             patch(g,"B",[nose_lid(s,s*u,.5-v/.557,.0012) for u,v in face])
     finish(root,"ya_registration_doors",g)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Preserve the navy crane artwork. Keep the upper wing more diffuse than the glossy hull.
+    # Separate etched inlet panels, composite blades, titanium strips and hot chevrons.
+    apply_finishes(root, [
+        layer("W", "paint", .037, .317, .284, coat=(.584,.139), pitch=3.486),
+        layer("B N b", "paint", .096, .304, .247, coat=(.592,.135), pitch=2.856),
+        layer("P", "paint", .102, .455, .291, coat=(.337,.188), pitch=3.413),
+        layer("F", "paint", .062, .351, .301, coat=(.486,.158)),
+        layer("A", "satin", .09, .767, .43, pitch=.754),
+        layer("V", "glass", .432, .08, coat=(.725,.051)),
+        layer("C", "glass", .563, .118, coat=(.66,.069), colour="373a3d"),
+        layer("c", "glass", .359, .133, coat=(.571,.084)),
+        layer("d", "glass", .404, .119, coat=(.619,.081)),
+        layer("w", "glass", .321, .097, coat=(.651,.056)),
+        layer("v X", "trim", .06, .634),
+        layer("D K", "trim", .021, .792),
+        layer("I L u", "alloy", .863, .409, .437, pitch=1.07),
+        layer("T", "alloy", .796, .501, .465),
+        layer("S E", "temper", .754, .527, .463, pitch=1.13),
+        layer("M", "chrome", .956, .147),
+        layer("n", "alloy", .933, .309, .374, pitch=.925),
+        layer("l", "liner", .292, .695, .715, pitch=.15),
+        layer("t", "weave", .278, .507, .203, pitch=.093),
+        layer("i", "alloy", .912, .334, .323, pitch=.473),
+        layer("s", "paint", .128, .382, .218, coat=(.387,.178), pitch=.783),
+        layer("q", "alloy", .878, .407, .447),
+        layer("m e", "temper", .77, .529, .584, pitch=1.243),
+        layer("p o", "temper", .741, .476, .513, pitch=.917),
+        layer("G", "satin", .231, .675, .313),
+        layer("k", "paint", .173, .47, .347, coat=(.245,.206)),
+        layer("H", "chrome", .979, .121),
+        layer("R", "rubber", .017, .804, .658, colour="282a2d"),
+        layer("Q", "rubber", .008, .864, .819, colour="373739"),
+    ])
