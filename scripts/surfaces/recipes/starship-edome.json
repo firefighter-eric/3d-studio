@@ -1,0 +1,39 @@
+{
+  "study": "首件拉伸封头保留冲压后的偏白缎光与瓜瓣接缝。竖筋两面用不同粗糙度，钢架局部裸露的底漆与褐色氧化层降低镜面亮度。",
+  "files": ["starship-edome"],
+  "groups": {
+    "stainless": ["test-grey","test-alloy","stretch-silver","test-rolled","stretch-pearl"],
+    "weld": ["test-weld","stretch-join","stretch-bead","seam","test-tack"],
+    "brushed": ["stand-edge","steel","titanium","rib-side","rib-front"],
+    "temper": ["engine-alloy","bell-alloy"],
+    "sign": ["navy"],
+    "enamel": ["ceramic-white","ivory"],
+    "paintedSteel": ["test-blue","stand-coat","test-black","stand-primer"],
+    "well": ["shadow"],
+    "iron": ["stand-scale","stand-oxide","stand-worn"],
+    "milled": ["rim"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "stand-edge": {"rough":0.413},
+    "bell-alloy": {"rough":0.362},
+    "engine-alloy": {"rough":0.43},
+    "rib-front": {"rough":0.289,"bump":0.566},
+    "rib-side": {"rough":0.372},
+    "stretch-silver": {"pitch":1.527,"bump":0.526,"rough":0.377,"metal":0.785},
+    "stretch-pearl": {"pitch":1.527,"bump":0.514,"rough":0.404,"metal":0.753},
+    "stretch-join": {"rough":0.43,"bump":0.831,"pitch":0.319,"gain":[1.098,0.997,0.885]},
+    "stretch-bead": {"rough":0.381,"bump":0.831,"pitch":0.193},
+    "stand-scale": {"metal":0.51,"rough":0.533,"pitch":0.183},
+    "stand-oxide": {"metal":0.315,"rough":0.643,"pitch":0.207},
+    "stand-primer": {"rough":0.553,"coat":0.057,"metal":0.229},
+    "stand-worn": {"rough":0.547,"metal":0.449},
+    "stand-coat": {"rough":0.453,"metal":0.464,"coat":0.125},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664},
+    "seam": {"rough":0.415,"bump":0.831}
+  }
+}
