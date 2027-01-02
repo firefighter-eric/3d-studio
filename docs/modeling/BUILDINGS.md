@@ -258,7 +258,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 25 · [国家大剧院](https://3d-studio-hazel.vercel.app/#models/national-centre-performing-arts)
 
-250.7599 × 54.08 × 290.12 米 · 7,395,080 个三角面 · 13.28 MiB · [参数与参考](../../scripts/architecture/national-centre-performing-arts.json) · [可编辑建模脚本](../../scripts/architecture/national-centre-performing-arts.py)
+250.7599 × 54.08 × 290.12 米 · 7,395,080 个三角面 · 29.14 MiB · [参数与参考](../../scripts/architecture/national-centre-performing-arts.json) · [可编辑建模脚本](../../scripts/architecture/national-centre-performing-arts.py) · [材质分配](../../scripts/surfaces/recipes/national-centre-performing-arts.json)
 
 以人工湖水面为零标高，半椭球壳体长轴 212.2 米、短轴 143.64 米，地上高 46.68 米。按剧院公布的 18,398 块钛板和 1,226 块玻璃排布，钢架共 148 榀。北水下长廊长约 80 米、宽约 24 米。模型包含湖岸与北门局部，水面以下仅截取 7.4 米。压缩文件中的椭圆基环校验两条轴线，廊道地坪校验南北两段长度。单模型页根据两块原始水面网格渲染实时倒影，钢架机位可单独查看梁肋。
 
