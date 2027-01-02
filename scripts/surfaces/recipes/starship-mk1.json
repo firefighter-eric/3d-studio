@@ -1,0 +1,21 @@
+{
+  "study": "星舰 Mk1 按早期原型的环形薄板与可见接缝调校。外表面采用分区轧纹与轻微暖色热痕，内壁、喷口和翼根各有不同反射。",
+  "files": ["starship-mk1"],
+  "groups": {
+    "stainless": ["mill-steel","tinted-steel","sheen-steel"],
+    "weld": ["weld","weld-gold"],
+    "temper": ["engine-alloy","scorched","bell-alloy","heat"],
+    "brushed": ["steel","titanium","brushed-steel"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.698,"bump":0.647,"rough":0.228},
+    "tinted-steel": {"pitch":1.698,"bump":0.736,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"bump":0.861,"rough":0.361,"gain":[1.095,1.014,0.899]},
+    "scorched": {"rough":0.52,"metal":0.702},
+    "mill-steel": {"pitch":1.698,"bump":0.736},
+    "weld": {"bump":0.861,"rough":0.413}
+  }
+}
