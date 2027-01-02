@@ -1,0 +1,41 @@
+{
+  "study": "全尺寸 V2 概念在收纳构型下细化纵梁、金属盖板和暗色包边，展开后可见冷蓝光伏玻璃与压条。保留红色绝缘靴和蓝色线束。",
+  "files": ["starlink-v2"],
+  "groups": {
+    "brushed": ["wide-edge","titanium","silver-fibre","steel","contact","brushed-aluminium","aluminium-face"],
+    "rubber": ["black-grip","boot","sleeve"],
+    "anodised": ["rail-centre","deck-panel","oxidised-metal","utility-cover","magnesium","large-back"],
+    "milled": ["bright-metal","silvery-disc"],
+    "lowE": ["thermal-skin"],
+    "composite": ["wide-carbon","wing-web"],
+    "thermal": ["tether","thermal-tape"],
+    "pvGlass": ["cell-glass","cell-indigo","wide-crystal","cell-cobalt"]
+  },
+  "tune": {
+    "cell-cobalt": {"pitch":0.255,"bump":0.273,"rough":0.248,"metal":0.331},
+    "cell-glass": {"pitch":0.255,"bump":0.273,"rough":0.162,"metal":0.399},
+    "cell-indigo": {"pitch":0.255,"bump":0.273,"rough":0.215},
+    "magnesium": {"pitch":0.198,"bump":0.562,"rough":0.391,"metal":0.724,"coat":0.123},
+    "contact": {"bump":0.381,"pitch":0.09,"rough":0.317},
+    "thermal-tape": {"pitch":0.156,"bump":0.763,"rough":0.395,"metal":0.479},
+    "thermal-skin": {"bump":0.305,"pitch":0.617,"rough":0.249,"metal":0.572,"gain":[1.032,1.021,0.965]},
+    "black-grip": {"rough":0.533,"metal":0.148},
+    "bright-metal": {"rough":0.195},
+    "wide-crystal": {"pitch":0.255,"bump":0.273,"rough":0.217},
+    "silver-fibre": {"bump":0.493,"pitch":0.18,"rough":0.247,"metal":0.746},
+    "tether": {"pitch":0.156,"bump":0.763,"rough":0.483,"metal":0.153},
+    "boot": {"rough":0.417,"metal":0.175},
+    "wide-edge": {"bump":0.644,"pitch":0.211},
+    "titanium": {"bump":0.644,"pitch":0.211},
+    "rail-centre": {"pitch":0.198,"bump":0.562},
+    "deck-panel": {"pitch":0.198,"bump":0.562},
+    "oxidised-metal": {"pitch":0.198,"bump":0.562},
+    "utility-cover": {"pitch":0.198,"bump":0.562},
+    "wide-carbon": {"pitch":0.123,"bump":0.714},
+    "steel": {"bump":0.644,"pitch":0.211},
+    "brushed-aluminium": {"bump":0.644,"pitch":0.211},
+    "wing-web": {"pitch":0.123,"bump":0.714},
+    "large-back": {"pitch":0.198,"bump":0.562},
+    "aluminium-face": {"bump":0.644,"pitch":0.211}
+  }
+}
