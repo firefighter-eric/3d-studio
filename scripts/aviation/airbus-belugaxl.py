@@ -4234,3 +4234,36 @@ def lower_hold(root):
 def fuselage_access(root):
     dorsal_antennas(root)
     lower_hold(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Keep the eyes and smile under clear paint, separate from the low cockpit glazing.
+    # Use satin primer for the raised door structure and bright rails on the cargo deck.
+    apply_finishes(root, [
+        layer("W", "paint", .047, .31, .301, coat=(.582,.131), pitch=3.997),
+        layer("F P", "paint", .076, .369, .298, coat=(.465,.158), pitch=2.737),
+        layer("U B N j p o d1 d2 d3 d4", "paint", .106, .295, .264, coat=(.578,.131), pitch=3.143),
+        layer("m y f", "paint", .079, .306, .249, coat=(.518,.137), pitch=2.376),
+        layer("V", "glass", .43, .087, coat=(.672,.052)),
+        layer("C v", "glass", .399, .115, coat=(.608,.068)),
+        layer("w", "glass", .283, .099, coat=(.642,.053)),
+        layer("Z X a2 a4", "paint", .109, .595, .343, coat=(.191,.249)),
+        layer("a1", "alloy", .464, .677, .39, pitch=1.611),
+        layer("a3 L", "alloy", .82, .468, .379, pitch=.98),
+        layer("a5 K D I", "trim", .048, .733),
+        layer("a6", "alloy", .617, .622, .538),
+        layer("a7", "satin", .07, .936, .599, pitch=.531),
+        layer("k O Y", "paint", .138, .469, .354, coat=(.265,.214)),
+        layer("M n", "alloy", .92, .324, .377, pitch=.936),
+        layer("T t", "alloy", .781, .45, .364, pitch=.61),
+        layer("i u", "alloy", .879, .389, .352),
+        layer("G", "satin", .263, .672, .316),
+        layer("E q", "temper", .771, .541, .56, pitch=1.241),
+        layer("S e", "temper", .839, .494, .607, pitch=.93),
+        layer("H", "chrome", .968, .124),
+        layer("R", "rubber", .013, .833, .648, colour="28292b"),
+        layer("Q", "rubber", .011, .854, .799, colour="36383a"),
+    ])

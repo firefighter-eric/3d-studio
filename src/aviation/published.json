@@ -655,16 +655,31 @@
     "triangles": 2322805,
     "instances": 104,
     "meshes": 90,
-    "bytes": 25774600,
-    "sha256": "459569a2a3aa3701c17c32bdaca64572a5e844db54f75031796f2323054ef57b",
+    "bytes": 36041388,
+    "sha256": "7119a2d0092c71bc0defcd53d5288bb2eb3993b860cdc15772fa27ed67231583",
     "motions": {
       "lift": 6,
       "hatch": 9,
       "fan": 2
     },
-    "sourceBytes": 44134104,
-    "sourceSHA256": "26907d111ef7f7a10fd1eb65acd6758544a558a08d301b874db2d8cbffc50485",
-    "previewSHA256": "7c3e15afa9c396a80edccdd6e1d8bf1068a7a974be47671093f53a6790de84f1"
+    "finishes": {
+      "materials": 50,
+      "mapped": 41,
+      "images": 12,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim"
+      ]
+    },
+    "sourceBytes": 61853804,
+    "sourceSHA256": "86dbcf28aec016c315541ed9852eb6ed605727818c5525fe7e6b5a783a50ec19",
+    "previewSHA256": "6796bb2de2b780f82cd3907043303f02aa493297df5594f445a5ac3d5b126b26"
   },
   "bell-boeing-v-22": {
     "size": [
