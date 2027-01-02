@@ -1414,7 +1414,7 @@
     "builder": "Blender MCP"
   },
   "super-heavy-landing-tank": {
-    "bytes": 4423664,
+    "bytes": 7980840,
     "triangles": 508903,
     "meshes": 381,
     "hullTiles": 0,
@@ -1424,7 +1424,7 @@
       17.220015658585506
     ],
     "units": "metres",
-    "sha256": "6790c5df909ffa4eb81657a78d9c71ec6a1db6227f2d57ed4eeb58340237ad8a",
+    "sha256": "000c50aa4f899577317d9c24270611565da9e58b11463a65088d0d249ec6487b",
     "builder": "Blender MCP"
   },
   "starship-s26": {
