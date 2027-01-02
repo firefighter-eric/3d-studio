@@ -140,7 +140,7 @@
     "builder": "Blender MCP"
   },
   "falcon-9-2005-wide": {
-    "bytes": 3033688,
+    "bytes": 5833464,
     "triangles": 532388,
     "meshes": 253,
     "hullTiles": 0,
@@ -150,7 +150,7 @@
       5.258469104766846
     ],
     "units": "metres",
-    "sha256": "5054380561bf666ffe20c599ef0e326cbbf29173eb9c56ebd92f53e3fa5a9b2c",
+    "sha256": "801f7833feaea4de8b45a747247753c308e41e514e35ef85845a87d3e65a4c21",
     "builder": "Blender MCP"
   },
   "falcon-9-s5": {
