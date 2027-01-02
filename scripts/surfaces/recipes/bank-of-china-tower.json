@@ -1,0 +1,38 @@
+{
+  "study": "中银大厦的三角镜面玻璃保留各组色差，银色斜撑与反射带分开处理。下沉广场的花岗岩、湿石、流水与水沫分别调光。",
+  "groups": {
+    "brushed": ["silver-edge","reflector","silver","batten","titanium","steel"],
+    "anodised": ["reglet","graphite","intake","louvre"],
+    "zinc": ["zinc"],
+    "bronze": ["bronze","brass","dark-script"],
+    "chrome": ["chrome"],
+    "rubber": ["silicone","gasket","sealant"],
+    "lowE": ["mirror0","mirror5","mirror4","mirror3","mirror2","mirror1","lobby","amber"],
+    "granite": ["mica","granite","porphyry","quartz","block3","block4","block0","block1","block2","pale-granite"],
+    "lawn": ["turf","olive"],
+    "pavement": ["tarmac"],
+    "marble": ["marble","wet"],
+    "earth": ["bark"],
+    "wood": ["cedar"],
+    "leaf": ["foliage1","foliage2","foliage3","foliage4","foliage0","foliage5"],
+    "emitter": ["lamp","opal","led"],
+    "enamel": ["red","vermilion"],
+    "patina": ["oxide"],
+    "concrete": ["mortar"],
+    "lake": ["stream","foam","bubbles"],
+    "stone": ["schist"]
+  },
+  "smooth": ["bubbles","foam"],
+  "tune": {
+    "foam": {"bump":0.26,"rough":0.279,"coat":0.208},
+    "bubbles": {"bump":0.31},
+    "amber": {"metal":0.638,"rough":0.118,"coat":0.426,"gain":[1.031,0.984,0.941]},
+    "mirror0": {"metal":0.638,"rough":0.118,"coat":0.426},
+    "mirror5": {"metal":0.638,"rough":0.118,"coat":0.426},
+    "mirror4": {"metal":0.638,"rough":0.118,"coat":0.426},
+    "mirror3": {"metal":0.638,"rough":0.118,"coat":0.426},
+    "mirror2": {"metal":0.638,"rough":0.118,"coat":0.426},
+    "mirror1": {"metal":0.638,"rough":0.118,"coat":0.426},
+    "lobby": {"metal":0.638,"rough":0.118,"coat":0.426}
+  }
+}
