@@ -658,7 +658,7 @@
     "builder": "Blender MCP"
   },
   "dragon-polaris": {
-    "bytes": 5824248,
+    "bytes": 10017876,
     "triangles": 459511,
     "meshes": 235,
     "hullTiles": 0,
@@ -668,7 +668,7 @@
       4.940000057220459
     ],
     "units": "metres",
-    "sha256": "60ad16e8c863027c6f8dbf2bc79146901b7a20eb8f0b2c9c04aafec9cd5892d5",
+    "sha256": "90fa10c68e1194ab6b706c831f80cd345e0a978503a300ec5980e21f30cbebb1",
     "builder": "Blender MCP"
   },
   "dragon-usdv": {
