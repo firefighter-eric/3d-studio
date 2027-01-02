@@ -116,6 +116,32 @@ def radial_tint(meshes, mat, shader, stops):
     nt.links.new(mix.outputs[0], shader.inputs["Base Color"])
 
 
+def arm_print(meshes, mat, frame):
+    """Project the occluded letter strokes on the corresponding arm only."""
+    frame = np.array(frame).reshape(4, 4).T
+    found = 0
+    for mesh, obj in meshes.items():
+        if mat not in list(mesh.materials):
+            continue
+        # Map the Blender master to the pre-centring glTF coordinates in mm.
+        points = np.array([(obj.matrix_world @ v.co)[:] for v in mesh.vertices])
+        gltf = points[:, [0, 2, 1]] * [1000, 1000, -1000]
+        x, y, z = (gltf @ frame[:3, :3].T + frame[:3, 3]).T
+        if np.any((x >= -35) & (x <= 0) & (np.abs(y) < 4) & (np.abs(z) < 1.5)):
+            found += 1
+            u = np.where(np.abs(z)>4, .025, np.clip(.5+(x+20)/32, .02, .98))
+            v = np.where(np.abs(z)>1.5, np.where(y<0, .975, .025), np.clip(.5-y/16, .02, .98))
+        else:
+            u = v = np.full(len(x), .025)
+        layer = mesh.uv_layers.new(name="Arm print", do_init=False)
+        corners = np.empty(len(mesh.loops), np.int32)
+        mesh.loops.foreach_get("vertex_index", corners)
+        layer.data.foreach_set("uv", np.column_stack((u, 1-v))[corners].astype(np.float32).ravel())
+        mesh.update()
+    if found != 1:
+        raise ValueError(f"Expected one registered arm, found {found}")
+
+
 def apply(master, glb, plan, output):
     if output.resolve() == master.resolve() or output.exists():
         raise ValueError("Use a new path for the surface edition")
@@ -209,7 +235,14 @@ def apply(master, glb, plan, output):
             tex = nt.nodes.new("ShaderNodeTexImage")
             tex.image = image
             tex.location = (p.location.x-836,y)
-            if uv:
+            if channel == "tint" and links[channel].get("texCoord") == 1:
+                source = doc["textures"][links[channel]["index"]]["source"]
+                arm_print(meshes, mat, doc["images"][source]["extras"]["armPrint"])
+                print_uv = nt.nodes.new("ShaderNodeUVMap")
+                print_uv.uv_map = "Arm print"
+                print_uv.location = (p.location.x-1040, y+160)
+                nt.links.new(print_uv.outputs[0], tex.inputs["Vector"])
+            elif uv:
                 nt.links.new(uv.outputs[0],tex.inputs["Vector"])
             color = tex.outputs["Color"]
             if channel=="normal":
