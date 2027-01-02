@@ -112,9 +112,9 @@
     "triangles": 10112149,
     "instances": 182,
     "meshes": 76,
-    "bytes": 15126252,
-    "sha256": "47db6d3f46478662dfc84adfc58386f671ef21860580c8213fe1445651851b84",
-    "previewSHA256": "d20ac9c3028e503debceb3ba78ebc0f6f366d4f32887e6cb61870b36dd33e996"
+    "bytes": 33090204,
+    "sha256": "ace4059ff8a88bfcb79554f9a2482d22c14cbdb471d1703bd863fc2cdcc15757",
+    "previewSHA256": "876179085e13e300b3efe2339bbf8b2f218ac6dc67fb5e0f21aefdff0f6f45d0"
   },
   "daxing-airport": {
     "size": [
