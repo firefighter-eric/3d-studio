@@ -478,16 +478,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/osmo-mobile-8p-default.glb",
-        "bytes": 1359940,
+        "bytes": 2137644,
         "triangles": 259226,
         "meshes": 21,
-        "textures": 4,
+        "textures": 9,
         "dimensions": [
           0.16159626841545105,
           0.3079255521297455,
           0.09876485541462898
         ],
-        "sha256": "ccdf1e450c36ee7df0a214420791b25c9101108661fc71d4cccd5e4ded38a217"
+        "sha256": "6c8ef28d227b8573a9c716d9478e124111e0e88371cd692e11688be49ba4db17"
       }
     }
   },
