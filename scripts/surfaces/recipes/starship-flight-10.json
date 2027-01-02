@@ -1,0 +1,38 @@
+{
+  "study": "S37 载荷释放构型使银灰色模拟载荷与钢制舱口有所区分。开门后可见喷丸槽壁和压边，保留外侧深色瓦与浅色纤维垫层。",
+  "files": ["starship-flight-10"],
+  "groups": {
+    "brushed": ["steel","titanium","brushed-aluminium","spring-steel","satin-channel","aluminium-face"],
+    "weld": ["weld","seam"],
+    "stainless": ["steel-B","steel-C","steel-A"],
+    "composite": ["carbon"],
+    "temper": ["engine-alloy","heat","bell-alloy"],
+    "rubber": ["seal"],
+    "tile": ["tile-1","tile-underlay","tile-2","tile-3","tile-0","ceramic-black"],
+    "thermal": ["silica-felt","tile-tape"],
+    "enamel": ["enamel","ivory"],
+    "bronze": ["brass","keeper"],
+    "milled": ["rim","milled-bevel","polished-face"],
+    "well": ["shadow"],
+    "anodised": ["magnesium","slot-wall"],
+    "iron": ["shot-peened"]
+  },
+  "smooth": ["tile-underlay"],
+  "tune": {
+    "steel-C": {"rough":0.321,"bump":0.637,"pitch":1.83},
+    "steel-B": {"rough":0.224,"bump":0.637,"pitch":1.83},
+    "tile-underlay": {"bump":0.938,"pitch":0.27,"rough":0.91,"gain":[0.757,0.806,0.829]},
+    "weld": {"metal":0.738,"rough":0.468,"pitch":0.301,"bump":0.809},
+    "silica-felt": {"rough":0.862,"pitch":0.217,"bump":0.587},
+    "tile-tape": {"rough":0.567,"metal":0.101,"pitch":0.14,"bump":0.414},
+    "shot-peened": {"rough":0.415,"pitch":0.12,"bump":0.503},
+    "slot-wall": {"rough":0.421,"coat":0.061},
+    "satin-channel": {"rough":0.334,"metal":0.719,"pitch":0.208},
+    "tile-1": {"bump":0.938,"pitch":0.27},
+    "steel-A": {"rough":0.256,"bump":0.637,"pitch":1.83},
+    "tile-2": {"bump":0.938,"pitch":0.27},
+    "tile-3": {"bump":0.938,"pitch":0.27},
+    "tile-0": {"bump":0.938,"pitch":0.27},
+    "ceramic-black": {"bump":0.938,"pitch":0.27}
+  }
+}
