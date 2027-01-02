@@ -268,7 +268,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 26 · [香港中银大厦](https://3d-studio-hazel.vercel.app/#models/bank-of-china-tower)
 
-96 × 367.4 × 82 米 · 4,054,208 个三角面 · 9.13 MiB · [参数与参考](../../scripts/architecture/bank-of-china-tower.json) · [可编辑建模脚本](../../scripts/architecture/bank-of-china-tower.py)
+96 × 367.4 × 82 米 · 4,054,208 个三角面 · 21.07 MiB · [参数与参考](../../scripts/architecture/bank-of-china-tower.json) · [可编辑建模脚本](../../scripts/architecture/bank-of-china-tower.py) · [材质分配](../../scripts/surfaces/recipes/bank-of-china-tower.json)
 
 以中银香港公布的楼体 315 米、含双桅 367.4 米为准。塔身平面按 52 米见方，以 1⅓ 米为分格基准，沿对角线切成四块。按多视角估计裙楼上缘为 29 米，四处斜屋面的外缘标高取 81、133、185 和 289 米。96 × 82 米为局部基座与庭园范围。以五幅公开实景中的 88 个点校准镜头，核对压缩文件的折角、斜撑交点、双桅和入口轮廓。各组平均投影偏差为画宽的 0.25%–0.96%，不代表实测施工误差。
 
