@@ -1694,7 +1694,7 @@
     "builder": "Blender MCP"
   },
   "starbase-ship-transport": {
-    "bytes": 2209380,
+    "bytes": 3891932,
     "triangles": 1793528,
     "meshes": 2377,
     "hullTiles": 0,
@@ -1704,7 +1704,7 @@
       26.049999543694916
     ],
     "units": "metres",
-    "sha256": "9d8724f66e20ea1b1f83a6a097ab3f356faac816b70114f5181fbbf75b8d5572",
+    "sha256": "ccd3c375b07c91bc495cfbb2af65570c55d0a31766e6134411d6b89f69ac82e0",
     "builder": "Blender MCP"
   },
   "dragon-c101": {
