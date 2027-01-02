@@ -184,8 +184,8 @@
     "triangles": 3039925,
     "instances": 278,
     "meshes": 227,
-    "bytes": 28905596,
-    "sha256": "8f10da3842dd622859e29e3e7f786aa10db03d860e1c4931d270b825ceda686b",
+    "bytes": 38556184,
+    "sha256": "994495b090d8426af5f85d820fbdc491431988b707a08565ed964136af2c7839",
     "motions": {
       "aileron": 4,
       "flap": 6,
@@ -193,9 +193,26 @@
       "elevator": 2,
       "fan": 2
     },
-    "sourceBytes": 52001216,
-    "sourceSHA256": "f96f35398979dd674ee280d36aad80b3db8819e14e41ebf7ebb8d841aeb91009",
-    "previewSHA256": "b814d2b19f3814c59b0fad5a97898fad4c9a61f3d12c7eafd06dbf8e9e688123"
+    "finishes": {
+      "materials": 56,
+      "mapped": 42,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 70550512,
+    "sourceSHA256": "441f899f55796eb754a05d09589cb5df0d34ffc2d76d7bcd3fbab78e9ec74f2f",
+    "previewSHA256": "b612143ecca937f7ddac6d2ee4341a9f6f180e9e581ded2039f75297b5876ae5"
   },
   "northrop-b-2a": {
     "size": [
