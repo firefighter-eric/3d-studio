@@ -46,10 +46,11 @@ export type Playback = 'rest' | 'play' | 'pause'
 
 type Lighting = {
   city?: boolean; sun?: number[]; sunEnergy?: number
+  reflections?: () => DataTexture
   floor: number | null; height: number; span: number; view: Shot; playback: Playback
 }
-function Pavilion({ city, sun, sunEnergy, height, span, floor, view, playback }: Lighting) {
-  const texture = useMemo(() => daylight(city), [city])
+function Pavilion({ city, reflections, sun, sunEnergy, height, span, floor, view, playback }: Lighting) {
+  const texture = useMemo(() => reflections?.() ?? daylight(city), [city, reflections])
   const light = useRef<DirectionalLight>(null)
   const { scene, invalidate } = useThree()
   const p = fromZUp(sun ?? [-.73,-.61,.94]).normalize().multiplyScalar(span*2)
@@ -166,9 +167,10 @@ type Props = StudyControls & {
   id: string; path: string; label: string; asset: { size: number[]; bytes: number }
   spec: { shots: Record<string, Shot>; sun?: number[]; sunEnergy?: number; city?: boolean }
   floor?: number | null; underside?: boolean; playback?: Playback
+  reflections?: () => DataTexture
   children: (bounds: Box3, view: Shot) => ReactNode
 }
-export function StudyCanvas({ id, shot, rotate, actions, onVRReady, path, label, asset, spec,
+export function StudyCanvas({ id, shot, rotate, actions, onVRReady, path, label, asset, spec, reflections,
   floor = 0, playback = 'rest', underside = false, children }: Props) {
   const playing = playback === 'play'
   const [ready,setReady] = useState(false)
@@ -183,7 +185,7 @@ export function StudyCanvas({ id, shot, rotate, actions, onVRReady, path, label,
       aria-label={label}>
       <ContextLossGuard onLost={() => setReady(false)} onRestored={() => setReady(true)} />
       <Suspense fallback={null}>
-        <Pavilion span={span} view={view} city={spec.city} sun={spec.sun} sunEnergy={spec.sunEnergy}
+        <Pavilion span={span} view={view} city={spec.city} sun={spec.sun} sunEnergy={spec.sunEnergy} reflections={reflections}
           height={asset.size[1]} floor={floor} playback={playback} />
         <ModelStage onVRReady={onVRReady}>{children(bounds,view)}</ModelStage>
         <Framing underside={underside} bounds={bounds} view={view} span={span} rotate={rotate} actions={actions} hero={shot==='hero'}/>
