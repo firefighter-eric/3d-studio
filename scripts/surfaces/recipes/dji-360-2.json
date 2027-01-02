@@ -1,0 +1,36 @@
+{
+  "study": "360 II 的双面鱼眼保留原光学底图。降低镁灰机背的颗粒高光，侧键和正面按片保留软质感，石墨镜圈保留窄亮边，底部触点与快门分别呈暖金色和暗红色。",
+  "files": ["dji/360-2-default"],
+  "groups": {
+    "milled": ["Stainless","Turned edge"],
+    "well": ["Recess"],
+    "powder": ["Carbon satin"],
+    "optic": ["Smoked glass","Iris","Dual fish eye AR"],
+    "shell": ["360 magnesium grey"],
+    "sign": ["Laser mark"],
+    "grip": ["Tactile membrane","Elastomer"],
+    "anodised": ["Hard anodised","Graphite rim"],
+    "bronze": ["Contact"],
+    "screen": ["2 inch panorama"],
+    "emitter": ["Mint indicator"],
+    "enamel": ["Dark red shutter"]
+  },
+  "tune": {
+    "Iris": {"rough":0.228,"metal":0.179,"coat":0.294,"clear":0.128},
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "360 magnesium grey": {"rough":0.463,"metal":0.187,"normalGain":0.884,"gain":[0.933,0.951,0.969],"coat":0.082},
+    "Tactile membrane": {"metal":0.047,"rough":0.604,"normalGain":1.196},
+    "2 inch panorama": {"metal":0.081,"rough":0.161,"coat":0.293,"clear":0.087},
+    "Mint indicator": {"rough":0.217,"metal":0.016,"coat":0.228},
+    "Dark red shutter": {"rough":0.344,"metal":0.154,"coat":0.198,"gain":[1.135,1.054,1.081],"pitch":0.007},
+    "Graphite rim": {"metal":0.487,"rough":0.342,"normalGain":1.01,"coat":0.133},
+    "Dual fish eye AR": {"rough":0.093,"metal":0.185,"coat":0.357,"clear":0.064}
+  }
+}
