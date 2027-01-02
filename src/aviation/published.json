@@ -190,8 +190,8 @@
     "triangles": 1622587,
     "instances": 49,
     "meshes": 41,
-    "bytes": 19662848,
-    "sha256": "f2bd7eae667cdc901911f9b76d6d607e3c8872ec693d195a9ae5a2f3a6504367",
+    "bytes": 26792968,
+    "sha256": "dde30851b305a7da00397c07aa4cd42c65535f5c53144b576c2e4aa851d98f86",
     "motions": {
       "elevator": 5,
       "lift": 2,
@@ -199,9 +199,26 @@
       "aileron": 2,
       "brake": 4
     },
-    "sourceBytes": 38088676,
-    "sourceSHA256": "9ce250febb3518f6696a8a23c2cf5f6ef172036e5383edc5be6785ee5747078e",
-    "previewSHA256": "5106b8ccfb8eaa402a1b6f4ac522d68f9c285982f26d1149102c987617d4d51c"
+    "finishes": {
+      "materials": 56,
+      "mapped": 38,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 49887956,
+    "sourceSHA256": "2fbc6b1ad96d9420622d6349c8be4479dd4ee97d61b4a0122d50dca3a150d204",
+    "previewSHA256": "748493beb05739912d55ed811ff78cdaf30edc5e929516118890d354853927e8"
   },
   "lockheed-f-22a": {
     "size": [
