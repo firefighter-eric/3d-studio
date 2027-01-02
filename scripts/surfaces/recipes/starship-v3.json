@@ -1,0 +1,30 @@
+{
+  "study": "S39 与 B19 的舱口、外露桁架和三片栅翼保留金属接点。通过深色喷管、亮钢连接环和低光泽隔热瓦区分尾部各层。",
+  "files": ["starship-v3"],
+  "groups": {
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "brushed": ["titanium","steel"],
+    "composite": ["carbon","carbon-satin"],
+    "milled": ["rim"],
+    "weld": ["weld"],
+    "well": ["shadow"],
+    "stainless": ["steel-C","steel-A","steel-B"],
+    "tile": ["tile-1","tile-underlay","tile-0","tile-2","tile-3","ceramic-black"],
+    "rubber": ["seal"]
+  },
+  "tune": {
+    "steel-C": {"rough":0.321,"bump":0.637,"pitch":1.83},
+    "steel-B": {"rough":0.224,"bump":0.637,"pitch":1.83},
+    "tile-underlay": {"bump":0.938,"pitch":0.27,"rough":0.91,"gain":[0.757,0.806,0.829]},
+    "weld": {"metal":0.738,"rough":0.468,"pitch":0.301,"bump":0.809},
+    "engine-alloy": {"rough":0.417,"gain":[0.885,0.889,0.922]},
+    "bell-alloy": {"rough":0.361,"bump":0.929},
+    "titanium": {"rough":0.319,"bump":0.704},
+    "steel-A": {"rough":0.256,"bump":0.637,"pitch":1.83},
+    "tile-1": {"bump":0.938,"pitch":0.27},
+    "tile-0": {"bump":0.938,"pitch":0.27},
+    "tile-2": {"bump":0.938,"pitch":0.27},
+    "tile-3": {"bump":0.938,"pitch":0.27},
+    "ceramic-black": {"bump":0.938,"pitch":0.27}
+  }
+}
