@@ -616,7 +616,7 @@
     "builder": "Blender MCP"
   },
   "dragonfly": {
-    "bytes": 3334612,
+    "bytes": 6490796,
     "triangles": 323595,
     "meshes": 108,
     "hullTiles": 0,
@@ -626,7 +626,7 @@
       3.7039999961853027
     ],
     "units": "metres",
-    "sha256": "92399edd75c488f452cfd7b619591c123c848823fc64349575ec04b980dad3ea",
+    "sha256": "65d877de8c0955014b9938dba5bbbb027ef23020bf2aa0c2b99dfe5aaaf6c6aa",
     "builder": "Blender MCP"
   },
   "dragon-pad-abort": {
