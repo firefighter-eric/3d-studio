@@ -1,0 +1,31 @@
+{
+  "study": "伊丽莎白塔的钟面按普鲁士蓝涂饰、贴金叶片和乳白透光层分别调校。保留钟室铸铜氧化色、屋面接缝及外墙新旧石料的差异。",
+  "groups": {
+    "iron": ["flange","bridge","iron","shackle","hollow","weld","rust","hoist","gate","web"],
+    "gilt": ["leaf","gilt","or","crown"],
+    "enamel": ["trefoil","reed","violet","argent","cross","navy","prussian","azure","enamel","lapis","spanner","wheel"],
+    "brushed": ["dentil","ash","stock","nut"],
+    "zinc": ["fold","tin","pewter","pitch","frieze","whitewash"],
+    "paintedSteel": ["cap","lampcase","sash"],
+    "floatGlass": ["lampglass","frost","greenlight"],
+    "emitter": ["lamp","porcelain","opal","pot","milk"],
+    "bronze": ["pale","bellmetal","cast","raw","tarnish","brass","rack"],
+    "limestone": ["anston","dressed","clipsham","wash","soot","shaded","worn","hopton","retained","gargoyle"],
+    "slate": ["slate"],
+    "stone": ["pennant","riser"],
+    "well": ["black"],
+    "plaster": ["wall","linen","mortar"],
+    "rubber": ["gasket"],
+    "anodised": ["leaded"],
+    "wood": ["walnut","handle","greywood","oakstage","birch"],
+    "granite": ["granite"],
+    "brick": ["tile","clay"]
+  },
+  "tune": {
+    "bellmetal": {"metal":0.59,"rough":0.529,"coat":0.025,"pattern":"cast","bump":0.38,"pitch":0.317,"gain":[1.148,1.068,0.937]},
+    "crown": {"rough":0.196},
+    "prussian": {"gain":[0.988,1.035,1.092]},
+    "leaded": {"rough":0.26},
+    "cast": {"pattern":"cast","rough":0.489,"metal":0.689,"bump":0.534,"pitch":0.174,"coat":0.026}
+  }
+}
