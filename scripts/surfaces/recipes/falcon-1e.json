@@ -1,0 +1,23 @@
+{
+  "study": "猎鹰 1e 概念方案延续银灰储箱和浅色级间段。缎面铝和镀银复材分别调光，喷管衬里、钝化金属与边缘亮环分开处理。",
+  "files": ["falcon-1e"],
+  "scale": 0.78,
+  "groups": {
+    "paintedSteel": ["composite-silver","ceramic-white"],
+    "enamel": ["ivory"],
+    "brushed": ["titanium","steel","brushed-aluminium","satin-tank"],
+    "weld": ["seam"],
+    "anodised": ["carbon","carbon-satin"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "rubber": ["seal"],
+    "temper": ["bell-steel","engine-alloy","bell-alloy","niobium"],
+    "bronze": ["copper","brass"],
+    "milled": ["tarnished-silver","rim"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "satin-tank": {"metal":0.746,"rough":0.337,"bump":0.54},
+    "composite-silver": {"rough":0.288,"metal":0.405,"bump":0.447},
+    "carbon-satin": {"rough":0.396,"metal":0.618}
+  }
+}
