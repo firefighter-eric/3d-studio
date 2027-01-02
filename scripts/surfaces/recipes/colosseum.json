@@ -1,0 +1,26 @@
+{
+  "study": "斗兽场暖色洞石保留风蚀孔洞和深色凹槽。将旧砖、火山凝灰岩、碎石回填与看台石阶区分粗糙度，保留铁件锈色。",
+  "groups": {
+    "brick": ["rose","old","pozzolana","cocciopesto","tile"],
+    "limestone": ["rapolano","straw","tivoli","sinter","pietra","step","drab"],
+    "well": ["crease","pore","black"],
+    "earth": ["dust","bed","gravel"],
+    "iron": ["iron","russet","bar","link"],
+    "plaster": ["calx"],
+    "sandstone": ["tufa","tufo"],
+    "concrete": ["grit","rubble","caementa"],
+    "lawn": ["lichen","weed"],
+    "stone": ["lava"],
+    "wood": ["cedar","oak"]
+  },
+  "tune": {
+    "step": {"rough":0.519,"pitch":1.287,"bump":1.42},
+    "russet": {"metal":0.247,"rough":0.658},
+    "rapolano": {"rough":0.754,"pitch":1.287,"bump":1.42},
+    "straw": {"rough":0.754,"pitch":1.287,"bump":1.42},
+    "tivoli": {"rough":0.754,"pitch":1.287,"bump":1.42},
+    "sinter": {"rough":0.754,"pitch":1.287,"bump":1.42},
+    "pietra": {"rough":0.754,"pitch":1.287,"bump":1.42},
+    "drab": {"rough":0.754,"pitch":1.287,"bump":1.42}
+  }
+}

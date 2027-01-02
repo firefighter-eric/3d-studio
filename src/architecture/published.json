@@ -411,9 +411,9 @@
     "triangles": 5297602,
     "instances": 539,
     "meshes": 57,
-    "bytes": 31256744,
-    "sha256": "8aa6664596d852e4354cfa7ea583649e5093e2b9d8fd2a045b697932149d3d5d",
-    "previewSHA256": "1c6793c871acdb1fc555788c56d7d2216e552cde71d3721803f1ddf0f243c8ac"
+    "bytes": 33910396,
+    "sha256": "c8e7adeea5f8d2cec5400b113dec9e5054cc56a93797c59f0e45926ee55cb404",
+    "previewSHA256": "50882fd2a59a8117363b6f13afbef6733a4f1c5d5e8aa68a19aef8cf4373b542"
   },
   "pantheon-rome": {
     "size": [
