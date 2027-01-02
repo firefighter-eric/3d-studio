@@ -1,0 +1,38 @@
+{
+  "study": "太和殿按屋面黄琉璃、朱漆木柱、和玺彩画与台基白石分别处理。贴金亮点集中在装饰凸面，保留檐下的暗部和原彩画颜色。",
+  "groups": {
+    "stone": ["marble2","stone","marble0","marble3","marble4","marble1","marble5","river"],
+    "well": ["reveal","night"],
+    "enamel": ["jade","ivory","azure","turquoise","teal","green","cloud","indigo","cobalt"],
+    "patina": ["patina","verdigris"],
+    "gilt": ["gold","yellow","gilding"],
+    "bronze": ["bronze","pale","copper","brass-trim"],
+    "glaze": ["amber","honey","saffron0","saffron1","saffron4","saffron5","saffron3","saffron2"],
+    "wood": ["ochre"],
+    "lacquer": ["oxblood","redwood","lacquer","vermilion","claret"],
+    "pavement": ["block2","block3","block4","block5","block0","block1"],
+    "brick": ["brick"]
+  },
+  "smooth": ["ochre","yellow","amber"],
+  "tune": {
+    "yellow": {"metal":0.65,"rough":0.303,"coat":0.119},
+    "brick": {"rough":0.489},
+    "marble2": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "stone": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "marble0": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "marble3": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "marble4": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "jade": {"rough":0.42,"coat":0.179},
+    "ivory": {"rough":0.42,"coat":0.179},
+    "azure": {"rough":0.42,"coat":0.179},
+    "turquoise": {"rough":0.42,"coat":0.179},
+    "teal": {"rough":0.42,"coat":0.179},
+    "green": {"rough":0.42,"coat":0.179},
+    "cloud": {"rough":0.42,"coat":0.179},
+    "marble1": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "indigo": {"rough":0.42,"coat":0.179},
+    "marble5": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]},
+    "cobalt": {"rough":0.42,"coat":0.179},
+    "river": {"rough":0.575,"pitch":1.23,"gain":[1.071,1.056,1.038]}
+  }
+}
