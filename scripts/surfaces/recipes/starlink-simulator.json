@@ -1,0 +1,20 @@
+{
+  "study": "星链模拟载荷按舱内近景保留单件的铣槽、喷丸边框与浅金色扣件。槽壁和端面分别设置高光宽度，堆叠时仍能识别边界。",
+  "files": ["starlink-simulator"],
+  "groups": {
+    "brushed": ["spring-steel","brushed-aluminium","titanium","steel","aluminium-face","satin-channel"],
+    "anodised": ["magnesium","slot-wall"],
+    "milled": ["milled-bevel","rim","polished-face"],
+    "bronze": ["keeper"],
+    "iron": ["shot-peened"]
+  },
+  "tune": {
+    "spring-steel": {"rough":0.313,"metal":0.771,"pitch":0.123,"bump":0.637},
+    "milled-bevel": {"rough":0.199},
+    "satin-channel": {"rough":0.342,"metal":0.728,"pitch":0.204,"bump":0.513},
+    "slot-wall": {"rough":0.435,"metal":0.712,"coat":0.104},
+    "shot-peened": {"rough":0.399,"pitch":0.122,"bump":0.529},
+    "aluminium-face": {"rough":0.31,"metal":0.741,"pitch":0.276,"bump":0.616},
+    "keeper": {"rough":0.343,"metal":0.706}
+  }
+}
