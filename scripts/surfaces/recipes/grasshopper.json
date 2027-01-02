@@ -1,0 +1,26 @@
+{
+  "study": "蚱蜢试验箭以蓝色固定支架和单发动机为重点。压低主筒白漆高光，区分蓝色支撑管、连接销、气瓶和金色包覆层。",
+  "files": ["grasshopper"],
+  "scale": 0.856,
+  "groups": {
+    "paintedSteel": ["gantry-blue","pin-blue","brace-blue"],
+    "brushed": ["brushed-aluminium","steel","titanium","matte-alloy"],
+    "temper": ["engine-alloy","blue-bell","heat","bell-alloy"],
+    "milled": ["rim"],
+    "bronze": ["brass","copper"],
+    "well": ["shadow"],
+    "composite": ["cfrp","carbon-satin"],
+    "foil": ["gold-wrap"],
+    "enamel": ["ivory","ceramic-white","enamel"],
+    "rubber": ["seal"],
+    "weld": ["seam"],
+    "sign": ["navy"]
+  },
+  "tune": {
+    "gantry-blue": {"metal":0.274,"rough":0.355,"coat":0.243},
+    "pin-blue": {"metal":0.52,"rough":0.317},
+    "gold-wrap": {"metal":0.639,"bump":0.678},
+    "blue-bell": {"gain":[0.891,0.952,1.079]},
+    "ivory": {"bump":0.377,"rough":0.387}
+  }
+}
