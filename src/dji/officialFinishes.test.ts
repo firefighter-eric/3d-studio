@@ -84,3 +84,18 @@ test('RS 4 Pro keeps the camera translucent, the grip matte and the connectors m
   cleanup!()
   assert.equal(model.material[1], cable)
 })
+
+test('RS 4 Mini tones down the body specular response and preserves the printed mask', () => {
+  atlas('dji-rs-4-mini', 'jishen')
+  const packed = new Texture()
+  const body = new MeshPhysicalMaterial({ name: 'jishen', metalnessMap: packed, roughnessMap: packed })
+  body.specularColor.setScalar(2)
+  const decal = new MeshPhysicalMaterial({ name: '材质.002', transparent: true, map: new Texture() })
+  const model = new Mesh(undefined, [body, decal])
+  const cleanup = applyOfficialFinish(model, 'dji-rs-4-mini')
+  assert.ok(model.material[0].specularColor.r < body.specularColor.r)
+  assert.equal(model.material[1].transparent, true)
+  assert.equal(model.material[1].map, decal.map)
+  cleanup!()
+  assert.equal(body.specularColor.r, 2)
+})
