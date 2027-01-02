@@ -178,6 +178,7 @@ export async function finishGlb(bytes, recipe) {
   const payload = extendGlb(raw)
   const { json } = payload
   const groups = assignments(recipe)
+  const requireTangents = recipe.files?.some(file => file.startsWith('dji/'))
   let chart
   if (recipe.cylindricalPrints || recipe.printProfiles) {
     const io = await createModelIO()
@@ -242,9 +243,10 @@ export async function finishGlb(bytes, recipe) {
     pbr.metallicRoughnessTexture = embed(pattern,'mr',png.mr)
     pbr.roughnessFactor = unit(pbr.roughnessFactor/roughness)
     if (!material.normalTexture && !oldUV.length) {
-      // A new tangent basis on the archived Draco payload could require a
-      // vertex split. Keep these projections for roughness and colour only.
-      if (parts.some(({prim}) => prim.extensions?.KHR_draco_mesh_compression)) {
+      // DJI assets require precomputed tangents. Adding them to an archived
+      // Draco mesh could split vertices. Architectural materials can use
+      // the viewer's derivative tangent frame even on compressed meshes.
+      if (requireTangents && parts.some(({prim}) => prim.extensions?.KHR_draco_mesh_compression)) {
         material.extras.studioProjected = true
       } else {
         material.normalTexture = { ...embed(pattern,'normal',png.normal), scale:bump }

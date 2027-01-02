@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import test from 'node:test'
 import { Document, NodeIO } from '@gltf-transform/core'
+import { draco } from '@gltf-transform/functions'
 import sharp from 'sharp'
+import { createModelIO } from '../assets/gltf.ts'
 import { assignments, finishGlb } from './finish.mjs'
 import { project } from './projection.mjs'
 import { tile } from './tiles.mjs'
@@ -32,6 +34,41 @@ test('shallow floor-plate faces survive Float32 UV storage and a flipped texture
   }
   assert.deepEqual(triangles,[0,1,2, 1,2,3])
   assert.deepEqual(positions,[-7,0,0, .125,0,-17, 1.125000238418579,0,-16, 2.125,0,-15])
+})
+
+test('Draco compression alone does not disable relief on architectural finishes', async () => {
+  // Use the same compressed, untextured mesh for both paths. The material
+  // contract determines whether the model requires precomputed tangents.
+  const doc = new Document()
+  const buffer = doc.createBuffer()
+  const pos = doc.createAccessor().setBuffer(buffer).setType('VEC3')
+    .setArray(new Float32Array([0,0,0, 1,0,0, 0,1,0]))
+  const indices = doc.createAccessor().setBuffer(buffer).setType('SCALAR')
+    .setArray(new Uint16Array([0,1,2]))
+  const face = doc.createPrimitive().setMaterial(doc.createMaterial('panel'))
+    .setAttribute('POSITION', pos).setIndices(indices)
+  doc.createScene().addChild(doc.createNode().setMesh(doc.createMesh().addPrimitive(face)))
+  const io = await createModelIO({encodeDraco:true})
+  await doc.transform(draco())
+  const source = Buffer.from(await io.writeBinary(doc))
+  const json = bytes => JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
+  const original = json(source).meshes[0].primitives[0].extensions.KHR_draco_mesh_compression
+  assert.ok(original)
+  for (const files of [undefined, ['architecture/test'], ['dji/test']]) {
+    const output = json(await finishGlb(source, {files,groups:{paintedSteel:['panel']}}))
+    const primitive = output.meshes[0].primitives[0]
+    const material = output.materials[0]
+    assert.deepEqual(primitive.extensions.KHR_draco_mesh_compression,original)
+    assert.ok(primitive.attributes.TEXCOORD_0 != null)
+    assert.ok(material.pbrMetallicRoughness.metallicRoughnessTexture)
+    if (files?.[0] === 'dji/test') {
+      assert.equal(material.normalTexture,undefined)
+      assert.equal(material.extras.studioProjected,true)
+    } else {
+      assert.ok(material.normalTexture)
+      assert.equal(material.extras.studioProjected,undefined)
+    }
+  }
 })
 
 test('an unpacked NodeIO view and its Buffer slice produce identical finishes', async () => {
