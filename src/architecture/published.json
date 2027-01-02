@@ -385,9 +385,9 @@
     "triangles": 6833401,
     "instances": 362,
     "meshes": 46,
-    "bytes": 13829868,
-    "sha256": "b4ccdef5782f82ed0f8cb240ed323bf7d77cbc2c27a534e504d226872c0f967a",
-    "previewSHA256": "79c59dcfc8ca34e8c020d1390da987ec600e1b9ea0dc03579d12304c7af6fbc3"
+    "bytes": 25164372,
+    "sha256": "9b00fcf49a86a9c197bd497c460f093bbcbd41e84dcf98d71706f0ff271a59be",
+    "previewSHA256": "3abb5ba83babd8fd33f8e3cd66344c54ba3e5cc68e8c11210d58178a072335ae"
   },
   "himeji-castle": {
     "size": [
