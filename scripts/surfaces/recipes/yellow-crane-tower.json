@@ -1,0 +1,28 @@
+{
+  "study": "黄鹤楼的黄釉瓦和脊饰比木构更光亮。保留各层朱红漆差异，台阶用磨损石材，檐铃用稍暗的铜合金。",
+  "groups": {
+    "well": ["under","night"],
+    "enamel": ["juniper","bluegreen","sea","jade","pistachio"],
+    "glaze": ["honey","tang","glaze","ginger","ochre","straw"],
+    "stone": ["stone","fawn","flag"],
+    "wood": ["verm","lip","bark-red","wine","lintel","cinnabar"],
+    "lacquer": ["rosewood","crimson","lacquer","pearl"],
+    "linen": ["paper","silk","rope"],
+    "gilt": ["gold","lemon"],
+    "emitter": ["light"],
+    "bronze": ["casting","brass","brass-trim","fillet","bell-alloy"],
+    "iron": ["wire"],
+    "lowE": ["transom"],
+    "slate": ["slate"],
+    "brick": ["russet","clay"]
+  },
+  "tune": {
+    "bell-alloy": {"metal":0.86,"gain":[1.046,1.031,0.998]},
+    "honey": {"gain":[1.08,1.04,0.946],"rough":0.246,"clear":0.151},
+    "tang": {"gain":[1.08,1.04,0.946],"rough":0.246,"clear":0.151},
+    "glaze": {"gain":[1.08,1.04,0.946],"rough":0.246,"clear":0.151},
+    "ginger": {"gain":[1.08,1.04,0.946],"rough":0.246,"clear":0.151},
+    "ochre": {"gain":[1.08,1.04,0.946],"rough":0.246,"clear":0.151},
+    "straw": {"gain":[1.08,1.04,0.946],"rough":0.246,"clear":0.151}
+  }
+}
