@@ -511,8 +511,8 @@
     "triangles": 1849840,
     "instances": 83,
     "meshes": 79,
-    "bytes": 40330904,
-    "sha256": "587cfdd6105ca9899bec2e7c710cc82adaa0829506decb9dfecc917ee254b63a",
+    "bytes": 40331176,
+    "sha256": "155fb039cd79a45288a380182c487a07e99b913377ed5cf1870096cc8b126cec",
     "motions": {
       "aileron": 2,
       "leadingEdge": 4,
@@ -538,9 +538,9 @@
         "weave"
       ]
     },
-    "sourceBytes": 64819576,
-    "sourceSHA256": "dfa321ff6a1017b6896536f02185957d94108df1adedba0a00a524318d47721c",
-    "previewSHA256": "b93c5731b636c5cee95e55e3742a5dd90eaa1b3f1d02f9cb5f4531e07f22587c"
+    "sourceBytes": 64820088,
+    "sourceSHA256": "8b900fa65fc11397a4d883d150aa837886ae2e60847b3d6833212e0d33eddf1d",
+    "previewSHA256": "983cc3c97fa934f71ff168f4256de38ee89df05ac322b2338bbbe087d1ce2e3e"
   },
   "avic-ag600": {
     "size": [
