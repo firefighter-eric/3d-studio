@@ -291,16 +291,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/goggles-3-default.glb",
-        "bytes": 1604956,
+        "bytes": 2259868,
         "triangles": 305090,
         "meshes": 32,
-        "textures": 3,
+        "textures": 8,
         "dimensions": [
           0.20499980449676514,
           0.1120000034570694,
           0.2022155001759529
         ],
-        "sha256": "6916df187f97ab175c13d915384a1f51d85ff2b42b865f8287831fe30f99f132"
+        "sha256": "baebef85b3b450762e81f5890d04c8dd578e662825113fbd9fbb145d31a8698e"
       }
     }
   },
