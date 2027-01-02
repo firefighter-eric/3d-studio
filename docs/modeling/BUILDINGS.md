@@ -228,7 +228,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 22 · [黄鹤楼](https://3d-studio-hazel.vercel.app/#models/yellow-crane-tower)
 
-39.4256 × 51.4 × 39.4256 米 · 7,064,914 个三角面 · 5.09 MiB · [参数与参考](../../scripts/architecture/yellow-crane-tower.json) · [可编辑建模脚本](../../scripts/architecture/yellow-crane-tower.py)
+39.4256 × 51.4 × 39.4256 米 · 7,064,914 个三角面 · 12.52 MiB · [参数与参考](../../scripts/architecture/yellow-crane-tower.json) · [可编辑建模脚本](../../scripts/architecture/yellow-crane-tower.py) · [材质分配](../../scripts/surfaces/recipes/yellow-crane-tower.json)
 
 自入口阶下至宝顶尖 51.4 米。按底层边宽 30 米、顶层边宽 18 米定标，另计出檐、栏杆及台阶。按公开数量布置 72 根圆柱及五层共 60 个翘角。东面照片取 36 个标记点，西面取 39 个，按各自机位复核压缩模型的宝顶、檐角及楼层关系。该图像对照用于校形，无法给出实物误差。网页西面机位移到台前，避免看到截去山体后的台底。
 
