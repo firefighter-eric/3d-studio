@@ -118,7 +118,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 11 · [故宫太和殿](https://3d-studio-hazel.vercel.app/#models/hall-of-supreme-harmony)
 
-130.917 × 35.05 × 97.541 米 · 12,823,408 个三角面 · 12.28 MiB · [参数与参考](../../scripts/architecture/hall-of-supreme-harmony.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-supreme-harmony.py)
+130.917 × 35.05 × 97.541 米 · 12,823,408 个三角面 · 28.46 MiB · [参数与参考](../../scripts/architecture/hall-of-supreme-harmony.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-supreme-harmony.py) · [材质分配](../../scripts/surfaces/recipes/hall-of-supreme-harmony.json)
 
 太和殿高 26.92 米，连台基高 35.05 米。台明按殿阔 63.93 米、进深 37.17 米定位。柱网东西 60.13 米、南北 33.35 米。整件外廓包含三台南部、台阶和螭首。龙椅座宽 1.585 米、通高 1.725 米。按十一间面阔、五间进深独立复核 72 个柱位，六根贴金云龙柱随内圈落位。八列角脊各有骑凤仙人、十兽和垂兽。月台含日晷、嘉量、龟鹤和十八座铜鼎。按故宫太和门方向照片核对檐口、正吻和丹陛，再以背面、灰模、走兽、匾额、门扇、龙椅与藻井近景复核。室内离线检查加柔光，导出的 GLB 不含灯光。
 
