@@ -47,17 +47,33 @@
     "triangles": 1761149,
     "instances": 60,
     "meshes": 54,
-    "bytes": 26577588,
-    "sha256": "adf44693257529465f0a7d2af7674179809cb2bdd92aab71420904128cf1af32",
+    "bytes": 34744124,
+    "sha256": "b8f4ac06a6613768a0dabebbf9de343ccf44884bd5ae7cf34536ba8bd4121c01",
     "motions": {
       "canopy": 2,
       "rudder": 2,
       "elevator": 2,
       "aileron": 2
     },
-    "sourceBytes": 48037220,
-    "sourceSHA256": "5260e6d57a4f68c55ae439d8e6652242436453ec9ea510bc28fea4d6e5c01965",
-    "previewSHA256": "ee01ca7a186c937c8e95cb2338be5568e95d9644d4ea01e8158d903f80446fd5"
+    "finishes": {
+      "materials": 49,
+      "mapped": 39,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 65346880,
+    "sourceSHA256": "c1997ffdcac91903ff5a2d69746cc616997a299d58b72a227aa1c7e5566b2107",
+    "previewSHA256": "bec20f725e25f82e92ff99bd7fd6b3e333deb881744fc03eb23dec0ca42bc16f"
   },
   "chengdu-j-20": {
     "size": [
