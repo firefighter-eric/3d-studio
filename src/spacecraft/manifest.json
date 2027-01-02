@@ -1456,7 +1456,7 @@
     "builder": "Blender MCP"
   },
   "starship-s43": {
-    "bytes": 7096808,
+    "bytes": 11202816,
     "triangles": 890170,
     "meshes": 1082,
     "hullTiles": 17257,
@@ -1466,7 +1466,7 @@
       9.343010425567627
     ],
     "units": "metres",
-    "sha256": "391ee856e22cf3db2f67037f79a2434205a04b05fc66ed64cd95fe2a47f77ab6",
+    "sha256": "75951742f5fb7113e0440fff0e679584bdc73e84bc879aa370beff01ba6f7543",
     "builder": "Blender MCP"
   },
   "starbase-tower-2": {

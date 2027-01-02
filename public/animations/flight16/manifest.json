@@ -28,7 +28,7 @@
   },
   "inputs": {
     "public/models/super-heavy-b23.glb": "ae3e38c3ccba52ab4d1955378a0e09ab9bfaae6d75df793f7c79f3e9b839f5a9",
-    "public/models/starship-s43.glb": "391ee856e22cf3db2f67037f79a2434205a04b05fc66ed64cd95fe2a47f77ab6",
+    "public/models/starship-s43.glb": "75951742f5fb7113e0440fff0e679584bdc73e84bc879aa370beff01ba6f7543",
     "public/models/starbase-tower-2.glb": "40c054b7795f4035ed077dd864fddc907cd7da3a99c5addefb208f69e9cfc7d1",
     "public/models/starbase-chopsticks.glb": "2327a7dbc42b46ae450cda8196e79d5036604a5d086bebdc996d4c6964808210",
     "public/models/starbase-ship-qd.glb": "e8fc09bb2a272e499c76fbc745e554f4ad62cefe680fe99e8644416dedccecea",
@@ -52,8 +52,8 @@
   },
   "assets": {
     "ground.bin": "79cd315b8f399aa09d315b2f0a606b2c3d080637cf6f38ff92e4ba7726f1c3d5",
-    "stack.bin": "46500226e42c7554cc746531db7afae9b4246c59214585bdd60d54c72b0bfbde",
-    "ship.bin": "af319074b9b02941b56aa62aa1966c3ad91590e9f863d7b8cb406adcbc8faada",
+    "stack.bin": "4a0a9b636b0080fef35cd2d5d94feea30a6283fb14643a07dc4945529f48bde3",
+    "ship.bin": "dfcdc8a487a44c15691ada4ae9f44b58879832a3fa13faccdd9bfe98484044ac",
     "booster.bin": "fd7dcf991a8fcfeb92b298e52b22d460bdc618791a8daa8e90ba88dbf7299d5a",
     "cirrus.webp": "78e5139ed6e74b728f4f33ba4490eba0ffd177b3566dcbab54d926b6bdd4bde5",
     "shore.webp": "0361da613a5d56169fcc9fc818ba0bc6f214dd334d81c5edf1da19dbf3ce031f",
