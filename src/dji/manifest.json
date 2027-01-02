@@ -410,29 +410,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/lito-x1-default.glb",
-        "bytes": 1987304,
+        "bytes": 3188008,
         "triangles": 476498,
         "meshes": 27,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.31707844138145447,
           0.08708623796701431,
           0.2835828363895416
         ],
-        "sha256": "c8227a42407a8a0cd6454221a3a51ee6e048b54676fcdbc084dd299fdbfb38ff"
+        "sha256": "0fc8372c99b5eac43816edf89ff3a944d9c0e38c2cb614cc66d74e1cceb293da"
       },
       "folded": {
         "file": "/models/dji/lito-x1-folded.glb",
-        "bytes": 2066368,
+        "bytes": 3267072,
         "triangles": 478986,
         "meshes": 27,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.09400796890258789,
           0.06827784155029804,
           0.14399994909763336
         ],
-        "sha256": "16663848d4db93eb2effdca6ef76f696b0c6ffde23940f7ad92121c7cb89c2ac"
+        "sha256": "d878512e2589905a19d0aa4a0da1d9f601fcf312af31c86a457c3356538c366c"
       }
     }
   },
