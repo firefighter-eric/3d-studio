@@ -5323,3 +5323,37 @@ def belly_details(root):
     hatch_finish(root)
     brow_finish(root)
     aft_races(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # The lift fan uses linked blades. Its nickel sheen follows each instance.
+    # Preserve vertex variations on the skin, sensor facets and nozzle shields.
+    apply_finishes(root, [
+        layer("coat", "satin", .387, .526, .375, pitch=1.828),
+        layer("mark", "satin", .178, .636, .257, pitch=1.828),
+        layer("grey ext ext2", "satin", .334, .553, .315, pitch=1.828),
+        layer("dark deep shadow black", "satin", .213, .672, .34),
+        layer("tinted", "glass", .495, .084, coat=(.681,.051)),
+        layer("optical", "glass", .667, .092, coat=(.82,.053)),
+        layer("window cool", "glass", .748, .125, coat=(.604,.062)),
+        layer("landing aqua visor camera", "glass", .423, .106, coat=(.536,.074)),
+        layer("steel fastener silver", "alloy", .861, .411, .45),
+        layer("nickel", "alloy", .872, .384, .407, pitch=.414),
+        layer("deep_metal", "alloy", .715, .541, .415),
+        layer("satin", "temper", .803, .478, .542, pitch=.942),
+        layer("char", "temper", .747, .551, .582),
+        layer("smoked", "temper", .588, .631, .607),
+        layer("liner inside", "temper", .453, .752, .653),
+        layer("bronze", "alloy", .824, .469, .477),
+        layer("groove cable seal slot charcoal", "trim", .018, .743),
+        layer("cast primer hub", "paint", .156, .489, .293, coat=(.225,.19)),
+        layer("inside_lid inner_frame", "paint", .079, .501, .296, coat=(.29,.226)),
+        layer("chrome", "chrome", .978, .122),
+        layer("rubber", "rubber", .009, .829, .64, colour="292b2d"),
+        layer("contact", "rubber", .019, .762, .789, colour="363737"),
+        layer("coal glove", "weave", .045, .838, .396),
+        layer("console bezel", "trim", .102, .637),
+    ])

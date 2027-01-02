@@ -520,8 +520,8 @@
     "triangles": 1998067,
     "instances": 152,
     "meshes": 127,
-    "bytes": 31746884,
-    "sha256": "8722afde61b5ad0fc40748f5cf2793364e1b63f6a209134d1ac51276bfbf8f42",
+    "bytes": 43625056,
+    "sha256": "ca4c6c8febae978e01af4660d9e8757c2e3107230fdda34f731f9ca726537bbd",
     "motions": {
       "hatch": 2,
       "canopy": 2,
@@ -532,8 +532,24 @@
       "nozzle": 5,
       "elevator": 2
     },
-    "sourceBytes": 57838908,
-    "sourceSHA256": "53449e1bb4fb45b54ecd6b3ea33ece8dd0c18ad2aff119f4212a10070174e560",
-    "previewSHA256": "3a1ec0fe5248370e146a5151deb8c643c3d32c0659633f46921a45d2c1df4895"
+    "finishes": {
+      "materials": 45,
+      "mapped": 29,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 76660100,
+    "sourceSHA256": "fda17e65d11aa4f53a0b085a81e13acf4da39c8374c405502516cd5d0b0d90b8",
+    "previewSHA256": "1ebf7e0d66cd1468b1d993600c7000d157239f570e8cbd67f9e2fac20e2fca64"
   }
 }
