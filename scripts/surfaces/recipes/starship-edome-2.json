@@ -1,0 +1,37 @@
+{
+  "study": "第二件拉伸封头按吊装和翻面照片区分浅色封头、光亮筒壁与磨过的开口边缘。拉带金属件和橙色标记保留原位。",
+  "files": ["starship-edome-2"],
+  "groups": {
+    "stainless": ["tt14-inner","test-grey","test-rolled","stretch-pearl","stretch-silver","test-alloy","tt14-bright","tt14-cold","tt14-finish"],
+    "weld": ["test-weld","stretch-join","stretch-bead","test-tack","tt14-witness"],
+    "temper": ["engine-alloy"],
+    "well": ["shadow"],
+    "brushed": ["titanium","tt14-hem","rib-side","rib-front","tt14-strap","tt14-abraded"],
+    "thermal": ["tt14-tape"],
+    "bronze": ["tt14-bronze"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.516,"rough":0.212},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "tt14-abraded": {"rough":0.451,"metal":0.703,"pitch":0.242},
+    "rib-front": {"rough":0.289,"bump":0.566},
+    "rib-side": {"rough":0.372},
+    "stretch-silver": {"pitch":1.527,"bump":0.526,"rough":0.377,"metal":0.785},
+    "stretch-pearl": {"pitch":1.527,"bump":0.514,"rough":0.404,"metal":0.753},
+    "stretch-join": {"rough":0.43,"bump":0.831,"pitch":0.319,"gain":[1.098,0.997,0.885]},
+    "stretch-bead": {"rough":0.381,"bump":0.831,"pitch":0.193},
+    "tt14-strap": {"rough":0.388,"metal":0.741,"pitch":0.329,"bump":0.608},
+    "tt14-tape": {"rough":0.568,"pitch":0.11,"bump":0.527},
+    "tt14-bronze": {"rough":0.395,"pitch":0.184},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}
