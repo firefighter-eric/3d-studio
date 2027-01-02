@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { detailEstuary } from './estuary'
 
 /** Keep the original procedural grain on parts without embedded roughness detail. */
 export function refineSpacecraftSurfaces(root: THREE.Object3D, returning = false) {
@@ -11,6 +12,7 @@ export function refineSpacecraftSurfaces(root: THREE.Object3D, returning = false
       if (returning && result instanceof THREE.MeshStandardMaterial && Array.isArray(source.userData.returnTone)) {
         result.color.fromArray(source.userData.returnTone)
       }
+      if (result instanceof THREE.MeshStandardMaterial) detailEstuary(result)
       const steel = /steel|weld|titanium|bell-alloy|engine-alloy/.test(source.name)
       const ceramic = /tile|ceramic|carbon/.test(source.name)
       if (result instanceof THREE.MeshStandardMaterial && !result.roughnessMap && (steel || ceramic)) {
