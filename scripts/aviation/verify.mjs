@@ -31,6 +31,26 @@ export function checkFaces(label, positions, indices) {
   }
 }
 
+// Test the actual GLB UV coordinates after float32 conversion and the V
+// flip. If a single triangle collapses, the normal map has no tangent frame
+// there, even when the other triangles in the same primitive are fine.
+export function checkSurfaceUV(label, uv, indices) {
+  assert.ok(uv.length > 0 && uv.length % 2 === 0, label + ' incomplete UV pair')
+  for (let i=0; i<uv.length; i++) {
+    if (!Number.isFinite(uv[i])) assert.fail(label + ' invalid UV at vertex ' + Math.floor(i/2))
+  }
+  const count = indices?.length ?? uv.length / 2
+  assert.ok(count > 0 && count % 3 === 0, label + ' incomplete UV triangle')
+  for (let i = 0; i < count; i += 3) {
+    const a = 2 * (indices ? indices[i] : i)
+    const b = 2 * (indices ? indices[i+1] : i+1)
+    const c = 2 * (indices ? indices[i+2] : i+2)
+    const det = (uv[b]-uv[a])*(uv[c+1]-uv[a+1]) - (uv[c]-uv[a])*(uv[b+1]-uv[a+1])
+    if (!Number.isFinite(det)) assert.fail(label + ' invalid UV at triangle ' + i / 3)
+    if (det === 0) assert.fail(label + ' collapsed UVs at triangle ' + i / 3)
+  }
+}
+
 // Read the delivered materials, not the Blender recipe. A shader that looks
 // right in Blender can silently lose factors or UVs during glTF conversion.
 function checkFinishes(id, root) {
@@ -63,13 +83,7 @@ function checkFinishes(id, root) {
       const uv = prim.getAttribute('TEXCOORD_0')
       const label = id + ' / ' + mesh.getName()
       assert.equal(uv?.getCount(), prim.getAttribute('POSITION').getCount(), label + ' UV count')
-      const xy = uv.getArray()
-      let varies = false
-      for (let i=0; i<xy.length; i++) {
-        if (!Number.isFinite(xy[i])) assert.fail(label + ' invalid UV')
-        if (xy[i] !== xy[i%2]) varies = true
-      }
-      assert.ok(varies, label + ' collapsed UVs')
+      checkSurfaceUV(label, uv.getArray(), prim.getIndices()?.getArray())
     }
   }
   for (const texture of root.listTextures()) {
