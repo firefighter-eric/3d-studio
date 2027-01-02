@@ -6,7 +6,7 @@ import bpy
 from mathutils import Vector
 import numpy as np
 
-def review(category, source, key, requests):
+def review(category, source, key, requests, render_dir=None):
     base=Path("output")/category/key
     spec=json.loads((Path("scripts")/category/(key+".json")).read_text())
     extra={}
@@ -124,6 +124,6 @@ def review(category, source, key, requests):
         scene.render.resolution_x=w
         scene.render.resolution_y=h
         scene.cycles.samples=spec.get("heroSamples",18) if token=="hero" else 5 if name!=token else spec.get("samples",10)
-        scene.render.filepath=str((base/(token+".png")).resolve())
+        scene.render.filepath=str(((render_dir or base)/(token+".png")).resolve())
         bpy.ops.render.render(write_still=True)
         print("reviewed",token,w,h)

@@ -4,7 +4,8 @@ import { dedup, draco, prune, weld } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import { catalogue, directory, digest, inspect, io } from './verify.mjs'
 import { archiveIntermediate, readIntermediate } from '../assets/archive.mjs'
-import { packGlb, usesLegacyDraco } from '../assets/meshopt.mjs'
+import { usesLegacyDraco } from '../assets/meshopt.mjs'
+import { packFinished } from '../surfaces/finish.mjs'
 
 const [, , id, mode] = process.argv
 if (!/^[a-z0-9-]+$/.test(id ?? '')) throw Error('Missing model id')
@@ -26,7 +27,7 @@ if (mode === 'prepare') {
     }))
     bytes = await io.writeBinary(doc)
   }
-  await writeFile(path + '.glb', await packGlb(bytes))
+  await writeFile(path + '.glb', await packFinished(id,bytes))
   if (figure) await archiveIntermediate(out + '/' + id + '.glb')
   else console.log(await inspect(id, source))
 } else if (mode === 'publish' && !figure) {

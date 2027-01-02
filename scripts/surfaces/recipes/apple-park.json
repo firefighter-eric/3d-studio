@@ -1,0 +1,33 @@
+{
+  "study": "对照环楼东侧和内庭照片。弧形玻璃保留透光，光伏板和天窗分开调反射，木饰面、浅色檐板与铺装按近景区分。",
+  "groups": {
+    "floatGlass": ["storefront","balustrade","arc-glass0","arc-glass1","arc-glass2","arc-glass3"],
+    "lowE": ["vision","spandrel","sky"],
+    "pvGlass": ["pv-a","pv-b","pv-c","cell"],
+    "ceramicFrit": ["frit","frit-tip","ceramic-white"],
+    "chrome": ["chrome"],
+    "brushed": ["stainless","edge","flashing","busbar"],
+    "anodised": ["anodised","gill","service","drain","vent","frit-under","screen"],
+    "zinc": ["zinc"],
+    "paintedSteel": ["coping","soffit"],
+    "enamel": ["rainbow0","rainbow1","rainbow2","rainbow3","rainbow4","rainbow5"],
+    "rubber": ["gasket","seal"],
+    "well": ["reveal","recess"],
+    "emitter": ["light-strip","led"],
+    "wood": ["wood-shadow","cedar"],
+    "oiledWood": ["maple","light-wood","oak"],
+    "concrete": ["precast","paving"],
+    "limestone": ["stone","limestone"],
+    "granite": ["granite"],
+    "earth": ["mulch","bark"],
+    "leaf": ["foliage0","foliage1","foliage2","foliage3","foliage4","foliage5","chaparral"],
+    "lawn": ["grass"],
+    "lake": ["natural-pond"]
+  },
+  "tune": {
+    "storefront": {"metal":0.113,"coat":0.32,"gain":[0.976,1.018,1.056]},
+    "frit-tip": {"metal":0.39,"rough":0.172},
+    "sky": {"rough":0.177,"gain":[0.944,1.01,1.103]},
+    "grass": {"pitch":12.6,"gain":[0.914,0.966,0.887]}
+  }
+}

@@ -8,9 +8,9 @@
     "triangles": 5351648,
     "instances": 1354,
     "meshes": 30,
-    "bytes": 5230068,
-    "sha256": "f7ecb188f966ae4c6e6814f77cd49be9f4251ff5750dae029fc453378fd95f03",
-    "previewSHA256": "7fba005f8cf80218e4054718a2168767a06aa2c05e4c09b93fbaa1ec5f4171f2"
+    "bytes": 9411376,
+    "sha256": "ea00db0bd5b37dd507e0c324c26aa2250c0a1c4252cc83c33b6089d6605a5948",
+    "previewSHA256": "7d678348b97fa0232cd6ea99cd1a2953f961ac5ea8ac32d95572c2cca1efe257"
   },
   "nvidia-endeavor": {
     "size": [

@@ -61,6 +61,28 @@ function glb(json, bin, ascii) {
   return data
 }
 
+// Append materials/UVs after the existing binary payload. In particular the
+// embedded legacy Draco streams must never be decoded and quantized again.
+export function extendGlb(bytes) {
+  const { text, bin, ascii } = parse(bytes)
+  const json = JSON.parse(text)
+  if (json.buffers.length !== 1 || json.buffers[0].uri || json.buffers[0].byteLength > bin.length) {
+    throw Error('Unpack the self-contained model before extending it')
+  }
+  const blocks = [bin]
+  let end = bin.length
+  function append(block, target) {
+    const view = { buffer: 0, byteOffset: end, byteLength: block.length }
+    if (target) view.target = target
+    const pad = padding(block.length)
+    blocks.push(block, Buffer.alloc(pad))
+    end += block.length + pad
+    json.buffers[0].byteLength = end
+    return json.bufferViews.push(view) - 1
+  }
+  return { json, append, encode: () => glb(json, Buffer.concat(blocks, end), ascii) }
+}
+
 // For tightly packed views infer stride only if every accessor agrees.
 function strideOf(view, accessors) {
   if (view.target === 34962 && view.byteStride) return view.byteStride
