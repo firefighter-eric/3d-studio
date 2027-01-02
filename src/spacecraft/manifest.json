@@ -224,7 +224,7 @@
     "builder": "Blender MCP"
   },
   "f9r-dev1": {
-    "bytes": 1965824,
+    "bytes": 4305700,
     "triangles": 212692,
     "meshes": 141,
     "hullTiles": 0,
@@ -234,7 +234,7 @@
       14.546555971792667
     ],
     "units": "metres",
-    "sha256": "d59a1049a4b86030a8700952d6fd95cb5e4230ae1850cd82353a75a517e2f171",
+    "sha256": "885abb26bdea0d9664e15a017caa20c37b64e289ae2f1a845994fc3f8033f184",
     "builder": "Blender MCP"
   },
   "starhopper": {
