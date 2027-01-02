@@ -952,7 +952,7 @@
     "builder": "Blender MCP"
   },
   "falcon-reusable-2011": {
-    "bytes": 6288152,
+    "bytes": 10767680,
     "triangles": 550478,
     "meshes": 420,
     "hullTiles": 0,
@@ -962,7 +962,7 @@
       5.221999883651733
     ],
     "units": "metres",
-    "sha256": "0c322cb170534bdffbf3ceea156c8c18fcf84a18c973ee59e48e78708a36a3fc",
+    "sha256": "4879135970ea15d6be25e79b2da6b308a86806a9fd6f45fd3a196adb3b484613",
     "builder": "Blender MCP"
   },
   "dragon-inflight-abort": {
