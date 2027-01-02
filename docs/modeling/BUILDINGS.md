@@ -138,7 +138,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 13 · [哈利法塔](https://3d-studio-hazel.vercel.app/#models/burj-khalifa)
 
-181.225 × 829.8 × 172.131 米 · 6,205,704 个三角面 · 5.59 MiB · [参数与参考](../../scripts/architecture/burj-khalifa.json) · [可编辑建模脚本](../../scripts/architecture/burj-khalifa.py)
+181.225 × 829.8 × 172.131 米 · 6,205,704 个三角面 · 19.25 MiB · [参数与参考](../../scripts/architecture/burj-khalifa.json) · [可编辑建模脚本](../../scripts/architecture/burj-khalifa.py) · [材质分配](../../scripts/surfaces/recipes/burj-khalifa.json)
 
 最低前场为零点。建筑高度 828 米，计入尖端附属件为 829.8 米。124 层和 148 层观景台分别为 452 米和 555 米。三翼按 9 米开间逐段收进，核心筒与塔冠转换方向。三座入口亭各设十柱，按承包商资料给双层索网幕墙留 1.5 米空腔。从压缩后的网格量取柱心距为 3.40 米，尖端下方直径 1.50 米圆台的顶面落在 828 米。按 SOM 远景和入口承建方仰拍图校对，另检查灰模、玻璃、百叶、露台、检修吊臂、塔尖。远景统一为 1,034 像素高，避开低处邻楼，在第 95 至 770 行每隔 3 行测左右轮廓，共 226 个截面，两侧平均绝对差约 1.4 像素，仅反映该机位的配准结果。
 

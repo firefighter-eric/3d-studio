@@ -1,0 +1,36 @@
+{
+  "study": "对照哈利法塔竖向亮边，分开调整带色单元玻璃、银色框架和塔尖金属。裙楼石材、平台水景与木面保留柔和高光。",
+  "groups": {
+    "pavement": ["tarmac"],
+    "limestone": ["lightstone","limestone"],
+    "zinc": ["zinc"],
+    "concrete": ["riser","ground"],
+    "brushed": ["titanium","flashing","steel","satin","blade"],
+    "chrome": ["chrome","finger"],
+    "emitter": ["pin","beacon"],
+    "granite": ["granite"],
+    "wood": ["teak","cedar"],
+    "leaf": ["understory","foliage0","foliage2","foliage3","foliage4","foliage1","foliage5"],
+    "paintedSteel": ["coping","soffit","cladding"],
+    "lawn": ["turf"],
+    "lake": ["spa","water"],
+    "anodised": ["mullion","vent","backpan","anodised"],
+    "floatGlass": ["filter","screen"],
+    "lowE": ["unit0","unit2","unit3","unit1","unit4","unit5","atrium","sunset"],
+    "rubber": ["seal","gasket"],
+    "bronze": ["brass-trim"],
+    "marble": ["marble"],
+    "earth": ["bark"]
+  },
+  "tune": {
+    "sunset": {"metal":0.604,"rough":0.242,"coat":0.573,"gain":[1.032,0.98,0.949]},
+    "titanium": {"rough":0.343,"metal":0.85},
+    "unit0": {"metal":0.604,"rough":0.122,"coat":0.573},
+    "unit2": {"metal":0.604,"rough":0.122,"coat":0.573},
+    "unit3": {"metal":0.604,"rough":0.122,"coat":0.573},
+    "unit1": {"metal":0.604,"rough":0.122,"coat":0.573},
+    "unit4": {"metal":0.604,"rough":0.122,"coat":0.573},
+    "unit5": {"metal":0.604,"rough":0.122,"coat":0.573},
+    "atrium": {"metal":0.604,"rough":0.122,"coat":0.573}
+  }
+}
