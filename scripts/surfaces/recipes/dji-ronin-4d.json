@@ -1,0 +1,42 @@
+{
+  "study": "Ronin 4D 的镁合金机架、粉末涂层、黑色电机和斜纹碳纤维分别调光。镜头镀膜与测距窗分色处理，监视器、红灯和固态硬盘的刻字保持可辨。",
+  "files": ["dji/ronin-4d-default"],
+  "groups": {
+    "powder": ["4D powder coat","Carbon satin"],
+    "anodised": ["Black motor alloy","Hard anodised","4D magnesium","Oxide steel"],
+    "well": ["Recess"],
+    "sign": ["White laser etch","Pad print"],
+    "milled": ["Turned edge","Ronin turned lip","Stainless"],
+    "optic": ["Smoked glass","LiDAR window","DL PZ objective"],
+    "grip": ["Ronin overmould","Elastomer"],
+    "brushed": ["PROSSD aluminium"],
+    "bronze": ["Contact"],
+    "emitter": ["Record lamp"],
+    "composite": ["4D twill"],
+    "screen": ["Ronin monitor"],
+    "enamel": ["Safety orange"]
+  },
+  "tune": {
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Black motor alloy": {"rough":0.321,"metal":0.54,"normalGain":1.196,"coat":0.117,"gain":[0.876,0.895,0.91]},
+    "Ronin overmould": {"rough":0.665,"metal":0.023,"normalGain":1.311,"gain":[0.78,0.788,0.813]},
+    "Oxide steel": {"rough":0.254,"metal":0.725,"pitch":0.016},
+    "Safety orange": {"rough":0.316,"metal":0.079,"coat":0.209,"gain":[1.095,1.043,0.933],"pitch":0.022},
+    "White laser etch": {"rough":0.493,"metal":0.074,"gain":[1.062,1.065,1.068]},
+    "4D powder coat": {"metal":0.238,"rough":0.462,"normalGain":1.234,"coat":0.089,"gain":[0.731,0.743,0.76]},
+    "4D magnesium": {"rough":0.354,"metal":0.446,"normalGain":1.226,"coat":0.137,"gain":[0.818,0.836,0.849]},
+    "LiDAR window": {"rough":0.144,"metal":0.221,"coat":0.281,"clear":0.089,"gain":[0.845,1,0.964]},
+    "PROSSD aluminium": {"rough":0.323,"metal":0.736,"normalGain":1.259,"coat":0.091,"gain":[0.915,0.923,0.95]},
+    "Ronin turned lip": {"rough":0.261,"metal":0.695,"pitch":0.0091,"coat":0.154},
+    "DL PZ objective": {"rough":0.117,"metal":0.211,"coat":0.274,"clear":0.083,"filmIor":1.318,"gain":[0.946,1.032,1.064]},
+    "Ronin monitor": {"rough":0.179,"metal":0.063,"coat":0.201,"clear":0.128},
+    "4D twill": {"rough":0.314,"metal":0.351,"coat":0.226,"clear":0.174,"gain":[0.831,0.856,0.879]}
+  }
+}

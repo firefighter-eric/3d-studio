@@ -574,16 +574,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/ronin-4d-default.glb",
-        "bytes": 2878368,
+        "bytes": 4283640,
         "triangles": 699730,
         "meshes": 27,
-        "textures": 4,
+        "textures": 10,
         "dimensions": [
           0.29398319870233536,
           0.2821809072047472,
           0.38797497749328613
         ],
-        "sha256": "ee11cde565d2309235ba3751b67e064d67fb9b006790961729e3fc554153ff7c"
+        "sha256": "abef8ea4a0a2b4234e7e99d3364f54208ad50495ab121e7cffa6c18d57f8e8d6"
       }
     }
   },
