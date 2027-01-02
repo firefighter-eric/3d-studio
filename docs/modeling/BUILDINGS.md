@@ -48,7 +48,7 @@
 
 ### 04 · [NASA 飞行器装配大楼](https://3d-studio-hazel.vercel.app/#models/nasa-vab)
 
-169.843 × 171.76 × 223.307 米 · 341,292 个三角面 · 2.63 MiB · [参数与参考](../../scripts/architecture/nasa-vab.json) · [可编辑建模脚本](../../scripts/architecture/nasa-vab.py)
+169.843 × 171.76 × 223.307 米 · 341,292 个三角面 · 6.68 MiB · [参数与参考](../../scripts/architecture/nasa-vab.json) · [可编辑建模脚本](../../scripts/architecture/nasa-vab.py) · [材质分配](../../scripts/surfaces/recipes/nasa-vab.json)
 
 主楼按 NASA 公布的宽 518、总长 716、高 525 英尺建模（157.89 × 218.24 × 160.02 米）。低跨高 64.01 米，巨门高 138.99 米。整件外廓计入外挑导轨、雨篷及约 11.74 米高的屋顶天线。四组门各有 4 扇横移门与 7 块升降板。按肯尼迪航天中心的两张不同年代照片配准南面与东侧，保留 2024 年南面标牌，校正门罩、压型钢板、旗帜的 50 颗星、转运门内桁架和顶面检修平台。
 
