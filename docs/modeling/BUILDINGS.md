@@ -358,7 +358,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 35 · [新天鹅堡](https://3d-studio-hazel.vercel.app/#models/neuschwanstein)
 
-162.0822 × 92.293 × 59.5675 米 · 8,295,697 个三角面 · 40.91 MiB · [参数与参考](../../scripts/architecture/neuschwanstein.json) · [可编辑建模脚本](../../scripts/architecture/neuschwanstein.py)
+162.0822 × 92.293 × 59.5675 米 · 8,295,697 个三角面 · 61.06 MiB · [参数与参考](../../scripts/architecture/neuschwanstein.json) · [可编辑建模脚本](../../scripts/architecture/neuschwanstein.py) · [材质分配](../../scripts/surfaces/recipes/neuschwanstein.json)
 
 以巴伐利亚申遗图册第 56 页的米制平面为基准，城堡沿山脊约 150 米。上庭院为标高零点，下庭院约低 7.93 米。方塔顶 45 米，北侧楼梯塔取屋顶约 65 米，连风向标约 70.29 米。展示外廓另含弯道、树冠和下延 22 米的岩体。王座厅按施工资料取约 20 × 12 × 14 米，皇冠灯本体高 4 米。歌手厅从东墙到舞台拱廊按 27 × 10 米布置。用玛丽安桥、东门正侧面、北坡和两座大厅等 13 张照片检查 544 个对应点。以解码后模型的邻近顶点投影计，各图平均偏差为画宽的 0.45% 至 1.58%，包含透视、点位选取和以边缘代替塔轴的差异。该指标用来复查视图，无法推算测绘精度。
 
