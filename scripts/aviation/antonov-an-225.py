@@ -3618,3 +3618,36 @@ def speed_brakes(root):
             control = finish(root,name,panel,pivot,pivot)
             animate(control,"brake",end-pivot,sign*35.,(0.,.022,.048))
     finish(root,"spoiler_hinges",fixed)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Keep the yellow and blue stripes clean over a slightly cooler pearl belly.
+    # Differentiate the six titanium fan discs and the warm weathered centrebodies.
+    apply_finishes(root, [
+        layer("W", "paint", .059, .337, .32, coat=(.508,.155), pitch=3.83),
+        layer("Y B U", "paint", .086, .312, .28, coat=(.547,.134), pitch=3.83),
+        layer("A", "paint", .113, .394, .31, coat=(.364,.172), pitch=3.57),
+        layer("F P", "paint", .086, .391, .318, coat=(.411,.158)),
+        layer("I D K", "trim", .077, .635),
+        layer("Z X h", "paint", .102, .647, .345, coat=(.153,.327)),
+        layer("b", "satin", .119, .809, .427, pitch=1.274),
+        layer("k O", "paint", .189, .493, .336, coat=(.224,.231)),
+        layer("V", "glass", .412, .096, coat=(.66,.056)),
+        layer("C", "glass", .473, .125, coat=(.599,.074)),
+        layer("w", "glass", .235, .099, coat=(.661,.054)),
+        layer("M n", "alloy", .922, .328, .433, pitch=.919),
+        layer("L u", "alloy", .842, .437, .452, pitch=1.144),
+        layer("G", "satin", .27, .7, .315),
+        layer("T t", "alloy", .804, .481, .427, pitch=.607),
+        layer("i", "alloy", .927, .342, .342, pitch=.459),
+        layer("s", "alloy", .682, .428, .371),
+        layer("l", "satin", .084, .557, .274),
+        layer("E q", "temper", .764, .58, .653, pitch=.931),
+        layer("S e", "temper", .812, .511, .587, pitch=1.116),
+        layer("R", "rubber", .018, .855, .688, colour="292b2e"),
+        layer("Q", "rubber", .012, .893, .835, colour="373736"),
+        layer("H", "chrome", .971, .137),
+    ])
