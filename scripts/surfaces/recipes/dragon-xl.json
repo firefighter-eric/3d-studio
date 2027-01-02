@@ -1,0 +1,41 @@
+{
+  "study": "Dragon XL 以近月货运概念图为基准，区分浅灰涂层、尾部银箔隔热毯和接驳处加工环。阵列蓝色电池片与背面导电结构使用各自的高光。",
+  "files": ["dragon-xl"],
+  "groups": {
+    "brushed": ["titanium","steel","latch-alloy","brushed-aluminium"],
+    "foil": ["xl-blanket"],
+    "anodised": ["xl-graphite","xl-bus","xl-dark"],
+    "temper": ["engine-alloy","oxide","bell-alloy"],
+    "well": ["shadow"],
+    "enamel": ["ivory","xl-matte","ceramic-white"],
+    "rubber": ["xl-lip","seal"],
+    "milled": ["rim","xl-mirror"],
+    "optic": ["optical-port"],
+    "composite": ["carbon","carbon-satin"],
+    "bronze": ["brass","pv-terminal"],
+    "thermal": ["xl-tape"],
+    "pvGlass": ["xl-cell","xl-glass","xl-indigo"]
+  },
+  "tune": {
+    "optical-port": {"metal":0.431,"rough":0.124,"gain":[0.76,0.958,1.142]},
+    "ceramic-white": {"pitch":0.376,"bump":0.626,"rough":0.333,"coat":0.228,"gain":[1.037,1.024,1.008]},
+    "ivory": {"pitch":0.376,"bump":0.626,"rough":0.403,"metal":0.086,"coat":0.112},
+    "xl-blanket": {"pitch":0.255,"bump":0.884,"rough":0.327,"gain":[1.049,1.05,1.068]},
+    "xl-glass": {"pitch":0.323,"bump":0.281,"rough":0.184},
+    "xl-cell": {"pitch":0.323,"bump":0.281,"rough":0.248},
+    "xl-indigo": {"pitch":0.323,"bump":0.281,"rough":0.209},
+    "xl-matte": {"pitch":0.376,"bump":0.626,"rough":0.563,"coat":0.081},
+    "xl-bus": {"rough":0.304},
+    "xl-lip": {"rough":0.467,"metal":0.306},
+    "titanium": {"pitch":0.216,"bump":0.638},
+    "engine-alloy": {"pitch":0.212,"bump":0.719},
+    "steel": {"pitch":0.216,"bump":0.638},
+    "latch-alloy": {"pitch":0.216,"bump":0.638},
+    "carbon": {"pitch":0.081,"bump":0.627},
+    "oxide": {"pitch":0.212,"bump":0.719},
+    "bell-alloy": {"pitch":0.212,"bump":0.719},
+    "brushed-aluminium": {"pitch":0.216,"bump":0.638},
+    "xl-tape": {"pitch":0.147,"bump":0.709},
+    "carbon-satin": {"pitch":0.081,"bump":0.627}
+  }
+}
