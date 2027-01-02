@@ -3,9 +3,10 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, DataTexture, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
+import { Box3, DataTexture, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer'
+import { refineSpacecraftSurfaces } from './surfaces'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
 import finishes from '../../scripts/surfaces/finishes.json'
@@ -2486,6 +2487,31 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     return
   }
   if (spec.id === 'starship-s43') {
+    // Return flecks change the base color factor only. Keep the ceramic
+    // texture and the original launch copy intact when toggling the pose.
+    const returned = scene.clone(true)
+    const originals = new Map<Mesh, MeshStandardMaterial>()
+    returned.traverse(part => {
+      if (part instanceof Mesh && part.material instanceof MeshStandardMaterial && part.material.userData.returnTone)
+        originals.set(part, part.material)
+    })
+    const release = refineSpacecraftSurfaces(returned, true)
+    const tones = new Set<string>()
+    try {
+      for (const [part, original] of originals) {
+        const mat = part.material
+        assert.ok(mat instanceof MeshStandardMaterial && original.map && original.normalMap && original.roughnessMap)
+        assert.equal(mat.map, original.map)
+        assert.equal(mat.normalMap, original.normalMap)
+        assert.equal(mat.roughnessMap, original.roughnessMap)
+        assert.deepEqual(mat.color.toArray(), mat.userData.returnTone)
+        assert.notDeepEqual(mat.color.toArray(), original.color.toArray())
+        tones.add(mat.name)
+      }
+      assert.deepEqual([...tones].sort(), ['s43-tile-fleck', 's43-tile-silver', 's43-tile-warm'])
+    } finally {
+      release()
+    }
     const orbital = scene.clone(true)
     applyInspectionPose(orbital, spec.id, true)
     orbital.updateMatrixWorld(true)

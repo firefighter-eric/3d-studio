@@ -367,6 +367,13 @@ for shot in shots:
                 if "returnTone" in mat and mat.node_tree:
                     shader = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
                     socket = shader.inputs["Base Color"]
+                    # glTF may multiply a texture by the material's base color.
+                    # Tint only its factor so wear still follows the tile texture.
+                    if socket.is_linked:
+                        mix = socket.links[0].from_node
+                        if mix.type not in {"MIX", "MIX_RGB"} or mix.blend_type != "MULTIPLY":
+                            raise ValueError(f"Unexpected return tone shader in {mat.name}")
+                        socket, = (v for v in mix.inputs if v.enabled and v.type == "RGBA" and not v.is_linked)
                     tones.append((socket, tuple(socket.default_value)))
                     socket.default_value = (*mat["returnTone"], 1)
         render(*shot[:8], distance=pose.get("distance"), orbit_light=pose.get("orbitLight"))
