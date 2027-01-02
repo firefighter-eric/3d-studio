@@ -151,9 +151,9 @@
     "triangles": 16041110,
     "instances": 2497,
     "meshes": 118,
-    "bytes": 12411456,
-    "sha256": "6308f6016249b59380c4605a7b64c357184715e070113311f3f2e408f0559d18",
-    "previewSHA256": "057a09f90dcbf5ce0b4c5e52b63e92828e35ee5c7c8ee1b8205fca1d64bf0aaf"
+    "bytes": 29425468,
+    "sha256": "d5e5bfdc879af9ad03c284993bdfb4ec0c65ae24551e08cadeeeafd958c6757e",
+    "previewSHA256": "12175fadf28c60aa10d76578b97a254fe773ab108b110550d8be2d6aca348d66"
   },
   "burj-khalifa": {
     "size": [
