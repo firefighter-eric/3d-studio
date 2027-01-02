@@ -3502,3 +3502,38 @@ def dorsal_fittings(root):
 def service_trim(root):
     prow(root)
     dorsal_fittings(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Preserve the painted pixel boundaries and heat gradients on the metal skins.
+    # Separate bright overlapping hoop edges from the oxidised nozzle interior.
+    apply_finishes(root, [
+        layer("livery", "satin", .173, .554, .357, pitch=2.13),
+        layer("cone", "satin", .071, .633, .256),
+        layer("fog denim stone sage", "satin", .198, .5, .305),
+        layer("seal groove cable", "trim", .024, .738),
+        layer("matte coal console bezel", "trim", .055, .676),
+        layer("primer cast", "paint", .071, .587, .3, coat=(.164,.25)),
+        layer("glass", "glass", .435, .105, coat=(.67,.057)),
+        layer("landing aqua", "glass", .336, .098, coat=(.571,.066)),
+        layer("visor reflector", "glass", .532, .128, coat=(.56,.085)),
+        layer("steel fastener", "alloy", .867, .413, .419),
+        layer("lateral charcoal slot", "satin", .098, .783, .252),
+        layer("white brick scarlet stripe", "satin", .065, .611, .255),
+        layer("deep_metal", "alloy", .716, .577, .411),
+        layer("patina", "temper", .821, .487, .555, pitch=1.167),
+        layer("char", "temper", .75, .558, .619),
+        layer("nickel silver", "alloy", .897, .359, .475, pitch=.458),
+        layer("inside", "temper", .372, .815, .709),
+        layer("smoked", "temper", .596, .627, .625),
+        layer("bronze", "alloy", .842, .431, .412),
+        layer("rubber", "rubber", .006, .865, .661, colour="25282b"),
+        layer("contact", "rubber", .012, .781, .76, colour="383937"),
+        layer("hub guard", "paint", .08, .499, .273, coat=(.351,.216)),
+        layer("chrome", "chrome", .985, .133),
+        layer("foam glove fabric olive", "weave", .021, .915, .625),
+        layer("strap", "weave", .032, .746, .51, pitch=.037),
+    ])
