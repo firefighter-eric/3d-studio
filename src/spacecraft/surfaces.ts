@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-/** Fine surface response for close inspection; the portable GLB retains PBR defaults. */
+/** Keep the original procedural grain on parts without embedded roughness detail. */
 export function refineSpacecraftSurfaces(root: THREE.Object3D, returning = false) {
   const materials = new Map<THREE.Material, THREE.Material>()
   root.traverse(object => {
@@ -13,7 +13,7 @@ export function refineSpacecraftSurfaces(root: THREE.Object3D, returning = false
       }
       const steel = /steel|weld|titanium|bell-alloy|engine-alloy/.test(source.name)
       const ceramic = /tile|ceramic|carbon/.test(source.name)
-      if (result instanceof THREE.MeshStandardMaterial && (steel || ceramic)) {
+      if (result instanceof THREE.MeshStandardMaterial && !result.roughnessMap && (steel || ceramic)) {
         result.onBeforeCompile = shader => {
           shader.vertexShader = 'varying vec3 vMetalPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvMetalPosition=position;')
           shader.fragmentShader = 'varying vec3 vMetalPosition;\n'+shader.fragmentShader

@@ -1,0 +1,27 @@
+{
+  "study": "猎鹰重型三芯箭体使用细纹白色面漆，压低侧芯连接件的宽高光。级间段与着陆腿露出复材编织，梅林喷管、铜管和热变色内壁分别调校。",
+  "files": ["falcon-heavy"],
+  "groups": {
+    "rubber": ["seal"],
+    "enamel": ["enamel","ivory","ceramic-white"],
+    "brushed": ["titanium","steel"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "tile": ["ceramic-black"],
+    "sign": ["navy","red"],
+    "temper": ["engine-alloy","heat","bell-alloy"],
+    "milled": ["rim"],
+    "bronze": ["copper","brass"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "titanium": {"rough":0.36,"metal":0.833},
+    "heat": {"bump":0.675,"pitch":0.416,"rough":0.528,"gain":[0.884,0.831,0.783]},
+    "carbon-satin": {"rough":0.327},
+    "ivory": {"bump":0.484,"rough":0.387,"pitch":0.518,"coat":0.187},
+    "enamel": {"bump":0.484,"rough":0.307,"pitch":0.518},
+    "ceramic-white": {"bump":0.484,"rough":0.307,"pitch":0.518},
+    "engine-alloy": {"bump":0.675,"pitch":0.416},
+    "bell-alloy": {"bump":0.675,"pitch":0.416}
+  }
+}

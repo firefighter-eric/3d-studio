@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
+import finishes from '../../scripts/surfaces/finishes.json'
 import manifest from './manifest.json'
 import flight16 from './flight16-layout.json'
 import { assetById, createInstances } from '../data/catalog'
@@ -105,8 +106,18 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       'c101-back-shell': [1536, 512], 'c101-pica-x': [768, 768], 'mcc-simulation': [2304, 1296],
     },
   }
-  const maps = coatings[spec.id]
-  if (maps) {
+  // Original decals, terrain and screens have a fixed inventory. Only embedded
+  // material tiles from the finish palette can extend it.
+  const maps: Record<string, number[]> = { ...coatings[spec.id] }
+  const patterns = new Set(Object.values(finishes).flatMap(f => 'pattern' in f ? [f.pattern] : []))
+  for (const image of json.images ?? []) {
+    if (!image.name?.startsWith('finish-')) continue
+    const match = /^finish-([a-z]+)-(mr|normal|tint)$/.exec(image.name)
+    assert.ok(match && patterns.has(match[1]), image.name)
+    const size = ['fossil', 'grain', 'vein', 'anneal', 'mill'].includes(match[1]) ? 384 : 256
+    maps[image.name] = [size, size]
+  }
+  if (Object.keys(maps).length) {
     // Decode embedded maps from their actual GLB buffer in Node, which
     // does not provide an HTMLImageElement for the browser image loader.
     assert.deepEqual(json.images.map((image: {name: string}) => image.name).sort(), Object.keys(maps).sort())
@@ -115,7 +126,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       async loadTexture(index: number) {
         const image = json.images[json.textures[index].source]
         assert.equal(image.uri, undefined)
-        assert.equal(image.mimeType, image.name === 'earth-cloud' ? 'image/png' : 'image/jpeg')
+        assert.equal(image.mimeType, image.name === 'earth-cloud' || image.name.startsWith('finish-') ? 'image/png' : 'image/jpeg')
         const bufferView = await parser.getDependency('bufferView', image.bufferView)
         const { data, info } = await sharp(Buffer.from(bufferView)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
         assert.deepEqual([info.width, info.height], maps[image.name])
@@ -3096,7 +3107,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       const attr = p.geometry.getAttribute('uv')
       assert.equal(attr.count, p.geometry.getAttribute('position').count)
       assert.ok(attr.array.every(Number.isFinite))
-      coated.add(p.material.name)
+      // Keep the original cloth and heat shield map check independent of tint.
+      if (!p.material.map.name.startsWith('finish-')) coated.add(p.material.name)
     })
     assert.deepEqual(coated, new Set(['c1-cloth', 'c1-pica']))
     return

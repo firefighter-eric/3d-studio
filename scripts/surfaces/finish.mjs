@@ -88,7 +88,9 @@ function chartBuilder(root, {json,append}) {
 }
 
 export async function finishGlb(bytes, recipe) {
-  const raw = await unpackGlb(bytes)
+  // NodeIO returns a Uint8Array view. An uncompressed input passes through
+  // unpackGlb unchanged, so retain the view boundaries and Buffer methods.
+  const raw = await unpackGlb(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength))
   const payload = extendGlb(raw)
   const { json } = payload
   const groups = assignments(recipe)
