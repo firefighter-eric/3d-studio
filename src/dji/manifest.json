@@ -377,29 +377,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/avata-360-default.glb",
-        "bytes": 2693236,
+        "bytes": 5018100,
         "triangles": 753352,
         "meshes": 29,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.24600303173065186,
           0.05553600593303364,
           0.1990000158548355
         ],
-        "sha256": "3542bbdb9e2a0936197f9b79cb9e623fc7c1154f0c39c2ba20ac431652870368"
+        "sha256": "b14a07e937d34fb8ea4aa3a58f13755d174280cf6a110da27191a865a37c09c5"
       },
       "panorama": {
         "file": "/models/dji/avata-360-panorama.glb",
-        "bytes": 2692840,
+        "bytes": 5017704,
         "triangles": 753352,
         "meshes": 29,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.24600303173065186,
           0.049730002880096436,
           0.2047880108158071
         ],
-        "sha256": "1bf3851bc89224b6852b0872b9901740a7dea939a9f860f73f76df79593c8d58"
+        "sha256": "dc1f51ad6fa4d0ac651932bf8ec3dce25b3e2bc3424915842327e108bb036db5"
       }
     }
   },
