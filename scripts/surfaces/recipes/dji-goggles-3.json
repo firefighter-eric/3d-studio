@@ -1,0 +1,33 @@
+{
+  "study": "Goggles 3 分开表现硬质棱面、贴面软垫和头带经纬。前视小窗与后部目镜采用两组不同的薄膜反射，屈光环保留车削纹，网罩与内壁降低镜面反光。",
+  "files": ["dji/goggles-3-default"],
+  "groups": {
+    "powder": ["Carbon satin"],
+    "anodised": ["Turned eyecup","Grille trim","Hard anodised"],
+    "shell": ["Lower graphite","Faceted visor"],
+    "composite": ["Aerial composite"],
+    "grip": ["Facial interface","Forehead rest"],
+    "optic": ["Pass through glass","Eyepiece glass","Smoked glass"],
+    "sign": ["Laser mark","Pad print"],
+    "well": ["Recess"],
+    "linen": ["Woven band","Warp thread"]
+  },
+  "tune": {
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Turned eyecup": {"metal":0.608,"rough":0.285,"coat":0.139,"normalGain":1.237},
+    "Lower graphite": {"metal":0.132,"rough":0.469,"normalGain":1.246,"coat":0.112,"gain":[0.879,0.901,0.93]},
+    "Aerial composite": {"metal":0.079,"rough":0.49,"coat":0.104,"normalGain":1.257},
+    "Facial interface": {"metal":0.024,"rough":0.632,"normalGain":1.203,"gain":[0.924,0.924,0.951]},
+    "Grille trim": {"metal":0.278,"rough":0.426,"coat":0.107,"pitch":0.011},
+    "Forehead rest": {"metal":0.032,"rough":0.59,"normalGain":1.23,"gain":[0.927,0.939,0.958]},
+    "Pass through glass": {"rough":0.19,"metal":0.179,"coat":0.146,"clear":0.128,"filmIor":1.354,"gain":[0.977,1.014,1.069]},
+    "Eyepiece glass": {"rough":0.097,"metal":0.254,"coat":0.389,"clear":0.058,"filmIor":1.28,"gain":[0.912,0.993,1.073]},
+    "Faceted visor": {"metal":0.119,"rough":0.459,"coat":0.132,"clear":0.329,"normalGain":1.254,"gain":[1.004,1.002,0.997]},
+    "Woven band": {"rough":0.744,"normalGain":1.21,"gain":[0.848,0.869,0.909]},
+    "Warp thread": {"rough":0.789,"normalGain":1.261,"gain":[1.057,1.064,1.093]}
+  }
+}
