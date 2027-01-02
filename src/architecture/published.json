@@ -216,9 +216,9 @@
     "triangles": 10641150,
     "instances": 3218,
     "meshes": 166,
-    "bytes": 12644004,
-    "sha256": "fc5e670ec1df2da1b5fa451b28c20b3a5f647c3474b9447dc559d12869451e12",
-    "previewSHA256": "6854abe61ecf1196b5f623eaa5b7af17c3182b4311ed51185399eff9b68c28ea"
+    "bytes": 30373652,
+    "sha256": "2ae7caaee0066072481490c74550162473d42d2ed088806042816df288ef097e",
+    "previewSHA256": "df356c1d3b1dc3fb4a401682b1ab126e7242ff5e3eecb05362f76430f04cc20f"
   },
   "taipei-101": {
     "size": [

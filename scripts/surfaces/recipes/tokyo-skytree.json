@@ -1,0 +1,33 @@
+{
+  "study": "把晴空塔的白色保护涂层、偏蓝的结构杆件和镀锌件分开。两层观景区的倾斜玻璃保持通透，玻璃地板高光稍窄。",
+  "groups": {
+    "zinc": ["galv-dark","galvanised","zinc"],
+    "paintedSteel": ["sora","aijiro","socket","seam","soffit","rail","metal-panel","ivory","shaft-wall","pipe-blue","cladding"],
+    "anodised": ["clamp","astragal","light-trim","anodised"],
+    "emitter": ["guide","beacon","lamp","exit"],
+    "brushed": ["steel"],
+    "limestone": ["limestone","lobby"],
+    "floatGlass": ["clear","inclined","shuttle","galleria","glass-floor"],
+    "leaf": ["foliage0","foliage1","foliage2","foliage3","foliage4","foliage5"],
+    "granite": ["granite"],
+    "lawn": ["turf","roof"],
+    "slate": ["slate"],
+    "sign": ["ink","lane","logo","way"],
+    "concrete": ["ipanel","ash","joint","precast","paving"],
+    "wood": ["oak","cedar","wooden","rosewood"],
+    "rubber": ["rubber","gasket","silicone"],
+    "glaze": ["porcelain"],
+    "chrome": ["chrome","mirror"],
+    "lowE": ["shaft-glass","bluegrey"],
+    "bronze": ["equinox","brass"],
+    "ceramicFrit": ["frit"],
+    "stone": ["stone"],
+    "earth": ["bark"],
+    "iron": ["drain"]
+  },
+  "smooth": ["socket","rail","seam","clamp"],
+  "tune": {
+    "aijiro": {"metal":0.225,"rough":0.319,"gain":[1.014,1.043,1.079]},
+    "glass-floor": {"rough":0.096,"metal":0.202,"clear":0.064}
+  }
+}
