@@ -1722,7 +1722,7 @@
     "builder": "Blender MCP"
   },
   "hawthorne-mission-control": {
-    "bytes": 4705960,
+    "bytes": 8164236,
     "triangles": 830123,
     "meshes": 503,
     "hullTiles": 0,
@@ -1732,7 +1732,7 @@
       26.942999839782715
     ],
     "units": "metres",
-    "sha256": "7e18e645d6f6df5da17d0aace6df0d929950c8c18f096aff98de7ba32368145a",
+    "sha256": "27e73aa56b8a7a7e63e195bcc77ce6eac5b37c1df56a7067f3322f52f4a58217",
     "builder": "Blender MCP"
   },
   "flight16-earth": {
