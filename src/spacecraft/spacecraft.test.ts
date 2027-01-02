@@ -82,12 +82,14 @@ function assertTransport(scene: Object3D, turned: Object3D, triangles: number, a
   dispose()
 }
 
-for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
-  const bytes = await readFile(new URL(`../../public/models/${spec.id}.glb`, import.meta.url))
+// Fit checks can open two distinct GLBs. Each needs its own image inventory,
+// texture indices and buffer views, even when the finishes have the same names.
+async function loadAssembly(id: keyof typeof manifest) {
+  const bytes = await readFile(new URL(`../../public/models/${id}.glb`, import.meta.url))
   assert.equal(bytes.readUInt32LE(0), 0x46546c67)
   assert.equal(bytes.readUInt32LE(4), 2)
   assert.equal(bytes.readUInt32LE(8), bytes.length)
-  assert.equal(bytes.length, manifest[spec.id].bytes)
+  assert.equal(bytes.length, manifest[id].bytes)
   assert.ok(bytes.length < 12 * 1024 * 1024, 'Avoid accidental unbounded asset growth')
   const json = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
@@ -108,7 +110,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   }
   // Original decals, terrain and screens have a fixed inventory. Only embedded
   // material tiles from the finish palette can extend it.
-  const maps: Record<string, number[]> = { ...coatings[spec.id] }
+  const maps: Record<string, number[]> = { ...coatings[id] }
   const patterns = new Set(Object.values(finishes).flatMap(f => 'pattern' in f ? [f.pattern] : []))
   for (const image of json.images ?? []) {
     if (!image.name?.startsWith('finish-')) continue
@@ -130,7 +132,9 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
         const bufferView = await parser.getDependency('bufferView', image.bufferView)
         const { data, info } = await sharp(Buffer.from(bufferView)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
         assert.deepEqual([info.width, info.height], maps[image.name])
-        return new DataTexture(new Uint8Array(data.buffer, data.byteOffset, data.byteLength), info.width, info.height)
+        const texture = new DataTexture(new Uint8Array(data.buffer, data.byteOffset, data.byteLength), info.width, info.height)
+        texture.name = image.name
+        return texture
       },
     }))
   } else {
@@ -138,6 +142,11 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   }
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
   const { scene } = await loader.parseAsync(buffer, '')
+  return { bytes, json, scene }
+}
+
+for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
+  const { bytes, json, scene } = await loadAssembly(spec.id)
   // Rotating a tapered truss can put a corner of its local box above every vertex.
   const bounds = new Box3().setFromObject(scene, true)
   assert.ok(Math.abs(bounds.getSize(new Vector3()).y - spec.height) < 0.1)
@@ -2666,9 +2675,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(tiles.children.length * tiles.userData.holesPerPanel, 10368)
     const up = new Vector3(0, 1, 0)
     const down = new Vector3(0, -1, 0)
-    const article = await readFile(new URL('../../public/models/super-heavy-b23.glb', import.meta.url))
-    const { scene: booster } = await loader.parseAsync(
-      article.buffer.slice(article.byteOffset, article.byteOffset + article.byteLength) as ArrayBuffer, '')
+    const { scene: booster } = await loadAssembly('super-heavy-b23')
     booster.position.y = offset
     booster.updateMatrixWorld(true)
     const closed = opened.getObjectByName('m2-cartridges')!
@@ -3038,9 +3045,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const stand = scene.getObjectByName('btr-stand')!
     assert.equal(stand.userData.vehicle, 'super-heavy-b23')
     assert.equal(stand.userData.stations, 20)
-    const file = new URL('../../public/models/super-heavy-b23.glb', import.meta.url)
-    const buffer = await readFile(file)
-    const { scene: booster } = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '')
+    const { scene: booster } = await loadAssembly('super-heavy-b23')
     booster.position.y = stand.userData.loadedBase
     booster.rotation.y = stand.userData.vehicleYaw
     booster.updateMatrixWorld(true)
@@ -3063,9 +3068,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const stand = scene.getObjectByName('str-stand')!
     assert.equal(stand.userData.vehicle, 'starship-s43')
     assert.equal(stand.userData.stations, 6)
-    const file = new URL('../../public/models/starship-s43.glb', import.meta.url)
-    const buffer = await readFile(file)
-    const { scene: ship } = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '')
+    const { scene: ship } = await loadAssembly('starship-s43')
     ship.position.y = stand.userData.loadedBase
     ship.rotation.y = stand.userData.vehicleYaw
     for (const end of ['aft', 'forward']) for (const sign of [-1, 1]) {
