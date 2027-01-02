@@ -644,7 +644,7 @@
     "builder": "Blender MCP"
   },
   "dragon-cupola": {
-    "bytes": 5535080,
+    "bytes": 9481520,
     "triangles": 452527,
     "meshes": 211,
     "hullTiles": 0,
@@ -654,7 +654,7 @@
       4.940000057220459
     ],
     "units": "metres",
-    "sha256": "4e202ff3c1f2b83faa3405a79b3f194ec51314a302b6a1aa1912c5cd01e4e9dc",
+    "sha256": "eb0b495e53a690520b1b9ca18ff874738e6b9abf00ebb56a255f8b71ad2ee889",
     "builder": "Blender MCP"
   },
   "dragon-polaris": {
