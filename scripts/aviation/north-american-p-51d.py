@@ -4255,3 +4255,47 @@ def polished_skin(root):
         values = me.color_attributes.new(name='Patina',type='BYTE_COLOR',domain='CORNER')
         values.data.foreach_set('color',shades)
         me.update()
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Preserve the Old Crow checkerboard, panel-specific patina and stencils.
+    # Lacquer on the wing is intentionally softer than bare polished fuselage sheet.
+    apply_finishes(root, [
+        layer("rubbed-alloy alloy", "alloy", .928, .283, .29, pitch=.798),
+        layer("rubbed-clad clad", "alloy", .94, .32, .291, pitch=.913),
+        layer("rubbed-skin skin", "alloy", .906, .398, .372, pitch=.856),
+        layer("sheet cool", "alloy", .894, .424, .416),
+        layer("rubbed-silver silver", "paint", .541, .446, .316, coat=(.302,.176), pitch=1.696),
+        layer("rubbed-edge edge", "alloy", .758, .402, .344),
+        layer("bright runner spun rim", "alloy", .926, .313, .425, pitch=.429),
+        layer("patch steel plug", "alloy", .822, .531, .467),
+        layer("mat boot strip", "satin", .083, .787, .374, pitch=.712),
+        layer("red gold tip darkred ochre", "paint", .054, .334, .267, coat=(.524,.14), pitch=.819),
+        layer("blade", "paint", .106, .397, .302, coat=(.425,.197), pitch=.724),
+        layer("rubbed-tail tail", "paint", .066, .448, .306, coat=(.271,.248), pitch=.967),
+        layer("black insignia letters white", "paint", .079, .41, .252, coat=(.328,.195)),
+        layer("glass", "glass", .248, .079, coat=(.729,.054)),
+        layer("screen", "glass", .291, .102, coat=(.636,.06)),
+        layer("clear", "glass", .212, .078, coat=(.677,.051)),
+        layer("frosted", "glass", .138, .27, coat=(.246,.193)),
+        layer("frit seam shadow hose", "trim", .045, .719),
+        layer("inner green rib cup", "paint", .109, .634, .379, coat=(.147,.257)),
+        layer("rubber", "rubber", .008, .81, .794, colour="39393a"),
+        layer("sidewall", "rubber", .015, .796, .599, colour="24262a"),
+        layer("badge", "trim", .011, .58),
+        layer("chrome shock", "chrome", .978, .11),
+        layer("patina oxide", "temper", .771, .541, .599, pitch=.487),
+        layer("gunmetal char", "temper", .467, .781, .651, pitch=.362),
+        layer("grille", "liner", .612, .675, .651, pitch=.154),
+        layer("wheel brass", "alloy", .792, .487, .45),
+        layer("strut", "paint", .436, .528, .372, coat=(.146,.266)),
+        layer("rubbed-canvas", "weave", .015, .917, .71, pitch=.081),
+        layer("rubbed-web stitch", "weave", .037, .797, .59, pitch=.047),
+        layer("rubbed-leather leather hide", "satin", .019, .642, .472, coat=(.157,.33), pitch=.195),
+        layer("seat olive panel", "paint", .104, .592, .296, coat=(.185,.257)),
+        layer("bakelite", "trim", .045, .27, coat=(.327,.136)),
+        layer("lamp mirror", "chrome", .883, .149),
+    ])
