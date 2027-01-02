@@ -1,0 +1,31 @@
+{
+  "study": "悉尼歌剧院的两种白瓷片保留亮釉与哑面差异，压低混凝土肋架的反光。基座粉色花岗岩、木构和倾斜玻璃分别校色。",
+  "groups": {
+    "stone": ["stone","tide","stain"],
+    "zinc": ["zinc"],
+    "iron": ["drain"],
+    "pavement": ["tarmac"],
+    "granite": ["tarana","pebble","rise"],
+    "concrete": ["paving","cement","fins","cream","tile-bed"],
+    "well": ["mouth","shadow","reveal"],
+    "lowE": ["float","fins-blue","teal","marine"],
+    "anodised": ["mullion","anodised"],
+    "patina": ["patina"],
+    "bronze": ["brass-trim"],
+    "gilt": ["gold"],
+    "emitter": ["led","opal"],
+    "brushed": ["flashing"],
+    "wood": ["cocoa","ebony","bush","cedar"],
+    "ceramicFrit": ["unglazed","frit"],
+    "chrome": ["chrome"],
+    "floatGlass": ["smoke","amber"],
+    "glaze": ["hoganas","snow"]
+  },
+  "smooth": ["fins","cement","pebble","gold","patina","frit"],
+  "tune": {
+    "unglazed": {"rough":0.602,"coat":0.066,"metal":0.01,"pattern":"lime","bump":0.92,"gain":[1.038,1.011,0.965]},
+    "snow": {"rough":0.139,"coat":0.542,"clear":0.113},
+    "tarana": {"rough":0.584,"metal":0.025,"coat":0.038,"gain":[1.063,1.003,0.995]},
+    "amber": {"gain":[1.038,0.972,0.902],"metal":0.321}
+  }
+}
