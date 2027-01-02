@@ -966,7 +966,7 @@
     "builder": "Blender MCP"
   },
   "dragon-inflight-abort": {
-    "bytes": 6940220,
+    "bytes": 11228668,
     "triangles": 717936,
     "meshes": 339,
     "hullTiles": 0,
@@ -976,7 +976,7 @@
       4.940000059605352
     ],
     "units": "metres",
-    "sha256": "e74cf1083083c16d33fe96cf474bcb6b6292267b9c97ca2af0288cf889daea27",
+    "sha256": "eb2904aa9676f3b554aa5de5b1c80e6259e07bc7dee55196f8ccb5a4fc34cef2",
     "builder": "Blender MCP"
   },
   "starship-flight-10": {
