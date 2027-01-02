@@ -357,16 +357,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/neo-2-default.glb",
-        "bytes": 2748356,
+        "bytes": 3880952,
         "triangles": 581182,
         "meshes": 61,
-        "textures": 3,
+        "textures": 10,
         "dimensions": [
           0.17100000381469727,
           0.040998589247465134,
           0.14699144661426544
         ],
-        "sha256": "a70dec0991cf35bc3d6efbd3d2fd15f37ed361b3f266f8dd6d7986f76be84941"
+        "sha256": "90a89a42f8cb05885ccf7309d115e86f1f84dde85bf104b46e3f25eeaeca3667"
       }
     }
   },
