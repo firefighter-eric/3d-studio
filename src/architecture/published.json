@@ -294,9 +294,9 @@
     "triangles": 5312320,
     "instances": 1301,
     "meshes": 291,
-    "bytes": 8528120,
-    "sha256": "ba32f778bd61fa28e913fa9f114245deb17361f2488d5bd46c882663b838b138",
-    "previewSHA256": "9446fa782730adf32cfa87b04a8befccb42cbc04e069440c3bd59e380200dda8"
+    "bytes": 14749468,
+    "sha256": "c9b770ce9705317b1387b9fa35ee78becbce260af34fb388d2e469b7ebec4daf",
+    "previewSHA256": "b557e603fafdc6aa0cd5fcddec54a4e716a7e83480cfe13481b9673f8f98ebef"
   },
   "cctv-headquarters": {
     "size": [

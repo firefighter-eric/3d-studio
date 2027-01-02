@@ -238,7 +238,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 23 · [应县木塔](https://3d-studio-hazel.vercel.app/#models/yingxian-wooden-pagoda)
 
-49.697 × 65.838 × 53.3655 米 · 5,312,320 个三角面 · 8.13 MiB · [参数与参考](../../scripts/architecture/yingxian-wooden-pagoda.json) · [可编辑建模脚本](../../scripts/architecture/yingxian-wooden-pagoda.py)
+49.697 × 65.838 × 53.3655 米 · 5,312,320 个三角面 · 14.07 MiB · [参数与参考](../../scripts/architecture/yingxian-wooden-pagoda.json) · [可编辑建模脚本](../../scripts/architecture/yingxian-wooden-pagoda.py) · [材质分配](../../scripts/surfaces/recipes/yingxian-wooden-pagoda.json)
 
 以 2011 年测量的正南地面至刹顶 65.838 米为准。常见 67.31 米为复原高度。底层含副阶面阔取 30.27 米，按相对两排柱脚的轴线计。明层柱高、内槽与外槽开间参照发表的测绘均值。三张照片共取 95 个参照点，压缩后按同机位复核了六重出檐、南门和台基转角。三个视角的平均投影偏差在画幅宽度的 0.76% 至 1.05% 之间，反映画面吻合度。
 
