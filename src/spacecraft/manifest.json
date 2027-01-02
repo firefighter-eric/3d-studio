@@ -1666,7 +1666,7 @@
     "builder": "Blender MCP"
   },
   "starbase-build-site": {
-    "bytes": 2908216,
+    "bytes": 6323188,
     "triangles": 1158682,
     "meshes": 4064,
     "hullTiles": 0,
@@ -1676,7 +1676,7 @@
       630.5697331404709
     ],
     "units": "metres",
-    "sha256": "19e678db86fb5eea4faf984a1ca9e1640dc5e9f1d4e8405f620a7ac4860e4809",
+    "sha256": "b4b70cfbc55e7129c685ccb14c4e689990af9b44cfb4a68c731bcf543da45e42",
     "builder": "Blender MCP"
   },
   "starbase-booster-transport": {
