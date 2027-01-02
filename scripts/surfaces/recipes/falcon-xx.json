@@ -1,0 +1,39 @@
+{
+  "study": "Falcon XX 依据概念资料保留长整流罩的缎面反射，区分尾段鼓包、浅色接缝和多喷管内圈的烧蚀色。 鹰徽采用沿圆柱连续着色的油墨，字标与级间段复材独立。",
+  "files": ["falcon-xx"],
+  "cylindricalPrints": ["falcon-crest-2","vertical-2010-type"],
+  "groups": {
+    "composite": ["carbon-satin","carbon"],
+    "brushed": ["titanium","steel","alloy-wrap","brushed-aluminium"],
+    "rubber": ["seal"],
+    "enamel": ["pearl-skin","ivory","pearl-seam","enamel"],
+    "weld": ["seam"],
+    "sign": ["red","ink-blue","early-blue","navy","carbon-ink"],
+    "linen": ["aft-felt"],
+    "bronze": ["brass","brazed-rim","copper"],
+    "temper": ["engine-alloy","bell-alloy","liner-graphite","liner-sand","heat","smoke-metal"],
+    "milled": ["rim"],
+    "well": ["shadow"],
+    "thermal": ["cloth-joint"]
+  },
+  "tune": {
+    "pearl-skin": {"rough":0.313,"metal":0.243,"coat":0.273,"pitch":0.863,"bump":0.586},
+    "pearl-seam": {"rough":0.371,"metal":0.366,"coat":0.195,"bump":0.662},
+    "smoke-metal": {"bump":0.838,"metal":0.629,"rough":0.363},
+    "liner-sand": {"bump":0.716,"metal":0.651,"rough":0.437},
+    "liner-graphite": {"bump":0.838,"metal":0.606,"rough":0.488,"gain":[0.909,0.925,0.952]},
+    "brazed-rim": {"rough":0.339,"metal":0.796,"pitch":0.188,"bump":0.581},
+    "aft-felt": {"rough":0.86,"pitch":0.209},
+    "ink-blue": {"rough":0.49,"metal":0.082,"coat":0.067},
+    "cloth-joint": {"rough":0.491,"metal":0.188,"pitch":0.158,"bump":0.602},
+    "brushed-aluminium": {"metal":0.757,"rough":0.329},
+    "bell-alloy": {"bump":0.774,"rough":0.367},
+    "carbon-satin": {"pitch":0.16,"bump":0.653},
+    "carbon": {"pitch":0.16,"bump":0.653},
+    "engine-alloy": {"bump":0.838},
+    "heat": {"bump":0.838},
+    "red": {"rough":0.581,"metal":0.019,"coat":0.038,"gain":[1.072,1.014,1.016]},
+    "carbon-ink": {"metal":0.011,"rough":0.59,"coat":0.037,"gain":[0.858,0.884,0.899]},
+    "early-blue": {"rough":0.547,"metal":0.079,"coat":0.05}
+  }
+}
