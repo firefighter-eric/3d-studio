@@ -1575,3 +1575,45 @@ def landing_lights(root):
             for x in (22,25,28,30):
                 stroke(b,"Gasket",rows[x],.016,9)
         finish(root,"ram-intakes",b)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Keep the Emirates gold lettering metallic and the flag colours under one clear layer.
+    # Use a fine acoustic liner inside the GP7200 and a softer sheen on both decks of windows.
+    apply_finishes(root, [
+        layer("Porcelain Pearl", "paint", .053, .304, .315, coat=(.599,.129), pitch=3.882),
+        layer("Gold", "paint", .674, .347, .243, coat=(.417,.154), pitch=1.419),
+        layer("Red Scarlet Claret Graphite Slate CarbonBlack Cloud Aqua Leaf Jade", "paint", .106, .328, .265, coat=(.509,.144), pitch=2.465),
+        layer("Shade", "glass", .205, .219, coat=(.443,.119)),
+        layer("Liner", "liner", .487, .617, .679, pitch=.173),
+        layer("Silence", "liner", .206, .748, .646, pitch=.153),
+        layer("Carbon", "alloy", .66, .435, .329, pitch=.526),
+        layer("Radome", "paint", .034, .389, .293, coat=(.371,.204), pitch=1.977),
+        layer("Fairing Pylon", "paint", .088, .388, .298, coat=(.422,.164)),
+        layer("Belly Flap", "paint", .173, .424, .313, coat=(.327,.186), pitch=3.09),
+        layer("Seam Score", "trim", .233, .469),
+        layer("Edge", "alloy", .575, .424, .335),
+        layer("Gasket Dark Mouth", "trim", .044, .689),
+        layer("Cockpit", "glass", .357, .076, coat=(.729,.047)),
+        layer("Heat", "glass", .479, .109, coat=(.682,.069)),
+        layer("Window", "glass", .376, .119, coat=(.633,.075)),
+        layer("Sheer", "glass", .286, .158, coat=(.482,.09)),
+        layer("Steel Rivet Amber", "alloy", .804, .446, .392),
+        layer("Mullion", "alloy", .713, .38, .317),
+        layer("Silver", "alloy", .926, .29, .367, pitch=.94),
+        layer("Titanium", "alloy", .884, .372, .407, pitch=.587),
+        layer("Chrome", "chrome", .976, .119),
+        layer("Spinner", "paint", .219, .341, .257, coat=(.376,.155), pitch=.735),
+        layer("Hot", "temper", .821, .454, .538, pitch=1.226),
+        layer("Trail", "temper", .772, .552, .592, pitch=.916),
+        layer("Rubber", "rubber", .016, .816, .644, colour="292b2e"),
+        layer("Tread", "rubber", .009, .858, .802, colour="363737"),
+        layer("Letter Grease", "trim", .04, .652),
+        layer("Hub", "paint", .314, .481, .327, coat=(.258,.198)),
+        layer("Brake", "alloy", .618, .658, .512),
+        layer("Cabin", "trim", .089, .676),
+        layer("Seat Silk", "weave", .036, .843, .481),
+    ])

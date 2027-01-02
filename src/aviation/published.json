@@ -146,8 +146,8 @@
     "triangles": 4484742,
     "instances": 516,
     "meshes": 385,
-    "bytes": 34299380,
-    "sha256": "01faf7c75bce3f089ba3af1b2d8604daee5ebbcdb88951fcaa19e914bbd442fa",
+    "bytes": 45186224,
+    "sha256": "3bbed02e91f9cab6f256604814a5943750cee5624fd421af553417b86dc273c4",
     "motions": {
       "fan": 4,
       "elevator": 4,
@@ -155,9 +155,25 @@
       "aileron": 6,
       "flap": 6
     },
-    "sourceBytes": 57394832,
-    "sourceSHA256": "2ac84b00eb77d9f3400249719e01a0eae67554d12551384348495aaea3bc1853",
-    "previewSHA256": "38731f25ddd92e0b85aae3e836707a22a7e4896ed0ac7b09b070aabf88a66f15"
+    "finishes": {
+      "materials": 51,
+      "mapped": 37,
+      "images": 16,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 80070908,
+    "sourceSHA256": "ce7a4761471934aa04efa082e487764bc43ee184d2f9fbd88ccc75e51a73bc1f",
+    "previewSHA256": "d3d5cd1631a1eadf37c221a36feef70a909219e6c345ccd2094b43f9e126e98d"
   },
   "boeing-787-9": {
     "size": [
