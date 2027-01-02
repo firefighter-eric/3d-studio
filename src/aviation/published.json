@@ -68,8 +68,8 @@
     "triangles": 1431672,
     "instances": 67,
     "meshes": 63,
-    "bytes": 17144648,
-    "sha256": "026e1f25e730c7bd759ceaf322e7babd634601d7d6704f13f7f473e37b255860",
+    "bytes": 23986316,
+    "sha256": "910412471a82ac4f1aaf0a1e4b0454bb1d8089f338aa5ae440fd293181d45250",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -77,9 +77,25 @@
       "elevator": 2,
       "rudder": 2
     },
-    "sourceBytes": 32964680,
-    "sourceSHA256": "906dae15f33c2fa7fdf850c364909db23c1635ac880cd63519be42f1f575a906",
-    "previewSHA256": "ee53d853c920bde2bd05f716b6277426d475f0b08a6774af85d5078d55b77053"
+    "finishes": {
+      "materials": 33,
+      "mapped": 25,
+      "images": 15,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 44614320,
+    "sourceSHA256": "6f11d8689289d961d142fb2c8d3199febccc6074a796e1470f192ff9e93c739b",
+    "previewSHA256": "07103b9d1cbaf24121edc4af4ad610602f9d5e305874133bdb4219b4ddc5ab29"
   },
   "antonov-an-225": {
     "size": [

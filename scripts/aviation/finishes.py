@@ -88,25 +88,24 @@ def apply_finishes(root, stack):
                 continue
 
             pitches[mat] = pitch or periods[kind]
-            link = tree.links.new
             split = tree.nodes.new("ShaderNodeSeparateColor")
             split.location = (-650, -170)
-            link(image_node(tree, kind, "mr", -1010, -170), split.inputs[0])
+            tree.links.new(image_node(tree, kind, "mr", -1010, -170), split.inputs[0])
             factor = tree.nodes.new("ShaderNodeMath")
             factor.operation = "MULTIPLY"
             factor.location = (-425, -170)
             factor.inputs[1].default_value = rough
-            link(split.outputs[1], factor.inputs[0])
-            link(factor.outputs[0], bs.inputs["Roughness"])
+            tree.links.new(split.outputs[1], factor.inputs[0])
+            tree.links.new(factor.outputs[0], bs.inputs["Roughness"])
 
             bump = tree.nodes.new("ShaderNodeNormalMap")
             bump.location = (-425, -530)
             bump.uv_map = "Surface"
             bump.inputs["Strength"].default_value = relief
-            link(image_node(tree, kind, "normal", -1010, -530), bump.inputs["Color"])
-            link(bump.outputs["Normal"], bs.inputs["Normal"])
+            tree.links.new(image_node(tree, kind, "normal", -1010, -530), bump.inputs["Color"])
+            tree.links.new(bump.outputs["Normal"], bs.inputs["Normal"])
             if coat[0]:
-                link(bump.outputs["Normal"], bs.inputs["Coat Normal"])
+                tree.links.new(bump.outputs["Normal"], bs.inputs["Coat Normal"])
             # Never disconnect the aircraft's original vertex paint or transparency.
             if kind in ("temper", "rubber", "liner", "weave") and not base.is_linked:
                 # glTF recognises the RGBA Mix node (not legacy MixRGB) as
@@ -118,8 +117,8 @@ def apply_finishes(root, stack):
                 dye.inputs[0].default_value = 1.
                 a, b = [p for p in dye.inputs if p.type == "RGBA"]
                 a.default_value = base.default_value
-                link(image_node(tree, kind, "tint", -1010, 245), b)
-                link(next(p for p in dye.outputs if p.type == "RGBA"), base)
+                tree.links.new(image_node(tree, kind, "tint", -1010, 245), b)
+                tree.links.new(next(p for p in dye.outputs if p.type == "RGBA"), base)
 
     scene.view_layers[0].update()
     seen = set()
