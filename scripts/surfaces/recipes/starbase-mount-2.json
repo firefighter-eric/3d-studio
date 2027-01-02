@@ -1,0 +1,37 @@
+{
+  "study": "二号发射座的水冷孔板和内侧衬板保留不同热色，氧化边与水渍呈散光。双快断、支臂、隔热罩和可收回的接头分别校准反光。",
+  "files": ["starbase-mount-2"],
+  "groups": {
+    "iron": ["sb-flange","sb-shoe","m2-liner","sb-warm","m2-oxide","m2-plate"],
+    "anodised": ["sb-shadow"],
+    "paintedSteel": ["sb-primer","m2-hood","m2-light","m2-door"],
+    "brushed": ["sb-rail","sb-cap","titanium","m2-cap"],
+    "rubber": ["sb-black"],
+    "weld": ["m2-stain","m2-streak"],
+    "zinc": ["sb-zinc"],
+    "foil": ["m2-foil"],
+    "lowE": ["sb-glass"],
+    "composite": ["carbon"],
+    "milled": ["rim"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.312,"pitch":0.614,"metal":0.812,"bump":0.593},
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-cap": {"rough":0.335,"metal":0.738,"bump":0.61,"pitch":0.365},
+    "sb-black": {"rough":0.603,"metal":0.12,"bump":0.697,"pitch":0.147},
+    "sb-glass": {"rough":0.153,"metal":0.397,"coat":0.574,"clear":0.101,"pitch":0.788,"bump":0.38},
+    "m2-plate": {"rough":0.495,"metal":0.614,"pitch":0.396,"bump":0.94},
+    "m2-liner": {"rough":0.581,"metal":0.573,"pitch":0.447,"bump":0.851},
+    "m2-stain": {"rough":0.664,"metal":0.39,"pitch":0.366,"bump":0.541},
+    "m2-oxide": {"rough":0.697,"metal":0.329,"bump":1.013,"pitch":0.294,"gain":[1.065,0.968,0.881]},
+    "m2-streak": {"rough":0.641,"metal":0.255,"bump":0.421,"pitch":0.486},
+    "m2-foil": {"rough":0.399,"metal":0.677,"bump":0.515,"pitch":0.231},
+    "m2-hood": {"rough":0.489,"metal":0.399,"coat":0.079},
+    "m2-cap": {"rough":0.416,"metal":0.541,"pitch":0.218}
+  }
+}
