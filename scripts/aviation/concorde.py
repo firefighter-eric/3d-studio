@@ -2805,3 +2805,43 @@ def brake_lines(root):
             ram(b,"Primer",p-axis*.054,p+axis*.016,.035,.023,14)
             bush(p+axis*.013,.016)
         finish(root,"inboard-fittings",b)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Treat the retractable visor and fixed screens as independent layers.
+    # Keep dial markings, lights, and flag colours legible at inspection distance.
+    apply_finishes(root, [
+        layer("Pearl White Porcelain", "paint", .051, .286, .264, coat=(.621,.129), pitch=3.146),
+        layer("Porcelain2 Radome", "paint", .06, .337, .281, coat=(.51,.157), pitch=2.063),
+        layer("Speed Navy Cranberry Flag Titles", "paint", .126, .28, .247, coat=(.586,.134), pitch=2.844),
+        layer("Fairing Flap Pylon Cloud", "paint", .133, .37, .315, coat=(.38,.172)),
+        layer("Edge Leadplate Lead", "alloy", .668, .447, .363),
+        layer("Seam Score", "trim", .198, .473),
+        layer("Bellows", "rubber", .051, .647, .493),
+        layer("Gasket Mouth Dark Inside Mask", "trim", .042, .706),
+        layer("Mullion Steel Rivet Amber", "alloy", .813, .418, .395),
+        layer("Visor", "glass", .452, .107, coat=(.669,.072)),
+        layer("Glass", "glass", .352, .09, coat=(.711,.05)),
+        layer("Tint Heat", "glass", .377, .112, coat=(.652,.069)),
+        layer("Window Sheer", "glass", .327, .133, coat=(.578,.077)),
+        layer("Silver", "alloy", .92, .316, .367),
+        layer("Titanium", "alloy", .881, .386, .411),
+        layer("Liner Carbon", "satin", .423, .619, .329),
+        layer("Silence", "liner", .232, .742, .556),
+        layer("Hot", "temper", .829, .491, .564, pitch=.98),
+        layer("Trail", "temper", .752, .574, .651, pitch=.771),
+        layer("Rubber", "rubber", .011, .822, .698, colour="292b2d"),
+        layer("Tread", "rubber", .016, .858, .835, colour="373838"),
+        layer("Grease Letter", "trim", .059, .644),
+        layer("Enamel Hub", "paint", .359, .455, .329, coat=(.301,.194)),
+        layer("Brake", "alloy", .632, .677, .481),
+        layer("Chrome", "chrome", .977, .117),
+        layer("Primer Cabin", "satin", .091, .731, .349),
+        layer("Console Panel", "paint", .186, .55, .281, coat=(.091,.218), pitch=.416),
+        layer("Bezel Bronze Toggle", "alloy", .57, .463, .361, pitch=.247),
+        layer("Dial", "trim", .153, .326, coat=(.174,.207)),
+        layer("Upholstery Seat", "weave", .015, .88, .619, pitch=.069),
+    ])
