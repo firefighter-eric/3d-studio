@@ -614,16 +614,16 @@
     "variants": {
       "default": {
         "file": "/models/dji/mic-mini-2s-default.glb",
-        "bytes": 1753904,
+        "bytes": 2784912,
         "triangles": 399914,
         "meshes": 20,
-        "textures": 1,
+        "textures": 6,
         "dimensions": [
           0.10630001127719879,
           0.07218881776930175,
           0.08238311856985092
         ],
-        "sha256": "bda9c354fe740b929d9d45f6d4c624ca1f01b59dfb24e4b175afba895938837e"
+        "sha256": "d6889f34f0832b3056b68510b8d084403790f065a3a4c26c3101a64cd9adbebe"
       }
     }
   }
