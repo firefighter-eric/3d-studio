@@ -574,7 +574,7 @@
     "builder": "Blender MCP"
   },
   "red-dragon": {
-    "bytes": 6757756,
+    "bytes": 9769548,
     "triangles": 412449,
     "meshes": 91,
     "hullTiles": 0,
@@ -584,7 +584,7 @@
       3.712683916091919
     ],
     "units": "metres",
-    "sha256": "e9a58d9c3c12b8b2a8083cb145662e92b85cfc595984b589cb5becb70df07455",
+    "sha256": "0f9a439bd01ed344c7f683c2cff9cea62fe829a9673f62e2543198977f3f9efd",
     "builder": "Blender MCP"
   },
   "dragon-xl": {
