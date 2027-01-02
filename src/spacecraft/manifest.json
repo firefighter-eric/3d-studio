@@ -1,6 +1,6 @@
 {
   "falcon-heavy": {
-    "bytes": 4135680,
+    "bytes": 7253080,
     "triangles": 1057984,
     "meshes": 694,
     "hullTiles": 0,
@@ -10,7 +10,7 @@
       5.246988296508789
     ],
     "units": "metres",
-    "sha256": "f1432b4f034eb438811ef7774c86fe63b9a103d303292b34b1f2fd81637a7094",
+    "sha256": "c9d3153b612f1c348900543383c149b046a067d1ca726a960e7931f10b81d849",
     "builder": "Blender MCP"
   },
   "falcon-9": {

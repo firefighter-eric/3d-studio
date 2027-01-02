@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import test from 'node:test'
+import { Document, NodeIO } from '@gltf-transform/core'
 import sharp from 'sharp'
 import { assignments, finishGlb } from './finish.mjs'
 import { project } from './projection.mjs'
@@ -31,6 +32,21 @@ test('shallow floor-plate faces survive Float32 UV storage and a flipped texture
   }
   assert.deepEqual(triangles,[0,1,2, 1,2,3])
   assert.deepEqual(positions,[-7,0,0, .125,0,-17, 1.125000238418579,0,-16, 2.125,0,-15])
+})
+
+test('an unpacked NodeIO view and its Buffer slice produce identical finishes', async () => {
+  const doc = new Document()
+  const xyz = doc.createAccessor().setType('VEC3').setBuffer(doc.createBuffer())
+    .setArray(new Float32Array([0,0,0, 1,0,0, 0,1,0]))
+  const face = doc.createPrimitive().setMaterial(doc.createMaterial('panel')).setAttribute('POSITION', xyz)
+  doc.createScene().addChild(doc.createNode().setMesh(doc.createMesh().addPrimitive(face)))
+  const bytes = await new NodeIO().writeBinary(doc)
+  const storage = new Uint8Array(bytes.length+16).fill(123)
+  storage.set(bytes,8)
+  const recipe = { groups:{ sign:['panel'] } }
+  const result = await finishGlb(storage.subarray(8,-8),recipe)
+  assert.deepEqual(result, await finishGlb(Buffer.from(bytes),recipe))
+  assert.deepEqual(storage.subarray(8,-8),new Uint8Array(bytes))
 })
 
 test('periodic relief is normalized and roughness does not change metalness', async () => {
