@@ -98,7 +98,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 09 · [国家体育场「鸟巢」](https://3d-studio-hazel.vercel.app/#models/beijing-national-stadium)
 
-296.4 × 69.21 × 332.3 米 · 10,112,149 个三角面 · 14.43 MiB · [参数与参考](../../scripts/architecture/beijing-national-stadium.json) · [可编辑建模脚本](../../scripts/architecture/beijing-national-stadium.py)
+296.4 × 69.21 × 332.3 米 · 10,112,149 个三角面 · 31.56 MiB · [参数与参考](../../scripts/architecture/beijing-national-stadium.json) · [可编辑建模脚本](../../scripts/architecture/beijing-national-stadium.py) · [材质分配](../../scripts/surfaces/recipes/beijing-national-stadium.json)
 
 以 2008 年田径赛时构型为参照。屋盖投影南北长 332.3 米，东西宽 296.4 米。按结构设计论文控制高低檐标高 68.5 和 40.1 米，并用竣工资料中的 69.21 米校核含屋面构造的总高。24 个柱位在 313 × 266 米椭圆上约每 37.958 米设一组，屋盖开口 185.3 × 127.5 米。看台按相切圆弧和不同层的排距放样，为走道、出入口及短边大屏留空后排入 91,000 个独立座椅。依据钢构平面分割屋膜，保留内外两套膜面与中间桁架。九道跑道内缘半径 36.5 米，直段各长 84.39 米。对照北侧航拍、西广场、临水及场内实拍，另检查柱脚、交叉楼梯和座椅特写。对导出模型的 24 道外廊楼梯做 43,200 次向上射线抽查，检查斜撑、楼板等是否侵入行走空间。屋面分区在排序前区分内外边界，校验两者之间的平面覆盖面积，允许折线逼近产生 0.1% 的偏差。
 
