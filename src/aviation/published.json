@@ -591,8 +591,8 @@
     "triangles": 1628324,
     "instances": 87,
     "meshes": 80,
-    "bytes": 30629160,
-    "sha256": "9eabe5166c33c34c0530665caed80fab396d7fe365795768200189dcf77f1689",
+    "bytes": 30631264,
+    "sha256": "6aeeee6af26d9b353b320b9652077be328a81035bdbe08b79dfec18941271dab",
     "motions": {
       "propeller": 1,
       "aileron": 2,
@@ -619,9 +619,9 @@
         "weave"
       ]
     },
-    "sourceBytes": 52602440,
-    "sourceSHA256": "7fcc1628ae2fe30c16d3ebe6e65ec370e94bba8035c32551d7a2a99e3858268c",
-    "previewSHA256": "54d60fadd7490046c2daa6a9b29ef1fe524afcba86ae1556235c11e36ae36755"
+    "sourceBytes": 52606280,
+    "sourceSHA256": "5124f68fc1f10653bb10c29cf000afc065959712886462c4366f3aa871dcf828",
+    "previewSHA256": "16cb5dadc014a0c2cc40ac14a3201175fc7ab693c541299194695c30cd807244"
   },
   "shenyang-j-35a": {
     "size": [
