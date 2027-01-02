@@ -1,0 +1,27 @@
+{
+  "study": "S9 概念方案保留钴蓝色三芯布局。铝合金罩壳强化纵向反射，九喷口侧芯与中芯的铜色管线和热氧化区分层处理。",
+  "files": ["falcon-9-s9"],
+  "groups": {
+    "milled": ["rim","tarnished-silver"],
+    "rubber": ["seal"],
+    "brushed": ["aluminium","titanium","steel"],
+    "weld": ["seam"],
+    "enamel": ["ivory","cobalt","blue-collar","blue-rim","blue-panel"],
+    "composite": ["carbon-satin","carbon"],
+    "temper": ["engine-alloy","bell-steel","bell-alloy","heat"],
+    "bronze": ["brass","spun-copper","copper"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "spun-copper": {"rough":0.304,"metal":0.819,"gain":[1.119,0.977,0.869]},
+    "bell-steel": {"rough":0.326,"bump":0.641},
+    "heat": {"rough":0.527},
+    "aluminium": {"rough":0.285,"bump":0.568},
+    "ivory": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "cobalt": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-collar": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-rim": {"metal":0.178,"bump":0.472,"rough":0.328},
+    "blue-panel": {"metal":0.178,"bump":0.472,"rough":0.328}
+  }
+}
