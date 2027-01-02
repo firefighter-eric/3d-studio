@@ -1470,7 +1470,7 @@
     "builder": "Blender MCP"
   },
   "starbase-tower-2": {
-    "bytes": 2517764,
+    "bytes": 4867096,
     "triangles": 1189644,
     "meshes": 1333,
     "hullTiles": 0,
@@ -1480,7 +1480,7 @@
       33.709244386528724
     ],
     "units": "metres",
-    "sha256": "40c054b7795f4035ed077dd864fddc907cd7da3a99c5addefb208f69e9cfc7d1",
+    "sha256": "8f0f8c5b1781419601e0fe5989e80906f9fa448ea1217695b70bf263c9cbb6f9",
     "builder": "Blender MCP"
   },
   "starbase-chopsticks": {
