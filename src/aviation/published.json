@@ -84,8 +84,8 @@
     "triangles": 1431672,
     "instances": 67,
     "meshes": 63,
-    "bytes": 23986316,
-    "sha256": "910412471a82ac4f1aaf0a1e4b0454bb1d8089f338aa5ae440fd293181d45250",
+    "bytes": 23986388,
+    "sha256": "68a499adfa8c685f50b0be10e31484fe8e7756cf657ba2a2095b2e01b8189148",
     "motions": {
       "aileron": 2,
       "canopy": 1,
@@ -109,9 +109,9 @@
         "weave"
       ]
     },
-    "sourceBytes": 44614320,
-    "sourceSHA256": "6f11d8689289d961d142fb2c8d3199febccc6074a796e1470f192ff9e93c739b",
-    "previewSHA256": "07103b9d1cbaf24121edc4af4ad610602f9d5e305874133bdb4219b4ddc5ab29"
+    "sourceBytes": 44614576,
+    "sourceSHA256": "baeaf62aef2bbf8a29b8dac54958ebcf72f0b5b0cc8792323a017c530077e4b2",
+    "previewSHA256": "8e23682a93655f1c24d901f95d237e8c2201a42defd4eda9048bdf2ba53bc7ca"
   },
   "antonov-an-225": {
     "size": [
