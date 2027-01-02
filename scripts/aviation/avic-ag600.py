@@ -3486,3 +3486,35 @@ def blister_latches(root):
 def maintenance(root):
     dorsal_service(root)
     blister_latches(root)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # Keep the waterline and tip markings separate from the subdued marine bottom paint.
+    # Use fine composite texture on the propeller faces and dark resilient de-icing boots.
+    apply_finishes(root, [
+        layer("W", "paint", .041, .313, .277, coat=(.597,.132), pitch=2.961),
+        layer("F P l", "paint", .064, .365, .296, coat=(.482,.16)),
+        layer("d", "paint", .068, .287, .274, coat=(.619,.121), pitch=2.653),
+        layer("B Y N p o", "paint", .099, .319, .237, coat=(.497,.151)),
+        layer("z", "paint", .046, .493, .394, coat=(.314,.23), pitch=1.853),
+        layer("m D I K", "trim", .033, .706),
+        layer("h k X", "paint", .128, .473, .332, coat=(.269,.207)),
+        layer("b", "paint", .07, .539, .306, coat=(.209,.237)),
+        layer("V", "glass", .427, .086, coat=(.708,.052)),
+        layer("C", "glass", .388, .115, coat=(.638,.072)),
+        layer("w", "glass", .281, .099, coat=(.644,.056)),
+        layer("T L", "alloy", .817, .444, .411),
+        layer("M n", "alloy", .915, .327, .399),
+        layer("i", "alloy", .848, .417, .389, pitch=.413),
+        layer("G", "satin", .256, .638, .392),
+        layer("f", "weave", .187, .516, .192, pitch=.078),
+        layer("u1", "rubber", .033, .746, .406, pitch=.31),
+        layer("S e", "temper", .777, .529, .621, pitch=.83),
+        layer("E", "temper", .713, .58, .623, pitch=.642),
+        layer("H", "chrome", .976, .127),
+        layer("R", "rubber", .015, .826, .636, colour="28292b"),
+        layer("Q", "rubber", .012, .851, .797, colour="383939"),
+    ])
