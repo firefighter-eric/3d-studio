@@ -1,0 +1,24 @@
+{
+  "study": "B3 保留纵向色差、顶部开口的肋板与浅金焊接热痕。瓶架、深色气瓶和裙段不锈钢分别调光，压低底部内环亮度。",
+  "files": ["super-heavy-b3"],
+  "groups": {
+    "stainless": ["mill-steel","tinted-steel","sheen-steel"],
+    "milled": ["rim"],
+    "brushed": ["titanium","brushed-steel","steel"],
+    "weld": ["weld","weld-gold"],
+    "temper": ["bell-alloy","engine-alloy","heat"],
+    "well": ["shadow"],
+    "bronze": ["brass"],
+    "sign": ["red"],
+    "enamel": ["ivory"],
+    "composite": ["carbon-satin","carbon"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.678,"bump":0.647,"rough":0.228},
+    "tinted-steel": {"pitch":1.678,"bump":0.613,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"rough":0.361,"bump":0.753,"gain":[1.095,1.014,0.899]},
+    "engine-alloy": {"rough":0.454,"metal":0.754,"gain":[0.887,0.914,0.942]},
+    "mill-steel": {"pitch":1.678,"bump":0.613},
+    "weld": {"rough":0.403,"bump":0.753}
+  }
+}
