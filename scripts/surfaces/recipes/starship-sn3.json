@@ -1,0 +1,29 @@
+{
+  "study": "SN3 三联瓶外壳的斜纹与张紧绳分开处理，压低脚架和舱底金属反光。退火色与短纵缝沿用原板带划分。",
+  "files": ["starship-sn3"],
+  "groups": {
+    "brushed": ["titanium","brushed-steel","steel"],
+    "temper": ["engine-alloy","bell-alloy","scorched"],
+    "weld": ["weld","weld-gold"],
+    "enamel": ["ivory","enamel"],
+    "stainless": ["mill-steel","sheen-steel","tinted-steel","annealed"],
+    "milled": ["rim"],
+    "composite": ["carbon-satin","carbon"],
+    "linen": ["yellow-cord"],
+    "sign": ["pink"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.527,"bump":0.664,"rough":0.221},
+    "annealed": {"pitch":1.527,"bump":0.664,"rough":0.242,"gain":[1.102,1.039,0.987]},
+    "weld-gold": {"rough":0.395,"bump":0.831,"gain":[1.097,1.012,0.864]},
+    "tinted-steel": {"pitch":1.527,"bump":0.664,"rough":0.279,"gain":[0.958,1.024,1.132]},
+    "bell-alloy": {"rough":0.362},
+    "engine-alloy": {"rough":0.43},
+    "scorched": {"rough":0.516,"metal":0.707},
+    "carbon-satin": {"rough":0.375,"bump":0.603},
+    "yellow-cord": {"pitch":0.071,"rough":0.622},
+    "mill-steel": {"pitch":1.47,"bump":0.664,"rough":0.288},
+    "carbon": {"rough":0.431,"bump":0.529},
+    "weld": {"rough":0.415,"bump":0.831}
+  }
+}
