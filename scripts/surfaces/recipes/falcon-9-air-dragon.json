@@ -1,0 +1,29 @@
+{
+  "study": "空射龙飞船方案按翼缘金属、舱体隔热层和抛光挂点分区。舱盖密封条用哑光橡胶，推进器喷管单独压低内壁亮度。",
+  "files": ["falcon-9-air-dragon"],
+  "groups": {
+    "brushed": ["titanium","steel","brushed-aluminium","leading","wing-edge"],
+    "temper": ["draco","bell-alloy","engine-alloy","heat"],
+    "tile": ["ceramic-black","tps-tiles"],
+    "rubber": ["seal","gasket"],
+    "enamel": ["enamel","ivory","parachute-door","gloss-white","ceramic-white"],
+    "bronze": ["brass","spun-bronze","copper"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "well": ["shadow"],
+    "foil": ["insulation"],
+    "sign": ["navy","wine"],
+    "milled": ["rim"]
+  },
+  "tune": {
+    "gloss-white": {"bump":0.39,"rough":0.241},
+    "tps-tiles": {"rough":0.589,"bump":0.79,"gain":[1.018,1.009,0.991]},
+    "insulation": {"rough":0.461,"metal":0.579},
+    "draco": {"rough":0.443},
+    "wing-edge": {"metal":0.495,"rough":0.301},
+    "enamel": {"bump":0.463},
+    "ivory": {"bump":0.463},
+    "parachute-door": {"bump":0.463},
+    "ceramic-white": {"bump":0.463}
+  }
+}
