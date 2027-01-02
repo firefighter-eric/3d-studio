@@ -74,14 +74,48 @@ export function project(position, indices, scale, pitch) {
     }
   }
   const uv = new Float32Array(count*2)
-  for (let i=0; i<count; i++) {
-    const k = find(i), {u,v} = planes[which[k]]
+  function place(i,k,cos,sin) {
+    const {u,v} = planes[which[k]]
     const x = (position[3*i]-position[3*k])*sx/pitch
     const y = (position[3*i+1]-position[3*k+1])*sy/pitch
     const z = (position[3*i+2]-position[3*k+2])*sz/pitch
+    const s = u[0]*x+u[1]*y+u[2]*z
+    const t = -v[0]*x-v[1]*y-v[2]*z
     // De-correlate adjacent panels without amplifying world-coordinate rounding.
-    uv[2*i] = u[0]*x+u[1]*y+u[2]*z+(k%109)/109
-    uv[2*i+1] = -v[0]*x-v[1]*y-v[2]*z+(k%131)/131
+    uv[2*i] = cos*s-sin*t+(k%109)/109
+    uv[2*i+1] = sin*s+cos*t+(k%131)/131
+  }
+  for (let i=0; i<count; i++) place(i,find(i),1,0)
+
+  // An almost straight run of vertices on a floor plate can become exactly
+  // collinear after writing the floats or changing the V origin on import.
+  // Retry only affected islands. Never move a vertex or alter a shared edge.
+  const flip = y => Math.fround(1-y)
+  function collapsed(i) {
+    const a = at(i), b = at(i+1), c = at(i+2)
+    const x = uv[2*b]-uv[2*a], y = uv[2*c]-uv[2*a]
+    const s = uv[2*a+1], t = uv[2*b+1], r = uv[2*c+1]
+    if (x*(r-s)!==y*(t-s) && x*(flip(r)-flip(s))!==y*(flip(t)-flip(s))) return false
+    const ax = position[3*b]-position[3*a], ay = position[3*b+1]-position[3*a+1], az = position[3*b+2]-position[3*a+2]
+    const bx = position[3*c]-position[3*a], by = position[3*c+1]-position[3*a+1], bz = position[3*c+2]-position[3*a+2]
+    return ax*by!==ay*bx || ax*bz!==az*bx || ay*bz!==az*by
+  }
+  function needsRotation(k) {
+    for (let j=first[k]; j; j=next[j-1]) if (collapsed(3*(j-1))) return true
+    return false
+  }
+  for (let k=0; k<count; k++) {
+    if (!first[k] || !needsRotation(k)) continue
+    for (let step=1; step<=64; step++) {
+      const angle = step*.000911
+      const cos = Math.cos(angle), sin = Math.sin(angle)
+      for (let j=first[k]; j; j=next[j-1]) {
+        const i = 3*(j-1)
+        for (let t=i; t<i+3; t++) place(at(t),k,cos,sin)
+      }
+      if (!needsRotation(k)) break
+      if (step===64) throw Error('Check the projected chart near vertex '+k)
+    }
   }
   return uv
 }
