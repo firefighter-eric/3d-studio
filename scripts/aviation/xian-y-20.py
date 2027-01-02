@@ -3698,3 +3698,37 @@ def flap_noses(root):
             nose_knuckles(g,side,x0,x1,True)
             part=finish(mount,"flap_shroud",g,start-Vector(a),start)
             animate(part,"flap",end-start,side*32.)
+
+
+# Assembly: surface_materials
+# Surface tools
+
+def surface_materials(root):
+    # The 11151 scheme is flatter at the radome and warmer on the gear.
+    # Give the ramp a coarse finish, with cleaner metal on the cargo rollers.
+    apply_finishes(root, [
+        layer("F", "satin", .141, .639, .369, pitch=3.65),
+        layer("A", "satin", .062, .721, .254, pitch=2.004),
+        layer("W P", "satin", .169, .596, .354, pitch=2.84),
+        layer("B", "paint", .178, .514, .315, coat=(.225,.237)),
+        layer("y f Y", "paint", .064, .476, .282, coat=(.253,.226)),
+        layer("o G", "satin", .244, .713, .336),
+        layer("K D I", "trim", .088, .7),
+        layer("b", "satin", .14, .929, .593, pitch=.67),
+        layer("X c h Z", "paint", .101, .638, .35, coat=(.161,.289)),
+        layer("k", "paint", .162, .501, .339, coat=(.257,.204)),
+        layer("V", "glass", .417, .093, coat=(.682,.056)),
+        layer("C", "glass", .394, .125, coat=(.597,.071)),
+        layer("j w a", "glass", .389, .117, coat=(.596,.072)),
+        layer("p", "chrome", .86, .169),
+        layer("T", "alloy", .798, .48, .413),
+        layer("L u", "alloy", .857, .42, .435, pitch=.982),
+        layer("n l", "alloy", .899, .354, .415, pitch=.792),
+        layer("M i", "alloy", .926, .329, .377, pitch=.527),
+        layer("s", "paint", .263, .395, .301, coat=(.348,.172)),
+        layer("S E", "temper", .779, .542, .536, pitch=1.128),
+        layer("q e", "temper", .732, .634, .628, pitch=.94),
+        layer("H", "chrome", .977, .117),
+        layer("R", "rubber", .015, .846, .643, colour="27292b"),
+        layer("Q", "rubber", .016, .88, .812, colour="383939"),
+    ])
