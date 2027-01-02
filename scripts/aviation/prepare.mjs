@@ -25,8 +25,13 @@ const preamble = [
 const shared = model.includes('# Airliner tools\n') ? await source('airliner') : ''
 let body = model.replace('# Airliner tools\n', () => shared)
 if (body.includes('# Surface tools\n')) {
-  const finishes = await source('finishes')
-  body = body.replace('# Surface tools\n', () => finishes)
+  // Some airframes already use a geometry helper named layer. Keep the
+  // finish helpers local to the last assembly in both MCP and the archive.
+  const signature = 'def surface_materials(root):\n'
+  const marker = '# Surface tools\n\n' + signature
+  if (!body.includes(marker)) throw Error('Expected the surface_materials assembly')
+  const finishes = (await source('finishes')).replace(/^(?=.)/gm, '    ')
+  body = body.replace(marker, () => signature + finishes)
   await writeSurfaceMaps(base)
 }
 const group = assemblies(body, life, randomUUID())
