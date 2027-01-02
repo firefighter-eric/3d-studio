@@ -472,8 +472,8 @@
     "triangles": 2940859,
     "instances": 177,
     "meshes": 136,
-    "bytes": 28560864,
-    "sha256": "24137fbbea66be6d137d7d38429e9106f4f022a48ea5962706ee13535c0e5771",
+    "bytes": 40786604,
+    "sha256": "afc4ddfed430d1fef3ff8b01cf83ca7e383ebae776acee14a53aa205032877cc",
     "motions": {
       "fan": 4,
       "elevator": 2,
@@ -483,9 +483,24 @@
       "rudder": 2,
       "aileron": 2
     },
-    "sourceBytes": 48795268,
-    "sourceSHA256": "25bcc74f362d31c5c6381dd0b6c750a2dd69db8d865e8bf37a79dfa05c6fd9e6",
-    "previewSHA256": "2b75e22ba4dc253090a50a774617860c7618b4d9ca16adb7e8eb28a36b76111a"
+    "finishes": {
+      "materials": 40,
+      "mapped": 30,
+      "images": 12,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim"
+      ]
+    },
+    "sourceBytes": 71316264,
+    "sourceSHA256": "8cfa920f07e6c1c2519139327c94757abb0466e6d730ce8464ef8cf413afab4d",
+    "previewSHA256": "a26f5c3546357c50454aa56b8c39cb43668c7d9fb8a175afbf70a0b35a2c6084"
   },
   "sukhoi-su-57": {
     "size": [
