@@ -1,0 +1,35 @@
+{
+  "study": "B23 按发射台的浅霜与返场时外露的筒体分别校核。霜缘逐层减弱反射，栅格翼、捕获接口、双快断与 33 台发动机保留独立金属光泽。 霜层按沉积疏密调整冷暖、颗粒与粗糙度。",
+  "files": ["super-heavy-b23"],
+  "groups": {
+    "temper": ["engine-alloy","bell-alloy","f16-heat","heat"],
+    "brushed": ["titanium","steel"],
+    "composite": ["carbon","carbon-satin"],
+    "milled": ["rim"],
+    "weld": ["weld","f16-edge","f16-tack"],
+    "well": ["shadow"],
+    "stainless": ["steel-C","steel-A","f16-blue-steel","f16-dressed-steel","steel-B"],
+    "frost": ["f16-fogged-steel","f16-thin-ice","f16-rime"],
+    "anodised": ["f16-graphite"],
+    "paintedSteel": ["f16-painted"]
+  },
+  "tune": {
+    "steel-A": {"pitch":1.811,"rough":0.267,"bump":0.617},
+    "steel-B": {"pitch":1.811,"rough":0.234,"bump":0.623},
+    "steel-C": {"pitch":1.811,"rough":0.309,"bump":0.682},
+    "f16-dressed-steel": {"pitch":1.811,"rough":0.232,"bump":0.489},
+    "f16-blue-steel": {"pitch":1.811,"rough":0.293,"bump":0.573,"gain":[0.957,1.042,1.126]},
+    "f16-fogged-steel": {"rough":0.573,"metal":0.461,"coat":0.048,"pitch":1.781,"bump":0.793,"gain":[0.917,0.967,1.039],"radius":4.53},
+    "f16-thin-ice": {"rough":0.692,"coat":0.032,"pitch":1.781,"metal":0.139,"bump":0.793,"gain":[0.917,0.967,1.039],"radius":4.53},
+    "f16-rime": {"rough":0.815,"coat":0.018,"pitch":4.893,"metal":0.012,"bump":1.237,"gain":[0.984,1.027,1.055],"radius":4.53},
+    "f16-edge": {"rough":0.357,"metal":0.823,"pitch":0.213,"bump":0.574},
+    "f16-graphite": {"metal":0.539,"rough":0.483,"coat":0.104},
+    "f16-tack": {"rough":0.472,"pitch":0.14,"bump":0.86},
+    "weld": {"rough":0.446,"pitch":0.381,"bump":0.707},
+    "bell-alloy": {"rough":0.371,"bump":0.827},
+    "heat": {"rough":0.484,"bump":0.932},
+    "f16-heat": {"rough":0.487,"metal":0.687,"bump":0.87,"pitch":0.324},
+    "f16-painted": {"rough":0.423,"metal":0.231,"coat":0.133},
+    "carbon": {"rough":0.402,"bump":0.612}
+  }
+}

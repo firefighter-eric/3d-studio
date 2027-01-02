@@ -15,7 +15,7 @@ const shaders = ['common', 'material', 'exhaust', 'air'].map(name => 'src/animat
 const inputs = [
   ...models, ...shaders,
   ...['motion.ts', 'tracks.json'].map(file => 'src/animation/flight16/' + file),
-  ...['geometry.mjs', 'timing.mjs', 'plumes.mjs', 'foreground.py', 'render.mm', 'assets.metal',
+  ...['geometry.mjs', 'finishes.mjs', 'timing.mjs', 'plumes.mjs', 'foreground.py', 'render.mm', 'assets.metal',
     'lod.mjs', 'atmosphere.mjs', 'assets.mjs'].map(file => join(src, file)),
 ]
 const meshes = groups.map(name => name + '.bin')
