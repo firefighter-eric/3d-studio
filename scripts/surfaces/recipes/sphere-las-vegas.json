@@ -1,0 +1,36 @@
+{
+  "study": "保留球面双 UV 灯阵、内屏和灯光图案。盲板、散热栅和金属插座采用不同粗糙度，剧场软包、走廊地毯和玻璃栏板分别处理。",
+  "groups": {
+    "paintedSteel": ["decks","grid","tubes","rain","guard","soffit","cladding","coping","seam","fog","soft-grey","lintel","ribbed"],
+    "anodised": ["service","steel-cast","tray","bead","charcoal","anodised","captive","baffle","pcb","socket","puck"],
+    "emitter": ["glow","azure","ice","indigo","honey","plasma","stop","signal","diffuser","led-off","pulse"],
+    "brushed": ["wear","stainless","brushed","silver","flashing"],
+    "lowE": ["marine","tinted","sunset","window","obsidian","reflective"],
+    "polymer": ["cream","lapis","piping"],
+    "pavement": ["tarmac"],
+    "concrete": ["concrete","precast","paving","putty"],
+    "stone": ["pave1","pave3","pave5","pave2","pave4","stone","sandy","lunar","dune","clay","flint"],
+    "limestone": ["limed","limestone"],
+    "linen": ["linen","velvet","rug","felt","armchair","membrane-b","membrane-a"],
+    "bronze": ["bronze-fine","rose-gold","bronze","brass-trim"],
+    "iron": ["drain"],
+    "well": ["ink","coal","soot","shadow","dark"],
+    "floatGlass": ["edge","door"],
+    "composite": ["carbon"],
+    "wood": ["umber"],
+    "rubber": ["gutta","gasket","mastic"],
+    "zinc": ["zinc","gutter"],
+    "earth": ["bark"],
+    "leaf": ["foliage2","foliage3","foliage0","foliage1","foliage4","foliage5"],
+    "slate": ["shale"],
+    "screen": ["light-field","inner-film"],
+    "chrome": ["polished"],
+    "lacquer": ["piano"]
+  },
+  "smooth": ["baffle","wear","velvet","tinted","bead","rain","service","piping","stone","tray","bronze","sandy","tubes","charcoal","steel-cast","brushed","shale"],
+  "tune": {
+    "light-field": {"metal":0,"coat":0,"rough":0.863},
+    "inner-film": {"metal":0,"coat":0,"rough":0.763},
+    "armchair": {"pitch":0.127,"bump":0.68}
+  }
+}
