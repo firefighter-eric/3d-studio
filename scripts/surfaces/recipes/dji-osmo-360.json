@@ -1,0 +1,32 @@
+{
+  "study": "Osmo 360 保留双面鱼眼镜片的原投影和屏幕画面，石墨外壳、固定镜圈与软质快门分别调整微纹。压低玻璃面雾感，让斜视时的窄高光留在边缘。",
+  "files": ["dji/osmo-360-default"],
+  "groups": {
+    "milled": ["Stainless","Fixed lens rim","Turned edge"],
+    "screen": ["Paddle panorama"],
+    "well": ["Recess"],
+    "anodised": ["Hard anodised","Smooth graphite collar"],
+    "optic": ["Flush cover glass","Main objective","Iris"],
+    "sign": ["Silver key print"],
+    "shell": ["Osmo 360 graphite"],
+    "grip": ["Elastomer","Shutter mat","Side control rubber"],
+    "emitter": ["Flush green indicator"]
+  },
+  "tune": {
+    "Iris": {"rough":0.228,"metal":0.179,"coat":0.294,"clear":0.128},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Paddle panorama": {"metal":0.069,"rough":0.197,"coat":0.291,"clear":0.102},
+    "Flush cover glass": {"rough":0.141,"metal":0.194,"coat":0.371,"clear":0.085},
+    "Silver key print": {"rough":0.426,"metal":0.271,"gain":[1.11,1.11,1.108]},
+    "Fixed lens rim": {"metal":0.637,"rough":0.276,"coat":0.114,"normalGain":1.228},
+    "Osmo 360 graphite": {"metal":0.178,"rough":0.454,"coat":0.108,"normalGain":1.326,"gain":[0.946,0.949,0.965]},
+    "Shutter mat": {"rough":0.627,"metal":0.043,"normalGain":1.158},
+    "Flush green indicator": {"rough":0.189,"metal":0.029,"coat":0.293},
+    "Main objective": {"rough":0.168,"metal":0.15,"coat":0.318,"clear":0.096},
+    "Smooth graphite collar": {"metal":0.493,"rough":0.344,"coat":0.177,"normalGain":1.172},
+    "Side control rubber": {"metal":0.043,"rough":0.647,"normalGain":1.174}
+  }
+}
