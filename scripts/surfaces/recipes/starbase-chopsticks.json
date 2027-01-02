@@ -1,0 +1,27 @@
+{
+  "study": "捕获臂按承力轨、滚轮、缓冲支座和下弦斜撑区分材质。外侧暗漆比轨面散光，支点磨痕与锈迹轻微偏暖，保留张臂后可见的内侧构件。",
+  "files": ["starbase-chopsticks"],
+  "groups": {
+    "anodised": ["sb-shadow"],
+    "brushed": ["sb-rail","sb-cap","sb-cable"],
+    "iron": ["sb-shoe","sb-rust","sb-flange","sb-warm"],
+    "paintedSteel": ["sb-primer","sb-yellow","sb-ivory"],
+    "zinc": ["sb-zinc"],
+    "rubber": ["sb-black"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"metal":0.846,"rough":0.285,"pitch":0.673,"bump":0.61},
+    "sb-shoe": {"metal":0.695,"rough":0.39,"pitch":0.291},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-cap": {"rough":0.335,"metal":0.738,"bump":0.61,"pitch":0.365},
+    "sb-cable": {"rough":0.464,"metal":0.647,"pitch":0.101,"bump":0.856},
+    "sb-ivory": {"metal":0.296,"rough":0.43,"coat":0.133},
+    "sb-black": {"rough":0.692,"metal":0.06,"pitch":0.11,"bump":0.844},
+    "sb-rust": {"rough":0.677,"metal":0.283,"pitch":0.251,"bump":1.158,"gain":[1.096,0.96,0.821]},
+    "sb-yellow": {"rough":0.437,"metal":0.305,"coat":0.139}
+  }
+}

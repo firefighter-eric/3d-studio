@@ -30,7 +30,7 @@
     "public/models/super-heavy-b23.glb": "ae3e38c3ccba52ab4d1955378a0e09ab9bfaae6d75df793f7c79f3e9b839f5a9",
     "public/models/starship-s43.glb": "75951742f5fb7113e0440fff0e679584bdc73e84bc879aa370beff01ba6f7543",
     "public/models/starbase-tower-2.glb": "8f0f8c5b1781419601e0fe5989e80906f9fa448ea1217695b70bf263c9cbb6f9",
-    "public/models/starbase-chopsticks.glb": "2327a7dbc42b46ae450cda8196e79d5036604a5d086bebdc996d4c6964808210",
+    "public/models/starbase-chopsticks.glb": "3343116453befd4a9d8c4feab6aa1f90d4e9ca07e93c2e33fe052fa1cf2527ef",
     "public/models/starbase-ship-qd.glb": "e8fc09bb2a272e499c76fbc745e554f4ad62cefe680fe99e8644416dedccecea",
     "public/models/starbase-viewpoint.glb": "44e996b6d3574ba2480544825b212b8ff80795de9e8f7925596d2d8bcf541d3a",
     "src/animation/flight16/common.glsl": "42c1b4fcbc4d8384dff76513bed4b495da1ec53b6df634980ffdb87873255933",
@@ -51,7 +51,7 @@
     "scripts/flight16/assets.mjs": "b2f71a1a7ed3dc43f94a1ecbb30b68189c4b29824f9253574014b5d557f32fe7"
   },
   "assets": {
-    "ground.bin": "3d53bc1dee94d278c3fe09bdff274173219917deff5cef0ba90752d11aa1cb96",
+    "ground.bin": "65a5ceeba424e314fbad444a87752db95b908caef21dadce16aef069ee1a2aa5",
     "stack.bin": "4a0a9b636b0080fef35cd2d5d94feea30a6283fb14643a07dc4945529f48bde3",
     "ship.bin": "dfcdc8a487a44c15691ada4ae9f44b58879832a3fa13faccdd9bfe98484044ac",
     "booster.bin": "fd7dcf991a8fcfeb92b298e52b22d460bdc618791a8daa8e90ba88dbf7299d5a",
