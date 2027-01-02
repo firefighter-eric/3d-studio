@@ -68,7 +68,7 @@
 
 ### 06 · [东方明珠广播电视塔](https://3d-studio-hazel.vercel.app/#models/oriental-pearl)
 
-158.4 × 468 × 158.4 米 · 1,640,358 个三角面 · 6.87 MiB · [参数与参考](../../scripts/architecture/oriental-pearl.json) · [可编辑建模脚本](../../scripts/architecture/oriental-pearl.py)
+158.4 × 468 × 158.4 米 · 1,640,358 个三角面 · 17.79 MiB · [参数与参考](../../scripts/architecture/oriental-pearl.json) · [可编辑建模脚本](../../scripts/architecture/oriental-pearl.py) · [材质分配](../../scripts/surfaces/recipes/oriental-pearl.json)
 
 以塔脚地坪到天线顶端 468 米为准。直筒直径 9 米，斜撑直径 7 米。下球直径 50 米，位于 68 至 118 米。上球直径 45 米，位于 250 至 295 米。塔座外径 158.4 米，中央大厅直径 60 米。顶部球心标高 342 米，观光层标称 351 米。竖筒与斜撑错位 60° 排列，十一颗球分别连接框架、旅馆或观光层。用金茂大厦俯拍和北外滩长焦实拍拟合相机，检查球心、连廊标高、支架与天线平台，另看玻璃节点、观景台、门厅及扇形雨篷。
 
