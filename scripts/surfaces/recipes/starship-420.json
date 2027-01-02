@@ -1,0 +1,30 @@
+{
+  "study": "S20 与 B4 首次合体形态保留瓦片灰阶、浅色隔热层和深色瓦缝。接口的焊边、可见钢环与栅翼采用不同粗糙度。",
+  "files": ["starship-420"],
+  "groups": {
+    "stainless": ["steel-B","steel-C","steel-A"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "brushed": ["titanium","steel"],
+    "weld": ["weld"],
+    "composite": ["carbon-satin"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "tile": ["tile-1","tile-underlay","tile-0","tile-2","tile-3","ceramic-black"],
+    "thermal": ["insulation"]
+  },
+  "tune": {
+    "steel-C": {"rough":0.321,"bump":0.637,"pitch":1.83},
+    "steel-B": {"rough":0.224,"bump":0.637,"pitch":1.83},
+    "tile-underlay": {"bump":0.938,"pitch":0.27,"rough":0.91,"gain":[0.757,0.806,0.829]},
+    "weld": {"metal":0.738,"rough":0.468,"pitch":0.301,"bump":0.809},
+    "insulation": {"rough":0.761,"metal":0.045,"bump":0.813},
+    "carbon-satin": {"rough":0.396},
+    "steel-A": {"rough":0.256,"bump":0.637,"pitch":1.83},
+    "tile-1": {"bump":0.938,"pitch":0.27},
+    "tile-0": {"bump":0.938,"pitch":0.27},
+    "tile-2": {"bump":0.938,"pitch":0.27},
+    "tile-3": {"bump":0.938,"pitch":0.27},
+    "ceramic-black": {"bump":0.938,"pitch":0.27}
+  }
+}
