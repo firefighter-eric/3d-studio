@@ -1,0 +1,41 @@
+{
+  "study": "第 31-3 组星链在双层堆叠时突出缎面碳板和车削支点，推出后保留电池毯蓝紫深浅、铝制回传反射面和光学终端的独立高光。",
+  "files": ["starlink-group-31-3"],
+  "groups": {
+    "brushed": ["cargo-riser","titanium","cargo-ring","v3-billet","brushed-aluminium","steel"],
+    "composite": ["v3-carbon","carbon-satin","carbon"],
+    "anodised": ["cargo-trace","v3-rail","aluminium-face"],
+    "rubber": ["seal","cargo-stopper"],
+    "milled": ["polished-face","cargo-strut","cargo-reflector"],
+    "bronze": ["cargo-braid"],
+    "temper": ["engine-alloy"],
+    "foil": ["cargo-shield","cargo-tape"],
+    "pvGlass": ["cargo-cell","cargo-blanket","cargo-silicon"],
+    "linen": ["cargo-sash"],
+    "optic": ["cargo-lens"]
+  },
+  "tune": {
+    "cargo-trace": {"rough":0.274,"metal":0.571,"pitch":0.058},
+    "cargo-strut": {"rough":0.229,"metal":0.829,"pitch":0.12},
+    "cargo-braid": {"rough":0.388,"pitch":0.066,"bump":1.09},
+    "cargo-sash": {"rough":0.618,"pitch":0.146,"bump":0.67},
+    "cargo-tape": {"metal":0.544,"rough":0.316,"bump":0.63,"pitch":0.118},
+    "cargo-lens": {"rough":0.059,"metal":0.456,"coat":0.649,"clear":0.048,"gain":[0.806,1.026,1.139]},
+    "cargo-cell": {"metal":0.437,"rough":0.214,"coat":0.368,"pitch":0.451},
+    "cargo-blanket": {"metal":0.324,"rough":0.309,"bump":0.575,"pitch":0.414},
+    "cargo-silicon": {"rough":0.166,"metal":0.502,"coat":0.529,"pitch":0.217},
+    "cargo-reflector": {"rough":0.215,"metal":0.812,"bump":0.399,"pitch":0.245},
+    "aluminium-face": {"metal":0.623,"rough":0.364,"coat":0.098,"clear":0.235,"pitch":0.244,"bump":0.313},
+    "polished-face": {"metal":0.749,"rough":0.236,"coat":0.185,"clear":0.151,"pitch":0.146,"bump":0.387},
+    "cargo-shield": {"metal":0.611,"rough":0.34,"pitch":0.162,"bump":0.336},
+    "cargo-riser": {"pitch":0.207,"bump":0.657},
+    "v3-carbon": {"pitch":0.188,"bump":0.498},
+    "carbon-satin": {"pitch":0.188,"bump":0.498},
+    "titanium": {"pitch":0.207,"bump":0.657},
+    "cargo-ring": {"pitch":0.207,"bump":0.657},
+    "v3-billet": {"pitch":0.207,"bump":0.657},
+    "brushed-aluminium": {"pitch":0.207,"bump":0.657},
+    "carbon": {"pitch":0.188,"bump":0.498},
+    "steel": {"pitch":0.207,"bump":0.657}
+  }
+}

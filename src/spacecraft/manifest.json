@@ -1624,7 +1624,7 @@
     "builder": "Blender MCP"
   },
   "starlink-group-31-3": {
-    "bytes": 2205560,
+    "bytes": 4906444,
     "triangles": 3069120,
     "meshes": 1560,
     "hullTiles": 0,
@@ -1634,7 +1634,7 @@
       5.496000051498413
     ],
     "units": "metres",
-    "sha256": "abd5dd9f23e4d693df0b7d1aebdbd6152010e6055eb0b541fb6d83c39db2ea2c",
+    "sha256": "4929a02b593e79701736a4a14e6533d871a47aa5d1f29472e42478a48ea6038d",
     "builder": "Blender MCP"
   },
   "starship-pez-dispenser": {
