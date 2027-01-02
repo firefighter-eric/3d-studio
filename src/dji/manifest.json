@@ -218,29 +218,29 @@
     "variants": {
       "default": {
         "file": "/models/dji/mini-5-pro-default.glb",
-        "bytes": 2259180,
+        "bytes": 3485236,
         "triangles": 527464,
         "meshes": 29,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.3137286305427551,
           0.09099079668521881,
           0.25925516337156296
         ],
-        "sha256": "70dfd10f06f85964966657b6f418fb6f5da3bbd8c4e3535e53fcfb97ab79375b"
+        "sha256": "aaf283a6fbafd0c473204c496dea37d9da8bc22afea4bf0e81c09a9b2366b6d2"
       },
       "folded": {
         "file": "/models/dji/mini-5-pro-folded.glb",
-        "bytes": 2297320,
+        "bytes": 3523376,
         "triangles": 527464,
         "meshes": 29,
-        "textures": 3,
+        "textures": 9,
         "dimensions": [
           0.0950005054473877,
           0.07432974083349109,
           0.15700001269578934
         ],
-        "sha256": "84a307245faf24d08ed09ccd19cfca232eae155d43b22e4fc77f0011f60440f7"
+        "sha256": "daec222a11226a958d9f4c6d817b596746e5695082d6f307b54c667c81c8c343"
       }
     }
   },
