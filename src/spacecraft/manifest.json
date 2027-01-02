@@ -826,7 +826,7 @@
     "builder": "Blender MCP"
   },
   "starlink-v2": {
-    "bytes": 2257732,
+    "bytes": 4372084,
     "triangles": 2547672,
     "meshes": 1105,
     "hullTiles": 0,
@@ -836,7 +836,7 @@
       0.3315005464144768
     ],
     "units": "metres",
-    "sha256": "6881f2d3cc15355c9185dac76b02f0635d1730bd704a0796a4a51b0fee2f3022",
+    "sha256": "f6cdaccf0dee46c8af4bba337cb638e2470e42eb22355a8163e78e0610ac4f00",
     "builder": "Blender MCP"
   },
   "falcon-x": {
