@@ -1,0 +1,37 @@
+{
+  "study": "第二代手机直连概念按大片阵列与可见边框分别调光。金属阵元膜、编织收边、散热面和电池背面保持四种反射，端部石英窗保留深蓝。",
+  "files": ["starlink-mobile-2"],
+  "groups": {
+    "anodised": ["magnesium","black-metal","panel-brace","pv-reverse","backed-cooler","blank-radiator","tile-core"],
+    "lowE": ["wave-skin","panel-foil"],
+    "brushed": ["edge-braid","titanium","steel","contact","thermal-edge","aluminium-face","contact-rim"],
+    "composite": ["carbon","pv-base"],
+    "pvGlass": ["cell-glass","cell-cobalt","pv-mid","cell-indigo"],
+    "optic": ["quartz"]
+  },
+  "tune": {
+    "cell-cobalt": {"pitch":0.255,"bump":0.273,"rough":0.248,"metal":0.331},
+    "cell-glass": {"pitch":0.255,"bump":0.273,"rough":0.162,"metal":0.399},
+    "cell-indigo": {"pitch":0.255,"bump":0.273,"rough":0.215},
+    "magnesium": {"pitch":0.198,"bump":0.562,"rough":0.391,"metal":0.724,"coat":0.123},
+    "contact": {"bump":0.381,"pitch":0.09,"rough":0.317},
+    "wave-skin": {"bump":0.196,"pitch":0.617,"rough":0.224,"metal":0.673,"gain":[0.989,1.008,1.049]},
+    "panel-foil": {"bump":0.305,"pitch":0.617,"rough":0.194,"metal":0.73,"gain":[1.023,1.034,1.06]},
+    "edge-braid": {"bump":0.561,"pitch":0.211,"rough":0.256},
+    "pv-reverse": {"pitch":0.198,"bump":0.562,"rough":0.326,"metal":0.353},
+    "pv-base": {"pitch":0.123,"bump":0.714,"rough":0.353,"metal":0.268},
+    "quartz": {"rough":0.117,"metal":0.438},
+    "black-metal": {"pitch":0.198,"bump":0.562},
+    "carbon": {"pitch":0.123,"bump":0.714},
+    "titanium": {"bump":0.644,"pitch":0.211},
+    "panel-brace": {"pitch":0.198,"bump":0.562},
+    "steel": {"bump":0.644,"pitch":0.211},
+    "pv-mid": {"pitch":0.255,"bump":0.273},
+    "thermal-edge": {"bump":0.644,"pitch":0.211},
+    "aluminium-face": {"bump":0.644,"pitch":0.211},
+    "backed-cooler": {"pitch":0.198,"bump":0.562},
+    "blank-radiator": {"pitch":0.198,"bump":0.562},
+    "tile-core": {"pitch":0.198,"bump":0.562},
+    "contact-rim": {"bump":0.644,"pitch":0.211}
+  }
+}
