@@ -1,0 +1,42 @@
+{
+  "study": "ROMO P 水箱版保留四组透明件的原始透明度，分别调整外罩、折边、烟灰色尘盒和前向感知窗的反射。暖白壳体、缎面铭牌、内部软管、集尘袋和底部绒布分开处理。",
+  "files": ["dji/romo-p-default","dji/romo-p-robot","dji/romo-p-station"],
+  "groups": {
+    "sign": ["Pad print"],
+    "polymer": ["Cool cast polymer","Dove ABS"],
+    "well": ["Recess"],
+    "anodised": ["Hard anodised"],
+    "grip": ["Amber silicone","Elastomer","Grey seal","Flexible ducting"],
+    "linen": ["Grey microfibre","Chenille tips","Dust bag fabric"],
+    "powder": ["Carbon satin"],
+    "brushed": ["ROMO satin plate"],
+    "floatGlass": ["Smoked bin","Polished wall return","Clear polycarbonate","Dark infrared cover"],
+    "optic": ["Smoked glass","Sensor glass"],
+    "glaze": ["Ceramic white"],
+    "milled": ["Stainless","Turned edge"]
+  },
+  "tune": {
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Cool cast polymer": {"metal":0.119,"rough":0.41,"coat":0.11,"normalGain":1.181,"gain":[0.915,0.938,0.961]},
+    "Dove ABS": {"metal":0.063,"rough":0.424,"coat":0.105,"normalGain":1.211,"gain":[1.109,1.107,1.091]},
+    "Amber silicone": {"metal":0.035,"rough":0.511,"normalGain":1.099,"gain":[1.116,0.998,0.936]},
+    "Grey microfibre": {"metal":0,"rough":0.888,"normalGain":1.088,"gain":[0.919,0.932,0.947]},
+    "Chenille tips": {"metal":0,"rough":0.859,"normalGain":1.1,"gain":[1.085,1.076,1.044]},
+    "ROMO satin plate": {"metal":0.688,"rough":0.277,"coat":0.097,"normalGain":1.214,"gain":[1.196,1.178,1.135]},
+    "Grey seal": {"metal":0.062,"rough":0.547,"pitch":0.034,"gain":[0.794,0.827,0.887]},
+    "Ceramic white": {"metal":0.046,"rough":0.271,"coat":0.365,"clear":0.207,"normalGain":1.16,"gain":[1.026,1.013,0.994]},
+    "Flexible ducting": {"metal":0.213,"rough":0.399,"normalGain":1.244,"gain":[0.827,0.846,0.879]},
+    "Sensor glass": {"metal":0.24,"rough":0.113,"coat":0.304,"clear":0.065,"filmIor":1.31},
+    "Dust bag fabric": {"metal":0.008,"rough":0.827,"normalGain":1.252,"gain":[1.098,1.085,1.069]},
+    "Clear polycarbonate": {"metal":0.079,"rough":0.073,"coat":0.385,"clear":0.06,"gain":[1.09,1.014,0.948],"pitch":0.341},
+    "Polished wall return": {"metal":0.154,"rough":0.106,"coat":0.34,"clear":0.081,"gain":[1.095,1.046,0.957],"pitch":0.177},
+    "Smoked bin": {"metal":0.093,"rough":0.177,"coat":0.234,"clear":0.122,"gain":[0.889,0.929,0.989],"pitch":0.214},
+    "Dark infrared cover": {"metal":0.127,"rough":0.107,"coat":0.281,"clear":0.079,"gain":[0.868,0.91,1.101],"pitch":0.063}
+  }
+}

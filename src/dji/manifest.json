@@ -311,42 +311,42 @@
     "variants": {
       "default": {
         "file": "/models/dji/romo-p-default.glb",
-        "bytes": 2806380,
+        "bytes": 4072288,
         "triangles": 534592,
         "meshes": 58,
-        "textures": 2,
+        "textures": 9,
         "dimensions": [
           0.42500025033950806,
           0.4400000274181366,
           0.453000009059906
         ],
-        "sha256": "fdef466fd6bed48d99608e4d59ff5a9e7091e6b4a0be226c4ba209fe6dc0ea84"
+        "sha256": "4de25cc5ebe4ecd76acee4dc7f4781bc0a6053bda0c2b16fe627cde1bde1762c"
       },
       "robot": {
         "file": "/models/dji/romo-p-robot.glb",
-        "bytes": 1827520,
+        "bytes": 2738224,
         "triangles": 319180,
         "meshes": 44,
-        "textures": 2,
+        "textures": 9,
         "dimensions": [
           0.35100001096725464,
           0.09799832850694656,
           0.35100042819976807
         ],
-        "sha256": "e526a047423eb0ef3c33d32cdc1a13ec4156559630cc013476aa36413fc41f19"
+        "sha256": "0f5f99919ea3ee932b0329a814ff838fb79cdab761ed9e9c25b9703fc70d10a6"
       },
       "station": {
         "file": "/models/dji/romo-p-station.glb",
-        "bytes": 1094108,
+        "bytes": 1873596,
         "triangles": 215412,
         "meshes": 14,
-        "textures": 1,
+        "textures": 7,
         "dimensions": [
           0.42500025033950806,
           0.4400000274181366,
           0.453000009059906
         ],
-        "sha256": "8e82255363d6f82d96641b5aea95b8d6bcac118bb518be2c51a0ddfc9d7fe0d7"
+        "sha256": "55680ac8b118802a8e072a900f757b342cfcdb4173020235c83afeeb8a55abfb"
       }
     }
   },
