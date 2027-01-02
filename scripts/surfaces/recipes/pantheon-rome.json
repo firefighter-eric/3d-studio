@@ -1,0 +1,34 @@
+{
+  "study": "万神殿按圆厅彩色磨石、门廊花岗岩、穹顶灰泥与屋面铅皮分层。门扇和合页留暖铜反光，井格避免出现抛光石材的亮斑。",
+  "groups": {
+    "marble": ["carrara","pavonazzo","antico","giallo","rosso","breccia","cipollino","verde","porphyry"],
+    "limestone": ["shell","ivory","acanthus","shell2","tivoli"],
+    "lacquer": ["imago"],
+    "bronze": ["trim","imperial","bronze","aeneus","nail"],
+    "plaster": ["calx","plaster","lining","coffer"],
+    "well": ["shadow","groove"],
+    "concrete": ["caementa","brown-mortar"],
+    "brick": ["ochre","fawn","bruno","rose","laterizio","umber"],
+    "earth": ["silt","pit"],
+    "patina": ["verdigris"],
+    "zinc": ["lead3","lead2","lead4","seam","lead"],
+    "oiledWood": ["altar"],
+    "wood": ["truss","boards"],
+    "granite": ["pink","grey2","grey","pink2"],
+    "stone": ["basalt","basalt2"],
+    "slate": ["slate"]
+  },
+  "tune": {
+    "acanthus": {"pitch":0.72},
+    "coffer": {"rough":0.789},
+    "carrara": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "pavonazzo": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "antico": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "giallo": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "rosso": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "breccia": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "cipollino": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "verde": {"rough":0.243,"coat":0.185,"pitch":1.921},
+    "porphyry": {"rough":0.243,"coat":0.185,"pitch":1.921}
+  }
+}
