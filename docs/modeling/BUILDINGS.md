@@ -248,7 +248,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 24 · [央视总部大楼](https://3d-studio-hazel.vercel.app/#models/cctv-headquarters)
 
-176 × 234 × 176 米 · 2,998,662 个三角面 · 10.70 MiB · [参数与参考](../../scripts/architecture/cctv-headquarters.json) · [可编辑建模脚本](../../scripts/architecture/cctv-headquarters.py)
+176 × 234 × 176 米 · 2,998,662 个三角面 · 27.47 MiB · [参数与参考](../../scripts/architecture/cctv-headquarters.json) · [可编辑建模脚本](../../scripts/architecture/cctv-headquarters.py) · [材质分配](../../scripts/surfaces/recipes/cctv-headquarters.json)
 
 按建筑总高 234 米、低塔端高 194 米和两轴各内倾 6° 重建。以钢结构合龙标高 162.2 米及两个方向 67.165 米、75.165 米的出挑控制两端，外露底面估在 160.86 米。塔身截面按公开平面图约取 60 × 40 米和 40 × 52 米。圆台直径取 27 米，模型外廓含 176 米见方的局部前庭。用 OMA 城市俯视及街景和两张仰视照片共 46 个点核对成片。四个视角的平均投影偏差分别约为画幅宽度的 0.99%、1.10%、0.16% 和 0.25%，不代表工程测量精度。
 
