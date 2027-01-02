@@ -101,6 +101,7 @@ async function loadAssembly(id: keyof typeof manifest) {
       'mcc-simulation': [2304, 1296], 'webcast-legends': [2048, 768], 'gallery-bells': [2304, 1920],
     },
     'flight16-earth': {
+      'finish-ocean-mr': [2304, 1152],
       'earth-day': [4608, 2304], 'earth-city': [3072, 1536], 'earth-track': [2304, 1152], 'earth-cloud': [2048, 1024],
     },
     'starbase-coast': { 'coast-colour': [4096, 2024], 'coast-surfaces': [2048, 1012] },
@@ -115,6 +116,7 @@ async function loadAssembly(id: keyof typeof manifest) {
   const patterns = new Set(Object.values(finishes).flatMap(f => 'pattern' in f ? [f.pattern] : []))
   for (const image of json.images ?? []) {
     if (!image.name?.startsWith('finish-')) continue
+    if (id === 'flight16-earth' && image.name === 'finish-ocean-mr') continue
     const match = /^finish-([a-z]+)-(mr|normal|tint)$/.exec(image.name)
     assert.ok(match && patterns.has(match[1]), image.name)
     const size = ['fossil', 'grain', 'vein', 'anneal', 'mill', 'frost'].includes(match[1]) ? 384 : 256
@@ -3182,6 +3184,20 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const size = new Box3().setFromObject(surface, true).getSize(new Vector3())
     assert.ok(Math.abs(size.x - 12.756274) < .012 && size.x > size.y)
     assert.ok(!Array.isArray(surface.material) && 'emissiveMap' in surface.material && surface.material.emissiveMap)
+    assert.ok(!Array.isArray(surface.material) && 'roughnessMap' in surface.material)
+    const map = surface.material.roughnessMap
+    assert.ok(map instanceof DataTexture)
+    const { data, width, height } = map.image
+    assert.ok(data && data.length === width * height * 4)
+    const roughness = (lon: number, lat: number) => {
+      const x = Math.floor((lon+180)*width/360)
+      const y = Math.floor((90-lat)*height/180)
+      return data[4*(y*width+x)+1]
+    }
+    // Daylight Pacific, Australian interior and night Atlantic.
+    assert.ok(roughness(155, 0) < 100)
+    assert.ok(roughness(132, -25) > 200)
+    assert.ok(roughness(-35, 0) > 190)
     assert.ok(!Array.isArray(clouds.material) && clouds.material.transparent)
     assert.ok(json.extensionsUsed.includes('KHR_materials_specular'))
     const marker = scene.getObjectByName('earth-position-marker')!

@@ -176,6 +176,17 @@ export async function finishGlb(bytes, recipe) {
     }
     // An existing map owns its UVs. Use those coordinates for gloss variation
     // and preserve the authored normal, tangent basis, decals and emission.
+    if (pattern === 'ocean') {
+      const { earthRoughness } = await import('../spacecraft/earth.mjs')
+      const track = json.images.find(im => im.name === 'earth-track')
+      assert.ok(track && oldUV.length, 'Expected the registered Earth plates and UVs')
+      const view = json.bufferViews[track.bufferView]
+      const start = 28 + raw.readUInt32LE(12) + (view.byteOffset ?? 0)
+      const png = await earthRoughness(raw.subarray(start,start+view.byteLength))
+      pbr.metallicRoughnessTexture = embed(pattern,'mr',png)
+      pbr.roughnessFactor = 1
+      continue
+    }
     const { png,roughness } = await tile(pattern)
     pbr.metallicRoughnessTexture = embed(pattern,'mr',png.mr)
     pbr.roughnessFactor = unit(pbr.roughnessFactor/roughness)
