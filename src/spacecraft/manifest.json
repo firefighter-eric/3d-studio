@@ -1400,7 +1400,7 @@
     "builder": "Blender MCP"
   },
   "starship-nc31": {
-    "bytes": 3861528,
+    "bytes": 6553224,
     "triangles": 809324,
     "meshes": 945,
     "hullTiles": 0,
@@ -1410,7 +1410,7 @@
       14.67099957234996
     ],
     "units": "metres",
-    "sha256": "0a91e1c8ddea5c5f6a82aa01ad04d17283e6b2dfedaf6ace9032795cf5314ed8",
+    "sha256": "6dc408189f6478d4fc5bb2872505fbf067dc62457a21827b6e0cc787759d6b28",
     "builder": "Blender MCP"
   },
   "super-heavy-landing-tank": {
