@@ -58,7 +58,7 @@
 
 ### 05 · [上海中心大厦](https://3d-studio-hazel.vercel.app/#models/shanghai-tower)
 
-124.113 × 632 × 129.603 米 · 2,373,552 个三角面 · 10.68 MiB · [参数与参考](../../scripts/architecture/shanghai-tower.json) · [可编辑建模脚本](../../scripts/architecture/shanghai-tower.py)
+124.113 × 632 × 129.603 米 · 2,373,552 个三角面 · 23.72 MiB · [参数与参考](../../scripts/architecture/shanghai-tower.json) · [可编辑建模脚本](../../scripts/architecture/shanghai-tower.py) · [材质分配](../../scripts/surfaces/recipes/shanghai-tower.json)
 
 建筑最高点 632 米，主体结构约 580 米。以 45 米处为基准面，主弧半径 88.38 米，小弧半径约 19.453 米，凹口 95°。按分区加强层标高放样，外墙转至 605 米累计 120°，顶部随标高延续。按 9 个分区分离内外幕墙，环梁、吊杆、双层加强桁架、270 台风机、悬挑裙房、石材入口和旋转门均用几何制作。用两张街景回推相机，复核斜切塔冠、V 形折线、设备层和裙楼位置，另做灰模及局部检查。玻璃使用程序生成的城市反射。
 

@@ -1,0 +1,29 @@
+{
+  "study": "按双层幕墙区分外皮、内筒与空中花园。保留扭转分缝，用窄高光表现弧形低辐射玻璃，内层反射更柔和。",
+  "groups": {
+    "lowE": ["ninth-skin","silver-glass","occupant0","occupant1","occupant2","occupant3","vision","low-e","spandrel","occupant4","occupant5","occupant6","shell1","shell2","shell0","shell3","shell4","warm-glass"],
+    "anodised": ["ring-section","louver","beam","structural-grey","mullion","honey1","honey2","honey3","honey4","honey0","cladding-joint","anodised","flute","black-panel","vent","blue-louvre"],
+    "zinc": ["gutter","zinc"],
+    "ceramicFrit": ["frit"],
+    "brushed": ["reflector","stainless","turbine","steel","flashing"],
+    "paintedSteel": ["deck","panel","coping","soffit","canopy"],
+    "pavement": ["terrace"],
+    "bronze": ["brass-trim"],
+    "floatGlass": ["rail-glass","clear-glass"],
+    "concrete": ["pier","plinth","paving","precast","sky-garden"],
+    "rubber": ["gasket"],
+    "granite": ["granite"],
+    "leaf": ["understory","foliage0","foliage1","foliage2","foliage3","foliage4","foliage5"],
+    "polymer": ["matte","spacer"],
+    "well": ["reveal","open"],
+    "limestone": ["limestone"],
+    "emitter": ["desk-light"],
+    "wood": ["oak"],
+    "chrome": ["chrome"]
+  },
+  "smooth": ["structural-grey","ring-section","frit","beam","louver","cladding-joint"],
+  "tune": {
+    "silver-glass": {"gain":[0.989,1.008,1.055]},
+    "ninth-skin": {"rough":0.107,"coat":0.59}
+  }
+}
