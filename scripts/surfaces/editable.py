@@ -50,6 +50,30 @@ def chart(mesh, obj, repeats):
     mesh.update()
 
 
+def cylindrical_prints(meshes, names):
+    """Match the GLB radial shading in Blender's Z-up frame."""
+    ink = None
+    seen = set()
+    for mesh in meshes:
+        name = key(mesh.name)
+        if name not in names:
+            continue
+        seen.add(name)
+        for slot, mat in enumerate(mesh.materials):
+            if key(mat.name) == "carbon":
+                if ink is None:
+                    ink = mat.copy()
+                    ink.name = "Space.carbon-ink"
+                mesh.materials[slot] = ink
+        for face in mesh.polygons:
+            face.use_smooth = True
+        normals = [v.co.xy.normalized().to_3d() for v in mesh.vertices]
+        mesh.normals_split_custom_set_from_vertices(normals)
+        mesh.update()
+    if seen != set(names) or ink is None:
+        raise ValueError("Incomplete cylindrical print selection")
+
+
 def apply(master, glb, plan, output):
     if output.resolve() == master.resolve() or output.exists():
         raise ValueError("Use a new path for the surface edition")
@@ -67,6 +91,8 @@ def apply(master, glb, plan, output):
     found = set()
     images = {}
     meshes = {obj.data:obj for obj in scene.objects if obj.type=="MESH"}
+    if recipe.get("cylindricalPrints"):
+        cylindrical_prints(meshes, recipe["cylindricalPrints"])
     for mat in {m for mesh in meshes for m in mesh.materials if m}:
         name = key(mat.name)
         record = authored.get(name)
