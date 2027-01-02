@@ -1,0 +1,30 @@
+{
+  "study": "三角采光顶的乳白扩散层与通透中庭分开处理。檐边保留哑光，幕墙分格、深色金属扣件和露台混凝土分别校光。",
+  "groups": {
+    "paintedSteel": ["cladding","coping","rib","soffit-white","seam-cap","valley","reveal-white","soffit","interior"],
+    "brushed": ["flashing","alum","smoked-steel","spider","steel"],
+    "polymer": ["polymer"],
+    "floatGlass": ["lens","ig0","ig1","ig2","doors","ig3"],
+    "ceramicFrit": ["sky-diffuser"],
+    "glaze": ["black-tile"],
+    "lowE": ["atrium-glass"],
+    "anodised": ["anodised","charcoal","screen"],
+    "well": ["shadow-line","reveal"],
+    "rubber": ["gasket","seam","mat","seal"],
+    "emitter": ["t5"],
+    "pavement": ["terrace"],
+    "granite": ["granite"],
+    "leaf": ["understory","foliage0","foliage1","foliage2","foliage3","foliage4","low-plant"],
+    "concrete": ["precast","paving"],
+    "zinc": ["zinc"],
+    "lawn": ["grass-slope","grass0","grass1","grass2"],
+    "limestone": ["limestone"],
+    "chrome": ["chrome"],
+    "wood": ["oak"],
+    "oiledWood": ["desk-oak"]
+  },
+  "tune": {
+    "sky-diffuser": {"rough":0.296,"coat":0.224},
+    "smoked-steel": {"metal":0.916,"rough":0.18}
+  }
+}
