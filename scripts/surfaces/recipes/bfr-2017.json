@@ -1,0 +1,27 @@
+{
+  "study": "2017 年 BFR 按阿德莱德发布的外观分开五排窄窗、灰色级间段和白色胶衣，三角翼铰链与尾部罩板保留独立金属高光。",
+  "files": ["bfr-2017"],
+  "groups": {
+    "enamel": ["bfr-white","gelcoat"],
+    "brushed": ["titanium","steel","brushed-aluminium"],
+    "anodised": ["bfr-edge","bfr-belly"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "composite": ["carbon-satin"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "weld": ["seam"],
+    "rubber": ["seal"],
+    "lowE": ["cabin-black","cabin-b","cabin-a","cabin-c"]
+  },
+  "tune": {
+    "bfr-white": {"pitch":0.682,"bump":0.641,"rough":0.292,"coat":0.306},
+    "gelcoat": {"pitch":0.682,"bump":0.641,"rough":0.343,"coat":0.249},
+    "cabin-black": {"pitch":1.21,"bump":0.397,"rough":0.111,"metal":0.29,"gain":[0.881,0.941,1.049]},
+    "cabin-b": {"pitch":1.21,"bump":0.397,"rough":0.164},
+    "cabin-c": {"pitch":1.21,"bump":0.397,"rough":0.129},
+    "bfr-edge": {"rough":0.321,"metal":0.428},
+    "bfr-belly": {"rough":0.405,"metal":0.299,"coat":0.132},
+    "cabin-a": {"pitch":1.21,"bump":0.397}
+  }
+}
