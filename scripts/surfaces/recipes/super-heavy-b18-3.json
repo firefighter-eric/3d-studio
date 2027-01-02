@@ -1,0 +1,38 @@
+{
+  "study": "B18.3 以双脚支座、斜撑和顶环为重点，便于吊装时对照支座的磨亮边和筒身较宽的反光。点焊与加强板保留原有分区。",
+  "files": ["super-heavy-b18-3"],
+  "groups": {
+    "weld": ["b18-weld","test-weld","b18-stamp","b18-hot","tt14-witness"],
+    "milled": ["b18-milled","rim"],
+    "brushed": ["b18-side","b18-iris","b18-doubler","titanium","steel","skirt-pickle","tt14-hem"],
+    "temper": ["engine-alloy"],
+    "stainless": ["tt14-inner","b18-crown","tt14-finish","test-alloy","tt14-bright","tt14-cold","test-grey","skirt-stamp"],
+    "iron": ["b18-pad","b18-oxide"],
+    "anodised": ["skirt-latch"],
+    "sign": ["b18-safety"]
+  },
+  "tune": {
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "skirt-stamp": {"pitch":1.527,"bump":0.594,"rough":0.329},
+    "skirt-pickle": {"rough":0.39,"pitch":0.493},
+    "b18-weld": {"rough":0.417,"bump":0.844,"pitch":0.271},
+    "b18-crown": {"pitch":1.527,"bump":0.548,"rough":0.239},
+    "b18-milled": {"rough":0.303,"metal":0.813,"bump":0.463},
+    "b18-iris": {"rough":0.429,"metal":0.746},
+    "b18-oxide": {"rough":0.531,"metal":0.534,"pitch":0.21},
+    "b18-stamp": {"rough":0.463,"bump":0.669},
+    "b18-hot": {"rough":0.426,"bump":0.831,"metal":0.74,"gain":[1.057,0.983,0.901]},
+    "b18-pad": {"rough":0.424,"metal":0.624},
+    "b18-doubler": {"rough":0.43,"pitch":0.312,"metal":0.775},
+    "b18-side": {"rough":0.349,"metal":0.803},
+    "test-alloy": {"pitch":1.68,"bump":0.664,"rough":0.285},
+    "test-weld": {"rough":0.415,"bump":0.831}
+  }
+}
