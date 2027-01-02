@@ -47,9 +47,9 @@
     "triangles": 341292,
     "instances": 61,
     "meshes": 23,
-    "bytes": 2753384,
-    "sha256": "a27cdbf1aab68a98d42dffdbadbef3c88271aa6171c848ec87dcffda5afbf5b8",
-    "previewSHA256": "2941d05bdcdbb168bfc31842d4672d143de3fd04622a7b9594b9df7cd586a7ca"
+    "bytes": 6999860,
+    "sha256": "bcb207990c0f9da808ca32852ba962d6a52ecce9e3298905e54c45d1280f8c4f",
+    "previewSHA256": "cd0bb59dc1c027f3495d9c427f7baa94b45c0f875def1d347663cd060bf95be9"
   },
   "shanghai-tower": {
     "size": [
