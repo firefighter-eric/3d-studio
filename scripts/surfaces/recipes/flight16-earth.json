@@ -1,0 +1,18 @@
+{
+  "study": "沿用原昼夜地表、夜光、云层与航迹图，从航迹底图提取近似海陆边界。海面高光随原始日照衰减，暗半球和陆地保留宽反射，云层透明度与城市发光不变。",
+  "files": ["flight16-earth"],
+  "groups": {
+    "emitter": ["geo-line","geo-beacon","geo-sky"],
+    "sign": ["geo-shadow","geo-orbit","geo-weather"],
+    "earth": ["geo-earth"]
+  },
+  "tune": {
+    "geo-earth": {"pattern":"ocean","gain":[1,1,1],"metal":0,"rough":0.862},
+    "geo-weather": {"metal":0,"rough":0.971,"coat":0,"gain":[1,1,1]},
+    "geo-sky": {"metal":0,"rough":0.93,"coat":0,"gain":[0.921,1.013,1.087]},
+    "geo-orbit": {"metal":0,"rough":0.913,"coat":0,"gain":[1,1,1]},
+    "geo-line": {"metal":0.044,"rough":0.492,"coat":0,"gain":[0.896,1.046,1.133]},
+    "geo-beacon": {"metal":0.016,"rough":0.317,"coat":0.073},
+    "geo-shadow": {"metal":0.109,"rough":0.428,"coat":0.081,"gain":[0.823,0.928,1.105]}
+  }
+}

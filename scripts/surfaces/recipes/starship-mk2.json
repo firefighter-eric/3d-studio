@@ -1,0 +1,28 @@
+{
+  "study": "可可海滩 Mk2 依据厂区拼装照，主筒的亮板与较暗过渡板保留映像清晰度差异。热影响区略带铜褐色，双孔盖与支撑钢件以较宽高光区分。",
+  "files": ["starship-mk2"],
+  "groups": {
+    "brushed": ["cocoa-brushed","steel","cocoa-wall","titanium"],
+    "stainless": ["cocoa-mill","cocoa-stock","cocoa-mirror","cocoa-pewter","cocoa-tint"],
+    "temper": ["engine-alloy"],
+    "weld": ["cocoa-haz"],
+    "well": ["cocoa-interior"],
+    "milled": ["rim"],
+    "anodised": ["cocoa-night"],
+    "iron": ["cocoa-yard"],
+    "composite": ["carbon-satin"],
+    "paintedSteel": ["cocoa-red"]
+  },
+  "tune": {
+    "engine-alloy": {"rough":0.43},
+    "carbon-satin": {"rough":0.375,"bump":0.603},
+    "cocoa-stock": {"pitch":1.527,"bump":0.542,"rough":0.217},
+    "cocoa-mill": {"pitch":1.527,"bump":0.664,"rough":0.28,"gain":[1.043,1.084,1.159]},
+    "cocoa-mirror": {"pitch":1.527,"bump":0.419,"rough":0.167,"metal":0.941,"coat":0.053},
+    "cocoa-pewter": {"pitch":1.527,"bump":0.587,"rough":0.214,"gain":[0.998,1.039,1.087]},
+    "cocoa-tint": {"pitch":1.527,"bump":0.571,"rough":0.223,"gain":[1,1,1]},
+    "cocoa-haz": {"rough":0.383,"bump":0.831,"gain":[1.101,1.001,0.878],"pitch":0.231},
+    "cocoa-yard": {"rough":0.536,"metal":0.61},
+    "cocoa-red": {"rough":0.498,"coat":0.063}
+  }
+}

@@ -3,11 +3,13 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, DataTexture, InstancedMesh, Matrix4, Mesh, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
+import { Box3, DataTexture, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, type Object3D, PerspectiveCamera, Raycaster, Triangle, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer'
+import { refineSpacecraftSurfaces } from './surfaces'
 import { applyInspectionPose, inspectionControl, inspectionPoseForView } from './assemblies'
 import { isHeavyFalconStudy, SPACECRAFT, type SpacecraftView } from './specs'
+import finishes from '../../scripts/surfaces/finishes.json'
 import manifest from './manifest.json'
 import flight16 from './flight16-layout.json'
 import { assetById, createInstances } from '../data/catalog'
@@ -81,12 +83,14 @@ function assertTransport(scene: Object3D, turned: Object3D, triangles: number, a
   dispose()
 }
 
-for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
-  const bytes = await readFile(new URL(`../../public/models/${spec.id}.glb`, import.meta.url))
+// Fit checks can open two distinct GLBs. Each needs its own image inventory,
+// texture indices and buffer views, even when the finishes have the same names.
+async function loadAssembly(id: keyof typeof manifest) {
+  const bytes = await readFile(new URL(`../../public/models/${id}.glb`, import.meta.url))
   assert.equal(bytes.readUInt32LE(0), 0x46546c67)
   assert.equal(bytes.readUInt32LE(4), 2)
   assert.equal(bytes.readUInt32LE(8), bytes.length)
-  assert.equal(bytes.length, manifest[spec.id].bytes)
+  assert.equal(bytes.length, manifest[id].bytes)
   assert.ok(bytes.length < 12 * 1024 * 1024, 'Avoid accidental unbounded asset growth')
   const json = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
   assert.ok(json.buffers.every((buffer: { uri?: string }) => !buffer.uri))
@@ -97,6 +101,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       'mcc-simulation': [2304, 1296], 'webcast-legends': [2048, 768], 'gallery-bells': [2304, 1920],
     },
     'flight16-earth': {
+      'finish-ocean-mr': [2304, 1152],
       'earth-day': [4608, 2304], 'earth-city': [3072, 1536], 'earth-track': [2304, 1152], 'earth-cloud': [2048, 1024],
     },
     'starbase-coast': { 'coast-colour': [4096, 2024], 'coast-surfaces': [2048, 1012] },
@@ -105,8 +110,19 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       'c101-back-shell': [1536, 512], 'c101-pica-x': [768, 768], 'mcc-simulation': [2304, 1296],
     },
   }
-  const maps = coatings[spec.id]
-  if (maps) {
+  // Original decals, terrain and screens have a fixed inventory. Only embedded
+  // material tiles from the finish palette can extend it.
+  const maps: Record<string, number[]> = { ...coatings[id] }
+  const patterns = new Set(Object.values(finishes).flatMap(f => 'pattern' in f ? [f.pattern] : []))
+  for (const image of json.images ?? []) {
+    if (!image.name?.startsWith('finish-')) continue
+    if (id === 'flight16-earth' && image.name === 'finish-ocean-mr') continue
+    const match = /^finish-([a-z]+)-(mr|normal|tint)$/.exec(image.name)
+    assert.ok(match && patterns.has(match[1]), image.name)
+    const size = ['fossil', 'grain', 'vein', 'anneal', 'mill', 'frost'].includes(match[1]) ? 384 : 256
+    maps[image.name] = [size, size]
+  }
+  if (Object.keys(maps).length) {
     // Decode embedded maps from their actual GLB buffer in Node, which
     // does not provide an HTMLImageElement for the browser image loader.
     assert.deepEqual(json.images.map((image: {name: string}) => image.name).sort(), Object.keys(maps).sort())
@@ -115,11 +131,13 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       async loadTexture(index: number) {
         const image = json.images[json.textures[index].source]
         assert.equal(image.uri, undefined)
-        assert.equal(image.mimeType, image.name === 'earth-cloud' ? 'image/png' : 'image/jpeg')
+        assert.equal(image.mimeType, image.name === 'earth-cloud' || image.name.startsWith('finish-') ? 'image/png' : 'image/jpeg')
         const bufferView = await parser.getDependency('bufferView', image.bufferView)
         const { data, info } = await sharp(Buffer.from(bufferView)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
         assert.deepEqual([info.width, info.height], maps[image.name])
-        return new DataTexture(new Uint8Array(data.buffer, data.byteOffset, data.byteLength), info.width, info.height)
+        const texture = new DataTexture(new Uint8Array(data.buffer, data.byteOffset, data.byteLength), info.width, info.height)
+        texture.name = image.name
+        return texture
       },
     }))
   } else {
@@ -127,6 +145,11 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
   }
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
   const { scene } = await loader.parseAsync(buffer, '')
+  return { bytes, json, scene }
+}
+
+for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained, correctly scaled and preserves inspectable assemblies`, async () => {
+  const { bytes, json, scene } = await loadAssembly(spec.id)
   // Rotating a tapered truss can put a corner of its local box above every vertex.
   const bounds = new Box3().setFromObject(scene, true)
   assert.ok(Math.abs(bounds.getSize(new Vector3()).y - spec.height) < 0.1)
@@ -2466,6 +2489,31 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     return
   }
   if (spec.id === 'starship-s43') {
+    // Return flecks change the base color factor only. Keep the ceramic
+    // texture and the original launch copy intact when toggling the pose.
+    const returned = scene.clone(true)
+    const originals = new Map<Mesh, MeshStandardMaterial>()
+    returned.traverse(part => {
+      if (part instanceof Mesh && part.material instanceof MeshStandardMaterial && part.material.userData.returnTone)
+        originals.set(part, part.material)
+    })
+    const release = refineSpacecraftSurfaces(returned, true)
+    const tones = new Set<string>()
+    try {
+      for (const [part, original] of originals) {
+        const mat = part.material
+        assert.ok(mat instanceof MeshStandardMaterial && original.map && original.normalMap && original.roughnessMap)
+        assert.equal(mat.map, original.map)
+        assert.equal(mat.normalMap, original.normalMap)
+        assert.equal(mat.roughnessMap, original.roughnessMap)
+        assert.deepEqual(mat.color.toArray(), mat.userData.returnTone)
+        assert.notDeepEqual(mat.color.toArray(), original.color.toArray())
+        tones.add(mat.name)
+      }
+      assert.deepEqual([...tones].sort(), ['s43-tile-fleck', 's43-tile-silver', 's43-tile-warm'])
+    } finally {
+      release()
+    }
     const orbital = scene.clone(true)
     applyInspectionPose(orbital, spec.id, true)
     orbital.updateMatrixWorld(true)
@@ -2655,9 +2703,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     assert.equal(tiles.children.length * tiles.userData.holesPerPanel, 10368)
     const up = new Vector3(0, 1, 0)
     const down = new Vector3(0, -1, 0)
-    const article = await readFile(new URL('../../public/models/super-heavy-b23.glb', import.meta.url))
-    const { scene: booster } = await loader.parseAsync(
-      article.buffer.slice(article.byteOffset, article.byteOffset + article.byteLength) as ArrayBuffer, '')
+    const { scene: booster } = await loadAssembly('super-heavy-b23')
     booster.position.y = offset
     booster.updateMatrixWorld(true)
     const closed = opened.getObjectByName('m2-cartridges')!
@@ -3027,9 +3073,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const stand = scene.getObjectByName('btr-stand')!
     assert.equal(stand.userData.vehicle, 'super-heavy-b23')
     assert.equal(stand.userData.stations, 20)
-    const file = new URL('../../public/models/super-heavy-b23.glb', import.meta.url)
-    const buffer = await readFile(file)
-    const { scene: booster } = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '')
+    const { scene: booster } = await loadAssembly('super-heavy-b23')
     booster.position.y = stand.userData.loadedBase
     booster.rotation.y = stand.userData.vehicleYaw
     booster.updateMatrixWorld(true)
@@ -3052,9 +3096,7 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const stand = scene.getObjectByName('str-stand')!
     assert.equal(stand.userData.vehicle, 'starship-s43')
     assert.equal(stand.userData.stations, 6)
-    const file = new URL('../../public/models/starship-s43.glb', import.meta.url)
-    const buffer = await readFile(file)
-    const { scene: ship } = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength), '')
+    const { scene: ship } = await loadAssembly('starship-s43')
     ship.position.y = stand.userData.loadedBase
     ship.rotation.y = stand.userData.vehicleYaw
     for (const end of ['aft', 'forward']) for (const sign of [-1, 1]) {
@@ -3096,7 +3138,8 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
       const attr = p.geometry.getAttribute('uv')
       assert.equal(attr.count, p.geometry.getAttribute('position').count)
       assert.ok(attr.array.every(Number.isFinite))
-      coated.add(p.material.name)
+      // Keep the original cloth and heat shield map check independent of tint.
+      if (!p.material.map.name.startsWith('finish-')) coated.add(p.material.name)
     })
     assert.deepEqual(coated, new Set(['c1-cloth', 'c1-pica']))
     return
@@ -3141,6 +3184,20 @@ for (const spec of SPACECRAFT) test(`${spec.id}: exported GLB is self-contained,
     const size = new Box3().setFromObject(surface, true).getSize(new Vector3())
     assert.ok(Math.abs(size.x - 12.756274) < .012 && size.x > size.y)
     assert.ok(!Array.isArray(surface.material) && 'emissiveMap' in surface.material && surface.material.emissiveMap)
+    assert.ok(!Array.isArray(surface.material) && 'roughnessMap' in surface.material)
+    const map = surface.material.roughnessMap
+    assert.ok(map instanceof DataTexture)
+    const { data, width, height } = map.image
+    assert.ok(data && data.length === width * height * 4)
+    const roughness = (lon: number, lat: number) => {
+      const x = Math.floor((lon+180)*width/360)
+      const y = Math.floor((90-lat)*height/180)
+      return data[4*(y*width+x)+1]
+    }
+    // Daylight Pacific, Australian interior and night Atlantic.
+    assert.ok(roughness(155, 0) < 100)
+    assert.ok(roughness(132, -25) > 200)
+    assert.ok(roughness(-35, 0) > 190)
     assert.ok(!Array.isArray(clouds.material) && clouds.material.transparent)
     assert.ok(json.extensionsUsed.includes('KHR_materials_specular'))
     const marker = scene.getObjectByName('earth-position-marker')!

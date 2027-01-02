@@ -1,0 +1,40 @@
+{
+  "study": "泰姬陵保留白色大理石底纹和半宝石嵌饰。区分抛光镶嵌、浅雕墙面、红砂岩台阶和轴线水池，避免正面高光淹没细线。",
+  "groups": {
+    "sandstone": ["clay","rust","red","oxide","buff","rose","siena","dusk","sand"],
+    "marble": ["cream","milk","ochre","ivory","onyx","warm","saffron","sun","lapis","honey","jasper","nephrite","carnelian","ivory2","fog","pearl","sugar","cove","cut"],
+    "patina": ["patina"],
+    "gilt": ["fillet","gilt"],
+    "earth": ["bark"],
+    "well": ["shaded","recess"],
+    "leaf": ["foliage5","moss","foliage0","foliage1","herb","foliage3","foliage2"],
+    "plaster": ["mastic","line","lattice"],
+    "brushed": ["silvered","bolt"],
+    "bronze": ["bronze"],
+    "wood": ["teak"],
+    "lawn": ["sod"],
+    "lake": ["edge-water","charbagh-water"]
+  },
+  "tune": {
+    "onyx": {"rough":0.228,"coat":0.338,"normalGain":1.17,"pitch":0.314},
+    "lapis": {"rough":0.214,"coat":0.321,"normalGain":1.17,"pitch":0.32,"gain":[0.921,1.022,1.112]},
+    "ivory": {"rough":0.4,"coat":0.129,"normalGain":1.17,"clear":0.313,"gain":[1.06,1.048,1.029]},
+    "charbagh-water": {"pitch":2.74,"bump":0.667},
+    "cream": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "milk": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "ochre": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "warm": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "saffron": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "sun": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "honey": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "jasper": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "nephrite": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "carnelian": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "ivory2": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "fog": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "pearl": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "sugar": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "cove": {"rough":0.377,"coat":0.129,"normalGain":1.17},
+    "cut": {"rough":0.377,"coat":0.129,"normalGain":1.17}
+  }
+}

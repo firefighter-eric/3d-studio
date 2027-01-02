@@ -1,0 +1,35 @@
+{
+  "study": "S30 与 B12 保持五飞起飞前的整洁外观。编号油墨边缘、四条翼根瓦阵的浅色填缝、捕获支点和热分级环分别调整。",
+  "files": ["starship-v1"],
+  "groups": {
+    "stainless": ["steel-C","steel-B","steel-A"],
+    "weld": ["weld","seam"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "brushed": ["steel","titanium"],
+    "composite": ["carbon-satin","carbon"],
+    "milled": ["rim"],
+    "tile": ["ceramic-black","tile-1","tile-underlay","tile-0","tile-2","tile-3"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "thermal": ["insulation"],
+    "enamel": ["enamel","ivory"],
+    "rubber": ["seal"],
+    "sign": ["navy"]
+  },
+  "smooth": ["tile-underlay","enamel","ivory","seal"],
+  "tune": {
+    "steel-C": {"rough":0.321,"bump":0.637,"pitch":1.83},
+    "steel-B": {"rough":0.224,"bump":0.637,"pitch":1.83},
+    "tile-underlay": {"bump":0.938,"pitch":0.27,"rough":0.91,"gain":[0.757,0.806,0.829]},
+    "weld": {"metal":0.738,"rough":0.468,"pitch":0.301,"bump":0.809},
+    "insulation": {"rough":0.764,"pitch":0.239,"bump":0.741},
+    "seam": {"rough":0.498,"metal":0.564},
+    "enamel": {"bump":0.557,"rough":0.349},
+    "steel-A": {"rough":0.256,"bump":0.637,"pitch":1.83},
+    "ceramic-black": {"bump":0.938,"pitch":0.27},
+    "tile-1": {"bump":0.938,"pitch":0.27},
+    "tile-0": {"bump":0.938,"pitch":0.27},
+    "tile-2": {"bump":0.938,"pitch":0.27},
+    "tile-3": {"bump":0.938,"pitch":0.27}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "study": "空射方案按机翼前缘、翼面白漆和挂点钛合金分别调光。保留酒红色识别条及小直径尾段的深色复材，避免整翼镜面化。",
+  "files": ["falcon-9-air"],
+  "groups": {
+    "enamel": ["ivory","gloss-white","ceramic-white","enamel"],
+    "rubber": ["seal"],
+    "brushed": ["titanium","steel","leading","wing-edge"],
+    "weld": ["seam"],
+    "sign": ["navy","wine"],
+    "composite": ["carbon","carbon-satin"],
+    "temper": ["bell-alloy","engine-alloy","heat"],
+    "milled": ["rim"],
+    "well": ["shadow"],
+    "bronze": ["brass","copper"]
+  },
+  "tune": {
+    "gloss-white": {"bump":0.392,"rough":0.245},
+    "leading": {"rough":0.248,"metal":0.687},
+    "wing-edge": {"rough":0.32,"metal":0.493},
+    "titanium": {"rough":0.352},
+    "wine": {"gain":[1.092,0.973,0.919]},
+    "ivory": {"bump":0.457},
+    "ceramic-white": {"bump":0.457},
+    "enamel": {"bump":0.457}
+  }
+}

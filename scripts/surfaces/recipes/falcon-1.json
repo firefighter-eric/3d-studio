@@ -1,0 +1,25 @@
+{
+  "study": "猎鹰 1 区分乳白箭体、结霜铝材与级间深色复合材料。单台发动机的烧蚀内衬保留棕色，铌合金延伸段单独调整高光宽度。",
+  "files": ["falcon-1"],
+  "scale": 0.765,
+  "groups": {
+    "enamel": ["enamel","ivory","ceramic-white"],
+    "brushed": ["titanium","steel","brushed-aluminium"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "rubber": ["seal"],
+    "sign": ["navy"],
+    "temper": ["bell-steel","engine-alloy","bell-alloy","niobium"],
+    "bronze": ["copper","brass"],
+    "milled": ["tarnished-silver","rim"],
+    "well": ["shadow"],
+    "powder": ["frosted-aluminium"]
+  },
+  "tune": {
+    "niobium": {"metal":0.851,"rough":0.324,"bump":0.58},
+    "frosted-aluminium": {"metal":0.218,"rough":0.487},
+    "ivory": {"rough":0.348,"bump":0.481},
+    "oxide-brown": {"rough":0.721,"gain":[1.083,0.964,0.911]}
+  }
+}

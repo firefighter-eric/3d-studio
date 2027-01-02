@@ -1,0 +1,36 @@
+{
+  "study": "新天鹅堡按城门红砖、浅灰砌石、蓝灰屋面分区，强化王座厅金箔与彩石的层次。歌手大厅区分胡桃木、镶木地板及织物。",
+  "groups": {
+    "patina": ["verdigris","statue"],
+    "zinc": ["spout","tin","fold","pewter"],
+    "slate": ["pitch","slate","shale"],
+    "wood": ["oak","pitchpine","cedar","umber","walnut","burr","chestnut","fruitwood"],
+    "lowE": ["pane","blue-pane","vision"],
+    "well": ["vault","inside"],
+    "iron": ["wire","iron","cast"],
+    "earth": ["bark"],
+    "leaf": ["foliage0","foliage1","foliage2","foliage3","foliage4","pine","spruce","forest","fir"],
+    "plaster": ["ochre","ivory","gesso","almond","siena","russet","bavaria","vault-blue","cobalt","minstrel","grout"],
+    "gilt": ["crown","leaf","ormolu","darkgold","gilt"],
+    "marble": ["porphyry","tessera","lapis","carrara","malachite","onyx"],
+    "linen": ["velvet","crimson","carpet"],
+    "glaze": ["emerald","ruby"],
+    "emitter": ["glowing-window","candle","lit-flame","daylight"],
+    "pavement": ["tarmac","gravel"],
+    "limestone": ["tufa","shelf","grey","schwangau","doorframe","sunlit"],
+    "stone": ["alpine","mist","split","quarry","quartz","crust","damp","gorge"],
+    "lawn": ["turf","moss","lichen"],
+    "brick": ["brick","brick2","clay","brick3"],
+    "sandstone": ["sand","honey"],
+    "bronze": ["bronze"],
+    "concrete": ["paving"],
+    "oiledWood": ["herring","floor","parquet","plank"]
+  },
+  "smooth": ["gilt","darkgold"],
+  "tune": {
+    "tessera": {"pitch":0.34},
+    "leaf": {"rough":0.208},
+    "vault-blue": {"gain":[0.984,0.997,1.095]},
+    "velvet": {"rough":0.888,"pitch":0.12}
+  }
+}

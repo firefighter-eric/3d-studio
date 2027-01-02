@@ -1,0 +1,31 @@
+{
+  "study": "SN7.1 的斜支片保留点焊暗边与局部褐色热痕。阀组的金属件、包胶软管和喷涂标记分开处理，底座内侧压低反光。",
+  "files": ["starship-sn7-1"],
+  "groups": {
+    "stainless": ["worked-steel","test-alloy","test-rolled","test-grey"],
+    "weld": ["tack-heat","test-weld","test-shade","lap-edge","test-tack"],
+    "rubber": ["armoured","seal"],
+    "brushed": ["titanium","steel","sn71-alloy","stand-edge"],
+    "enamel": ["ivory","enamel"],
+    "sign": ["red","mask","navy"],
+    "temper": ["heat","oxide","bell-alloy"],
+    "paintedSteel": ["test-blue","test-black"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "stand-edge": {"rough":0.413},
+    "bell-alloy": {"rough":0.362},
+    "sn71-alloy": {"rough":0.414,"pitch":0.498,"bump":0.643},
+    "worked-steel": {"pitch":1.527,"bump":0.746,"rough":0.326},
+    "lap-edge": {"rough":0.362,"bump":0.831,"pitch":0.195},
+    "tack-heat": {"rough":0.472,"bump":0.831,"gain":[1.083,0.957,0.881],"metal":0.69,"pitch":0.197},
+    "armoured": {"rough":0.527,"bump":0.479},
+    "oxide": {"rough":0.498,"metal":0.455,"pitch":0.25},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}

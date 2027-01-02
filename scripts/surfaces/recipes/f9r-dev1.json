@@ -1,0 +1,25 @@
+{
+  "study": "F9R Dev1 试验箭区分可动格栅翼、翼框边缘和黑色复合材料着陆腿。白色箭体保留窄缝与环箍，尾部隔热板独立控制反光。",
+  "files": ["f9r-dev1"],
+  "scale": 0.948,
+  "groups": {
+    "enamel": ["porcelain","ceramic-white","ivory","enamel"],
+    "composite": ["carbon-satin","carbon"],
+    "brushed": ["steel","titanium"],
+    "rubber": ["seal"],
+    "weld": ["seam"],
+    "well": ["shadow"],
+    "temper": ["engine-alloy","heat","bell-alloy","heat-shield"],
+    "milled": ["rim"],
+    "bronze": ["copper","brass"],
+    "anodised": ["graphite","fin-edge"],
+    "sign": ["navy"]
+  },
+  "tune": {
+    "heat-shield": {"metal":0.428,"rough":0.471},
+    "fin-edge": {"rough":0.292,"metal":0.651},
+    "graphite": {"rough":0.365,"metal":0.468},
+    "porcelain": {"bump":0.432},
+    "ivory": {"rough":0.388,"bump":0.391}
+  }
+}

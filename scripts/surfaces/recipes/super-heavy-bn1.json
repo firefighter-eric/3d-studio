@@ -1,0 +1,21 @@
+{
+  "study": "BN1 两个大筒段保留不同批次的不锈钢明暗。合缝、内壁筋条和外侧开口以暗焊带及冷色车削边表现，避免吊装状态下顶部过亮。",
+  "files": ["super-heavy-bn1"],
+  "groups": {
+    "stainless": ["bn-satin","bn-bright","bn-burnished","bn-pale"],
+    "weld": ["bn-weld"],
+    "well": ["bn-inner"],
+    "brushed": ["bn-metal","steel","bn-rib","titanium"],
+    "milled": ["rim"],
+    "temper": ["engine-alloy"]
+  },
+  "tune": {
+    "engine-alloy": {"rough":0.43},
+    "bn-bright": {"pitch":1.527,"bump":0.562,"rough":0.208},
+    "bn-satin": {"pitch":1.527,"bump":0.695,"rough":0.276},
+    "bn-pale": {"pitch":1.527,"bump":0.664,"rough":0.323,"metal":0.836},
+    "bn-burnished": {"pitch":1.527,"bump":0.566,"rough":0.233},
+    "bn-weld": {"rough":0.411,"bump":0.911,"pitch":0.338},
+    "bn-rib": {"rough":0.412,"metal":0.704}
+  }
+}

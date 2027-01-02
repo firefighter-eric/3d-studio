@@ -1,0 +1,32 @@
+{
+  "study": "一号试验罐保持封头较强的冷色反射，棕色焊口与背光内壁收敛高光。吊装链条、耳板和原有红色夹具分别处理。",
+  "files": ["starship-test-tank-1"],
+  "groups": {
+    "temper": ["bell-alloy"],
+    "iron": ["early-plate","early-dark"],
+    "weld": ["early-brown","early-hot","early-line","test-weld","test-shade","test-tack"],
+    "paintedSteel": ["early-grip","test-black"],
+    "stainless": ["early-end","test-grey","test-alloy","early-inner","test-rolled","early-cold","early-shine","early-blue"],
+    "well": ["shadow"],
+    "brushed": ["titanium","stand-edge"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "stand-edge": {"rough":0.413},
+    "bell-alloy": {"rough":0.362},
+    "early-blue": {"pitch":1.527,"bump":0.664,"rough":0.247,"gain":[0.96,1.033,1.128]},
+    "early-cold": {"pitch":1.527,"bump":0.565,"rough":0.229},
+    "early-shine": {"pitch":1.527,"bump":0.534,"rough":0.186,"metal":0.932},
+    "early-inner": {"pitch":1.527,"bump":0.664,"rough":0.485,"metal":0.795},
+    "early-hot": {"rough":0.455,"bump":0.803},
+    "early-line": {"rough":0.353,"bump":0.831,"pitch":0.181},
+    "early-brown": {"rough":0.428,"bump":0.831,"gain":[1.126,0.975,0.823]},
+    "early-end": {"pitch":1.527,"bump":0.664},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}

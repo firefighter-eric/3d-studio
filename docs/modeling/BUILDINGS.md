@@ -18,7 +18,7 @@
 
 ### 01 · [Apple Park](https://3d-studio-hazel.vercel.app/#models/apple-park)
 
-469.748 × 22.86 × 469.748 米 · 5,351,648 个三角面 · 4.99 MiB · [参数与参考](../../scripts/architecture/apple-park.json) · [可编辑建模脚本](../../scripts/architecture/apple-park.py)
+469.748 × 22.86 × 469.748 米 · 5,351,648 个三角面 · 8.98 MiB · [参数与参考](../../scripts/architecture/apple-park.json) · [可编辑建模脚本](../../scripts/architecture/apple-park.py) · [材质分配](../../scripts/surfaces/recipes/apple-park.json)
 
 报审图的外墙与内墙半径分别为 231.826 和 177.063 米。层高 4.115 米，屋面中央顶标高取 22.86 米。沿环楼校对 104 段结构节距、四道遮阳檐、双坡光伏区和中央采光带。餐厅两扇滑门分别按供应商公布的 28 × 16 米制作。匹配 2022 年东侧航拍的屋顶前后缘和餐厅位置，调整果园行向、树冠、天窗与面板接缝。
 
@@ -28,7 +28,7 @@
 
 ### 02 · [NVIDIA Endeavor](https://3d-studio-hazel.vercel.app/#models/nvidia-endeavor)
 
-220.859 × 15.24 × 211.453 米 · 851,191 个三角面 · 3.47 MiB · [参数与参考](../../scripts/architecture/nvidia-endeavor.json) · [可编辑建模脚本](../../scripts/architecture/nvidia-endeavor.py)
+220.859 × 15.24 × 211.453 米 · 851,191 个三角面 · 9.99 MiB · [参数与参考](../../scripts/architecture/nvidia-endeavor.json) · [可编辑建模脚本](../../scripts/architecture/nvidia-endeavor.py) · [材质分配](../../scripts/surfaces/recipes/nvidia-endeavor.json)
 
 屋面高点取 50 英尺（15.24 米）。幕墙板采用 12 × 4 英尺模数。按照片中的分格推算结构网格，平面约 2.27 万平方米。按正面和转角航拍校正檐口的高低折线，按地面近景调整倾斜幕墙、入口、坡地和斜桥。72 英尺三角网格由每跨六块板推算，文件外廓包含两侧台阶平台和步桥。
 
@@ -38,7 +38,7 @@
 
 ### 03 · [特斯拉得州超级工厂](https://3d-studio-hazel.vercel.app/#models/giga-texas)
 
-1179.783 × 29.619 × 353.87 米 · 3,480,720 个三角面 · 4.47 MiB · [参数与参考](../../scripts/architecture/giga-texas.json) · [可编辑建模脚本](../../scripts/architecture/giga-texas.py)
+1179.783 × 29.619 × 353.87 米 · 3,480,720 个三角面 · 12.65 MiB · [参数与参考](../../scripts/architecture/giga-texas.json) · [可编辑建模脚本](../../scripts/architecture/giga-texas.py) · [材质分配](../../scripts/surfaces/recipes/giga-texas.json)
 
 主厂房长 3,826 英尺（1,166.16 米），外墙高 80 英尺（24.38 米）。据航拍反推宽约 344 米、四角各切去约 66 米。整件外廓包括收货平台、门廊和排气筒。按北端切角、墙脚与檐口反推横截面。采用 1,128 英尺宽、216 英尺等距切角，主体包络约 3.378 亿立方英尺，与投产活动公布的 3.38 亿立方英尺相符。西面航拍与校正后的顶视图用于对齐五组留白。模型中共有 25,078 块独立几何光伏板，数量仅描述本次复原。
 
@@ -48,7 +48,7 @@
 
 ### 04 · [NASA 飞行器装配大楼](https://3d-studio-hazel.vercel.app/#models/nasa-vab)
 
-169.843 × 171.76 × 223.307 米 · 341,292 个三角面 · 2.63 MiB · [参数与参考](../../scripts/architecture/nasa-vab.json) · [可编辑建模脚本](../../scripts/architecture/nasa-vab.py)
+169.843 × 171.76 × 223.307 米 · 341,292 个三角面 · 6.68 MiB · [参数与参考](../../scripts/architecture/nasa-vab.json) · [可编辑建模脚本](../../scripts/architecture/nasa-vab.py) · [材质分配](../../scripts/surfaces/recipes/nasa-vab.json)
 
 主楼按 NASA 公布的宽 518、总长 716、高 525 英尺建模（157.89 × 218.24 × 160.02 米）。低跨高 64.01 米，巨门高 138.99 米。整件外廓计入外挑导轨、雨篷及约 11.74 米高的屋顶天线。四组门各有 4 扇横移门与 7 块升降板。按肯尼迪航天中心的两张不同年代照片配准南面与东侧，保留 2024 年南面标牌，校正门罩、压型钢板、旗帜的 50 颗星、转运门内桁架和顶面检修平台。
 
@@ -58,7 +58,7 @@
 
 ### 05 · [上海中心大厦](https://3d-studio-hazel.vercel.app/#models/shanghai-tower)
 
-124.113 × 632 × 129.603 米 · 2,373,552 个三角面 · 10.68 MiB · [参数与参考](../../scripts/architecture/shanghai-tower.json) · [可编辑建模脚本](../../scripts/architecture/shanghai-tower.py)
+124.113 × 632 × 129.603 米 · 2,373,552 个三角面 · 23.72 MiB · [参数与参考](../../scripts/architecture/shanghai-tower.json) · [可编辑建模脚本](../../scripts/architecture/shanghai-tower.py) · [材质分配](../../scripts/surfaces/recipes/shanghai-tower.json)
 
 建筑最高点 632 米，主体结构约 580 米。以 45 米处为基准面，主弧半径 88.38 米，小弧半径约 19.453 米，凹口 95°。按分区加强层标高放样，外墙转至 605 米累计 120°，顶部随标高延续。按 9 个分区分离内外幕墙，环梁、吊杆、双层加强桁架、270 台风机、悬挑裙房、石材入口和旋转门均用几何制作。用两张街景回推相机，复核斜切塔冠、V 形折线、设备层和裙楼位置，另做灰模及局部检查。玻璃使用程序生成的城市反射。
 
@@ -68,7 +68,7 @@
 
 ### 06 · [东方明珠广播电视塔](https://3d-studio-hazel.vercel.app/#models/oriental-pearl)
 
-158.4 × 468 × 158.4 米 · 1,640,358 个三角面 · 6.87 MiB · [参数与参考](../../scripts/architecture/oriental-pearl.json) · [可编辑建模脚本](../../scripts/architecture/oriental-pearl.py)
+158.4 × 468 × 158.4 米 · 1,640,358 个三角面 · 17.79 MiB · [参数与参考](../../scripts/architecture/oriental-pearl.json) · [可编辑建模脚本](../../scripts/architecture/oriental-pearl.py) · [材质分配](../../scripts/surfaces/recipes/oriental-pearl.json)
 
 以塔脚地坪到天线顶端 468 米为准。直筒直径 9 米，斜撑直径 7 米。下球直径 50 米，位于 68 至 118 米。上球直径 45 米，位于 250 至 295 米。塔座外径 158.4 米，中央大厅直径 60 米。顶部球心标高 342 米，观光层标称 351 米。竖筒与斜撑错位 60° 排列，十一颗球分别连接框架、旅馆或观光层。用金茂大厦俯拍和北外滩长焦实拍拟合相机，检查球心、连廊标高、支架与天线平台，另看玻璃节点、观景台、门厅及扇形雨篷。
 
@@ -78,7 +78,7 @@
 
 ### 07 · [深圳平安金融中心](https://3d-studio-hazel.vercel.app/#models/ping-an-finance-centre)
 
-175.4 × 599.1 × 133 米 · 1,959,200 个三角面 · 2.69 MiB · [参数与参考](../../scripts/architecture/ping-an-finance-centre.json) · [可编辑建模脚本](../../scripts/architecture/ping-an-finance-centre.py)
+175.4 × 599.1 × 133 米 · 1,959,200 个三角面 · 13.39 MiB · [参数与参考](../../scripts/architecture/ping-an-finance-centre.json) · [可编辑建模脚本](../../scripts/architecture/ping-an-finance-centre.py) · [材质分配](../../scripts/surfaces/recipes/ping-an-finance-centre.json)
 
 以 CTBUH 收录的北塔建筑高度 599.1 米、地上 115 层为准。依 KPF 剖面布置七个办公区和两组空中大堂。地面至第 35 层外墙按约 2.7° 外撇，中段竖直，第 97 层起内收。用地南北长约 175.4 米，东西最宽约 133 米。八根巨柱分段放样，转角由小切角逐步收成深槽。按两个远景和 KPF 的塔冠、雨棚特写回推机位，检查塔顶开口、竖鳍下沿、斜撑落点及设备层位置。按总图重建中庭、裙房和落客区，保留独立玻璃索网、错层面板和屋面构件。
 
@@ -88,7 +88,7 @@
 
 ### 08 · [广州塔](https://3d-studio-hazel.vercel.app/#models/canton-tower)
 
-177 × 600 × 195 米 · 3,587,632 个三角面 · 11.93 MiB · [参数与参考](../../scripts/architecture/canton-tower.json) · [可编辑建模脚本](../../scripts/architecture/canton-tower.py)
+177 × 600 × 195 米 · 3,587,632 个三角面 · 29.07 MiB · [参数与参考](../../scripts/architecture/canton-tower.json) · [可编辑建模脚本](../../scripts/architecture/canton-tower.py) · [材质分配](../../scripts/surfaces/recipes/canton-tower.json)
 
 按广州市公布的 600 米总高和 450 米控制截面建模。外筒在 −10 米为 80 × 60 米，278.8 米腰部为 27.5 × 20.65 米，450 米处为 54 × 40.5 米。核心筒 17 × 14 米。主柱直径从 2 米过渡到 1.2 米，环梁直径 0.8 米，斜撑直径 0.85 至 0.7 米。依 2011 年公开信息布置 1,088 级云梯和 16 个直径约 3.2 米的球舱，轨道沿 15.5° 倾斜平面。按南面全塔照片、江对岸视图、塔脚仰视和塔顶斜轨俯视校对剪影。斜环和外筒柱用相交平面求交，主柱和斜撑按相邻节点相接。压缩文件重新导入后，云梯踏步、护栏和玻璃与外筒五组构件的 15 组网格相交检查均为零。
 
@@ -98,7 +98,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 09 · [国家体育场「鸟巢」](https://3d-studio-hazel.vercel.app/#models/beijing-national-stadium)
 
-296.4 × 69.21 × 332.3 米 · 10,112,149 个三角面 · 14.43 MiB · [参数与参考](../../scripts/architecture/beijing-national-stadium.json) · [可编辑建模脚本](../../scripts/architecture/beijing-national-stadium.py)
+296.4 × 69.21 × 332.3 米 · 10,112,149 个三角面 · 31.56 MiB · [参数与参考](../../scripts/architecture/beijing-national-stadium.json) · [可编辑建模脚本](../../scripts/architecture/beijing-national-stadium.py) · [材质分配](../../scripts/surfaces/recipes/beijing-national-stadium.json)
 
 以 2008 年田径赛时构型为参照。屋盖投影南北长 332.3 米，东西宽 296.4 米。按结构设计论文控制高低檐标高 68.5 和 40.1 米，并用竣工资料中的 69.21 米校核含屋面构造的总高。24 个柱位在 313 × 266 米椭圆上约每 37.958 米设一组，屋盖开口 185.3 × 127.5 米。看台按相切圆弧和不同层的排距放样，为走道、出入口及短边大屏留空后排入 91,000 个独立座椅。依据钢构平面分割屋膜，保留内外两套膜面与中间桁架。九道跑道内缘半径 36.5 米，直段各长 84.39 米。对照北侧航拍、西广场、临水及场内实拍，另检查柱脚、交叉楼梯和座椅特写。对导出模型的 24 道外廊楼梯做 43,200 次向上射线抽查，检查斜撑、楼板等是否侵入行走空间。屋面分区在排序前区分内外边界，校验两者之间的平面覆盖面积，允许折线逼近产生 0.1% 的偏差。
 
@@ -108,7 +108,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 10 · [北京大兴国际机场](https://3d-studio-hazel.vercel.app/#models/daxing-airport)
 
-1232.38 × 50 × 1077.554 米 · 8,117,638 个三角面 · 18.62 MiB · [参数与参考](../../scripts/architecture/daxing-airport.json) · [可编辑建模脚本](../../scripts/architecture/daxing-airport.py)
+1232.38 × 50 × 1077.554 米 · 8,117,638 个三角面 · 39.01 MiB · [参数与参考](../../scripts/architecture/daxing-airport.json) · [可编辑建模脚本](../../scripts/architecture/daxing-airport.py) · [材质分配](../../scripts/surfaces/recipes/daxing-airport.json)
 
 混凝土结构东西宽 1,144 米、南北长 996 米。中央采光顶直径约 80 米，顶点标高约 50 米。外廓另计出挑屋檐和接机设备。79 个登机口、104 座登机桥与 168 个桥头分别计数。用首层和屋顶平面分别放样楼板、檐口和花园开口，再以北京建院斜俯视、北侧航拍及正上方特写核对指廊端点、中央六向肋条和气泡窗。保留双层出发平台、八根 C 形柱、值机岛、连桥、三种接机组合和五座庭院。检查压缩后楼板网格的实际边界和接机设备实例数。
 
@@ -118,7 +118,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 11 · [故宫太和殿](https://3d-studio-hazel.vercel.app/#models/hall-of-supreme-harmony)
 
-130.917 × 35.05 × 97.541 米 · 12,823,408 个三角面 · 12.28 MiB · [参数与参考](../../scripts/architecture/hall-of-supreme-harmony.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-supreme-harmony.py)
+130.917 × 35.05 × 97.541 米 · 12,823,408 个三角面 · 28.46 MiB · [参数与参考](../../scripts/architecture/hall-of-supreme-harmony.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-supreme-harmony.py) · [材质分配](../../scripts/surfaces/recipes/hall-of-supreme-harmony.json)
 
 太和殿高 26.92 米，连台基高 35.05 米。台明按殿阔 63.93 米、进深 37.17 米定位。柱网东西 60.13 米、南北 33.35 米。整件外廓包含三台南部、台阶和螭首。龙椅座宽 1.585 米、通高 1.725 米。按十一间面阔、五间进深独立复核 72 个柱位，六根贴金云龙柱随内圈落位。八列角脊各有骑凤仙人、十兽和垂兽。月台含日晷、嘉量、龟鹤和十八座铜鼎。按故宫太和门方向照片核对檐口、正吻和丹陛，再以背面、灰模、走兽、匾额、门扇、龙椅与藻井近景复核。室内离线检查加柔光，导出的 GLB 不含灯光。
 
@@ -128,7 +128,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 12 · [天坛祈年殿](https://3d-studio-hazel.vercel.app/#models/hall-of-prayer)
 
-97.196 × 38.2 × 97.196 米 · 16,041,110 个三角面 · 11.84 MiB · [参数与参考](../../scripts/architecture/hall-of-prayer.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-prayer.py)
+97.196 × 38.2 × 97.196 米 · 16,041,110 个三角面 · 28.06 MiB · [参数与参考](../../scripts/architecture/hall-of-prayer.json) · [可编辑建模脚本](../../scripts/architecture/hall-of-prayer.py) · [材质分配](../../scripts/surfaces/recipes/hall-of-prayer.json)
 
 祈谷坛底到宝顶 38.2 米。三层坛合高 5.2 米，直径依次为 90.3、79.3、68.2 米。外檐柱中心圆直径 24.2 米，下檐瓦当外缘直径 32.72 米。四根龙井柱各高 19.2 米、直径 1.2 米。总宽和进深含出阶。以实心瓦当、滴水和分段曲面逐垄放样，下、中、上檐分别采用五、七、九踩斗栱。核验 24 道九级台阶、12 扇五抹格扇、36 扇三抹槛窗、28 根主柱与中檐下 120 格天花，另从导出柱身网格反算柱圈和龙井柱直径。对照南立面、侧拍匾额、彩画、祭台和龙凤藻井检查近景。用南面照片拟合机位，统一到 893 像素宽后沿三层屋面左右边缘取 262 个竖向截面，轮廓纵坐标平均绝对差约 2.4 像素，仅反映这一机位的画面差。
 
@@ -138,7 +138,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 13 · [哈利法塔](https://3d-studio-hazel.vercel.app/#models/burj-khalifa)
 
-181.225 × 829.8 × 172.131 米 · 6,205,704 个三角面 · 5.59 MiB · [参数与参考](../../scripts/architecture/burj-khalifa.json) · [可编辑建模脚本](../../scripts/architecture/burj-khalifa.py)
+181.225 × 829.8 × 172.131 米 · 6,205,704 个三角面 · 19.25 MiB · [参数与参考](../../scripts/architecture/burj-khalifa.json) · [可编辑建模脚本](../../scripts/architecture/burj-khalifa.py) · [材质分配](../../scripts/surfaces/recipes/burj-khalifa.json)
 
 最低前场为零点。建筑高度 828 米，计入尖端附属件为 829.8 米。124 层和 148 层观景台分别为 452 米和 555 米。三翼按 9 米开间逐段收进，核心筒与塔冠转换方向。三座入口亭各设十柱，按承包商资料给双层索网幕墙留 1.5 米空腔。从压缩后的网格量取柱心距为 3.40 米，尖端下方直径 1.50 米圆台的顶面落在 828 米。按 SOM 远景和入口承建方仰拍图校对，另检查灰模、玻璃、百叶、露台、检修吊臂、塔尖。远景统一为 1,034 像素高，避开低处邻楼，在第 95 至 770 行每隔 3 行测左右轮廓，共 226 个截面，两侧平均绝对差约 1.4 像素，仅反映该机位的配准结果。
 
@@ -148,7 +148,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 14 · [埃菲尔铁塔](https://3d-studio-hazel.vercel.app/#models/eiffel-tower)
 
-125 × 330 × 125 米 · 8,536,332 个三角面 · 11.67 MiB · [参数与参考](../../scripts/architecture/eiffel-tower.json) · [可编辑建模脚本](../../scripts/architecture/eiffel-tower.py)
+125 × 330 × 125 米 · 8,536,332 个三角面 · 30.29 MiB · [参数与参考](../../scripts/architecture/eiffel-tower.json) · [可编辑建模脚本](../../scripts/architecture/eiffel-tower.py) · [材质分配](../../scripts/surfaces/recipes/eiffel-tower.json)
 
 广场为零点，四脚外包 125 米见方，支座组中心距 101.4 米。三层地板标高为 57.63、115.73、276.13 米，含 2022 年加装的 6 米天线总高 330 米。以埃菲尔原始图册控制四支座组、分段宽度、格构与装饰拱，按现代资料复原第一层展亭与顶部 DAB+ 天线。回读成品核实 125 米见方、330 米总高、四组各 29 段、72 个铭名和三层地面标高。沿 1,665 级踏步各取三点，4,995 条向上 2.02 米的净空射线通过。比对战神广场正立面、塔下仰视、第一层露台与塔尖。正面单张照片裁至 1,316 × 2,106 像素，选取未被前景树木遮挡的 516 个横截面，双侧轮廓绝对偏差平均 1.51 像素，中位 1 像素，局部最大 40 像素，仅用来核对该机位的投影。重读 GLB 确认四座塔脚共有八个独立向内的入口，每座两面朝向相互垂直。
 
@@ -158,7 +158,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 15 · [悉尼歌剧院](https://3d-studio-hazel.vercel.app/#models/sydney-opera-house)
 
-157.498 × 67 × 227.407 米 · 11,520,910 个三角面 · 21.76 MiB · [参数与参考](../../scripts/architecture/sydney-opera-house.json) · [可编辑建模脚本](../../scripts/architecture/sydney-opera-house.py)
+157.498 × 67 × 227.407 米 · 11,520,910 个三角面 · 49.92 MiB · [参数与参考](../../scripts/architecture/sydney-opera-house.json) · [可编辑建模脚本](../../scripts/architecture/sydney-opera-house.py) · [材质分配](../../scripts/surfaces/recipes/sydney-opera-house.json)
 
 主厅两端壳尖纵向间距 121 米，球面半径 246 英尺（74.98 米）。主梯宽 86 米，东侧另有 10 米。按水面至主壳尖 67 米、主梯至北端约 186 米定位。前庭、滨海步道和海堤计入总外包，前庭标高 3.60 米。用 14 组对称扇面定位 264 根拱肋和 2,026 段预制肋块。合并统计为 4,228 块人字板，主面 976,234 片、侧面 154,678 片（均含切边）。主梯下保留 26 根短梁和 21 根长梁。对照北岸、西立面和南侧主梯三组照片，并检查灰模、板缝、拱底、柱廊和玻璃角部。西立面 1,512 像素宽的同机位图抽取 1,137 列天际线，平均绝对偏差约 1.84 像素，壳尖遮挡突变处仍有偏差。压缩 GLB 的 42 级主梯共 1,974 个采样点，高度相对脚本设定最大误差 0.04 毫米。主厅与歌剧厅的屋面基层最近相距约 6.46 米。
 
@@ -168,7 +168,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 16 · [圣家堂](https://3d-studio-hazel.vercel.app/#models/sagrada-familia)
 
-124 × 174.8 × 144 米 · 11,556,413 个三角面 · 27.70 MiB · [参数与参考](../../scripts/architecture/sagrada-familia.json) · [可编辑建模脚本](../../scripts/architecture/sagrada-familia.py)
+124 × 174.8 × 144 米 · 11,556,413 个三角面 · 45.73 MiB · [参数与参考](../../scripts/architecture/sagrada-familia.json) · [可编辑建模脚本](../../scripts/architecture/sagrada-familia.py) · [材质分配](../../scripts/surfaces/recipes/sagrada-familia.json)
 
 以 2026 年 9 月工程通报为时间点，保留已立起的 14 座塔。十字架高 17 米、横跨 13.5 米，最高点距中殿地面 172.5 米。圣母塔高 138 米，四福音塔高 135 米。场地按室内外高差约 2.3 米放样，故整件含底板高 174.8 米。中殿开间 7.5 米，侧廊、中殿、交叉部和后殿拱顶按 30、45、60、75 米定位。主塔石梯连接 85 和 143.5 米两座平台。以 60 根树状石柱支持券拱和采光井，保留 122 组长椅、七边形华盖、50 盏灯、七座放射状小堂和西圣器室。按两张 2026 年现场照拟合相机，以十字架顶轴、星体中心和四个钟塔顶作为每张图的六个锚点，投影平均偏差约 2.14 像素和 7.25 像素（图宽 813 和 748 像素）。该偏差仅反映同机位轮廓对齐。压缩后复查 488 个分枝端部与穹顶构件的交接，并在主塔石梯、东西入口台阶和楼前站位检查 1,430 处落脚与上方空间。
 
@@ -178,7 +178,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 17 · [东京晴空塔](https://3d-studio-hazel.vercel.app/#models/tokyo-skytree)
 
-157.614 × 634 × 96.875 米 · 10,641,150 个三角面 · 12.06 MiB · [参数与参考](../../scripts/architecture/tokyo-skytree.json) · [可编辑建模脚本](../../scripts/architecture/tokyo-skytree.py)
+157.614 × 634 × 96.875 米 · 10,641,150 个三角面 · 28.97 MiB · [参数与参考](../../scripts/architecture/tokyo-skytree.json) · [可编辑建模脚本](../../scripts/architecture/tokyo-skytree.py) · [材质分配](../../scripts/surfaces/recipes/tokyo-skytree.json)
 
 以塔脚地面为零，避雷针顶高 634 米。正三角形边长约 68 米，钢管轴线在 315 米处过渡到直径 32 米的圆，至 495 米处收至约 18 米。心柱直径 8 米、高 375 米。第一展望台的三层在 340、345、350 米。上层回廊按 114 米斜长从 445 米接到 450 米。两台 6 × 6 × 4.2 米的倒立摆阻尼器分别位于 620 和 625 米。核对 50 个机位和整体灰模。压缩模型复测 634 米，心柱内计 2,552 级。复核两座 6 × 6 × 4.2 米配重装置、16 排各 40 面的 UHF 天线。对心柱、第一展望台、回廊、塔顶、三段广场楼梯与步道抽测 23,548 处脚面和 2.108 米净空，最大落差约 1.49 毫米。广场起步点在 10 毫米包边外 3 毫米取样。全塔实拍匹配图（957 × 997）天空段的 1,398 个轮廓点平均横差 2.17 像素，双展望台长焦图（694 × 1,240）2,480 点平均 4.79 像素，误差集中于中继天线和上层回廊。只衡量对应机位的可见轮廓。
 
@@ -188,7 +188,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 18 · [台北 101](https://3d-studio-hazel.vercel.app/#models/taipei-101)
 
-199.5 × 508 × 199.5 米 · 8,146,038 个三角面 · 11.47 MiB · [参数与参考](../../scripts/architecture/taipei-101.json) · [可编辑建模脚本](../../scripts/architecture/taipei-101.py)
+199.5 × 508 × 199.5 米 · 8,146,038 个三角面 · 28.31 MiB · [参数与参考](../../scripts/architecture/taipei-101.json) · [可编辑建模脚本](../../scripts/architecture/taipei-101.py) · [材质分配](../../scripts/surfaces/recipes/taipei-101.json)
 
 以办公入口地坪为基准，建筑顶与尖端均高 508 米。按施工图将 89 层设在 382.2 米、91 层设在 390.6 米、101 层设在 438 米，塔尖自 448 米继续上升 60 米。中段八节每节高 33.6 米。660 吨阻尼球直径 5.5 米，41 层钢板各厚 125 毫米，8 根悬索各长 42 米。校对入口、钱币、如意和塔尖，比较信义区街景、象山全塔与长焦轮廓、商场入口及两张阻尼球内景。按两张固定机位照片抽取可辨外缘，与同机位渲染比较，1179 像素宽的全塔裁图采样 4,894 处，平均绝对横向偏差 5.29 像素，1219 像素宽的高区照片采样 3,456 处，平均 5.70 像素。只描述照片投影。压缩后复测建筑标高及阻尼球。在入口、空桥、14 路扶梯、88 和 89 层环廊、91 层露台及 460 米平台等处检查 26,232 个点，均有落脚面且向上至 2.108 米未遇遮挡。保留可编辑场景和 65 组相机及灰模。
 
@@ -198,7 +198,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 19 · [卢浮宫玻璃金字塔](https://3d-studio-hazel.vercel.app/#models/louvre-pyramid)
 
-110.2 × 30.74 × 99.1 米 · 7,701,513 个三角面 · 11.26 MiB · [参数与参考](../../scripts/architecture/louvre-pyramid.json) · [可编辑建模脚本](../../scripts/architecture/louvre-pyramid.py)
+110.2 × 30.74 × 99.1 米 · 7,701,513 个三角面 · 27.64 MiB · [参数与参考](../../scripts/architecture/louvre-pyramid.json) · [可编辑建模脚本](../../scripts/architecture/louvre-pyramid.py) · [材质分配](../../scripts/surfaces/recipes/louvre-pyramid.json)
 
 以庭院铺地为零点。主金字塔高 21.64 米，方形基座边长 35.42 米。展厅入口平台与大厅地面相差约 9 米，另计 0.10 米剖面底板。主塔分为 603 块菱形和 70 块三角形玻璃，加上三座小塔共 675 块菱形、118 块三角形。夹层总厚 21.52 毫米。主塔设 128 榀斜向桁架和 16 道水平索。地下部分在真实比例模式按广场标高下沉，地面网格在建筑占地处留空。用导出的网格核对五张参考图，四张外景共 49 个标定点，另有 31 个旋梯踏面角点。各图平均重投影偏差约为画幅宽度的 0.11% 至 0.54%，只反映同机位图像配准。三张远景的原始对照构图保存在 `alignmentFrames`，网页另收紧取景。入馆通道、旋梯、十段扶梯与夹层共做 8,612 次落脚及净空检查。
 
@@ -208,7 +208,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 20 · [拉斯维加斯 Sphere](https://3d-studio-hazel.vercel.app/#models/sphere-las-vegas)
 
-248.038 × 111.557 × 212.925 米 · 29,200,536 个三角面 · 28.06 MiB · [参数与参考](../../scripts/architecture/sphere-las-vegas.json) · [可编辑建模脚本](../../scripts/architecture/sphere-las-vegas.py)
+248.038 × 111.557 × 212.925 米 · 29,200,536 个三角面 · 43.62 MiB · [参数与参考](../../scripts/architecture/sphere-las-vegas.json) · [可编辑建模脚本](../../scripts/architecture/sphere-las-vegas.py) · [材质分配](../../scripts/surfaces/recipes/sphere-las-vegas.json)
 
 以到达广场为零点。外球直径 516 英尺（157.2768 米），顶高 366 英尺（111.5568 米）。内穹顶顶高取 285 英尺（86.868 米），屋盖钢结构总高约 90 英尺。32 榀桁架按 400 英尺跨度布置，外拉环直径 440 英尺（134.112 米）。内屏顶高 73.152 米，中庭高 24.384 米。外网 368 个铸钢节点，下承 32 个支点。按约 8 英寸点距排布 720 圈灯盘，含顶点共 1,210,473 组。内屏按导出三角面实测约 14,866.38 平方米（160,020 平方英尺）。四层看台 17,186 席，另有 23 间包厢共 414 席。钢网的南面和冠顶机位分别按两张施工照对齐。将导出节点球心投回 1,500 × 844 和 1,272 × 847 的对照画面，44 点和 46 点的平均误差分别为 2.01 和 3.63 像素，90 点最大偏差 22.58 像素。这是图像配准误差，不能用来推断施工公差。
 
@@ -218,7 +218,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 21 · [布达拉宫](https://3d-studio-hazel.vercel.app/#models/potala-palace)
 
-370 × 115.703 × 218 米 · 7,381,424 个三角面 · 9.71 MiB · [参数与参考](../../scripts/architecture/potala-palace.json) · [可编辑建模脚本](../../scripts/architecture/potala-palace.py)
+370 × 115.703 × 218 米 · 7,381,424 个三角面 · 19.56 MiB · [参数与参考](../../scripts/architecture/potala-palace.json) · [可编辑建模脚本](../../scripts/architecture/potala-palace.py) · [材质分配](../../scripts/surfaces/recipes/potala-palace.json)
 
 以南麓入口铺地基准为零点，红宫最高点取 115.703 米。模型东西 370 米，含山体截面。东庭院铺地按 37.5 × 40 米布置。按文旅厅修缮记录分设 5 座歇山金顶、2 座六角金顶。外窗、庭院窗和通风小窗共 2,642 处，包含被相邻翼楼遮挡的构件。8 段水平连廊独立校验跨度及上下两层网格，不计入踏步。对 29 段登宫阶梯，从导出前的踏面采集中心及左右各 0.681 米的点，在重新导入的 GLB 中垂直投射 6,393 条射线，所测高度差均在 25 毫米以内。南广场和东南侧照片各取 19 个檐口、门楼及转角控制点，压缩后网格的平均重投影误差分别为 5.31 和 7.98 像素，约占原图宽度的 0.28% 和 0.42%。这组误差反映上部宫殿在两张照片中的对齐程度，不能用来推断测绘精度。
 
@@ -228,7 +228,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 22 · [黄鹤楼](https://3d-studio-hazel.vercel.app/#models/yellow-crane-tower)
 
-39.4256 × 51.4 × 39.4256 米 · 7,064,914 个三角面 · 5.09 MiB · [参数与参考](../../scripts/architecture/yellow-crane-tower.json) · [可编辑建模脚本](../../scripts/architecture/yellow-crane-tower.py)
+39.4256 × 51.4 × 39.4256 米 · 7,064,914 个三角面 · 12.52 MiB · [参数与参考](../../scripts/architecture/yellow-crane-tower.json) · [可编辑建模脚本](../../scripts/architecture/yellow-crane-tower.py) · [材质分配](../../scripts/surfaces/recipes/yellow-crane-tower.json)
 
 自入口阶下至宝顶尖 51.4 米。按底层边宽 30 米、顶层边宽 18 米定标，另计出檐、栏杆及台阶。按公开数量布置 72 根圆柱及五层共 60 个翘角。东面照片取 36 个标记点，西面取 39 个，按各自机位复核压缩模型的宝顶、檐角及楼层关系。该图像对照用于校形，无法给出实物误差。网页西面机位移到台前，避免看到截去山体后的台底。
 
@@ -238,7 +238,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 23 · [应县木塔](https://3d-studio-hazel.vercel.app/#models/yingxian-wooden-pagoda)
 
-49.697 × 65.838 × 53.3655 米 · 5,312,320 个三角面 · 8.13 MiB · [参数与参考](../../scripts/architecture/yingxian-wooden-pagoda.json) · [可编辑建模脚本](../../scripts/architecture/yingxian-wooden-pagoda.py)
+49.697 × 65.838 × 53.3655 米 · 5,312,320 个三角面 · 14.07 MiB · [参数与参考](../../scripts/architecture/yingxian-wooden-pagoda.json) · [可编辑建模脚本](../../scripts/architecture/yingxian-wooden-pagoda.py) · [材质分配](../../scripts/surfaces/recipes/yingxian-wooden-pagoda.json)
 
 以 2011 年测量的正南地面至刹顶 65.838 米为准。常见 67.31 米为复原高度。底层含副阶面阔取 30.27 米，按相对两排柱脚的轴线计。明层柱高、内槽与外槽开间参照发表的测绘均值。三张照片共取 95 个参照点，压缩后按同机位复核了六重出檐、南门和台基转角。三个视角的平均投影偏差在画幅宽度的 0.76% 至 1.05% 之间，反映画面吻合度。
 
@@ -248,7 +248,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 24 · [央视总部大楼](https://3d-studio-hazel.vercel.app/#models/cctv-headquarters)
 
-176 × 234 × 176 米 · 2,998,662 个三角面 · 10.70 MiB · [参数与参考](../../scripts/architecture/cctv-headquarters.json) · [可编辑建模脚本](../../scripts/architecture/cctv-headquarters.py)
+176 × 234 × 176 米 · 2,998,662 个三角面 · 27.47 MiB · [参数与参考](../../scripts/architecture/cctv-headquarters.json) · [可编辑建模脚本](../../scripts/architecture/cctv-headquarters.py) · [材质分配](../../scripts/surfaces/recipes/cctv-headquarters.json)
 
 按建筑总高 234 米、低塔端高 194 米和两轴各内倾 6° 重建。以钢结构合龙标高 162.2 米及两个方向 67.165 米、75.165 米的出挑控制两端，外露底面估在 160.86 米。塔身截面按公开平面图约取 60 × 40 米和 40 × 52 米。圆台直径取 27 米，模型外廓含 176 米见方的局部前庭。用 OMA 城市俯视及街景和两张仰视照片共 46 个点核对成片。四个视角的平均投影偏差分别约为画幅宽度的 0.99%、1.10%、0.16% 和 0.25%，不代表工程测量精度。
 
@@ -258,7 +258,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 25 · [国家大剧院](https://3d-studio-hazel.vercel.app/#models/national-centre-performing-arts)
 
-250.7599 × 54.08 × 290.12 米 · 7,395,080 个三角面 · 13.28 MiB · [参数与参考](../../scripts/architecture/national-centre-performing-arts.json) · [可编辑建模脚本](../../scripts/architecture/national-centre-performing-arts.py)
+250.7599 × 54.08 × 290.12 米 · 7,395,080 个三角面 · 29.14 MiB · [参数与参考](../../scripts/architecture/national-centre-performing-arts.json) · [可编辑建模脚本](../../scripts/architecture/national-centre-performing-arts.py) · [材质分配](../../scripts/surfaces/recipes/national-centre-performing-arts.json)
 
 以人工湖水面为零标高，半椭球壳体长轴 212.2 米、短轴 143.64 米，地上高 46.68 米。按剧院公布的 18,398 块钛板和 1,226 块玻璃排布，钢架共 148 榀。北水下长廊长约 80 米、宽约 24 米。模型包含湖岸与北门局部，水面以下仅截取 7.4 米。压缩文件中的椭圆基环校验两条轴线，廊道地坪校验南北两段长度。单模型页根据两块原始水面网格渲染实时倒影，钢架机位可单独查看梁肋。
 
@@ -268,7 +268,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 26 · [香港中银大厦](https://3d-studio-hazel.vercel.app/#models/bank-of-china-tower)
 
-96 × 367.4 × 82 米 · 4,054,208 个三角面 · 9.13 MiB · [参数与参考](../../scripts/architecture/bank-of-china-tower.json) · [可编辑建模脚本](../../scripts/architecture/bank-of-china-tower.py)
+96 × 367.4 × 82 米 · 4,054,208 个三角面 · 21.07 MiB · [参数与参考](../../scripts/architecture/bank-of-china-tower.json) · [可编辑建模脚本](../../scripts/architecture/bank-of-china-tower.py) · [材质分配](../../scripts/surfaces/recipes/bank-of-china-tower.json)
 
 以中银香港公布的楼体 315 米、含双桅 367.4 米为准。塔身平面按 52 米见方，以 1⅓ 米为分格基准，沿对角线切成四块。按多视角估计裙楼上缘为 29 米，四处斜屋面的外缘标高取 81、133、185 和 289 米。96 × 82 米为局部基座与庭园范围。以五幅公开实景中的 88 个点校准镜头，核对压缩文件的折角、斜撑交点、双桅和入口轮廓。各组平均投影偏差为画宽的 0.25%–0.96%，不代表实测施工误差。
 
@@ -278,7 +278,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 27 · [滨海湾金沙酒店](https://3d-studio-hazel.vercel.app/#models/marina-bay-sands)
 
-389.6694 × 206.9 × 125.5482 米 · 5,027,972 个三角面 · 9.09 MiB · [参数与参考](../../scripts/architecture/marina-bay-sands.json) · [可编辑建模脚本](../../scripts/architecture/marina-bay-sands.py)
+389.6694 × 206.9 × 125.5482 米 · 5,027,972 个三角面 · 25.78 MiB · [参数与参考](../../scripts/architecture/marina-bay-sands.json) · [可编辑建模脚本](../../scripts/architecture/marina-bay-sands.py) · [材质分配](../../scripts/surfaces/recipes/marina-bay-sands.json)
 
 酒店按地面至屋顶 206.9 米建模，空中花园长向投影 340 米，标准横断面宽 38 米。北端从末排支座沿中线挑出 66.5 米。以设计方正文中的 151 米为池体全长，沿水面中线计入分隔平台。结构在第 23 层相连。模型外廓含酒店车道、入口和北翼。压缩后抽查 5 个方向共 74 个轮廓与楼板点，各图平均投影偏差约为图宽的 0.41% 至 1.21%。花园和南端仰视的离线复核另做了镜头移轴，网页可自由转动。此项只衡量视角与轮廓吻合程度。
 
@@ -288,7 +288,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 28 · [吉隆坡双子塔](https://3d-studio-hazel.vercel.app/#models/petronas-twin-towers)
 
-196 × 451.9 × 148 米 · 8,658,568 个三角面 · 4.50 MiB · [参数与参考](../../scripts/architecture/petronas-twin-towers.json) · [可编辑建模脚本](../../scripts/architecture/petronas-twin-towers.py)
+196 × 451.9 × 148 米 · 8,658,568 个三角面 · 15.56 MiB · [参数与参考](../../scripts/architecture/petronas-twin-towers.json) · [可编辑建模脚本](../../scripts/architecture/petronas-twin-towers.py) · [材质分配](../../scripts/surfaces/recipes/petronas-twin-towers.json)
 
 高度取高层建筑数据库的 451.9 米，运营方常写作 452 米。主塔 88 层，圆形附楼 44 层。第 41 层桥面高 170 米，桥身长 58.44 米、宽 5.29 米、高 9.45 米。四根直径 1.10 米的斜撑从第 29 层球座升至桥底横梁。每座塔顶部 73.5 米包含阶梯状金属屋面、十四道环管组成的球体与尖杆。对压缩后的模型复查 7 张照片上的 136 个特征点。各图平均投影偏差约占图宽 0.33% 至 2.34%，其中入口街景的连桥与底座偏差较大。照片机位和畸变参数不全，结果只反映轮廓和取景吻合度。
 
@@ -298,7 +298,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 29 · [迪拜帆船酒店](https://3d-studio-hazel.vercel.app/#models/burj-al-arab)
 
-190.124 × 326.5 × 328.292 米 · 4,054,120 个三角面 · 13.31 MiB · [参数与参考](../../scripts/architecture/burj-al-arab.json) · [可编辑建模脚本](../../scripts/architecture/burj-al-arab.py)
+190.124 × 326.5 × 328.292 米 · 4,054,120 个三角面 · 32.61 MiB · [参数与参考](../../scripts/architecture/burj-al-arab.json) · [可编辑建模脚本](../../scripts/architecture/burj-al-arab.py) · [材质分配](../../scripts/surfaces/recipes/burj-al-arab.json)
 
 从人工岛地面到桅杆尖为 321 米。岛面高出海面约 5.5 米，连同水面以上的护坡共高 326.5 米。桅杆长 60 米。28 层复式客房每层高 7 米。入口玻璃墙高 14 米，上方 12 跨双层张拉膜延伸至 182 米标高。停机坪高出海面 212 米，圆面直径 27 米。海上露台向外延伸约 100 米，淡水池和海水池的设计面积分别取 612 和 824 平方米，弧形溢水边长 80 米。人工岛按工程资料中约 7.5 米的迪拜高程基准标高和约 2 米的海面标高换算。用压缩模型核对了 5 个实拍视角下的 133 个标记点，各视角平均投影差约为图宽的 0.85% 至 1.58%。近岸旧照尚无海上露台。投影差只衡量所选标记点的画面对齐程度。
 
@@ -308,7 +308,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 30 · [泰姬陵](https://3d-studio-hazel.vercel.app/#models/taj-mahal)
 
-150.591 × 82.27 × 273.77 米 · 6,833,401 个三角面 · 13.19 MiB · [参数与参考](../../scripts/architecture/taj-mahal.json) · [可编辑建模脚本](../../scripts/architecture/taj-mahal.py)
+150.591 × 82.27 × 273.77 米 · 6,833,401 个三角面 · 24.00 MiB · [参数与参考](../../scripts/architecture/taj-mahal.json) · [可编辑建模脚本](../../scripts/architecture/taj-mahal.py) · [材质分配](../../scripts/surfaces/recipes/taj-mahal.json)
 
 白石台基边长 95.69 米、高 5.60 米。陵墓平面控制宽 56.90 米，从白石台面至铜饰尖顶 67.97 米，四座宣礼塔各高 43.02 米。尖顶高出红砂岩平台 73.57 米。计入北侧露出的 8.70 米河岸券墙，模型总高 82.27 米。 主体尺寸取 Koch 与 Barraud 测绘数据的转引，台基边长取 Balasubramaniam 表 2。大拱净宽 12.91 米。主穹顶按 Rihal 等图 3 的外径 26.52 米、弧半径 13.44 米和起拱以上 23.50 米拟合，上方铜饰按照片分配剩余高度。单模型查看器在支持浮点渲染的非 VR 设备上为北段长池提供实时倒影，真实比例模式、中池和 VR 保留原水面材质。 用导出后的模型与 7 张照片比对 305 个位置，含拱尖、檐线、塔尖以及由同高截面求得的挑台中心。分图平均重投影偏差为图宽的 0.19% 至 0.47%，只说明这批标定点的画面对齐程度。花园远景和东西庭院三处对照机位在网页中移到场地内。
 
@@ -318,7 +318,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 31 · [姬路城](https://3d-studio-hazel.vercel.app/#models/himeji-castle)
 
-69.5661 × 48.349 × 65.29 米 · 8,864,453 个三角面 · 34.59 MiB · [参数与参考](../../scripts/architecture/himeji-castle.json) · [可编辑建模脚本](../../scripts/architecture/himeji-castle.py)
+69.5661 × 48.349 × 65.29 米 · 8,864,453 个三角面 · 45.63 MiB · [参数与参考](../../scripts/architecture/himeji-castle.json) · [可编辑建模脚本](../../scripts/architecture/himeji-castle.py) · [材质分配](../../scripts/surfaces/recipes/himeji-castle.json)
 
 以备前丸为局部标高零点。天守台石垣高 14.85 米，台顶至大天守屋脊 31.50 米，合计 46.35 米。两端的鯱按约 1.90 米复原，底座嵌入屋脊。总包围盒另含鯱和 0.287 米厚的场地截面，不叠加姬山海拔。大天守一、二层柱网按 25.8 × 20 米放样，东壁向南收约 0.68 米。三层、四五层和顶层分别按 21.8 × 15.8、17.8 × 11.8 和 12.8 × 9 米控制，另加粉墙、附间和出檐。导出后复核了主楼柱网外墙、檐脊、门洞、16 处石落和鯱等构件。正侧和斜向共 8 张照片选取 234 个对应点，按压缩后网格的近邻顶点投影，各图平均距离为画宽的 0.35% 至 1.02%。这些数字用于校核构图，不能换算成实地测量精度。网页远景移至场地以上，不展示山下视角的截面底部。
 
@@ -328,7 +328,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 32 · [罗马斗兽场](https://3d-studio-hazel.vercel.app/#models/colosseum)
 
-199.12 × 54.55 × 167.1201 米 · 5,297,602 个三角面 · 29.81 MiB · [参数与参考](../../scripts/architecture/colosseum.json) · [可编辑建模脚本](../../scripts/architecture/colosseum.py)
+199.12 × 54.55 × 167.1201 米 · 5,297,602 个三角面 · 32.34 MiB · [参数与参考](../../scripts/architecture/colosseum.json) · [可编辑建模脚本](../../scripts/architecture/colosseum.py) · [材质分配](../../scripts/surfaces/recipes/colosseum.json)
 
 外墙基准线长、短轴取 188 × 156 米，按近似等弧长分为 80 跨。竞技区净轴取 76 × 44 米，首层标准拱口净宽 4.20 米。以外侧广场为零点，最高檐口按 48.50 米放样。地下区地板低于竞技台约 6 米。总包围盒还包括外围一段铺地和向下 6.05 米的地层截面。已从压缩网格的场地内唇复核净轴，两端分别为 ±38 和 ±22 米。40 个机位包括四个拆层视角。以 9 张立面、俯视和长轴内景照片标定机位，在导出网格上以最近顶点复查 494 个投影位置，每张平均偏移为图宽的 0.46% 至 0.84%。其中包括按轮廓拟合的采样点，断墙处的局部偏差较大。这组数据只描述画面对齐程度。
 
@@ -338,7 +338,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 33 · [罗马万神殿](https://3d-studio-hazel.vercel.app/#models/pantheon-rome)
 
-61.2397 × 46.1663 × 86.24 米 · 9,019,188 个三角面 · 20.18 MiB · [参数与参考](../../scripts/architecture/pantheon-rome.json) · [可编辑建模脚本](../../scripts/architecture/pantheon-rome.py)
+61.2397 × 46.1663 × 86.24 米 · 9,019,188 个三角面 · 22.68 MiB · [参数与参考](../../scripts/architecture/pantheon-rome.json) · [可编辑建模脚本](../../scripts/architecture/pantheon-rome.py) · [材质分配](../../scripts/surfaces/recipes/pantheon-rome.json)
 
 广场为标高零点，殿内铺地基面高约 0.43 米。圆厅内径与名义内高均取 43.30 米，内柱轴圈直径 44.54 米，外筒基准直径 56.12 米。穹顶按测绘拟合半径 22.03 米、球心低于起拱檐口 0.37 米放样，天窗净口约 8.9 米。门廊首排端柱轴距 32.03 米，柱高约 14.15 米。总高度含屋面、栏杆及地层。 外筒尺寸不含檐口与勒脚。门廊按 8、4、4 根立柱排布，穹顶 28 区各有 5 个内凹格，顶口半径用 4.44 米。按 1 罗马尺约 0.296 米折算，主铺装为 10 尺方格与 3 尺边带。将解码后的 GLB 顶点及柱身、柱脚轴心投回 10 个实景视角，取 300 个对应点，单张平均偏差约占画宽 0.28%–1.45%。部分照片另做离线镜头移轴对照。该指标只描述所取特征在画面中的位置，无法代表建筑测量误差。
 
@@ -348,7 +348,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 34 · [巴黎圣母院](https://3d-studio-hazel.vercel.app/#models/notre-dame-paris)
 
-81.16 × 97.4587 × 133.47 米 · 10,727,048 个三角面 · 21.54 MiB · [参数与参考](../../scripts/architecture/notre-dame-paris.json) · [可编辑建模脚本](../../scripts/architecture/notre-dame-paris.py)
+81.16 × 97.4587 × 133.47 米 · 10,727,048 个三角面 · 29.11 MiB · [参数与参考](../../scripts/architecture/notre-dame-paris.json) · [可编辑建模脚本](../../scripts/architecture/notre-dame-paris.py) · [材质分配](../../scripts/surfaces/recipes/notre-dame-paris.json)
 
 以教堂地坪为零。沿主轴取长 127 米，横翼两端门槛间 48 米，西立面端部宽 43.5 米，国王廊上方镂空长廊至 45 米，双塔石栏顶 69 米。尖塔十字架顶标高 96 米，金鸡另计。主拱顶净高约 33 米。西玫瑰窗直径 9.70 米，南北两窗各 13.10 米。展示外廓另含圣器室、外伸石饰、铺地与 0.56 米地台。 西立面依次建出三组门、28 尊国王像、玫瑰窗和上层长廊。双塔内分设八口与两口钟，可拆看承钟木架。尖塔八棱设十四层共 112 枚钩饰，屋面分列十二使徒和四福音象征。中殿与横翼放置 1,500 把木椅，东侧另设 78 个唱诗席。把解码后 GLB 的顶点和钩饰环的中心投回 15 个实景视角对照，共核对 631 个点。每张图的平均偏差约为画宽的 0.63%–2.04%，部分机位另做离线移轴校正。该指标描述画面中的对应位置，无法代表实测尺寸精度。
 
@@ -358,7 +358,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 35 · [新天鹅堡](https://3d-studio-hazel.vercel.app/#models/neuschwanstein)
 
-162.0822 × 92.293 × 59.5675 米 · 8,295,697 个三角面 · 40.91 MiB · [参数与参考](../../scripts/architecture/neuschwanstein.json) · [可编辑建模脚本](../../scripts/architecture/neuschwanstein.py)
+162.0822 × 92.293 × 59.5675 米 · 8,295,697 个三角面 · 61.06 MiB · [参数与参考](../../scripts/architecture/neuschwanstein.json) · [可编辑建模脚本](../../scripts/architecture/neuschwanstein.py) · [材质分配](../../scripts/surfaces/recipes/neuschwanstein.json)
 
 以巴伐利亚申遗图册第 56 页的米制平面为基准，城堡沿山脊约 150 米。上庭院为标高零点，下庭院约低 7.93 米。方塔顶 45 米，北侧楼梯塔取屋顶约 65 米，连风向标约 70.29 米。展示外廓另含弯道、树冠和下延 22 米的岩体。王座厅按施工资料取约 20 × 12 × 14 米，皇冠灯本体高 4 米。歌手厅从东墙到舞台拱廊按 27 × 10 米布置。用玛丽安桥、东门正侧面、北坡和两座大厅等 13 张照片检查 544 个对应点。以解码后模型的邻近顶点投影计，各图平均偏差为画宽的 0.45% 至 1.58%，包含透视、点位选取和以边缘代替塔轴的差异。该指标用来复查视图，无法推算测绘精度。
 
@@ -368,7 +368,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 36 · [伊丽莎白塔](https://3d-studio-hazel.vercel.app/#models/elizabeth-tower)
 
-18 × 96.3 × 18 米 · 9,008,524 个三角面 · 17.21 MiB · [参数与参考](../../scripts/architecture/elizabeth-tower.json) · [可编辑建模脚本](../../scripts/architecture/elizabeth-tower.py)
+18 × 96.3 × 18 米 · 9,008,524 个三角面 · 27.81 MiB · [参数与参考](../../scripts/architecture/elizabeth-tower.json) · [可编辑建模脚本](../../scripts/architecture/elizabeth-tower.py) · [材质分配](../../scripts/surfaces/recipes/elizabeth-tower.json)
 
 街面至塔尖 96.3 米，钟塔主体以边长 12 米的方形放样。连同局部铺地宽、深各 18 米。四面钟盘中轴标高 55 米，盘径 7 米。时针、分针连尾部分别长 2.7 米和 4.2 米。机芯底架 4.7 × 1.4 米，钟摆全长 4.4 米。大本钟高 2.2 米、口径 2.7 米，四口报刻钟口径依次为 1.1、1.2、1.4、1.8 米。导出后用 15 张实景照片核对 580 个投影点，逐图平均偏差约为画宽的 0.28% 至 1.06%。其中 13 张外景允许镜头移轴，机械室和灯室采用网页机位。该结果仅衡量同图取点与拟合后的投影差，无法替代实测。
 
@@ -378,7 +378,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 37 · [帝国大厦](https://3d-studio-hazel.vercel.app/#models/empire-state-building)
 
-144 × 443.1792 × 74 米 · 9,600,134 个三角面 · 19.90 MiB · [参数与参考](../../scripts/architecture/empire-state-building.json) · [可编辑建模脚本](../../scripts/architecture/empire-state-building.py)
+144 × 443.1792 × 74 米 · 9,600,134 个三角面 · 36.84 MiB · [参数与参考](../../scripts/architecture/empire-state-building.json) · [可编辑建模脚本](../../scripts/architecture/empire-state-building.py) · [材质分配](../../scripts/surfaces/recipes/empire-state-building.json)
 
 以街面为零点，86 层步道高 320.04 米，建筑顶为 381 米，计入广播天线为 443.1792 米。街区主体按 424.95 × 197.5 英尺放样，约 129.52 × 60.20 米。30 层平面南北向主体约 41.40 米。102 层的 24 块全景窗高 2.4384 米。算入人行道的场景占地 144 × 74 米。 自地面逐级检查轮廓、楼前与观景台落脚面。用 24 张实拍和 980 个图像标记点核对压缩版三角面，按照片分别拟合透视和裁切。单张平均投影偏差为图宽的 0.34% 至 2.13%，仅用于检查对应视角。
 
@@ -388,7 +388,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 38 · [美国国会大厦](https://3d-studio-hazel.vercel.app/#models/us-capitol)
 
-258.9657 × 102.1726 × 193.06 米 · 12,922,415 个三角面 · 31.74 MiB · [参数与参考](../../scripts/architecture/us-capitol.json) · [可编辑建模脚本](../../scripts/architecture/us-capitol.py)
+258.9657 × 102.1726 × 193.06 米 · 12,922,415 个三角面 · 38.81 MiB · [参数与参考](../../scripts/architecture/us-capitol.json) · [可编辑建模脚本](../../scripts/architecture/us-capitol.py) · [材质分配](../../scripts/surfaces/recipes/us-capitol.json)
 
 建筑南北长 229.0064 米，含东西入口台阶宽 106.68 米。东广场至自由雕像顶 87.7824 米，雕像本身高 5.943 米。穹顶外径 41.148 米，圆形大厅内径 29.2608 米、净高 54.864 米。西侧露台南北长约 258.97 米。场景以西侧台基底为零，东广场相对标高估计为 14.39 米，全景含地势约高 102.17 米。杜鲁门像连座为 3.3528 米，马丁·路德·金铜像高 0.9144 米、石座高 1.6764 米。用 37 张实拍、1,518 个图像标记点逐张检查压缩后三角面。分别拟合透视和裁切后，单张平均投影偏差为图宽的 0.48% 至 3.41%，仅反映所选照片，最大值出现在林肯像。网页上给鸟瞰、雕像、门廊和穹顶等视角留出顶部空间。
 
@@ -398,7 +398,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 39 · [流水别墅](https://3d-studio-hazel.vercel.app/#models/fallingwater)
 
-61.1718 × 41.7626 × 73.9997 米 · 16,477,567 个三角面 · 69.01 MiB · [参数与参考](../../scripts/architecture/fallingwater.json) · [可编辑建模脚本](../../scripts/architecture/fallingwater.py)
+61.1718 × 41.7626 × 73.9997 米 · 16,477,567 个三角面 · 79.57 MiB · [参数与参考](../../scripts/architecture/fallingwater.json) · [可编辑建模脚本](../../scripts/architecture/fallingwater.py) · [材质分配](../../scripts/surfaces/recipes/fallingwater.json)
 
 主露台南边长约 19.10 米，二层向南再挑出约 1.83 米。以主露台地面为零，二层地面升高 2.8448 米，三层升高 5.201 米，屋面升高 7.503 米。悬梯平台低 2.753 米。客舍比溪面高约 12.80 米，泉池净长 9.17 米，净宽 3.96 米。设置 200 个机位，可以分层查看主楼、服务楼、客舍和溪床。根据通行图，自主楼二层沿廊桥到客舍设 37 级台阶。检查了 226 处落脚点，压缩模型按 163 组构件计数和 112 组外包尺寸复核。41 幅照片与图纸共校核 43 组取景的 873 个对应点。将三维点投影到各自的原图，逐组求平均距离并除以画幅宽度，中位数为 1.27%，范围为 0.30% 至 4.24%。西露台锯齿楼梯、书廊和连廊转角的偏差较大。这组数值只描述图像对位。
 
@@ -408,7 +408,7 @@ CTBUH 另记 604 米。主体与天线分界有 450 米及 454 米两种记录�
 
 ### 40 · [胡夫金字塔](https://3d-studio-hazel.vercel.app/#models/great-pyramid-giza)
 
-239.7433 × 183.3522 × 241.8922 米 · 12,003,760 个三角面 · 41.10 MiB · [参数与参考](../../scripts/architecture/great-pyramid-giza.json) · [可编辑建模脚本](../../scripts/architecture/great-pyramid-giza.py)
+239.7433 × 183.3522 × 241.8922 米 · 12,003,760 个三角面 · 43.46 MiB · [参数与参考](../../scripts/architecture/great-pyramid-giza.json) · [可编辑建模脚本](../../scripts/architecture/great-pyramid-giza.py) · [材质分配](../../scripts/surfaces/recipes/great-pyramid-giza.json)
 
 按 AERA 与吉萨高原测绘项目复核的四角坐标放样，外包石基线北、东、南、西分别长 230.329、230.334、230.384、230.407 米。原高约 146.5 米。模型呈现现存截顶，第 201 层台面约高 137.38 米，东北残石顶高约 138.48 米。塔底铺地为零，古入口起点按 16.97 米放样，大回廊下端标高 21.66 米，国王室入口约 43.00 米。斜道交点采用 Petrie 第 39 节分段测量的 172.9 英寸，和第 64 节汇总表的 179.9 英寸相差 7 英寸。石棺按 627 个实测偏差值校形，保留上沿盖槽、三处销孔和东南残角。北面短廊按 9.06 × 2.02 米建模，封闭于古入口上方。真实比例场景保留实际井道，隐藏纵剖图层。按 35 个机位、806 个参照点，将参考照片与成品 GLB 的实际网格表面对齐检查。逐图平均投影偏差的中位数约为画面宽度的 1.01%，该值只衡量画面对应关系。
 

@@ -1,0 +1,39 @@
+{
+  "study": "RS 5 的三轴电机与快装导轨分别采用细缎和较窄的切削高光，保留握把原有橡胶纹。校正跟踪镜片、显示屏与绿色指示灯周围的暗边，激光刻度保持哑光。",
+  "files": ["dji/rs-5-default"],
+  "groups": {
+    "milled": ["Stainless","Black machined rail","Turned edge"],
+    "anodised": ["Black motor alloy","Hard anodised","Oxide steel"],
+    "grip": ["Elastomer","Ronin overmould"],
+    "well": ["Recess"],
+    "sign": ["Pad print","Laser mark","White laser etch"],
+    "powder": ["Carbon satin"],
+    "emitter": ["RS green tally"],
+    "screen": ["RS status display"],
+    "optic": ["RS tracker objective","Smoked glass"],
+    "shell": ["Ronin graphite"],
+    "enamel": ["Safety orange","Cinnabar"],
+    "bronze": ["Contact"]
+  },
+  "tune": {
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Cinnabar": {"rough":0.381,"metal":0.129,"coat":0.247,"pitch":0.018},
+    "Black motor alloy": {"rough":0.321,"metal":0.54,"normalGain":1.196,"coat":0.117,"gain":[0.876,0.895,0.91]},
+    "Ronin graphite": {"rough":0.384,"metal":0.375,"normalGain":1.226,"coat":0.123,"gain":[0.843,0.874,0.881]},
+    "Black machined rail": {"rough":0.287,"metal":0.545,"normalGain":1.251,"coat":0.14,"gain":[0.954,0.967,0.979]},
+    "Ronin overmould": {"rough":0.665,"metal":0.023,"normalGain":1.311,"gain":[0.78,0.788,0.813]},
+    "RS tracker objective": {"filmIor":1.304,"metal":0.19,"rough":0.118,"clear":0.081,"coat":0.325,"gain":[0.958,1.011,1.067]},
+    "White laser etch": {"rough":0.493,"metal":0.074,"gain":[1.062,1.065,1.068]},
+    "Oxide steel": {"rough":0.254,"metal":0.725,"pitch":0.016},
+    "Safety orange": {"rough":0.316,"metal":0.079,"coat":0.209,"gain":[1.095,1.043,0.933],"pitch":0.022},
+    "RS status display": {"rough":0.159,"metal":0.074,"coat":0.289,"clear":0.101}
+  }
+}

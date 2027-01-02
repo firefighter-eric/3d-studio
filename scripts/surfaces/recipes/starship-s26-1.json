@@ -1,0 +1,39 @@
+{
+  "study": "S26.1 的前封头和尾裙保持同一组不锈钢底色，以酸洗痕、焊斑与局部氧化色区分。快断接头分出亮圈、深色密封环和外罩。",
+  "files": ["starship-s26-1"],
+  "groups": {
+    "weld": ["test-weld","skirt-heat","skirt-spot","tt13-witness","test-tack","tt13-oxide","tt14-witness"],
+    "stainless": ["test-alloy","tt14-inner","test-rolled","skirt-stamp","test-grey","tt14-cold","tt14-finish","tt14-bright"],
+    "brushed": ["skirt-pickle","steel","titanium","tt13-bright","skirt-tube","tt14-hem","rib-side","rib-front"],
+    "anodised": ["skirt-latch","skirt-recess"],
+    "enamel": ["ivory"],
+    "rubber": ["tt13-gasket"],
+    "bronze": ["brass"],
+    "paintedSteel": ["tt13-painted"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "rib-front": {"rough":0.289,"bump":0.566},
+    "rib-side": {"rough":0.372},
+    "skirt-stamp": {"pitch":1.527,"bump":0.594,"rough":0.329},
+    "skirt-pickle": {"rough":0.39,"pitch":0.493},
+    "skirt-spot": {"rough":0.432,"bump":0.831,"pitch":0.131},
+    "skirt-heat": {"rough":0.465,"bump":0.722},
+    "skirt-recess": {"rough":0.547,"metal":0.414,"coat":0.027},
+    "tt13-witness": {"rough":0.374,"bump":0.758,"pitch":0.213},
+    "tt13-bright": {"rough":0.299,"metal":0.804,"bump":0.537},
+    "tt13-oxide": {"rough":0.444,"bump":0.831,"metal":0.633,"pitch":0.175,"gain":[1.121,0.974,0.856]},
+    "tt13-gasket": {"metal":0.177,"rough":0.464,"bump":0.407,"pitch":0.111},
+    "tt13-painted": {"coat":0.108,"rough":0.443},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}

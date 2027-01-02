@@ -1,0 +1,33 @@
+{
+  "study": "一号发射场塔架保留截断后的原貌。切口以偏暖裸钢区别于旧漆，铰座和导轨有擦亮边，混凝土塔基与脚手架下的浮尘采用低光泽颗粒。",
+  "files": ["starbase-pad-1"],
+  "groups": {
+    "paintedSteel": ["sb-primer","t1-paint","t1-recess","sb-ivory","sb-red"],
+    "iron": ["sb-flange","sb-shoe","sb-warm"],
+    "brushed": ["sb-rail","sb-cap","sb-cable"],
+    "zinc": ["sb-zinc"],
+    "weld": ["t1-cuts"],
+    "earth": ["t1-dust"],
+    "concrete": ["t1-cement","sb-clay","sb-base"],
+    "anodised": ["sb-shadow"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.312,"pitch":0.614,"metal":0.812,"bump":0.593},
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-cap": {"rough":0.335,"metal":0.738,"bump":0.61,"pitch":0.365},
+    "sb-cable": {"rough":0.464,"metal":0.647,"pitch":0.101,"bump":0.856},
+    "sb-ivory": {"metal":0.296,"rough":0.43,"coat":0.133},
+    "sb-base": {"rough":0.865,"bump":1.172,"pitch":1.53},
+    "t1-paint": {"rough":0.492,"metal":0.414,"coat":0.089,"pitch":1.46},
+    "t1-recess": {"rough":0.578,"metal":0.389,"coat":0.035,"pitch":0.885},
+    "t1-cuts": {"rough":0.466,"metal":0.69,"bump":0.903,"pitch":0.27,"gain":[1.107,0.981,0.833]},
+    "t1-dust": {"rough":0.864,"metal":0.024,"pitch":0.836},
+    "t1-cement": {"rough":0.813,"pitch":1.772},
+    "sb-clay": {"rough":0.84,"pitch":1.233}
+  }
+}

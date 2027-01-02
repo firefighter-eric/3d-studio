@@ -12,6 +12,28 @@ float fbm(vec2 p){return noise(p)*.5+noise(p*2.03)*.25+noise(p*4.01)*.125+noise(
 const v = (p: readonly number[]) => new THREE.Vector3(p[0], p[1], p[2])
 const rand = (n: number) => { const x = Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x) }
 
+/** The smoke pattern belongs to the returning boosters. A mapped coating
+ * does not use the procedural metal grain or provide its vertex varying. */
+export function withFlightSoot(material: THREE.MeshStandardMaterial) {
+  const soot = material.clone()
+  const varying = 'varying vec3 vBoosterPosition;\n'
+  soot.onBeforeCompile = (shader, renderer) => {
+    material.onBeforeCompile(shader, renderer)
+    shader.vertexShader = varying + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nvBoosterPosition = position;'
+    )
+    shader.fragmentShader = varying + noiseGLSL + shader.fragmentShader.replace(
+      '#include <color_fragment>', `#include <color_fragment>
+        float angle = atan(vBoosterPosition.x, vBoosterPosition.z);
+        float stain = .40 + fbm(vec2(angle * 3., vBoosterPosition.y * .16)) * .5;
+        float soot = (1. - smoothstep(9., 32., vBoosterPosition.y)) * stain;
+        diffuseColor.rgb *= 1. - soot * .8;`
+    )
+  }
+  soot.customProgramCacheKey = () => 'falcon-heavy-flight-soot-v2/' + material.customProgramCacheKey()
+  return soot
+}
+
 /** Both boosters and all four cameras use the same model as the library. */
 export function createRecoveryWorld(source: THREE.Group) {
   const root = new THREE.Group(), geometry = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>(), textures = new Set<THREE.Texture>()
@@ -112,11 +134,7 @@ export function createRecoveryWorld(source: THREE.Group) {
     if(!(object instanceof THREE.Mesh)||Array.isArray(object.material)||object.material.name!=='ceramic-white')return
     const material=object.material as THREE.MeshStandardMaterial
     if(!sootMaterials.has(material)) {
-      const soot=ownMaterial(material.clone()), previous=material.onBeforeCompile
-      soot.onBeforeCompile=(shader,renderer)=>{previous.call(material,shader,renderer);shader.fragmentShader=noiseGLSL+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-        float soot=(1.-smoothstep(9.,32.,vMetalPosition.y))*(.40+fbm(vec2(atan(vMetalPosition.x,vMetalPosition.z)*3.,vMetalPosition.y*.16))*.5);
-        diffuseColor.rgb*=1.-soot*.8;`)}
-      soot.customProgramCacheKey=()=> 'falcon-heavy-flight-soot-v1';sootMaterials.set(material,soot)
+      sootMaterials.set(material, ownMaterial(withFlightSoot(material)))
     }
     object.material=sootMaterials.get(material)!
   })

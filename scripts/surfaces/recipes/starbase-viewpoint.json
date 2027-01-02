@@ -1,0 +1,32 @@
+{
+  "study": "临海观测点按贴地机位校准砂砾、贝壳碎屑、草叶和受潮的木桩。围绳保留原有捻向和分股形状，金属挂环带有较暗的氧化痕。",
+  "files": ["starbase-viewpoint"],
+  "groups": {
+    "well": ["coast-shadow","coast-crack"],
+    "leaf": ["coast-seed","coast-grass","coast-straw","coast-leaf"],
+    "linen": ["coast-strand","coast-twist","coast-fibre"],
+    "iron": ["coast-iron"],
+    "zinc": ["coast-zinc"],
+    "wood": ["coast-timber","coast-bark","coast-grain","coast-root"],
+    "earth": ["coast-sand","coast-silt","coast-loam"],
+    "stone": ["coast-shale","coast-stone","coast-shell"]
+  },
+  "tune": {
+    "coast-timber": {"pitch":0.448,"rough":0.766,"coat":0.015,"bump":0.978},
+    "coast-grain": {"pitch":0.224,"rough":0.856,"coat":0.007,"bump":1.027},
+    "coast-bark": {"rough":0.905,"coat":0,"bump":1.153,"pitch":0.278},
+    "coast-root": {"rough":0.913,"coat":0,"bump":0.917,"pitch":0.172},
+    "coast-sand": {"pitch":0.422,"bump":0.889,"rough":0.873,"gain":[1,1,1]},
+    "coast-iron": {"rough":0.652,"metal":0.534,"bump":1.074,"pitch":0.065},
+    "coast-zinc": {"rough":0.502,"metal":0.596,"bump":0.678,"pitch":0.083},
+    "coast-shell": {"rough":0.744,"pitch":0.034,"bump":0.656},
+    "coast-fibre": {"pitch":0.026,"rough":0.938,"bump":0.753},
+    "coast-shadow": {"gain":[0.988,0.998,1],"rough":0.901,"metal":0.01},
+    "coast-strand": {"pitch":0.066,"rough":0.817,"bump":0.753},
+    "coast-twist": {"pitch":0.066,"rough":0.817,"bump":0.753},
+    "coast-silt": {"pitch":0.183,"bump":0.748},
+    "coast-loam": {"pitch":0.183,"bump":0.748},
+    "coast-shale": {"rough":0.784,"pitch":0.079,"bump":0.656},
+    "coast-stone": {"rough":0.784,"pitch":0.079,"bump":0.656}
+  }
+}

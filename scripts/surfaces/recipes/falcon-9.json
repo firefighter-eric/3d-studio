@@ -1,0 +1,27 @@
+{
+  "study": "猎鹰 9 的白色储箱与整流罩保留不同漆面。栅格翼采用冷调钛合金，黑色级间段与支腿保留细织纹，喷口内壁单独处理热痕。",
+  "files": ["falcon-9"],
+  "groups": {
+    "rubber": ["seal"],
+    "enamel": ["enamel","ivory","ceramic-white"],
+    "brushed": ["titanium","steel"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "tile": ["ceramic-black"],
+    "sign": ["navy","red"],
+    "temper": ["engine-alloy","heat","bell-alloy"],
+    "milled": ["rim"],
+    "bronze": ["copper","brass"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "ivory": {"bump":0.465,"pitch":0.516,"rough":0.391,"coat":0.175},
+    "titanium": {"metal":0.846,"rough":0.386,"gain":[0.938,0.974,1.025]},
+    "heat": {"bump":0.673,"pitch":0.414,"rough":0.52,"gain":[0.873,0.84,0.792]},
+    "carbon-satin": {"rough":0.325},
+    "enamel": {"bump":0.465,"pitch":0.516},
+    "ceramic-white": {"bump":0.465,"pitch":0.516},
+    "engine-alloy": {"bump":0.673,"pitch":0.414},
+    "bell-alloy": {"bump":0.673,"pitch":0.414}
+  }
+}

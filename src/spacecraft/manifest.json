@@ -1,6 +1,6 @@
 {
   "falcon-heavy": {
-    "bytes": 4135680,
+    "bytes": 7253080,
     "triangles": 1057984,
     "meshes": 694,
     "hullTiles": 0,
@@ -10,11 +10,11 @@
       5.246988296508789
     ],
     "units": "metres",
-    "sha256": "f1432b4f034eb438811ef7774c86fe63b9a103d303292b34b1f2fd81637a7094",
+    "sha256": "c9d3153b612f1c348900543383c149b046a067d1ca726a960e7931f10b81d849",
     "builder": "Blender MCP"
   },
   "falcon-9": {
-    "bytes": 3157120,
+    "bytes": 5983780,
     "triangles": 421460,
     "meshes": 246,
     "hullTiles": 0,
@@ -24,11 +24,11 @@
       5.246988296508789
     ],
     "units": "metres",
-    "sha256": "ca7765a2f4a421ad2f9804669a0197d3a572fbfd43f94444a962475bb0ccc138",
+    "sha256": "5a65ce2b586877935ec32aa7125dfa2c33d5a1c99d9a9b1faa50b10128e17fb9",
     "builder": "Blender MCP"
   },
   "starship": {
-    "bytes": 6055476,
+    "bytes": 9311736,
     "triangles": 1737172,
     "meshes": 718,
     "hullTiles": 15049,
@@ -38,11 +38,11 @@
       14.311841635906916
     ],
     "units": "metres",
-    "sha256": "6ed5586da12ea3e135dfda0ded73208b1ea4a89a77b0487054fb2b74251237cc",
+    "sha256": "0e8eae83f5fdb2297b2a5273ee778ef706b40ea83d657b97f7f100ae06bfad8f",
     "builder": "Blender MCP"
   },
   "falcon-1": {
-    "bytes": 2359780,
+    "bytes": 4875516,
     "triangles": 168830,
     "meshes": 65,
     "hullTiles": 0,
@@ -52,11 +52,11 @@
       1.7200000286102295
     ],
     "units": "metres",
-    "sha256": "7a5453cf490cc1dfc67f4bbe83959ba8bb2cb2befaa0c1bdb267ec58c75d994e",
+    "sha256": "079c460afaadf7695c79adeaf7f11dd0ad6fc7c7bce0b879f13c05e026ae5b4f",
     "builder": "Blender MCP"
   },
   "falcon-5": {
-    "bytes": 2717544,
+    "bytes": 5387984,
     "triangles": 353924,
     "meshes": 145,
     "hullTiles": 0,
@@ -66,11 +66,11 @@
       3.7239999771118164
     ],
     "units": "metres",
-    "sha256": "753da7597ce27ea0ec52f9349d0511480199e3a1d2c37388df6eb922cce7486d",
+    "sha256": "cc7436486393a409a65efd7c7c0eba1f3d52b2d426cb927fc925227a589aabd5",
     "builder": "Blender MCP"
   },
   "falcon-1e": {
-    "bytes": 3151944,
+    "bytes": 5884300,
     "triangles": 229056,
     "meshes": 68,
     "hullTiles": 0,
@@ -80,11 +80,11 @@
       1.7200000286102295
     ],
     "units": "metres",
-    "sha256": "8769b9ecdfe95795d1155a24bfa0c4e871d159f5f66199c04f280224521435bf",
+    "sha256": "63665eb58836749655bd19f0114a7ff3a65dff6c8e5b651fe7667360d6b105f0",
     "builder": "Blender MCP"
   },
   "falcon-9-v1-0": {
-    "bytes": 6326748,
+    "bytes": 10488608,
     "triangles": 670246,
     "meshes": 253,
     "hullTiles": 0,
@@ -94,11 +94,11 @@
       4.061999797821045
     ],
     "units": "metres",
-    "sha256": "f0e55923dc4b943a6e10093605b71301564f21e4f98b358d71c7a2b72ae0d219",
+    "sha256": "3845a081479846be63f5150a3e206a8a8db6478d7e2a7eebd0d64f99f7f426cf",
     "builder": "Blender MCP"
   },
   "falcon-9-v1-1": {
-    "bytes": 4228820,
+    "bytes": 7441140,
     "triangles": 450948,
     "meshes": 220,
     "hullTiles": 0,
@@ -108,11 +108,11 @@
       5.246988296508789
     ],
     "units": "metres",
-    "sha256": "2ac8657381fd3a7ee81ecdbd757ebe5d3cf5d87c95efa4f16a70cc98722e09b3",
+    "sha256": "720bf2bdc773abfae08024f2925df652af327cf8814c51a1985bffacf7d3e342",
     "builder": "Blender MCP"
   },
   "falcon-9-ft": {
-    "bytes": 4575384,
+    "bytes": 7977860,
     "triangles": 494612,
     "meshes": 277,
     "hullTiles": 0,
@@ -122,11 +122,11 @@
       5.246988296508789
     ],
     "units": "metres",
-    "sha256": "42cfbb4216734bc1109795d34b8de9e7dc1fb01e561ad89a4bf44f5662e9c298",
+    "sha256": "2cad9ceac5de68a8bea1a35fad8df6c564a36e30130b30d630a65b909da4d236",
     "builder": "Blender MCP"
   },
   "falcon-9-2005": {
-    "bytes": 2763756,
+    "bytes": 5453016,
     "triangles": 515060,
     "meshes": 238,
     "hullTiles": 0,
@@ -136,11 +136,11 @@
       3.7239999771118164
     ],
     "units": "metres",
-    "sha256": "7e69089854fe076ee4280f95e5225e019bf1f461854ae6339bd2b48c3f6d2dd9",
+    "sha256": "e2780e32c1cf7ee5d194550be33e7e5d9d70875a1065c45922cc41d1e4874dc0",
     "builder": "Blender MCP"
   },
   "falcon-9-2005-wide": {
-    "bytes": 3033688,
+    "bytes": 5833464,
     "triangles": 532388,
     "meshes": 253,
     "hullTiles": 0,
@@ -150,11 +150,11 @@
       5.258469104766846
     ],
     "units": "metres",
-    "sha256": "5054380561bf666ffe20c599ef0e326cbbf29173eb9c56ebd92f53e3fa5a9b2c",
+    "sha256": "801f7833feaea4de8b45a747247753c308e41e514e35ef85845a87d3e65a4c21",
     "builder": "Blender MCP"
   },
   "falcon-9-s5": {
-    "bytes": 3598116,
+    "bytes": 6690444,
     "triangles": 1028844,
     "meshes": 533,
     "hullTiles": 0,
@@ -164,11 +164,11 @@
       5.258469104766846
     ],
     "units": "metres",
-    "sha256": "1765073638fc2f2e008a890f2e75a84753bec2dad8e993a9c67a4721db0d6664",
+    "sha256": "4362691b93bf48b92a592ba8d1bd7d9184d58b0f137037de98f1df78909ef644",
     "builder": "Blender MCP"
   },
   "falcon-9-s9": {
-    "bytes": 3475420,
+    "bytes": 6479308,
     "triangles": 1347996,
     "meshes": 689,
     "hullTiles": 0,
@@ -178,11 +178,11 @@
       5.258469104766846
     ],
     "units": "metres",
-    "sha256": "1c911e60c035ff88bddd740ef3bde5b93ae00d90d9f69f70b3bce6bc14648385",
+    "sha256": "d32f5106f059a03c16bc535fa455b8c396e4a175920a9865590ed37702eba331",
     "builder": "Blender MCP"
   },
   "falcon-9-air": {
-    "bytes": 3489736,
+    "bytes": 6190072,
     "triangles": 334902,
     "meshes": 166,
     "hullTiles": 0,
@@ -192,11 +192,11 @@
       4.566833734512329
     ],
     "units": "metres",
-    "sha256": "b3e339764f6cdd378b5b3f9e65cf044736de14c6e33273c3b31bc5ad915b720d",
+    "sha256": "10f37aa3b501ca571fb8abfd6701983daa6575ca37ce219153e604e3ce0963a2",
     "builder": "Blender MCP"
   },
   "falcon-9-air-dragon": {
-    "bytes": 6002016,
+    "bytes": 10205928,
     "triangles": 416333,
     "meshes": 205,
     "hullTiles": 0,
@@ -206,11 +206,11 @@
       4.2285977602005005
     ],
     "units": "metres",
-    "sha256": "a27b0b9ca360909593e5e8149cd0a8581dfdea4cb1ef54385c92bd5156ab6c26",
+    "sha256": "f484cddc4deed80b679bb5bfca6266c6b7b097a16a0c52f0408e5eabc60e5e00",
     "builder": "Blender MCP"
   },
   "grasshopper": {
-    "bytes": 3306272,
+    "bytes": 6146780,
     "triangles": 258952,
     "meshes": 130,
     "hullTiles": 0,
@@ -220,11 +220,11 @@
       12.624850981868613
     ],
     "units": "metres",
-    "sha256": "ce2777db11c3bcf6b84a23add26f128bab121f5b7eeb11e1741448495ed953e5",
+    "sha256": "79d49e7b67e8838c9b87ee34b1c98437646fb149a3645625246cecc74d829fc4",
     "builder": "Blender MCP"
   },
   "f9r-dev1": {
-    "bytes": 1965824,
+    "bytes": 4305700,
     "triangles": 212692,
     "meshes": 141,
     "hullTiles": 0,
@@ -234,11 +234,11 @@
       14.546555971792667
     ],
     "units": "metres",
-    "sha256": "d59a1049a4b86030a8700952d6fd95cb5e4230ae1850cd82353a75a517e2f171",
+    "sha256": "885abb26bdea0d9664e15a017caa20c37b64e289ae2f1a845994fc3f8033f184",
     "builder": "Blender MCP"
   },
   "starhopper": {
-    "bytes": 5164736,
+    "bytes": 8021488,
     "triangles": 293798,
     "meshes": 74,
     "hullTiles": 0,
@@ -248,11 +248,11 @@
       14.371363638917725
     ],
     "units": "metres",
-    "sha256": "7b37cf0189d8cdd3287d65d5a1a7c7f2582fa2f03f8daed7a3aabb372a897d42",
+    "sha256": "01c03c203e327e0aae9e143ae1720ed1f70f6d5e37fe80cac87d4990f45ecc4e",
     "builder": "Blender MCP"
   },
   "starhopper-nose": {
-    "bytes": 6996384,
+    "bytes": 10132028,
     "triangles": 401838,
     "meshes": 74,
     "hullTiles": 0,
@@ -262,11 +262,11 @@
       17.176743320339064
     ],
     "units": "metres",
-    "sha256": "ac1854a31cf617baa880010290ca2c8efef1da6f3bb209630e39f9bd74e28d65",
+    "sha256": "eb027170e579ccbd6c6120f7695f1ecd05ccf4bc3f84fb02cdf835e1ab9b68f1",
     "builder": "Blender MCP"
   },
   "starship-mk1": {
-    "bytes": 4292428,
+    "bytes": 6785244,
     "triangles": 509460,
     "meshes": 153,
     "hullTiles": 0,
@@ -276,11 +276,11 @@
       9.967072486877441
     ],
     "units": "metres",
-    "sha256": "a13e16cb8cdab95389719835b6e9d792cae195e0c3eb60889cb834f2a59f4131",
+    "sha256": "142f1062ba2ff4fdd6fd1158e55b3786b1b6b3d1c138182f5f6711eff238dba2",
     "builder": "Blender MCP"
   },
   "starship-sn5": {
-    "bytes": 3139648,
+    "bytes": 5653620,
     "triangles": 415428,
     "meshes": 148,
     "hullTiles": 0,
@@ -290,11 +290,11 @@
       9.039999961853027
     ],
     "units": "metres",
-    "sha256": "64cf656d57e23e4e3e17f47caab0fa620cc57701b7b500290116b37afd5bfe1a",
+    "sha256": "30135a8864cb764b8be1b823e3a9cceb003a85a9ada96d09bee7a9a30dc1aded",
     "builder": "Blender MCP"
   },
   "starship-sn8": {
-    "bytes": 4293148,
+    "bytes": 7317520,
     "triangles": 555444,
     "meshes": 222,
     "hullTiles": 11,
@@ -304,11 +304,11 @@
       9.499951839447021
     ],
     "units": "metres",
-    "sha256": "9a0907c272bacda54bfe491eb4966000b6589957829eb62f3af4a737dbe270ee",
+    "sha256": "725e6eeaaf7c5eef1d2f2489eea986e93a369346e350d0bfbd710cafa8c898f7",
     "builder": "Blender MCP"
   },
   "starship-sn10": {
-    "bytes": 4724372,
+    "bytes": 7952172,
     "triangles": 571086,
     "meshes": 244,
     "hullTiles": 238,
@@ -318,11 +318,11 @@
       9.499951839447021
     ],
     "units": "metres",
-    "sha256": "3944803204b8ee7212ad4e8e207084943b8fb1618765f93f1388b99b1c8c7523",
+    "sha256": "b82c7a18c9f254c7709382b5cbf9164da22d72755c69f8dcd74a1f464476e483",
     "builder": "Blender MCP"
   },
   "starship-sn15": {
-    "bytes": 5688916,
+    "bytes": 9368440,
     "triangles": 605582,
     "meshes": 256,
     "hullTiles": 853,
@@ -332,11 +332,11 @@
       9.49995231628418
     ],
     "units": "metres",
-    "sha256": "4f12c13633afa99ac6f91da3633d3e67780aa27138c7e6726d4933c8ad6bd0d5",
+    "sha256": "09ec87ded4640a399ccc9b918d383cadfd54e14dd90ea9f8faf8384b862dfad1",
     "builder": "Blender MCP"
   },
   "starship-sn9": {
-    "bytes": 5853584,
+    "bytes": 9582236,
     "triangles": 629890,
     "meshes": 233,
     "hullTiles": 73,
@@ -346,11 +346,11 @@
       9.499952793121338
     ],
     "units": "metres",
-    "sha256": "648910ade1c0b06335a0bf853750f1c8b1ac6cb92c56cf0f4a0d532f3dcdc292",
+    "sha256": "3e77cf398eb0ebe35b3376e88c6896e54976303f1fc0a12985ff4c59b003bbe8",
     "builder": "Blender MCP"
   },
   "starship-sn11": {
-    "bytes": 5391024,
+    "bytes": 9071724,
     "triangles": 612418,
     "meshes": 245,
     "hullTiles": 384,
@@ -360,11 +360,11 @@
       9.49996042251587
     ],
     "units": "metres",
-    "sha256": "f51b2d064d9175a147009291fb1eca49a6443a0c49d904f38fcfc77cd071dbdc",
+    "sha256": "b2d61b0e7516bae1de3892a91d3388afeec358a2ffc09bc490da917021c57f38",
     "builder": "Blender MCP"
   },
   "starship-sn6": {
-    "bytes": 3304620,
+    "bytes": 6108060,
     "triangles": 414240,
     "meshes": 157,
     "hullTiles": 0,
@@ -374,11 +374,11 @@
       9.112561225891113
     ],
     "units": "metres",
-    "sha256": "1f03546456f27cdc0fb41d80e08c6824790b144b0cbf8054a3ca4957b1ff6738",
+    "sha256": "f0ccc2eff1fcac375a827db4de038e2b7c78eea43a400d4db43825821c26bf7c",
     "builder": "Blender MCP"
   },
   "starship-420": {
-    "bytes": 8379704,
+    "bytes": 12308068,
     "triangles": 1625316,
     "meshes": 590,
     "hullTiles": 14066,
@@ -388,11 +388,11 @@
       14.093994229873212
     ],
     "units": "metres",
-    "sha256": "b8da4d0543f46d143cb6de952b6ed8e8a131bf8747c5f6d988fc6c6a5f3b1449",
+    "sha256": "c4c710e143f0559a4988308e67e93edc9a7f2784a1efec34ed78e49fdb998af9",
     "builder": "Blender MCP"
   },
   "starship-flight-1": {
-    "bytes": 6471944,
+    "bytes": 10115720,
     "triangles": 1857021,
     "meshes": 713,
     "hullTiles": 14652,
@@ -402,11 +402,11 @@
       14.51422839994509
     ],
     "units": "metres",
-    "sha256": "a3932aaa18a070bc29503f2610e2d87bb7d8e7b70d9d9555ff6c11b86805500d",
+    "sha256": "600dc8cea75e732db7743c5aea4f2f8c455e24c11b5e8762fb4ffb4d47248f50",
     "builder": "Blender MCP"
   },
   "starship-flight-2": {
-    "bytes": 6900876,
+    "bytes": 10669796,
     "triangles": 1912497,
     "meshes": 750,
     "hullTiles": 14652,
@@ -416,11 +416,11 @@
       14.51422839994509
     ],
     "units": "metres",
-    "sha256": "fa95c35276b5566c1ccb3b4105f7a47d153b2692d15bffbae4e1afd429f695d5",
+    "sha256": "78cdfda44988959fd8cb2a8790d6d755665dc93a9b4da4b014c86ddaf9901ba8",
     "builder": "Blender MCP"
   },
   "starship-v1": {
-    "bytes": 8637504,
+    "bytes": 12123132,
     "triangles": 1940307,
     "meshes": 861,
     "hullTiles": 15460,
@@ -430,11 +430,11 @@
       14.51422839994509
     ],
     "units": "metres",
-    "sha256": "8985621141497e47c3d06b9241d193e5a6599e39b5278d112400df73ba87a3eb",
+    "sha256": "4d0cfb1ea3096a98f1ac8fa85a87a3ba8c3c602a819206dae25898853c613187",
     "builder": "Blender MCP"
   },
   "starship-v3": {
-    "bytes": 6735008,
+    "bytes": 10616264,
     "triangles": 2126408,
     "meshes": 1023,
     "hullTiles": 16120,
@@ -444,11 +444,11 @@
       14.396903038024902
     ],
     "units": "metres",
-    "sha256": "f145d7c3a22d3579fd0f0187fb2921b1bfc1e481c407d7947212b528f54bf3be",
+    "sha256": "94d88dd32d396928c8feb29ef0ca40b48b6325bb75f145e05e4c068109983785",
     "builder": "Blender MCP"
   },
   "super-heavy": {
-    "bytes": 6718788,
+    "bytes": 9961676,
     "triangles": 1379340,
     "meshes": 617,
     "hullTiles": 0,
@@ -458,11 +458,11 @@
       14.51422839994509
     ],
     "units": "metres",
-    "sha256": "99c3a876a88aab77a868ed1f155b11971e339e05bed9a43f98a2295993bcdda2",
+    "sha256": "3a2e0b8be69beb0582fb5dc6725ddcd20fb06fe0cf8cd11048ae3077afc94bd7",
     "builder": "Blender MCP"
   },
   "starship-hls": {
-    "bytes": 2919320,
+    "bytes": 5515364,
     "triangles": 439932,
     "meshes": 184,
     "hullTiles": 0,
@@ -472,11 +472,11 @@
       14.142264821738186
     ],
     "units": "metres",
-    "sha256": "a935574c2209a471d92c4272e863ce94a1fdc5bd1370be0779159fa154413c44",
+    "sha256": "98186a4683d8433f4dfa85cd2690d24a8ae3d90d32d0428b5282db7cf6788d78",
     "builder": "Blender MCP"
   },
   "its-2016": {
-    "bytes": 3377716,
+    "bytes": 6145540,
     "triangles": 1831228,
     "meshes": 680,
     "hullTiles": 0,
@@ -486,11 +486,11 @@
       14.523407213680631
     ],
     "units": "metres",
-    "sha256": "83ea6d9da482dcc24cad7e3263a0abfeeea4fd8ed66697cce991dc12c1795e30",
+    "sha256": "8519a4f8d8c38d28a61165932f94c8a03b348c12b3d0942a44330cb0e50f4108",
     "builder": "Blender MCP"
   },
   "its-spaceship": {
-    "bytes": 2681040,
+    "bytes": 5436256,
     "triangles": 470538,
     "meshes": 161,
     "hullTiles": 0,
@@ -500,11 +500,11 @@
       49.52098197925527
     ],
     "units": "metres",
-    "sha256": "8b8c946e417b43c3f2815720d23090d989dee43e3324849b2b4830bf2049030d",
+    "sha256": "818c2b658dd732ecb12aad7b9693f2e4b6ddefa6fef923e4a2102b03fdd29e48",
     "builder": "Blender MCP"
   },
   "bfr-2017": {
-    "bytes": 4337584,
+    "bytes": 7364248,
     "triangles": 1647304,
     "meshes": 565,
     "hullTiles": 0,
@@ -514,11 +514,11 @@
       9.132572650909424
     ],
     "units": "metres",
-    "sha256": "b44075230a54f2ea4f0c0b324a439f3eb58268775a50b4aa17f8eddde06056b3",
+    "sha256": "9fddfb81c5e70ba9add359045bf0a13bf9a411d6c2d78ee7bf985afd3c53d9e8",
     "builder": "Blender MCP"
   },
   "bfr-2018": {
-    "bytes": 4144484,
+    "bytes": 7405584,
     "triangles": 1806600,
     "meshes": 677,
     "hullTiles": 0,
@@ -528,11 +528,11 @@
       16.274824759765245
     ],
     "units": "metres",
-    "sha256": "d26179a89f5d5bb84f5d058bbc00cda902e0a83b75097fc0ff2c33724a956ff7",
+    "sha256": "34caa933f019d3fb1e61025dd57bfa8c61c6280a34c1084a58d5fbb7a621ef16",
     "builder": "Blender MCP"
   },
   "dragon-1": {
-    "bytes": 4283544,
+    "bytes": 7916568,
     "triangles": 401800,
     "meshes": 204,
     "hullTiles": 0,
@@ -542,11 +542,11 @@
       4.007999897003174
     ],
     "units": "metres",
-    "sha256": "a2fb94feabb294e72e3a2daa032e5047f0f2a4c1ee23e1622b5fd1d1e2bc0d0c",
+    "sha256": "0043c36966cbf00b4d6feb19f40f1bab80e9fd83300572b1880c814bbeae5d7e",
     "builder": "Blender MCP"
   },
   "crew-dragon": {
-    "bytes": 5148180,
+    "bytes": 9099216,
     "triangles": 405119,
     "meshes": 200,
     "hullTiles": 0,
@@ -556,11 +556,11 @@
       4.940000057220459
     ],
     "units": "metres",
-    "sha256": "4fc665f94d64ff44cc3aca768be40953cb5ad206df7fa0a7cd165749730ccc9c",
+    "sha256": "91acdeea33f4391b32a19d20a7c0d56dd44734d470e53fa552be8e1b6096d5af",
     "builder": "Blender MCP"
   },
   "cargo-dragon": {
-    "bytes": 6441368,
+    "bytes": 10823144,
     "triangles": 681551,
     "meshes": 301,
     "hullTiles": 0,
@@ -570,11 +570,11 @@
       3.8794443607330322
     ],
     "units": "metres",
-    "sha256": "464b9b7cd9f2a0bd150d083b6b1c94c83f17c9ddbfbda61e2190eaf051531ca0",
+    "sha256": "05fa40b87554a269e11cf0905916aa2b64b677e004bea6e37ecd407530bf2991",
     "builder": "Blender MCP"
   },
   "red-dragon": {
-    "bytes": 6757756,
+    "bytes": 9769548,
     "triangles": 412449,
     "meshes": 91,
     "hullTiles": 0,
@@ -584,11 +584,11 @@
       3.712683916091919
     ],
     "units": "metres",
-    "sha256": "e9a58d9c3c12b8b2a8083cb145662e92b85cfc595984b589cb5becb70df07455",
+    "sha256": "0f9a439bd01ed344c7f683c2cff9cea62fe829a9673f62e2543198977f3f9efd",
     "builder": "Blender MCP"
   },
   "dragon-xl": {
-    "bytes": 4714640,
+    "bytes": 8091060,
     "triangles": 430468,
     "meshes": 259,
     "hullTiles": 0,
@@ -598,11 +598,11 @@
       4.217367095859944
     ],
     "units": "metres",
-    "sha256": "78df2dd971c5fb01353f17845b14c9bb456da063ab84271a358f8e7290bd52ab",
+    "sha256": "6cc4e111a62d73e08d727450c7cdbc75a6a5b8470a5bdc97a5d777428dcbbdd5",
     "builder": "Blender MCP"
   },
   "dragon-v2": {
-    "bytes": 6037008,
+    "bytes": 9515172,
     "triangles": 380892,
     "meshes": 201,
     "hullTiles": 0,
@@ -612,11 +612,11 @@
       3.704248070716858
     ],
     "units": "metres",
-    "sha256": "7efa3912fcd7571cb2c2a8c2ca9aef1008e854f49725357a8e4b3c72a222ee7f",
+    "sha256": "94454d551613151161563816b8a2ee5543548135c6296d292c56218c8f8d4455",
     "builder": "Blender MCP"
   },
   "dragonfly": {
-    "bytes": 3334612,
+    "bytes": 6490796,
     "triangles": 323595,
     "meshes": 108,
     "hullTiles": 0,
@@ -626,11 +626,11 @@
       3.7039999961853027
     ],
     "units": "metres",
-    "sha256": "92399edd75c488f452cfd7b619591c123c848823fc64349575ec04b980dad3ea",
+    "sha256": "65d877de8c0955014b9938dba5bbbb027ef23020bf2aa0c2b99dfe5aaaf6c6aa",
     "builder": "Blender MCP"
   },
   "dragon-pad-abort": {
-    "bytes": 3515072,
+    "bytes": 6609660,
     "triangles": 349009,
     "meshes": 129,
     "hullTiles": 0,
@@ -640,11 +640,11 @@
       4.777999881813619
     ],
     "units": "metres",
-    "sha256": "f17d6bf24f95d097b36c56f22f23312427be352fc5b5dc943438b1a1b35bf2e2",
+    "sha256": "3f3052a95b892c681c812d3c6045bd56d2cb4588f9f523baf8825bdb67662570",
     "builder": "Blender MCP"
   },
   "dragon-cupola": {
-    "bytes": 5535080,
+    "bytes": 9481520,
     "triangles": 452527,
     "meshes": 211,
     "hullTiles": 0,
@@ -654,11 +654,11 @@
       4.940000057220459
     ],
     "units": "metres",
-    "sha256": "4e202ff3c1f2b83faa3405a79b3f194ec51314a302b6a1aa1912c5cd01e4e9dc",
+    "sha256": "eb0b495e53a690520b1b9ca18ff874738e6b9abf00ebb56a255f8b71ad2ee889",
     "builder": "Blender MCP"
   },
   "dragon-polaris": {
-    "bytes": 5824248,
+    "bytes": 10017876,
     "triangles": 459511,
     "meshes": 235,
     "hullTiles": 0,
@@ -668,11 +668,11 @@
       4.940000057220459
     ],
     "units": "metres",
-    "sha256": "60ad16e8c863027c6f8dbf2bc79146901b7a20eb8f0b2c9c04aafec9cd5892d5",
+    "sha256": "90fa10c68e1194ab6b706c831f80cd345e0a978503a300ec5980e21f30cbebb1",
     "builder": "Blender MCP"
   },
   "dragon-usdv": {
-    "bytes": 4676696,
+    "bytes": 8235392,
     "triangles": 657395,
     "meshes": 618,
     "hullTiles": 0,
@@ -682,11 +682,11 @@
       3.9706777334213257
     ],
     "units": "metres",
-    "sha256": "25cc082a89a924cd958e842339587808003d67beced2f66ca35604719c8e1535",
+    "sha256": "d481395ee62ef36cdb064e8fde1d07773bd2d82b6ea5002227d4b188779174ad",
     "builder": "Blender MCP"
   },
   "starlink-tintin": {
-    "bytes": 2508712,
+    "bytes": 4828680,
     "triangles": 240116,
     "meshes": 692,
     "hullTiles": 0,
@@ -696,11 +696,11 @@
       1.776647552937174
     ],
     "units": "metres",
-    "sha256": "27a08393cbced392863e7832c5ff376926d93f3e44f11f2441108a336daf2475",
+    "sha256": "461d1ecd5ef8310127307e73ab01e9251c91fa0f92a57b926a16b38c42af5cc8",
     "builder": "Blender MCP"
   },
   "starlink-v0-9": {
-    "bytes": 1234276,
+    "bytes": 3625392,
     "triangles": 255384,
     "meshes": 263,
     "hullTiles": 0,
@@ -710,11 +710,11 @@
       1.2988000124418493
     ],
     "units": "metres",
-    "sha256": "cf7455a1d4b6c4d9bd33047c930984c5d20a7cb03c5d2b8319178fd45e90e89d",
+    "sha256": "fa26efccedb06083703a28935f5a917ae254cc7064adc0d2e0f5d8b7fabe1348",
     "builder": "Blender MCP"
   },
   "starlink-v1": {
-    "bytes": 1569948,
+    "bytes": 4122232,
     "triangles": 287536,
     "meshes": 292,
     "hullTiles": 0,
@@ -724,11 +724,11 @@
       1.3024806425481077
     ],
     "units": "metres",
-    "sha256": "9b9ec99c16f0bac578203e02c554efc856f9e0fecbcccc4cd005ee6e67712e11",
+    "sha256": "dd37c8c98c307f723f5f93dcbd56eb6457e47f9dd5a62e507e494da888c0ff1b",
     "builder": "Blender MCP"
   },
   "starlink-darksat": {
-    "bytes": 1790396,
+    "bytes": 4424376,
     "triangles": 317824,
     "meshes": 308,
     "hullTiles": 0,
@@ -738,11 +738,11 @@
       1.3024806425481077
     ],
     "units": "metres",
-    "sha256": "20e6a012a1c269106ff072c4610f60b8442580765318b5ce2f5d00fc77815c9c",
+    "sha256": "004d6e4b7384074b4e4e23e83ab726e0c301757af38525df9b764ed720579a3a",
     "builder": "Blender MCP"
   },
   "starlink-visorsat": {
-    "bytes": 1795300,
+    "bytes": 4625924,
     "triangles": 286648,
     "meshes": 298,
     "hullTiles": 0,
@@ -752,11 +752,11 @@
       1.3280688187516074
     ],
     "units": "metres",
-    "sha256": "e3cfc0ee96c6633e475b52801a5dea5a14fcfe5727b2093591809e6c1e72f862",
+    "sha256": "f382023e3a04666fe19663f8b6ddda25a8073843365c44cd45cb73b20ee4a71c",
     "builder": "Blender MCP"
   },
   "starlink-v1-5": {
-    "bytes": 2306028,
+    "bytes": 5111936,
     "triangles": 447548,
     "meshes": 473,
     "hullTiles": 0,
@@ -766,11 +766,11 @@
       1.6500590262870738
     ],
     "units": "metres",
-    "sha256": "dcaf2c84804e3a6dc80779ebd03f2c8eb87d812c12c9950fa07b3602af605344",
+    "sha256": "960c6dd8b22ed39200e19d633f5a50e50d065348cfa6885abb385c5817399d0c",
     "builder": "Blender MCP"
   },
   "starlink-v2-mini": {
-    "bytes": 2857268,
+    "bytes": 5374960,
     "triangles": 1068860,
     "meshes": 674,
     "hullTiles": 0,
@@ -780,11 +780,11 @@
       0.6897006230153077
     ],
     "units": "metres",
-    "sha256": "45db2588cfce432325dc3a582cebe13b13fe78ea3f972d578ef0dc426b6b82e6",
+    "sha256": "378f8845291011f2bbab5f04353b0697c155b29a0c144fa5fb0f0a4b3075e557",
     "builder": "Blender MCP"
   },
   "starlink-direct": {
-    "bytes": 4412456,
+    "bytes": 8046816,
     "triangles": 2644884,
     "meshes": 920,
     "hullTiles": 0,
@@ -794,11 +794,11 @@
       0.7142007590613637
     ],
     "units": "metres",
-    "sha256": "e264b83b19c3d05c64ae78a824059aaa26f88574022a75eff4348173464f1d62",
+    "sha256": "27ef9225665e91421fb38b68dbd979de90b66721a11ee2b2e575b7bd839d130c",
     "builder": "Blender MCP"
   },
   "starlink-v3": {
-    "bytes": 2523132,
+    "bytes": 4521376,
     "triangles": 1528600,
     "meshes": 3165,
     "hullTiles": 0,
@@ -808,11 +808,11 @@
       0.7442680298773848
     ],
     "units": "metres",
-    "sha256": "6d00844dd15687abdd0edcee77f80be5ff7781364952995db176bb7cc6a747ce",
+    "sha256": "acd9fb805283e7fc7303d0a86afa43c8cd483bd04bf9bcc3c020fbff6f45791b",
     "builder": "Blender MCP"
   },
   "starlink-mobile-2": {
-    "bytes": 3018480,
+    "bytes": 4904596,
     "triangles": 2611188,
     "meshes": 1818,
     "hullTiles": 0,
@@ -822,11 +822,11 @@
       0.4638426620609967
     ],
     "units": "metres",
-    "sha256": "282c5807769c1ce816ecab4ef18c524635e80ade9aede96c34eb25b63ab409ae",
+    "sha256": "6955e6feff711c62bb18dad16b686f5e788e5c1821f1445586414fff9db9f92d",
     "builder": "Blender MCP"
   },
   "starlink-v2": {
-    "bytes": 2257732,
+    "bytes": 4372084,
     "triangles": 2547672,
     "meshes": 1105,
     "hullTiles": 0,
@@ -836,11 +836,11 @@
       0.3315005464144768
     ],
     "units": "metres",
-    "sha256": "6881f2d3cc15355c9185dac76b02f0635d1730bd704a0796a4a51b0fee2f3022",
+    "sha256": "f6cdaccf0dee46c8af4bba337cb638e2470e42eb22355a8163e78e0610ac4f00",
     "builder": "Blender MCP"
   },
   "falcon-x": {
-    "bytes": 4220912,
+    "bytes": 7484368,
     "triangles": 431590,
     "meshes": 151,
     "hullTiles": 0,
@@ -850,11 +850,11 @@
       10.039724349975586
     ],
     "units": "metres",
-    "sha256": "8b49e470c0e5d3c203af9a782957374e50a4a1970f4c81d10c0f07ff2db02e8d",
+    "sha256": "557174d1a2eede47438d7a14e7c6df4aa8b27d72276c9c0718e0b24313822f2c",
     "builder": "Blender MCP"
   },
   "falcon-x-heavy": {
-    "bytes": 4782240,
+    "bytes": 8253708,
     "triangles": 972122,
     "meshes": 393,
     "hullTiles": 0,
@@ -864,11 +864,11 @@
       10.039724349975586
     ],
     "units": "metres",
-    "sha256": "a93a6a1aa1c1301e22864740ec04b36122f7a63e8fd9e9b25392f354947b083d",
+    "sha256": "8ea9faba6f7922c86dbb4e6542c6df3a46fcfd37e907d2710b61f417ad4c5802",
     "builder": "Blender MCP"
   },
   "falcon-xx": {
-    "bytes": 5119340,
+    "bytes": 8766300,
     "triangles": 716360,
     "meshes": 241,
     "hullTiles": 0,
@@ -878,11 +878,11 @@
       13.204265546384185
     ],
     "units": "metres",
-    "sha256": "ecd87800b0c93d786eee9b8bdabb1055e074091acf58efe66af52de6016af872",
+    "sha256": "3e7ecae16a8724885255fcabaa0102aa65c6696a9b07182a69cf266f31597b5c",
     "builder": "Blender MCP"
   },
   "falcon-9-merlin-2": {
-    "bytes": 4749348,
+    "bytes": 8386264,
     "triangles": 307728,
     "meshes": 100,
     "hullTiles": 0,
@@ -892,11 +892,11 @@
       5.2499566078186035
     ],
     "units": "metres",
-    "sha256": "ce48b54d01b594d589b8f482017424e99102d282d86a7fcd99e9e1c14b41856a",
+    "sha256": "bbb9051b6557f5bc97bf3a84af606c16c462f50b52b44918c82f5fcfd66df0df",
     "builder": "Blender MCP"
   },
   "falcon-9-heavy-merlin-2": {
-    "bytes": 5107700,
+    "bytes": 8879828,
     "triangles": 555640,
     "meshes": 256,
     "hullTiles": 0,
@@ -906,11 +906,11 @@
       5.2499566078186035
     ],
     "units": "metres",
-    "sha256": "e3ec1c78cdfa00cf02401bab1ee6265ffb16daad7a592cb56fcbcd6dda80c570",
+    "sha256": "f814fe8ea3dda52caf05d161542e64367bb7ce65ae313c98566736ecf979b9d6",
     "builder": "Blender MCP"
   },
   "falcon-9-2010-study": {
-    "bytes": 4476860,
+    "bytes": 7949216,
     "triangles": 476444,
     "meshes": 216,
     "hullTiles": 0,
@@ -920,11 +920,11 @@
       5.2499566078186035
     ],
     "units": "metres",
-    "sha256": "6af30799efea7f5a7dd136103c0386f9176dfecb98387fbaa6d1ed86461211fa",
+    "sha256": "2857d598488015c1ce414d9801a281ff910d66eeafc941ec6ec2d3d6630b4e7d",
     "builder": "Blender MCP"
   },
   "falcon-9-heavy-2010-study": {
-    "bytes": 4840016,
+    "bytes": 8444824,
     "triangles": 1061788,
     "meshes": 604,
     "hullTiles": 0,
@@ -934,11 +934,11 @@
       5.2499566078186035
     ],
     "units": "metres",
-    "sha256": "64b6c529d175e48b7948093185ee382d5dc0e77fc8b7add51a9535507803242c",
+    "sha256": "5bcd7c8dfa65e6bbfdb667d1140e1ca83a5f0e92d61bf0a8ea5c86556152fe32",
     "builder": "Blender MCP"
   },
   "starlink-simulator": {
-    "bytes": 543880,
+    "bytes": 1339424,
     "triangles": 129976,
     "meshes": 163,
     "hullTiles": 0,
@@ -948,11 +948,11 @@
       0.17000041983229253
     ],
     "units": "metres",
-    "sha256": "a3390e0fa8df36e86a1ae30ab498472f3eb193ed2cf5c72867a1f9bbdaa29e5d",
+    "sha256": "f2d047dab91444974de41b6c0db969497d1bcd553ef6bdbc0909bfc18317f0e6",
     "builder": "Blender MCP"
   },
   "falcon-reusable-2011": {
-    "bytes": 6288152,
+    "bytes": 10767680,
     "triangles": 550478,
     "meshes": 420,
     "hullTiles": 0,
@@ -962,11 +962,11 @@
       5.221999883651733
     ],
     "units": "metres",
-    "sha256": "0c322cb170534bdffbf3ceea156c8c18fcf84a18c973ee59e48e78708a36a3fc",
+    "sha256": "4879135970ea15d6be25e79b2da6b308a86806a9fd6f45fd3a196adb3b484613",
     "builder": "Blender MCP"
   },
   "dragon-inflight-abort": {
-    "bytes": 6940220,
+    "bytes": 11228668,
     "triangles": 717936,
     "meshes": 339,
     "hullTiles": 0,
@@ -976,11 +976,11 @@
       4.940000059605352
     ],
     "units": "metres",
-    "sha256": "e74cf1083083c16d33fe96cf474bcb6b6292267b9c97ca2af0288cf889daea27",
+    "sha256": "eb2904aa9676f3b554aa5de5b1c80e6259e07bc7dee55196f8ccb5a4fc34cef2",
     "builder": "Blender MCP"
   },
   "starship-flight-10": {
-    "bytes": 6341824,
+    "bytes": 10175736,
     "triangles": 1698216,
     "meshes": 1923,
     "hullTiles": 15855,
@@ -990,11 +990,11 @@
       9.150571346282959
     ],
     "units": "metres",
-    "sha256": "755bc0a42f0c82297e3bfa5d234fc1f6f530a58d2145abf6f7e4f7f91a3b80d7",
+    "sha256": "c922ac9e89b1d2777a09123af09dcd361b26e553258e47b16427ac5d468e36f0",
     "builder": "Blender MCP"
   },
   "super-heavy-b3": {
-    "bytes": 5224364,
+    "bytes": 8222140,
     "triangles": 706692,
     "meshes": 399,
     "hullTiles": 0,
@@ -1004,11 +1004,11 @@
       9.386414527893066
     ],
     "units": "metres",
-    "sha256": "f2a5cb6925a3828d431a8b92cd9fccaff6a598d75a0ecf79eab7cdc65fa4c29a",
+    "sha256": "07432dece62167d50e8837c36f146e732f3f516f96aad977a2226548bbf4d1fe",
     "builder": "Blender MCP"
   },
   "starship-sn4": {
-    "bytes": 5285536,
+    "bytes": 9025048,
     "triangles": 647008,
     "meshes": 248,
     "hullTiles": 21,
@@ -1018,11 +1018,11 @@
       9.457832336425781
     ],
     "units": "metres",
-    "sha256": "da481f53aa7a2619d3b009e31cb51557952d53c96c18f280e2eb8315d9306855",
+    "sha256": "d29e1baa29ed8b786beaf92307c8402b003663289148c0636611e79aa74fa8e6",
     "builder": "Blender MCP"
   },
   "starship-sn3": {
-    "bytes": 4147116,
+    "bytes": 7143840,
     "triangles": 559232,
     "meshes": 198,
     "hullTiles": 0,
@@ -1032,11 +1032,11 @@
       10.09130048751831
     ],
     "units": "metres",
-    "sha256": "eadd2c687815594df3bad17d2b467726172198e4f2f495351e3d92c0236c848a",
+    "sha256": "ce63649c9602f048ea77cf3aca55a0651c5605c7c4b645c32a91b6a3b2c81150",
     "builder": "Blender MCP"
   },
   "starship-sn1": {
-    "bytes": 2784956,
+    "bytes": 5316248,
     "triangles": 399570,
     "meshes": 193,
     "hullTiles": 0,
@@ -1046,11 +1046,11 @@
       9.725557327270508
     ],
     "units": "metres",
-    "sha256": "46a9cd2f9e291abe3295bee0a1a437e9581d393ab8837dec66367244687ae1ae",
+    "sha256": "19c9d6e6cae0c9c50baf187e4c96b11882bfda2270b687b96e0aba2705f24afe",
     "builder": "Blender MCP"
   },
   "starship-sn2": {
-    "bytes": 2170456,
+    "bytes": 4233920,
     "triangles": 318562,
     "meshes": 127,
     "hullTiles": 0,
@@ -1060,11 +1060,11 @@
       9.397956191578555
     ],
     "units": "metres",
-    "sha256": "d6ad6e71dcf3639a7d431b395587a044c4583f1c25bde29f8156b10c3fac55f9",
+    "sha256": "18e6630e3e454f09b9234af6a323a31941efac3c6432ab317a335ff2b4211add",
     "builder": "Blender MCP"
   },
   "starship-sn7": {
-    "bytes": 3157948,
+    "bytes": 6306084,
     "triangles": 272246,
     "meshes": 405,
     "hullTiles": 0,
@@ -1074,11 +1074,11 @@
       9.713129043579102
     ],
     "units": "metres",
-    "sha256": "ce2db5f07dfcf05f6f348d3443d0b0a0f646464d8cee6eae49de056c9b12c371",
+    "sha256": "a4f365a7a129fe133d2a06c2b61997b79ee808c5243fbbf6773c1646ba4466a1",
     "builder": "Blender MCP"
   },
   "starship-sn7-1": {
-    "bytes": 2889028,
+    "bytes": 5213852,
     "triangles": 565144,
     "meshes": 181,
     "hullTiles": 0,
@@ -1088,11 +1088,11 @@
       9.55230738873348
     ],
     "units": "metres",
-    "sha256": "f1e33178590a213de34583612eea0efd8758d41fd2373d9d80c100b1d7af3a49",
+    "sha256": "9dabdc79ce7960948ab819fd19ad98e2df6f2fc8c932559b2e39961b06470f44",
     "builder": "Blender MCP"
   },
   "starship-sn7-2": {
-    "bytes": 2589012,
+    "bytes": 4833428,
     "triangles": 695688,
     "meshes": 1195,
     "hullTiles": 0,
@@ -1102,11 +1102,11 @@
       9.39798442011132
     ],
     "units": "metres",
-    "sha256": "e78c533b80db0615cf88f8fb929b7650b2faefaa69728b335d0181db0aaa0436",
+    "sha256": "2191abf5062fd19f479a7a39d16b0a6fc9eb7bbccf9b3c63e9fdae7e5322c0d3",
     "builder": "Blender MCP"
   },
   "starship-test-tank-1": {
-    "bytes": 2029724,
+    "bytes": 3817448,
     "triangles": 443684,
     "meshes": 960,
     "hullTiles": 0,
@@ -1116,11 +1116,11 @@
       9.509024143218994
     ],
     "units": "metres",
-    "sha256": "69354dea3b51c6bf10125291a08539c77811ab1b0e6d02f930e938fc4a928900",
+    "sha256": "a34bcc40d52917c7a2a37d0ae75ef99afae0c61fe0e7c933d0765da2014c2f23",
     "builder": "Blender MCP"
   },
   "starship-test-tank-2": {
-    "bytes": 3750004,
+    "bytes": 6848784,
     "triangles": 394372,
     "meshes": 591,
     "hullTiles": 0,
@@ -1130,11 +1130,11 @@
       15.618733406066895
     ],
     "units": "metres",
-    "sha256": "8da4eaa822677e5c1945486efd9052422361d502366391f11aa0f67776ccd03f",
+    "sha256": "ddff8e770fa05a5c6ba5af6e670ac6a9ef565f3113775844c1e9d57b60238c3a",
     "builder": "Blender MCP"
   },
   "starship-mk2": {
-    "bytes": 6144588,
+    "bytes": 9756820,
     "triangles": 451892,
     "meshes": 150,
     "hullTiles": 0,
@@ -1144,11 +1144,11 @@
       9.357999801635742
     ],
     "units": "metres",
-    "sha256": "9621949c72c9f349cfee1488bc8ed49cad68e57e1752e2289ff2d37b1db13366",
+    "sha256": "6da689f49f3562d1e46778e1808045160bf6d98aca5c29b39ae5df99741a2a44",
     "builder": "Blender MCP"
   },
   "super-heavy-bn1": {
-    "bytes": 6012208,
+    "bytes": 8873968,
     "triangles": 1026896,
     "meshes": 213,
     "hullTiles": 0,
@@ -1158,11 +1158,11 @@
       9.375
     ],
     "units": "metres",
-    "sha256": "fdafceb825d1fc60dd3173e7c5a70a16392be8079d2249818f7eac727f31a065",
+    "sha256": "0bb8ac49e416093198ed82af83414e4cf8d93a4800cc4c099a86ef7d65eca6dc",
     "builder": "Blender MCP"
   },
   "super-heavy-bn2-1": {
-    "bytes": 4245556,
+    "bytes": 7160904,
     "triangles": 486908,
     "meshes": 517,
     "hullTiles": 0,
@@ -1172,11 +1172,11 @@
       12.513999967726937
     ],
     "units": "metres",
-    "sha256": "81a4601e1cc5a24b50b364fe2bc48cb01cb008fef24fec531a0a4889547c77ea",
+    "sha256": "03532257e2b56b1a5f70683f352f0f143991e726153611613eb7670e3cf2d698",
     "builder": "Blender MCP"
   },
   "super-heavy-b2-1": {
-    "bytes": 3746196,
+    "bytes": 6634900,
     "triangles": 940604,
     "meshes": 866,
     "hullTiles": 0,
@@ -1186,11 +1186,11 @@
       13.535241552587571
     ],
     "units": "metres",
-    "sha256": "fa5aab26f5986671862d6bd855d196566889776897f3abdf012e877edb53f4a5",
+    "sha256": "5c52783cd71e2f6c6477e0deb4268116c0f72c531c01f796eecc743ea6e68e12",
     "builder": "Blender MCP"
   },
   "super-heavy-b7-1": {
-    "bytes": 5292684,
+    "bytes": 8953248,
     "triangles": 1774378,
     "meshes": 1688,
     "hullTiles": 0,
@@ -1200,11 +1200,11 @@
       13.535241552587571
     ],
     "units": "metres",
-    "sha256": "561dfd38c7aaed1aa59fb067ad588e4e60417f6862210a759dce4d610c82bbac",
+    "sha256": "0bc3505b1fff139f61c6d075b56c18e41fe7e702cfc526439b9d1ce157a09520",
     "builder": "Blender MCP"
   },
   "starship-edome": {
-    "bytes": 2325364,
+    "bytes": 4352964,
     "triangles": 574570,
     "meshes": 745,
     "hullTiles": 0,
@@ -1214,11 +1214,11 @@
       9.552081421256968
     ],
     "units": "metres",
-    "sha256": "3eff54aec30f72fefa646458fcd0a10352ffd4b38e3aec896f2becb3a5f8157c",
+    "sha256": "51271771c2eb949f6d6679a8ffacdeb16ac67b5f57f1707e72cd9c584abcb264",
     "builder": "Blender MCP"
   },
   "starship-edome-2": {
-    "bytes": 3710916,
+    "bytes": 6167772,
     "triangles": 702528,
     "meshes": 800,
     "hullTiles": 0,
@@ -1228,11 +1228,11 @@
       9.237516090759522
     ],
     "units": "metres",
-    "sha256": "0c61ae5e495cffc96752aba40109dad5c7175a5e0ef98c6ac3dcbf823bedcfa5",
+    "sha256": "6d87c1b1463e1d385f4f1161a4795fdec1dd90d984c265844610ad12768576a3",
     "builder": "Blender MCP"
   },
   "super-heavy-b6-1": {
-    "bytes": 3952492,
+    "bytes": 6484772,
     "triangles": 1045188,
     "meshes": 1863,
     "hullTiles": 0,
@@ -1242,11 +1242,11 @@
       9.298000337179547
     ],
     "units": "metres",
-    "sha256": "5c7dd29ec9cee91c74445e0ba9154821a1a60233cf3148fd5acf4bdfe2f7ad24",
+    "sha256": "66f20aae9ca25587b7e8d9482f9aba646ddbcabd0b155cfb27929af3dc52a115",
     "builder": "Blender MCP"
   },
   "starship-s24-1": {
-    "bytes": 3939068,
+    "bytes": 7205132,
     "triangles": 1878412,
     "meshes": 1924,
     "hullTiles": 0,
@@ -1256,11 +1256,11 @@
       13.535241552587571
     ],
     "units": "metres",
-    "sha256": "6e8589e0a44cfd9d0a7a2fc9e41007e89157935bd83cd3d19a77765b597703fb",
+    "sha256": "577107cd9fb8bba5ebb5606f1281a63e18d5b4b16d35b14cf7360baa2977283f",
     "builder": "Blender MCP"
   },
   "starship-s26-1": {
-    "bytes": 4622784,
+    "bytes": 7133984,
     "triangles": 1776664,
     "meshes": 2318,
     "hullTiles": 0,
@@ -1270,11 +1270,11 @@
       9.758000373840332
     ],
     "units": "metres",
-    "sha256": "f65384428c63ec3f3183a323da53ed4ece61852f275a2e6c207f83e0d54b40e9",
+    "sha256": "c93b13140fd1fb6872f8d5ced12520875a412814250ae3d4428cbe88fa088fb5",
     "builder": "Blender MCP"
   },
   "starship-s24-2": {
-    "bytes": 3019416,
+    "bytes": 5575172,
     "triangles": 1286364,
     "meshes": 1576,
     "hullTiles": 0,
@@ -1284,11 +1284,11 @@
       9.425694150079892
     ],
     "units": "metres",
-    "sha256": "e137aa834ec6b844f74469393b7a01525dff241c40285507a646967403016d12",
+    "sha256": "bd43dcf3304c544482e2c7ffcec3a16753264983581faba2cffd5bbfcf93a98b",
     "builder": "Blender MCP"
   },
   "starship-hot-stage-test": {
-    "bytes": 2836280,
+    "bytes": 5247216,
     "triangles": 992624,
     "meshes": 1947,
     "hullTiles": 0,
@@ -1298,11 +1298,11 @@
       9.361999820572581
     ],
     "units": "metres",
-    "sha256": "a0bd276e5a5ff987627e53f0be973eb02ffa0a0070fb78633927ec38c855c37c",
+    "sha256": "16e39ee36921323a1ebefd3f5b99534ba8492b1995bb6ceb0f2172126999373e",
     "builder": "Blender MCP"
   },
   "super-heavy-b14-1": {
-    "bytes": 3755540,
+    "bytes": 6190336,
     "triangles": 1591312,
     "meshes": 3772,
     "hullTiles": 0,
@@ -1312,11 +1312,11 @@
       10.21800042000339
     ],
     "units": "metres",
-    "sha256": "ca2f3cae563156549db7046bd2c2d10d10aaa91a5f05d8bf126c065c01841bd0",
+    "sha256": "81a81d32d078e2d5660174f1c219c61630bd74d794888f9c4fe82c9d2c12331a",
     "builder": "Blender MCP"
   },
   "starship-tt16": {
-    "bytes": 5421656,
+    "bytes": 8614596,
     "triangles": 1414848,
     "meshes": 2136,
     "hullTiles": 0,
@@ -1326,11 +1326,11 @@
       9.355266094207764
     ],
     "units": "metres",
-    "sha256": "5bdd76ef48900cb2e25038b1d4bdf4176812351c412b2ea805f5b29485399e8f",
+    "sha256": "cc86dbd3d7c5ae15257deab7626c08363ff2b93587df42e588b97dd76e226217",
     "builder": "Blender MCP"
   },
   "super-heavy-b18-1": {
-    "bytes": 5257068,
+    "bytes": 8278148,
     "triangles": 1404208,
     "meshes": 1599,
     "hullTiles": 0,
@@ -1340,11 +1340,11 @@
       10.499674797058105
     ],
     "units": "metres",
-    "sha256": "29aedcb3392022b242c58738537c488e3e3aaeb3eb3ed26ce10f72b65814f0e4",
+    "sha256": "147ea392138bd9f8aedd0e3aba4a89aa8ce198d926f946c6173cc447d20b615a",
     "builder": "Blender MCP"
   },
   "super-heavy-b18-3": {
-    "bytes": 4490984,
+    "bytes": 7178488,
     "triangles": 1481228,
     "meshes": 2385,
     "hullTiles": 0,
@@ -1354,11 +1354,11 @@
       9.263999952952489
     ],
     "units": "metres",
-    "sha256": "a205bf9ddd505827a587ecf4c26a69115385c25c728773166bfc9463f1e2dff2",
+    "sha256": "c1168127fee05a4d9dc9f0863650f27618ce457fc2cd6b125078286ab8602827",
     "builder": "Blender MCP"
   },
   "starship-s39-1": {
-    "bytes": 6148156,
+    "bytes": 9773152,
     "triangles": 1689660,
     "meshes": 4170,
     "hullTiles": 0,
@@ -1368,11 +1368,11 @@
       11.543999671936035
     ],
     "units": "metres",
-    "sha256": "a1dfaf3dedabefa6fb23983df9439dbcd211e563fe9682b5d6d97dc95fba6ba0",
+    "sha256": "b696a783a763e441ff78aaeee71e604c8f3d1201d8693bf0d36b25684faac765",
     "builder": "Blender MCP"
   },
   "starship-s43-1": {
-    "bytes": 4203048,
+    "bytes": 7156028,
     "triangles": 1172696,
     "meshes": 2601,
     "hullTiles": 0,
@@ -1382,11 +1382,11 @@
       9.265999794006348
     ],
     "units": "metres",
-    "sha256": "4f73319d2fb6dfc3cd610bbce985151e8fb0f26d60d3dfea5fe26208ee8af796",
+    "sha256": "899e895f51af3f1c1f98b474d4dcc240a05c9fcc51d5ff88f479f4c044d8ffad",
     "builder": "Blender MCP"
   },
   "starship-nc12": {
-    "bytes": 5394068,
+    "bytes": 8632412,
     "triangles": 1024692,
     "meshes": 1079,
     "hullTiles": 0,
@@ -1396,11 +1396,11 @@
       14.647000340413936
     ],
     "units": "metres",
-    "sha256": "de85fbe8983d8a4269827a739b1fc2b675226c12ef1314ef9f8c79399a9cb2ed",
+    "sha256": "a5ae044df04e4b4f955cc3a8f91f9d6a352698d993d8e010a7eed82ffe92eacf",
     "builder": "Blender MCP"
   },
   "starship-nc31": {
-    "bytes": 3861528,
+    "bytes": 6553224,
     "triangles": 809324,
     "meshes": 945,
     "hullTiles": 0,
@@ -1410,11 +1410,11 @@
       14.67099957234996
     ],
     "units": "metres",
-    "sha256": "0a91e1c8ddea5c5f6a82aa01ad04d17283e6b2dfedaf6ace9032795cf5314ed8",
+    "sha256": "6dc408189f6478d4fc5bb2872505fbf067dc62457a21827b6e0cc787759d6b28",
     "builder": "Blender MCP"
   },
   "super-heavy-landing-tank": {
-    "bytes": 4423664,
+    "bytes": 7980840,
     "triangles": 508903,
     "meshes": 381,
     "hullTiles": 0,
@@ -1424,11 +1424,11 @@
       17.220015658585506
     ],
     "units": "metres",
-    "sha256": "6790c5df909ffa4eb81657a78d9c71ec6a1db6227f2d57ed4eeb58340237ad8a",
+    "sha256": "000c50aa4f899577317d9c24270611565da9e58b11463a65088d0d249ec6487b",
     "builder": "Blender MCP"
   },
   "starship-s26": {
-    "bytes": 6197488,
+    "bytes": 10172152,
     "triangles": 1411636,
     "meshes": 965,
     "hullTiles": 0,
@@ -1438,11 +1438,11 @@
       9.316376209259033
     ],
     "units": "metres",
-    "sha256": "740b2ffb0d889505e32948d35cfe7c40ec07bdd3169ce65a0eb3eb1570cc1ba8",
+    "sha256": "d0d577fecd8a18a41428973b74de2f4fee1778c85e2235906c55867cb7d52f2d",
     "builder": "Blender MCP"
   },
   "super-heavy-b23": {
-    "bytes": 4472228,
+    "bytes": 8050984,
     "triangles": 1916588,
     "meshes": 1302,
     "hullTiles": 0,
@@ -1452,11 +1452,11 @@
       14.429779942322787
     ],
     "units": "metres",
-    "sha256": "b9e79e4b9fc480912b41bf9970d6f8c5ff376ef318a476c083d1660a38bd2aca",
+    "sha256": "ae3e38c3ccba52ab4d1955378a0e09ab9bfaae6d75df793f7c79f3e9b839f5a9",
     "builder": "Blender MCP"
   },
   "starship-s43": {
-    "bytes": 7096808,
+    "bytes": 11202816,
     "triangles": 890170,
     "meshes": 1082,
     "hullTiles": 17257,
@@ -1466,11 +1466,11 @@
       9.343010425567627
     ],
     "units": "metres",
-    "sha256": "391ee856e22cf3db2f67037f79a2434205a04b05fc66ed64cd95fe2a47f77ab6",
+    "sha256": "75951742f5fb7113e0440fff0e679584bdc73e84bc879aa370beff01ba6f7543",
     "builder": "Blender MCP"
   },
   "starbase-tower-2": {
-    "bytes": 2517764,
+    "bytes": 4867096,
     "triangles": 1189644,
     "meshes": 1333,
     "hullTiles": 0,
@@ -1480,11 +1480,11 @@
       33.709244386528724
     ],
     "units": "metres",
-    "sha256": "40c054b7795f4035ed077dd864fddc907cd7da3a99c5addefb208f69e9cfc7d1",
+    "sha256": "8f0f8c5b1781419601e0fe5989e80906f9fa448ea1217695b70bf263c9cbb6f9",
     "builder": "Blender MCP"
   },
   "starbase-chopsticks": {
-    "bytes": 2079512,
+    "bytes": 3881072,
     "triangles": 735824,
     "meshes": 429,
     "hullTiles": 0,
@@ -1494,11 +1494,11 @@
       31.081000208854675
     ],
     "units": "metres",
-    "sha256": "2327a7dbc42b46ae450cda8196e79d5036604a5d086bebdc996d4c6964808210",
+    "sha256": "3343116453befd4a9d8c4feab6aa1f90d4e9ca07e93c2e33fe052fa1cf2527ef",
     "builder": "Blender MCP"
   },
   "starbase-ship-qd": {
-    "bytes": 3689192,
+    "bytes": 6130348,
     "triangles": 240992,
     "meshes": 119,
     "hullTiles": 0,
@@ -1508,11 +1508,11 @@
       29.83007984632375
     ],
     "units": "metres",
-    "sha256": "e8fc09bb2a272e499c76fbc745e554f4ad62cefe680fe99e8644416dedccecea",
+    "sha256": "02350a062e111937c470a5675efb8d1cf15e183d562044a03943824019f0ed11",
     "builder": "Blender MCP"
   },
   "starbase-viewpoint": {
-    "bytes": 7614656,
+    "bytes": 10709484,
     "triangles": 1999686,
     "meshes": 3814,
     "hullTiles": 0,
@@ -1522,11 +1522,11 @@
       24
     ],
     "units": "metres",
-    "sha256": "44e996b6d3574ba2480544825b212b8ff80795de9e8f7925596d2d8bcf541d3a",
+    "sha256": "b7cb6cdfcd40a2283eadf4095b615aef86a3523588a8c89ab2f4d2578c82b1f1",
     "builder": "Blender MCP"
   },
   "starbase-mount-2": {
-    "bytes": 2159120,
+    "bytes": 4435644,
     "triangles": 1346960,
     "meshes": 1691,
     "hullTiles": 0,
@@ -1536,11 +1536,11 @@
       23.71568271667848
     ],
     "units": "metres",
-    "sha256": "0a820375aa334b23523e78f4aef73ee1ec482694fe31238ce90c532263d282a4",
+    "sha256": "fb6f6b74d67a932a6feb9b909326802c1b470e60d7d0bb7e1edeabc9c1266698",
     "builder": "Blender MCP"
   },
   "starbase-pad-2": {
-    "bytes": 4511664,
+    "bytes": 8823916,
     "triangles": 1080444,
     "meshes": 543,
     "hullTiles": 0,
@@ -1550,11 +1550,11 @@
       45.69200336293894
     ],
     "units": "metres",
-    "sha256": "967738fe90924602fdd7b8b716212f79787a4123a5b1f185ebe2b3500b49ecad",
+    "sha256": "ac7ecf66bb3d3f73f7bec535b192e608b90591fa3030b5e77c5ba1e85d325aea",
     "builder": "Blender MCP"
   },
   "starbase-tank-farm": {
-    "bytes": 2095492,
+    "bytes": 4298124,
     "triangles": 1689516,
     "meshes": 2249,
     "hullTiles": 0,
@@ -1564,11 +1564,11 @@
       94.94800186157227
     ],
     "units": "metres",
-    "sha256": "0d258d56249b738f0891f3910c4d93a1c110874e2f0ee939dd65a66023d608d3",
+    "sha256": "56b8d44dac2cc5ba3ee01351365e4dba284f21b383dd287660a892dcfc3b9305",
     "builder": "Blender MCP"
   },
   "starbase-deluge-yard": {
-    "bytes": 2021072,
+    "bytes": 4221460,
     "triangles": 1198628,
     "meshes": 1483,
     "hullTiles": 0,
@@ -1578,11 +1578,11 @@
       82.62999725341797
     ],
     "units": "metres",
-    "sha256": "2afad1762773dc53e996bbd0edba70db0e2c01765c9613710f28c21cd932bb21",
+    "sha256": "e6014cf64e71ec6d10189af3c8e157651cc3f5735e20ed3f1813313708d6869e",
     "builder": "Blender MCP"
   },
   "starbase-pad-1": {
-    "bytes": 3072704,
+    "bytes": 5763000,
     "triangles": 853980,
     "meshes": 1296,
     "hullTiles": 0,
@@ -1592,11 +1592,11 @@
       34.56766604731442
     ],
     "units": "metres",
-    "sha256": "35fe916c58e4da97fb417656ab901cb5ca04b0da6acd355fc24757609dfabe87",
+    "sha256": "9e82325dcdfa1c37daa17adeb0fd9cf45be2877f52eb748fdd4569cebb19341d",
     "builder": "Blender MCP"
   },
   "starbase-crawler-crane": {
-    "bytes": 2147968,
+    "bytes": 4226148,
     "triangles": 515360,
     "meshes": 1214,
     "hullTiles": 0,
@@ -1606,11 +1606,11 @@
       61.35714077209002
     ],
     "units": "metres",
-    "sha256": "d2652a7031261265077af9e2f2644b0ba462ba7efd12e55b0948eb9bd46d49ce",
+    "sha256": "84ed1a3249975790176b961d62c7e756d8a42645f9aba3d7e84152c24f26c968",
     "builder": "Blender MCP"
   },
   "starbase-trench-1": {
-    "bytes": 2600640,
+    "bytes": 5406908,
     "triangles": 706676,
     "meshes": 756,
     "hullTiles": 0,
@@ -1620,11 +1620,11 @@
       58.41861574363939
     ],
     "units": "metres",
-    "sha256": "a990c5643c1ffea628c347d57495eb86b3a2a6113d0c69b21a1cc3e2878509f0",
+    "sha256": "f7f0751c894f23bca4e0ef67bbb0c8f98a9558ddc2c5600f5cbadc376497dbd0",
     "builder": "Blender MCP"
   },
   "starlink-group-31-3": {
-    "bytes": 2205560,
+    "bytes": 4906444,
     "triangles": 3069120,
     "meshes": 1560,
     "hullTiles": 0,
@@ -1634,11 +1634,11 @@
       5.496000051498413
     ],
     "units": "metres",
-    "sha256": "abd5dd9f23e4d693df0b7d1aebdbd6152010e6055eb0b541fb6d83c39db2ea2c",
+    "sha256": "4929a02b593e79701736a4a14e6533d871a47aa5d1f29472e42478a48ea6038d",
     "builder": "Blender MCP"
   },
   "starship-pez-dispenser": {
-    "bytes": 2631468,
+    "bytes": 5017456,
     "triangles": 666904,
     "meshes": 2040,
     "hullTiles": 0,
@@ -1648,11 +1648,11 @@
       7.014000172908204
     ],
     "units": "metres",
-    "sha256": "739b8fce9b4ee25d1809bfd2619e0adc5e5a1d77226173d9c9b14e42b3386abf",
+    "sha256": "09790e221f0a487753f80e57f0599ba1ec56e0a12064aba9b3d5b3cfb75f2be6",
     "builder": "Blender MCP"
   },
   "starbase-coast": {
-    "bytes": 8345276,
+    "bytes": 10186564,
     "triangles": 3175758,
     "meshes": 10135,
     "hullTiles": 0,
@@ -1662,11 +1662,11 @@
       5404.7769775390625
     ],
     "units": "metres",
-    "sha256": "9eb024ea108331ac2de6fa570e651798f99a5f3de45b667202708cb0699d9ff2",
+    "sha256": "5d8d36712c8cd6c5ad791b3232def33f6665d8f10671275c8bf8c8e67fe60a87",
     "builder": "Blender MCP"
   },
   "starbase-build-site": {
-    "bytes": 2908216,
+    "bytes": 6323188,
     "triangles": 1158682,
     "meshes": 4064,
     "hullTiles": 0,
@@ -1676,11 +1676,11 @@
       630.5697331404709
     ],
     "units": "metres",
-    "sha256": "19e678db86fb5eea4faf984a1ca9e1640dc5e9f1d4e8405f620a7ac4860e4809",
+    "sha256": "b4b70cfbc55e7129c685ccb14c4e689990af9b44cfb4a68c731bcf543da45e42",
     "builder": "Blender MCP"
   },
   "starbase-booster-transport": {
-    "bytes": 2385532,
+    "bytes": 4426344,
     "triangles": 1373120,
     "meshes": 2033,
     "hullTiles": 0,
@@ -1690,11 +1690,11 @@
       20.4499991749452
     ],
     "units": "metres",
-    "sha256": "c3547f3bc6aceb2cbf4ea42525bb9cd70ab363191bcbec28ce7c3684f0de05ec",
+    "sha256": "2da62c65835b3b4485d7894a2a18b311e6f099953d2082e555d2f7cbad10bbac",
     "builder": "Blender MCP"
   },
   "starbase-ship-transport": {
-    "bytes": 2209380,
+    "bytes": 3891932,
     "triangles": 1793528,
     "meshes": 2377,
     "hullTiles": 0,
@@ -1704,11 +1704,11 @@
       26.049999543694916
     ],
     "units": "metres",
-    "sha256": "9d8724f66e20ea1b1f83a6a097ab3f356faac816b70114f5181fbbf75b8d5572",
+    "sha256": "ccd3c375b07c91bc495cfbb2af65570c55d0a31766e6134411d6b89f69ac82e0",
     "builder": "Blender MCP"
   },
   "dragon-c101": {
-    "bytes": 6180076,
+    "bytes": 8289212,
     "triangles": 259539,
     "meshes": 55,
     "hullTiles": 0,
@@ -1718,11 +1718,11 @@
       3.6603564023971558
     ],
     "units": "metres",
-    "sha256": "226b168f1897cf17fcd268e3e4772a9387b304ca637b84a40c820d672e009590",
+    "sha256": "df84b68cb0e7ab5233eb85b64df2e1b9b9f506e9e7f654aba315e16117a5cc00",
     "builder": "Blender MCP"
   },
   "hawthorne-mission-control": {
-    "bytes": 4705960,
+    "bytes": 8164236,
     "triangles": 830123,
     "meshes": 503,
     "hullTiles": 0,
@@ -1732,11 +1732,11 @@
       26.942999839782715
     ],
     "units": "metres",
-    "sha256": "7e18e645d6f6df5da17d0aace6df0d929950c8c18f096aff98de7ba32368145a",
+    "sha256": "27e73aa56b8a7a7e63e195bcc77ce6eac5b37c1df56a7067f3322f52f4a58217",
     "builder": "Blender MCP"
   },
   "flight16-earth": {
-    "bytes": 6159628,
+    "bytes": 6312284,
     "triangles": 290275,
     "meshes": 9,
     "hullTiles": 0,
@@ -1746,11 +1746,11 @@
       12.956274032592773
     ],
     "units": "metres",
-    "sha256": "509ab8c4afb9b5b14afe4ba854f5bc881c49dac201c129abdef1057c4f302c87",
+    "sha256": "da001a994cfe3a8fc9ee5d410fa0e4b9928762957050991a28a685a34dda51dc",
     "builder": "Blender MCP"
   },
   "flight16-webcast-studio": {
-    "bytes": 3280844,
+    "bytes": 5907396,
     "triangles": 333906,
     "meshes": 249,
     "hullTiles": 0,
@@ -1760,11 +1760,11 @@
       16.0935001373291
     ],
     "units": "metres",
-    "sha256": "bf6783494e0cb1c6de9e73cb19c26e2b9e7ef5ca7c8dbcab50e26bc415a691eb",
+    "sha256": "9bff060713685cb428f069d9e0a16b6af6fff52efdca4ebf168090dedd900940",
     "builder": "Blender MCP"
   },
   "starbase-raptor-gallery": {
-    "bytes": 6881304,
+    "bytes": 11343244,
     "triangles": 340472,
     "meshes": 205,
     "hullTiles": 0,
@@ -1774,7 +1774,7 @@
       13.819379755531285
     ],
     "units": "metres",
-    "sha256": "086539d984d1ee20c4bc55827b05a12690ecbe43af05bc187d64d4f37e0cafee",
+    "sha256": "5be5092b12955bc2162ecd52cb5659034ddf2954dcb4dc3fb4f90ef2db4074bc",
     "builder": "Blender MCP"
   }
 }

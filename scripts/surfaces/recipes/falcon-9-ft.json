@@ -1,0 +1,26 @@
+{
+  "study": "猎鹰 9 全推力版区分储箱白漆、覆层栅格翼与腿部编织复材。保留窄钢带较锐利的反光，隔热内衬压低光泽。",
+  "files": ["falcon-9-ft"],
+  "groups": {
+    "composite": ["carbon","carbon-satin","carbon-liner"],
+    "enamel": ["enamel","ivory","ceramic-white"],
+    "rubber": ["seal"],
+    "brushed": ["titanium","steel"],
+    "weld": ["seam"],
+    "sign": ["early-blue","falcon-red","red","navy","blizzard"],
+    "temper": ["engine-alloy","heat","bell-alloy"],
+    "milled": ["rim"],
+    "bronze": ["copper","brass"],
+    "well": ["shadow"],
+    "tile": ["ceramic-black"],
+    "paintedSteel": ["coated-alloy","matte-white"],
+    "stainless": ["steel-band"]
+  },
+  "tune": {
+    "steel-band": {"rough":0.193,"metal":0.921,"bump":0.368},
+    "coated-alloy": {"rough":0.431,"bump":0.544},
+    "carbon-liner": {"rough":0.522,"coat":0.121},
+    "ivory": {"bump":0.498,"rough":0.367},
+    "enamel": {"bump":0.418}
+  }
+}

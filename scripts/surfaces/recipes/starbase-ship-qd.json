@@ -1,0 +1,25 @@
+{
+  "study": "舰体快断臂的端面、插接件和回转轴保留冷色金属反射，管线与橙漆罩区别处理。收臂后检修通道和底部滑座仍有层次。",
+  "files": ["starbase-ship-qd"],
+  "groups": {
+    "anodised": ["sb-shadow"],
+    "iron": ["sb-shoe","sb-warm","sb-flange"],
+    "paintedSteel": ["sb-primer","sb-orange"],
+    "brushed": ["sb-cap","sb-rail","sb-cable"],
+    "zinc": ["sb-zinc"],
+    "rubber": ["sb-black"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.312,"pitch":0.614,"metal":0.812,"bump":0.593},
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.41,"pitch":0.229,"metal":0.679},
+    "sb-cap": {"metal":0.831,"rough":0.276,"pitch":0.228,"bump":0.576},
+    "sb-cable": {"rough":0.464,"metal":0.647,"pitch":0.101,"bump":0.856},
+    "sb-black": {"rough":0.603,"metal":0.12,"bump":0.697,"pitch":0.147},
+    "sb-orange": {"rough":0.393,"metal":0.382,"coat":0.238}
+  }
+}

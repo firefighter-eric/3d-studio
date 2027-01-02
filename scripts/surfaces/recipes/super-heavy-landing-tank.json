@@ -1,0 +1,35 @@
+{
+  "study": "着陆贮箱的夹套区分织面、压边、毡层与反光箔带，试验台架采用发暗的钢铁、底漆与局部锈斑。隐藏框架后保留阀组和夹具的高光。",
+  "files": ["super-heavy-landing-tank"],
+  "groups": {
+    "iron": ["tt20-iron","nc-worn","tt20-rust"],
+    "stainless": ["tt20-steel","tt20-clean"],
+    "brushed": ["tt20-dull","nc-cable","titanium","steel","tt20-cuff"],
+    "anodised": ["nc-edge"],
+    "rubber": ["nc-strap","tt20-black","tt20-seal"],
+    "paintedSteel": ["nc-beam","tt20-primer","tt20-signal","tt20-line","tt20-ruby"],
+    "powder": ["nc-zinc"],
+    "milled": ["rim"],
+    "temper": ["engine-alloy"],
+    "composite": ["tt20-weave","tt20-lap"],
+    "thermal": ["tt20-felt","tt20-tape"],
+    "foil": ["tt20-foil"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "engine-alloy": {"rough":0.43},
+    "tt20-iron": {"rough":0.433,"metal":0.714},
+    "tt20-steel": {"pitch":1.527,"bump":0.687,"rough":0.294},
+    "tt20-clean": {"pitch":1.527,"bump":0.664,"rough":0.267,"metal":0.874},
+    "tt20-dull": {"rough":0.395,"metal":0.73},
+    "tt20-primer": {"rough":0.5,"metal":0.374,"coat":0.061},
+    "tt20-rust": {"rough":0.669,"metal":0.322,"pitch":0.158,"bump":1.131},
+    "tt20-black": {"rough":0.679,"metal":0.112},
+    "tt20-weave": {"rough":0.527,"metal":0.357,"pitch":0.292,"bump":0.914},
+    "tt20-lap": {"rough":0.462,"metal":0.368,"pitch":0.179},
+    "tt20-felt": {"rough":0.744,"pitch":0.155,"bump":0.874},
+    "tt20-tape": {"rough":0.455,"pitch":0.184},
+    "tt20-foil": {"rough":0.287,"metal":0.838,"pitch":0.238,"bump":0.682},
+    "tt20-seal": {"rough":0.56,"pitch":0.091}
+  }
+}

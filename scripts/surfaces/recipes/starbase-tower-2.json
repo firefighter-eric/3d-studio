@@ -1,0 +1,34 @@
+{
+  "study": "二号塔按塔顶、钢构护板与底座分三种尺度。顶层玻璃反射更清晰，滑轮和导轨带较集中的高光，塔基混凝土保留模板拼缝与修补色差。",
+  "files": ["starbase-tower-2"],
+  "groups": {
+    "paintedSteel": ["sb-primer","sb-red","sb-ivory"],
+    "iron": ["sb-flange","sb-warm","sb-shoe"],
+    "brushed": ["sb-cap","sb-rail","sb-cable"],
+    "zinc": ["sb-zinc"],
+    "anodised": ["sb-shadow"],
+    "lowE": ["sb-glass"],
+    "concrete": ["sb-base","sb-concrete","t2-form","t2-board","t2-fresh"],
+    "rubber": ["sb-expansion"]
+  },
+  "tune": {
+    "sb-primer": {"metal":0.482,"rough":0.47,"coat":0.082,"bump":0.786,"pitch":1.164},
+    "sb-flange": {"rough":0.426,"metal":0.721,"pitch":0.417,"bump":0.717},
+    "sb-rail": {"rough":0.312,"pitch":0.614,"metal":0.812,"bump":0.593},
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-warm": {"rough":0.558,"metal":0.517,"pitch":0.412,"gain":[1.069,0.965,0.869]},
+    "sb-zinc": {"rough":0.442,"metal":0.671,"bump":0.732,"pitch":0.393},
+    "sb-cap": {"rough":0.335,"metal":0.738,"bump":0.61,"pitch":0.365},
+    "sb-cable": {"rough":0.464,"metal":0.647,"pitch":0.101,"bump":0.856},
+    "sb-ivory": {"metal":0.296,"rough":0.43,"coat":0.133},
+    "sb-glass": {"rough":0.153,"metal":0.397,"coat":0.574,"clear":0.101,"pitch":0.788,"bump":0.38},
+    "sb-concrete": {"rough":0.817,"bump":1.037,"pitch":1.77},
+    "sb-base": {"rough":0.865,"bump":1.172,"pitch":1.53},
+    "sb-expansion": {"rough":0.762,"metal":0.043,"pitch":0.372},
+    "sb-red": {"rough":0.295,"coat":0.358,"metal":0.158},
+    "t2-form": {"rough":0.829,"pitch":2.071,"bump":1.121},
+    "t2-board": {"rough":0.786,"pitch":1.577,"bump":0.972,"gain":[1.069,0.997,0.898]},
+    "t2-fresh": {"rough":0.746,"pitch":1.26,"bump":0.863,"gain":[0.987,1.018,1.073]}
+  }
+}

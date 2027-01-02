@@ -1,0 +1,41 @@
+{
+  "study": "央视总部的斜向钢构、银色压边和幕墙点釉分层调光。保留窗格冷暖变化，悬挑底部玻璃与金属通风口的反光拉开。",
+  "groups": {
+    "well": ["recess","reveal","dark-shadow"],
+    "zinc": ["oxide-grey"],
+    "brushed": ["fin","glint","rails","flashing"],
+    "paintedSteel": ["metal","soffit","apron","service"],
+    "rubber": ["gasket","seal"],
+    "leaf": ["sedge0","sedge3","sedge5","sedge2","sedge1","sedge4","foliage0","foliage1","foliage2","foliage3","foliage4","foliage5"],
+    "concrete": ["concrete"],
+    "stone": ["basalt","stone1","stone3","stone2","stone4"],
+    "earth": ["bark"],
+    "wood": ["cedar"],
+    "lowE": ["port","portal","gloss","skylight","frit8","frit11","frit10","frit7","frit6","frit9","frit3","frit5","frit4","frit2","frit1","frit0"],
+    "chrome": ["chrome"],
+    "floatGlass": ["laminate","canopy-pane"],
+    "iron": ["intake","spine"],
+    "plaster": ["chalk"],
+    "enamel": ["honey","enamel"],
+    "emitter": ["strip"]
+  },
+  "smooth": ["gasket"],
+  "tune": {
+    "port": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "portal": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "gloss": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "skylight": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit8": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit11": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit10": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit7": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit6": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit9": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit3": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit5": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit4": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit2": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit1": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]},
+    "frit0": {"metal":0.596,"rough":0.17,"coat":0.431,"gain":[0.927,1.012,1.047]}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "study": "沿现有海岸测区保留两张原始潮滩地图。潮沟亮面、白沫及盐沼植被分开调节，在近地机位加入柏油骨料、路肩砾石和道闸反光涂层。",
+  "files": ["starbase-coast"],
+  "groups": {
+    "earth": ["bc-dirt","bc-flats","bc-foam","bc-salt","bc-shoulder"],
+    "pavement": ["bc-seal","bc-asphalt"],
+    "concrete": ["bc-concrete"],
+    "lake": ["bc-break","bc-glare","bc-wake"],
+    "plaster": ["bc-chalk","bc-stripe"],
+    "zinc": ["bc-fence","bc-rail"],
+    "lawn": ["bc-field","bc-rush"],
+    "leaf": ["bc-oak"],
+    "paintedSteel": ["bc-gate","bc-blue"],
+    "sign": ["bc-reflector"],
+    "linen": ["bc-flag"],
+    "powder": ["bc-cabinet"]
+  },
+  "tune": {
+    "bc-flats": {"gain":[1,1,1]},
+    "bc-dirt": {"pitch":9.81,"bump":0.952},
+    "bc-foam": {"rough":0.639,"metal":0.008,"gain":[1.045,1.059,1.021],"pitch":6.45,"bump":0.554},
+    "bc-break": {"pitch":7.29,"metal":0.048,"rough":0.371,"coat":0.226,"clear":0.194,"bump":1.19},
+    "bc-glare": {"pitch":12.33,"metal":0.107,"rough":0.252,"coat":0.345,"clear":0.151,"bump":0.626},
+    "bc-wake": {"pitch":9.74,"metal":0.082,"rough":0.321,"coat":0.28,"clear":0.196,"bump":0.912},
+    "bc-shoulder": {"pitch":2.732,"bump":1.154},
+    "bc-asphalt": {"rough":0.855,"pitch":2.69,"bump":1.19,"gain":[0.832,0.845,0.88]},
+    "bc-seal": {"pitch":0.863,"rough":0.738},
+    "bc-salt": {"pitch":3.28,"rough":0.809,"gain":[1.031,0.993,0.968]},
+    "bc-reflector": {"rough":0.236,"metal":0.193,"coat":0.486,"clear":0.136},
+    "bc-flag": {"rough":0.521,"pitch":0.265},
+    "bc-fence": {"rough":0.531,"metal":0.471},
+    "bc-rail": {"rough":0.407,"metal":0.638},
+    "bc-chalk": {"rough":0.737,"pitch":0.89},
+    "bc-stripe": {"rough":0.737,"pitch":0.89},
+    "bc-field": {"pitch":3.65,"bump":0.885},
+    "bc-oak": {"pitch":2.31,"bump":0.937},
+    "bc-rush": {"pitch":3.65,"bump":0.885}
+  }
+}

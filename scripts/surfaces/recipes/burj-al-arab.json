@@ -1,0 +1,37 @@
+{
+  "study": "帆船酒店的张拉膜与白色钢拱采用两种光泽，反射窗带保留各层蓝调。海侧平台另分木甲板、软垫、石材和池水。",
+  "groups": {
+    "sandstone": ["buff","chalk"],
+    "sign": ["lane"],
+    "stone": ["stone","reef"],
+    "paintedSteel": ["white","pearl","canopy","rod","paint"],
+    "granite": ["granite"],
+    "lowE": ["pane","teal","deep","cobalt","jewel","ribbon","cool","slate","aquamarine","azure0","azure4","azure6","azure3","azure2","azure1","azure5","blue"],
+    "brushed": ["rivet","silver","satin","cleat"],
+    "gilt": ["gold"],
+    "bronze": ["brass"],
+    "glaze": ["tile"],
+    "emitter": ["led"],
+    "enamel": ["enamel","amber"],
+    "floatGlass": ["glazed"],
+    "oiledWood": ["ipe","deck"],
+    "linen": ["linen2","cushion","linen","sewn","veil"],
+    "anodised": ["screen"],
+    "lake": ["spray","waterline","water","lagoon"],
+    "brick": ["reddish"],
+    "pavement": ["walk","curb"],
+    "rubber": ["tape","gasket","rubber","pad"],
+    "chrome": ["chrome"],
+    "earth": ["bark","granule","sand"],
+    "wood": ["cedar"],
+    "leaf": ["foliage0","foliage1","foliage2","foliage3","foliage4","foliage5","understory"],
+    "lawn": ["turf"],
+    "zinc": ["zinc"]
+  },
+  "smooth": ["silver","buff","stone","reef","granule","rivet","linen"],
+  "tune": {
+    "sewn": {"pitch":0.39,"bump":0.45,"rough":0.448},
+    "veil": {"pitch":0.53,"bump":0.32,"rough":0.493},
+    "pearl": {"metal":0.292,"rough":0.251,"coat":0.241}
+  }
+}

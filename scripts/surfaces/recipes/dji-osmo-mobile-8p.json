@@ -1,0 +1,40 @@
+{
+  "study": "手柄与夹头保持细磨砂灰，横臂电机加深，侧盖用微拉丝强调暖银反光。独立调整跟拍镜片、补光罩和双屏盖板，保留两块显示内容及信号色。",
+  "files": ["dji/osmo-mobile-8p-default"],
+  "groups": {
+    "milled": ["Stainless","Turned edge"],
+    "powder": ["Carbon satin"],
+    "enamel": ["OM ceramic grey","Cinnabar"],
+    "sign": ["Pad print","Laser mark"],
+    "shell": ["OM graphite"],
+    "anodised": ["OM tilt motor","Hard anodised"],
+    "well": ["Recess"],
+    "grip": ["Elastomer"],
+    "optic": ["Smoked glass","Iris","OM tracking optics"],
+    "polymer": ["OM diffuser"],
+    "brushed": ["OM brushed cap"],
+    "screen": ["Phone viewfinder","FrameTap OLED"],
+    "bronze": ["Contact"]
+  },
+  "tune": {
+    "Iris": {"rough":0.228,"metal":0.179,"coat":0.294,"clear":0.128},
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Cinnabar": {"rough":0.381,"metal":0.129,"coat":0.247,"pitch":0.018},
+    "OM ceramic grey": {"rough":0.242,"metal":0.408,"coat":0.298,"gain":[1.016,1.036,1.061],"pitch":0.021},
+    "OM graphite": {"rough":0.472,"metal":0.155,"coat":0.11,"normalGain":1.245,"gain":[0.911,0.92,0.941]},
+    "OM tilt motor": {"rough":0.332,"metal":0.483,"normalGain":1.21,"coat":0.136,"gain":[0.842,0.855,0.887]},
+    "OM brushed cap": {"metal":0.625,"rough":0.283,"normalGain":1.234,"coat":0.13,"gain":[1.057,1.028,0.98]},
+    "OM diffuser": {"metal":0.032,"rough":0.383,"normalGain":1.125,"coat":0.11,"clear":0.21},
+    "OM tracking optics": {"metal":0.211,"rough":0.103,"coat":0.287,"clear":0.077,"filmIor":1.283,"gain":[0.965,1,1.046]},
+    "Phone viewfinder": {"rough":0.174,"metal":0.064,"coat":0.245,"clear":0.127},
+    "FrameTap OLED": {"rough":0.143,"metal":0.076,"coat":0.314,"clear":0.093}
+  }
+}

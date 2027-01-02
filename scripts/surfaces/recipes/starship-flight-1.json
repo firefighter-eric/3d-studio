@@ -1,0 +1,30 @@
+{
+  "study": "首飞组合按 S24 背标与 B7 的筒段分区。铭牌保持涂层反光，迎风面消光瓦阵、栅翼金属与箭底发动机群各自独立。",
+  "files": ["starship-flight-1"],
+  "groups": {
+    "temper": ["bell-alloy","engine-alloy","heat"],
+    "weld": ["weld"],
+    "stainless": ["steel-C","steel-A","steel-B"],
+    "composite": ["carbon-satin","carbon"],
+    "brushed": ["titanium","steel"],
+    "tile": ["ceramic-black","tile-1","tile-underlay","tile-0","tile-2","tile-3"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "sign": ["navy"]
+  },
+  "tune": {
+    "steel-C": {"rough":0.321,"bump":0.637,"pitch":1.83},
+    "steel-B": {"rough":0.224,"bump":0.637,"pitch":1.83},
+    "tile-underlay": {"bump":0.938,"pitch":0.27,"rough":0.91,"gain":[0.757,0.806,0.829]},
+    "weld": {"metal":0.738,"rough":0.468,"pitch":0.301,"bump":0.809},
+    "navy": {"rough":0.446,"coat":0.067},
+    "engine-alloy": {"rough":0.438,"bump":0.925},
+    "steel-A": {"rough":0.256,"bump":0.637,"pitch":1.83},
+    "ceramic-black": {"bump":0.938,"pitch":0.27},
+    "tile-1": {"bump":0.938,"pitch":0.27},
+    "tile-0": {"bump":0.938,"pitch":0.27},
+    "tile-2": {"bump":0.938,"pitch":0.27},
+    "tile-3": {"bump":0.938,"pitch":0.27}
+  }
+}

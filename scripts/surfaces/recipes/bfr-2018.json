@@ -1,0 +1,30 @@
+{
+  "study": "2018 年 BFR 绕月方案保留三角窗格的深浅变化。拉开前翼封边、深灰腹面、脚垫胶圈与舱盖锁扣的光泽差别。",
+  "files": ["bfr-2018"],
+  "groups": {
+    "enamel": ["bfr-white","gelcoat"],
+    "brushed": ["titanium","steel","brushed-aluminium","latch","window-frame"],
+    "anodised": ["bfr-edge","flap-side","stowage"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "composite": ["carbon-satin"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "rubber": ["seal-rubber","seal"],
+    "lowE": ["cabin-black","cabin-b","cabin-a","cabin-c"],
+    "weld": ["seam"],
+    "tile": ["lunar-tps"]
+  },
+  "tune": {
+    "bfr-white": {"pitch":0.682,"bump":0.641,"rough":0.292,"coat":0.306},
+    "gelcoat": {"pitch":0.682,"bump":0.641,"rough":0.343,"coat":0.249},
+    "cabin-black": {"pitch":1.21,"bump":0.397,"rough":0.111,"metal":0.29,"gain":[0.881,0.941,1.049]},
+    "cabin-b": {"pitch":1.21,"bump":0.397,"rough":0.164},
+    "cabin-c": {"pitch":1.21,"bump":0.397,"rough":0.129},
+    "bfr-edge": {"rough":0.321,"metal":0.428},
+    "lunar-tps": {"rough":0.568,"metal":0.127,"pitch":0.195,"bump":0.627},
+    "window-frame": {"rough":0.263,"bump":0.463},
+    "latch": {"rough":0.257,"metal":0.64},
+    "cabin-a": {"pitch":1.21,"bump":0.397}
+  }
+}

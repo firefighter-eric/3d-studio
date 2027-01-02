@@ -35,6 +35,21 @@ function daylight(x,y,w,h) {
   return smooth((mu+.128)/.264)*(.362+.638*Math.sqrt(Math.max(0,mu)))
 }
 
+// The mission map separates land and sea even on the unlit hemisphere.
+// Reuse its red channel at native resolution. Match the day plate's terminator
+// so a studio reflection cannot turn the night ocean white.
+export async function earthRoughness(track) {
+  const { data, info: { width, height, channels } } = await sharp(track).raw().toBuffer({resolveWithObject:true})
+  const mr = Buffer.alloc(width*height*3, 255)
+  for (let y=0; y<height; y++) for (let x=0; x<width; x++) {
+    const p = y*width+x
+    const land = smooth((data[p*channels]-36)/92)
+    const sea = blend(.81, .285, smooth(daylight(x,y,width,height)*1.36))
+    mr[3*p+1] = byte(255*blend(sea, .862, land))
+  }
+  return sharp(mr,{raw:{width,height,channels:3}}).png({compressionLevel:9}).toBuffer()
+}
+
 export async function earthMaps(dir) {
   const [surface, night, relief, cirrus] = await Promise.all(sources.map(plate))
   const width = 4608, height = width/2

@@ -1,0 +1,43 @@
+{
+  "study": "TT16 吊具的粗面钢、磨亮卸扣与吊索分别调节。拆除吊具后保留上封头的焊点、偏暖环缝及阀座红色标志。",
+  "files": ["starship-tt16"],
+  "groups": {
+    "paintedSteel": ["tt16-lift","test-blue","test-black"],
+    "iron": ["tt16-dull","tt16-lip"],
+    "brushed": ["tt16-shackle","titanium","steel","tt16-rope","skirt-pickle","tt16-load","tt16-flash","tt14-hem"],
+    "milled": ["rim"],
+    "temper": ["engine-alloy"],
+    "weld": ["test-weld","tt16-spot","test-tack","tt14-witness","skirt-heat","skirt-spot"],
+    "stainless": ["test-alloy","tt14-inner","test-rolled","skirt-stamp","test-grey","tt14-cold","tt14-bright","tt14-finish"],
+    "anodised": ["skirt-latch"],
+    "well": ["tt16-enclosed"],
+    "bronze": ["copper"],
+    "sign": ["tt16-marker"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "skirt-stamp": {"pitch":1.527,"bump":0.594,"rough":0.329},
+    "skirt-pickle": {"rough":0.39,"pitch":0.493},
+    "skirt-spot": {"rough":0.432,"bump":0.831,"pitch":0.131},
+    "skirt-heat": {"rough":0.465,"bump":0.722},
+    "tt16-lift": {"rough":0.439,"metal":0.63,"coat":0.072},
+    "tt16-dull": {"rough":0.49,"metal":0.649},
+    "tt16-rope": {"rough":0.422,"metal":0.674,"pitch":0.097,"bump":0.904},
+    "tt16-shackle": {"rough":0.297,"metal":0.836,"pitch":0.184},
+    "tt16-spot": {"rough":0.415,"bump":0.934,"pitch":0.13},
+    "tt16-flash": {"rough":0.436,"metal":0.739,"pitch":0.27},
+    "tt16-load": {"rough":0.291,"metal":0.827},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "test-alloy": {"pitch":1.527,"bump":0.664}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "study": "NC31 锥顶试验帽保留深灰喷涂与偏褐焊带，吊耳内缘的磨痕弱于液压杆的镜面反射。隐藏支架后保留锥面和长圆孔的明暗过渡。",
+  "files": ["starship-nc31"],
+  "groups": {
+    "stainless": ["tt14-cold","tt14-bright","tt14-finish","tt14-inner"],
+    "well": ["nc31-inside"],
+    "brushed": ["tt14-hem","titanium","steel","nc-cable","nc31-grey","tt14-abraded"],
+    "weld": ["nc31-weld","nc-tack","nc31-ring","tt14-witness"],
+    "iron": ["nc31-eye","nc31-lip","nc-worn"],
+    "powder": ["nc-zinc"],
+    "anodised": ["nc31-graphite","nc-edge"],
+    "milled": ["rim","nc-piston"],
+    "temper": ["engine-alloy"],
+    "paintedSteel": ["nc31-doubler","nc-beam","nc-white"],
+    "rubber": ["nc-strap"]
+  },
+  "tune": {
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "tt14-abraded": {"rough":0.451,"metal":0.703,"pitch":0.242},
+    "nc-cable": {"metal":0.729,"rough":0.423,"pitch":0.097,"bump":0.846},
+    "nc-zinc": {"rough":0.456,"metal":0.442,"coat":0.094,"pitch":0.193},
+    "nc-tack": {"rough":0.415,"bump":0.879,"pitch":0.173},
+    "nc-beam": {"rough":0.472,"metal":0.542,"coat":0.079},
+    "nc-strap": {"rough":0.524,"metal":0.271,"pitch":0.142},
+    "nc-piston": {"rough":0.187,"metal":0.93,"pitch":0.263,"bump":0.368},
+    "nc-worn": {"rough":0.549,"metal":0.621,"pitch":0.202},
+    "nc-edge": {"rough":0.369,"metal":0.679,"coat":0.117},
+    "nc31-eye": {"rough":0.481,"metal":0.605,"pitch":0.187},
+    "nc31-lip": {"rough":0.432,"metal":0.667},
+    "nc31-ring": {"rough":0.537,"bump":0.831,"metal":0.63,"pitch":0.294},
+    "nc31-doubler": {"rough":0.493,"metal":0.455,"coat":0.051},
+    "nc31-graphite": {"rough":0.533,"metal":0.45,"coat":0.033},
+    "nc31-weld": {"rough":0.47,"bump":0.831},
+    "nc31-grey": {"rough":0.429,"metal":0.726}
+  }
+}

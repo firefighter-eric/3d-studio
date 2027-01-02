@@ -1,0 +1,33 @@
+{
+  "study": "姬路城按白灰壁、烟熏银灰瓦和深色烧杉分层。压低山墙的油亮感，让瓦当、鯱和花岗岩砌台在侧光下各自留出轮廓。",
+  "groups": {
+    "stone": ["bed","granodiorite3","granodiorite6","granodiorite11","granodiorite2","granodiorite4","granodiorite7","granodiorite10","granodiorite9","granodiorite8","granodiorite0","granodiorite1","granodiorite12","granodiorite5"],
+    "earth": ["bark","bizen","jari"],
+    "wood": ["cedar","sasa","yaki"],
+    "leaf": ["understory","foliage1","foliage2","foliage3","foliage4","needle0","needle2","needle4","needle1","needle3"],
+    "lawn": ["turf"],
+    "plaster": ["rice","shiro","shikkui","purlin","sumi","sill","mortar"],
+    "well": ["void"],
+    "iron": ["iron","kuro"],
+    "slate": ["ibushi","kawara","tomo","mune","blade","maru"],
+    "granite": ["granite"],
+    "gilt": ["kin"],
+    "brushed": ["flashing"],
+    "zinc": ["zinc"]
+  },
+  "tune": {
+    "ibushi": {"rough":0.334,"metal":0.126,"coat":0.163,"clear":0.263,"pitch":0.61,"gain":[0.862,0.935,1.033]},
+    "blade": {"rough":0.315,"metal":0.126,"coat":0.163,"clear":0.263,"pitch":0.61,"gain":[0.862,0.935,1.033]},
+    "rice": {"rough":0.781,"gain":[0.993,0.989,0.979]},
+    "shiro": {"rough":0.781,"gain":[0.993,0.989,0.979]},
+    "shikkui": {"rough":0.781,"gain":[0.993,0.989,0.979]},
+    "purlin": {"rough":0.781,"gain":[0.993,0.989,0.979]},
+    "sumi": {"rough":0.781,"gain":[0.993,0.989,0.979]},
+    "sill": {"rough":0.781,"gain":[0.993,0.989,0.979]},
+    "kawara": {"rough":0.389,"metal":0.126,"coat":0.163,"clear":0.263,"pitch":0.61,"gain":[0.862,0.935,1.033]},
+    "tomo": {"rough":0.389,"metal":0.126,"coat":0.163,"clear":0.263,"pitch":0.61,"gain":[0.862,0.935,1.033]},
+    "mune": {"rough":0.389,"metal":0.126,"coat":0.163,"clear":0.263,"pitch":0.61,"gain":[0.862,0.935,1.033]},
+    "maru": {"rough":0.389,"metal":0.126,"coat":0.163,"clear":0.263,"pitch":0.61,"gain":[0.862,0.935,1.033]},
+    "mortar": {"rough":0.781,"gain":[0.993,0.989,0.979]}
+  }
+}

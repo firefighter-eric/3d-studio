@@ -1,0 +1,36 @@
+{
+  "study": "区分车辆装配大楼的波纹折板、风化金属和脚下沥青，保留国旗、NASA 图案和透光带的色分区。",
+  "groups": {
+    "sign": ["canvas","ink","blue","swoosh","hazard","orbit","linen","lane","stripes","union","roundel"],
+    "paintedSteel": ["rail","mid-metal","outer-rib","steelwork","fold0","fold1","fold2","fold3","fold4","white-al","air"],
+    "well": ["smoke","shadow-pan","inside"],
+    "brushed": ["lightsteel","track","rollers","steel"],
+    "zinc": ["weathered","lead","joint"],
+    "iron": ["darkmetal"],
+    "concrete": ["precast"],
+    "lowE": ["vision"],
+    "anodised": ["anodised"],
+    "rubber": ["gasket"],
+    "emitter": ["low-voltage","beacon"],
+    "ceramicFrit": ["translucent0","translucent1","translucent2","translucent3","translucent4"],
+    "pavement": ["blacktop","bitumen0","bitumen4","bitumen2","bitumen1","bitumen3","tarmac"]
+  },
+  "tune": {
+    "rail": {"rough":0.467,"metal":0.236},
+    "mid-metal": {"rough":0.467,"metal":0.236},
+    "outer-rib": {"rough":0.467,"metal":0.236},
+    "steelwork": {"rough":0.467,"metal":0.236},
+    "fold0": {"rough":0.467,"metal":0.236},
+    "fold1": {"rough":0.467,"metal":0.236},
+    "fold2": {"rough":0.467,"metal":0.236},
+    "fold3": {"rough":0.467,"metal":0.236},
+    "fold4": {"rough":0.467,"metal":0.236},
+    "white-al": {"rough":0.467,"metal":0.236},
+    "air": {"rough":0.467,"metal":0.236},
+    "translucent0": {"rough":0.436,"coat":0.184},
+    "translucent1": {"rough":0.436,"coat":0.184},
+    "translucent2": {"rough":0.436,"coat":0.184},
+    "translucent3": {"rough":0.436,"coat":0.184},
+    "translucent4": {"rough":0.436,"coat":0.184}
+  }
+}

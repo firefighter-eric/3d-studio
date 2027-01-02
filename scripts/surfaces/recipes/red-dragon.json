@@ -1,0 +1,40 @@
+{
+  "study": "红龙按火星着陆构想保留暖白壳体、舷窗镀膜和着陆足端的色差。背壳、烧蚀边与深色热盾采用不同颗粒，避免压平原有热色顶点。 舱门图案按哑光印字处理，压低斜射高光。",
+  "files": ["red-dragon"],
+  "groups": {
+    "tile": ["ablative","ceramic-black","baked-ceramic","reentry-carbon"],
+    "brushed": ["titanium","latch-alloy","steel"],
+    "temper": ["tungsten","ruddy-edge","engine-alloy","charred-rim"],
+    "sign": ["navy","red","martian-ink"],
+    "enamel": ["ceramic-white","enamel","ivory"],
+    "weld": ["warm-seam"],
+    "rubber": ["seal","cowl-lip"],
+    "optic": ["dark-window"],
+    "composite": ["carbon","carbon-satin"],
+    "well": ["shadow"],
+    "lowE": ["gold-glass"]
+  },
+  "tune": {
+    "gold-glass": {"gain":[1.134,1.027,0.87],"metal":0.562,"rough":0.124,"pitch":0.42,"bump":0.225},
+    "ceramic-white": {"pitch":0.376,"bump":0.626,"rough":0.333,"coat":0.228,"gain":[1.037,1.024,1.008]},
+    "ivory": {"pitch":0.376,"bump":0.626,"rough":0.403,"metal":0.086,"coat":0.112},
+    "charred-rim": {"pitch":0.212,"bump":0.719,"metal":0.343,"rough":0.526},
+    "baked-ceramic": {"pitch":0.127,"bump":0.891,"rough":0.476,"metal":0.072,"gain":[1,1,1]},
+    "cowl-lip": {"rough":0.491,"metal":0.214},
+    "reentry-carbon": {"pitch":0.127,"bump":0.941,"metal":0.071,"rough":0.721,"gain":[1,1,1]},
+    "ruddy-edge": {"pitch":0.212,"bump":0.719,"rough":0.481,"metal":0.352},
+    "dark-window": {"rough":0.113,"metal":0.391},
+    "warm-seam": {"pitch":0.104,"bump":0.584,"rough":0.465,"metal":0.326},
+    "ablative": {"pitch":0.127,"bump":0.891,"rough":0.668},
+    "martian-ink": {"metal":0.002,"rough":0.849,"coat":0,"gain":[1.032,1.019,1.041]},
+    "titanium": {"pitch":0.216,"bump":0.638},
+    "latch-alloy": {"pitch":0.216,"bump":0.638},
+    "steel": {"pitch":0.216,"bump":0.638},
+    "tungsten": {"pitch":0.212,"bump":0.719},
+    "enamel": {"pitch":0.376,"bump":0.626},
+    "carbon": {"pitch":0.081,"bump":0.627},
+    "carbon-satin": {"pitch":0.081,"bump":0.627},
+    "engine-alloy": {"pitch":0.212,"bump":0.719},
+    "ceramic-black": {"pitch":0.127,"bump":0.891}
+  }
+}

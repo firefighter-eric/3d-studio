@@ -1,0 +1,25 @@
+{
+  "study": "猎鹰 9 v1.0 按初代龙飞船和箭体分别调光。突出舱壁防热层的细颗粒、降落伞舱盖、推进器暗部及发动机舱内侧金属包覆。",
+  "files": ["falcon-9-v1-0"],
+  "groups": {
+    "rubber": ["seal","gasket"],
+    "enamel": ["enamel","ivory","parachute-door","ceramic-white"],
+    "tile": ["tps-tiles","oxide-brown"],
+    "brushed": ["steel","titanium","brushed-aluminium"],
+    "bronze": ["brass","spun-bronze","copper"],
+    "weld": ["seam"],
+    "temper": ["draco","bell-steel","engine-alloy","bell-alloy","niobium"],
+    "well": ["shadow"],
+    "composite": ["carbon","carbon-satin"],
+    "sign": ["navy","early-blue","falcon-red","red","blizzard"],
+    "foil": ["insulation"],
+    "milled": ["tarnished-silver","rim"]
+  },
+  "tune": {
+    "tps-tiles": {"rough":0.572,"bump":0.802,"gain":[1.017,1.013,0.992]},
+    "draco": {"rough":0.433},
+    "insulation": {"rough":0.473,"metal":0.559,"bump":0.619},
+    "enamel": {"pitch":0.493,"bump":0.481},
+    "ivory": {"rough":0.384,"bump":0.391}
+  }
+}

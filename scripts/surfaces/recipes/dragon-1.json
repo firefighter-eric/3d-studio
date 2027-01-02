@@ -1,0 +1,40 @@
+{
+  "study": "第一代货运龙分开柔软热控织物、米白陶瓷和停靠环的金银隔热箔。两翼按单元保留蓝靛层次和汇流片反光。",
+  "files": ["dragon-1"],
+  "groups": {
+    "foil": ["foil-silver","foil-gold"],
+    "brushed": ["latch-alloy","steel","titanium","brushed-aluminium"],
+    "bronze": ["copper","brass","pv-tab","pv-terminal"],
+    "rubber": ["seal","rust-seal"],
+    "optic": ["optical-port"],
+    "composite": ["carbon"],
+    "thermal": ["insulation-tape","capsule-silk"],
+    "well": ["shadow"],
+    "temper": ["engine-alloy","charred-rim"],
+    "enamel": ["capsule-ceramic"],
+    "powder": ["pv-film"],
+    "anodised": ["d1-back"],
+    "pvGlass": ["pv-indigo","pv-azure","pv-night","pv-silicon"]
+  },
+  "tune": {
+    "optical-port": {"metal":0.431,"rough":0.124,"gain":[0.76,0.958,1.142]},
+    "charred-rim": {"pitch":0.212,"bump":0.719,"metal":0.343,"rough":0.526},
+    "rust-seal": {"gain":[1.119,0.949,0.862],"rough":0.488,"metal":0.116},
+    "insulation-tape": {"pitch":0.147,"bump":0.581,"rough":0.493},
+    "foil-gold": {"pitch":0.184,"bump":1.07,"gain":[1.121,1.011,0.883],"rough":0.303},
+    "foil-silver": {"pitch":0.184,"bump":0.884,"rough":0.351,"gain":[1.05,1.051,1]},
+    "capsule-silk": {"pitch":0.147,"bump":0.709,"rough":0.548},
+    "capsule-ceramic": {"pitch":0.376,"bump":0.626,"rough":0.466,"coat":0.088},
+    "pv-film": {"rough":0.396,"metal":0.52},
+    "pv-indigo": {"pitch":0.323,"bump":0.281,"rough":0.291},
+    "pv-night": {"pitch":0.323,"bump":0.281,"rough":0.249},
+    "latch-alloy": {"pitch":0.216,"bump":0.638},
+    "steel": {"pitch":0.216,"bump":0.638},
+    "titanium": {"pitch":0.216,"bump":0.638},
+    "brushed-aluminium": {"pitch":0.216,"bump":0.638},
+    "carbon": {"pitch":0.081,"bump":0.627},
+    "engine-alloy": {"pitch":0.212,"bump":0.719},
+    "pv-azure": {"pitch":0.323,"bump":0.281},
+    "pv-silicon": {"pitch":0.323,"bump":0.281}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "study": "保留轨道划线与看台渐变。灰白钢带和连接板做半哑光涂层，屋面双层膜区分透光和漫反射，跑道与草皮采用细颗粒和草纤维。",
+  "groups": {
+    "polymer": ["cranberry","poppy","chilli","white","cloud","silk","rose","maroon","cream","coral","navy","porcelain"],
+    "anodised": ["rail","obsidian","niche"],
+    "paintedSteel": ["body","mesh","beam","graphite","bar","panel","edge","back","cap","internal","torsion","outer","pearl","shutter","bridge","joint","gusset"],
+    "floatGlass": ["back-screen","glass","ruby","etfe","wing","box-pane"],
+    "lowE": ["suite"],
+    "emitter": ["warm","flood"],
+    "concrete": ["oyster","stairs","steps","ash","street"],
+    "rubber": ["seal","gasket","rubber","border","blue","track"],
+    "chrome": ["chrome"],
+    "iron": ["iron"],
+    "screen": ["board"],
+    "lacquer": ["signal","lacquer","terra"],
+    "bronze": ["brass-trim"],
+    "linen": ["ptfe","membrane"],
+    "ceramicFrit": ["ceramic"],
+    "pavement": ["asphalt","terrace"],
+    "sign": ["line","mark"],
+    "earth": ["sand"],
+    "limestone": ["limestone"],
+    "lawn": ["mow","field","runner"],
+    "weld": ["weld"]
+  },
+  "smooth": ["rail","mesh","cranberry","poppy","chilli","white"],
+  "tune": {
+    "etfe": {"metal":0.112,"rough":0.216,"coat":0.288,"pitch":4.4},
+    "ptfe": {"rough":0.467,"pitch":0.72,"pattern":"satin","bump":0.51},
+    "track": {"pitch":1.24,"gain":[1.02,0.937,0.927]},
+    "field": {"pitch":6.81},
+    "mow": {"pitch":6.81},
+    "runner": {"pitch":6.81},
+    "body": {"rough":0.31,"metal":0.37,"coat":0.279,"pitch":1.26}
+  }
+}

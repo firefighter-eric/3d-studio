@@ -1,0 +1,38 @@
+{
+  "study": "二号发射台沿用外墙的顶点色和浇筑痕。剖面内区分焦黑沉积、褐色热变层、磨损钢衬和水冷喷嘴，避免整条导流槽变成同一亮度。",
+  "files": ["starbase-pad-2"],
+  "groups": {
+    "tile": ["p2-char"],
+    "weld": ["p2-scuff"],
+    "paintedSteel": ["p2-guard","p2-vent"],
+    "iron": ["p2-brown","p2-steel","sb-shoe","p2-dowel"],
+    "temper": ["p2-burn"],
+    "brushed": ["p2-spray"],
+    "rubber": ["p2-seal","p2-joint","sb-black"],
+    "concrete": ["p2-salt","p2-grey","p2-cast","p2-weather","p2-patch","p2-putty"],
+    "anodised": ["sb-shadow"],
+    "lowE": ["sb-glass"],
+    "earth": ["p2-sand"]
+  },
+  "tune": {
+    "sb-shoe": {"rough":0.457,"metal":0.646,"pitch":0.347},
+    "sb-shadow": {"rough":0.569,"metal":0.462,"coat":0.042},
+    "sb-black": {"rough":0.603,"metal":0.12,"bump":0.697,"pitch":0.147},
+    "sb-glass": {"rough":0.153,"metal":0.397,"coat":0.574,"clear":0.101,"pitch":0.788,"bump":0.38},
+    "p2-weather": {"gain":[1,1,1],"rough":0.824,"pitch":1.67,"bump":0.816},
+    "p2-cast": {"rough":0.868,"pitch":2.86,"bump":1.173},
+    "p2-salt": {"rough":0.799,"pitch":0.521},
+    "p2-grey": {"rough":0.88,"pitch":2.079},
+    "p2-patch": {"rough":0.754,"pitch":0.871,"bump":0.859},
+    "p2-putty": {"rough":0.831,"pitch":0.364},
+    "p2-joint": {"rough":0.851,"bump":0.397},
+    "p2-char": {"metal":0.105,"rough":0.811,"pitch":0.383,"bump":0.889},
+    "p2-scuff": {"rough":0.616,"metal":0.342,"pitch":0.425,"bump":0.641},
+    "p2-brown": {"rough":0.605,"metal":0.459,"pitch":0.464},
+    "p2-dowel": {"rough":0.679,"metal":0.384,"pitch":0.163},
+    "p2-steel": {"rough":0.485,"metal":0.648,"pitch":0.609},
+    "p2-burn": {"rough":0.625,"metal":0.552,"bump":0.662,"pitch":0.751},
+    "p2-spray": {"rough":0.312,"metal":0.774,"pitch":0.152,"bump":0.528},
+    "p2-sand": {"rough":0.858,"pitch":0.681}
+  }
+}

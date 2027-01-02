@@ -1,0 +1,36 @@
+{
+  "study": "SN7 试验罐的霜层分为积霜、粉霜和正在露出的钢面。蓝色拉带织边与金属扣分开调光，裸罐仍能看到环焊和加强筋。 霜层按沉积疏密调整冷暖、颗粒与粗糙度。",
+  "files": ["starship-sn7"],
+  "groups": {
+    "stainless": ["test-alloy","test-grey","test-rolled","sn7-steel","dark-stock"],
+    "temper": ["bell-alloy","engine-alloy"],
+    "brushed": ["titanium","stand-edge","steel"],
+    "weld": ["test-weld","test-tack","test-shade"],
+    "paintedSteel": ["test-blue","test-orange","test-black"],
+    "sign": ["navy"],
+    "rubber": ["seal"],
+    "frost": ["packed-ice","soft-ice","cryo-lip","frosted-steel"],
+    "linen": ["webbing","web-edge","web-back"],
+    "milled": ["rim"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "stand-edge": {"rough":0.413},
+    "bell-alloy": {"rough":0.362},
+    "engine-alloy": {"rough":0.43},
+    "sn7-steel": {"pitch":1.527,"bump":0.719,"rough":0.247},
+    "packed-ice": {"rough":0.734,"metal":0.017,"bump":1.237,"pitch":4.893,"coat":0.043,"gain":[0.984,1.027,1.055],"radius":4.53},
+    "soft-ice": {"rough":0.887,"metal":0,"coat":0.015,"bump":1.039,"pitch":3.531,"gain":[1.051,1.073,1.088],"radius":4.53},
+    "cryo-lip": {"rough":0.607,"metal":0.17,"pitch":1.781,"bump":0.793,"gain":[0.917,0.967,1.039]},
+    "frosted-steel": {"rough":0.493,"metal":0.565,"coat":0.11,"pitch":1.781,"bump":0.793,"gain":[0.917,0.967,1.039],"radius":4.53},
+    "dark-stock": {"pitch":1.527,"bump":0.664,"rough":0.288},
+    "web-edge": {"pitch":0.078,"rough":0.593},
+    "webbing": {"pitch":0.124,"rough":0.657},
+    "test-alloy": {"pitch":1.527,"bump":0.664},
+    "test-weld": {"rough":0.415,"bump":0.831}
+  }
+}

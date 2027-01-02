@@ -1,0 +1,34 @@
+{
+  "study": "B2.1 试验罐点焊行列在反光中可辨，环形平台底漆与立柱分色。油缸杆、软管、吊绳及锥底加强件按各自表面状态调整。",
+  "files": ["super-heavy-b2-1"],
+  "groups": {
+    "stainless": ["test-alloy","test-grey","test-rolled"],
+    "weld": ["test-shade","test-tack","test-weld","b21-stripe"],
+    "paintedSteel": ["b21-strut","test-blue","b21-enamel","b21-primer","b21-ochre"],
+    "brushed": ["titanium","steel"],
+    "composite": ["carbon"],
+    "rubber": ["b21-hose"],
+    "sign": ["b21-decal"],
+    "temper": ["engine-alloy"],
+    "iron": ["b21-deck","b21-rust"],
+    "milled": ["b21-fluid"],
+    "linen": ["b21-lanyard"]
+  },
+  "tune": {
+    "test-rolled": {"pitch":1.527,"bump":0.664,"rough":0.243},
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "engine-alloy": {"rough":0.43},
+    "b21-fluid": {"rough":0.208,"metal":0.841,"bump":0.369},
+    "b21-hose": {"rough":0.567,"metal":0.072,"pitch":0.089},
+    "b21-lanyard": {"pitch":0.09,"rough":0.615},
+    "b21-rust": {"rough":0.614,"metal":0.321,"bump":1.043,"pitch":0.186},
+    "b21-deck": {"rough":0.463,"metal":0.581},
+    "b21-enamel": {"rough":0.355,"coat":0.208},
+    "b21-primer": {"rough":0.479,"metal":0.395,"coat":0.074},
+    "test-alloy": {"pitch":1.527,"bump":0.622,"rough":0.289},
+    "test-weld": {"rough":0.415,"bump":0.831},
+    "b21-stripe": {"rough":0.415,"bump":0.831}
+  }
+}

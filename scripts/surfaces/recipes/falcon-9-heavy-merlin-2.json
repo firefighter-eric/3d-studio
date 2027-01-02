@@ -1,0 +1,42 @@
+{
+  "study": "Merlin 2 重型概念保留三芯亮银与深色级间段的对比，连接座与侧芯斜撑比外壳更亮，喷口内衬保留受热色。 鹰徽采用沿圆柱连续着色的油墨，字标与级间段复材独立。",
+  "files": ["falcon-9-heavy-merlin-2"],
+  "cylindricalPrints": ["small-falcon-nine","vertical-2010-type"],
+  "groups": {
+    "anodised": ["aluminium-clad"],
+    "weld": ["seam"],
+    "rubber": ["seal"],
+    "brushed": ["satin-silver","titanium","steel","alloy-wrap"],
+    "milled": ["rim"],
+    "enamel": ["ivory","enamel","pearl-skin","pearl-seam"],
+    "linen": ["aft-felt"],
+    "bronze": ["brass","brazed-rim","copper"],
+    "sign": ["red","navy","ink-blue","early-blue","falcon-red","carbon-ink"],
+    "temper": ["smoke-metal","engine-alloy","bell-alloy","liner-graphite","liner-sand","heat"],
+    "well": ["shadow"],
+    "composite": ["carbon-satin","carbon"],
+    "thermal": ["cloth-joint"]
+  },
+  "tune": {
+    "pearl-skin": {"rough":0.313,"metal":0.243,"coat":0.273,"pitch":0.863,"bump":0.586},
+    "pearl-seam": {"rough":0.371,"metal":0.366,"coat":0.195,"bump":0.662},
+    "smoke-metal": {"bump":0.838,"rough":0.373,"metal":0.613},
+    "liner-sand": {"bump":0.716,"metal":0.651,"rough":0.437},
+    "liner-graphite": {"bump":0.838,"metal":0.606,"rough":0.488,"gain":[0.909,0.925,0.952]},
+    "brazed-rim": {"rough":0.339,"metal":0.796,"pitch":0.188,"bump":0.581},
+    "aft-felt": {"rough":0.86,"pitch":0.209},
+    "ink-blue": {"rough":0.49,"metal":0.082,"coat":0.067},
+    "cloth-joint": {"rough":0.491,"metal":0.188,"pitch":0.158,"bump":0.602},
+    "aluminium-clad": {"rough":0.384,"metal":0.576,"pitch":0.693,"bump":0.736},
+    "satin-silver": {"rough":0.304,"metal":0.674,"pitch":1.02,"bump":0.587},
+    "steel": {"rough":0.236,"pitch":0.438,"bump":0.641},
+    "engine-alloy": {"bump":0.838},
+    "bell-alloy": {"bump":0.838},
+    "heat": {"bump":0.838},
+    "carbon-satin": {"pitch":0.16,"bump":0.653},
+    "carbon": {"pitch":0.16,"bump":0.653},
+    "falcon-red": {"rough":0.581,"metal":0.019,"coat":0.038,"gain":[1.072,1.014,1.016]},
+    "carbon-ink": {"metal":0.011,"rough":0.59,"coat":0.037,"gain":[0.858,0.884,0.899]},
+    "early-blue": {"rough":0.547,"metal":0.079,"coat":0.05}
+  }
+}

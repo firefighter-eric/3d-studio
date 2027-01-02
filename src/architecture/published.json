@@ -8,9 +8,9 @@
     "triangles": 5351648,
     "instances": 1354,
     "meshes": 30,
-    "bytes": 5230068,
-    "sha256": "f7ecb188f966ae4c6e6814f77cd49be9f4251ff5750dae029fc453378fd95f03",
-    "previewSHA256": "7fba005f8cf80218e4054718a2168767a06aa2c05e4c09b93fbaa1ec5f4171f2"
+    "bytes": 9411376,
+    "sha256": "ea00db0bd5b37dd507e0c324c26aa2250c0a1c4252cc83c33b6089d6605a5948",
+    "previewSHA256": "7d678348b97fa0232cd6ea99cd1a2953f961ac5ea8ac32d95572c2cca1efe257"
   },
   "nvidia-endeavor": {
     "size": [
@@ -21,9 +21,9 @@
     "triangles": 851191,
     "instances": 655,
     "meshes": 14,
-    "bytes": 3636540,
-    "sha256": "00f3c430107db90579652341bc9e10aa888f9d2cb05bf7871309488130256a39",
-    "previewSHA256": "4ac038dac7c0c6c6e4963b81688970dc4fe0478383f3ebb6a3461ce40093640a"
+    "bytes": 10474180,
+    "sha256": "789e76e80ca4a4b5f50add58b0e403ee20d86dc62a5f12619b3c878dda0f0d42",
+    "previewSHA256": "be5a32ce0948eed6c14990efa274dc48fb3665c2aa07381ebc90717232bf39d8"
   },
   "giga-texas": {
     "size": [
@@ -34,9 +34,9 @@
     "triangles": 3480720,
     "instances": 2097,
     "meshes": 29,
-    "bytes": 4686848,
-    "sha256": "3c8d64d3c3dc48e97a694538b2ce65f3edf860c917149757616a4835b8cee387",
-    "previewSHA256": "c5e29932e28f3fbbefb1b1f6ca80391f7b7e49d9aa03407a83acc9601b912bdd"
+    "bytes": 13265860,
+    "sha256": "70167c20ac5e33ce2383a65186d9580d8eef95f7a923ca59c080cea5f168b78c",
+    "previewSHA256": "610554c8e0d3d1f6f5fe73ec2f6d07dfe17a4c887916c7dda1b936f898643f6d"
   },
   "nasa-vab": {
     "size": [
@@ -47,9 +47,9 @@
     "triangles": 341292,
     "instances": 61,
     "meshes": 23,
-    "bytes": 2753384,
-    "sha256": "a27cdbf1aab68a98d42dffdbadbef3c88271aa6171c848ec87dcffda5afbf5b8",
-    "previewSHA256": "2941d05bdcdbb168bfc31842d4672d143de3fd04622a7b9594b9df7cd586a7ca"
+    "bytes": 6999860,
+    "sha256": "bcb207990c0f9da808ca32852ba962d6a52ecce9e3298905e54c45d1280f8c4f",
+    "previewSHA256": "cd0bb59dc1c027f3495d9c427f7baa94b45c0f875def1d347663cd060bf95be9"
   },
   "shanghai-tower": {
     "size": [
@@ -60,9 +60,9 @@
     "triangles": 2373552,
     "instances": 349,
     "meshes": 78,
-    "bytes": 11199580,
-    "sha256": "ff8d6dbc402b251988b05d3c60607e4b3bf5bab54273b6c367acb3276025e9e1",
-    "previewSHA256": "9c3d2efa312f38ca38bb46a64af48770cb39f671fc15b4e329e3c984a7e1e2eb"
+    "bytes": 24867112,
+    "sha256": "bff6f5857f228d054d2a1591ae01c784203cde33414b473e65dc5ffc5e67d3ea",
+    "previewSHA256": "0bfb2a549f09289bd2653f91bdf738815ffba7a6712d7a12dfec5a4582743180"
   },
   "oriental-pearl": {
     "size": [
@@ -73,9 +73,9 @@
     "triangles": 1640358,
     "instances": 78,
     "meshes": 70,
-    "bytes": 7206616,
-    "sha256": "41f714f23665aef2de7648bc5482da39c4b156597ef48fdbaefb80972877301b",
-    "previewSHA256": "a24f3a26152b42308af2ac5891d9cd2e6f768f5cbc0bcd1869e4f08b9815424a"
+    "bytes": 18657212,
+    "sha256": "75cb68736a17a0a80b27b7c37942ee05f347dd6ad63684cf92b21928da633a6e",
+    "previewSHA256": "845c927270958237fb086ebd9d39c0554cdea544ed4ce5007d3e3dd8dad1f492"
   },
   "ping-an-finance-centre": {
     "size": [
@@ -86,9 +86,9 @@
     "triangles": 1959200,
     "instances": 134,
     "meshes": 45,
-    "bytes": 2823728,
-    "sha256": "6bd225ea2409915b9f862bf8ee9992dbe0a972ce0503efc19da962b90069c31c",
-    "previewSHA256": "f52d3de19af0a44e88c46d3aa28da13de53b089ce1b44bf0f5e29dddacd02fab"
+    "bytes": 14036356,
+    "sha256": "fd07acbe6dc9c90ac8f1d7801d0a54e886f006bf491de636f16cd9798b638591",
+    "previewSHA256": "3787dfee4180323bc9b9f257941297ce7eae72ec41725de1e88a1859a40a5058"
   },
   "canton-tower": {
     "size": [
@@ -99,9 +99,9 @@
     "triangles": 3587632,
     "instances": 144,
     "meshes": 88,
-    "bytes": 12510552,
-    "sha256": "6688a1b88f6a9caef8aecdc42ce3f37a01bf7a916e559e930b68574eca5beaa6",
-    "previewSHA256": "223bdca0e003fb7c6978c5564680e9b3c8973a6d316761196a8e2306dd601db4"
+    "bytes": 30481768,
+    "sha256": "9dafb6d99fbc158084b41dd7f6cfb36b1784d4c2e5a8d049fd41b3aac6f7acd7",
+    "previewSHA256": "6bb65f1ccb7d74be0fecd23047a7fa3f7095acfbc1709ae16f1e457f9deb4ea4"
   },
   "beijing-national-stadium": {
     "size": [
@@ -112,9 +112,9 @@
     "triangles": 10112149,
     "instances": 182,
     "meshes": 76,
-    "bytes": 15126252,
-    "sha256": "47db6d3f46478662dfc84adfc58386f671ef21860580c8213fe1445651851b84",
-    "previewSHA256": "d20ac9c3028e503debceb3ba78ebc0f6f366d4f32887e6cb61870b36dd33e996"
+    "bytes": 33090204,
+    "sha256": "ace4059ff8a88bfcb79554f9a2482d22c14cbdb471d1703bd863fc2cdcc15757",
+    "previewSHA256": "876179085e13e300b3efe2339bbf8b2f218ac6dc67fb5e0f21aefdff0f6f45d0"
   },
   "daxing-airport": {
     "size": [
@@ -125,9 +125,9 @@
     "triangles": 8117638,
     "instances": 828,
     "meshes": 111,
-    "bytes": 19525260,
-    "sha256": "6683b75e9e75d33fc1202964f9a513dd11c2923744fc3cb35327ffde598099d8",
-    "previewSHA256": "59bd52647ce1377a61928bca9cec55c0f62cd260d1b91519b0ee857f46d8224d"
+    "bytes": 40908404,
+    "sha256": "ff918a1d2dd541cfdca17901afdc46894989ec11ab7d84ffc57af931c3918739",
+    "previewSHA256": "c14f2b3cc7bec171f69ebea4def63ae288f2e654eef38dadd35a57a948bd9327"
   },
   "hall-of-supreme-harmony": {
     "size": [
@@ -138,9 +138,9 @@
     "triangles": 12823408,
     "instances": 6578,
     "meshes": 142,
-    "bytes": 12874304,
-    "sha256": "71154d78fd08e7e0980be12ddca10b038dc8ce936f96510dfe4c568ef8440f43",
-    "previewSHA256": "ae3198ce9370157828e4fcfd89128bebafa1013e7bca72f3ef39cec860003657"
+    "bytes": 29847672,
+    "sha256": "b3162a22890347ff7dc9a25dd9159dfc3630f39eb0250a1eefaf65bc114a35a8",
+    "previewSHA256": "e51a1b0357aaecd4301a0b2f2c7f71efb98bc24bc7e1d8919705f9db3395e2b8"
   },
   "hall-of-prayer": {
     "size": [
@@ -151,9 +151,9 @@
     "triangles": 16041110,
     "instances": 2497,
     "meshes": 118,
-    "bytes": 12411456,
-    "sha256": "6308f6016249b59380c4605a7b64c357184715e070113311f3f2e408f0559d18",
-    "previewSHA256": "057a09f90dcbf5ce0b4c5e52b63e92828e35ee5c7c8ee1b8205fca1d64bf0aaf"
+    "bytes": 29425468,
+    "sha256": "d5e5bfdc879af9ad03c284993bdfb4ec0c65ae24551e08cadeeeafd958c6757e",
+    "previewSHA256": "12175fadf28c60aa10d76578b97a254fe773ab108b110550d8be2d6aca348d66"
   },
   "burj-khalifa": {
     "size": [
@@ -164,9 +164,9 @@
     "triangles": 6205704,
     "instances": 1141,
     "meshes": 102,
-    "bytes": 5864880,
-    "sha256": "a3a509b13e4abb08c5c683b9c518ddc28da8c340f1271a13ee5c10a8b3f9673b",
-    "previewSHA256": "cb8d6c512b648e96961b408e042955de6a671c0ac9a0e2d8f704f59803859be5"
+    "bytes": 20185452,
+    "sha256": "a1cb8ad754a79e4c099ce02629e1c769a31841a31dac41ce81ba8ca34384284a",
+    "previewSHA256": "ebfc848080ebb10f0a76a8e0824d93c58a66aeb86289737ef0c3a61da4a7da22"
   },
   "eiffel-tower": {
     "size": [
@@ -177,9 +177,9 @@
     "triangles": 8536332,
     "instances": 336,
     "meshes": 163,
-    "bytes": 12241340,
-    "sha256": "2e28e7d1935c31a0ffe98d4499d16a40e1704e33b4015bf8378f40ccbe9952a1",
-    "previewSHA256": "7e2f50992b50a027f41952595acb6fe028a6c10455d9771414e5157a6c79780d"
+    "bytes": 31760244,
+    "sha256": "efbc1b62ff47e25ee221918166149bd99096baa037ada1ac9a5011c2cc88f2fc",
+    "previewSHA256": "732883cd82ba5d13074143f35da1c47233f2f5dad82b18cb537a878b0c6f548b"
   },
   "sydney-opera-house": {
     "size": [
@@ -190,9 +190,9 @@
     "triangles": 11520910,
     "instances": 1170,
     "meshes": 243,
-    "bytes": 22814404,
-    "sha256": "2a50b3530408c381247f42ec5d9f6541e57563277a8b582888dd103e243def16",
-    "previewSHA256": "62e64f46963bc858a30c1c9c93d868a85f970f8a657b8bb35fb826853ffb0814"
+    "bytes": 52345128,
+    "sha256": "b13c1e4162287ff9632e2cef66c9585015d64e67d563b08a54ec2bff5955d3fe",
+    "previewSHA256": "b258f0dcaf38464cf29aa8a795fd22c7321f286aed2d86e7d356614ae594a1bc"
   },
   "sagrada-familia": {
     "size": [
@@ -203,9 +203,9 @@
     "triangles": 11556413,
     "instances": 1110,
     "meshes": 267,
-    "bytes": 29043684,
-    "sha256": "c25800ef4c4f4d405e01ebae35c1171bcd84ac7444e09a2fe614bf5be2a0f7af",
-    "previewSHA256": "a18da7c726cb66496576ba08ebcfd3faf0ba2539931985a744d7e41caaad7ca0"
+    "bytes": 47949816,
+    "sha256": "0729a12d6823a4227009c1a7a2781c620eddfee98bf6be09e4316ff9c6548e81",
+    "previewSHA256": "a3abb447306055a1689efdd6710ce0919c6e9f9d665e415f508a87f5ad316b85"
   },
   "tokyo-skytree": {
     "size": [
@@ -216,9 +216,9 @@
     "triangles": 10641150,
     "instances": 3218,
     "meshes": 166,
-    "bytes": 12644004,
-    "sha256": "fc5e670ec1df2da1b5fa451b28c20b3a5f647c3474b9447dc559d12869451e12",
-    "previewSHA256": "6854abe61ecf1196b5f623eaa5b7af17c3182b4311ed51185399eff9b68c28ea"
+    "bytes": 30373652,
+    "sha256": "2ae7caaee0066072481490c74550162473d42d2ed088806042816df288ef097e",
+    "previewSHA256": "df356c1d3b1dc3fb4a401682b1ab126e7242ff5e3eecb05362f76430f04cc20f"
   },
   "taipei-101": {
     "size": [
@@ -229,9 +229,9 @@
     "triangles": 8146038,
     "instances": 625,
     "meshes": 152,
-    "bytes": 12026104,
-    "sha256": "18cdc6ea32cdb82203822557ac477a8e101dfcdfb34c88f8d661c866f504d605",
-    "previewSHA256": "5a3f0fa3aa2753a6c0bb0fbbca2b2f41a6260f8f7a17b012712eb5a2b6922a28"
+    "bytes": 29681504,
+    "sha256": "a35988f0ec12cdbb723f86e76b993320c3cfc3b23c218530a15a0bc87f9ced57",
+    "previewSHA256": "be9f1448a715b7c2795cd1a182034b7a5eb6f1a9a60dce5c6fa339066ed1f3d2"
   },
   "louvre-pyramid": {
     "size": [
@@ -242,9 +242,9 @@
     "triangles": 7701513,
     "instances": 2006,
     "meshes": 131,
-    "bytes": 11807156,
-    "sha256": "7fb592cf13be7d1925dc2882f277034373b2242f198346d99ec02005a616fb07",
-    "previewSHA256": "4159f7ba44e6985170ab46d68f52bc550b562f10a4fbf7a0da075d4f3831ad13"
+    "bytes": 28983036,
+    "sha256": "b4374ae0a87de10305cfc251015f36cbc00d956980ba4a905edefb0ee2e520bc",
+    "previewSHA256": "1e03712ad5e806af5074c7d098de81fe762d27de30ec2d3293e2bbf5cb8d575c"
   },
   "sphere-las-vegas": {
     "size": [
@@ -255,9 +255,9 @@
     "triangles": 29200536,
     "instances": 3114,
     "meshes": 379,
-    "bytes": 29420460,
-    "sha256": "46bc4b1af835750a1238dd36121e283d8a65c41b19a4eb4b2c83c90c99ad8c53",
-    "previewSHA256": "a93cf61d8edc11332cbdbbea9b3f06bcbf03c82b16e58d6f2f4d17893ee6f8e3"
+    "bytes": 45741712,
+    "sha256": "168aca24c83bd32970a954d58932b8096f65d4b9d175edafb49fbcd4b31507ae",
+    "previewSHA256": "f17cf7e76ed829914a86b0afff7b1965254f2567abb284853ed30e2474dd5040"
   },
   "potala-palace": {
     "size": [
@@ -268,9 +268,9 @@
     "triangles": 7381424,
     "instances": 4675,
     "meshes": 258,
-    "bytes": 10184404,
-    "sha256": "738911894c6f7974eca8bd6d4e913997684a4e92ec24f9d036712996249bfa40",
-    "previewSHA256": "0650ac3ee4a6052a62ed29f6ab6dca0be06476cd0452620390f42c7756e10846"
+    "bytes": 20509944,
+    "sha256": "e194b1803d0658a8099fcf7cc97e47e0e61f8f22cb8ed6b59a7b955db23ddb4d",
+    "previewSHA256": "cf14f089521db0001227e6415f4a85019558246fca8a74733bbe2ac6b6b5f5d5"
   },
   "yellow-crane-tower": {
     "size": [
@@ -281,9 +281,9 @@
     "triangles": 7064914,
     "instances": 1630,
     "meshes": 48,
-    "bytes": 5338936,
-    "sha256": "48f02a45ef4a50c83833b4558c68f535a21c57b0e6830fa0df0f5948a2e48c4d",
-    "previewSHA256": "7fab65d854b96075eea659a462e0a074d036fb2c11b637ec865460d79d2aac3a"
+    "bytes": 13131372,
+    "sha256": "94ffe20b287d4bc6605a498d0e740c9f7f8b08929f29dde020dc8c966bc94e37",
+    "previewSHA256": "8fe283cf06c6c89026a3a08c755da109b055097852dbbbda92b0314ec9044a0f"
   },
   "yingxian-wooden-pagoda": {
     "size": [
@@ -294,9 +294,9 @@
     "triangles": 5312320,
     "instances": 1301,
     "meshes": 291,
-    "bytes": 8528120,
-    "sha256": "ba32f778bd61fa28e913fa9f114245deb17361f2488d5bd46c882663b838b138",
-    "previewSHA256": "9446fa782730adf32cfa87b04a8befccb42cbc04e069440c3bd59e380200dda8"
+    "bytes": 14749468,
+    "sha256": "c9b770ce9705317b1387b9fa35ee78becbce260af34fb388d2e469b7ebec4daf",
+    "previewSHA256": "b557e603fafdc6aa0cd5fcddec54a4e716a7e83480cfe13481b9673f8f98ebef"
   },
   "cctv-headquarters": {
     "size": [
@@ -307,9 +307,9 @@
     "triangles": 2998662,
     "instances": 160,
     "meshes": 57,
-    "bytes": 11221960,
-    "sha256": "cc1a81bfc75485ba940850d1ef4c9d312499068433b1fca75a08be568924fb24",
-    "previewSHA256": "84fa1267122257f0681574fff7e5d51ef0201da8326caedffac656dd539863b4"
+    "bytes": 28808720,
+    "sha256": "0fd3922380d80f4ab6e11cad8e48bd33e1218d610005125f7658a826a98271de",
+    "previewSHA256": "b8d3387858aa379cb5b77f9fe069f989843ad0f67342355ef49518e205251539"
   },
   "national-centre-performing-arts": {
     "size": [
@@ -320,9 +320,9 @@
     "triangles": 7395080,
     "instances": 347,
     "meshes": 48,
-    "bytes": 13924476,
-    "sha256": "b4915cc055ef35e5f87a7932edd87944ecdced693287ab785d06ff397d330289",
-    "previewSHA256": "eca6845c3670f9dc9538cc0fc9cb62f2c45a03410267551ca5d62b9a63091bdd"
+    "bytes": 30556456,
+    "sha256": "92924da4d3fe83361ff817b77fa74066d0741877e8223625e9386aa5833234a0",
+    "previewSHA256": "8b165835ced753db9152e26977e7f4caab12787fa4d50085242e588c8d5bc288"
   },
   "bank-of-china-tower": {
     "size": [
@@ -333,9 +333,9 @@
     "triangles": 4054208,
     "instances": 253,
     "meshes": 49,
-    "bytes": 9568872,
-    "sha256": "c1ee7d5ca926a06c860ac4d6baf202c00f5554fd9e0114d1e0e7ca5a2e1daef7",
-    "previewSHA256": "270110fa381a8f4f465ee8e4c7429f1277b47df490bf7bb1c13aa1f46fb8206c"
+    "bytes": 22094884,
+    "sha256": "5db5ed4ca81f26a2c38ddd55e16b5badfe93323f545688ab8357c710ad545bb6",
+    "previewSHA256": "59b2e851ca4fecafa34cf390ffa9e63e4d8cdf5e3f88cb23f5ed4cd550beac05"
   },
   "marina-bay-sands": {
     "size": [
@@ -346,9 +346,9 @@
     "triangles": 5027972,
     "instances": 792,
     "meshes": 67,
-    "bytes": 9536688,
-    "sha256": "2c355c14d010204a5494cea399b3734ef801391071656650789e1dfadebdf488",
-    "previewSHA256": "0af6ea6f8e1b4f71f121cf0d9eacc9e6848bf80c750fb410f3da55fc90d3f47f"
+    "bytes": 27029592,
+    "sha256": "e317a49a83b1f78e8b507645af5b5ca4ad151072f6a3e041476cea1090d78193",
+    "previewSHA256": "542374968c6ca390c22c032c63bc2bbcd1eac37811afd2631032e449aa1ba001"
   },
   "petronas-twin-towers": {
     "size": [
@@ -359,9 +359,9 @@
     "triangles": 8658568,
     "instances": 1539,
     "meshes": 52,
-    "bytes": 4715012,
-    "sha256": "32fecc475bb1763a9c240ee188a64b28ddc308e1617ef094012b730c2db64543",
-    "previewSHA256": "ee3ba2047d62dad1b9064977dfa4c2e49511a849d96c36d01f405859068f7f64"
+    "bytes": 16319704,
+    "sha256": "098c1e459f5d9734953b694e63665358126d9d1a4f98ac5fa0c0947ee348b381",
+    "previewSHA256": "74eae0784905f9668c72d7a0d087d89bcb68fcab79a4e7569052a18f464bebc3"
   },
   "burj-al-arab": {
     "size": [
@@ -372,9 +372,9 @@
     "triangles": 4054120,
     "instances": 774,
     "meshes": 172,
-    "bytes": 13952108,
-    "sha256": "075c711e9253c937ea20d24e7ebc1858a1b0ef60be32857c1bbba795a9c635f7",
-    "previewSHA256": "a3da40be4282473354672a0d43d8f62d5d689b0666fd508f12523765659f2a3f"
+    "bytes": 34193140,
+    "sha256": "32c31a12b29fe3304292afd2982fc8d75512ccce8c2c080c8b92cbae80318a04",
+    "previewSHA256": "2177d9ff47ce11a5af5da71787008ff1bcc3d68b0b0fd63ff786235d6512942f"
   },
   "taj-mahal": {
     "size": [
@@ -385,9 +385,9 @@
     "triangles": 6833401,
     "instances": 362,
     "meshes": 46,
-    "bytes": 13829868,
-    "sha256": "b4ccdef5782f82ed0f8cb240ed323bf7d77cbc2c27a534e504d226872c0f967a",
-    "previewSHA256": "79c59dcfc8ca34e8c020d1390da987ec600e1b9ea0dc03579d12304c7af6fbc3"
+    "bytes": 25164372,
+    "sha256": "9b00fcf49a86a9c197bd497c460f093bbcbd41e84dcf98d71706f0ff271a59be",
+    "previewSHA256": "3abb5ba83babd8fd33f8e3cd66344c54ba3e5cc68e8c11210d58178a072335ae"
   },
   "himeji-castle": {
     "size": [
@@ -398,9 +398,9 @@
     "triangles": 8864453,
     "instances": 328,
     "meshes": 195,
-    "bytes": 36268708,
-    "sha256": "f6fc1739a5215dd18a92b4f3695abd4245d6d475fa05dcd03f51dcf67d463694",
-    "previewSHA256": "5ac6416885aae5a781b9efc22709aea782728036692430b7af67679c9a0f9d11"
+    "bytes": 47845144,
+    "sha256": "7d63ed6a1dc22c3142c201e26f3bc1a3339e2f7fa049463a5b88384be95f8c8d",
+    "previewSHA256": "0b070b73c54c43817baca1aeda5fb5e7b17b8f5fe64b5780942305eca313aaa7"
   },
   "colosseum": {
     "size": [
@@ -411,9 +411,9 @@
     "triangles": 5297602,
     "instances": 539,
     "meshes": 57,
-    "bytes": 31256744,
-    "sha256": "8aa6664596d852e4354cfa7ea583649e5093e2b9d8fd2a045b697932149d3d5d",
-    "previewSHA256": "1c6793c871acdb1fc555788c56d7d2216e552cde71d3721803f1ddf0f243c8ac"
+    "bytes": 33910396,
+    "sha256": "c8e7adeea5f8d2cec5400b113dec9e5054cc56a93797c59f0e45926ee55cb404",
+    "previewSHA256": "50882fd2a59a8117363b6f13afbef6733a4f1c5d5e8aa68a19aef8cf4373b542"
   },
   "pantheon-rome": {
     "size": [
@@ -424,9 +424,9 @@
     "triangles": 9019188,
     "instances": 625,
     "meshes": 67,
-    "bytes": 21160220,
-    "sha256": "2464ad6235da91817ba5a8b7a9066d9e4eed19077caf2bb0c4f82ebd1e47e089",
-    "previewSHA256": "578851cd404a89074d6e85d652a7ac3350c077e47050e26dc0ff720d255e0536"
+    "bytes": 23780140,
+    "sha256": "34c073b820afd155ade5f3a15165f9d2d4ad353c943903136fd63214bbeec37b",
+    "previewSHA256": "93573c1e32bf0d5f1bd1878d42329f870e29b96fabab3820ce40b5eb216b2892"
   },
   "notre-dame-paris": {
     "size": [
@@ -437,9 +437,9 @@
     "triangles": 10727048,
     "instances": 2111,
     "meshes": 252,
-    "bytes": 22582180,
-    "sha256": "ab77f625592f0583e21683f21e25184b222bb01f62ed19057d62b5ce2f0a79c8",
-    "previewSHA256": "977eb308e17531ad43390938eeadad35fbd28a71433c7a7688ed7cbcc8fa382f"
+    "bytes": 30524356,
+    "sha256": "18c52c33586b2712e1ba92b37b70fb5ff14751361c64ea4e190bc94dfc3a6168",
+    "previewSHA256": "807f185a6f86acdb754bd13d4a02fa76337b6ae4a6569f1f5b78f196bd6833c3"
   },
   "neuschwanstein": {
     "size": [
@@ -450,9 +450,9 @@
     "triangles": 8295697,
     "instances": 250,
     "meshes": 128,
-    "bytes": 42895112,
-    "sha256": "068c10b1b9cd34b758a2efcdf504af5cf537a4c3fd8a8914e88d7b8b3ea7d46e",
-    "previewSHA256": "f5be933f71be19ba42d0edcac86d5504fba795a71f27496ec3101a6ae5e12395"
+    "bytes": 64028680,
+    "sha256": "721f5489cca2070be8fc055cc21ac5aa551532313b8cf90ba254c7f2b081f330",
+    "previewSHA256": "a377fe8be92027d6046efb5c5bd6e63cdca03d350be77a15f0ccf11997248014"
   },
   "elizabeth-tower": {
     "size": [
@@ -463,9 +463,9 @@
     "triangles": 9008524,
     "instances": 224,
     "meshes": 98,
-    "bytes": 18050392,
-    "sha256": "c6f58a13d568313689affb35605d34dc51b5e06d55d047fc7e6ddde82749f185",
-    "previewSHA256": "30d6bf612c880c3005c4690f1e28f9faaa067824c94e0d33e5b038f2daec4578"
+    "bytes": 29159444,
+    "sha256": "a0a89d70ac7c3373963d73444b1f7cd9d5af42728340f1c599610bba7930d60f",
+    "previewSHA256": "31acc587dbbd7a7d868a41cf2ab7442f1daa06fe7759e9defc7d878dada13119"
   },
   "empire-state-building": {
     "size": [
@@ -476,9 +476,9 @@
     "triangles": 9600134,
     "instances": 337,
     "meshes": 107,
-    "bytes": 20862808,
-    "sha256": "4f2b0fcf8a33ed361d23fecd39b78903074b09c4533fefb53960d68752d61f24",
-    "previewSHA256": "1b16043c4d5b982b2b0df29bca5bc34df59c4458750141ecf2603d095c010ea9"
+    "bytes": 38626852,
+    "sha256": "eda3fc27fa16eeaf0b05d09d77067577a900178abf757c034881d28675edbed1",
+    "previewSHA256": "083912ec7316ec495bc351a56e3dfc88339308be264e024d63ebc2bfb4d355d2"
   },
   "us-capitol": {
     "size": [
@@ -489,9 +489,9 @@
     "triangles": 12922415,
     "instances": 3184,
     "meshes": 236,
-    "bytes": 33284428,
-    "sha256": "9c9944b764b22f29bc151286379e56042ee8affe52053957e94cf207bd967306",
-    "previewSHA256": "fa5a9a41de89278024c79ce718240f1512ede7ed9b19020c7ed589e8866d41e1"
+    "bytes": 40699564,
+    "sha256": "6a63836409b473f6c121c7a9684d8dbeb9d19780f7569b76a8e8a9167f28bd71",
+    "previewSHA256": "d147621a155e9a99d78b825ada2ca2786adbc75ab15610af909f79c61e6c330a"
   },
   "fallingwater": {
     "size": [
@@ -502,9 +502,9 @@
     "triangles": 16477567,
     "instances": 675,
     "meshes": 157,
-    "bytes": 72361720,
-    "sha256": "2335d796d504b704615ec8a57ee22f115a94a5828d8df11a560e54648fdc8ce2",
-    "previewSHA256": "023ee6c52a1f3faeeb5728696ae961b575ed4292ae1ff81bb84023d367f3d67f"
+    "bytes": 83431104,
+    "sha256": "17ac85be5fc9a354eff98f383f4840909be586a8dc64b8882697b02ec80eda70",
+    "previewSHA256": "a5d692b18ef076a2a4f829855f77b028d54e350f2180d904c2959a0cf47b05bd"
   },
   "great-pyramid-giza": {
     "size": [
@@ -515,8 +515,8 @@
     "triangles": 12003760,
     "instances": 9765,
     "meshes": 371,
-    "bytes": 43095880,
-    "sha256": "b973b80ef6fabc1a6757a14cebfe1da535ebbb641d6b1b96a7b82b23b7630ed7",
-    "previewSHA256": "47060fbdc9edc0cf2a701c151932b7caacd63ca565fc7480c61161fe8e9c54c2"
+    "bytes": 45573284,
+    "sha256": "7c14567550cf746a136c82c40bae494d16d5f17fe458b30cf8cb179a40d7d941",
+    "previewSHA256": "eba040e0575adcde8cd6eec29d148b3b68afda300f88567c754ef40f68fd23ae"
   }
 }

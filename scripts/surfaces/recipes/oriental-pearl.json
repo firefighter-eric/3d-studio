@@ -1,0 +1,38 @@
+{
+  "study": "对照球体的分格和反光，保持红宝石玻璃原有色阶。塔柱、预制混凝土、压边和观景层透明地板分别定光泽。",
+  "groups": {
+    "anodised": ["throat","pewter","shell-line","anodized","profile","anodised","fluted","sill","seam","transom"],
+    "paintedSteel": ["red-oxide","rail","shell","cap","cladding","panel"],
+    "brushed": ["steel","alloy","flashing","stainless-bolt"],
+    "zinc": ["weather","zinc"],
+    "concrete": ["dust","concrete","formwork"],
+    "emitter": ["safety","lens"],
+    "glaze": ["tiling","ruby0","ruby1","ruby2","ruby3","ruby4","ruby5","ruby6","ruby9","ruby10","ruby7","ruby8","ruby13","ruby12","ruby11"],
+    "lowE": ["window","vision","hotel-glass","infra-red","pod"],
+    "floatGlass": ["deck-glass","canopy-pane"],
+    "stone": ["plinth-stone","flagstone"],
+    "iron": ["drain"],
+    "lawn": ["landscape"],
+    "leaf": ["foliage1","foliage2","foliage3","foliage0","foliage4"],
+    "granite": ["granite"],
+    "pavement": ["pavers"],
+    "enamel": ["red"],
+    "well": ["open","band-joint"]
+  },
+  "tune": {
+    "ruby0": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby1": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby2": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby3": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby4": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby5": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby6": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby7": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby8": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby9": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby10": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby11": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby12": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]},
+    "ruby13": {"metal":0.406,"rough":0.126,"clear":0.078,"gain":[1.074,0.971,0.997]}
+  }
+}

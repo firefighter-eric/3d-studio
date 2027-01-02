@@ -1,0 +1,35 @@
+{
+  "study": "滨海湾金沙按三座塔楼、空中花园和无边泳池分区。白色外壳与镀膜玻璃相互衬托，甲板木纹、泳池水面与布艺遮阳分开处理。",
+  "groups": {
+    "anodised": ["clip","frame","casement"],
+    "paintedSteel": ["cladding","tongue","breeze","grey","dust","slatted"],
+    "ceramicFrit": ["shell","white","ivory","ceramic-white"],
+    "brushed": ["rail","silver-edge","flashing","steel"],
+    "floatGlass": ["tinted","edge","atrium","fin","veil","balustrade"],
+    "sign": ["honey","ochre","warm"],
+    "chrome": ["chrome"],
+    "lowE": ["low-e5","low-e2","low-e0","low-e1","low-e3","low-e4","apartment","warm-glass"],
+    "stone": ["grotto","pebble","ash-grey","scoria"],
+    "linen": ["canvas","fabric","blind"],
+    "lawn": ["lawn"],
+    "emitter": ["led"],
+    "rubber": ["rubber","mat"],
+    "earth": ["sand","ash","bark","coir","cambium"],
+    "pvGlass": ["pv"],
+    "wood": ["cedar"],
+    "leaf": ["foliage2","foliage3","foliage4","foliage1","foliage5","foliage0","hedge","vine","violet","blossom","coral","coconut","spruce"],
+    "pavement": ["paver","asphalt"],
+    "oiledWood": ["deck0","deck1","deck2","deck3","deck4","deck5","teak","redwood","cherry"],
+    "glaze": ["tile"],
+    "lake": ["pool","splash","turquoise"],
+    "concrete": ["precast"]
+  },
+  "smooth": ["frame","tongue","ivory","clip","edge"],
+  "tune": {
+    "pool": {"pitch":3.48,"bump":1.14,"rough":0.122},
+    "shell": {"rough":0.384,"coat":0.206},
+    "white": {"rough":0.384,"coat":0.206},
+    "ivory": {"rough":0.384,"coat":0.206},
+    "ceramic-white": {"rough":0.384,"coat":0.206}
+  }
+}

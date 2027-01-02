@@ -1,0 +1,30 @@
+{
+  "study": "SN8 鼻锥分片略哑，前翼侧板与筒段抛光面分层。保留尾段试验瓦的多孔表面、浅色隔垫和三台发动机的烧蚀色。",
+  "files": ["starship-sn8"],
+  "groups": {
+    "weld": ["weld","weld-gold","white-weld"],
+    "brushed": ["titanium","steel","brushed-steel"],
+    "well": ["shadow"],
+    "stainless": ["mill-steel","sheen-steel","tinted-steel","crown-steel","panel-steel"],
+    "temper": ["engine-alloy","bell-alloy","scorched","heat"],
+    "milled": ["rim"],
+    "bronze": ["copper","brass"],
+    "thermal": ["thermal-pad"],
+    "rubber": ["seal"],
+    "tile": ["test-ceramic","test-carbon"]
+  },
+  "tune": {
+    "sheen-steel": {"pitch":1.563,"bump":0.647,"rough":0.228},
+    "tinted-steel": {"pitch":1.563,"bump":0.609,"gain":[0.969,1.036,1.117],"rough":0.271},
+    "weld-gold": {"bump":0.749,"rough":0.361,"gain":[1.095,1.014,0.899]},
+    "scorched": {"rough":0.52,"metal":0.702},
+    "panel-steel": {"pitch":1.563,"bump":0.609,"rough":0.298,"metal":0.847},
+    "crown-steel": {"pitch":1.563,"bump":0.59,"rough":0.333},
+    "test-ceramic": {"rough":0.712,"pitch":0.226,"bump":0.899},
+    "test-carbon": {"rough":0.759,"pitch":0.179,"bump":0.949},
+    "thermal-pad": {"rough":0.737,"pitch":0.19,"bump":0.703},
+    "white-weld": {"bump":0.749,"rough":0.438,"metal":0.568},
+    "mill-steel": {"pitch":1.563,"bump":0.609,"rough":0.257},
+    "weld": {"bump":0.749,"rough":0.397}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "study": "Mic Mini 2S 将发射器珠白壳、灰色背夹与深色接收器分开调光。低光泽内衬衬托橙色索引和金属接点，保留盒盖颗粒、底部激光刻印与指示灯。",
+  "files": ["dji/mic-mini-2s-default"],
+  "groups": {
+    "grip": ["Mic liner","Elastomer"],
+    "powder": ["Carbon satin"],
+    "bronze": ["Contact"],
+    "anodised": ["Mini compact receiver","Hard anodised"],
+    "milled": ["Turned edge","Stainless"],
+    "sign": ["Pad print","Laser mark"],
+    "brushed": ["Accessory satin"],
+    "zinc": ["Bead blasted case"],
+    "emitter": ["White battery lights","Mic link green"],
+    "shell": ["Clip pearl grey"],
+    "abs": ["Mini pearl TX"],
+    "well": ["Recess"],
+    "enamel": ["DJI signal orange"]
+  },
+  "tune": {
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Laser mark": {"rough":0.559,"metal":0.065,"coat":0.041,"gain":[1.061,1.058,1.051]},
+    "Contact": {"rough":0.204,"metal":0.824,"pitch":0.0087,"gain":[1.091,1.046,0.907]},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Stainless": {"rough":0.229,"metal":0.877,"pitch":0.013},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Mic liner": {"rough":0.576,"metal":0.042,"normalGain":1.232,"gain":[0.828,0.849,0.866]},
+    "Bead blasted case": {"rough":0.449,"metal":0.481,"normalGain":1.24,"coat":0.085,"gain":[0.915,0.921,0.934],"pitch":0.024},
+    "Accessory satin": {"rough":0.316,"metal":0.675,"normalGain":1.207,"coat":0.091,"gain":[0.969,0.983,1.017]},
+    "DJI signal orange": {"rough":0.328,"metal":0.046,"coat":0.252,"pitch":0.008,"gain":[1.092,0.975,0.883]},
+    "Mic link green": {"rough":0.209,"metal":0.018,"coat":0.224,"gain":[0.931,1,0.935]},
+    "Mini compact receiver": {"rough":0.397,"metal":0.249,"coat":0.149,"normalGain":1.223,"gain":[0.798,0.826,0.858]},
+    "Clip pearl grey": {"rough":0.516,"metal":0.074,"coat":0.088,"normalGain":1.256,"gain":[0.935,0.943,0.963]},
+    "Mini pearl TX": {"rough":0.344,"metal":0.047,"coat":0.201,"clear":0.22,"normalGain":1.173,"gain":[1.017,1.026,1.041]},
+    "White battery lights": {"rough":0.243,"metal":0.033,"coat":0.153,"gain":[0.976,0.994,1]}
+  }
+}

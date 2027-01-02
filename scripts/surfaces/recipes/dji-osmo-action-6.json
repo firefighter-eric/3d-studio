@@ -1,0 +1,35 @@
+{
+  "study": "Action 6 的滤镜刻度、车削外沿和暖铜内圈分层反光。按非球面环带给遮光筒边缘渐暗的青紫镀膜，光瞳保持独立。保留双屏、壳体颗粒和密封圈法线。",
+  "files": ["dji/osmo-action-6-default"],
+  "groups": {
+    "anodised": ["Hard anodised","Filter lettering bed"],
+    "screen": ["1.46 inch viewfinder","2.5 inch viewfinder"],
+    "well": ["Recess"],
+    "optic": ["Violet green coating","Smoked glass","Iris","AR coating"],
+    "powder": ["Carbon satin"],
+    "grip": ["Graphite weather seal","Elastomer"],
+    "sign": ["Pad print"],
+    "milled": ["Turned edge"],
+    "shell": ["Granite PC"],
+    "enamel": ["Cinnabar"],
+    "bronze": ["Bronze filter edge"]
+  },
+  "tune": {
+    "Iris": {"rough":0.228,"metal":0.179,"coat":0.294,"clear":0.128},
+    "Smoked glass": {"metal":0.194,"rough":0.119,"coat":0.436,"clear":0.082,"gain":[0.82,0.966,1.097]},
+    "Hard anodised": {"rough":0.272,"metal":0.727,"coat":0.136,"pitch":0.027},
+    "Carbon satin": {"rough":0.388,"metal":0.268,"coat":0.178,"pitch":0.027},
+    "Elastomer": {"rough":0.697,"metal":0.009,"normalGain":1.24},
+    "Turned edge": {"rough":0.241,"metal":0.827,"pitch":0.012},
+    "Pad print": {"rough":0.584,"metal":0.017,"coat":0.031},
+    "Cinnabar": {"rough":0.381,"metal":0.129,"coat":0.247,"pitch":0.018},
+    "Granite PC": {"metal":0.121,"rough":0.482,"coat":0.088,"normalGain":1.187,"gain":[0.918,0.936,0.97]},
+    "AR coating": {"metal":0.292,"rough":0.079,"coat":0.404,"clear":0.057,"gain":[0.914,1.083,1.161]},
+    "1.46 inch viewfinder": {"metal":0.075,"rough":0.188,"coat":0.236,"clear":0.104},
+    "2.5 inch viewfinder": {"metal":0.087,"rough":0.164,"coat":0.327,"clear":0.088},
+    "Graphite weather seal": {"metal":0.057,"rough":0.616,"normalGain":1.23,"gain":[0.886,0.89,0.923]},
+    "Violet green coating": {"metal":0.136,"rough":0.136,"coat":0.168,"clear":0.128,"gain":[1.12,1.72,2.09],"filmIor":1.341,"radialTint":[[0,0.12,0.16,0.27],[0.25,0.12,0.17,0.23],[0.29,0.38,0.66,0.77],[0.35,0.53,0.94,1],[0.49,0.25,0.476,0.592],[0.58,0.19,0.279,0.45],[0.72,0.52,0.48,0.81],[0.754,0.6,0.51,0.83],[0.81,0.27,0.24,0.48],[0.91,0.13,0.15,0.234],[0.968,0.08,0.097,0.146],[1,0.042,0.062,0.079]]},
+    "Filter lettering bed": {"metal":0.309,"rough":0.372,"coat":0.135,"pitch":0.0146},
+    "Bronze filter edge": {"metal":0.79,"rough":0.201,"coat":0.14,"pitch":0.0098,"gain":[1.051,1.014,0.919]}
+  }
+}

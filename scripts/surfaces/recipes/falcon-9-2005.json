@@ -1,0 +1,25 @@
+{
+  "study": "猎鹰 9 的 2005 年构型保留钴蓝色涂装。银灰整流罩、蓝色箍环和九喷口外壳采用不同的高光宽度，热痕集中在喷管。",
+  "files": ["falcon-9-2005"],
+  "groups": {
+    "brushed": ["aluminium","titanium","steel"],
+    "enamel": ["ivory","cobalt","blue-collar","blue-rim","blue-panel"],
+    "weld": ["seam"],
+    "composite": ["carbon","carbon-satin"],
+    "rubber": ["seal"],
+    "tile": ["ceramic-black","oxide-brown"],
+    "temper": ["engine-alloy","bell-steel","bell-alloy","heat"],
+    "bronze": ["spun-copper","copper","brass"],
+    "milled": ["tarnished-silver","rim"],
+    "well": ["shadow"]
+  },
+  "tune": {
+    "aluminium": {"rough":0.284,"bump":0.572},
+    "blue-rim": {"metal":0.178,"bump":0.467,"rough":0.276,"coat":0.377},
+    "heat": {"rough":0.535,"gain":[0.926,0.859,0.809]},
+    "ivory": {"metal":0.178,"bump":0.467,"rough":0.329},
+    "cobalt": {"metal":0.178,"bump":0.467,"rough":0.329},
+    "blue-collar": {"metal":0.178,"bump":0.467,"rough":0.329},
+    "blue-panel": {"metal":0.178,"bump":0.467,"rough":0.329}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "study": "回收后的 B12 保留原有烟熏顶点色与尾段形变。上沿肋板、较暗的喷口罩和隔热填料与筒身分开，保留贯穿筒身的颜色变化。",
+  "files": ["super-heavy"],
+  "groups": {
+    "weld": ["weld"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "brushed": ["steel","titanium"],
+    "stainless": ["steel-C","steel-A","steel-B","recovered-steel"],
+    "composite": ["carbon-satin","carbon"],
+    "milled": ["rim"],
+    "tile": ["ceramic-black"],
+    "bronze": ["brass"],
+    "anodised": ["aged-graphite"],
+    "well": ["shadow"],
+    "thermal": ["insulation"]
+  },
+  "tune": {
+    "recovered-steel": {"bump":0.654,"pitch":1.714,"gain":[0.965,0.984,1.018],"rough":0.391},
+    "aged-graphite": {"rough":0.557,"metal":0.619,"coat":0.039},
+    "bell-alloy": {"rough":0.457,"gain":[0.984,0.957,0.947]},
+    "steel-C": {"bump":0.668,"pitch":1.776,"rough":0.329},
+    "steel-B": {"bump":0.668,"pitch":1.776,"rough":0.239},
+    "weld": {"bump":0.858},
+    "steel-A": {"bump":0.668,"pitch":1.776}
+  }
+}

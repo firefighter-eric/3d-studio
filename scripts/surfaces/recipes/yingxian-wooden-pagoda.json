@@ -1,0 +1,37 @@
+{
+  "study": "应县木塔按旧木、补配木和端头断面控制深浅，保留原有木纹和残存彩绘。瓦面、灰缝和石基保留偏干的表面。",
+  "groups": {
+    "wood": ["oak2","crack","oak3","oak4","oak5","oak0","oak1","teak","verm","crimson","rake","head","cut","cypress","red-ochre","lattice","shutter"],
+    "plaster": ["khaki","ash","lime2","mort","lime4","lime0","dust","lime3","lime1","lime5","pale"],
+    "stone": ["grey-rock","dark-rock","flag3","flag2","flag0","flag1"],
+    "slate": ["pan","tile0","tile1","tile4","tile2","tile5","tile3"],
+    "iron": ["iron"],
+    "patina": ["patina"],
+    "bronze": ["crown"],
+    "sign": ["indigo","ink"],
+    "linen": ["hemp","veil"],
+    "gilt": ["gold","gilt"],
+    "well": ["soot"],
+    "brick": ["brick"],
+    "earth": ["lichen"]
+  },
+  "tune": {
+    "crack": {"rough":0.833,"coat":0,"clear":0.382,"gain":[0.828,0.832,0.801],"normalGain":1.24},
+    "cut": {"rough":0.709,"coat":0,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "oak2": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "oak3": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "oak4": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "oak5": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "oak0": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "oak1": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "teak": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "verm": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "crimson": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "rake": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "head": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "cypress": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "red-ochre": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "lattice": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24},
+    "shutter": {"rough":0.636,"coat":0.039,"clear":0.382,"gain":[1.053,0.982,0.936],"normalGain":1.24}
+  }
+}

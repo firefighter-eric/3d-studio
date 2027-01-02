@@ -1,0 +1,26 @@
+{
+  "study": "HLS 登月概念按白色热控外壳与深色喷口分区。保留舷窗及指示灯的发光色，细化升降平台铝架、舱门密封和着陆脚垫。",
+  "files": ["starship-hls"],
+  "groups": {
+    "weld": ["seam"],
+    "enamel": ["moon-white","enamel","ivory"],
+    "rubber": ["seal"],
+    "sign": ["red","navy","agency-red"],
+    "brushed": ["brushed-frame","titanium","steel"],
+    "composite": ["carbon","carbon-satin"],
+    "emitter": ["window-light","pilot-blue","window-glass"],
+    "powder": ["powder"],
+    "milled": ["rim"],
+    "temper": ["engine-alloy","bell-alloy","heat"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "tile": ["ceramic-black","ablative-foot"]
+  },
+  "tune": {
+    "moon-white": {"rough":0.375,"coat":0.183,"pitch":0.563,"bump":0.571},
+    "brushed-frame": {"metal":0.679,"bump":0.57,"rough":0.284},
+    "ablative-foot": {"metal":0.341,"rough":0.591,"pitch":0.201},
+    "window-glass": {"coat":0.654,"rough":0.138,"clear":0.097},
+    "pilot-blue": {"coat":0.469,"rough":0.159}
+  }
+}

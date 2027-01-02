@@ -1,0 +1,32 @@
+{
+  "study": "2011 年重复使用概念分别处理二级返回壳体、锥形耐热毡和浅色隔热罩。展开支腿后，关节、喷口热色、包覆层形成深浅差异。 鹰徽采用沿圆柱连续着色的油墨，字标与级间段复材独立。",
+  "files": ["falcon-reusable-2011"],
+  "cylindricalPrints": ["red-wing-nine"],
+  "groups": {
+    "sign": ["early-blue","red","navy","falcon-red","carbon-ink"],
+    "tile": ["tps-tiles","tan-tps"],
+    "weld": ["seam"],
+    "brushed": ["titanium","steel","brushed-aluminium"],
+    "temper": ["engine-alloy","heat","bell-alloy"],
+    "composite": ["carbon-satin","carbon"],
+    "rubber": ["seal","gasket"],
+    "enamel": ["enamel","ivory","parachute-door","ceramic-white","return-skin"],
+    "bronze": ["brass","pilot-jet","spun-bronze","copper"],
+    "linen": ["taper-felt"],
+    "well": ["shadow"],
+    "optic": ["visor"],
+    "milled": ["rim"],
+    "anodised": ["dark-cowl"],
+    "foil": ["insulation"]
+  },
+  "tune": {
+    "tan-tps": {"rough":0.54,"metal":0.193,"pitch":0.209,"bump":0.627},
+    "tps-tiles": {"rough":0.544,"gain":[1.024,1.028,1.021],"bump":0.684},
+    "return-skin": {"rough":0.329,"metal":0.143,"pitch":0.567,"bump":0.565},
+    "taper-felt": {"rough":0.715,"pitch":0.239},
+    "insulation": {"rough":0.466,"metal":0.531,"bump":0.722},
+    "visor": {"rough":0.111,"metal":0.442},
+    "falcon-red": {"rough":0.581,"metal":0.019,"coat":0.038,"gain":[1.072,1.014,1.016]},
+    "carbon-ink": {"metal":0.011,"rough":0.59,"coat":0.037,"gain":[0.858,0.884,0.899]}
+  }
+}

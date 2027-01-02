@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join as joinPath } from 'node:path'
 import { createModelIO } from './assets/gltf.ts'
 import { packGlb, usesLegacyDraco } from './assets/meshopt.mjs'
+import { packFinished } from './surfaces/finish.mjs'
 import { dedup, draco, getBounds, join, prune, textureCompress } from '@gltf-transform/functions'
 import sharp from 'sharp'
 import products from '../src/dji/products.json'
@@ -85,7 +86,10 @@ for (const product of selected) {
     if (usesLegacyDraco('dji/' + product.slug + '-' + variant.key)) await document.transform(
       textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [4096, 4096], quality: 95 }),
       draco({ quantizePosition: 16, quantizeNormal: 12, quantizeTexcoord: 14 }))
-    const output = await packGlb(await io.writeBinary(document))
+    const bytes = await io.writeBinary(document)
+    const output = product.quality === 'reconstructed'
+      ? await packFinished(product.id, bytes, variant.key)
+      : await packGlb(bytes)
     // Measure the encoded delivery, since Draco removes zero-area triangles.
     const delivery = await io.readBinary(output)
     const bounds = getBounds(delivery.getRoot().listScenes()[0]), dimensions = bounds.max.map((value, i) => value - bounds.min[i])
@@ -95,7 +99,7 @@ for (const product of selected) {
     }
     const file = `/models/dji/${product.slug}-${variant.key}.glb`
     await writeFile(`public${file}`, output)
-    variants[variant.key] = { file, bytes: output.length, triangles, meshes, textures: document.getRoot().listTextures().length, dimensions, sha256: hash(output), ...(sourceSha256 ? { sourceSha256 } : {}) }
+    variants[variant.key] = { file, bytes: output.length, triangles, meshes, textures: delivery.getRoot().listTextures().length, dimensions, sha256: hash(output), ...(sourceSha256 ? { sourceSha256 } : {}) }
     console.log(`${product.name} / ${variant.key}: ${(output.length / 1048576).toFixed(2)} MB, ${Math.round(triangles).toLocaleString()} triangles`)
   }
   manifest[product.id] = { quality: product.quality, units: 'metres', dimensionAccuracy: product.quality === 'official' ? 'manufacturer visualization' : Object.hasOwn(reconstructions, product.slug) ? 'photo reconstruction with dimensional references' : 'estimated exterior proportions', variants }
