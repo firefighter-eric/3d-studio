@@ -398,9 +398,9 @@
     "triangles": 8864453,
     "instances": 328,
     "meshes": 195,
-    "bytes": 36268708,
-    "sha256": "f6fc1739a5215dd18a92b4f3695abd4245d6d475fa05dcd03f51dcf67d463694",
-    "previewSHA256": "5ac6416885aae5a781b9efc22709aea782728036692430b7af67679c9a0f9d11"
+    "bytes": 47845144,
+    "sha256": "7d63ed6a1dc22c3142c201e26f3bc1a3339e2f7fa049463a5b88384be95f8c8d",
+    "previewSHA256": "0b070b73c54c43817baca1aeda5fb5e7b17b8f5fe64b5780942305eca313aaa7"
   },
   "colosseum": {
     "size": [
