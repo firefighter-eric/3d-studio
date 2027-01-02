@@ -1,0 +1,23 @@
+{
+  "study": "带鼻锥的星虫按试装时期银亮外观控制反射。鼻锥薄板高光收窄，卷钢筒、焊缝与支腿保持不均匀光泽，保留原有旗标色。",
+  "files": ["starhopper-nose"],
+  "groups": {
+    "brushed": ["titanium","steel"],
+    "temper": ["engine-alloy","soot","bell-alloy","heat"],
+    "milled": ["rim"],
+    "bronze": ["brass"],
+    "well": ["shadow"],
+    "weld": ["silver-weld"],
+    "stainless": ["film-steel","hopper-steel","bare-steel","rolled-steel"],
+    "enamel": ["enamel"],
+    "sign": ["red","navy"]
+  },
+  "tune": {
+    "hopper-steel": {"pitch":1.38,"bump":0.761,"metal":0.914,"rough":0.204},
+    "film-steel": {"pitch":1.38,"bump":0.761,"metal":0.914,"rough":0.283,"gain":[1.08,1.023,0.954]},
+    "rolled-steel": {"pitch":1.38,"bump":0.761,"metal":0.914,"rough":0.231},
+    "soot": {"rough":0.573,"metal":0.467},
+    "silver-weld": {"pitch":0.37,"bump":0.86,"rough":0.371},
+    "bare-steel": {"pitch":1.38,"bump":0.761,"metal":0.914}
+  }
+}
