@@ -9,7 +9,15 @@
 1. 每架飞机的建模参数、涂装和几何在 `scripts/aviation/<id>.py`，相机、尺寸检查项、照片出处和估算范围在同名 JSON。采用 Blender XYZ，+X 为左舷，机头指向 −Y，Z 向上。交付 GLB 采用 Y 向上，机头指向 +Z。
 2. 运行 `node scripts/aviation/prepare.mjs <id>`，把列出的文件在同一个 Blender MCP 会话中依次执行。每次准备会生成新的装配标记，勿在装配途中重新准备。最后一段从独立场景导出。另用 `node scripts/aviation/prepare.mjs <id> archive` 在后台生成可编辑的 `.blend` 副本。中间成果保留在 `output/aviation/<id>/`。
 3. 运行 `node scripts/aviation/package.mjs <id> prepare`，先完成 Zstandard 归档，再用 Meshopt 无损打包。复原数据须逐字节等于原始导出。运行 `blender -b --factory-startup --python-exit-code 1 -P scripts/aviation/review.py -- <id>` 从复原文件生成灰模、反射与细节检查图。对照照片只供本地核验。
-4. 核对后运行 `node scripts/aviation/package.mjs <id> publish` 更新模型清单、预览与校验记录。用 `npm test` 和 `npm run build` 检查三角面、层级和实际尺寸，再在浏览器中核对近景、动态、全屏和真实比例。每架单独提交与发布。
+4. 核对后运行 `node scripts/aviation/package.mjs <id> publish` 更新模型清单、预览与校验记录。用 `npm run verify:aircraft` 检查三角面、层级和实际尺寸，再在浏览器中核对近景、动态、全屏和真实比例。按[发布流程](../RELEASE.md)逐架合入飞机汇总分支，整批统一部署。
+
+## 材质与反射
+
+采用分层材质的机型在建模脚本最后一节 `surface_materials` 指定每种漆面、玻璃和金属的参数。按下方各机型列出的实机照片估计色调、高光宽度、透光和使用痕迹。涂层参数、纹理间距、织纹、吸声孔和氧化色均为外观近似，未测量实际材料的光学或功能特性。
+
+- [纹理生成器](../../scripts/aviation/surface-maps.mjs)在准备阶段生成可平铺的切线空间法线、粗糙度和局部着色贴图。粗糙度用绿色通道乘以各层的设定值，金属度单独指定。纹理打包进可编辑 Blender 文件与下载 GLB，不依赖外部图片服务。
+- [材质装配](../../scripts/aviation/finishes.py)按实际长度设置 UV，每个面沿主要法线方向投影。实例共用原型的 UV，转动和开合时纹理随部件一起移动。保留原来的顶点涂装、玻璃透明度和发光通道。
+- [机坪环境](../../src/aviation/apron.ts)为详情页提供天空、机库和地面反射。下载模型和真实比例对比使用各自场景的照明。同机位前后对照图用原有 Blender 光照，以便单独判断材质变化。
 
 ## 数据含义
 
@@ -19,11 +27,13 @@
 
 ## 中国商飞 C919 · COMAC C919
 
-38.9 × 35.8 × 11.95 米 · 2,104,926 个三角面 · 19.71 MiB · 18 个机位
+38.9 × 35.8 × 11.95 米 · 2,104,926 个三角面 · 26.35 MiB · 18 个机位
 
 [查看模型](https://3d-studio-hazel.vercel.app/#models/comac-c919) · [参数与参考](../../scripts/aviation/comac-c919.json) · [建模脚本](../../scripts/aviation/comac-c919.py)
 
 首架交付中国东航的 B-919A。四片弧形风挡沿机头包向两侧，垂尾上是红蓝相间的飞燕。两台 LEAP-1C 发动机各有 18 片弯掠风扇叶片。
+
+从驾驶舱机位可分辨偏暖的雷达罩、白色机身清漆和带色风挡。短舱近景可见进气唇口的加工纹、风扇叶面和吸声衬层，尾喷口保留了冷热端的色差。
 
 采用中国商飞机场规划手册的 38.90 米机长、35.80 米翼展和 11.95 米高度。停机姿态下主轮轮距 7.62 米，前后轮轴距约 13.47 米，短舱距地约 0.67 米。 四组实机对照覆盖机头右前方、机场展示位、右后侧与进近视角。主轮外缘宽 8.979 米，两侧合计 76 扇客舱舷窗。两台风扇、四段襟翼、两侧副翼、两侧升降舵和方向舵分别保留转轴。
 

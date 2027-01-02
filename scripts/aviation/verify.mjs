@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { createModelIO } from '../assets/gltf.ts'
 import { measure, digest } from '../assets/study.mjs'
 import { unpackGlb } from '../assets/meshopt.mjs'
+import { surfaceTypes } from './surface-maps.mjs'
 
 const io = await createModelIO()
 export const directory = 'public/models/aviation'
@@ -28,6 +29,54 @@ export function checkFaces(label, positions, indices) {
     if (!Number.isFinite(nx) || !Number.isFinite(ny) || !Number.isFinite(nz)) assert.fail(label + ' invalid vertex at triangle ' + i / 3)
     if (nx === 0 && ny === 0 && nz === 0) assert.fail(label + ' zero area at triangle ' + i / 3)
   }
+}
+
+// Read the delivered materials, not the Blender recipe. A shader that looks
+// right in Blender can silently lose factors or UVs during glTF conversion.
+function checkFinishes(id, root) {
+  const tagged = root.listMaterials().filter(mat => mat.getExtras().aircraftFinish)
+  const expected = root.listScenes()[0].listChildren()[0].getExtras().surfaceMaterials
+  if (expected === undefined && !tagged.length) return {}
+  assert.equal(tagged.length, expected, id + ' finish count')
+  const mapped = new Set()
+  const types = new Set()
+  for (const mat of tagged) {
+    const label = id + ' / ' + mat.getName()
+    const kind = mat.getExtras().aircraftFinish
+    types.add(kind)
+    if (kind === 'glass') {
+      assert.ok(mat.getExtension('KHR_materials_clearcoat')?.getClearcoatFactor() > 0, label + ' coating')
+      continue
+    }
+    if (kind === 'chrome' || kind === 'trim') continue
+    assert.ok(surfaceTypes.includes(kind), label + ' unknown surface')
+    assert.ok(mat.getNormalTexture() && mat.getNormalScale() > 0, label + ' missing relief')
+    assert.ok(mat.getMetallicRoughnessTexture() && mat.getRoughnessFactor() > 0, label + ' missing roughness')
+    if (mat.getBaseColorTexture()) {
+      assert.ok(mat.getBaseColorFactor().slice(0,3).some(v => v < 1), label + ' missing pigment')
+    }
+    mapped.add(mat)
+  }
+  for (const mesh of root.listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      if (!mapped.has(prim.getMaterial())) continue
+      const uv = prim.getAttribute('TEXCOORD_0')
+      const label = id + ' / ' + mesh.getName()
+      assert.equal(uv?.getCount(), prim.getAttribute('POSITION').getCount(), label + ' UV count')
+      const xy = uv.getArray()
+      let varies = false
+      for (let i=0; i<xy.length; i++) {
+        if (!Number.isFinite(xy[i])) assert.fail(label + ' invalid UV')
+        if (xy[i] !== xy[i%2]) varies = true
+      }
+      assert.ok(varies, label + ' collapsed UVs')
+    }
+  }
+  for (const texture of root.listTextures()) {
+    assert.ok(!texture.getURI() && texture.getImage()?.length, id + ' texture must be embedded')
+  }
+  return { finishes: { materials: tagged.length, mapped: mapped.size, images: root.listTextures().length,
+    types: [...types].sort() } }
 }
 
 export async function inspect(id, study) {
@@ -74,5 +123,5 @@ export async function inspect(id, study) {
       p.getAttribute('COLOR_0'))), id + ' missing vertex colors')
   }
   const raw = await unpackGlb(await readFile(directory + '/' + id + '.glb'))
-  return { ...record, motions, sourceBytes: raw.length, sourceSHA256: digest(raw) }
+  return { ...record, motions, ...checkFinishes(id, root), sourceBytes: raw.length, sourceSHA256: digest(raw) }
 }

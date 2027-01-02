@@ -1,15 +1,17 @@
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { StudyCanvas, type StudyControls } from '../components/StudyCanvas'
 import { Aircraft } from './Aircraft'
+import { apronReflections } from './apron'
 import { airAsset, aircraftPath, airframe, motionLabel, type AircraftId } from './specs'
 import type { Playback } from './motion'
 import './aviation.css'
 
 type Props = StudyControls & { id: AircraftId; playback: Playback }
 export function AircraftCanvas({ id, playback, ...controls }: Props) {
-  const spec = airframe(id)
+  const spec = airframe(id), asset = airAsset(id)
   return <StudyCanvas {...controls} id={id} path={aircraftPath(id)} label={spec.name + '飞机三维视图'}
-    spec={spec} asset={airAsset(id)} playback={playback} underside>
+    spec={spec} asset={asset} playback={playback} underside
+    reflections={'finishes' in asset ? apronReflections : undefined}>
     {bounds => <Aircraft id={id} bounds={bounds} playback={playback} shot={controls.shot} />}
   </StudyCanvas>
 }

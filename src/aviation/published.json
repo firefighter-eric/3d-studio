@@ -8,8 +8,8 @@
     "triangles": 2104926,
     "instances": 222,
     "meshes": 181,
-    "bytes": 20663340,
-    "sha256": "ff23f5b359fc849e9a4a7af5b651f55b3b1ac2ae86fdfc0d29dc7c650f75cc22",
+    "bytes": 27634496,
+    "sha256": "81a17fbf7aa080911123fcf5bc552a4e17674bac1eb0cbaba43b6c972edef291",
     "motions": {
       "elevator": 2,
       "rudder": 1,
@@ -17,9 +17,26 @@
       "aileron": 2,
       "flap": 4
     },
-    "sourceBytes": 35913264,
-    "sourceSHA256": "96ed14e7f44a68e170b667dba8d270000b234b8612a95ff0e76f03d3fcb37cdc",
-    "previewSHA256": "d984ffe67277b73c239c4131faca9eb7486d2d61ebd2dd9d33c23fffdfbe853f"
+    "finishes": {
+      "materials": 33,
+      "mapped": 25,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 49339600,
+    "sourceSHA256": "a5f374e3a96870abed5c1cf8c520f6dc0b28631d20f5c3cb2ecb01aa119f2dd1",
+    "previewSHA256": "f0a8a86d164b09b15a7c693a07699c5188e30bc2ab519f114046d6bdf6b8ca93"
   },
   "lockheed-sr-71a": {
     "size": [
