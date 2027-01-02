@@ -1,0 +1,32 @@
+{
+  "study": "B6.1 竖向筋板和主筒带有不同宽度的条状反射。吊耳偏暖、凹面发暗，保留上下段圆孔、点焊和标签的清晰边界。",
+  "files": ["super-heavy-b6-1"],
+  "groups": {
+    "weld": ["b6-tack","test-weld","tt14-witness","test-tack","test-shade"],
+    "stainless": ["test-alloy","b6-web","test-grey","tt14-inner","b6-shadow","tt14-cold","tt14-bright","tt14-finish"],
+    "brushed": ["steel","b6-fold","b6-lug","tt14-hem","titanium"],
+    "paintedSteel": ["test-blue","test-black"],
+    "enamel": ["ivory"],
+    "temper": ["engine-alloy"]
+  },
+  "tune": {
+    "test-grey": {"pitch":1.527,"bump":0.664,"rough":0.298,"gain":[0.959,0.996,1.075]},
+    "test-tack": {"rough":0.45,"bump":0.978,"pitch":0.119},
+    "test-shade": {"rough":0.376,"bump":0.831,"metal":0.807},
+    "test-black": {"rough":0.457,"metal":0.379,"coat":0.089},
+    "engine-alloy": {"rough":0.43},
+    "tt14-inner": {"pitch":1.39,"bump":0.569,"rough":0.459,"metal":0.763},
+    "tt14-bright": {"pitch":1.527,"bump":0.507,"rough":0.221},
+    "tt14-cold": {"pitch":1.527,"bump":0.58,"rough":0.283,"gain":[0.979,1.047,1.134]},
+    "tt14-finish": {"pitch":1.527,"bump":0.574,"rough":0.248},
+    "tt14-hem": {"rough":0.363,"pitch":0.331},
+    "tt14-witness": {"rough":0.376,"bump":0.831,"pitch":0.199},
+    "b6-web": {"pitch":1.527,"bump":0.536,"rough":0.263},
+    "b6-fold": {"rough":0.322,"bump":0.631},
+    "b6-tack": {"rough":0.39,"bump":0.874,"pitch":0.173},
+    "b6-shadow": {"pitch":1.527,"bump":0.664,"rough":0.438,"metal":0.714},
+    "b6-lug": {"rough":0.412,"gain":[1.083,1.002,0.943]},
+    "test-alloy": {"pitch":1.527,"bump":0.664},
+    "test-weld": {"rough":0.415,"bump":0.831}
+  }
+}
