@@ -336,17 +336,34 @@
     "triangles": 2028998,
     "instances": 62,
     "meshes": 59,
-    "bytes": 26762200,
-    "sha256": "ca111ed610055c9f1e6c92f9abc51bd4a4086a2d10615e8aac86e3c07d30e18c",
+    "bytes": 36032816,
+    "sha256": "1a5db3f14d9bc4701a86cdf9cbdc78f5b44254a007321f7ff286de76bb92b677",
     "motions": {
       "canopy": 1,
       "elevator": 2,
       "sweep": 4,
       "rudder": 2
     },
-    "sourceBytes": 48543048,
-    "sourceSHA256": "16e5b36dfd550809f7443348ab249c64bec051fca50e2dcedf9349f5ecd9b0a3",
-    "previewSHA256": "e9dbe4586a798c6ca6928a9a7f1dafad3da87eff3d4bee617727087d4b26ee2f"
+    "finishes": {
+      "materials": 74,
+      "mapped": 52,
+      "images": 18,
+      "types": [
+        "alloy",
+        "chrome",
+        "glass",
+        "liner",
+        "paint",
+        "rubber",
+        "satin",
+        "temper",
+        "trim",
+        "weave"
+      ]
+    },
+    "sourceBytes": 65998908,
+    "sourceSHA256": "d2de8ea17a191f5585261220ffeb5daa6a066accef9ddda1662b06e2b23c751a",
+    "previewSHA256": "6765525a351790f8090fa5e7f7ef6a7675ae0bfc929d2c52cda9458b8571a4a2"
   },
   "xian-y-20": {
     "size": [
