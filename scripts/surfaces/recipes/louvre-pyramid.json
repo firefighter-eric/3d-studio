@@ -1,0 +1,36 @@
+{
+  "study": "保持玻璃金字塔的透明深度及中间层青绿色。张拉索和金属节点呈现紧凑高光，石材台阶、铺地和池水保留不同反射。",
+  "groups": {
+    "limestone": ["ville","beaune","loire","travertine","rivoli","almond"],
+    "marble": ["tile","tile2","tile5","tile3","tile4"],
+    "brushed": ["brushed","silver","stainless","wear","titanium","steel","strand"],
+    "paintedSteel": ["guard","rain","soft-grey","soffit"],
+    "floatGlass": ["edge","optical","lamina","interlayer","matte","door"],
+    "chrome": ["chrome"],
+    "anodised": ["anodised","sill","steel-cast","bead","captive"],
+    "granite": ["flint","granite","shale","dressed"],
+    "well": ["well","coal","ink"],
+    "emitter": ["diffuser","signal","glow","led","stop"],
+    "bronze": ["bronze-fine","bronze","rose-gold","brass","brass-trim"],
+    "oiledWood": ["mahogany","umber","maple"],
+    "rubber": ["gutta","mastic","gasket","seal"],
+    "zinc": ["gutter","zinc"],
+    "lake": ["basin","lagoon","splash","spray","ripples"],
+    "patina": ["patina"],
+    "stone": ["pave1","pave2","pave3","pave4","pave5"],
+    "concrete": ["putty"],
+    "plaster": ["chaux"],
+    "wood": ["oak"],
+    "linen": ["linen"],
+    "lacquer": ["wine"]
+  },
+  "smooth": ["wear","tile4","tile","splash","tile2","tile5","tile3"],
+  "tune": {
+    "interlayer": {"metal":0.236,"coat":0.208,"rough":0.19,"bump":0.259,"gain":[0.89,1.082,1.048]},
+    "optical": {"metal":0.404,"coat":0.341,"rough":0.081,"bump":0.259,"gain":[0.952,1.023,1.044],"pitch":3.25},
+    "edge": {"metal":0.236,"coat":0.341,"rough":0.102,"bump":0.259,"gain":[0.952,1.023,1.044]},
+    "lamina": {"metal":0.236,"coat":0.341,"rough":0.102,"bump":0.259,"gain":[0.952,1.023,1.044]},
+    "matte": {"metal":0.236,"coat":0.341,"rough":0.102,"bump":0.259,"gain":[0.952,1.023,1.044]},
+    "door": {"metal":0.236,"coat":0.341,"rough":0.102,"bump":0.259,"gain":[0.952,1.023,1.044]}
+  }
+}
