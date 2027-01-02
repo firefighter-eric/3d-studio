@@ -518,7 +518,7 @@
     "builder": "Blender MCP"
   },
   "bfr-2018": {
-    "bytes": 4144484,
+    "bytes": 7405584,
     "triangles": 1806600,
     "meshes": 677,
     "hullTiles": 0,
@@ -528,7 +528,7 @@
       16.274824759765245
     ],
     "units": "metres",
-    "sha256": "d26179a89f5d5bb84f5d058bbc00cda902e0a83b75097fc0ff2c33724a956ff7",
+    "sha256": "34caa933f019d3fb1e61025dd57bfa8c61c6280a34c1084a58d5fbb7a621ef16",
     "builder": "Blender MCP"
   },
   "dragon-1": {
