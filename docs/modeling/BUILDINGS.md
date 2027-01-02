@@ -28,7 +28,7 @@
 
 ### 02 · [NVIDIA Endeavor](https://3d-studio-hazel.vercel.app/#models/nvidia-endeavor)
 
-220.859 × 15.24 × 211.453 米 · 851,191 个三角面 · 3.47 MiB · [参数与参考](../../scripts/architecture/nvidia-endeavor.json) · [可编辑建模脚本](../../scripts/architecture/nvidia-endeavor.py)
+220.859 × 15.24 × 211.453 米 · 851,191 个三角面 · 9.99 MiB · [参数与参考](../../scripts/architecture/nvidia-endeavor.json) · [可编辑建模脚本](../../scripts/architecture/nvidia-endeavor.py) · [材质分配](../../scripts/surfaces/recipes/nvidia-endeavor.json)
 
 屋面高点取 50 英尺（15.24 米）。幕墙板采用 12 × 4 英尺模数。按照片中的分格推算结构网格，平面约 2.27 万平方米。按正面和转角航拍校正檐口的高低折线，按地面近景调整倾斜幕墙、入口、坡地和斜桥。72 英尺三角网格由每跨六块板推算，文件外廓包含两侧台阶平台和步桥。
 
